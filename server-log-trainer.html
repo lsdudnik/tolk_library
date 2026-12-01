@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал сервера: от условия к алгоритму</title>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:12px 32px;background:var(--ink);color:#F5F5F5;border-bottom:4px solid var(--host)}
+header b{font:600 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:28px;height:6px;border-radius:3px;background:#ffffff33}
+.dots i.d{background:#F68352}.dots i.c{background:#F5F5F5}
+main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;padding:24px 32px;overflow:auto;align-items:start}
+.left h1{font:700 34px/1.1 Palatino,"Iowan Old Style",Georgia,serif;margin:0 0 14px}
+.left .n{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:var(--net);margin-bottom:8px}
+.left p{color:var(--mut);margin:0;max-width:34ch;font-size:17px}
+.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+footer{display:flex;align-items:center;gap:12px;padding:12px 32px;background:var(--card);border-top:2px solid var(--ink)}
+footer span{color:var(--mut);font-size:14px;margin-right:auto}
+button{font:inherit;cursor:pointer}
+.nav{padding:10px 22px;border:2px solid var(--ink);background:var(--card);border-radius:6px;font-weight:600}
+.nav.go{background:var(--host);border-color:var(--ink);color:#fff}
+.nav:disabled{opacity:.35;cursor:not-allowed}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.task{margin:18px 0 8px;font-weight:600}
+.fb{margin-top:10px;padding:0;min-height:0;font-size:15px}
+.fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
+.fb.good{background:var(--bg);border-color:var(--ink)}
+.fb.badm{background:rgba(246,131,82,.25);border-color:var(--host)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.opts button{padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.opts button:hover{border-color:var(--ink)}
+.opts button.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts button.bad{background:var(--host);color:#fff;border-color:var(--host)}
+.ask{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ask input,.inp{font:16px ui-monospace,Menlo,Consolas,monospace;padding:9px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 180px}
+.ask button{padding:9px 18px;background:var(--ink);color:#fff;border:0;border-radius:6px;font-weight:600}
+.q{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.q>b{display:block}
+/* сцена 1 */
+.pcs{display:flex;gap:14px;flex-wrap:wrap;margin-top:50px}
+.pc{flex:1 1 130px;padding:14px;border:2px solid var(--ink);border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:4px;transition:.25s}
+.pc span{font-size:34px}
+.pc.ok{background:var(--bg);border-color:var(--ink);transform:translateY(-8px)}
+.pc.bad{animation:sh .35s;background:rgba(246,131,82,.3)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pkt{display:inline-block;padding:8px 14px;background:var(--hostl);border:2px solid var(--host);border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;animation:fl 2s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(8px)}}
+/* биты */
+.oct{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.o{text-align:center}
+.bits{display:flex;gap:3px}
+.bit{width:34px;padding:3px 0 5px;border:2px solid var(--ink);background:var(--card);border-radius:4px;display:flex;flex-direction:column;align-items:center;font-family:ui-monospace,Menlo,Consolas,monospace}
+.bit i{font-style:normal;font-size:10px;color:var(--mut)}
+.bit u{text-decoration:none;font-size:20px;font-weight:700}
+.bit.on{background:var(--ink);color:#fff}.bit.on i{color:#D8D6C9}
+.dec.m{color:var(--host)}
+.dec{margin-top:6px;font:700 22px ui-monospace,Menlo,Consolas,monospace}
+.dot{font:700 28px ui-monospace,monospace;margin-top:22px}
+.cells{display:flex;gap:10px;flex-wrap:wrap}
+.g{display:flex;gap:2px}
+.c{width:22px;height:30px;display:grid;place-items:center;font:600 14px ui-monospace,monospace;border-radius:3px}
+.c.n{background:var(--netl);color:var(--net);border-bottom:3px solid var(--net)}
+.c.h{background:var(--hostl);color:var(--ink);border-bottom:3px solid var(--host)}
+.leg{display:flex;gap:16px;font-size:14px;margin:8px 0}
+.leg b{padding:1px 8px;border-radius:3px}
+.leg .a{background:var(--netl);color:var(--ink)}.leg .b{background:var(--hostl);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--host)}
+.big{font:700 26px ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0;font-family:ui-monospace,monospace}
+.row small{width:84px;color:var(--mut);font-family:system-ui;font-size:13px}
+.ribbon{display:flex;height:70px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.ribbon button{border:0;border-right:2px solid var(--ink);padding:6px;text-align:center;font-size:14px;background:var(--netl);color:var(--ink)}
+.ribbon button:nth-child(2){flex:1;background:var(--hostl)}
+.ribbon button:last-child{border:0;background:#F68352}
+.bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar i{display:block;min-width:6px}
+.cloud{flex:1 1 200px;border:2px dashed var(--soft);background:var(--netl);border-radius:14px;padding:14px;text-align:center}
+.cloud .pcx{display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:4px;font-family:ui-monospace,monospace}
+.rt{padding:10px 14px;background:var(--ink);color:#fff;border-radius:6px;align-self:center;font-size:14px}
+pre.py{background:var(--ink);color:#F5F5F5;padding:14px 16px;border-radius:6px;margin:0;overflow:auto;font-size:14px;line-height:1.6}
+pre.py em{color:#F68352;font-style:normal}
+@media(max-width:760px){main{grid-template-columns:1fr}.left h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mem{position:relative;display:flex;height:42px;border:2px solid var(--ink);background:var(--card);margin-top:10px}
+.mem i{display:block;height:100%;transition:width .3s}
+.mem .lim{position:absolute;top:-9px;bottom:-9px;width:4px;background:var(--ink)}
+.memt{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut)}
+table.t{border-collapse:collapse;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;width:100%}
+table.t td,table.t th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.t th{color:var(--mut);font-weight:600;font-family:system-ui}
+table.t tr.a td{background:var(--hostl)}
+table.t tr.cur td{background:var(--netl);font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{padding:6px 16px;border:2px solid var(--ink);background:var(--card);border-radius:20px;font-family:ui-monospace,monospace}
+.chips button.on{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.two b{display:block;margin-bottom:4px}
+.tl{position:relative;height:80px;margin:34px 14px 30px;border-bottom:3px solid var(--ink)}
+.tl .mk{position:absolute;bottom:-8px;transform:translateX(-50%);text-align:center;font:12px ui-monospace,monospace;color:var(--mut)}
+.tl .mk u{display:block;width:16px;height:16px;border-radius:50%;background:var(--soft);border:2px solid var(--ink);margin:6px auto 0;text-decoration:none}
+.tl .mk.c{color:var(--ink);font-weight:700}.tl .mk.c u{background:var(--host)}
+.tl .dl{position:absolute;top:-24px;bottom:-3px;width:3px;background:var(--ink)}
+.tl .tk{position:absolute;bottom:-24px;transform:translateX(-50%);font:12px ui-monospace,monospace;color:var(--mut)}
+.stp{display:block;width:100%;text-align:left;padding:9px 12px;border:2px solid var(--soft);background:var(--card);border-radius:6px;margin:6px 0}
+.stp:hover{border-color:var(--ink)}
+.pl{padding:9px 12px;border:2px solid var(--ink);background:var(--bg);border-radius:6px;margin:6px 0}
+.pl span{display:inline-block;width:22px;font-weight:700;color:var(--host)}
+.pl.in{margin-left:26px;border-left:6px solid var(--host)}
+.hole{padding:0 8px;border-radius:4px;background:var(--hostl);border-bottom:2px solid var(--host)}
+.hole.fill{background:var(--netl);border-color:var(--ink);color:#fff;background:#4D4F54}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>Журнал сервера · от условия к алгоритму</b><div class="dots" id="dots"></div></header>
+<main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
+<footer><button class="nav" id="back">← Назад</button><span id="hint">Выполни задание, чтобы перейти дальше</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const bin=n=>n.toString(2).padStart(8,'0');
+const msk=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
+const D=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+const mo=p=>[0,1,2,3].map(i=>256-(2**(8-Math.max(0,Math.min(8,p-8*i)))));
+function P(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(s.trim());if(!m)return null;const o=m.slice(1,5).map(Number),p=+m[5];if(o.some(x=>x>255)||p>32)return null;return{o,p,ip:((o[0]<<24)|(o[1]<<16)|(o[2]<<8)|o[3])>>>0}}
+function setfb(el,ok,html){el.className='fb '+(ok?'good':'badm');el.innerHTML=(ok?'✔ ':'✖ ')+html}
+function quiz(el,q,opts,c,ex,hint,ok){
+ el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div></div>`);
+ const box=el.lastElementChild,fb=$('.fb',box);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b||box.dataset.d)return;
+  if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);ok()}
+  else{b.classList.add('bad');setfb(fb,0,'Не совсем. '+hint)}}}
+function ask(el,q,ans,ex,hint,ok,ph){
+ el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="ask"><input placeholder="${ph||'ответ'}"><button>Проверить</button></div><div class="fb"></div></div>`);
+ const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);
+ const chk=()=>{if(box.dataset.d)return;if(inp.value.replace(/\s/g,'')===ans){box.dataset.d=1;inp.disabled=true;setfb(fb,1,ex);ok()}else setfb(fb,0,hint)};
+ $('button',box).onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
+function cells(bits,p){let h='';for(let g=0;g<4;g++){h+='<div class="g">';for(let i=0;i<8;i++){const k=g*8+i;h+=`<div class="c ${k<p?'n':'h'}">${bits[k]}</div>`}h+='</div>'}return `<div class="cells">${h}</div>`}
+const ipbits=o=>o.map(bin).join('');
+const LEG='<div class="leg"><b class="a">сетевая часть</b><b class="b">часть узла</b></div>';
+
+const K=140000;
+const LOG=[['01:01:01',101,20000],['03:03:03',202,110000],['05:05:05',101,90000],['07:07:07',303,62000],['10:10:10',101,48000],['15:15:15',202,12000],['21:21:21',303,120000],['23:23:23',404,134000]];
+const fmt=n=>n.toLocaleString('ru');
+const cnt=(n,f)=>{let c=0;return()=>{if(++c===n)f()}};
+function sim(){let buf=0;const cp=[],tot={};for(const[t,c,s]of LOG){if(buf+s>K){cp.push({t,v:buf});buf=0}buf+=s;tot[c]=(tot[c]||0)+s}return{cp,tot,buf}}
+function mem(b,a,k){const sc=Math.max(k,b+a),w=x=>(x/sc*100)+'%';return `<div class="mem"><i style="width:${w(b)};background:var(--net)"></i><i style="width:${w(a)};background:var(--host)"></i><b class="lim" style="left:${w(k)}"></b></div><div class="memt"><span>в памяти: <b>${fmt(b)}</b></span><span>+ запрос: <b>${fmt(a)}</b></span><span>вместимость K (чёрная черта): <b>${fmt(k)}</b></span></div>`}
+const rows=f=>`<table class="t"><tr><th>время</th><th>C</th><th>S, Кбайт</th></tr>${LOG.map(([t,c,s],i)=>`<tr class="${f(c,i)}"><td>${t}</td><td>${c}</td><td>${fmt(s)}</td></tr>`).join('')}</table>`;
+const S=[];
+
+S.push({t:'Что дано и что найти',x:'Журнал — это таблица. Каждая строка — один запрос к серверу, и в ней три значения.',
+r(v,ok){const f=cnt(3,ok);
+ v.innerHTML=`<div class="mono">N = 8 строк · K = ${fmt(K)} Кбайт (вместимость памяти)</div><div style="margin-top:10px">${rows((c,i)=>i===0?'cur':'')}</div>`;
+ quiz(v,'Что означает число 101 в первой строке?',['время запроса','идентификатор клиента (C)','объём данных (S)','вместимость памяти (K)'],1,'101 — это C: номер клиентского устройства, приславшего запрос.','Время записано с двоеточиями, а объём — число в Кбайт в конце строки.',f);
+ quiz(v,'А что такое 20 000 в той же строке?',['время запроса','идентификатор клиента','объём данных запроса в Кбайт (S)'],2,'20 000 — это S: сколько Кбайт данных передал этот запрос.','Идентификатор мы уже нашли. Что осталось в строке?',f);
+ quiz(v,'Сколько чисел нужно записать в ответ?',['одно','два: клиент и сумма двух копий','восемь — по числу строк'],1,'Два числа: (1) клиент с наибольшим суммарным объёмом, (2) сумма двух наибольших резервных копий до 11:59:59.','Перечитай «Выходные данные»: сначала идентификатор, затем сумма.',f)}});
+
+S.push({t:'Память как стакан',x:'Данные запросов копятся в разделе памяти ограниченного объёма K. Подвигай ползунки и посмотри, когда запрос перестаёт помещаться.',
+r(v,ok){const f=cnt(2,ok);
+ v.innerHTML=`<div class="row"><small>в памяти</small><input type="range" id="sb" min="0" max="140000" step="1000" value="130000" style="flex:1"></div><div class="row"><small>запрос S</small><input type="range" id="ss" min="1000" max="139000" step="1000" value="90000" style="flex:1"></div><div id="mm"></div><div class="fb" id="vd" style="margin-top:14px;font-size:16px"></div>`;
+ const up=()=>{const b=+$('#sb',v).value,s=+$('#ss',v).value,n=b+s>K;$('#mm',v).innerHTML=mem(b,s,K);const vd=$('#vd',v);vd.className='fb '+(n?'badm':'good');
+  vd.innerHTML=n?`${fmt(b)} + ${fmt(s)} = <b>${fmt(b+s)}</b> &gt; ${fmt(K)} → <b>не помещается.</b> Сервер делает копию на ${fmt(b)} Кбайт, очищает память, и в ней остаётся только новый запрос (${fmt(s)}).`:`${fmt(b)} + ${fmt(s)} = <b>${fmt(b+s)}</b> ≤ ${fmt(K)} → <b>помещается.</b> Копии нет, в памяти станет ${fmt(b+s)}.`};
+ up();$('#sb',v).oninput=up;$('#ss',v).oninput=up;
+ quiz(v,'В памяти 100 000, K = 140 000, приходит запрос 40 000. Что будет?',['создаётся копия','запрос помещается — ровно до краёв'],1,'100 000 + 40 000 = 140 000, это не больше K. Места хватает, копия не нужна.','Копия нужна, только если сумма БОЛЬШЕ K. Здесь она равна K.',f);
+ quiz(v,'Что попадает в копию, когда запрос не поместился?',['только то, что было в памяти ДО этого запроса','всё, включая новый запрос'],0,'Копия — это содержимое памяти до нового запроса. Новый запрос записывается уже после очистки.','Вспомни пример: в 05:05:05 копия на 130 000, а не на 220 000.',f)}});
+
+S.push({t:'Прокручиваем журнал',x:'Пройдём весь типовой пример. Перед каждым запросом реши сам: поместится он в память или нужна копия?',
+r(v,ok){const st={i:0,buf:0,nb:0,cp:[],tot:{},w:0};
+ v.innerHTML='<div id="cur" class="mono"></div><div id="mm"></div><div class="opts" id="bt"></div><div class="fb" id="f3"></div><div class="two"><div><b>Резервные копии</b><table class="t" id="tc"></table></div><div><b>Итоги клиентов</b><table class="t" id="tt"></table></div></div><div id="qz"></div>';
+ const draw=()=>{const tc=st.cp.length?st.cp.map(c=>`<tr><td>${c.t}</td><td>${fmt(c.v)}</td></tr>`).join(''):'<tr><td colspan="2">пока нет</td></tr>';
+  $('#tc',v).innerHTML='<tr><th>время</th><th>Кбайт</th></tr>'+tc;
+  $('#tt',v).innerHTML='<tr><th>C</th><th>всего, Кбайт</th></tr>'+Object.keys(st.tot).sort().map(c=>`<tr><td>${c}</td><td>${fmt(st.tot[c])}</td></tr>`).join('');
+  if(st.i<8){const[t,c,s]=LOG[st.i];$('#cur',v).innerHTML=`Запрос ${st.i+1} из 8: <b>${t} · клиент ${c} · ${fmt(s)} Кбайт</b>`;$('#mm',v).innerHTML=mem(st.buf,s,K);
+   $('#bt',v).innerHTML=st.w?'<button data-n="1">Следующий запрос →</button>':'<button data-v="0">Поместится</button><button data-v="1">Нужна копия</button>'}
+  else{$('#cur',v).textContent='Журнал обработан.';$('#mm',v).innerHTML=mem(st.buf,0,K);$('#bt',v).innerHTML='';$('#f3',v).className='fb good';$('#f3',v).textContent='В памяти осталось '+fmt(st.buf)+' Кбайт. Всего копий: '+st.cp.length+'.';
+   quiz($('#qz',v),'Оставшиеся 134 000 Кбайт в памяти — это резервная копия?',['да','нет'],1,'Копия создаётся только тогда, когда не хватило места. После последнего запроса ничего не пришло, поэтому копии нет. Это совпадает с условием: копий четыре.','Посмотри условие: копию делают «каждый раз, когда остаётся недостаточно свободной памяти».',ok)}};
+ draw();
+ $('#bt',v).onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=$('#f3',v);
+  if(b.dataset.n){st.buf=st.nb;st.i++;st.w=0;f.className='fb';f.textContent='';draw();return}
+  const[t,c,s]=LOG[st.i],n=st.buf+s>K;
+  if(+b.dataset.v!==+n){setfb(f,0,`Посчитай: ${fmt(st.buf)} + ${fmt(s)} = ${fmt(st.buf+s)}. Сравни это с K = ${fmt(K)}.`);return}
+  setfb(f,1,`${fmt(st.buf)} + ${fmt(s)} = ${fmt(st.buf+s)} ${n?'&gt;':'≤'} ${fmt(K)}. `+(n?`Не помещается: копия на ${fmt(st.buf)}, память очищена, затем записан запрос.`:'Помещается: просто добавляем к памяти.'));
+  if(n){st.cp.push({t,v:st.buf});st.nb=s}else st.nb=st.buf+s;st.tot[c]=(st.tot[c]||0)+s;st.w=1;draw()}}});
+
+S.push({t:'Сумма по клиентам',x:'Второй вопрос задачи — про клиентов. Нажимай на номера и смотри, какие строки к ним относятся.',
+r(v,ok){const seen=new Set();
+ v.innerHTML=`<div class="chips" id="ch">${[101,202,303,404].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><div id="tb">${rows(()=> '')}</div><div class="mono" id="ex" style="margin:10px 0;min-height:24px">Выбери клиента.</div><div id="bars"></div><div class="fb" style="min-height:0"></div>`;
+ const tt=sim().tot;
+ $('#ch',v).onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;seen.add(c);
+  [...$('#ch',v).children].forEach(x=>x.classList.toggle('on',x===b));
+  $('#tb',v).innerHTML=rows(x=>x===c?'a':'');
+  const vs=LOG.filter(r=>r[1]===c).map(r=>fmt(r[2]));$('#ex',v).innerHTML=`${vs.join(' + ')} = <b>${fmt(tt[c])}</b>`;
+  $('#bars',v).innerHTML=[...seen].sort().map(k=>`<div class="row"><small>${k}</small><div style="height:18px;background:var(--host);width:${tt[k]/200000*70}%"></div><span>${fmt(tt[k])}</span></div>`).join('')};
+ v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Зависимость: для каждого клиента нужен свой «счётчик». Приходит запрос от C с объёмом S — прибавляем S к счётчику клиента C.</p>');
+ quiz(v,'Какой клиент передал больше всех данных?',['101','202','303','404'],2,'У 303: 62 000 + 120 000 = 182 000 — больше, чем у остальных.','Сначала посчитай итоги всех четырёх клиентов (нажми на каждый номер) и сравни.',ok)}});
+
+S.push({t:'Время «не позднее»',x:'Нужны только копии, созданные не позднее 11:59:59. Двигай крайнее время и смотри, какие копии подходят.',
+r(v,ok){const cp=sim().cp,sec=t=>t.split(':').reduce((a,x)=>a*60+ +x,0),T=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+ v.innerHTML='<div class="mono">Крайнее время: <span class="big" id="dl"></span></div><div class="tl" id="tl"></div><input type="range" id="sd" min="0" max="86399" value="43199"><div class="mono" id="ls" style="margin-top:12px"></div>';
+ const up=()=>{const d=+$('#sd',v).value,p=x=>x/86400*100+'%';$('#dl',v).textContent=T(d);
+  $('#tl',v).innerHTML=[0,6,12,18,24].map(h=>`<span class="tk" style="left:${h/24*100}%">${h}:00</span>`).join('')+cp.map(c=>`<div class="mk ${sec(c.t)<=d?'c':''}" style="left:${p(sec(c.t))}">${c.t}<br>${fmt(c.v)}<u></u></div>`).join('')+`<div class="dl" style="left:${p(d)}"></div>`;
+  const ok2=cp.filter(c=>sec(c.t)<=d).sort((a,b)=>b.v-a.v);
+  $('#ls',v).innerHTML=ok2.length?'Подходят: '+ok2.map(c=>fmt(c.v)).join(', ')+(ok2.length>1?`<br>Две наибольшие: ${fmt(ok2[0].v)} + ${fmt(ok2[1].v)} = <b>${fmt(ok2[0].v+ok2[1].v)}</b>`:'<br>Нужно минимум две копии'):'Подходящих копий нет'};
+ up();$('#sd',v).oninput=up;
+ v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Время вида ЧЧ:ММ:СС с нулями можно сравнивать как строки: «05:05:05» ≤ «11:59:59».</p>');
+ ask(v,'Чему равна сумма двух наибольших копий не позднее 11:59:59?','220000','Подходят копии 05:05:05 (130 000) и 07:07:07 (90 000). 130 000 + 90 000 = 220 000. Копии вечером уже не считаются.','Поставь ползунок на 11:59:59 и сложи две наибольшие из подходящих копий.',ok,'число')}});
+
+S.push({t:'Собираем алгоритм',x:'Кликай шаги в том порядке, в котором их выполняет программа. Подсказка при ошибке объяснит зависимость.',
+r(v,ok){const ST=['Прочитать N и K','buf = 0 · итоги клиентов = 0 · список копий пуст','Для каждой строки: прочитать время t, клиента C, объём S','Если buf + S > K: сохранить копию (t, buf) и обнулить buf','buf = buf + S','итог клиента C увеличить на S','Найти клиента с наибольшим итогом','Из копий не позднее 11:59:59 взять две наибольшие и сложить'];
+ const HT=['Сначала нужно узнать, сколько строк и какая вместимость.','Перед обработкой нужны начальные значения: память пуста, итоги нулевые.','Здесь начинается цикл: сперва прочитай строку журнала.','Проверку делают ДО записи запроса: если он не помещается, сначала нужна копия.','Запрос записывают в память после проверки.','Итог клиента обновляется при обработке строки, внутри цикла.','Итоги подводят только после обработки всего журнала.','Копии нужны полностью готовыми — это делается после цикла.'];
+ const G=[[0,1],[2],[3],[4,5],[6,7]],ord=[5,2,7,0,6,3,1,4];let gi=0,left=new Set(G[0]);const placed=[];
+ v.innerHTML='<div class="two"><div><b>Шаги вперемешку</b><div id="pool"></div></div><div><b>Порядок выполнения</b><div id="seq"></div></div></div><div class="fb"></div>';
+ const draw=()=>{$('#pool',v).innerHTML=ord.filter(i=>!placed.includes(i)).map(i=>`<button class="stp" data-i="${i}">${ST[i]}</button>`).join('');$('#seq',v).innerHTML=placed.map((i,n)=>`<div class="pl ${[3,4,5].includes(i)?'in':''}"><span>${n+1}</span>${ST[i]}</div>`).join('')};draw();
+ v.onclick=e=>{const b=e.target.closest('.stp');if(!b)return;const i=+b.dataset.i,fb=$('.fb',v);
+  if(!left.has(i)){setfb(fb,0,HT[i]);return}
+  left.delete(i);placed.push(i);draw();fb.className='fb';fb.textContent='';
+  if(!left.size){gi++;if(G[gi])left=new Set(G[gi]);else{setfb(fb,1,'Главное в алгоритме: сначала проверка «поместится ли», и только потом запись запроса в память. Шаги внутри цикла сдвинуты вправо.');ok()}}}}});
+
+S.push({t:'Части кода',x:'Теперь каждый шаг превращаем в строку Python. В коде три пропуска и одно условие — выбери верные части.',
+r(v,ok){const H=['buf + s > k','buf','c',"t <= '11:59:59'"],f=cnt(4,()=>{const R=sim(),b=+Object.keys(R.tot).sort((x,y)=>R.tot[y]-R.tot[x])[0],big=R.cp.filter(c=>c.t<='11:59:59').map(c=>c.v).sort((x,y)=>y-x);
+  v.insertAdjacentHTML('beforeend',`<div class="q"><b>Запуск на типовом примере</b><pre class="py">>>> ${b} ${big[0]+big[1]}</pre><div class="fb good">Совпало с ответом из условия: <b>303 220000</b>.</div></div>`);ok()});
+ const h=i=>`<span class="hole" id="h${i}">  ???  </span>`;
+ v.innerHTML=`<pre class="py">f = open('26.txt')\nn, k = map(int, f.readline().split())\nbuf = 0\ntotal = [0] * 1000000\ncopies = []\nfor _ in range(n):\n    t, c, s = f.readline().split()\n    c = int(c)\n    s = int(s)\n    if ${h(0)}:\n        copies.append((t, ${h(1)}))\n        buf = 0\n    buf += s\n    total[${h(2)}] += s\nbest = total.index(max(total))\nbig = sorted(v for t, v in copies if ${h(3)})\nprint(best, big[-1] + big[-2])</pre>`;
+ const fill=i=>{const e=$('#h'+i,v);e.textContent=H[i];e.classList.add('fill');f()};
+ quiz(v,'Условие создания копии (пропуск 1):',['buf &gt; k','buf + s &gt; k','s &gt; k','buf + s &gt;= k'],1,'Копия нужна, когда к накопленному добавляем запрос и получаем больше k.','Проверяем, поместится ли запрос: к тому, что уже в памяти, прибавь s. Равенство с k ещё допустимо.',()=>fill(0));
+ quiz(v,'Что записываем в копию (пропуск 2)?',['s','buf','buf + s','k'],1,'В копию уходит содержимое памяти ДО нового запроса — переменная buf.','Вспомни сцену 2: копия содержит то, что было до запроса.',()=>fill(1));
+ quiz(v,'Чей счётчик увеличиваем (пропуск 3): total[…] += s',['s','c','buf','t'],1,'Индекс — идентификатор клиента c. Так у каждого клиента свой счётчик.','Итоги ведут по клиентам, значит индексом должен быть номер клиента.',()=>fill(2));
+ quiz(v,'Условие «не позднее 11:59:59» (пропуск 4):',["t &lt; '11:59:59'","t &lt;= '11:59:59'","t &gt;= '11:59:59'"],1,'«Не позднее» включает и само время 11:59:59, поэтому ≤.','«Не позднее» значит «раньше или ровно в это время».',()=>fill(3))}});
+
+let cur=0;const dn=Array(S.length).fill(0);
+function go(i){cur=i;const s=S[i];$('#left').innerHTML=`<div class="n">Сцена ${i+1} из ${S.length}</div><h1>${s.t}</h1><p>${s.x}</p>`;
+ const v=$('#vis');const nv=v.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');v.replaceWith(nv);
+ s.r(nv,()=>{dn[i]=1;upd()});upd()}
+function upd(){$('#dots').innerHTML=S.map((_,i)=>`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
+ $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
+ $('#hint').textContent=dn[cur]?'Верно — можно двигаться дальше':'Выполни задание, чтобы перейти дальше'}
+$('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
+go(0);
+</script></body></html>
