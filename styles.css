@@ -124,7 +124,8 @@ h1 span { color: var(--orange); }
 .book:hover { box-shadow: 6px 10px 10px rgba(48,50,54,.2); }
 .book:focus-visible, .main-nav a:focus-visible, .scroll-cue:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 4px; }
 .book-top { font: 700 13px var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .88; }
-.book-title { max-width: 14ch; font: 500 18px/1.38 var(--heading); letter-spacing: -.025em; }
+.book-title { max-width: 100%; min-width: 0; overflow-wrap: anywhere; hyphens: auto; font: 500 18px/1.38 var(--heading); letter-spacing: -.025em; }
+.book-title--long { font-size: clamp(14px, 1.6vw, 18px); }
 .book-bottom { display: flex; justify-content: space-between; align-items: center; font: 700 13px var(--mono); opacity: .88; }
 .book-bottom span { font-size: 18px; }
 .book-review { --book-bg: var(--book-review-color); --book-fg: #fff; }
@@ -248,10 +249,11 @@ h1 span { color: var(--orange); }
   border-radius: 3px 6px 6px 3px;
   background: var(--paper);
   color: var(--ink);
+  overflow: hidden;
   box-shadow: 0 4px 8px rgba(48,50,54,.12), inset 0 0 0 3px rgba(216,214,201,.28);
 }
-.book-detail p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
-.book-detail-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.book-detail p { min-height: 0; margin: 0; overflow-y: auto; overflow-wrap: anywhere; hyphens: auto; color: var(--ink-soft); font-size: clamp(12px, 1.2vw, 15px); line-height: 1.4; }
+.book-detail-actions { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; }
 .book-open { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--orange-ink); font: 700 15px var(--body); text-underline-offset: 3px; }
 .book-open span { color: var(--orange); font-size: 18px; }
 .book-close { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; font: 20px var(--body); }
