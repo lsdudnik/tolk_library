@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Шкала перевода баллов КЕГЭ</title>
+<title>Информатика — шкала перевода баллов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#D8D6C9;
@@ -17,33 +20,36 @@
   --lvl-b:#CFE3C2; /* фисташковый — базовый */
   --lvl-p:#F6E5A3; /* мягкий жёлтый — повышенный */
   --lvl-v:#F8CBA6; /* мягкий оранжевый — высокий */
+  --scale-body:"Zen Maru Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
 body{
   background:var(--bg);
-  background-image:
-    linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);
-  background-size:32px 32px;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 24px,
+    rgba(48,50,54,.055) 25px
+  );
   color:var(--ink);
-  font:16px/1.4 system-ui,"Segoe UI",sans-serif;
+  font:16px/1.4 var(--scale-body);
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:stretch;
   padding:clamp(12px,2.5vw,28px);
   overflow-x:hidden;
 }
 
-/* Обёртка для безопасного центрирования без обрезания верха при скролле */
+/* Контент начинается сверху и не смещается при смене режима */
 .app{
   width:100%;
-  max-width:920px;
-  margin:auto 0;
+  max-width:1440px;
+  margin:clamp(28px,4vh,48px) auto 40px;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:clamp(12px,2.2vh,22px);
+  gap:clamp(18px,2.4vw,32px);
 }
 
 /* Переключатель режимов */
@@ -55,7 +61,7 @@ body{
   width:100%;
 }
 .tab{
-  font:700 clamp(14px,2vw,18px) system-ui;
+  font:700 clamp(14px,2vw,18px) var(--scale-body);
   padding:9px 18px;
   border:3px solid var(--ink);
   background:var(--card);
@@ -91,8 +97,8 @@ body{
 /* Режим 1: Быстрый расчёт */
 .calc-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
-  gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));
+  gap:clamp(14px,2vw,26px);
 }
 .box{
   background:var(--card);
@@ -113,7 +119,8 @@ body{
 .box input{
   width:100%;
   min-width:0;
-  font:700 clamp(26px,4.5vh,38px) ui-monospace,Menlo,Consolas,monospace;
+  font:700 clamp(26px,2.6vw,40px) ui-monospace,Menlo,Consolas,monospace;
+  min-height:clamp(60px,5.6vw,76px);
   padding:8px 12px;
   border:2px solid var(--ink);
   border-radius:6px;
@@ -215,7 +222,7 @@ body{
 
 .topic{
   display:none;
-  font-family:system-ui,"Segoe UI",sans-serif;
+  font-family:var(--scale-body);
   font-size:12px;
   line-height:1.25;
   color:var(--mut);
@@ -264,7 +271,7 @@ body{
   margin-top:14px;
 }
 .tools button{
-  font:600 clamp(13px,1.9vh,16px) system-ui;
+  font:600 clamp(13px,1.9vh,16px) var(--scale-body);
   padding:8px 14px;
   border:2px solid var(--ink);
   background:var(--card);
@@ -286,7 +293,8 @@ body{
   background:var(--card);
   border:2px solid var(--ink);
   border-radius:8px;
-  padding:10px 14px;
+  min-height:clamp(82px,7vw,110px);
+  padding:clamp(12px,1.8vw,22px);
   font-size:14px;
   display:flex;
   align-items:center;
@@ -315,12 +323,109 @@ body{
 }
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* Оформление в общей визуальной системе проекта */
+.scale-intro { width:100%; text-align:center; }
+.scale-subject {
+  margin:0 0 8px;
+  color:var(--chrome-orange-ink,#A14214);
+  font:700 clamp(15px,1.5vw,17px)/1.4 'Anonymous Pro',monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.scale-intro h1 {
+  max-width:none;
+  margin:0;
+  color:var(--ink,#303236);
+  font:500 clamp(32px,4vw,48px)/1.16 'Unbounded',sans-serif;
+  letter-spacing:-.04em;
+}
+.app {
+  width:min(1440px,100%);
+  gap:clamp(18px,3vw,28px);
+  font-family:var(--scale-body);
+}
+.tab {
+  min-height:46px;
+  border:1px solid rgba(48,50,54,.28);
+  border-radius:6px;
+  box-shadow:3px 3px 0 rgba(48,50,54,.18);
+  font-family:var(--scale-body);
+}
+.tab.active { background:var(--ink); color:var(--card); }
+.num b {
+  color:var(--host);
+  font-family:'Anonymous Pro',monospace;
+  font-weight:700;
+  font-size:clamp(48px,8vw,82px);
+}
+.num small { font-weight:400; }
+.box, .th-card {
+  border:1px solid rgba(48,50,54,.16);
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(48,50,54,.07);
+}
+.box { padding:clamp(16px,2.2vw,28px); gap:clamp(10px,1.2vw,16px); }
+.box label {
+  color:var(--mut);
+  font:700 14px/1.4 var(--scale-body);
+  letter-spacing:0;
+  text-transform:none;
+}
+.box input {
+  border:2px solid var(--ink);
+  border-radius:5px;
+  background:var(--card);
+  box-shadow:4px 4px 0 var(--bg);
+  font-family:'Anonymous Pro',monospace;
+}
+.box input:focus {
+  border-color:var(--ink);
+  outline:3px solid var(--acc2);
+  outline-offset:4px;
+}
+.tools button {
+  min-height:42px;
+  border:1px solid rgba(48,50,54,.28);
+  border-radius:5px;
+  font-family:var(--scale-body);
+}
+.tools button.active-toggle { background:var(--host); }
+.task {
+  border-width:1px;
+  border-radius:6px;
+  box-shadow:2px 2px 0 rgba(48,50,54,.16);
+}
+.task-double { border-width:1px; }
+.sub-btn { border-width:1px; }
+.th-card { padding:clamp(14px,1.8vw,22px); line-height:1.45; }
+.th-badge { border-width:1px; font:700 13px/1.25 var(--scale-body); }
+.tab:focus-visible, .box input:focus-visible, .tools button:focus-visible,
+.task:focus-visible, .sub-btn:focus-visible {
+  outline:3px solid var(--acc2);
+  outline-offset:3px;
+}
+@media(max-width:600px) {
+  .scale-intro { text-align:left; }
+  .scale-intro h1 { max-width:18ch; }
+  .num b { font-size:clamp(46px,15vw,68px); }
+  .calc-grid { grid-template-columns:1fr; }
+  .tools { margin-top:8px; }
+  .thresholds { grid-template-columns:1fr; }
+}
+
 </style>
 <script src="site-chrome.js" defer></script>
 </head>
 <body>
 
 <main class="app">
+  <header class="scale-intro">
+    <p class="scale-subject">Информатика</p>
+    <h1>Шкала перевода баллов</h1>
+  </header>
+
   <div class="tabs">
     <button class="tab active" data-mode="fast">Быстрый расчёт</button>
     <button class="tab" data-mode="tasks">По заданиям (1–27)</button>
@@ -335,12 +440,12 @@ body{
   <div class="panel" id="panel-fast">
     <div class="calc-grid">
       <div class="box">
-        <label for="inpPrim">Первичный балл (допустимо: 0–29)</label>
+        <label for="inpPrim">Первичный балл</label>
         <input id="inpPrim" type="number" inputmode="numeric" step="1" value="0">
         <span id="hintPrim">Введите целое число от 0 до 29</span>
       </div>
       <div class="box">
-        <label for="inpTest">Тестовый балл (допустимо: 0–100)</label>
+        <label for="inpTest">Тестовый балл</label>
         <input id="inpTest" type="number" inputmode="numeric" step="1" value="0">
         <span id="hintTest">Введите целое число от 0 до 100</span>
       </div>
