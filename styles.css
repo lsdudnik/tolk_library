@@ -209,8 +209,8 @@ h1 span { color: var(--orange); }
   text-align: left;
   transition: transform .65s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease;
 }
-.book-item.is-open, .book-item.is-peeked { z-index: 5; }
-.book-item.is-open .book-cover, .book-item.is-peeked .book-cover { transform: rotateY(-150deg); }
+.book-item.is-open, .book-item.is-peeked, .book-item.is-focused { z-index: 5; }
+.book-item.is-open .book-cover, .book-item.is-peeked .book-cover, .book-item.is-focused .book-cover { transform: rotateY(-150deg); }
 .book-detail {
   position: absolute;
   inset: 3px 0 7px 4px;
