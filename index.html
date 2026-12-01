@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f5">
-  <meta name="description" content="ТОЛКовая методичка — библиотека учебных тренажёров, виджетов и полезных материалов.">
+  <meta name="description" content="ТОЛКовая методичка — тренажёры, разборы и справочники для учеников и учителей. Материалы с уроков, собранные по полочкам.">
   <title>ТОЛКовая методичка — полезное по полочкам</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
     <nav class="main-nav" aria-label="Основная навигация">
       <a href="#shelves">Полки</a>
       <a href="#about">О методичке</a>
-      <span class="nav-note">учимся с интересом</span>
+      <a href="#author">Об авторе</a>
     </nav>
   </header>
 
@@ -28,7 +28,11 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
       <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
-      <p class="intro-copy">Тренажёры, разборы и инструменты для учёбы. Выбирайте книгу — и к делу.</p>
+      <p class="intro-copy">Тренажёры, разборы и справочники, которые родились на уроках. Раньше они лежали в папках, теперь собраны на полках — для учеников и для учителей. Заходите, берите, пользуйтесь.</p>
+      <ul class="audience">
+        <li><b>Ученикам.</b> Открывай, решай, проверяй себя, пользуйся инструментами. Ошибаться можно — сколько угодно.</li>
+        <li><b>Учителям.</b> Берите на урок целиком или по кусочкам, делитесь ссылкой. Инструменты можно встроить на интерактивную доску. Всё открывается в браузере, ничего устанавливать не нужно.</li>
+      </ul>
       <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
     </section>
 
@@ -36,7 +40,7 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Содержание библиотеки</p>
-          <h2>Выберите свою полку</h2>
+          <h2>С какой полки начнём?</h2>
         </div>
         <span class="shelf-count">03 раздела</span>
       </div>
@@ -112,7 +116,7 @@
             <span class="book-title">Перевод<br>баллов</span>
             <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
           </a>
-          <div class="future-note"><span class="future-plus" aria-hidden="true">＋</span><span>Шкалы по другим предметам<br><b>постепенно пополняются</b></span></div>
+          <div class="future-note"><span class="future-plus" aria-hidden="true">＋</span><span>Шкалы по другим предметам<br><b>в разработке</b></span></div>
         </div>
       </section>
     </section>
@@ -120,26 +124,36 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-intro">
         <p class="eyebrow">ТОЛКовая методичка</p>
-        <h2 id="about-title">Форматы материалов</h2>
-        <p class="about-copy">Полезное для учёбы и преподавания — собрано в одном месте. Формат подсказывает, как работать с материалом.</p>
+        <h2 id="about-title">О методичке</h2>
+        <p class="about-copy">Методичка выросла из рабочих материалов к урокам. Идея простая: чтобы придуманное и проверенное на практике не пропадало, а помогало другим — ученикам разобраться, а учителям быстрее подготовиться. Учиться не должно быть мучительно: когда удобно, понимать проще. Формат на корешке подскажет, как работать с материалом.</p>
       </div>
       <ul class="format-list" aria-label="Типы материалов">
-        <li class="format-book format-book--review"><span class="format-book-spine">Разбор</span><span class="format-description">Объясняет ход мысли и сопровождает задачу.</span></li>
-        <li class="format-book format-book--tool"><span class="format-book-spine">Инструмент</span><span class="format-description">Помогает быстро выполнить одну операцию и получить результат.</span></li>
-        <li class="format-book format-book--trainer"><span class="format-book-spine">Тренажёр</span><span class="format-description">Даёт практиковать конкретный навык и проверять ответы.</span></li>
-        <li class="format-book format-book--reference"><span class="format-book-spine">Справочник</span><span class="format-description">Помогает найти готовые сведения, правила, списки или шкалы.</span></li>
-        <li class="format-book format-book--quest"><span class="format-book-spine">Квест</span><span class="format-description">Цельная проверочная работа или маршрут заданий для самостоятельного прохождения.</span></li>
+        <li class="format-book format-book--review"><span class="format-book-spine">Разбор</span><span class="format-description">Идём по задаче или теме шаг за шагом и разбираем, откуда берётся каждый шаг.</span></li>
+        <li class="format-book format-book--tool"><span class="format-book-spine">Инструмент</span><span class="format-description">Интерактивная модель для экспериментов: вводим число, кликаем, двигаем стрелки — и сразу видим результат. Оценок здесь нет, можно спокойно пробовать.</span></li>
+        <li class="format-book format-book--trainer"><span class="format-book-spine">Тренажёр</span><span class="format-description">Отрабатываем один навык и сразу проверяем себя.</span></li>
+        <li class="format-book format-book--reference"><span class="format-book-spine">Справочник</span><span class="format-description">Готовые правила, списки и шкалы — всё под рукой.</span></li>
+        <li class="format-book format-book--quest"><span class="format-book-spine">Квест</span><span class="format-description">Целая работа или маршрут из заданий, который можно пройти самому или использовать на уроке.</span></li>
       </ul>
+    </section>
+
+    <section class="about author" id="author" aria-labelledby="author-title">
+      <div class="about-intro">
+        <p class="eyebrow">Автор</p>
+        <h2 id="author-title">Об авторе</h2>
+      </div>
+      <p class="author-copy">Меня зовут Леся Дудник, я учитель информатики, педагог и психолог по образованию. Помогаю школьникам и коллегам-учителям разобраться в информатике и Python с нуля и спокойно подготовиться к экзаменам. Заглядывайте в <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">канал «ТОЛК»</a>: там выкладываю бесплатные материалы к ОГЭ и ЕГЭ, шпаргалки и разборы задач.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <span>С теплом к знаниям</span>
-    <span class="footer-mark">ТОЛК <span aria-hidden="true">✳</span></span>
+    <div class="footer-right">
+    <span class="footer-mark"><span aria-hidden="true">✳</span> ТОЛК <span aria-hidden="true">✳</span></span>
     <nav class="footer-links" aria-label="Социальные сети">
       <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
       <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
     </nav>
+    </div>
   </footer>
 </body>
 </html>
