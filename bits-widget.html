@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Собери число из битов</title>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--acc2:#F68352;--soft:#6F7378}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.4 system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3vh,32px);padding:clamp(10px,2.5vw,32px)}
+.num{text-align:center}
+.num b{display:block;font:700 clamp(56px,16vh,150px)/1 ui-monospace,Menlo,Consolas,monospace;color:var(--host)}
+.num small{color:var(--mut);font-size:clamp(14px,2.4vh,20px)}
+.bits{display:flex;gap:clamp(3px,.8vw,12px);justify-content:center}
+.bit{flex:1 1 0;max-width:110px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:clamp(6px,1.6vh,16px) 0;border:3px solid var(--ink);background:var(--card);border-radius:8px;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.bit:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.bit i{font-style:normal;font-size:clamp(11px,2vw,22px);color:var(--mut)}
+.bit u{text-decoration:none;font-size:clamp(26px,7vh,70px);font-weight:700;line-height:1.1}
+.bit em{font-style:normal;font-size:clamp(9px,1.5vw,15px);color:var(--soft)}
+.bit.on{background:var(--ink);color:var(--card)}
+.bit.on i,.bit.on em{color:var(--acc2)}
+.sum{text-align:center;font:clamp(14px,3vh,26px) ui-monospace,Menlo,Consolas,monospace;min-height:1.5em;color:var(--mut)}
+.sum b{color:var(--ink)}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.tools button,.tools input{font:600 clamp(14px,2.4vh,20px) system-ui;padding:8px 18px;border:2px solid var(--ink);background:var(--card);border-radius:6px;color:var(--ink)}
+.tools button{cursor:pointer}
+.tools button:hover{background:var(--ink);color:var(--card)}
+.tools input{width:9em;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="num"><b id="dec">0</b><small id="rng"></small></div>
+<div class="bits" id="bits"></div>
+<div class="sum" id="sum"></div>
+<div class="tools"><button id="clr">Сбросить</button><button id="all">Все единицы</button><input id="inp" type="number" min="0" placeholder="число"></div>
+<script>
+const N=11;                 // число битов
+const MAX=2**N-1;           // максимум: при N = 11 это 2047
+const b=Array(N).fill(0),$=s=>document.querySelector(s);
+$('#bits').innerHTML=b.map((_,i)=>{const p=N-1-i;return `<button class="bit" data-i="${i}"><i>${2**p}</i><u>0</u><em>2<sup>${p}</sup></em></button>`}).join('');
+const val=()=>parseInt(b.join(''),2);
+function draw(){
+  document.querySelectorAll('.bit').forEach((e,i)=>{e.classList.toggle('on',!!b[i]);e.querySelector('u').textContent=b[i]});
+  const v=val(),parts=b.map((x,i)=>x?2**(N-1-i):0).filter(Boolean);
+  $('#dec').textContent=v;
+  $('#sum').innerHTML=parts.length?parts.join(' + ')+' = <b>'+v+'</b>':'ни один бит не включён';
+  $('#rng').textContent=N+' битов: числа от 0 до '+MAX;
+}
+$('#bits').onclick=e=>{const el=e.target.closest('.bit');if(!el)return;b[+el.dataset.i]^=1;draw()};
+$('#clr').onclick=()=>{b.fill(0);draw()};
+$('#all').onclick=()=>{b.fill(1);draw()};
+$('#inp').oninput=e=>{const n=Math.floor(+e.target.value);if(e.target.value===''||isNaN(n)||n<0||n>MAX)return;n.toString(2).padStart(N,'0').split('').forEach((c,i)=>b[i]=+c);draw()};
+draw();
+</script></body></html>
