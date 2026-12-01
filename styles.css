@@ -203,6 +203,8 @@ h1 span { color: var(--orange); }
   border-top: 0;
   border-right: 0;
   border-bottom: 0;
+  background: var(--book-bg);
+  color: var(--book-fg);
   backface-visibility: hidden;
   cursor: pointer;
   font: inherit;
