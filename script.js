@@ -1,0 +1,104 @@
+(() => {
+  const items = Array.from(document.querySelectorAll("[data-book-item]"));
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function sync(item) {
+    const toggle = item.querySelector(".book-cover");
+    const detail = item.querySelector(".book-detail");
+    const expanded = item.classList.contains("is-open")
+      || item.classList.contains("is-peeked")
+      || item.classList.contains("is-focused");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    detail.setAttribute("aria-hidden", String(!expanded));
+    detail.inert = !expanded;
+  }
+
+  function resetPreview(item) {
+    item.classList.remove("is-peeked", "is-focused");
+    sync(item);
+  }
+
+  function closeItem(item, restoreFocus = false) {
+    item.classList.remove("is-open", "is-peeked", "is-focused");
+    item.dataset.suppressFocusPreview = restoreFocus ? "true" : "false";
+    sync(item);
+    if (restoreFocus) item.querySelector(".book-cover").focus();
+  }
+
+  items.forEach((item) => {
+    const toggle = item.querySelector(".book-cover");
+    const detail = item.querySelector(".book-detail");
+    const close = item.querySelector(".book-close");
+
+    toggle.addEventListener("click", () => {
+      if (item.classList.contains("is-open")) {
+        closeItem(item, true);
+        return;
+      }
+
+      items.forEach((other) => {
+        if (other !== item && other.classList.contains("is-open")) {
+          closeItem(other, other.contains(document.activeElement));
+        }
+      });
+
+      item.classList.remove("is-peeked");
+      item.classList.add("is-open");
+      sync(item);
+      requestAnimationFrame(() => item.querySelector(".book-open").focus());
+    });
+
+    item.addEventListener("pointerenter", (event) => {
+      if (canHover.matches && event.pointerType !== "touch") {
+        item.classList.add("is-peeked");
+        sync(item);
+      }
+    });
+
+    item.addEventListener("pointerleave", () => {
+      if (!item.classList.contains("is-open")) resetPreview(item);
+    });
+
+    item.addEventListener("focusin", () => {
+      if (item.dataset.suppressFocusPreview !== "true") {
+        item.classList.add("is-focused");
+        sync(item);
+      }
+    });
+
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget)) {
+        item.classList.remove("is-focused");
+        item.dataset.suppressFocusPreview = "false";
+        if (!item.classList.contains("is-open")) resetPreview(item);
+        else sync(item);
+      }
+    });
+
+    close.addEventListener("click", () => closeItem(item, true));
+    sync(item);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-book-item]")) {
+      items.forEach((item) => {
+        if (item.classList.contains("is-open")) {
+          closeItem(item, item.contains(document.activeElement));
+        } else {
+          resetPreview(item);
+        }
+      });
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const activeItem = items.find((item) =>
+      item.classList.contains("is-open") && item.contains(document.activeElement)
+    ) || items.find((item) => item.classList.contains("is-open"));
+    if (activeItem) {
+      event.preventDefault();
+      closeItem(activeItem, true);
+    }
+  });
+})();

@@ -4,11 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f5">
-  <meta name="description" content="ТОЛКовая методичка — тренажёры, разборы и справочники для учеников и учителей. Материалы с уроков, собранные по полочкам.">
+  <meta name="description" content="ТОЛКовая методичка — тренажёры, разборы, инструменты и справочники для учеников и учителей.">
+  <link rel="canonical" href="https://tolk.ldudnik.ru/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:title" content="ТОЛКовая методичка — полезное по полочкам">
+  <meta property="og:description" content="Тренажёры, разборы, инструменты и справочники для учёбы и преподавания.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ТОЛКовая методичка: полезное для учёбы собрано по полочкам">
+  <meta name="twitter:card" content="summary_large_image">
   <title>ТОЛКовая методичка — полезное по полочкам</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -55,26 +69,62 @@
           <span class="shelf-caption">4 книги</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-review" href="server-log-trainer.html">
-            <span class="book-top">Разбор</span>
-            <span class="book-title">Журнал<br>сервера</span>
-            <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="book book-tool" href="divisors-widget.html">
-            <span class="book-top">Инструмент</span>
-            <span class="book-title">Делители<br>и множители</span>
-            <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="book book-tool" href="bits-widget.html">
-            <span class="book-top">Инструмент</span>
-            <span class="book-title">Собери<br>число из битов</span>
-            <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="book book-trainer" href="ip-masks.html">
-            <span class="book-top">Тренажёр</span>
-            <span class="book-title">IP-адреса<br>и маски</span>
-            <span class="book-bottom">04 <span aria-hidden="true">↗</span></span>
-          </a>
+          <div class="book-item" data-book-item>
+      <button class="book-review book-cover" type="button" aria-expanded="false" aria-controls="book-detail-01" aria-label="Показать описание: Журнал сервера">
+        <span class="book-top">Разбор</span>
+        <span class="book-title">Журнал<br>сервера</span>
+        <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-01" aria-hidden="true" inert>
+        <p>Разбор задачи по журналу обращений к серверу.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="server-log-trainer.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
+          <div class="book-item" data-book-item>
+      <button class="book-tool book-cover" type="button" aria-expanded="false" aria-controls="book-detail-02" aria-label="Показать описание: Делители и множители">
+        <span class="book-top">Инструмент</span>
+        <span class="book-title">Делители<br>и множители</span>
+        <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-02" aria-hidden="true" inert>
+        <p>Введите число — и получите его делители.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="divisors-widget.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
+          <div class="book-item" data-book-item>
+      <button class="book-tool book-cover" type="button" aria-expanded="false" aria-controls="book-detail-03" aria-label="Показать описание: Собери число из битов">
+        <span class="book-top">Инструмент</span>
+        <span class="book-title">Собери<br>число из битов</span>
+        <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-03" aria-hidden="true" inert>
+        <p>Соберите число из битов на интерактивной доске.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="bits-widget.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
+          <div class="book-item" data-book-item>
+      <button class="book-trainer book-cover" type="button" aria-expanded="false" aria-controls="book-detail-04" aria-label="Показать описание: IP-адреса и маски">
+        <span class="book-top">Тренажёр</span>
+        <span class="book-title">IP-адреса<br>и маски</span>
+        <span class="book-bottom">04 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-04" aria-hidden="true" inert>
+        <p>Решайте задачи на IP-адреса и маски.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="ip-masks.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
         </div>
       </section>
 
@@ -88,16 +138,34 @@
           <span class="shelf-caption">2 книги</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-tool" href="que-hora-es-ahora.html">
-            <span class="book-top">Инструмент</span>
-            <span class="book-title">¿Qué hora<br>es ahora?</span>
-            <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="book book-reference" href="verbos-espanoles.html">
-            <span class="book-top">Справочник</span>
-            <span class="book-title">Verbos<br>españoles</span>
-            <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
-          </a>
+          <div class="book-item" data-book-item>
+      <button class="book-tool book-cover" type="button" aria-expanded="false" aria-controls="book-detail-05" aria-label="Показать описание: ¿Qué hora es ahora?">
+        <span class="book-top">Инструмент</span>
+        <span class="book-title">¿Qué hora<br>es ahora?</span>
+        <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-05" aria-hidden="true" inert>
+        <p>Практикуйтесь называть время по-испански.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="que-hora-es-ahora.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
+          <div class="book-item" data-book-item>
+      <button class="book-reference book-cover" type="button" aria-expanded="false" aria-controls="book-detail-06" aria-label="Показать описание: Verbos españoles">
+        <span class="book-top">Справочник</span>
+        <span class="book-title">Verbos<br>españoles</span>
+        <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-06" aria-hidden="true" inert>
+        <p>Испанские глаголы для быстрого повторения.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="verbos-espanoles.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
         </div>
       </section>
 
@@ -111,11 +179,20 @@
           <span class="shelf-caption">1 книга</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-reference" href="scoring_scale.html">
-            <span class="book-top">Справочник · ЕГЭ</span>
-            <span class="book-title">Перевод<br>баллов</span>
-            <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-          </a>
+          <div class="book-item" data-book-item>
+      <button class="book-reference book-cover" type="button" aria-expanded="false" aria-controls="book-detail-07" aria-label="Показать описание: Перевод баллов">
+        <span class="book-top">Справочник · ЕГЭ</span>
+        <span class="book-title">Перевод<br>баллов</span>
+        <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
+      </button>
+      <div class="book-detail" id="book-detail-07" aria-hidden="true" inert>
+        <p>Перевод первичных баллов ЕГЭ в тестовые.</p>
+        <div class="book-detail-actions">
+          <a class="book-open" href="scoring_scale.html">Открыть материал <span aria-hidden="true">↗</span></a>
+          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
+        </div>
+      </div>
+    </div>
           <div class="future-note"><span class="future-plus" aria-hidden="true">＋</span><span>Шкалы по другим предметам<br><b>в разработке</b></span></div>
         </div>
       </section>
@@ -145,6 +222,7 @@
     </section>
   </main>
 
+  <script src="script.js" defer></script>
   <footer class="site-footer">
     <span>С теплом к знаниям</span>
     <div class="footer-right">
