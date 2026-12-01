@@ -165,11 +165,12 @@ body{
 /* Режим 2: 27 заданий */
 .tasks{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(68px,1fr));
-  gap:8px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));
+  gap:10px;
+  align-items:stretch;
 }
 .tasks.with-topics{
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));
 }
 .task{
   display:flex;
@@ -235,21 +236,20 @@ body{
 
 /* Двухбалльные задания (26 и 27) */
 .task-double{
-  grid-column:span 2;
   cursor:default;
-  padding:8px;
+  padding:8px 6px;
 }
-.task-double:active{transform:none;box-shadow:3px 3px 0 var(--ink)}
-.sub-checks{display:flex;gap:6px;width:100%;justify-content:center}
+.task-double:active{transform:none;box-shadow:2px 2px 0 rgba(48,50,54,.16)}
+.sub-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:3px;width:100%}
 .sub-btn{
   flex:1;
   min-width:0;
   border:2px solid var(--ink);
   background:#fff;
   color:var(--ink);
-  border-radius:5px;
+  border-radius:4px;
   padding:4px 0;
-  font:700 15px ui-monospace,Menlo,Consolas,monospace;
+  font:700 12px ui-monospace,Menlo,Consolas,monospace;
   cursor:pointer;
 }
 .sub-btn.on{
@@ -315,8 +315,7 @@ body{
 /* Адаптация под узкие мобильные экраны */
 @media (max-width:480px){
   .tab{flex:1 1 auto;text-align:center;padding:8px 12px}
-  .tasks{grid-template-columns:repeat(4,1fr);gap:6px}
-  .tasks.with-topics{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tasks,.tasks.with-topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .task{border-width:2px;box-shadow:2px 2px 0 var(--ink);padding:7px 4px}
   .tools button{flex:1 1 calc(50% - 8px);text-align:center}
   .th-card{padding:9px 11px;font-size:13px}
@@ -416,7 +415,7 @@ body{
 }
 
 </style>
-<script src="site-chrome.js" defer></script>
+<script src="../../site-chrome.js" defer></script>
 </head>
 <body>
 

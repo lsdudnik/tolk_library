@@ -22,8 +22,8 @@
   header.id = 'site-header';
   header.className = 'site-header';
   header.innerHTML = `
-    <a class="site-back" href="index.html"><span aria-hidden="true">←</span> Назад</a>
-    <a class="site-brand" href="index.html" aria-label="ТОЛКовая методичка — на главную">
+    <a class="site-back" href="../../index.html"><span aria-hidden="true">←</span> Назад</a>
+    <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
       <span class="site-brand-mark" aria-hidden="true">Т</span>
       <span class="site-brand-name">ТОЛКовая<br>методичка</span>
     </a>`;
@@ -50,7 +50,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = 'site-chrome.css';
+  stylesheet.href = new URL('site-chrome.css', document.currentScript.src).href;
   document.head.append(stylesheet);
 
   const fonts = document.createElement('link');
