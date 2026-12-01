@@ -27,7 +27,7 @@
   <main id="top">
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
-      <h1 id="page-title">Всё нужное —<br><span>по полочкам.</span></h1>
+      <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
       <p class="intro-copy">Тренажёры, разборы и инструменты для учёбы. Выбирайте книгу — и к делу.</p>
       <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
     </section>
@@ -51,23 +51,23 @@
           <span class="shelf-caption">4 книги</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-orange" href="server-log-trainer.html">
-            <span class="book-top">Тренажёр</span>
+          <a class="book book-review" href="server-log-trainer.html">
+            <span class="book-top">Разбор</span>
             <span class="book-title">Журнал<br>сервера</span>
             <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="book book-charcoal" href="divisors-widget.html">
-            <span class="book-top">Практика</span>
+          <a class="book book-tool" href="divisors-widget.html">
+            <span class="book-top">Инструмент</span>
             <span class="book-title">Делители<br>и множители</span>
             <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="book book-sand" href="bits-widget.html">
-            <span class="book-top">Виджет</span>
+          <a class="book book-tool" href="bits-widget.html">
+            <span class="book-top">Инструмент</span>
             <span class="book-title">Собери<br>число из битов</span>
             <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="book book-slate" href="ip-masks.html">
-            <span class="book-top">Разбор</span>
+          <a class="book book-trainer" href="ip-masks.html">
+            <span class="book-top">Тренажёр</span>
             <span class="book-title">IP-адреса<br>и маски</span>
             <span class="book-bottom">04 <span aria-hidden="true">↗</span></span>
           </a>
@@ -84,13 +84,13 @@
           <span class="shelf-caption">2 книги</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-coral" href="que-hora-es-ahora.html">
-            <span class="book-top">Виджет</span>
+          <a class="book book-tool" href="que-hora-es-ahora.html">
+            <span class="book-top">Инструмент</span>
             <span class="book-title">¿Qué hora<br>es ahora?</span>
             <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="book book-cream" href="verbos-espanoles.html">
-            <span class="book-top">Словарь</span>
+          <a class="book book-reference" href="verbos-espanoles.html">
+            <span class="book-top">Справочник</span>
             <span class="book-title">Verbos<br>españoles</span>
             <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
           </a>
@@ -107,8 +107,8 @@
           <span class="shelf-caption">1 книга</span>
         </div>
         <div class="bookshelf">
-          <a class="book book-score" href="scoring_scale.html">
-            <span class="book-top">Информатика · ЕГЭ</span>
+          <a class="book book-reference" href="scoring_scale.html">
+            <span class="book-top">Справочник · ЕГЭ</span>
             <span class="book-title">Перевод<br>баллов</span>
             <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
           </a>
@@ -117,15 +117,29 @@
       </section>
     </section>
 
-    <section class="about" id="about">
-      <p class="eyebrow">ТОЛКовая методичка</p>
-      <p>Полезное для учёбы и преподавания — собрано в одном месте, чтобы нужное всегда было под рукой.</p>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-intro">
+        <p class="eyebrow">ТОЛКовая методичка</p>
+        <h2 id="about-title">Форматы материалов</h2>
+        <p class="about-copy">Полезное для учёбы и преподавания — собрано в одном месте. Формат подсказывает, как работать с материалом.</p>
+      </div>
+      <ul class="format-list" aria-label="Типы материалов">
+        <li class="format-book format-book--review"><span class="format-book-spine">Разбор</span><span class="format-description">Объясняет ход мысли и сопровождает задачу.</span></li>
+        <li class="format-book format-book--tool"><span class="format-book-spine">Инструмент</span><span class="format-description">Помогает быстро выполнить одну операцию и получить результат.</span></li>
+        <li class="format-book format-book--trainer"><span class="format-book-spine">Тренажёр</span><span class="format-description">Даёт практиковать конкретный навык и проверять ответы.</span></li>
+        <li class="format-book format-book--reference"><span class="format-book-spine">Справочник</span><span class="format-description">Помогает найти готовые сведения, правила, списки или шкалы.</span></li>
+        <li class="format-book format-book--quest"><span class="format-book-spine">Квест</span><span class="format-description">Цельная проверочная работа или маршрут заданий для самостоятельного прохождения.</span></li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
     <span>С теплом к знаниям</span>
     <span class="footer-mark">ТОЛК <span aria-hidden="true">✳</span></span>
+    <nav class="footer-links" aria-label="Социальные сети">
+      <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
+    </nav>
   </footer>
 </body>
 </html>
