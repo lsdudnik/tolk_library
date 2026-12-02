@@ -229,22 +229,22 @@ h1 span { color: var(--orange); }
   scroll-snap-align: start;
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.exam-spine[href*="scoring_scale_english"] { --exam-spine-bg: #D9C9A9; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_biology"] { --exam-spine-bg: #BFCBAE; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_geography"] { --exam-spine-bg: #D5BE9F; --exam-spine-fg: #303236; }
-.exam-spine[href$="scoring_scale.html"] { --exam-spine-bg: #B9C9BE; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_spanish"] { --exam-spine-bg: #DABBA1; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_history"] { --exam-spine-bg: #CFC09F; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_chinese"] { --exam-spine-bg: #D7AE9D; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_literature"] { --exam-spine-bg: #C8C29F; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_math_prof"] { --exam-spine-bg: #B7C5B8; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_math_base"] { --exam-spine-bg: #F0DFA6; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_german"] { --exam-spine-bg: #D3B6A4; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_social"] { --exam-spine-bg: #BFC3A7; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_russian"] { --exam-spine-bg: #D8B39C; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_physics"] { --exam-spine-bg: #B5C7CC; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_french"] { --exam-spine-bg: #C9B8A8; --exam-spine-fg: #303236; }
-.exam-spine[href*="scoring_scale_chemistry"] { --exam-spine-bg: #D4C58D; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_english"] { --exam-spine-bg: #D7AE9D; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_biology"] { --exam-spine-bg: #D8B39C; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_geography"] { --exam-spine-bg: #C9B8A8; --exam-spine-fg: #303236; }
+.exam-spine[href$="scoring_scale.html"] { --exam-spine-bg: #D3B6A4; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_spanish"] { --exam-spine-bg: #BFC3A7; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_history"] { --exam-spine-bg: #DABBA1; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_chinese"] { --exam-spine-bg: #C8C29F; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_literature"] { --exam-spine-bg: #B7C5B8; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_math_base"] { --exam-spine-bg: #CFC09F; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_math_prof"] { --exam-spine-bg: #D5BE9F; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_german"] { --exam-spine-bg: #B5C7CC; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_social"] { --exam-spine-bg: #B9C9BE; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_russian"] { --exam-spine-bg: #D4C58D; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_physics"] { --exam-spine-bg: #BFCBAE; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_french"] { --exam-spine-bg: #D9C9A9; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_chemistry"] { --exam-spine-bg: #F0DFA6; --exam-spine-fg: #303236; }
 .exam-spine:nth-child(4n + 2) { height: 208px; }
 .exam-spine:nth-child(4n + 3) { height: 216px; }
 .exam-spine-label {
