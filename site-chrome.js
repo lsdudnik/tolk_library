@@ -53,7 +53,7 @@
   footer.id = 'site-footer';
   footer.className = 'site-footer';
   footer.innerHTML = `
-    <span class="site-footer-greeting">С теплом к знаниям</span>
+    <span class="site-footer-greeting">С теплом к знаниям &lt;3</span>
     <div class="site-footer-right">
       <span class="site-footer-mark"><span aria-hidden="true">✳</span> ТОЛК <span aria-hidden="true">✳</span></span>
       <nav class="site-footer-links" aria-label="Канал ТОЛК">
