@@ -98,9 +98,9 @@
             </div>
           </div>
           <div class="book-item" data-book-item>
-            <button class="book book-quest book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-03" aria-label="Показать описание: String Quest">
+            <button class="book book-quest book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-03" aria-label="Показать описание: Строковый квест">
               <span class="book-top">Квест</span>
-              <span class="book-title">String<br>Quest</span>
+              <span class="book-title">Строковый<br>квест</span>
               <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
             </button>
             <div class="book-detail" id="informatics-detail-03" aria-hidden="true" inert>
@@ -180,7 +180,9 @@
           <span class="shelf-caption">16 предметов</span>
         </div>
         <p class="shelf-description">Переведите первичные баллы в тестовые, отметьте задания и посмотрите, на какой результат они дают.</p>
-        <div class="bookshelf bookshelf--exam" aria-label="Шкалы перевода баллов по предметам ЕГЭ">
+        <div class="exam-shelf-wrap" data-exam-shelf>
+          <button class="exam-shelf-arrow exam-shelf-arrow--left" type="button" aria-label="Прокрутить шкалы влево" data-scroll-direction="-1">‹</button>
+          <div class="bookshelf bookshelf--exam" aria-label="Шкалы перевода баллов по предметам ЕГЭ" tabindex="0">
           <a class="exam-spine" href="shelves/exams/scoring_scale_english.html" aria-label="Шкала перевода баллов по английскому языку">
             <span class="exam-spine-label">Английский язык</span><span class="exam-spine-index">01</span>
           </a>
@@ -229,6 +231,8 @@
           <a class="exam-spine" href="shelves/exams/scoring_scale_chemistry.html" aria-label="Шкала перевода баллов по предмету Химия">
             <span class="exam-spine-label">Химия</span><span class="exam-spine-index">16</span>
           </a>
+          </div>
+          <button class="exam-shelf-arrow exam-shelf-arrow--right" type="button" aria-label="Прокрутить шкалы вправо" data-scroll-direction="1">›</button>
         </div>
       </section>
     </section>
