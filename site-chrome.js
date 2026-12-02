@@ -41,10 +41,13 @@
         : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
-    <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
-      <span class="site-brand-mark" aria-hidden="true">Т</span>
-      <span class="site-brand-name">ТОЛКовая<br>методичка</span>
-    </a>`;
+    <div class="site-header-right">
+      <button class="site-copy-link" type="button">Скопировать ссылку</button>
+      <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
+        <span class="site-brand-mark" aria-hidden="true">Т</span>
+        <span class="site-brand-name">ТОЛКовая<br>методичка</span>
+      </a>
+    </div>`;
 
   const footer = document.createElement('footer');
   footer.id = 'site-footer';
@@ -60,12 +63,59 @@
     </div>
     <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Напишите в канал <span aria-hidden="true">↗</span></a></p>`;
 
+  const copyHint = document.createElement('div');
+  copyHint.className = 'site-copy-hint';
+  copyHint.setAttribute('role', 'status');
+  copyHint.setAttribute('aria-live', 'polite');
+  copyHint.hidden = true;
+
   body.classList.add('has-site-chrome');
   body.style.padding = '0';
   body.style.margin = '0';
   body.style.maxWidth = 'none';
   body.prepend(header);
-  body.append(page, footer);
+  body.append(page, footer, copyHint);
+
+  const copyBtn = header.querySelector('.site-copy-link');
+  let copyTimer = null;
+  const showCopyHint = (text) => {
+    copyHint.textContent = text;
+    copyHint.hidden = false;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyHint.hidden = true;
+      copyBtn.textContent = 'Скопировать ссылку';
+    }, 6000);
+  };
+  copyBtn?.addEventListener('click', async () => {
+    const url = location.href;
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      }
+    } catch {}
+    if (!copied) {
+      const input = document.createElement('input');
+      input.value = url;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.append(input);
+      input.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {}
+      input.remove();
+    }
+    if (copied) {
+      copyBtn.textContent = 'Ссылка скопирована';
+      showCopyHint('Ссылка скопирована. Чтобы встроить материал на интерактивную доску, выберите инструмент iframe и вставьте ссылку.');
+    } else {
+      showCopyHint('Не удалось скопировать автоматически — скопируйте ссылку из адресной строки.');
+    }
+  });
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
