@@ -16,15 +16,24 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
-.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
-nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
-nav button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
-nav button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
-nav button:hover{background:rgba(245,245,245,.7)}
-nav button.seen b{background:#FBE0D3;border-color:var(--or2)}
-nav button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
-nav button.on b{background:var(--or);border-color:var(--or);color:#fff;animation:pop .5s}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 14px var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.nav-toggle span{color:var(--or);font:700 16px var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff;animation:pop .5s}
 .main{min-width:0}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
@@ -88,7 +97,6 @@ th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:left;white-s
 th{position:sticky;top:0;background:#E9E4F8;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
 .tr th{background:#FBE0D3;color:var(--oi)}
 tr.hl{background:#FFE9A8;animation:glow 1.2s}tr.new{animation:rowin .5s}
-.conf{position:absolute;top:0;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.7s ease-in forwards;z-index:5}
 /* элементы сцен */
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 16px}
 .part{padding:14px;border-radius:6px;border:2px solid;background:#fff;cursor:default;transition:.2s}
@@ -107,9 +115,8 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 @keyframes flash{0%{background:var(--or);color:#fff;transform:scale(1.2) rotate(-5deg)}}
 @keyframes bob{50%{transform:translateX(-50%) translateY(5px)}}
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(232,84,22,.28)}}
-@keyframes fall{to{transform:translate(var(--dx),460px) rotate(720deg);opacity:0}}
 @keyframes rowin{from{background:#FFD3BC;transform:translateX(-14px);opacity:0}}
-@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}nav button span{display:none}nav button{padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow-x:auto;padding-bottom:4px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex-direction:row;min-width:0;overflow-x:auto}.nav-list>button span{display:none}#nav .nav-list>button{padding:4px}.card{min-height:calc(100svh - 230px)}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.dash{gap:6px}.tile{padding:6px 4px}th,td{padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -136,7 +143,7 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 .fr.er{background:var(--bad);border-color:var(--bad);color:#fff}
 .fr.more{border-style:dashed;color:var(--mut);justify-content:center}
 .tree{display:grid;align-content:center;min-height:230px;padding:8px;background:#fff;border:2px solid var(--or);border-radius:10px}
-.tree svg{width:100%;height:auto;max-height:440px;margin:auto;display:block}
+.tree svg{width:auto;height:auto;max-width:100%;max-height:min(440px,55vh);margin:auto;display:block}
 .ln{stroke:var(--mut);stroke-width:2;opacity:0;transition:opacity .3s}.ln.on{opacity:.7}
 .nd{opacity:0;transition:opacity .3s}.nd.s1,.nd.s2,.nd.s3,.nd.s4{opacity:1}
 .nd circle{fill:#fff;stroke:var(--mut);stroke-width:3;transition:.3s}
@@ -158,7 +165,10 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 </head>
 <body>
 <div class="tm" id="tm">
-<nav id="nav" aria-label="Сцены"></nav>
+<nav id="nav" aria-label="Содержание">
+<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button>
+<div class="nav-list" id="nav-list"></div>
+</nav>
 <div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
 <script>
@@ -195,13 +205,13 @@ function layout(N){let leaf=0,maxd=0;const X=[];const go=id=>{const x=N[id];maxd
 /* Визуализатор: счётчики, стек, дерево, вердикт */
 function R(host,o){
  o=Object.assign({fn:'fact',ui:'',memo:false,limit:1000,speed:500,view:'both',vals:0,verdict:0,code:1},o);
- let fk=o.fn,F=FN[fk],n=o.n??F.def,memo=o.memo,lim=o.limit,sp=o.speed,S,idx,st,calls,maxd,ns,tm=null,lt=null,prev=[],tot,drawn=false,boomed=0;
+ let fk=o.fn,F=FN[fk],n=o.n??F.def,memo=o.memo,lim=o.limit,sp=o.speed,S,idx,st,calls,maxd,ns,tm=null,lt=null,prev=[],tot,drawn=false;
  const root=E('div','rec');host.appendChild(root);
  root.innerHTML=`<div class="rc"></div><div class="dash rd"></div><div class="gauge"><i></i><span></span></div><div class="rv${o.view=='both'?'':' one'}"><div class="stk"></div><div class="tree"></div></div><div class="hm"></div><div class="msg"></div><div class="vd"></div><pre class="codeb"></pre>`;
  const q=s=>$(s,root);
  if(o.view=='stack')q('.tree').style.display='none';
  if(o.view=='tree')q('.stk').style.display='none';
- const halt=()=>{clearInterval(tm);tm=null;const b=q('[data-a=p]');if(b)b.textContent='▶ Ход'};
+ const halt=()=>{clearInterval(tm);tm=null;const b=q('[data-a=p]');if(b)b.textContent='▶ Запуск'};
  STOPS.push(()=>{halt();clearTimeout(lt)});
  const nmax=()=>o.nmax&&o.nmax<F.max?o.nmax:F.max;
  function controls(){let h='';const u=o.ui;
@@ -209,16 +219,15 @@ function R(host,o){
   if(u.includes('n'))h+=`<label>n = <b id="nv">${n}</b><input type="range" data-a="n" min="${F.min}" max="${nmax()}" value="${n}" aria-label="n"></label>`;
   if(u.includes('m'))h+=`<label><input type="checkbox" data-a="memo" ${memo?'checked':''}> мемоизация</label>`;
   if(u.includes('l'))h+=`<label>лимит стека = <b id="lv">${lim}</b><input type="range" data-a="lim" min="3" max="40" value="${lim}" aria-label="лимит"></label>`;
-  h+=`<span><button class="btn p" data-a="s">Шаг</button><button class="btn" data-a="p">▶ Ход</button><button class="btn" data-a="e">⏭ До конца</button><button class="btn" data-a="r">↺ Сначала</button></span>`;
+  h+=`<span><button class="btn p" data-a="s">Шаг</button><button class="btn" data-a="p">▶ Запуск</button><button class="btn" data-a="e">⏭ В конец</button><button class="btn" data-a="r">↺ Сначала</button></span>`;
   q('.rc').innerHTML=h}
- function boom(){const c=['#E85416','#F68352','#1E8E7E','#6A4FD1','#C98A00'];for(let i=0;i<36;i++){const s=E('i','conf');s.style.cssText=`left:${10+Math.random()*80}%;background:${c[i%5]};--dx:${(Math.random()-.5)*160}px;animation-delay:${Math.random()*.3}s`;root.appendChild(s);setTimeout(()=>s.remove(),2200)}}
  function treeBuild(){const T=q('.tree');drawn=false;if(o.view=='stack')return;const N=S.nodes;
   if(N.length>120){T.innerHTML='<p style="text-align:center;margin:auto;padding:12px;font-weight:700">Дерево слишком большое, чтобы его нарисовать. Смотрите на счётчики и стек.</p>';return}
   const L=layout(N),W=Math.max(L.leaf,1)*42+16,H=L.maxd*54+24;
   N.forEach(x=>{x.cx=L.X[x.id]*42+29;x.cy=(x.d-1)*54+24});
   let ln='',nd='';N.forEach(x=>{if(x.par!=null)ln+=`<line class="ln" id="l${x.id}" x1="${N[x.par].cx}" y1="${N[x.par].cy}" x2="${x.cx}" y2="${x.cy}"/>`;
    nd+=`<g class="nd" id="n${x.id}" data-n="${x.n}"><circle cx="${x.cx}" cy="${x.cy}" r="17"/><text x="${x.cx}" y="${x.cy+5}">${x.n}</text><text class="val" x="${x.cx}" y="${x.cy+33}" id="v${x.id}"></text></g>`});
-  T.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W*1.7)}px" role="img" aria-label="Дерево вызовов">${ln}${nd}</svg>`;drawn=true}
+  T.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Дерево вызовов">${ln}${nd}</svg>`;drawn=true}
  function vd(){
   if(S.err=='stack'){
    if(F.broken)return['bad','Выхода из рекурсии нет','Аргумент никогда не дойдёт до базового случая (или базы нет вовсе). Ни лимит, ни мемоизация, ни цикл не помогут: нужно исправить само условие.'];
@@ -238,16 +247,17 @@ function R(host,o){
   const g=q('.gauge');g.className='gauge'+(st.length>lim?' over':'');q('.gauge i').style.width=Math.min(100,st.length/lim*100)+'%';q('.gauge span').textContent='стек: '+st.length+' из '+lim;
   if(o.view!='tree'){const sh=st.slice(-12),hid=st.length-sh.length;q('.stk').innerHTML=(hid?`<div class="fr more">… ещё ${hid} ниже</div>`:'')+sh.map((id,i)=>`<div class="fr${i==sh.length-1?' top':''}${ns[id]==4?' er':''}"><span>F(${S.nodes[id].n})</span><span>${ns[id]==4?'💥':'n='+S.nodes[id].n}</span></div>`).join('')}
   if(drawn)S.nodes.forEach(x=>{const g=$('#n'+x.id,root),l=$('#l'+x.id,root),vt=$('#v'+x.id,root);g.setAttribute('class','nd'+(ns[x.id]?' s'+ns[x.id]:''));if(l)l.setAttribute('class','ln'+(ns[x.id]?' on':''));vt.textContent=o.vals&&(ns[x.id]==2||ns[x.id]==3)&&S.nodes.length<=45?x.v:''});
+  q('.hm').textContent=idx===0?'Нажмите «Шаг», чтобы увидеть первый вызов.':'';
   const end=idx>=S.ev.length;let msg='';
   if(end){if(S.err=='stack')msg=`<span class="bad">💥 RecursionError: стек ${st.length} глубже лимита ${lim}</span>`;
    else if(S.err=='cap'){if(tot==null)tot=count(F,n,memo);msg=`<span class="bad">⏳ Дальше считать слишком долго. Всего вызовов было бы: ${fmt(tot)}</span>`}
-   else{msg=`<span class="ok">🎉 F(${n}) = ${S.nodes[0].v} · вызовов: ${calls} · макс. глубина: ${maxd}</span>`;if(!boomed){boomed=1;boom()}}
+   else{msg=`<span class="ok">Готово: F(${n}) = ${S.nodes[0].v} · вызовов: ${calls} · макс. глубина: ${maxd}</span>`}
    if(o.loop&&!lt)lt=setTimeout(()=>{lt=null;build();run()},2400)}
   q('.msg').innerHTML=msg;
   if(end&&o.verdict){const[c,t,x]=vd();q('.vd').innerHTML=`<div class="v ${c}"><h3>${{ok:'✅',warn:'🛠',bad:'⛔'}[c]} ${t}</h3>${x}</div>`}else q('.vd').innerHTML=''}
  function codeBuild(){if(!o.code){q('.codeb').style.display='none';return}const l=o.ui.includes('l');
   q('.codeb').innerHTML=(memo?'<span class="m">from functools import lru_cache</span>':'')+(l?`<span class="m">import sys</span><span class="m">sys.setrecursionlimit(${lim})</span>`:'')+(memo||l?'<span> </span>':'')+(memo?'<span class="m">@lru_cache(None)</span>':'')+F.code.map(([t,r])=>`<span class="${r}">${t}</span>`).join('')+`<span>print(F(${n}))</span>`}
- function build(){halt();clearTimeout(lt);lt=null;S=sim(F,n,memo,lim);idx=0;st=[];calls=0;maxd=0;ns=[];tot=null;boomed=0;prev=[];treeBuild();codeBuild();draw()}
+ function build(){halt();clearTimeout(lt);lt=null;S=sim(F,n,memo,lim);idx=0;st=[];calls=0;maxd=0;ns=[];tot=null;prev=[];treeBuild();codeBuild();draw()}
  function step(){if(idx>=S.ev.length){halt();return}apply(S.ev[idx++]);if(idx>=S.ev.length)halt();draw()}
  function run(){if(idx>=S.ev.length)build();halt();tm=setInterval(step,sp);const b=q('[data-a=p]');if(b)b.textContent='⏸ Пауза'}
  root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
@@ -260,8 +270,8 @@ function R(host,o){
   else if(a=='memo'){memo=e.target.checked;build()}
   else if(a=='fn'){fk=e.target.value;F=FN[fk];n=F.def;controls();build()}};
  q('.tree').onmouseover=e=>{const g=e.target.closest('.nd');if(!g)return;const k=g.dataset.n,c=S.nodes.filter(x=>x.n==k).length;root.querySelectorAll('.nd').forEach(x=>x.classList.toggle('same',x.dataset.n==k));q('.hm').innerHTML=`F(${k}) вызывается в этом дереве <b>${c} ${pl(c)}</b>`};
- q('.tree').onmouseleave=()=>{root.querySelectorAll('.nd.same').forEach(x=>x.classList.remove('same'));q('.hm').innerHTML=''};
- controls();build();if(o.autostart)run();return{}}
+ q('.tree').onmouseleave=()=>{root.querySelectorAll('.nd.same').forEach(x=>x.classList.remove('same'));q('.hm').textContent=idx===0?'Нажмите «Шаг», чтобы увидеть первый вызов.':''};
+ controls();build();return{}}
 
 /* Цикл вместо рекурсии */
 function Lp(host){let k='fib',n=6,s=0;const root=E('div','rec');host.appendChild(root);
@@ -281,37 +291,37 @@ const LIMTIP='<div class="tip">Лимит здесь условный (от 3 д
 const S=[
 {t:'Что такое рекурсия',h:`<p class="lead">🪆 Рекурсия — это когда функция решает задачу, вызывая саму себя для задачи поменьше. Как матрёшка: открыли — внутри такая же, только меньше.</p><div id="m"></div>
 <div class="trio"><div class="part h"><span>🔁</span><h3>Вызов себя</h3><p>F(n) обращается к F(n−1)</p></div><div class="part t"><span>🛑</span><h3>База</h3><p>когда остановиться</p></div><div class="part p"><span>👣</span><h3>Шаг</h3><p>задача становится меньше</p></div></div>`,
-i(d){R($('#m',d),{fn:'fact',n:4,autostart:1,loop:1,speed:650,code:0})}},
+i(d){R($('#m',d),{fn:'fact',n:4,speed:650,code:0})}},
 {t:'База и шаг',h:`<p class="lead">В любой рекурсии две части: <span class="pill t">база</span> — случай, где ответ известен сразу, и <span class="pill h">шаг</span> — сведение к задаче поменьше.</p><div id="m"></div>
 <div class="tip">Без базы функция вызывала бы себя бесконечно. Что тогда будет, смотрите в сцене 11.</div>`,i(d){R($('#m',d),{fn:'fact',n:4,ui:'n',view:'tree',nmax:8})}},
-{t:'Стек вызовов',h:`<p class="lead">Пока вызов ждёт ответа, он лежит в <b>стеке</b>: новый вызов кладётся сверху, <code>return</code> снимает верхний. Слева — стек, жмите «Шаг».</p><div id="m"></div>
+{t:'Стек вызовов',h:`<p class="lead"><b>Стек</b> — это стопка вызовов, которые ждут ответа. Новый вызов кладётся сверху, а первым завершается последний добавленный: <code>return</code> снимает его со стека. Визуализация стека — ниже: нажимайте «Шаг» и следите, как каждый новый вызов добавляется в стопку.</p><div id="m"></div>
 <div class="tip">«В стеке сейчас» — это и есть «одновременно»: сколько вызовов ждут ответа в этот момент.</div>`,i(d){R($('#m',d),{fn:'fact',n:5,ui:'n',view:'stack',nmax:10})}},
-{t:'Вниз и вверх',h:`<p class="lead">Сначала спускаемся вниз до базы, значений ещё нет. Потом поднимаемся: каждый вызов получает ответ снизу и считает свой.</p><div id="m"></div>`,i(d){R($('#m',d),{fn:'fact',n:4,ui:'n',vals:1,nmax:7})}},
-{t:'Три счётчика',h:`<p class="lead">На ЕГЭ путают три разные величины. Запустите и следите за плитками.</p>
+{t:'Порядок вызовов',h:`<p class="lead">Разберём вычисление F(4): сначала функция вызывает себя со всё меньшими n, пока не дойдёт до базы. Затем ответы возвращаются снизу вверх, и каждый вызов считает свой результат.</p><div id="m"></div>`,i(d){R($('#m',d),{fn:'fact',n:4,ui:'n',vals:1,nmax:7})}},
+{t:'Три счётчика',h:`<p class="lead">Если программа не выводит ответ, причин может быть несколько. Разберёмся в них с помощью счётчиков.</p>
 <div class="trio"><div class="part p"><h3>Вызовов всего</h3><p>все узлы дерева, только растёт</p></div><div class="part h"><h3>В стеке сейчас</h3><p>«одновременно»: путь от корня до текущего вызова</p></div><div class="part t"><h3>Макс. глубина</h3><p>самый высокий пик стека за всё время</p></div></div><div id="m"></div>`,i(d){R($('#m',d),{fn:'fib',n:5,ui:'n',nmax:7})}},
-{t:'Дерево растёт',h:`<p class="lead">Если вызов порождает один новый вызов, дерево — цепочка. Если два, оно ветвится и растёт лавиной. Подвигайте n.</p><div id="m"></div>
+{t:'Дерево рекурсии',h:`<p class="lead">Каждый кружок — отдельный вызов функции, линии показывают, какие новые вызовы он запускает. Один новый вызов образует цепочку, несколько — ветви. Подвигайте n.</p><div id="m"></div>
 <p><b>Сколько всего вызовов:</b> <span class="pill t">факториал (цепочка)</span> <span class="pill h">Фибоначчи (дерево)</span></p><div id="c"></div>`,
 i(d){R($('#m',d),{fn:'fib',n:4,ui:'n',view:'tree',nmax:7,code:0});const mx=count(FN.fib,10,0);let h='';for(let k=1;k<=10;k++){const b=count(FN.fib,k,0);h+=`<div class="brow"><span class="bn">n=${k}</span><i style="width:${Math.max(1,k/mx*100)}%;background:var(--tape)"></i><span>${k}</span></div><div class="brow"><span class="bn"></span><i style="width:${b/mx*100}%;background:var(--or)"></i><span>${b}</span></div>`}$('#c',d).innerHTML=h}},
-{t:'Повторы в дереве',h:`<p class="lead">Наведите курсор на кружок: подсветятся все вызовы с тем же аргументом. Это одна и та же работа, которую делают снова и снова.</p><div id="m"></div>`,i(d){R($('#m',d),{fn:'fib',n:6,ui:'n',view:'tree',nmax:8,code:0,autostart:1,speed:150})}},
-{t:'Переполнение стека',h:`<p class="lead">Стек переполняется, когда <b>одновременно</b> ждущих вызовов больше лимита. Сколько вызовов было всего — неважно. Сравните два случая.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
+{t:'Повторные вызовы',h:`<p class="lead">Наведите курсор на кружок: подсветятся все вызовы с тем же аргументом. Это повторные вычисления одного и того же F(n): без мемоизации программа выполняет их заново.</p><div id="m"></div>`,i(d){R($('#m',d),{fn:'fib',n:6,ui:'n',view:'tree',nmax:8,code:0,speed:150})}},
+{t:'Переполнение стека',h:`<p class="lead"><b>Лимит стека</b> — сколько вызовов могут одновременно ждать ответа. Если незавершённых вызовов становится больше лимита, Python останавливает программу с ошибкой. Общее число вызовов само по себе к этой ошибке не приводит. Сравните два случая.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
 i(d){pickR(d,{'Длинная цепочка':{fn:'fact',n:12,limit:8},'Много вызовов':{fn:'fib',n:9,limit:12}},a=>R($('#m',d),Object.assign({ui:'nl',nmax:12},a)))}},
 {t:'Мемоизация',h:`<p class="lead"><b>Мемоизация</b> — запоминать ответы. Вызов с уже виденным аргументом берёт готовое значение (<span class="pill s">золотой</span> кружок) и дальше не раскрывается. Включите галочку и сравните.</p><div id="m"></div>
 <div class="tip">В Python это одна строка перед функцией: <code>@lru_cache(None)</code></div>`,i(d){R($('#m',d),{fn:'fib',n:6,ui:'nm',nmax:8,speed:300,vals:1})}},
 {t:'Лимит рекурсии',h:`<p class="lead"><code>sys.setrecursionlimit(N)</code> поднимает потолок стека. Двигайте ползунок: когда лимит достаточен, ошибка пропадает.</p><div id="m"></div>${LIMTIP}
 <div class="tip">Лимит — предохранитель, а не лекарство. Слишком большой лимит съест память и может аварийно завершить программу.</div>`,i(d){R($('#m',d),{fn:'fact',n:12,limit:8,ui:'l',verdict:1})}},
-{t:'Когда ничего не поможет',h:`<p class="lead">Бывает, что ни лимит, ни кэш не спасают. Попробуйте «починить» каждый случай.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
+{t:'Когда ничего не поможет',h:`<p class="lead">Выберите случай и посмотрите, как выполняется функция: нажимайте «Шаг» или «Запуск». Попробуйте изменить лимит стека и включить мемоизацию. Помогут ли они? Нажмите «В конец», чтобы увидеть объяснение.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
 i(d){pickR(d,{'Нет базы':{fn:'nobase',n:3,limit:15},'Уходит от базы':{fn:'away',n:3,limit:15},'Мемо не лечит глубину':{fn:'fib',n:30,memo:true,limit:12}},a=>R($('#m',d),Object.assign({ui:'ml',verdict:1,speed:250},a)))}},
 {t:'Рекурсия → цикл',h:`<p class="lead">Если глубина огромная, а лимит не вариант, считаем «снизу вверх» циклом. Он держит одно значение или пару, а стек не растёт вообще.</p><div id="m"></div>`,i(d){Lp($('#m',d))}},
-{t:'Диагноз',h:`<p class="lead">Выберите «пациента», сами назовите диагноз, а потом дойдите до конца и сверьтесь с вердиктом. Лечить можно галочкой и ползунком.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
+{t:'Починка багов',h:`<p class="lead">Выберите баг. Проверьте, помогут ли мемоизация или новый лимит стека. Иногда ошибку можно исправить, только изменив условие функции в коде. Нажмите «В конец», чтобы увидеть объяснение.</p><div class="chips" id="b"></div><div id="m"></div>${LIMTIP}`,
 i(d){pickR(d,{'Программа «зависла»':{fn:'fib',n:22,limit:40,ui:'m'},'RecursionError на простой функции':{fn:'fact',n:15,limit:10,ui:'l'},'RecursionError всегда':{fn:'nobase',n:3,limit:15,ui:'ml'},'Кэш есть, а ошибка осталась':{fn:'fib',n:25,memo:true,limit:12,ui:'ml'}},a=>R($('#m',d),Object.assign({verdict:1,speed:200},a)))}},
-{t:'Предскажи',h:`<p class="lead">Посчитайте на бумаге и впишите ответы, а потом посмотрите, как это сделает машина.</p><div id="m"></div>`,
+{t:'Тренировка',h:`<p class="lead">Посмотрите на код и попробуйте посчитать вызовы и максимальную глубину стека. Впишите ответы и нажмите «Проверить» — увидите правильные числа. Затем пройдите решение кнопкой «Шаг». Если не знаете ответ, впишите предположение.</p><div id="m"></div>`,
 i(d){const C=[['up',2],['up',0],['fib',5],['trib',4],['fact',6],['fib',6]];let k=-1;const box=$('#m',d);
  const nx=()=>{killAll();let j;do j=Math.floor(Math.random()*C.length);while(j==k);k=j;const[fk,n]=C[k],F=FN[fk],A=sim(F,n,false,1e9),calls=A.nodes.length,dep=Math.max(...A.nodes.map(x=>x.d));
   box.innerHTML=`<pre class="codeb">${F.code.map(([t,r])=>`<span class="${r}">${t}</span>`).join('')}<span>print(F(${n}))</span></pre><p>Сколько всего вызовов (считая первый)? <input id="a1" type="number" style="width:90px"> Макс. глубина (первый вызов — 1)? <input id="a2" type="number" style="width:90px"></p><p><button class="btn p" id="ck">Проверить</button><button class="btn" id="nx">Другой пример</button></p><div class="msg" id="rs"></div><div id="w"></div>`;
-  $('#ck',box).onclick=()=>{const a=+$('#a1',box).value,b=+$('#a2',box).value;$('#rs',box).innerHTML=`<span class="${a==calls&&b==dep?'ok':'bad'}">${a==calls?'✔':'✘'} вызовов: ${calls} · ${b==dep?'✔':'✘'} глубина: ${dep}</span>`;killAll();$('#w',box).innerHTML='';R($('#w',box),{fn:fk,n,code:0,vals:1,autostart:1,speed:200})};
+  $('#ck',box).onclick=()=>{const a=+$('#a1',box).value,b=+$('#a2',box).value;$('#rs',box).innerHTML=`<span class="${a==calls&&b==dep?'ok':'bad'}">${a==calls?'✔':'✘'} вызовов: ${calls} · ${b==dep?'✔':'✘'} глубина: ${dep}</span>`;killAll();$('#w',box).innerHTML='';R($('#w',box),{fn:fk,n,code:0,vals:1,speed:200})};
   $('#nx',box).onclick=nx};nx()}},
-{t:'Песочница',h:`<p class="lead">Всё в одном месте: выбирайте функцию, n, кэш и лимит и смотрите на вердикт.</p><div id="m"></div>${LIMTIP}`,i(d){R($('#m',d),{fn:'fib',n:6,ui:'pnml',limit:20,verdict:1,speed:300,nmax:30})}},
-{t:'Шпаргалка',h:`<p class="lead">Три вопроса, которые решают всё.</p>
+{t:'Песочница',h:`<p class="lead">Выберите функцию и число n. Нажимайте «Шаг», чтобы смотреть вызовы по одному, или «Запуск» — чтобы проиграть их автоматически. Попробуйте включить мемоизацию или изменить лимит стека; кнопка «В конец» сразу покажет результат и объяснение.</p><div id="m"></div>${LIMTIP}`,i(d){R($('#m',d),{fn:'fib',n:6,ui:'pnml',limit:20,verdict:1,speed:300,nmax:30})}},
+{t:'Шпаргалка',h:`<p class="lead">Вопросы для быстрой отладки.</p>
 <div class="trio"><div class="part h"><h3>1. Есть ли выход?</h3><p>База есть, и аргумент к ней приближается? Если нет, чинить логику.</p></div><div class="part p"><h3>2. Есть ли повторы?</h3><p>Одни и те же аргументы, а вызовов лавина → мемоизация.</p></div><div class="part t"><h3>3. Длинная ли цепочка?</h3><p>Глубина больше лимита → поднять лимит или цикл.</p></div></div>
 <div class="tw w"><table><tr><th>Симптом<th>Причина<th>Лекарство</tr>
 <tr><td>Считается вечность, ошибки нет<td>Лавина повторов, глубина мала<td>@lru_cache</tr>
@@ -324,18 +334,19 @@ i(d){const C=[['up',2],['up',0],['fib',5],['trib',4],['fact',6],['fib',6]];let k
 <details><summary>Мемоизация</summary>Запоминание результатов: повторный вызов с тем же аргументом берёт готовый ответ.</details>
 <details><summary>Базовый случай</summary>Ситуация, где ответ известен без дальнейших вызовов.</details>`,i(){}}
 ];
-const nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
-S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);nav.appendChild(b)});
+const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
+const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const collapsed=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',collapsed);navToggle.setAttribute('aria-expanded',String(!collapsed));navToggle.setAttribute('aria-label',collapsed?'Развернуть содержание':'Свернуть содержание');$('span[aria-hidden="true"]',navToggle).textContent=collapsed?'▸':'◂'};
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
 function go(k){
  k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
- [...nav.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});
+ [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?`<button class="btn fs" id="fs" title="На весь экран">⛶</button>`:''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
  card.replaceWith(n);card=n;
  $('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
  const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
- s.i(n);n.scrollIntoView({block:'nearest'});$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ s.i(n);$('#nav-list .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=cur;if(e.key=='ArrowRight')go(k+1);if(e.key=='ArrowLeft')go(k-1)});
 let h0=0;try{h0=+location.hash.slice(2)||1}catch(e){h0=1}go(Math.max(0,h0-1));
 </script>
