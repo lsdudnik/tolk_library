@@ -133,6 +133,7 @@
     .bit-power { color:var(--soft); font-size:13px; }
     .bit-digit { font-size:clamp(30px,4vw,46px); font-weight:700; line-height:1.1; }
     .bit-weight { color:var(--mut); font-size:13px; }
+    .bit-weight sup { font-size:.72em; line-height:0; }
     .bit.on { border-color:var(--ink); background:var(--ink); color:var(--card); }
     .bit.on .bit-power,.bit.on .bit-weight { color:var(--acc2); }
     .sum {
@@ -177,9 +178,8 @@
     }
     .tools input[aria-invalid="true"] { border-color:#B42318; background:#FEF3F2; }
     @media(max-width:900px) {
-      .bits-scroll { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:rgba(48,50,54,.35) transparent; }
-      .bits { width:max-content; min-width:100%; grid-template-columns:repeat(11,minmax(64px,1fr)); padding-bottom:8px; scroll-snap-type:x proximity; }
-      .bit { min-height:92px; scroll-snap-align:start; }
+      .bits { grid-template-columns:repeat(11,minmax(0,1fr)); gap:clamp(4px,1vw,10px); }
+      .bit { min-height:92px; }
       .mobile-hint { display:block; }
       .desktop-hint { display:none; }
     }
@@ -189,10 +189,10 @@
       .tool-lede { margin:10px 0 0; }
       .result-card { min-height:112px; justify-content:space-between; gap:10px; padding:16px; text-align:left; }
       .result-value { font-size:clamp(48px,15vw,68px); }
-      .bits { grid-template-columns:repeat(11,minmax(64px,1fr)); gap:8px; }
-      .bit { min-height:82px; padding:8px 4px; gap:4px; }
-      .bit-power,.bit-weight { font-size:12px; }
-      .bit-digit { font-size:30px; }
+      .bits { grid-template-columns:repeat(11,minmax(0,1fr)); gap:clamp(3px,.9vw,6px); }
+      .bit { min-height:clamp(70px,18vw,82px); padding:6px 2px; gap:3px; }
+      .bit-power,.bit-weight { font-size:clamp(10px,2.6vw,12px); }
+      .bit-digit { font-size:clamp(18px,6vw,30px); }
       .section-heading { display:block; }
       .section-heading p { margin-top:4px; }
       .sum { padding:12px; font-size:14px; }
@@ -202,8 +202,9 @@
       .number-entry label { white-space:normal; }
     }
     @media(max-width:360px) {
-      .bit { min-height:76px; }
-      .bit-weight { font-size:11px; }
+      .bit { min-height:68px; padding:4px 2px; gap:2px; }
+      .bit-power,.bit-weight { font-size:10px; }
+      .bit-digit { font-size:18px; }
     }
     @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
   </style>
@@ -227,7 +228,7 @@
       <div class="section-heading">
         <h2 id="bits-title">Двоичные разряды</h2>
         <p class="desktop-hint">Нажатие на карточку переключает соответствующий разряд.</p>
-        <p class="mobile-hint">Для просмотра всей ленты доступна горизонтальная прокрутка.</p>
+        <p class="mobile-hint">Нажимайте на карточки, чтобы включать и выключать разряды.</p>
       </div>
       <div class="bits-scroll" aria-label="Лента двоичных разрядов">
         <div class="bits" id="bits"></div>
