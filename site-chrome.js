@@ -21,9 +21,24 @@
   const header = document.createElement('header');
   header.id = 'site-header';
   header.className = 'site-header';
-  const isInformaticsPage = location.pathname.includes('/shelves/informatics/');
-  const backHref = isInformaticsPage ? 'index.html' : '../../index.html';
-  const backLabel = isInformaticsPage ? 'Все материалы' : 'Назад';
+  const path = location.pathname;
+  const isInformaticsPage = path.includes('/shelves/informatics/');
+  const isSpanishPage = path.includes('/shelves/spanish/');
+  const isExamPage = path.includes('/shelves/exams/');
+  const backHref = isInformaticsPage
+    ? 'index.html'
+    : isSpanishPage
+      ? '../../index.html#spanish'
+      : isExamPage
+        ? '../../index.html#scores'
+        : '../../index.html';
+  const backLabel = isInformaticsPage
+    ? 'Все материалы'
+    : isSpanishPage
+      ? 'К испанскому'
+      : isExamPage
+        ? 'К шкалам'
+        : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
