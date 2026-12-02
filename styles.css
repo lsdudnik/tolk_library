@@ -6,7 +6,7 @@
   --line: rgba(77, 79, 84, .055);
   --orange-ink: #A14214;
   --book-review-color: #C54413;
-  --book-quest-color: #BD4A1C;
+  --book-quest-color: #F68352;
   --muted: #6F7378;
   --orange: #E85416;
   --orange-mid: #F06B33;
@@ -110,6 +110,21 @@ h1 span { color: var(--orange); }
   background: linear-gradient(180deg, rgba(216,214,201,.2), rgba(216,214,201,.06));
   box-shadow: 0 12px 18px -17px rgba(48,50,54,.75), 0 5px 0 -2px #ded8c9;
 }
+.shelf-more { display: flex; justify-content: center; padding: 18px 0 4px; }
+.shelf-more a, .catalog-back {
+  display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px;
+  padding: 10px 18px; border: 1px solid var(--ink-soft); border-radius: 999px;
+  color: var(--ink); font: 700 14px var(--mono); text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.shelf-more a:hover, .shelf-more a:focus-visible, .catalog-back:hover, .catalog-back:focus-visible {
+  border-color: var(--orange-ink); background: var(--orange-ink); color: #fff;
+}
+.catalog-intro { padding: 34px 0 38px; }
+.catalog-intro h1 { margin: 12px 0 10px; font-size: var(--heading-page); }
+.catalog-intro p:last-child { max-width: 620px; margin-bottom: 0; color: var(--ink-soft); }
+.catalog-group { margin: 0 0 34px; }
+.catalog-group h2 { margin: 0 0 14px; font: 500 var(--heading-subsection)/1.25 var(--heading); letter-spacing: -.03em; }
 .book {
   position: relative;
   isolation: isolate;
@@ -145,7 +160,7 @@ h1 span { color: var(--orange); }
 .book-tool { --book-bg: #D8D6C9; --book-fg: #303236; }
 .book-trainer { --book-bg: #303236; --book-fg: #F5F5F5; }
 .book-reference { --book-bg: #6F7378; --book-fg: #fff; }
-.book-quest { --book-bg: var(--book-quest-color); --book-fg: #fff; }
+.book-quest { --book-bg: var(--book-quest-color); --book-fg: #303236; }
 .future-note { display: flex; align-items: center; gap: 12px; min-height: 90px; padding: 12px 16px; color: var(--muted); font-size: 14px; }
 .future-note b { color: var(--ink-soft); font-weight: 500; }
 .future-plus { color: var(--orange); font-size: 25px; }
@@ -247,7 +262,7 @@ h1 span { color: var(--orange); }
 .format-book--tool { --book-spine: #D8D6C9; --book-title-color: #303236; }
 .format-book--trainer { --book-spine: #303236; }
 .format-book--reference { --book-spine: #6F7378; }
-.format-book--quest { --book-spine: var(--book-quest-color); }
+.format-book--quest { --book-spine: var(--book-quest-color); --book-title-color: #303236; }
 .format-description { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; color: var(--muted); font: var(--text-small) var(--mono); }
 .footer-right { display: flex; align-items: center; gap: 28px; }
