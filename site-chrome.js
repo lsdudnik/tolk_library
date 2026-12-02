@@ -57,7 +57,8 @@
         <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
         <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
       </nav>
-    </div>`;
+    </div>
+    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Напишите в канал <span aria-hidden="true">↗</span></a></p>`;
 
   body.classList.add('has-site-chrome');
   body.style.padding = '0';

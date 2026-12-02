@@ -84,6 +84,7 @@ body.has-site-chrome {
 
 #site-footer.site-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -94,6 +95,10 @@ body.has-site-chrome {
   color: var(--chrome-muted);
   font: 14px var(--chrome-mono);
 }
+
+#site-footer .site-footer-feedback { flex: 1 0 100%; margin: 0; }
+#site-footer .site-footer-feedback a { color: var(--chrome-orange-ink); text-underline-offset: 3px; }
+#site-footer .site-footer-feedback a span { color: var(--chrome-orange); }
 
 #site-footer span { margin-right: 0; }
 #site-footer .site-footer-right,

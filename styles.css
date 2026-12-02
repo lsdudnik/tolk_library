@@ -332,7 +332,11 @@ h1 span { color: var(--orange); }
 .format-book--reference { --book-spine: #6F7378; }
 .format-book--quest { --book-spine: var(--book-quest-color); --book-title-color: #303236; }
 .format-description { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
-.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; color: var(--muted); font: var(--text-small) var(--mono); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; color: var(--muted); font: var(--text-small) var(--mono); }
+.footer-feedback { flex: 1 0 100%; margin: 0; }
+.footer-feedback a { color: var(--orange-ink); text-underline-offset: 3px; }
+.footer-feedback a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 4px; }
+.footer-feedback a span { color: var(--orange); }
 .footer-right { display: flex; align-items: center; gap: 28px; }
 .footer-links { display: flex; align-items: center; gap: 20px; }
 .footer-links a { color: inherit; text-decoration: none; }
