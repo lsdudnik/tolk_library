@@ -1,4 +1,23 @@
 (() => {
+  const library = window.TOLK_INFORMATICS_LIBRARY || {};
+  document.querySelectorAll("[data-library-key]").forEach((item) => {
+    const entry = library[item.dataset.libraryKey];
+    if (!entry) return;
+
+    const title = item.querySelector(".book-title");
+    title.replaceChildren();
+    entry.coverLines.forEach((line, index) => {
+      if (index) title.append(document.createElement("br"));
+      title.append(document.createTextNode(line));
+    });
+    item.querySelector(".book-detail p").textContent = entry.description;
+    item.querySelector(".book-cover").setAttribute("aria-label", `Показать описание: ${entry.title}`);
+  });
+
+  document.querySelectorAll("[data-library-count]").forEach((count) => {
+    count.textContent = `${Object.keys(library).length} всего`;
+  });
+
   document.querySelectorAll("[data-exam-shelf]").forEach((wrap) => {
     const shelf = wrap.querySelector(".bookshelf--exam");
     const buttons = Array.from(wrap.querySelectorAll("[data-scroll-direction]"));
