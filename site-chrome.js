@@ -60,7 +60,7 @@
         <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="site-channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
-    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Напишите в канал <span aria-hidden="true">↗</span></a></p>`;
+    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a></p>`;
 
   const copyHint = document.createElement('div');
   copyHint.className = 'site-copy-hint';
