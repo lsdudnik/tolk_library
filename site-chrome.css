@@ -167,6 +167,93 @@ body.has-site-chrome {
   transform: translateX(-50%);
 }
 
+.site-channel-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(82svh, 620px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(48, 50, 54, .16);
+  border-radius: 12px;
+  background: var(--chrome-paper);
+  color: var(--chrome-ink);
+  box-shadow: 0 20px 70px rgba(25, 27, 30, .28);
+}
+
+.site-channel-dialog::backdrop {
+  background: rgba(35, 36, 38, .56);
+  backdrop-filter: blur(3px);
+}
+
+.site-channel-dialog-inner { padding: clamp(20px, 5vw, 30px); }
+
+.site-channel-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-channel-dialog-eyebrow {
+  margin: 0 0 8px;
+  color: var(--chrome-orange-ink);
+  font: 700 13px/1.45 var(--chrome-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.site-channel-dialog-heading h2 {
+  margin: 0;
+  font: 500 clamp(20px, 5vw, 27px)/1.2 var(--chrome-heading);
+  letter-spacing: -.04em;
+}
+
+.site-channel-dialog-close {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #F68352;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--chrome-orange-ink);
+  font: 400 28px/1 sans-serif;
+  cursor: pointer;
+}
+
+.site-channel-dialog-close:hover { background: #FBE0D3; }
+.site-channel-dialog-close:focus-visible,
+.site-channel-options a:focus-visible { outline: 3px solid #F68352; outline-offset: 3px; }
+
+.site-channel-dialog-copy { margin: 18px 0 14px; color: #52555A; }
+
+.site-channel-options { display: grid; gap: 8px; }
+
+.site-channel-options a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid rgba(48, 50, 54, .15);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--chrome-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .18s, transform .18s, background .18s;
+}
+
+.site-channel-options a:hover {
+  transform: translateY(-1px);
+  border-color: #F68352;
+  background: #FBE0D3;
+}
+
+.site-channel-options a span { color: var(--chrome-orange); font: 700 15px var(--chrome-mono); }
+
 @media (min-width: 1440px) {
   #site-header.site-header,
   #site-footer.site-footer { width: min(1440px, calc(100% - 96px)); }

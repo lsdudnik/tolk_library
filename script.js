@@ -163,13 +163,40 @@
     }
   });
 
-  const channelDialog = document.querySelector("#channel-dialog");
-  const channelTrigger = document.querySelector("[data-social-dialog]");
-  if (channelDialog && channelTrigger) {
-    channelTrigger.addEventListener("click", (event) => {
-      if (typeof channelDialog.showModal !== "function") return;
-      event.preventDefault();
-      channelDialog.showModal();
+  const channelTriggers = document.querySelectorAll("[data-social-dialog]");
+  let channelDialog = document.querySelector("#channel-dialog");
+  if (!channelDialog && channelTriggers.length) {
+    channelDialog = document.createElement("dialog");
+    channelDialog.className = "channel-dialog";
+    channelDialog.id = "channel-dialog";
+    channelDialog.setAttribute("aria-labelledby", "channel-dialog-title");
+    channelDialog.innerHTML = `
+      <div class="channel-dialog-inner">
+        <div class="channel-dialog-heading">
+          <div>
+            <p class="eyebrow">Подписывайтесь</p>
+            <h2 id="channel-dialog-title">Канал «ТОЛК»</h2>
+          </div>
+          <button class="channel-dialog-close" type="button" data-dialog-close aria-label="Закрыть окно">×</button>
+        </div>
+        <p class="channel-dialog-copy">Выберите площадку, на которой вам удобно читать канал.</p>
+        <nav class="channel-options" aria-label="Площадки канала ТОЛК">
+          <a href="https://vk.com/tolk_inf" target="_blank" rel="noopener noreferrer">ВКонтакте <span aria-hidden="true">↗</span></a>
+          <a href="https://www.tiktok.com/@tolk_inf" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+          <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
+          <a href="https://dzen.ru/tolk_inf" target="_blank" rel="noopener noreferrer">Дзен <span aria-hidden="true">↗</span></a>
+          <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>`;
+    document.body.append(channelDialog);
+  }
+  if (channelDialog && channelTriggers.length) {
+    channelTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", (event) => {
+        if (typeof channelDialog.showModal !== "function") return;
+        event.preventDefault();
+        channelDialog.showModal();
+      });
     });
     channelDialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => channelDialog.close());
     channelDialog.addEventListener("click", (event) => {

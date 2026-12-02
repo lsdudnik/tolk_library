@@ -56,9 +56,8 @@
     <span class="site-footer-greeting">С теплом к знаниям</span>
     <div class="site-footer-right">
       <span class="site-footer-mark"><span aria-hidden="true">✳</span> ТОЛК <span aria-hidden="true">✳</span></span>
-      <nav class="site-footer-links" aria-label="Социальные сети">
-        <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
-        <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
+      <nav class="site-footer-links" aria-label="Канал ТОЛК">
+        <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="site-channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
     <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Напишите в канал <span aria-hidden="true">↗</span></a></p>`;
@@ -69,12 +68,45 @@
   copyHint.setAttribute('aria-live', 'polite');
   copyHint.hidden = true;
 
+  const channelDialog = document.createElement('dialog');
+  channelDialog.className = 'site-channel-dialog';
+  channelDialog.id = 'site-channel-dialog';
+  channelDialog.setAttribute('aria-labelledby', 'site-channel-dialog-title');
+  channelDialog.innerHTML = `
+    <div class="site-channel-dialog-inner">
+      <div class="site-channel-dialog-heading">
+        <div>
+          <p class="site-channel-dialog-eyebrow">Подписывайтесь</p>
+          <h2 id="site-channel-dialog-title">Канал «ТОЛК»</h2>
+        </div>
+        <button class="site-channel-dialog-close" type="button" data-dialog-close aria-label="Закрыть окно">×</button>
+      </div>
+      <p class="site-channel-dialog-copy">Выберите площадку, на которой вам удобно читать канал.</p>
+      <nav class="site-channel-options" aria-label="Площадки канала ТОЛК">
+        <a href="https://vk.com/tolk_inf" target="_blank" rel="noopener noreferrer">ВКонтакте <span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@tolk_inf" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+        <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
+        <a href="https://dzen.ru/tolk_inf" target="_blank" rel="noopener noreferrer">Дзен <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>`;
+
   body.classList.add('has-site-chrome');
   body.style.padding = '0';
   body.style.margin = '0';
   body.style.maxWidth = 'none';
   body.prepend(header);
-  body.append(page, footer, copyHint);
+  body.append(page, footer, copyHint, channelDialog);
+
+  footer.querySelector('[data-social-dialog]')?.addEventListener('click', (event) => {
+    if (typeof channelDialog.showModal !== 'function') return;
+    event.preventDefault();
+    channelDialog.showModal();
+  });
+  channelDialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => channelDialog.close());
+  channelDialog.addEventListener('click', (event) => {
+    if (event.target === channelDialog) channelDialog.close();
+  });
 
   const copyBtn = header.querySelector('.site-copy-link');
   let copyTimer = null;
