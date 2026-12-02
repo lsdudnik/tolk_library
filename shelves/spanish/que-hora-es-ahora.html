@@ -4,49 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Qué hora es ahora?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1c2541;--red:#d62839;--paper:#ffffff;--line:#d9dde8;--sun:#fff3c4;--sunink:#5a4300;--night:#1c2541;--nightink:#f1f3fb}
+:root{
+  --ink:#303236;
+  --muted:#52555A;
+  --paper:#F5F5F5;
+  --paper-warm:#D8D6C9;
+  --line:rgba(48,50,54,.2);
+  --orange:#E85416;
+  --orange-light:#F68352;
+  --day:#EEE9DB;
+  --night:#3D4043;
+  --night-ink:#F5F5F5;
+  --body:'Zen Maru Gothic',sans-serif;
+  --heading:'Unbounded',var(--body),sans-serif;
+  --mono:'Anonymous Pro',ui-monospace,monospace;
+}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--ink);padding:14px 18px}
-h1{margin:0 0 10px;font-size:clamp(22px,4vw,34px);letter-spacing:.2px}
-.wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center}
-svg{width:min(380px,92vw);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;min-height:100%}
+body{
+  padding:14px clamp(14px,3vw,28px);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
+  font:16px/1.5 var(--body);
+}
+.clock-page{width:min(100%,1080px);margin:0 auto;padding:clamp(24px,4vw,44px) 0}
+.clock-heading{margin:0 0 clamp(22px,4vw,38px);text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--orange-ink,#A14214);font:700 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;color:var(--ink);font:500 clamp(28px,4vw,42px)/1.2 var(--heading);letter-spacing:-.04em}
+.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);
+  gap:clamp(22px,4.5vw,52px);
+  align-items:center;
+  width:100%;
+  margin:0 auto;
+}
+.clock-face{display:grid;min-width:0;place-items:center}
+svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .hand{cursor:grab}
 .hand:active{cursor:grabbing}
-.cards{flex:1 1 320px;max-width:560px;display:grid;gap:12px}
-.card{border-radius:14px;padding:14px 16px 14px;border:2px solid var(--ink)}
-.day{background:var(--sun);color:var(--sunink);border-color:#c99a1a}
-.night{background:var(--night);color:var(--nightink)}
-.top{display:flex;justify-content:space-between;align-items:baseline;font:600 15px system-ui,sans-serif}
-.dig{font:700 22px ui-monospace,Menlo,monospace}
-.es{font-size:clamp(22px,3.6vw,30px);line-height:1.25;margin:6px 0 4px;min-height:2.5em}
-.btn{font:600 14px system-ui,sans-serif;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;background:var(--ink);color:#fff}
-.night .btn{background:#fff;color:var(--ink)}
-.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.hint{font:14px system-ui,sans-serif;opacity:.7;margin-top:8px;text-align:center}
-@media (prefers-color-scheme:dark){:root{--paper:#10162b;--ink:#e8ebf7;--line:#34406b}.night{background:#1c2541;border-color:#8fa0d8}}
+.cards{display:grid;min-width:0;gap:12px;grid-auto-rows:1fr}
+.card{min-width:0;padding:clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
+.day{background:var(--day);color:var(--ink)}
+.night{background:var(--night);color:var(--night-ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:700 clamp(18px,2.4vw,23px)/1 var(--mono)}
+.night .dig{color:var(--orange-light)}
+.es{min-height:5.2em;margin:10px 0 14px;font:500 clamp(22px,2.6vw,29px)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:700 14px var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
+.btn:hover{background:var(--orange-ink,#A14214)}
+.night .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.night .btn:hover{background:var(--paper-warm)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.hand:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
+.hand:focus-visible{filter:drop-shadow(0 0 3px var(--orange))}
+.hint{max-width:600px;margin:clamp(18px,3vw,28px) auto 0;color:var(--muted);font:14px/1.5 var(--body);text-align:center}
+@media(max-width:720px){
+  .clock-page{max-width:540px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  svg{width:min(100%,340px)}
+  .cards{width:100%}
+}
+@media(max-width:480px){
+  body{padding-inline:14px}
+  .clock-page{padding-block:22px}
+  .clock-heading{margin-bottom:20px;text-align:left}
+  .eyebrow{font-size:12px}
+  h1{font-size:clamp(26px,8vw,34px)}
+  .wrap{gap:18px}
+  svg{width:min(100%,300px)}
+  .cards{gap:10px}
+  .card{padding:15px}
+  .top{align-items:flex-start;font-size:12px}
+  .dig{font-size:18px}
+  .es{min-height:5.2em;font-size:clamp(21px,6.8vw,26px)}
+  .hint{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <script src="../../site-chrome.js" defer></script>
 </head>
 <body>
-<h1>¿Qué hora es ahora?</h1>
+<main class="clock-page">
+  <header class="clock-heading">
+    <p class="eyebrow">Español · práctica</p>
+    <h1>¿Qué hora es ahora?</h1>
+  </header>
 <div class="wrap">
+  <div class="clock-face">
   <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Reloj analógico">
     <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="6"/>
     <circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>
     <g id="ticks"></g>
     <g id="nums" font-family="Georgia,serif" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
-    <g id="hh" class="hand" tabindex="0" role="slider" aria-label="Hora">
+    <g id="hh" class="hand" tabindex="0" role="slider" aria-label="Hora" aria-valuemin="1" aria-valuemax="12">
       <line x1="150" y1="150" x2="150" y2="90" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
       <circle cx="150" cy="82" r="15" fill="var(--ink)" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/>
     </g>
-    <g id="mh" class="hand" tabindex="0" role="slider" aria-label="Minutos">
-      <line x1="150" y1="150" x2="150" y2="42" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="150" cy="34" r="15" fill="var(--red)" fill-opacity=".18" stroke="var(--red)" stroke-width="2"/>
+    <g id="mh" class="hand" tabindex="0" role="slider" aria-label="Minutos" aria-valuemin="0" aria-valuemax="55" aria-valuestep="5">
+      <line x1="150" y1="150" x2="150" y2="42" stroke="var(--orange)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="34" r="15" fill="var(--orange)" fill-opacity=".18" stroke="var(--orange)" stroke-width="2"/>
     </g>
     <circle cx="150" cy="150" r="8" fill="var(--ink)"/>
   </svg>
+  </div>
   <div class="cards">
     <div class="card day">
       <div class="top"><span>☀️ De día</span><span class="dig" id="d1"></span></div>
@@ -60,7 +126,8 @@ svg{width:min(380px,92vw);height:auto;touch-action:none;user-select:none;-webkit
     </div>
   </div>
 </div>
-<div class="hint">Поверните стрелки: красная — минуты, синяя — часы</div>
+<p class="hint">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</p>
+</main>
 
 <script>
 var NS="http://www.w3.org/2000/svg",svg=document.getElementById("clock");
