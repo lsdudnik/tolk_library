@@ -112,6 +112,13 @@ h1 span { color: var(--orange); }
   background: linear-gradient(180deg, rgba(216,214,201,.2), rgba(216,214,201,.06));
   box-shadow: 0 12px 18px -17px rgba(48,50,54,.75), 0 5px 0 -2px #ded8c9;
 }
+/* Keep the home page shelves on one row and let their books share the available width. */
+#shelves { --book-card-width: clamp(120px, calc((100vw - 160px) / 7), 220px); }
+#shelves .bookshelf:not(.bookshelf--exam) { flex-wrap: nowrap; }
+#shelves .bookshelf:not(.bookshelf--exam) > .book-item {
+  flex: 0 1 var(--book-card-width);
+  max-width: var(--book-card-width);
+}
 .shelf-more { display: flex; justify-content: center; padding: 18px 0 4px; }
 .shelf-more a, .catalog-back {
   display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px;
@@ -213,12 +220,12 @@ h1 span { color: var(--orange); }
   --exam-spine-fg: #fff;
   position: relative;
   display: flex;
-  flex: 0 0 52px;
-  height: 224px;
+  flex: 0 0 clamp(28px, 3.8vw, 52px);
+  height: clamp(150px, 16.4vw, 224px);
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 22px 7px 28px;
+  padding: clamp(12px, 1.6vw, 22px) clamp(3px, .5vw, 7px) clamp(18px, 2vw, 28px);
   border: 0;
   border-left: 5px solid rgba(255,255,255,.25);
   border-radius: 4px 5px 2px 2px;
@@ -245,8 +252,8 @@ h1 span { color: var(--orange); }
 .exam-spine[href*="scoring_scale_physics"] { --exam-spine-bg: #BFCBAE; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_french"] { --exam-spine-bg: #D9C9A9; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_chemistry"] { --exam-spine-bg: #F0DFA6; --exam-spine-fg: #303236; }
-.exam-spine:nth-child(4n + 2) { height: 208px; }
-.exam-spine:nth-child(4n + 3) { height: 216px; }
+.exam-spine:nth-child(4n + 2) { height: clamp(140px, 15.2vw, 208px); }
+.exam-spine:nth-child(4n + 3) { height: clamp(145px, 15.8vw, 216px); }
 .exam-spine-label {
   display: block;
   max-height: 100%;
@@ -254,7 +261,7 @@ h1 span { color: var(--orange); }
   text-orientation: mixed;
   transform: rotate(180deg);
   white-space: nowrap;
-  font: 500 14px/1.1 var(--heading);
+  font: 500 clamp(9px, 1vw, 14px)/1.05 var(--heading);
   letter-spacing: -.025em;
 }
 .exam-spine-index {
@@ -429,12 +436,11 @@ h1 span { color: var(--orange); }
   .shelf-caption { font-size: 14px; }
   .shelf-description { margin: -2px 0 14px; }
   .bookshelf { gap: 12px; padding-inline: 10px; }
+  #shelves { --book-card-width: clamp(110px, calc((100vw - 92px) / 4), 220px); }
   .bookshelf--informatics > .book-item:nth-child(n + 5) { display: none; }
   .exam-shelf-arrow { width: 30px; height: 30px; font-size: 25px; }
   .bookshelf--exam { gap: 7px; padding-inline: 10px; }
-  .exam-spine { flex-basis: 48px; height: 205px; }
-  .exam-spine:nth-child(4n + 2) { height: 192px; }
-  .exam-spine:nth-child(4n + 3) { height: 199px; }
+  .exam-spine { flex-basis: clamp(28px, 3.8vw, 48px); }
   .about { gap: 20px; margin: 40px 0; }
   .format-book { grid-template-columns: minmax(130px, 42%) 1fr; gap: 14px; }
   .format-book-spine { min-height: 46px; padding-inline: 13px; font-size: 13px; }
@@ -442,6 +448,17 @@ h1 span { color: var(--orange); }
   .site-footer { font-size: 13px; }
 }
 @media (max-width: 480px) {
+  #shelves { --book-card-width: clamp(110px, calc((100vw - 64px) / 2), 220px); }
+  #shelves .bookshelf--informatics:not(.bookshelf--exam) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, var(--book-card-width)));
+    justify-content: start;
+  }
+  #shelves .bookshelf--informatics:not(.bookshelf--exam) > .book-item {
+    width: var(--book-card-width);
+    max-width: var(--book-card-width);
+    flex: none;
+  }
   .site-header { flex-wrap: wrap; padding-block: 10px; }
   .main-nav { width: 100%; justify-content: space-between; }
   .main-nav a { flex: 1 1 auto; justify-content: center; }
