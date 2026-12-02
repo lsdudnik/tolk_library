@@ -259,9 +259,29 @@
         <p class="eyebrow">Автор</p>
         <h2 id="author-title">Леся Дудник</h2>
       </div>
-      <p class="author-copy">Приветствую! Я учитель информатики, педагог и психолог по образованию. Помогаю школьникам и коллегам-учителям разобраться в информатике и Python с нуля и спокойно подготовиться к экзаменам. Заглядывайте в <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">канал «ТОЛК»</a>: там выкладываю бесплатные материалы к ОГЭ и ЕГЭ, шпаргалки и разборы задач.</p>
+      <p class="author-copy">Приветствую! Я учитель информатики, педагог и психолог по образованию. Помогаю школьникам и коллегам-учителям разобраться в информатике и Python с нуля и спокойно подготовиться к экзаменам. Заглядывайте в <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="channel-dialog">канал «ТОЛК»</a>: там выкладываю бесплатные материалы к ОГЭ и ЕГЭ, шпаргалки и разборы задач.</p>
     </section>
   </main>
+
+  <dialog class="channel-dialog" id="channel-dialog" aria-labelledby="channel-dialog-title">
+    <div class="channel-dialog-inner">
+      <div class="channel-dialog-heading">
+        <div>
+          <p class="eyebrow">Подписывайтесь</p>
+          <h2 id="channel-dialog-title">Канал «ТОЛК»</h2>
+        </div>
+        <button class="channel-dialog-close" type="button" data-dialog-close aria-label="Закрыть окно">×</button>
+      </div>
+      <p class="channel-dialog-copy">Выберите площадку, на которой вам удобно читать канал.</p>
+      <nav class="channel-options" aria-label="Площадки канала ТОЛК">
+        <a href="https://vk.com/tolk_inf" target="_blank" rel="noopener noreferrer">ВКонтакте <span aria-hidden="true">↗</span></a>
+        <a href="https://www.tiktok.com/@tolk_inf" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+        <a href="https://max.ru/join/_gVQJP6U0ZWoKEZnPuKGLLc2lOEzl1t6G4oqEDFwImY" target="_blank" rel="noopener noreferrer">MAX <span aria-hidden="true">↗</span></a>
+        <a href="https://dzen.ru/tolk_inf" target="_blank" rel="noopener noreferrer">Дзен <span aria-hidden="true">↗</span></a>
+        <a href="https://t.me/tolk_inf" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </dialog>
 
   <script src="shelves/informatics/library-data.js" defer></script>
   <script src="script.js" defer></script>

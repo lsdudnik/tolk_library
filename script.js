@@ -162,4 +162,18 @@
       closeItem(activeItem, true);
     }
   });
+
+  const channelDialog = document.querySelector("#channel-dialog");
+  const channelTrigger = document.querySelector("[data-social-dialog]");
+  if (channelDialog && channelTrigger) {
+    channelTrigger.addEventListener("click", (event) => {
+      if (typeof channelDialog.showModal !== "function") return;
+      event.preventDefault();
+      channelDialog.showModal();
+    });
+    channelDialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => channelDialog.close());
+    channelDialog.addEventListener("click", (event) => {
+      if (event.target === channelDialog) channelDialog.close();
+    });
+  }
 })();

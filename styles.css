@@ -291,6 +291,20 @@ h1 span { color: var(--orange); }
 .author-copy { max-width: 560px; margin: 0; color: var(--ink-soft); }
 .author-copy a { color: var(--orange-ink); text-underline-offset: 3px; }
 .author-copy a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 3px; }
+.channel-dialog { width: min(440px, calc(100vw - 32px)); max-width: none; max-height: min(82svh, 620px); padding: 0; overflow: auto; border: 1px solid rgba(48,50,54,.16); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 70px rgba(25,27,30,.28); }
+.channel-dialog::backdrop { background: rgba(35,36,38,.56); backdrop-filter: blur(3px); }
+.channel-dialog-inner { padding: clamp(20px, 5vw, 30px); }
+.channel-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.channel-dialog-heading .eyebrow { margin: 0 0 8px; color: var(--orange-ink); }
+.channel-dialog-heading h2 { margin: 0; font: 500 clamp(20px, 5vw, 27px)/1.2 var(--heading); letter-spacing: -.04em; }
+.channel-dialog-close { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 1px solid var(--orange-light); border-radius: 7px; background: transparent; color: var(--orange-ink); font: 400 28px/1 var(--body); cursor: pointer; }
+.channel-dialog-close:hover { background: #FBE0D3; }
+.channel-dialog-close:focus-visible, .channel-options a:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
+.channel-dialog-copy { margin: 18px 0 14px; color: var(--ink-soft); }
+.channel-options { display: grid; gap: 8px; }
+.channel-options a { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid rgba(48,50,54,.15); border-radius: 7px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .18s, transform .18s, background .18s; }
+.channel-options a:hover { transform: translateY(-1px); border-color: var(--orange-light); background: #FBE0D3; }
+.channel-options a span { color: var(--orange); font: 700 15px var(--mono); }
 .format-list { display: grid; gap: 13px; margin: 0; padding: 3px 8px 10px 0; list-style: none; }
 .format-book { display: grid; grid-template-columns: minmax(135px, 180px) 1fr; align-items: center; gap: 20px; }
 .format-book-spine {
