@@ -1,4 +1,24 @@
 (() => {
+  document.querySelectorAll("[data-exam-shelf]").forEach((wrap) => {
+    const shelf = wrap.querySelector(".bookshelf--exam");
+    const buttons = Array.from(wrap.querySelectorAll("[data-scroll-direction]"));
+    const updateArrows = () => {
+      const maxScroll = shelf.scrollWidth - shelf.clientWidth;
+      buttons.forEach((button) => {
+        const direction = Number(button.dataset.scrollDirection);
+        button.disabled = maxScroll <= 1
+          || (direction < 0 && shelf.scrollLeft <= 1)
+          || (direction > 0 && shelf.scrollLeft >= maxScroll - 1);
+      });
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      shelf.scrollBy({ left: Number(button.dataset.scrollDirection) * shelf.clientWidth * .72, behavior: "smooth" });
+    }));
+    shelf.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
+  });
+
   const items = Array.from(document.querySelectorAll("[data-book-item]"));
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
