@@ -462,7 +462,7 @@ button.task{appearance:none}
       <button type="button" id="btnTopics">Показать содержания заданий</button>
       <button type="button" id="btnDiff">Показать сложность</button>
       <button type="button" id="btnClear">Сбросить всё</button>
-      <button type="button" id="btnAll">Решить все (38)</button>
+      <button type="button" id="btnAll">Отметить все (38)</button>
     </div>
   </div>
 
@@ -781,7 +781,22 @@ $('#btnDiff').addEventListener('click', () => {
   btn.textContent = showDiff ? 'Скрыть сложность' : 'Показать сложность';
 });
 
+let clearTimer;
 $('#btnClear').addEventListener('click', () => {
+  const btn = $('#btnClear');
+  if (btn.dataset.confirm !== '1') {
+    btn.dataset.confirm = '1';
+    btn.textContent = 'Точно сбросить?';
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => {
+      delete btn.dataset.confirm;
+      btn.textContent = 'Сбросить всё';
+    }, 4000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  delete btn.dataset.confirm;
+  btn.textContent = 'Сбросить всё';
   for (let i = 1; i <= 29; i++) taskState[i].fill(0);
   updateFromTasks();
 });

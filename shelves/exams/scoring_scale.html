@@ -471,7 +471,7 @@ body{
       <button id="btnTopics">Показать содержания заданий</button>
       <button id="btnDiff">Показать сложность</button>
       <button id="btnClear">Сбросить всё</button>
-      <button id="btnAll">Решить все (29)</button>
+      <button id="btnAll">Отметить все (29)</button>
     </div>
   </div>
 
@@ -739,7 +739,22 @@ $('#btnDiff').addEventListener('click', () => {
   btn.textContent = showDiff ? 'Скрыть сложность' : 'Показать сложность';
 });
 
+let clearTimer;
 $('#btnClear').addEventListener('click', () => {
+  const btn = $('#btnClear');
+  if (btn.dataset.confirm !== '1') {
+    btn.dataset.confirm = '1';
+    btn.textContent = 'Точно сбросить?';
+    clearTimeout(clearTimer);
+    clearTimer = setTimeout(() => {
+      delete btn.dataset.confirm;
+      btn.textContent = 'Сбросить всё';
+    }, 4000);
+    return;
+  }
+  clearTimeout(clearTimer);
+  delete btn.dataset.confirm;
+  btn.textContent = 'Сбросить всё';
   singleTasks.fill(0);
   doubleTasks[26] = [0, 0];
   doubleTasks[27] = [0, 0];
