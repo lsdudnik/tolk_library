@@ -28,7 +28,7 @@
   --heading-page: clamp(32px, 5vw, 48px);
   --heading-display: clamp(40px, 6.5vw, 82px);
   --book-card-width: clamp(140px, calc((100vw - 213px) / 6), 220px);
-  --book-meta-size: clamp(10px, .95vw, 13px);
+  --book-meta-size: clamp(12px, .95vw, 13px);
 }
 
 * { box-sizing: border-box; }
@@ -413,7 +413,7 @@ h1 span { color: var(--orange); }
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(48,50,54,.12), inset 0 0 0 3px rgba(216,214,201,.28);
 }
-.book-detail p { min-height: 0; margin: 0; overflow-y: auto; overflow-wrap: anywhere; hyphens: auto; color: var(--ink-soft); font-size: clamp(12px, 1vw, 14px); line-height: 1.35; }
+.book-detail p { min-height: 0; margin: 0; overflow-y: auto; overflow-wrap: anywhere; hyphens: auto; color: var(--ink-soft); font-size: 14px; line-height: 1.35; }
 .book-detail-actions { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; }
 .book-open { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--orange-ink); font: 700 15px var(--body); text-underline-offset: 3px; }
 .book-open span { color: var(--orange); font-size: 18px; }
