@@ -1,17 +1,37 @@
 (() => {
   const library = window.TOLK_INFORMATICS_LIBRARY || {};
+  const formatClasses = {
+    "Разбор": "book-review",
+    "Инструмент": "book-tool",
+    "Тренажёр": "book-trainer",
+    "Квест": "book-quest",
+    "Справочник": "book-reference"
+  };
   document.querySelectorAll("[data-library-key]").forEach((item) => {
     const entry = library[item.dataset.libraryKey];
     if (!entry) return;
 
     const title = item.querySelector(".book-title");
+    const format = item.querySelector(".book-top");
+    if (format && entry.format) format.textContent = entry.format;
+    const cover = item.querySelector(".book-cover");
+    const formatClass = formatClasses[entry.format];
+    if (cover && formatClass) {
+      cover.classList.remove(...Object.values(formatClasses));
+      cover.classList.add(formatClass);
+    }
+    const link = item.querySelector(".book-open");
+    if (link && entry.href) {
+      const inCatalog = window.location.pathname.includes("/shelves/informatics/");
+      link.href = inCatalog ? entry.href : `shelves/informatics/${entry.href}`;
+    }
     title.replaceChildren();
     entry.coverLines.forEach((line, index) => {
       if (index) title.append(document.createElement("br"));
       title.append(document.createTextNode(line));
     });
     item.querySelector(".book-detail p").textContent = entry.description;
-    item.querySelector(".book-cover").setAttribute("aria-label", `Показать описание: ${entry.title}`);
+    cover.setAttribute("aria-label", `Показать описание: ${entry.title}`);
   });
 
   document.querySelectorAll("[data-library-count]").forEach((count) => {
