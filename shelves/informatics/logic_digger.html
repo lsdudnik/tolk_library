@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../site-chrome.css">
   <style>
     :root {
       --paper:#F5F5F5; --warm:#D8D6C9; --ink:#303236; --soft:#52555A; --muted:#6F7378;
@@ -18,8 +17,8 @@
       --gold:#B27A12; --gold-pale:#F0DFB5; --body:'Zen Maru Gothic',sans-serif; --heading:'Unbounded',sans-serif; --mono:'Anonymous Pro',monospace;
     }
     * { box-sizing:border-box; }
-    body.has-site-chrome { color:var(--ink); background-color:var(--paper); background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(77,79,84,.055) 25px); font-family:var(--body); }
-    #site-page-content { display:flex; flex:1 0 auto; align-items:center; justify-content:center; width:100%; padding:clamp(14px,3vw,42px); }
+    body { color:var(--ink); background-color:var(--paper); background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(77,79,84,.055) 25px); font-family:var(--body); }
+    #quest-page { display:flex; flex:1 0 auto; align-items:center; justify-content:center; width:100%; padding:clamp(14px,3vw,42px); }
     #game-layout { display:grid; grid-template-columns:minmax(0,1fr) 170px; align-items:stretch; gap:20px; width:min(100%,1440px); margin:auto; }
     #main-content { min-width:0; display:flex; flex-direction:column; justify-content:center; }
     .card { min-width:0; padding:clamp(22px,4vw,48px); border:1px solid rgba(77,79,84,.16); border-top:5px solid var(--orange); border-radius:16px; background:rgba(255,255,255,.9); box-shadow:0 22px 50px rgba(48,50,54,.1),0 5px 0 rgba(216,214,201,.8); }
@@ -89,7 +88,7 @@
     .notification.success { border-left:4px solid var(--gold); }
     @media (max-width:900px) { #game-layout { grid-template-columns:minmax(0,1fr) 120px; gap:12px; } #game-sidebar { min-height:520px; } .card { padding:clamp(20px,3vw,32px); } }
     @media (max-width:680px) {
-      #site-page-content { align-items:flex-start; padding:14px 16px 24px; }
+      #quest-page { align-items:flex-start; padding:14px 16px 24px; }
       #game-layout { grid-template-columns:minmax(0,1fr); width:min(100%,600px); }
       #main-content { grid-column:1; grid-row:2; }
       #game-sidebar { grid-column:1; grid-row:1; display:block; min-height:76px; margin-bottom:12px; }
@@ -110,15 +109,12 @@
     @media (max-width:420px) { .quest-header { align-items:flex-start; flex-direction:column; gap:5px; } .start-topics { gap:6px; } .start-topics li { font-size:13px; } .btn { width:100%; } .start-actions { flex-direction:column; } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
   </style>
+  <script src="../../site-chrome.js" defer></script>
   <script src="../../metrika.js" defer></script>
 </head>
-<body class="has-site-chrome">
+<body>
   <noscript><div><img src="https://mc.yandex.ru/watch/114836613" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<header id="site-header" class="site-header">
-  <a class="site-back" href="index.html"><span aria-hidden="true">←</span> На полку</a>
-  <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную"><span class="site-brand-mark" aria-hidden="true">Т</span><span class="site-brand-name">ТОЛКовая<br>методичка</span></a>
-</header>
-<main id="site-page-content">
+<main id="quest-page">
   <div id="game-layout">
     <section id="main-content" aria-label="Логический спуск">
       <div id="start-screen" class="card">
@@ -154,7 +150,6 @@
     </aside>
   </div>
 </main>
-<footer id="site-footer" class="site-footer"><span class="site-footer-greeting">С теплом к знаниям</span><div class="site-footer-right"><span class="site-footer-mark"><span aria-hidden="true">✳</span> ТОЛК <span aria-hidden="true">✳</span></span></div></footer>
 <script>
 class LogicDiggerGame {
     constructor() {
