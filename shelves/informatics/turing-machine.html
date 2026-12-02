@@ -217,7 +217,7 @@ function M(host,o){
   else if(k=='p'){tm?halt():run();ck='';draw()}
   else if(k=='c'){const s=get(m.h),c=m.P.p[m.st+' '+s],g=n=>$('[name='+n+']',root).value;
    if(c&&g('w')==c[0]&&g('m')==c[1]&&g('n')==c[2]){fb='<span class="ok">Верно!</span>';step()}
-   else{fb='<span class="bad">Пока нет. Найди в таблице строку «'+m.st+', '+show(s)+'» и сверь три части: что пишем, куда идём, какое состояние дальше.</span>';draw()}}};
+   else{fb='<span class="bad">Пока нет. Найдите в таблице строку «'+m.st+', '+show(s)+'» и сверьте три части: что пишем, куда идём, какое состояние дальше.</span>';draw()}}};
  root.oninput=e=>{if(e.target.dataset.a=='v'){sp=1300-e.target.value;if(tm){clearInterval(tm);tm=setInterval(step,sp)}}};
  reset();return{reset}}
 
