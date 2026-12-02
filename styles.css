@@ -238,6 +238,7 @@ h1 span { color: var(--orange); }
 .exam-spine[href*="scoring_scale_chinese"] { --exam-spine-bg: #D7AE9D; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_literature"] { --exam-spine-bg: #C8C29F; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_math_prof"] { --exam-spine-bg: #B7C5B8; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_math_base"] { --exam-spine-bg: #F0DFA6; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_german"] { --exam-spine-bg: #D3B6A4; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_social"] { --exam-spine-bg: #BFC3A7; --exam-spine-fg: #303236; }
 .exam-spine[href*="scoring_scale_russian"] { --exam-spine-bg: #D8B39C; --exam-spine-fg: #303236; }
