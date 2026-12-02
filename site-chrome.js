@@ -21,8 +21,11 @@
   const header = document.createElement('header');
   header.id = 'site-header';
   header.className = 'site-header';
+  const isInformaticsPage = location.pathname.includes('/shelves/informatics/');
+  const backHref = isInformaticsPage ? 'index.html' : '../../index.html';
+  const backLabel = isInformaticsPage ? 'Все материалы' : 'Назад';
   header.innerHTML = `
-    <a class="site-back" href="../../index.html"><span aria-hidden="true">←</span> Назад</a>
+    <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
       <span class="site-brand-mark" aria-hidden="true">Т</span>
       <span class="site-brand-name">ТОЛКовая<br>методичка</span>
