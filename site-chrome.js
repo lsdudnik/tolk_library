@@ -33,7 +33,7 @@
         ? '../../index.html#scores'
         : '../../index.html';
   const backLabel = isInformaticsPage
-    ? 'Все материалы'
+    ? 'На полку'
     : isSpanishPage
       ? 'К испанскому'
       : isExamPage
