@@ -4,9 +4,11 @@
     const buttons = Array.from(wrap.querySelectorAll("[data-scroll-direction]"));
     const updateArrows = () => {
       const maxScroll = shelf.scrollWidth - shelf.clientWidth;
+      const isScrollable = maxScroll > 1;
+      wrap.classList.toggle("is-scrollable", isScrollable);
       buttons.forEach((button) => {
         const direction = Number(button.dataset.scrollDirection);
-        button.disabled = maxScroll <= 1
+        button.disabled = !isScrollable
           || (direction < 0 && shelf.scrollLeft <= 1)
           || (direction > 0 && shelf.scrollLeft >= maxScroll - 1);
       });
