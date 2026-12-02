@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D8D6C9">
+<title>Машина Тьюринга — ТОЛКовая методичка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="../../site-chrome.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
+--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+nav button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+nav button:hover{background:rgba(245,245,245,.7)}
+nav button.seen b{background:#FBE0D3;border-color:var(--or2)}
+nav button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+nav button.on b{background:var(--or);border-color:var(--or);color:#fff;animation:pop .5s}
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,38px)/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 18px var(--head);letter-spacing:-.03em}
+.lead{font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:900px;margin:0 0 14px}
+p{margin:0 0 12px}
+.fs{flex:0 0 auto}
+.btn{font:700 14px var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px);box-shadow:0 5px 0 rgba(232,84,22,.25)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+code{font:700 .95em var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+/* машина */
+.mach{position:relative;margin:10px 0 16px}
+.tape{position:relative;--g:clamp(4px,.8vw,8px);margin-bottom:56px;padding:8px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape)}
+.cells{display:grid;grid-template-columns:repeat(var(--v),minmax(0,1fr));gap:var(--g)}
+.cell{position:relative;aspect-ratio:1/1.15;display:grid;place-items:center;border:2px solid var(--tape);border-radius:8px;background:#fff;font:700 clamp(18px,3.4vw,44px) var(--mono);transition:background .3s}
+.cell small{position:absolute;top:2px;left:5px;font:400 clamp(9px,1vw,12px) var(--mono);color:var(--mut)}
+.edit .cell{cursor:pointer}.edit .cell:hover{transform:translateY(-3px);background:#E3F3F0}
+.cell.flash{animation:flash .6s}
+.cell.v0{background:rgba(232,84,22,.2)}.cell.v1{background:rgba(30,142,126,.25)}.cell.v2{background:rgba(106,79,209,.22)}.cell.v3{background:rgba(201,138,0,.25)}.cell.v4{background:rgba(201,60,80,.2)}
+.head{position:absolute;z-index:2;top:8px;left:calc(8px + (100% - 16px + var(--g)) / var(--v) * var(--i));width:calc((100% - 16px - var(--g) * (var(--v) - 1)) / var(--v));aspect-ratio:1/1.15;pointer-events:none;transition:left .4s cubic-bezier(.3,1.5,.5,1)}
+.head i{position:absolute;inset:-5px;border:4px solid var(--or);border-radius:11px;animation:glow 1.6s infinite}
+.head b{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:13px;padding:2px 12px;border-radius:20px;background:var(--or);color:#fff;font:700 clamp(13px,1.6vw,18px) var(--mono);animation:bob 1.2s infinite;white-space:nowrap}
+.head b::before{content:"▲";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--or)}
+.mach.hl-t .tape{box-shadow:0 0 0 6px rgba(30,142,126,.35)}
+.mach.hl-h .head i{box-shadow:0 0 0 9px rgba(232,84,22,.4)}
+.mach.hl-p .prog{box-shadow:0 0 0 6px rgba(106,79,209,.35)}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.tile small{display:block;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tile b{display:block;font:700 clamp(24px,4vw,46px)/1.15 var(--mono)}
+.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}
+.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}
+.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
+.tile b.pop{animation:pop .45s}
+.passes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ps{flex:1 1 150px;padding:8px 12px;border-radius:6px;border:2px solid var(--bd);background:#fff;font-weight:700;text-align:center;opacity:.55;transition:.3s}
+.ps.done{opacity:1}.ps.on{opacity:1;transform:scale(1.04);animation:glow 1.4s infinite}
+.ps.v0{border-color:var(--or)}.ps.v1{border-color:var(--tape)}.ps.v2{border-color:var(--prog)}.ps.on.v0,.ps.done.v0{background:rgba(232,84,22,.2)}.ps.on.v1,.ps.done.v1{background:rgba(30,142,126,.25)}.ps.on.v2,.ps.done.v2{background:rgba(106,79,209,.22)}
+.sl{font:700 13px var(--mono);color:var(--mut)}.sl input{vertical-align:middle;margin:0 8px;accent-color:var(--or);width:110px}
+.msg{margin:6px 0;font-weight:700;font-size:1.05em}.msg:empty{display:none}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.q{background:#EEE9DA;border-radius:6px;padding:12px 14px;margin:6px 0;font-size:1.05em}.q:empty{display:none}
+select,input[type=text],input:not([type]),input[type=number],textarea{font:700 16px var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%}
+.tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog);transition:box-shadow .3s}
+.tw:empty{display:none}.tw.tr{border-color:var(--or);max-height:300px}
+table{border-collapse:collapse;width:100%;font:700 clamp(14px,1.5vw,18px) var(--mono)}
+th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#E9E4F8;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
+.tr th{background:#FBE0D3;color:var(--oi)}
+tr.hl{background:#FFE9A8;animation:glow 1.2s}tr.new{animation:rowin .5s}
+.conf{position:absolute;top:0;width:10px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.7s ease-in forwards;z-index:5}
+/* элементы сцен */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 16px}
+.part{padding:14px;border-radius:6px;border:2px solid;background:#fff;cursor:default;transition:.2s}
+.part:hover{transform:translateY(-4px) rotate(-.6deg)}
+.part span{font-size:34px}.part p{margin:0}
+.part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.h{border-color:var(--or)}.part.h h3{color:var(--or)}.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts b{padding:8px 14px;border-radius:30px;background:#EEE9DA;border:1px solid var(--bd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
+.chip{font:700 clamp(18px,2.6vw,28px) var(--mono);padding:8px 16px;border-radius:8px;border:3px solid;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-4px) rotate(-2deg)}.chip.on{color:#fff}
+.chip.cs{border-color:var(--state)}.chip.cs.on{background:var(--state)}.chip.ct{border-color:var(--tape)}.chip.ct.on{background:var(--tape)}.chip.ch{border-color:var(--or)}.chip.ch.on{background:var(--or)}.chip.cn{border-color:var(--prog)}.chip.cn.on{background:var(--prog)}
+.arr{font:700 24px var(--mono);color:var(--mut)}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:700;font-size:1.05em}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes pop{40%{transform:scale(1.3)}}
+@keyframes flash{0%{background:var(--or);color:#fff;transform:scale(1.2) rotate(-5deg)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(5px)}}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(232,84,22,.28)}}
+@keyframes fall{to{transform:translate(var(--dx),460px) rotate(720deg);opacity:0}}
+@keyframes rowin{from{background:#FFD3BC;transform:translateX(-14px);opacity:0}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}nav button span{display:none}nav button{padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.dash{gap:6px}.tile{padding:6px 4px}th,td{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tm" id="tm">
+<nav id="nav" aria-label="Сцены"></nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const show=s=>s==='_'?'Λ':s;
+const norm=t=>t.replace(/[Λλ]/g,'_');
+const MV={'Л':'L','П':'R','Н':'N'};
+const parse=t=>{const p={},rows=[];norm(t).split('\n').forEach(l=>{const a=l.replace(/->|→/g,' ').trim().split(/\s+/);if(a.length>=5){a[3]=a[3].toUpperCase();a[3]=MV[a[3]]||a[3];p[a[0]+' '+a[1]]=[a[2],a[3],a[4]];rows.push(a.slice(0,5))}});return{p,rows}};
+let STOPS=[];const killAll=()=>{STOPS.forEach(f=>f());STOPS=[]};
+
+/* Универсальный виджет: лента, головка, состояние, таблица команд, трассировка */
+function M(host,o){
+ o=Object.assign({tape:'',pos:0,prog:'',st:'q1',alpha:'01_',speed:700},o);
+ const root=E('div','mach'+(o.edit?' edit':''));
+ root.innerHTML=`<div class="tape"><div class="cells"></div><div class="head"><i></i><b></b></div></div>
+<div class="dash"><div class="tile ts"><small>Состояние</small><b></b></div><div class="tile ty"><small>Под головкой</small><b></b></div><div class="tile tn"><small>Шагов</small><b></b></div></div>
+<div class="passes"></div><div class="ctl"></div><div class="q"></div><div class="msg"></div><div class="tw prog"></div><div class="tw tr"></div>`;
+ host.appendChild(root);
+ const q=s=>$(s,root),tape=q('.tape'),cellsEl=q('.cells'),headEl=q('.head'),tg=q('.head b'),tl=[q('.ts b'),q('.ty b'),q('.tn b')],prevT=['','',''];
+ if(!o.prog&&!o.quiz){q('.dash').style.display=o.dash?'':'none';if(o.dash){q('.ts').style.display=q('.tn').style.display='none';q('.dash').style.gridTemplateColumns='1fr'}}
+ let m,tm=null,lt=null,w=0,fb='',sp=o.speed,ck='',boomed=0;
+ const get=i=>m.t[i]||'_',put=(i,c)=>{c=='_'?delete m.t[i]:m.t[i]=c};
+ const halt=()=>{clearInterval(tm);tm=null};
+ const rs=()=>draw();addEventListener('resize',rs);
+ STOPS.push(()=>{halt();clearTimeout(lt);removeEventListener('resize',rs)});
+ const ts=()=>{const k=Object.keys(m.t).map(Number).concat(m.h),lo=Math.min(...k),hi=Math.max(...k);let s='';for(let i=lo;i<=hi;i++)s+=i==m.h?'['+show(get(i))+']':show(get(i));return s};
+ const V=()=>innerWidth<520?9:innerWidth<900?11:15;
+ function reset(){halt();clearTimeout(lt);const t={};[...norm(o.tape)].forEach((c,i)=>{if(c!='_')t[i]=c});const P=parse(o.prog);
+  m={t,h:o.pos,st:o.st,n:0,end:'',hl:'',P,fl:null,vis:{},seen:new Set([o.st]),sl:[...new Set(P.rows.map(r=>r[0]))]};
+  m.tr=[[0,o.st,'—','начальная лента',ts()]];fb='';ck='';boomed=0;w=m.h-Math.floor(V()/2);draw();if(o.autostart)run()}
+ function run(){if(!tm&&!m.end){tm=setInterval(step,sp);draw()}}
+ function boom(){const c=['#E85416','#F68352','#1E8E7E','#6A4FD1','#C98A00'];for(let i=0;i<40;i++){const s=E('i','conf');s.style.cssText=`left:${10+Math.random()*80}%;background:${c[i%5]};--dx:${(Math.random()-.5)*160}px;animation-delay:${Math.random()*.3}s`;root.appendChild(s);setTimeout(()=>s.remove(),2200)}}
+ function step(){
+  if(m.end)return false;
+  const s=get(m.h),k=m.st+' '+s,c=m.P.p[k];
+  if(!c){m.end='bad';m.hl='';halt();draw();return false}
+  const was=m.st;m.n++;m.vis[m.h]=Math.max(0,m.sl.indexOf(was));m.fl=c[0]!=s?m.h:null;put(m.h,c[0]);
+  m.h+=c[1]=='R'?1:c[1]=='L'?-1:0;m.st=c[2];m.hl=k;m.seen.add(c[2]);
+  m.tr.push([m.n,was,show(s),show(c[0])+', '+c[1]+', '+c[2],ts()]);
+  if(c[2]=='stop')m.end='ok';else if(m.n>=300)m.end='loop';
+  if(m.end){halt();if(o.loop)lt=setTimeout(reset,2200)}
+  draw();return true}
+ function draw(){
+  const v=V();if(m.h<w+1)w=m.h-1;if(m.h>w+v-2)w=m.h-v+2;
+  tape.style.setProperty('--v',v);
+  let c='';for(let i=w;i<w+v;i++){const x=m.vis[i];c+=`<div class="cell${o.trail&&x!=null?' v'+x:''}${i==m.fl?' flash':''}" data-i="${i}"><small>${i}</small>${show(get(i))}</div>`}
+  cellsEl.innerHTML=c;headEl.style.setProperty('--i',m.h-w);tg.textContent=m.st;
+  [m.st,show(get(m.h)),m.n].forEach((x,i)=>{if(prevT[i]!==x){tl[i].textContent=x;if(prevT[i]!==''){tl[i].classList.remove('pop');void tl[i].offsetWidth;tl[i].classList.add('pop')}prevT[i]=x}});
+  if(o.passes)q('.passes').innerHTML=Object.entries(o.passes).map(([k,t],j)=>`<span class="ps v${j}${m.st==k?' on':''}${m.seen.has(k)&&m.st!=k?' done':''}">${t}</span>`).join('');
+  const key=(tm?1:0)+m.end;if(key!==ck){ck=key;let b='';
+   if(o.move)b+=`<button class="btn" data-a="L">◀ влево</button><button class="btn" data-a="R">вправо ▶</button>`;
+   if(o.ctl){if(!o.quiz)b+=`<button class="btn p" data-a="s" ${m.end?'disabled':''}>Шаг</button>`;
+    if(o.auto)b+=`<button class="btn" data-a="p" ${m.end?'disabled':''}>${tm?'⏸ Пауза':'▶ Ход'}</button><span class="sl">медленно<input type="range" min="100" max="1200" step="100" value="${1300-sp}" data-a="v" aria-label="Скорость">быстро</span>`;
+    b+=`<button class="btn" data-a="r">↺ Сначала</button>`}
+   q('.ctl').innerHTML=b}
+  if(o.quiz){q('.q').innerHTML=m.end?'':`Состояние <b>${m.st}</b>, под головкой <b>${show(get(m.h))}</b>. Что сделает машина?<br>пишет <select name="w">${[...o.alpha].map(x=>`<option value="${x}">${show(x)}`).join('')}</select> идёт <select name="m"><option>L<option>R<option>N</select> новое состояние <select name="n">${[...new Set(m.P.rows.flatMap(r=>[r[0],r[4]]).concat('stop'))].map(x=>`<option>${x}`).join('')}</select> <button class="btn p" data-a="c">Проверить</button>`}
+  q('.msg').innerHTML=m.end?`<span class="${m.end=='ok'?'ok':'bad'}">${{ok:'🎉 Дошли до stop — машина остановилась. Шагов: '+m.n,bad:'⚠ Для пары «'+m.st+', '+show(get(m.h))+'» нет команды — аварийная остановка',loop:'∞ 300 шагов, а остановки нет — похоже на зацикливание'}[m.end]}</span>`:fb;
+  if(m.end=='ok'&&!boomed){boomed=1;boom()}
+  q('.prog').innerHTML=m.P.rows.length&&o.table!==false?`<table><tr><th>Состояние<th>Видит<th>Пишет<th>Идёт<th>Новое состояние</tr>${m.P.rows.map(r=>`<tr class="${r[0]+' '+r[1]==m.hl?'hl':''}">${r.map((x,i)=>`<td>${i==1||i==2?show(x):x}`).join('')}</tr>`).join('')}</table>`:'';
+  if(o.trace){const t=q('.tr');t.innerHTML=`<table><tr><th>№<th>Состояние<th>Видел<th>Команда: пишет, идёт, новое<th>Лента после шага ([ ] — головка)</tr>${m.tr.map((r,i)=>`<tr class="${i==m.tr.length-1&&i?'new':''}">${r.map(x=>`<td>${x}`).join('')}</tr>`).join('')}</table>`;t.scrollTop=t.scrollHeight}}
+ root.onclick=e=>{
+  const cl=e.target.closest('.cell');
+  if(cl&&o.edit){const i=+cl.dataset.i,a=o.alpha,j=a.indexOf(get(i));put(i,a[(j+1)%a.length]);m.fl=i;return draw()}
+  const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+  if(k=='s')step();else if(k=='r')reset();
+  else if(k=='L'){m.h--;m.fl=null;draw()}else if(k=='R'){m.h++;m.fl=null;draw()}
+  else if(k=='p'){tm?halt():run();ck='';draw()}
+  else if(k=='c'){const s=get(m.h),c=m.P.p[m.st+' '+s],g=n=>$('[name='+n+']',root).value;
+   if(c&&g('w')==c[0]&&g('m')==c[1]&&g('n')==c[2]){fb='<span class="ok">Верно!</span>';step()}
+   else{fb='<span class="bad">Пока нет. Найди в таблице строку «'+m.st+', '+show(s)+'» и сверь три части: что пишем, куда идём, какое состояние дальше.</span>';draw()}}};
+ root.oninput=e=>{if(e.target.dataset.a=='v'){sp=1300-e.target.value;if(tm){clearInterval(tm);tm=setInterval(step,sp)}}};
+ reset();return{reset}}
+
+const INV='q1 0 1 R q1\nq1 1 0 R q1\nq1 Λ Λ N stop';
+const PLUS='q1 1 0 L q1\nq1 0 1 N stop\nq1 Λ 1 N stop';
+const pick=(d,A,mk)=>{const b=$('#b',d),r=k=>{killAll();$('#m',d).innerHTML='';mk(A[k]);[...b.children].forEach(x=>x.classList.toggle('on',x.textContent==k))};Object.keys(A).forEach(k=>{const c=E('button','chip ch',k);c.onclick=()=>r(k);b.appendChild(c)});r(Object.keys(A)[0])};
+
+const S=[
+{t:'Что это такое',h:`<p class="lead">Воображаемый исполнитель: умеет совсем мало, но по нему можно записать любой алгоритм. Наведите или нажмите на карточки — часть машины подсветится.</p>
+<div id="m"></div>
+<div class="trio"><div class="part t" data-k="t"><span>🎞</span><h3>Лента</h3><p>память: ряд ячеек</p></div><div class="part h" data-k="h"><span>👆</span><h3>Головка</h3><p>читает и пишет</p></div><div class="part p" data-k="p"><span>📋</span><h3>Таблица команд</h3><p>что делать дальше</p></div></div>
+<div class="acts"><b>👁 прочитать</b><b>✏️ записать</b><b>↔️ сдвинуться</b><b>🔄 сменить состояние</b></div>`,
+i(d){M($('#m',d),{tape:'0110',prog:INV,autostart:1,loop:1,speed:600});const r=$('.mach',d);d.querySelectorAll('.part').forEach(p=>{p.onmouseenter=()=>r.classList.add('hl-'+p.dataset.k);p.onmouseleave=()=>r.className=r.className.replace(/ hl-\w/g,'')})}},
+{t:'Лента',h:`<p class="lead"><span class="pill t">Лента</span> — память машины: ряд ячеек, в каждой ровно один символ. Влево и вправо она бесконечна.</p>
+<div class="tip">👆 Нажмите на любую ячейку, чтобы поменять символ.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'0110',edit:1})}},
+{t:'Алфавит и Λ',h:`<p class="lead"><b>Алфавит</b> — набор разрешённых символов. <b>Пустая ячейка</b> — тоже символ, её обозначают <span class="pill t">Λ</span>.</p>
+<div class="chips" id="b"></div><div id="m"></div>`,i(d){pick(d,{'0 1 Λ':['0110','01_'],'A B C Λ':['ABBC','ABC_'],'только 1 и Λ':['111','1_']},a=>M($('#m',d),{tape:a[0],edit:1,alpha:a[1]}))}},
+{t:'Головка',h:`<p class="lead"><span class="pill h">Головка</span> смотрит ровно на одну ячейку. За шаг она сдвигается не больше чем на одну: <code>L</code> влево, <code>R</code> вправо, <code>N</code> остаться.</p>
+<div class="tip">Головка не видит соседей: чтобы узнать, что справа, на неё нужно перейти.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'10110',pos:2,move:1,edit:1,dash:1})}},
+{t:'Состояние',h:`<p class="lead"><span class="pill s">Состояние</span> — «режим» машины: <code>q1</code>, <code>q2</code>… Особое состояние <code>stop</code> означает «конец». Жмите «Шаг» и следите за жёлтой плиткой.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'111',prog:'q1 1 1 R q2\nq2 1 1 R q3\nq3 1 1 N stop',ctl:1,table:false})}},
+{t:'Команда',h:`<p class="lead">Одна строка программы отвечает на вопрос: «в таком состоянии и с таким символом — что делать?» Нажимайте на части.</p>
+<div class="chips" id="b"></div><div class="tip" id="x"></div>`,i(d){const P=[['q1','Состояние','где машина сейчас','cs'],['0','Видит','символ под головкой','ct'],['1','Пишет','что записать вместо него','ct'],['R','Идёт','L влево, R вправо, N на месте','ch'],['q2','Новое состояние','куда перейти (stop — конец)','cn']];const b=$('#b',d);P.forEach(([a,n,e,c],k)=>{const el=E('button','chip '+c,a);el.onclick=()=>{[...b.children].forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#x',d).innerHTML='<b>'+n+'</b> — '+e};b.appendChild(el)});b.children[0].click();$('#x',d).after(E('p','','Читается так: в состоянии <b>q1</b>, увидев <b>0</b>, записать <b>1</b>, сдвинуться <b>вправо</b> и перейти в <b>q2</b>.'))}},
+{t:'Таблица команд',h:`<p class="lead"><span class="pill p">Программа</span> — набор команд в таблице: одна строка — одна команда. Пара «состояние + символ» не повторяется. Жёлтая строка — только что выполненная команда. Эта программа заменяет 0 на 1.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'0101',prog:'q1 0 1 R q1\nq1 1 1 R q1\nq1 Λ Λ N stop',ctl:1})}},
+{t:'Остановка',h:`<p class="lead">Работа заканчивается по-разному. Выберите пример и доведите до конца.</p><div class="chips" id="b"></div><div id="m"></div>`,i(d){pick(d,{'Нормальная':['101','q1 0 0 R q1\nq1 1 1 R q1\nq1 Λ Λ N stop'],'Нет команды':['001','q1 0 0 R q1'],'Зацикливание':['00','q1 0 0 R q2\nq2 0 0 L q1']},a=>M($('#m',d),{tape:a[0],prog:a[1],ctl:1,auto:1,speed:400}))}},
+{t:'Автоход',h:`<p class="lead">Шаги можно запускать подряд: «Ход» и ползунок скорости. Эта программа меняет каждую цифру на противоположную.</p>
+<div class="tip">На уроке: сначала медленно, вслух по командам; потом быстро — и сверить результат.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'10011',prog:INV,ctl:1,auto:1})}},
+{t:'Трассировка',h:`<p class="lead"><b>Трассировка</b> — протокол работы: по строке на каждый шаг. Жмите «Шаг» и смотрите, как строки появляются снизу. Головка в ленте отмечена скобками <code>[ ]</code>.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'1001',prog:INV,ctl:1,trace:1,table:false})}},
+{t:'Вы — машина',h:`<p class="lead">Теперь шаги делаете вы. Посмотрите на таблицу, выберите ответ и нажмите «Проверить». Верно — шаг выполнится, и в трассировке появится строка.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'101',prog:INV,ctl:1,quiz:1,trace:1})}},
+{t:'Инверсия',h:`<p class="lead"><b>Задача:</b> заменить в двоичной записи каждую 0 на 1 и каждую 1 на 0.<br><b>Идея:</b> идём вправо, меняем цифры, на Λ останавливаемся.</p><div id="m"></div>
+<p>Почему шагов на один больше, чем цифр?</p>`,i(d){M($('#m',d),{tape:'10110',prog:INV,ctl:1,auto:1,trace:1})}},
+{t:'Прибавить 1',h:`<p class="lead"><b>Задача:</b> прибавить 1 к двоичному числу. Головка стоит на младшей (правой) цифре.<br><b>Идея</b> — как сложение столбиком: 1 → 0 и перенос влево; на 0 или Λ пишем 1 и стоп.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'1011',pos:3,prog:PLUS,ctl:1,auto:1,trace:1})}},
+{t:'Несколько проходов',h:`<p class="lead">Головка может ходить по ленте туда и обратно: каждый «проход» — отдельное состояние. <b>Задача:</b> поставить скобки <code>&lt;</code> и <code>&gt;</code> по краям числа. Старт — в середине.</p><div id="m"></div>
+<div class="tip">Следите за цветными плашками и следом на ленте: <span class="pill h">① влево до края</span> <span class="pill t">② вправо до края</span> <span class="pill p">③ обратно к началу</span></div>`,
+i(d){M($('#m',d),{tape:'1101',pos:2,alpha:'01<>_',trail:1,passes:{q1:'① ← до левого края',q2:'② → до правого края',q3:'③ ← к началу'},ctl:1,auto:1,trace:1,speed:500,prog:'q1 0 0 L q1\nq1 1 1 L q1\nq1 Λ < R q2\nq2 0 0 R q2\nq2 1 1 R q2\nq2 Λ > L q3\nq3 0 0 L q3\nq3 1 1 L q3\nq3 < < N stop'})}},
+{t:'Песочница',h:`<p class="lead">Своя лента и программа. Формат строки: <code>состояние символ → запись движение новое</code>. Пустая ячейка — <code>Λ</code>, движения <code>L R N</code>, конец — <code>stop</code>.</p>
+<p>Лента: <input id="tp" value="1011" size="12"> головка на ячейке №: <input id="ps" type="number" min="1" value="4" style="width:80px"> старт: <input id="s0" value="q1" size="4"></p>
+<p><button class="btn" data-i="Λ">вставить Λ</button><button class="btn" data-i="→">вставить →</button></p>
+<textarea id="pg" rows="5">q1 1 → 0 L q1
+q1 0 → 1 N stop
+q1 Λ → 1 N stop</textarea>
+<p><button class="btn p" id="go">Применить</button></p><div id="m"></div>`,
+i(d){let lf=$('#pg',d);d.querySelectorAll('#tp,#pg').forEach(x=>x.onfocus=()=>lf=x);d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const s=lf.selectionStart??lf.value.length;lf.setRangeText(b.dataset.i,s,lf.selectionEnd??s,'end');lf.focus()});
+const go=()=>{killAll();$('#m',d).innerHTML='';M($('#m',d),{tape:$('#tp',d).value.trim()||'Λ',pos:Math.max(0,(+$('#ps',d).value||1)-1),st:$('#s0',d).value.trim()||'q1',prog:$('#pg',d).value,ctl:1,auto:1,trace:1,edit:1,alpha:'01Λ'.replace('Λ','_')})};$('#go',d).onclick=go;go()}},
+{t:'Словарь',h:`<p class="lead">Все термины в одном месте.</p>
+<details open><summary><span class="pill t">Лента</span></summary>Бесконечный ряд ячеек — память машины.</details>
+<details><summary><span class="pill t">Ячейка</span></summary>Место на ленте, хранит один символ.</details>
+<details><summary><span class="pill t">Алфавит</span></summary>Допустимые символы; пустая ячейка входит в алфавит.</details>
+<details><summary><span class="pill t">Λ</span></summary>Обозначение пустой ячейки.</details>
+<details><summary><span class="pill h">Головка</span></summary>Видит одну ячейку, пишет в неё, сдвигается на одну ячейку: L, R или N.</details>
+<details><summary><span class="pill s">Состояние</span></summary>«Режим» машины: q1, q2…; stop — конец работы.</details>
+<details><summary><span class="pill p">Команда</span></summary>(состояние, символ) → (что записать, куда идти, новое состояние).</details>
+<details><summary><span class="pill p">Программа</span></summary>Таблица команд; для пары «состояние + символ» не больше одной команды.</details>
+<details><summary>Шаг</summary>Выполнение одной команды.</details>
+<details><summary>Нормальная и аварийная остановка</summary>Нормальная — переход в stop. Аварийная — для текущей пары нет команды.</details>
+<details><summary>Зацикливание</summary>Машина работает бесконечно и до stop не доходит.</details>
+<details><summary>Проход</summary>Движение головки в одну сторону до границы; в программе обычно отдельное состояние.</details>
+<details><summary>Трассировка</summary>Протокол работы: по строке на каждый шаг.</details>`,i(){}}
+];
+
+const nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);nav.appendChild(b)});
+function go(k){
+ k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+ [...nav.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});
+ $('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?`<button class="btn fs" id="fs" title="На весь экран">⛶</button>`:''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
+ card.replaceWith(n);card=n;
+ $('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
+ const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n);n.scrollIntoView({block:'nearest'});$('#nav .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=cur;if(e.key=='ArrowRight')go(k+1);if(e.key=='ArrowLeft')go(k-1)});
+let h0=0;try{h0=+location.hash.slice(2)||1}catch(e){h0=1}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>
