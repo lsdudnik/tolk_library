@@ -339,10 +339,10 @@ h1 span { color: var(--orange); }
 .footer-feedback a span { color: var(--orange); }
 .footer-right { display: flex; align-items: center; gap: 28px; }
 .footer-links { display: flex; align-items: center; gap: 20px; }
-.footer-links a { color: inherit; text-decoration: none; }
-.footer-links a:hover, .footer-links a:focus-visible { color: var(--orange-ink); }
+.footer-links a { color: var(--orange-ink); font: 600 var(--text-meta)/1.2 var(--heading); text-decoration: none; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
 .footer-links a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 4px; }
-.footer-links a span { color: var(--orange); }
+.footer-links a span { color: var(--orange); font-family: var(--mono); }
 .footer-mark { color: var(--ink); font-weight: 700; }
 .footer-mark span { color: var(--orange); }
 

@@ -143,9 +143,10 @@ body.has-site-chrome {
 #site-footer .site-footer-mark { color: var(--chrome-ink); font-weight: 700; }
 #site-footer .site-footer-mark span,
 #site-footer .site-footer-links a span { color: var(--chrome-orange); }
-#site-footer .site-footer-links a { color: inherit; text-decoration: none; }
+#site-footer .site-footer-links a span { font-family: var(--chrome-mono); }
+#site-footer .site-footer-links a { color: var(--chrome-orange-ink); font: 600 13px/1.2 var(--chrome-heading); text-decoration: none; }
 #site-footer .site-footer-links a:hover,
-#site-footer .site-footer-links a:focus-visible { color: var(--chrome-orange-ink); }
+#site-footer .site-footer-links a:focus-visible { color: var(--chrome-orange); text-decoration: underline; text-underline-offset: 4px; }
 #site-header a:focus-visible,
 #site-footer a:focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
 
