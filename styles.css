@@ -426,6 +426,7 @@ h1 span { color: var(--orange); }
   .shelf-caption { font-size: 14px; }
   .shelf-description { margin: -2px 0 14px; }
   .bookshelf { gap: 12px; padding-inline: 10px; }
+  .bookshelf--informatics > .book-item:nth-child(n + 5) { display: none; }
   .exam-shelf-arrow { width: 30px; height: 30px; font-size: 25px; }
   .bookshelf--exam { gap: 7px; padding-inline: 10px; }
   .exam-spine { flex-basis: 48px; height: 205px; }
