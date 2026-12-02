@@ -165,6 +165,31 @@ h1 span { color: var(--orange); }
 .future-note b { color: var(--ink-soft); font-weight: 500; }
 .future-plus { color: var(--orange); font-size: 25px; }
 .shelf-description { max-width: 760px; margin: -2px 0 16px 58px; color: var(--ink-soft); }
+.exam-shelf-wrap { position: relative; max-width: 1000px; padding-inline: 34px; }
+.exam-shelf-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0 0 3px;
+  border: 1px solid rgba(48,50,54,.22);
+  border-radius: 50%;
+  background: #F2EEE4;
+  color: #303236;
+  box-shadow: 0 2px 6px rgba(48,50,54,.18);
+  font: 500 28px/1 var(--heading);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background .18s ease, opacity .18s ease, box-shadow .18s ease;
+}
+.exam-shelf-arrow--left { left: 0; }
+.exam-shelf-arrow--right { right: 0; }
+.exam-shelf-arrow:hover:not(:disabled) { background: #fff; box-shadow: 0 3px 9px rgba(48,50,54,.24); }
+.exam-shelf-arrow:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.exam-shelf-arrow:disabled { opacity: .38; cursor: default; }
 .bookshelf--exam {
   flex-wrap: nowrap;
   align-items: flex-end;
@@ -177,6 +202,8 @@ h1 span { color: var(--orange); }
   scrollbar-color: #b7a98d transparent;
 }
 .exam-spine {
+  --exam-spine-bg: #6F7378;
+  --exam-spine-fg: #fff;
   position: relative;
   display: flex;
   flex: 0 0 52px;
@@ -188,13 +215,28 @@ h1 span { color: var(--orange); }
   border: 0;
   border-left: 5px solid rgba(255,255,255,.25);
   border-radius: 4px 5px 2px 2px;
-  background: linear-gradient(105deg, rgba(0,0,0,.12), transparent 34%), #6F7378;
-  color: #fff;
+  background: linear-gradient(105deg, rgba(0,0,0,.08), transparent 34%), var(--exam-spine-bg);
+  color: var(--exam-spine-fg);
   text-decoration: none;
   box-shadow: 3px 3px 5px rgba(48,50,54,.2), inset -5px 0 8px rgba(0,0,0,.1);
   scroll-snap-align: start;
   transition: transform .18s ease, box-shadow .18s ease;
 }
+.exam-spine[href*="scoring_scale_english"] { --exam-spine-bg: #D9C9A9; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_biology"] { --exam-spine-bg: #BFCBAE; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_geography"] { --exam-spine-bg: #D5BE9F; --exam-spine-fg: #303236; }
+.exam-spine[href$="scoring_scale.html"] { --exam-spine-bg: #B9C9BE; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_spanish"] { --exam-spine-bg: #DABBA1; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_history"] { --exam-spine-bg: #CFC09F; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_chinese"] { --exam-spine-bg: #D7AE9D; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_literature"] { --exam-spine-bg: #C8C29F; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_math_prof"] { --exam-spine-bg: #B7C5B8; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_german"] { --exam-spine-bg: #D3B6A4; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_social"] { --exam-spine-bg: #BFC3A7; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_russian"] { --exam-spine-bg: #D8B39C; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_physics"] { --exam-spine-bg: #B5C7CC; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_french"] { --exam-spine-bg: #C9B8A8; --exam-spine-fg: #303236; }
+.exam-spine[href*="scoring_scale_chemistry"] { --exam-spine-bg: #D4C58D; --exam-spine-fg: #303236; }
 .exam-spine:nth-child(4n + 2) { height: 208px; }
 .exam-spine:nth-child(4n + 3) { height: 216px; }
 .exam-spine-label {
@@ -210,11 +252,13 @@ h1 span { color: var(--orange); }
 .exam-spine-index {
   position: absolute;
   right: 0;
-  bottom: 7px;
+  bottom: 0;
   left: 0;
+  padding: 5px 0 6px;
+  background: #6F7378;
+  color: #fff;
   text-align: center;
   font: 700 12px var(--mono);
-  opacity: .85;
 }
 .exam-spine-status {
   position: absolute;
@@ -377,6 +421,8 @@ h1 span { color: var(--orange); }
   .shelf-caption { font-size: 14px; }
   .shelf-description { margin: -2px 0 14px; }
   .bookshelf { gap: 12px; padding-inline: 10px; }
+  .exam-shelf-wrap { padding-inline: 28px; }
+  .exam-shelf-arrow { width: 30px; height: 30px; font-size: 25px; }
   .bookshelf--exam { gap: 7px; padding-inline: 10px; }
   .exam-spine { flex-basis: 48px; height: 205px; }
   .exam-spine:nth-child(4n + 2) { height: 192px; }
