@@ -35,9 +35,9 @@
   });
 
   const getMaterialForm = (n) => {
-    const s = String(n);
-    if (s.length === 1) return 'материал';
-    if (n >= 2 && n <= 4 && !/(12|13|14)$/i.test(s)) return 'материала';
+    const lastTwo = n % 100;
+    if (n % 10 === 1 && lastTwo !== 11) return 'материал';
+    if (n % 10 >= 2 && n % 10 <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'материала';
     return 'материалов';
   };
 
