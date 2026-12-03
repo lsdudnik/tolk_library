@@ -1,5 +1,6 @@
 (() => {
   if (location.pathname === '/' || location.pathname.endsWith('/index.html')) return;
+  if (new URLSearchParams(location.search).get('embed') === '1') return;
   if (document.body.classList.contains('has-site-chrome')) return;
 
   const body = document.body;
@@ -120,7 +121,9 @@
     }, 6000);
   };
   copyBtn?.addEventListener('click', async () => {
-    const url = location.href;
+    const shareUrl = new URL(location.href);
+    shareUrl.searchParams.set('embed', '1');
+    const url = shareUrl.toString();
     let copied = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
