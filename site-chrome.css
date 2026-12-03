@@ -150,7 +150,7 @@ body.has-site-chrome {
 #site-header a:focus-visible,
 #site-footer a:focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
 
-#site-page-content { min-width: 0; }
+#site-page-content { width: 100%; min-width: 0; margin-inline: auto; }
 
 .site-copy-hint {
   position: fixed;
