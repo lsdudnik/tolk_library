@@ -14,15 +14,24 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
-.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
 #nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
-#nav button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer}
-#nav button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
-#nav button:hover{background:rgba(245,245,245,.7)}
-#nav button.seen b{background:#FBE0D3;border-color:var(--or2)}
-#nav button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
-#nav button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 14px var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.nav-toggle span{color:var(--or);font:700 16px var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
 .main{min-width:0}
 .pbar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
@@ -37,7 +46,7 @@ p{margin:0 0 12px}
 .btn:hover{background:#FBE0D3;transform:translateY(-2px)}
 .btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
 .btn:disabled{opacity:.35;pointer-events:none}
-.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.btn:focus-visible,.nav-toggle:focus-visible,#nav .nav-list>button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
@@ -59,16 +68,17 @@ p{margin:0 0 12px}
 .fr i{font-style:normal;padding:0 6px}.fr i:first-child{border-bottom:3px solid currentColor}
 .big{font-size:clamp(30px,5vw,54px);margin:8px 0;color:var(--or);display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-weight:700}
 .big .fr i{padding:0 10px}.big .op{color:var(--ink);margin:0 6px}
-.fr input{width:70px;font:700 24px var(--mono);text-align:center;padding:4px;border:2px solid var(--bd);border-radius:6px;background:#fff;margin:2px 0}
-.fr input+input{margin-top:6px}
+.fr input{width:74px;font:700 24px var(--mono);text-align:center;padding:4px;border:2px solid var(--bd);border-radius:6px;background:#fff;margin:0}
+.fr input+input{margin-top:0;border-top:3px solid currentColor;border-top-left-radius:0;border-top-right-radius:0}
+.fr input:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .task{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:6px 0}
-.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
 .tile{padding:6px 16px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--or);text-align:center;font:700 12px var(--mono);color:var(--mut);text-transform:uppercase}
 .tile b{display:block;font-size:clamp(22px,3vw,34px);color:var(--or)}
 details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:700}
 .tw{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;border-bottom:1px solid var(--bd);text-align:left}th{background:#E9E4F8;color:var(--prog);font:700 12px var(--mono);text-transform:uppercase}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
-@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;overflow-x:auto}#nav button span{display:none}#nav button{padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow-x:auto;padding-bottom:4px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex-direction:row;min-width:0;overflow-x:auto}.nav-list>button span{display:none}#nav .nav-list>button{padding:4px}.card{min-height:calc(100svh - 230px)}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.c.sep{margin-left:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -92,7 +102,7 @@ const S=[
 <div class="ctrl"><label>Разделить целое на частей: <input type="range" id="n" min="2" max="12" value="4"> <b id="nv"></b></label></div>
 <div id="b"></div><div class="big" id="f"></div><div class="q" id="t"></div>
 <div class="tip">💡 Нажимайте на части полоски — они будут закрашиваться. Двигайте ползунок и смотрите, как меняется дробь.</div>`,
-i(n){let N=4,sel=new Set([0,1,2].filter(x=>x<N)).add(0);sel=new Set([0]);
+i(n){let N=4,sel=new Set([0]);
  const r=()=>{$('#nv',n).textContent=N;$('#b',n).innerHTML=bar(N,k=>sel.has(k)?'on':'','pick');
   $$('.c',n).forEach(c=>c.onclick=()=>{const k=+c.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);r()});
   const m=sel.size;$('#f',n).innerHTML=fr(m,N);
@@ -114,11 +124,12 @@ i(n){const L=[[1,2],[2,3],[3,4],[2,5]];let cur=0,k=2;$('#c',n).innerHTML=chips(L
 <div class="tip">💡 Дробь готова, когда сократить её больше нельзя: у числителя и знаменателя нет общих делителей, кроме 1. Такая дробь называется <b>несократимой</b>.</div>`,
 i(n){const L=[[6,8],[12,18],[15,25],[8,12],[18,24],[20,30]];let cur=0,a,b,st;
  $('#c',n).innerHTML=chips(L.map(x=>x[0]+'/'+x[1]),0,'ch');
- $('#d',n).innerHTML=[2,3,5].map(d=>`<button class="btn" data-d="${d}">${d}</button>`).join('');
+ $('#d',n).innerHTML=[2,3,5,7,11].map(d=>`<button class="btn" data-d="${d}">${d}</button>`).join('');
+ const syncBtns=()=>{const done=gcd(a,b)==1;$$('[data-d]',n).forEach(x=>{x.disabled=done})};
  const r=(msg,cls)=>{$('#f',n).innerHTML=fr(a,b);$('#b',n).innerHTML=bar(b,j=>j<a?'on':'');const m=$('#m',n);m.className='msg '+(cls||'');
-  m.innerHTML=msg||(gcd(a,b)==1?`✅ Дробь несократима. Шагов: ${st}.`:'Выберите число, на которое делятся и числитель, и знаменатель.')};
+  m.innerHTML=msg||(gcd(a,b)==1?`✅ Дробь несократима. Шагов: ${st}.`:'Выберите число, на которое делятся и числитель, и знаменатель.');syncBtns()};
  const reset=()=>{[a,b]=L[cur];st=0;r()};
- $$('[data-d]',n).forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(gcd(a,b)==1)return r('',gcd(a,b)==1?'ok':'');
+ $$('[data-d]',n).forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(gcd(a,b)==1)return r(`✅ Дробь уже несократима. Шагов: ${st}.`,'ok');
   if(a%d||b%d)return r(`❌ ${a} и ${b} нельзя разделить на ${d} нацело. Попробуйте другое число.`,'bad');
   a/=d;b/=d;st++;r(gcd(a,b)==1?`✅ Дробь несократима. Шагов: ${st}.`:`Разделили на ${d}. Можно ли сократить ещё?`,gcd(a,b)==1?'ok':'')});
  $('#rs',n).onclick=reset;bindChips(n,'ch',x=>{cur=x;reset()});reset()}},
@@ -135,16 +146,17 @@ i(n){const L=[[2,7,3,7],[1,2,1,3],[1,4,1,6],[3,4,1,2],[1,3,1,6]];let cur=0,st=0;
   else if(st==1){f.innerHTML=`${fr(a,b)}<span class="op">+</span>${fr(c,d)}<span class="op">=</span>${fr(a2,M)}<span class="op">+</span>${fr(c2,M)}`;
    B.innerHTML=`<div class="lab">Первая дробь, кусочки по 1/${M}</div>`+bar(M,j=>j<a2?'on':'')+`<div class="lab">Вторая дробь, кусочки по 1/${M}</div>`+bar(M,j=>j<c2?'on2':'');
    t.innerHTML=b==d?`Приводить ничего не нужно — знаменатель уже общий: <b>${M}</b>.`:`Общий знаменатель — наименьшее число, которое делится и на ${b}, и на ${d}. Это <b>${M}</b>. Первую дробь умножили на ${M/b}, вторую — на ${M/d}.`;}
-  else{const N=s>M?2*M:M;f.innerHTML=`${fr(a2,M)}<span class="op">+</span>${fr(c2,M)}<span class="op">=</span>${fr(s,M)}`;
-   B.innerHTML=`<div class="lab">Сумма</div>`+bar(N,j=>j<a2?'on':j<s?'on2':'',N>M&&0?'':'')+'';
-   t.innerHTML=`Складываем числители: ${a2} + ${c2} = <b>${s}</b>, знаменатель не меняется. `+(s>M?`Числитель больше знаменателя — это <b>неправильная дробь</b>, она больше целого: ${Math.floor(s/M)} ${s%M?'и '+fr(s%M,M):''}. `:'')+(g>1?`Сократим на ${g}: ${fr(s/g,M/g)}.`:'Сократить нельзя — ответ готов.');go.disabled=true}};
+  else{const over=s>M,N=over?2*M:M;f.innerHTML=`${fr(a2,M)}<span class="op">+</span>${fr(c2,M)}<span class="op">=</span>${fr(s,M)}`;
+   B.innerHTML=`<div class="lab">Сумма${over?' (два целых по '+M+' частей)':''}</div>`+bar(N,j=>(j<a2?'on':j<s?'on2':'')+(over&&j===M?' sep':''));
+   t.innerHTML=`Складываем числители: ${a2} + ${c2} = <b>${s}</b>, знаменатель не меняется. `+(over?`Числитель больше знаменателя — это <b>неправильная дробь</b>, она больше целого: ${Math.floor(s/M)}${s%M?' '+fr(s%M,M):''}. `:'')+(g>1?`Сократим на ${g}: ${fr(s/g,M/g)}.`:'Сократить нельзя — ответ готов.');go.disabled=true}};
  $('#go',n).onclick=()=>{st++;r()};$('#rs',n).onclick=()=>{st=0;r()};bindChips(n,'ch',x=>{cur=x;st=0;r()});r()}},
 /* 5 */{t:'Тренажёр',h:`<p class="lead">Решайте задачи. Чтобы закончить, получите 10 верных ответов.</p>
-<div id="c"></div><div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div></div>
+<div id="c"></div><div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst">↺ Сбросить счёт</button></div>
 <div class="task" id="q"></div><div class="big" id="ans"></div><div id="hb"></div>
 <button class="btn p" id="chk">Проверить</button><button class="btn" id="hn">💡 Подсказка</button><button class="btn" id="nx2">Новая задача</button><div class="msg" id="m"></div>`,
-i(n){const M=['Сокращение','Сложение (знаменатели равны)','Сложение (разные)','Сравнение','Всё вперемешку'];let mode=4,T,ok=0,sr=0,tt=0,done=0;
+i(n){const M=['Сокращение','Сложение (знаменатели равны)','Сложение (разные)','Сравнение','Всё вперемешку'];let mode=4,T,ok=0,sr=0,tt=0;
  $('#c',n).innerHTML=chips(M,4,'ch');
+ const updScore=()=>{const o=$('#ok',n),s=$('#sr',n),t=$('#tt',n);if(o)o.textContent=ok;if(s)s.textContent=sr;if(t)t.textContent=tt};
  const gen=()=>{const ty=mode==4?rnd(0,3):mode;
   if(ty==0){const g=rnd(2,6),p=pick([[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[3,7],[5,6],[4,9]]);T={ty,a:p[0]*g,b:p[1]*g,exp:p,txt:`Сократите дробь ${fr(p[0]*g,p[1]*g)}`,hint:`Найдите число, на которое делятся и ${p[0]*g}, и ${p[1]*g}. Можно сокращать по шагам.`}}
   else if(ty==1){const q=rnd(4,10),a=rnd(1,q-2),c=rnd(1,q-1-a),s=a+c,g=gcd(s,q);T={ty,exp:[s/g,q/g],txt:`Найдите сумму: ${fr(a,q)} + ${fr(c,q)}`,hint:`Знаменатели одинаковые — сложите числители (${a}+${c}), знаменатель оставьте ${q}. Потом проверьте, можно ли сократить.`}}
@@ -155,31 +167,62 @@ i(n){const M=['Сокращение','Сложение (знаменатели �
   $$('[data-s]',n).forEach(b=>b.onclick=()=>chk(b.dataset.s));const x=$('#x',n);if(x)x.focus()};
  const msg=(h,c)=>{const m=$('#m',n);m.className='msg '+c;m.innerHTML=h};
  const chk=s=>{let good,val;
-  if(T.ty==3)val=s;else{const x=+$('#x',n).value,y=+$('#y',n).value;if(!x||!y)return msg('Впишите числитель и знаменатель.','bad');
-   if(x*T.exp[1]===y*T.exp[0]&&!(x===T.exp[0]&&y===T.exp[1]))return msg('Величина верная, но дробь ещё можно сократить. Сократите её до конца.','bad');val=[x,y]}
+  if(T.ty==3)val=s;else{
+   const rx=$('#x',n).value.trim(),ry=$('#y',n).value.trim();
+   if(rx===''||ry==='')return msg('Впишите числитель и знаменатель.','bad');
+   const x=+rx,y=+ry;
+   if(Number.isNaN(x)||Number.isNaN(y)||y<=0)return msg('Знаменатель должен быть больше нуля.','bad');
+   if(x===0)return msg('Числитель равен 0 — проверьте вычисления.','bad');
+   if(x*T.exp[1]===y*T.exp[0]&&!(x===T.exp[0]&&y===T.exp[1]))return msg('Величина верная, но дробь ещё можно сократить. Сократите её до конца.','bad');
+   val=[x,y]}
   good=T.ty==3?val===T.exp:val[0]===T.exp[0]&&val[1]===T.exp[1];tt++;
   if(good){ok++;sr++;msg(ok>=10?'🏆 Десять верных ответов! Вы отлично владеете дробями.':'✅ Верно! Нажмите «Новая задача».','ok')}else{sr=0;msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.','bad')}
-  $('#ok',n).textContent=ok;$('#sr',n).textContent=sr;$('#tt',n).textContent=tt;if(good)$('#nx2',n).focus()};
+  updScore();if(good)$('#nx2',n).focus()};
  $('#chk',n).onclick=()=>T.ty==3?msg('Выберите знак: <, = или >.','bad'):chk();
  $('#hn',n).onclick=()=>{$('#hb',n).innerHTML=`<div class="q">💡 ${T.hint}</div>`};
- $('#nx2',n).onclick=gen;bindChips(n,'ch',x=>{mode=x;gen()});
+ $('#nx2',n).onclick=gen;
+ $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus()};
+ bindChips(n,'ch',x=>{mode=x;gen()});
  n.addEventListener('keydown',e=>{if(e.key=='Enter'&&T.ty!=3)chk()});gen()}},
 /* 6 */{t:'Шпаргалка',h:`<p class="lead">Коротко о главном.</p>
-<div class="tw"><table><tr><th>Что нужно сделать<th>Правило<th>Пример</tr>
-<tr><td>Прочитать дробь<td>Сверху — сколько частей взяли, снизу — на сколько частей поделили<td>${fr(3,4)}: взяли 3 из 4</tr>
-<tr><td>Получить равную дробь<td>Умножить числитель и знаменатель на одно число<td>${fr(1,2)} = ${fr(3,6)}</tr>
-<tr><td>Сократить дробь<td>Разделить числитель и знаменатель на одно число<td>${fr(6,8)} = ${fr(3,4)}</tr>
-<tr><td>Сложить с одинаковыми знаменателями<td>Сложить числители, знаменатель оставить<td>${fr(2,7)} + ${fr(3,7)} = ${fr(5,7)}</tr>
-<tr><td>Сложить с разными знаменателями<td>Привести к общему знаменателю, потом сложить<td>${fr(1,2)} + ${fr(1,3)} = ${fr(5,6)}</tr>
-<tr><td>Сравнить дроби<td>Привести к общему знаменателю и сравнить числители<td>${fr(2,3)} &gt; ${fr(1,2)}, так как ${fr(4,6)} &gt; ${fr(3,6)}</tr></table></div>
+<div class="tw"><table><thead><tr><th>Что нужно сделать</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
+<tr><td>Прочитать дробь</td><td>Сверху — сколько частей взяли, снизу — на сколько частей поделили</td><td>${fr(3,4)}: взяли 3 из 4</td></tr>
+<tr><td>Получить равную дробь</td><td>Умножить числитель и знаменатель на одно число</td><td>${fr(1,2)} = ${fr(3,6)}</td></tr>
+<tr><td>Сократить дробь</td><td>Разделить числитель и знаменатель на одно число</td><td>${fr(6,8)} = ${fr(3,4)}</td></tr>
+<tr><td>Сложить с одинаковыми знаменателями</td><td>Сложить числители, знаменатель оставить</td><td>${fr(2,7)} + ${fr(3,7)} = ${fr(5,7)}</td></tr>
+<tr><td>Сложить с разными знаменателями</td><td>Привести к общему знаменателю, потом сложить</td><td>${fr(1,2)} + ${fr(1,3)} = ${fr(5,6)}</td></tr>
+<tr><td>Сравнить дроби</td><td>Привести к общему знаменателю и сравнить числители</td><td>${fr(2,3)} &gt; ${fr(1,2)}, так как ${fr(4,6)} &gt; ${fr(3,6)}</td></tr></tbody></table></div>
 <details open><summary>Числитель и знаменатель</summary>Знаменатель говорит, на сколько равных частей поделили целое. Числитель — сколько таких частей взяли.</details>
 <details><summary>Общий знаменатель</summary>Это число, которое делится на оба знаменателя. Удобнее всего брать наименьшее такое число.</details>
 <details><summary>Неправильная дробь</summary>Дробь, у которой числитель больше знаменателя или равен ему. Она не меньше одного целого.</details>`,i(){}}
 ];
-const nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
-S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);nav.appendChild(b)});
+const tm=$('#tm'),nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
+const NAV_KEY='tolk_fractions_nav_collapsed';
+const toggleBtn=document.createElement('button');
+toggleBtn.type='button';
+toggleBtn.className='nav-toggle';
+toggleBtn.innerHTML='<span class="label">Разделы</span><span>‹</span>';
+nav.appendChild(toggleBtn);
+const navList=document.createElement('div');
+navList.className='nav-list';
+S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+nav.appendChild(navList);
+function setNavCollapsed(collapsed,save=true){
+ nav.classList.toggle('collapsed',collapsed);
+ tm.classList.toggle('nav-collapsed',collapsed);
+ toggleBtn.setAttribute('aria-expanded',String(!collapsed));
+ toggleBtn.setAttribute('aria-label',collapsed?'Развернуть меню разделов':'Свернуть меню разделов');
+ toggleBtn.title=collapsed?'Развернуть меню разделов':'Свернуть меню разделов';
+ const arrow=toggleBtn.lastElementChild;
+ if(arrow)arrow.textContent=collapsed?'›':'‹';
+ if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch(e){}}
+}
+let savedNav=false;
+try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
+setNavCollapsed(savedNav,false);
+toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
 function go(k){k=Math.max(0,Math.min(S.length-1,k));seen.add(k);cur=k;try{history.replaceState(null,'','#s'+(k+1))}catch(e){}
- [...nav.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
+ [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
