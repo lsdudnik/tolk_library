@@ -25,21 +25,26 @@
   const path = location.pathname;
   const isInformaticsPage = path.includes('/shelves/informatics/');
   const isLanguagesPage = path.includes('/shelves/languages/');
+  const isMathPage = path.includes('/shelves/math/');
   const isExamPage = path.includes('/shelves/exams/');
   const backHref = isInformaticsPage
     ? 'index.html'
     : isLanguagesPage
       ? '../../index.html#spanish'
-      : isExamPage
-        ? '../../index.html#scores'
-        : '../../index.html';
+      : isMathPage
+        ? '../../index.html#math'
+        : isExamPage
+          ? '../../index.html#scores'
+          : '../../index.html';
   const backLabel = isInformaticsPage
     ? 'На полку'
     : isLanguagesPage
       ? 'К языкам'
-      : isExamPage
-        ? 'К шкалам'
-        : 'На главную';
+      : isMathPage
+        ? 'К математике'
+        : isExamPage
+          ? 'К шкалам'
+          : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">
