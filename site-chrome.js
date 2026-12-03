@@ -35,7 +35,7 @@
   const backLabel = isInformaticsPage
     ? 'На полку'
     : isSpanishPage
-      ? 'К испанскому'
+      ? 'К языкам'
       : isExamPage
         ? 'К шкалам'
         : 'На главную';
