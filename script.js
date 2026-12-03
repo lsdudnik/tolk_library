@@ -34,8 +34,15 @@
     cover.setAttribute("aria-label", `Показать описание: ${entry.title}`);
   });
 
+  const getMaterialForm = (n) => {
+    const s = String(n);
+    if (s.length === 1) return 'материал';
+    if (n >= 2 && n <= 4 && !/(12|13|14)$/i.test(s)) return 'материала';
+    return 'материалов';
+  };
+
   document.querySelectorAll("[data-library-count]").forEach((count) => {
-    count.textContent = `${Object.keys(library).length} всего`;
+    count.textContent = `${Object.keys(library).length} ${getMaterialForm(Object.keys(library).length)}`;
   });
 
   document.querySelectorAll("[data-exam-shelf]").forEach((wrap) => {
