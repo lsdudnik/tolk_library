@@ -1,5 +1,10 @@
 (() => {
-  if (location.pathname === '/' || location.pathname.endsWith('/index.html')) return;
+  const scriptEl = document.currentScript;
+  const rootIndexPath = scriptEl ? new URL('index.html', scriptEl.src).pathname : '/index.html';
+  const currentPath = location.pathname.endsWith('/')
+    ? location.pathname + 'index.html'
+    : location.pathname;
+  if (currentPath === rootIndexPath) return;
   if (new URLSearchParams(location.search).get('embed') === '1') return;
   if (document.body.classList.contains('has-site-chrome')) return;
 
@@ -30,12 +35,12 @@
   const backHref = isInformaticsPage
     ? 'index.html'
     : isLanguagesPage
-      ? '../../index.html#spanish'
+      ? `${rootIndexPath}#spanish`
       : isMathPage
-        ? '../../index.html#math'
+        ? `${rootIndexPath}#math`
         : isExamPage
-          ? '../../index.html#scores'
-          : '../../index.html';
+          ? `${rootIndexPath}#scores`
+          : rootIndexPath;
   const backLabel = isInformaticsPage
     ? 'На полку'
     : isLanguagesPage
@@ -49,7 +54,7 @@
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">
       <button class="site-copy-link" type="button">Скопировать ссылку</button>
-      <a class="site-brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
+      <a class="site-brand" href="${rootIndexPath}" aria-label="ТОЛКовая методичка — на главную">
         <span class="site-brand-mark" aria-hidden="true">Т</span>
         <span class="site-brand-name">ТОЛКовая<br>методичка</span>
       </a>
@@ -159,7 +164,7 @@
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('site-chrome.css', document.currentScript.src).href;
+  stylesheet.href = new URL('site-chrome.css', scriptEl.src).href;
   document.head.append(stylesheet);
 
   const fonts = document.createElement('link');
