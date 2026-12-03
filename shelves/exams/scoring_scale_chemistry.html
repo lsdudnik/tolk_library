@@ -37,7 +37,7 @@ body{
   display:flex;
   flex-direction:column;
   align-items:stretch;
-  padding:clamp(12px,2.5vw,28px);
+  padding:0;
   overflow-x:hidden;
 }
 
@@ -58,7 +58,7 @@ body{
 }
 
 .app{
-  width:min(1440px,100%);
+  width:min(1360px,calc(100% - 64px));
   margin:clamp(28px,4vh,48px) auto 40px;
   display:flex;
   flex-direction:column;
@@ -396,6 +396,8 @@ button.task{appearance:none}
 }
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1440px){.app{width:min(1440px,calc(100% - 96px))}}
+@media(max-width:680px){.app{width:min(600px,calc(100% - 32px))}}
 </style>
 <script src="../../site-chrome.js" defer></script>
   <script src="../../metrika.js" defer></script>
