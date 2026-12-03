@@ -101,7 +101,7 @@ window.TOLK_CATALOG = [
     format: "Инструмент",
     language: "испанский",
     keywords: ["испанский", "время", "часы", "произношение", "озвучка", "que hora es"],
-    url: "shelves/spanish/que-hora-es-ahora.html"
+    url: "shelves/languages/que-hora-es-ahora.html"
   },
   {
     id: "verbos-espanoles",
@@ -113,7 +113,7 @@ window.TOLK_CATALOG = [
     format: "Справочник",
     language: "испанский",
     keywords: ["испанский", "глаголы", "presente", "спряжение", "gustar", "грамматика"],
-    url: "shelves/spanish/verbos-espanoles.html"
+    url: "shelves/languages/verbos-espanoles.html"
   },
   {
     id: "scale-english",

@@ -24,18 +24,18 @@
   header.className = 'site-header';
   const path = location.pathname;
   const isInformaticsPage = path.includes('/shelves/informatics/');
-  const isSpanishPage = path.includes('/shelves/spanish/');
+  const isLanguagesPage = path.includes('/shelves/languages/');
   const isExamPage = path.includes('/shelves/exams/');
   const backHref = isInformaticsPage
     ? 'index.html'
-    : isSpanishPage
+    : isLanguagesPage
       ? '../../index.html#spanish'
       : isExamPage
         ? '../../index.html#scores'
         : '../../index.html';
   const backLabel = isInformaticsPage
     ? 'На полку'
-    : isSpanishPage
+    : isLanguagesPage
       ? 'К языкам'
       : isExamPage
         ? 'К шкалам'
