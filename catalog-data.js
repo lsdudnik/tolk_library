@@ -92,6 +92,17 @@ window.TOLK_CATALOG = [
     url: "shelves/informatics/logic_digger.html"
   },
   {
+    id: "zauchka",
+    title: "Заучка.",
+    description: "Вставьте список слов или фраз — и сразу начинайте учить. Ничего лишнего: только слова, перевод и тренировка.",
+    subject: "Иностранные языки",
+    shelf: "Иностранные языки",
+    shelfId: "spanish",
+    format: "Тренажёр",
+    keywords: ["заучка", "слова", "фразы", "запоминание", "лексика", "иностранные языки", "тренажёр"],
+    url: "shelves/languages/Zauchka/index.html"
+  },
+  {
     id: "que-hora-es-ahora",
     title: "¿Qué hora es ahora?",
     description: "Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.",
