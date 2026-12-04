@@ -33,6 +33,8 @@
   const isInformaticsPage = path.includes('/shelves/informatics/');
   const isLanguagesPage = path.includes('/shelves/languages/');
   const isMathPage = path.includes('/shelves/math/');
+  const isRussianPage = path.includes('/shelves/russian/');
+  const isBiologyPage = path.includes('/shelves/biology/');
   const isExamPage = path.includes('/shelves/exams/');
   const backHref = isInformaticsPage
     ? 'index.html'
@@ -40,18 +42,26 @@
       ? `${rootIndexPath}#spanish`
       : isMathPage
         ? `${rootIndexPath}#math`
-        : isExamPage
-          ? `${rootIndexPath}#scores`
-          : rootIndexPath;
+        : isRussianPage
+          ? `${rootIndexPath}#russian`
+          : isBiologyPage
+            ? `${rootIndexPath}#biology`
+            : isExamPage
+              ? `${rootIndexPath}#scores`
+              : rootIndexPath;
   const backLabel = isInformaticsPage
     ? 'На полку'
     : isLanguagesPage
       ? 'К языкам'
       : isMathPage
         ? 'К математике'
-        : isExamPage
-          ? 'К шкалам'
-          : 'На главную';
+        : isRussianPage
+          ? 'К русскому языку'
+          : isBiologyPage
+            ? 'К биологии'
+            : isExamPage
+              ? 'К шкалам'
+              : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">

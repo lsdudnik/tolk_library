@@ -170,6 +170,20 @@ h1 span { color: var(--orange); }
 .future-note b { color: var(--ink-soft); font-weight: 500; }
 .future-plus { color: var(--orange); font-size: 25px; }
 .shelf-description { max-width: 760px; margin: -2px 0 16px 58px; color: var(--ink-soft); }
+.bookshelf--empty {
+  min-height: 128px;
+  align-items: center;
+  justify-content: center;
+  border-bottom-color: #c9bda6;
+  background: linear-gradient(180deg, rgba(216,214,201,.16), rgba(216,214,201,.05));
+}
+.shelf-empty {
+  margin: 0;
+  padding: 30px 16px;
+  color: var(--muted);
+  font: 14px/1.6 var(--mono);
+  text-align: center;
+}
 .exam-shelf-wrap { position: relative; max-width: 100%; }
 .exam-shelf-wrap:not(.is-scrollable) { width: 100%; margin-inline: 0; }
 .exam-shelf-wrap:not(.is-scrollable) .exam-shelf-arrow { display: none; }
