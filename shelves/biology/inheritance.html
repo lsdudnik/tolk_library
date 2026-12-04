@@ -424,6 +424,7 @@ setNavCollapsed(savedNav,false);
 toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
 function go(k){k=Math.max(0,Math.min(S.length-1,k));seen.add(k);cur=k;try{history.replaceState(null,'','#s'+(k+1))}catch(e){}
  [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
+ navList.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
