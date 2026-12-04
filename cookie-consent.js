@@ -34,6 +34,21 @@
     } catch (error) {}
   }
 
+  function clearMetrikaCookies() {
+    var names = document.cookie.split(';').map(function (c) {
+      return c.split('=')[0].trim();
+    });
+    var parts = location.hostname.split('.');
+    var domains = ['', location.hostname, '.' + location.hostname];
+    if (parts.length > 2) domains.push('.' + parts.slice(-2).join('.'));
+    names.forEach(function (name) {
+      if (name.indexOf('_ym_') !== 0) return;
+      domains.forEach(function (d) {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+
   function ensureStyles() {
     if (document.getElementById('tolk-cookie-styles')) return;
     var style = document.createElement('style');
@@ -100,8 +115,13 @@
       loadMetrika();
     });
     banner.querySelector('[data-cookie-decline]').addEventListener('click', function () {
+      var wasAccepted = readConsent() === 'accepted';
       writeConsent('declined');
       closeBanner();
+      if (wasAccepted) {
+        clearMetrikaCookies();
+        location.reload();
+      }
     });
   }
 
