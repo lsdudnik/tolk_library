@@ -40,9 +40,8 @@
 
     ym(COUNTER_ID, 'init', {
       ssr: true,
-      webvisor: true,
+      webvisor: false,
       clickmap: true,
-      ecommerce: 'dataLayer',
       referrer: document.referrer,
       url: location.href,
       accurateTrackBounce: true,
