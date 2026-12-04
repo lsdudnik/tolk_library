@@ -338,6 +338,14 @@ h1 span { color: var(--orange); }
 .footer-feedback a { color: var(--orange-ink); text-underline-offset: 3px; }
 .footer-feedback a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 4px; }
 .footer-feedback a span { color: var(--orange); }
+.footer-legal { flex: 1 0 100%; margin: 4px 0 0; font-size: 12px; }
+.footer-legal a,
+.footer-legal button { color: var(--muted); text-underline-offset: 3px; }
+.footer-legal button { padding: 0; border: 0; background: transparent; font: inherit; text-decoration: underline; cursor: pointer; }
+.footer-legal a:hover,
+.footer-legal a:focus-visible,
+.footer-legal button:hover,
+.footer-legal button:focus-visible { color: var(--orange-ink); }
 .footer-right { display: flex; align-items: center; gap: 28px; }
 .footer-links { display: flex; align-items: center; gap: 20px; }
 .footer-links a { color: var(--orange-ink); font: 600 var(--text-meta)/1.2 var(--heading); text-decoration: none; }

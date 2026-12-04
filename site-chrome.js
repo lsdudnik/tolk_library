@@ -1,6 +1,8 @@
 (() => {
   const scriptEl = document.currentScript;
   const rootIndexPath = scriptEl ? new URL('index.html', scriptEl.src).pathname : '/index.html';
+  const cookieHref = scriptEl ? new URL('cookie-consent.html', scriptEl.src).pathname : '/cookie-consent.html';
+  const privacyHref = scriptEl ? new URL('privacy.html', scriptEl.src).pathname : '/privacy.html';
   const currentPath = location.pathname.endsWith('/')
     ? location.pathname + 'index.html'
     : location.pathname;
@@ -71,7 +73,8 @@
         <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="site-channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
-    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a></p>`;
+    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a></p>
+    <p class="site-footer-legal"><a href="${cookieHref}">Согласие на использование cookie</a> · <a href="${privacyHref}">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></p>`;
 
   const copyHint = document.createElement('div');
   copyHint.className = 'site-copy-hint';
@@ -171,4 +174,12 @@
   fonts.rel = 'stylesheet';
   fonts.href = 'https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&display=swap';
   document.head.append(fonts);
+
+  if (scriptEl && !document.querySelector('script[data-tolk-cookie-consent]')) {
+    const consentScript = document.createElement('script');
+    consentScript.src = new URL('cookie-consent.js', scriptEl.src).href;
+    consentScript.defer = true;
+    consentScript.setAttribute('data-tolk-cookie-consent', '');
+    document.head.append(consentScript);
+  }
 })();
