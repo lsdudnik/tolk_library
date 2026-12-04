@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ударения: ЕГЭ № 4 — тренажёр</title>
+  <style>
+    :root {
+      --bg: #eceeed;
+      --surface: #f5f5f5;
+      --card: #fafafa;
+      --line: #c3c6c8;
+      --ink: #2c2f34;
+      --ink2: #52565e;
+      --btn: #e1e3e4;
+      --btnh: #d4d7d8;
+      --ok: #dbe6dc;
+      --okb: #6d8a70;
+      --bad: #ecdcdb;
+      --badb: #a07471;
+      --hint: #ece6d2;
+      --hintb: #a39560;
+      --h: 'Unbounded', 'Trebuchet MS', system-ui, sans-serif;
+      --t: 'Zen Maru Gothic', 'Segoe UI', system-ui, sans-serif;
+      --m: 'Anonymous Pro', 'Courier New', monospace;
+      --pad: clamp(10px, 3.5vw, 16px);
+      --r: clamp(8px, 2.5vw, 14px);
+      --bw: clamp(1px, .4vw, 2px);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: clamp(15px, 3.8vw, 18px)/1.45 var(--t);
+      min-height: 100vh
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(10px, 3vw, 20px) clamp(8px, 3vw, 16px) 40px
+    }
+
+    h1 {
+      font: 600 clamp(15px, 4.6vw, 24px)/1.25 var(--h);
+      margin: 0 0 2px
+    }
+
+    h2 {
+      font: 600 clamp(14px, 4vw, 18px)/1.3 var(--h);
+      margin: 0 0 8px
+    }
+
+    .sub {
+      color: var(--ink2);
+      margin: 0 0 clamp(8px, 2.5vw, 16px);
+      font-size: clamp(13px, 3.5vw, 16px)
+    }
+
+    .panel {
+      background: var(--surface);
+      border: var(--bw) solid var(--line);
+      border-radius: var(--r);
+      padding: var(--pad);
+      margin-bottom: clamp(8px, 2.5vw, 14px)
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(6px, 2vw, 8px);
+      align-items: center
+    }
+
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--btn);
+      border: var(--bw) solid var(--line);
+      border-radius: clamp(7px, 2vw, 10px);
+      padding: clamp(6px, 2vw, 8px) clamp(10px, 3vw, 14px);
+      cursor: pointer;
+      transition: background .15s;
+      min-height: 40px;
+      touch-action: manipulation
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--btnh)
+    }
+
+    button:disabled {
+      cursor: default
+    }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px
+    }
+
+    #sizes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(4px, 1.5vw, 8px)
+    }
+
+    .size {
+      font-family: var(--m);
+      font-size: clamp(17px, 5vw, 22px);
+      min-width: 0;
+      padding: 6px 0
+    }
+
+    .size[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink)
+    }
+
+    .prim {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink)
+    }
+
+    .prim:hover:not(:disabled) {
+      background: #43474e
+    }
+
+    .big {
+      width: 100%;
+      font-size: clamp(16px, 4.5vw, 20px);
+      padding: 12px 20px;
+      margin-top: 4px
+    }
+
+    .prog {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--m);
+      font-size: clamp(16px, 4.5vw, 20px);
+      color: var(--ink2)
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--btn);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 4px 0 clamp(8px, 3vw, 16px)
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--ink2);
+      transition: width .3s
+    }
+
+    .ctx {
+      color: var(--ink2);
+      text-align: center;
+      min-height: 1.4em;
+      font-style: italic;
+      font-size: clamp(13px, 3.6vw, 16px)
+    }
+
+    .word {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      margin: clamp(8px, 3vw, 16px) 0;
+      font: 500 40px/1.2 var(--h);
+      white-space: nowrap;
+      overflow: hidden
+    }
+
+    .word span {
+      padding: .1em 0
+    }
+
+    .word button {
+      font: inherit;
+      min-height: 0;
+      padding: .06em .08em;
+      border-width: .03em;
+      border-radius: .2em;
+      background: var(--card);
+      margin: 0
+    }
+
+    .word button.right {
+      background: var(--ok);
+      border-color: var(--okb)
+    }
+
+    .word button.wrong {
+      background: var(--bad);
+      border-color: var(--badb);
+      text-decoration: line-through
+    }
+
+    .box {
+      border: var(--bw) solid;
+      border-radius: clamp(7px, 2vw, 10px);
+      padding: 8px clamp(10px, 3vw, 14px);
+      margin: 8px 0;
+      font-size: clamp(14px, 3.8vw, 17px)
+    }
+
+    .hint {
+      background: var(--hint);
+      border-color: var(--hintb)
+    }
+
+    .res.ok {
+      background: var(--ok);
+      border-color: var(--okb)
+    }
+
+    .res.bad {
+      background: var(--bad);
+      border-color: var(--badb)
+    }
+
+    .form {
+      font: 600 clamp(17px, 5vw, 24px) var(--h);
+      margin: 2px 0;
+      word-break: break-word
+    }
+
+    .act {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px
+    }
+
+    .act .prim {
+      width: 100%
+    }
+
+    .score {
+      font: 600 clamp(28px, 9vw, 52px) var(--h);
+      text-align: center;
+      margin: 4px 0 0
+    }
+
+    .pct {
+      text-align: center;
+      font-family: var(--m);
+      font-size: clamp(18px, 5vw, 24px);
+      color: var(--ink2);
+      margin: 0
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none
+    }
+
+    li.err {
+      background: var(--card);
+      border: var(--bw) solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 6px 0
+    }
+
+    li.err b {
+      font-family: var(--h);
+      font-weight: 600;
+      word-break: break-word;
+      font-size: clamp(14px, 4vw, 17px)
+    }
+
+    .small {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: var(--ink2)
+    }
+
+    .notes ul {
+      list-style: disc;
+      padding-left: 20px
+    }
+
+    .notes li {
+      margin: 5px 0;
+      font-size: clamp(13px, 3.5vw, 15px)
+    }
+
+    summary {
+      cursor: pointer;
+      font: 600 clamp(13px, 3.6vw, 16px) var(--h);
+      padding: 2px 0
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px
+    }
+
+    .stack button {
+      flex: 1 1 140px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media (min-width:600px) {
+      .act .prim {
+        width: auto
+      }
+
+      .big {
+        width: auto;
+        min-width: 220px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Ударения: ЕГЭ № 4</h1>
+    <p class="sub">Орфоэпический список ФИПИ · кампания 2027</p>
+
+    <!-- Сцена 0: старт -->
+    <section id="scene0">
+      <div class="panel">
+        <h2>Сколько слов потренируем?</h2>
+        <div role="group" aria-label="Размер сессии" id="sizes"></div>
+        <p class="small" id="avail"></p>
+        <button id="start" class="prim big" type="button">Начать</button>
+      </div>
+      <div class="panel notes">
+        <details id="notes">
+          <summary>Примечания на 2027 год</summary>
+          <ul>
+            <li>Слова из списков прошлых лет (нарОст, пОручни, жилОсь, навралА, совралА, сорИт, кормЯщий, поднЯв,
+              донЕльзя, зАтемно) в предстоящей кампании не используются: их нет в утверждённом государственном словаре
+              либо они стилистически маркированы.</li>
+            <li>В заданиях КИМ слова из актуального списка могут стоять в других грамматических формах, но ударение
+              сохраняется таким, как указано в списке.</li>
+            <li>Если слово может звучать с побочным ударением, в списке и в КИМ отмечено только основное.</li>
+            <li>В задании 4 буква Ё может быть напечатана как Е. Вариант «свеклА» неверен, поэтому в тренажёре слова с ё
+              показаны с буквой е.</li>
+            <li>В КИМ наряду с формой 3-го лица ед. числа у глагола может быть любая личная форма.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Сцена 1: тренировка -->
+    <section id="scene1" hidden>
+      <div class="panel">
+        <div class="row">
+          <button id="toStart" type="button">← К настройкам</button>
+          <button id="restart" type="button">↻ Заново</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
+        <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
+            id="bar"></i></div>
+        <div class="ctx" id="ctx"></div>
+        <div class="word" id="word" role="group" aria-label="Слово: выберите ударную гласную"></div>
+        <div class="row" style="justify-content:center">
+          <button id="hintBtn" type="button">💡 Подсказка</button>
+        </div>
+        <div class="box hint" id="hint" hidden></div>
+        <div class="box res" id="res" hidden></div>
+        <div class="act"><button id="next" class="prim" type="button" hidden>Дальше →</button></div>
+      </div>
+    </section>
+
+    <!-- Сцена 2: итоги -->
+    <section id="scene2" hidden>
+      <div class="panel">
+        <h2 style="text-align:center">Результат</h2>
+        <p class="score" id="fin"></p>
+        <p class="pct" id="pct"></p>
+        <div id="errs"></div>
+        <div class="stack">
+          <button id="again" class="prim" type="button">Новая сессия</button>
+          <button id="redo" type="button" hidden>Повторить ошибки</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between">
+          <strong>История сессий</strong>
+          <button id="clr" type="button">Очистить</button>
+        </div>
+        <ul id="hist" class="small"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* База слов. Ударная гласная — ЗАГЛАВНАЯ (в начале слова тоже: «Иксы» = ударное И).
+       Элементы разделяются переносом строки, «;» или «,». Текст в скобках — уточнение. */
+    const CATS = [
+      {
+        name: "существительное",
+        hint: "Вспомните родственные слова и другие формы. В КИМ слово может стоять в другой форме, но ударение остаётся тем же.",
+        data: `аэропОрты
+бАнты
+бОроду
+бухгАлтеров
+вероисповЕдание
+водопровОд
+газопровОд
+граждАнство
+дефИс
+дешевИзна
+диспансЕр
+договорЁнность
+докумЕнт
+досУг
+еретИк
+жалюзИ
+знАчимость
+Иксы
+каталОг
+квартАл (во всех значениях)
+киломЕтр
+кОнусов
+корЫсть
+крАны
+кремЕнь; кремнЯ
+лЕкторов
+лОктя, локтЕй
+лыжнЯ
+мЕстностей
+намЕрение
+нЕдруг
+недУг
+некролОг
+нЕнависть
+нефтепровОд
+новостЕй
+нОгтя
+Отрочество
+партЕр
+портфЕль
+придАное
+призЫв
+свЁкла
+сирОты
+созЫв
+сосредотОчение
+срЕдства
+стАтуя
+столЯр
+тамОжня
+тОрты
+тУфля
+цемЕнт
+цЕнтнер
+цепОчка
+шАрфы
+шофЁр
+экспЕрт`},
+      {
+        name: "прилагательное",
+        hint: "Проверьте краткую форму и степени сравнения: ударение может смещаться.",
+        data: `вернА
+знАчимый
+красИвее, красИвейший
+кУхонный
+ловкА
+мозаИчный
+оптОвый
+прозорлИвый; прозорлИва
+слИвовый`},
+      {
+        name: "глагол",
+        hint: "Сравните формы рода и числа: в женском роде прошедшего времени ударение часто падает на окончание. Подумайте и о суффиксах -ить, -ать.",
+        data: `бралА, бралАсь
+взялА, взялАсь
+влилАсь
+ворвалАсь
+воспринЯть; воспринялА
+воссоздалА
+вручИт
+гналА, гналАсь
+добралА, добралАсь
+дождалАсь
+дозвонИтся
+дозИровать
+ждалА
+закУпорить
+занЯть; зАнял, занялА, зАняли
+заперлА
+запломбировАть
+защемИт, защемИть
+звалА
+звонИт
+кАшлянуть
+клАла
+клЕить
+крАлась
+кровоточИть
+лгалА
+лилА, лилАсь
+наделИт
+надорвалАсь
+назвалАсь
+накренИтся
+налилА
+нарвалА
+начАть; нАчал, началА, нАчали
+обзвонИт
+облегчИть; облегчИт
+облилАсь
+обнялАсь
+обогналА
+ободралА
+ободрИть; ободрИт
+ободрИться; ободрИтся
+обострИть
+одолжИть; одолжИт
+озлОбить
+оклЕить
+окружИт
+опОшлить
+освЕдомиться; освЕдомится
+отбылА
+отдалА
+откУпорить
+отозвалА, отозвалАсь
+перезвонИт
+перелилА
+плодоносИть
+пломбировАть
+повторИт
+позвалА
+позвонИт
+полилА
+положИть; положИл
+понЯть; понялА
+послАла
+прибЫть; прИбыл, прибылА, прИбыли
+принЯть; прИнял, принялА, прИняли
+рвалА
+сверлИт
+снялА
+создалА
+сорвалА
+убралА
+углубИть
+укрепИт
+чЕрпать
+щемИт
+щЁлкать`},
+      {
+        name: "причастие",
+        hint: "Вспомните исходный глагол и суффикс: в -ённых формах ударение часто на Ё/Е суффикса, в кратких формах оно может смещаться.",
+        data: `довезЁнный
+зАгнутый
+зАнятый; занятА
+зАпертый
+заселЁнный; заселенА
+кровоточАщий
+нажИвший
+налИвший
+нанЯвшийся
+начАвший
+нАчатый
+низведЁнный
+облегчЁнный
+ободрЁнный
+обострЁнный
+отключЁнный
+повторЁнный
+поделЁнный
+понЯвший
+прИнятый; принятА
+приручЁнный
+прожИвший
+снятА
+сОгнутый
+углублЁнный`},
+      {
+        name: "деепричастие",
+        hint: "Сравните с глаголом и причастием от того же корня: ударение в деепричастии определяется по норме списка.",
+        data: `закУпорив
+начАв
+начАвшись
+отдАв
+понЯв
+прибЫв
+создАв`},
+      {
+        name: "наречие",
+        hint: "Наречия часто образованы от сочетаний слов. Вспомните, на какой слог падает ударение в приставке или корне.",
+        data: `вОвремя
+дОверху
+дОнизу
+дОсуха
+зАсветло
+надОлго, ненадОлго`}
+    ];
+    const MANUAL = [
+      { s: "Отзыв", ctx: "существительное: о книге — отклик, мнение, рецензия", hint: "Значение «отклик, мнение» противопоставлено значению «возвращение».", why: "Отзыв о книге — Отзыв. Отзыв посла — отзЫв (от глагола «отозвАть»)." },
+      { s: "отзЫв", ctx: "существительное: посла из страны — требование вернуться", hint: "Образовано от глагола «отозвать» (потребовать возвращения).", why: "Отзыв посла — отзЫв. Отзыв о книге — Отзыв." }
+    ];
+    const OVER = {
+      "свЁкла": "Буква ё всегда ударная. В задании ЕГЭ она может быть напечатана как е, поэтому вариант «свеклА» неверен.",
+      "щЁлкать": "Буква ё всегда ударная; в КИМ она может быть напечатана как е.",
+      "шофЁр": "Буква ё всегда ударная; в КИМ она может быть напечатана как е.",
+      "начАть": "Глагол «начать»: начАть, нАчал, началА, нАчали. В женском роде ударение на окончании."
+    };
+    const VOW = "аеёиоуыэюя", VUP = VOW.toUpperCase();
+    const DICT = [], seen = new Set();
+    function add(s, cat, ctx, hint, why) {
+      s = s.trim(); if (!s || seen.has(s)) return;
+      const idx = [...s].findIndex(c => VUP.includes(c));
+      if (idx < 0) return; seen.add(s);
+      const word = s.toLowerCase();
+      DICT.push({
+        word, idx, form: word.slice(0, idx) + word[idx].toUpperCase() + word.slice(idx + 1),
+        shown: word.replace(/ё/g, "е"), ctx, hint, why: why || "Норма: " + s + "."
+      });
+    }
+    CATS.forEach(c => c.data.split(/[\n;,]+/).forEach(raw => {
+      const m = raw.match(/^(.*?)\s*\((.*)\)\s*$/);
+      const s = (m ? m[1] : raw).trim(), extra = m ? m[2] : "";
+      if (!s) return;
+      add(s, c.name, extra ? c.name + ": " + extra : c.name, c.hint, "Норма: " + s + "." + (OVER[s] ? " " + OVER[s] : ""));
+    }));
+    MANUAL.forEach(o => add(o.s, "", o.ctx, o.hint, o.why));
+
+    const SIZES = [10, 15, 20, 30, 0];
+    const KEY = "tolk-stress-history-v2";
+    let size = 10, queue = [], pos = 0, score = 0, errors = [], answered = false;
+    const $ = id => document.getElementById(id);
+    const store = {
+      get() { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch (e) { return [] } },
+      set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
+    };
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
+    const scene = n => [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+    const qLen = () => size === 0 ? DICT.length : Math.min(size, DICT.length);
+
+    function buildSizes() {
+      SIZES.forEach(n => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "size"; b.dataset.n = n;
+        b.textContent = n === 0 ? "Все" : n;
+        b.setAttribute("aria-label", n === 0 ? "Все слова (" + DICT.length + ")" : n + " слов");
+        b.addEventListener("click", () => { size = n; markSizes() });
+        $("sizes").appendChild(b);
+      });
+      markSizes();
+    }
+    function markSizes() {
+      document.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === size)));
+      $("avail").textContent = "В сессии: " + qLen() + " из " + DICT.length + " слов в базе.";
+    }
+    function begin(list) {
+      const base = list || shuffle(DICT);
+      queue = base.slice(0, list ? list.length : qLen());
+      pos = 0; score = 0; errors = []; scene(1); show();
+    }
+    function fit() {
+      const el = $("word");
+      let fs = Math.min(52, Math.max(24, Math.round(window.innerWidth / 9)));
+      el.style.fontSize = fs + "px";
+      while (el.scrollWidth > el.clientWidth && fs > 12) { fs--; el.style.fontSize = fs + "px" }
+    }
+    function show() {
+      const w = queue[pos]; answered = false;
+      $("cnt").textContent = (pos + 1) + " / " + queue.length;
+      $("sc").textContent = "верно: " + score;
+      const pr = Math.round(pos / queue.length * 100);
+      $("bar").style.width = pr + "%"; $("barw").setAttribute("aria-valuenow", pr);
+      $("ctx").textContent = w.ctx;
+      const wd = $("word"); wd.innerHTML = "";
+      [...w.shown].forEach((c, i) => {
+        if (VOW.includes(c)) {
+          const b = document.createElement("button");
+          b.type = "button"; b.textContent = c;
+          b.setAttribute("aria-label", "Гласная «" + c + "», буква " + (i + 1));
+          b.addEventListener("click", () => answer(i, b));
+          wd.appendChild(b);
+        } else {
+          const s = document.createElement("span"); s.textContent = c; wd.appendChild(s);
+        }
+      });
+      fit();
+      $("hint").hidden = true; $("res").hidden = true; $("next").hidden = true; $("hintBtn").disabled = false;
+    }
+    function answer(i, btn) {
+      if (answered) return; answered = true;
+      const w = queue[pos], ok = i === w.idx;
+      [...$("word").children].forEach((el, k) => {
+        if (el.tagName === "BUTTON") el.disabled = true;
+        if (k === w.idx) el.classList.add("right");
+      });
+      if (!ok) { btn.classList.add("wrong"); errors.push({ w, pick: i }) } else score++;
+      $("sc").textContent = "верно: " + score;
+      const r = $("res"); r.className = "box res " + (ok ? "ok" : "bad"); r.innerHTML = "";
+      const h = document.createElement("div"); h.textContent = ok ? "Верно!" : "Не совсем. Вы выбрали «" + w.shown[i] + "».";
+      const f = document.createElement("div"); f.className = "form"; f.textContent = w.form;
+      const e = document.createElement("div"); e.textContent = w.why;
+      r.append(h, f, e); r.hidden = false;
+      $("hint").hidden = true; $("hintBtn").disabled = true;
+      const nx = $("next"); nx.textContent = pos === queue.length - 1 ? "Завершить" : "Дальше →"; nx.hidden = false; nx.focus();
+    }
+    function finish() {
+      const n = queue.length, p = Math.round(score / n * 100);
+      $("fin").textContent = score + " из " + n; $("pct").textContent = p + "%";
+      const box = $("errs"); box.innerHTML = "";
+      if (!errors.length) {
+        const m = document.createElement("p"); m.className = "small"; m.style.textAlign = "center";
+        m.textContent = "Ошибок нет. Отличная работа!"; box.appendChild(m);
+      } else {
+        const ul = document.createElement("ul");
+        errors.forEach(({ w, pick }) => {
+          const li = document.createElement("li"); li.className = "err";
+          const b = document.createElement("b"); b.textContent = w.form;
+          const t = document.createElement("div"); t.className = "small";
+          t.textContent = "Вы выбрали: «" + w.shown[pick] + "». " + w.why;
+          li.append(b, t); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+      $("redo").hidden = !errors.length;
+      const h = store.get(); h.unshift({ d: new Date().toLocaleString("ru-RU"), s: score, n });
+      store.set(h.slice(0, 20)); renderHist();
+      scene(2); $("again").focus();
+    }
+    function renderHist() {
+      const ul = $("hist"); ul.innerHTML = "";
+      const h = store.get();
+      if (!h.length) { const li = document.createElement("li"); li.textContent = "Пока пусто."; ul.appendChild(li); return }
+      h.forEach(x => { const li = document.createElement("li"); li.textContent = x.d + " — " + x.s + " из " + x.n; ul.appendChild(li) });
+    }
+    $("start").addEventListener("click", () => begin());
+    $("restart").addEventListener("click", () => begin());
+    $("toStart").addEventListener("click", () => { markSizes(); scene(0) });
+    $("hintBtn").addEventListener("click", () => {
+      if (answered) return; const h = $("hint"); h.textContent = "Подсказка: " + queue[pos].hint; h.hidden = false;
+    });
+    $("next").addEventListener("click", () => { pos++; pos >= queue.length ? finish() : show() });
+    $("again").addEventListener("click", () => { markSizes(); scene(0) });
+    $("redo").addEventListener("click", () => begin(shuffle(errors.map(e => e.w))));
+    $("clr").addEventListener("click", () => { store.set([]); renderHist() });
+    window.addEventListener("resize", () => { if (!$("scene1").hidden) fit() });
+    if (window.innerWidth >= 600) $("notes").open = true;
+    buildSizes(); renderHist(); scene(0);
+  </script>
+</body>
+
+</html>
