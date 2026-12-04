@@ -169,11 +169,6 @@
   stylesheet.href = new URL('site-chrome.css', scriptEl.src).href;
   document.head.append(stylesheet);
 
-  const fonts = document.createElement('link');
-  fonts.rel = 'stylesheet';
-  fonts.href = 'https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Unbounded:wght@400;500;600&display=swap';
-  document.head.append(fonts);
-
   if (scriptEl && !document.querySelector('script[data-tolk-cookie-consent]')) {
     const consentScript = document.createElement('script');
     consentScript.src = new URL('cookie-consent.js', scriptEl.src).href;
