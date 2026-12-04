@@ -130,7 +130,7 @@ body.has-site-chrome {
 #site-footer .site-footer-feedback { flex: 1 0 100%; margin: 0; }
 #site-footer .site-footer-feedback a { color: var(--chrome-orange-ink); text-underline-offset: 3px; }
 #site-footer .site-footer-feedback a span { color: var(--chrome-orange); }
-#site-footer .site-footer-legal { flex: 1 0 100%; margin: 4px 0 0; color: var(--chrome-muted); font-size: 12px; }
+#site-footer .site-footer-legal { color: var(--chrome-muted); }
 #site-footer .site-footer-legal a,
 #site-footer .site-footer-legal button { color: var(--chrome-muted); text-underline-offset: 3px; }
 #site-footer .site-footer-legal button { padding: 0; border: 0; background: transparent; font: inherit; text-decoration: underline; cursor: pointer; }
