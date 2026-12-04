@@ -6,24 +6,24 @@
   <meta name="theme-color" content="#f5f5f5">
   <meta name="description" content="ТОЛКовая методичка — тренажёры, разборы, инструменты и справочники для учеников и учителей.">
   <link rel="canonical" href="https://tolk.ldudnik.ru/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="ТОЛКовая методичка">
   <meta property="og:title" content="ТОЛКовая методичка">
   <meta property="og:description" content="Тренажёры, разборы, инструменты и справочники для учёбы и преподавания.">
   <meta property="og:url" content="https://tolk.ldudnik.ru/">
-  <meta property="og:image" content="https://tolk.ldudnik.ru/og-image.png">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ТОЛКовая методичка: полезное для учёбы собрано по полочкам">
   <meta name="twitter:card" content="summary_large_image">
   <title>ТОЛКовая методичка</title>
-  <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <script src="metrika.js" defer></script>
-  <script src="cookie-consent.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/metrika.js" defer></script>
+  <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -56,309 +56,9 @@
           <p class="eyebrow">Содержание библиотеки</p>
           <h2>С какой полки начнём?</h2>
         </div>
-        <span class="shelf-count">06 разделов</span>
+        <span class="shelf-count" data-section-count></span>
       </div>
-
-      <section class="shelf-section" id="informatics" aria-labelledby="informatics-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">01</span>
-          <div>
-            <p class="eyebrow">Логика · практика · алгоритмы</p>
-            <h3 id="informatics-title">Информатика</h3>
-          </div>
-          <span class="shelf-caption" data-library-count>8 материалов</span>
-        </div>
-        <div class="bookshelf bookshelf--informatics" aria-label="Избранные материалы по информатике">
-          <div class="book-item" data-book-item data-library-key="recursion">
-            <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-01" aria-label="Показать описание: Рекурсия">
-              <span class="book-top">Тренажёр</span>
-              <span class="book-title">Рекурсия</span>
-              <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="informatics-detail-01" aria-hidden="true" inert>
-              <p>Проследите на примерах факториала и чисел Фибоначчи, как работает стек вызовов. Меняйте аргументы, сравнивайте рекурсию с мемоизацией и циклом; есть задачи и песочница.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/informatics/recursion.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item data-library-key="serverLog">
-            <button class="book book-review book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-02" aria-label="Показать описание: Журнал сервера">
-              <span class="book-top">Разбор</span>
-              <span class="book-title">Журнал<br>сервера</span>
-              <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="informatics-detail-02" aria-hidden="true" inert>
-              <p>Интерактивный разбор задания 26 из демоверсии ЕГЭ‑2027 на данных типового примера.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/informatics/server-log-trainer.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item data-library-key="divisors">
-            <button class="book book-tool book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-03" aria-label="Показать описание: Делители и множители">
-              <span class="book-top">Инструмент</span><span class="book-title">Делители<br>и множители</span><span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="informatics-detail-03" aria-hidden="true" inert><p>Введите число от 1 до 100 млн, чтобы увидеть его делители и разложение на простые множители. Помогает разобраться с делимостью.</p><div class="book-detail-actions"><a class="book-open" href="shelves/informatics/divisors-widget.html">Открыть материал <span aria-hidden="true">↗</span></a><button class="book-close" type="button" aria-label="Закрыть описание книги">×</button></div></div>
-          </div>
-          <div class="book-item" data-book-item data-library-key="stringQuest">
-            <button class="book book-quest book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-04" aria-label="Показать описание: Строковый квест">
-              <span class="book-top">Квест</span>
-              <span class="book-title">Строковый<br>квест</span>
-              <span class="book-bottom">04 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="informatics-detail-04" aria-hidden="true" inert>
-              <p>Повторите работу со строками в Python: 20 вопросов о регистре, поиске и замене, проверке символов, индексах и срезах. Есть вопросы с выбором ответа и задания на сопоставление.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/informatics/python_strings_public.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item data-library-key="ipMasks">
-            <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-05" aria-label="Показать описание: IP-адреса и маски"><span class="book-top">Тренажёр</span><span class="book-title">IP-адреса<br>и маски</span><span class="book-bottom">05 <span aria-hidden="true">↗</span></span></button>
-            <div class="book-detail" id="informatics-detail-05" aria-hidden="true" inert><p>Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.</p><div class="book-detail-actions"><a class="book-open" href="shelves/informatics/ip-masks.html">Открыть материал <span aria-hidden="true">↗</span></a><button class="book-close" type="button" aria-label="Закрыть описание книги">×</button></div></div>
-          </div>
-          <div class="book-item" data-book-item data-library-key="bits">
-            <button class="book book-tool book-cover" type="button" aria-expanded="false" aria-controls="informatics-detail-06" aria-label="Показать описание: Сборка числа из битов"><span class="book-top">Инструмент</span><span class="book-title book-title--long">Сборка<br>числа из битов</span><span class="book-bottom">06 <span aria-hidden="true">↗</span></span></button>
-            <div class="book-detail" id="informatics-detail-06" aria-hidden="true" inert><p>Соберите число, нажимая на биты. Тренажёр покажет их веса, двоичную запись и итог в десятичной системе.</p><div class="book-detail-actions"><a class="book-open" href="shelves/informatics/bits-widget.html">Открыть материал <span aria-hidden="true">↗</span></a><button class="book-close" type="button" aria-label="Закрыть описание книги">×</button></div></div>
-          </div>
-        </div>
-        <div class="shelf-more"><a href="shelves/informatics/index.html">Смотреть все материалы <span aria-hidden="true">↗</span></a></div>
-      </section>
-
-      <section class="shelf-section" id="spanish" aria-labelledby="spanish-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">02</span>
-          <div>
-            <p class="eyebrow">Слова · грамматика · практика</p>
-            <h3 id="spanish-title">Иностранные языки</h3>
-          </div>
-          <span class="shelf-caption">3 материала</span>
-        </div>
-        <div class="bookshelf">
-          <div class="book-item" data-book-item>
-      <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="book-detail-07" aria-label="Показать описание: Заучка.">
-        <span class="book-top">Тренажёр</span>
-        <span class="book-title">Заучка.</span>
-        <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-      </button>
-      <div class="book-detail" id="book-detail-07" aria-hidden="true" inert>
-        <p>Вставьте список слов или фраз — и сразу начинайте учить. Ничего лишнего: только слова, перевод и тренировка.</p>
-        <div class="book-detail-actions">
-          <a class="book-open" href="shelves/languages/Zauchka/index.html">Открыть материал <span aria-hidden="true">↗</span></a>
-          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-        </div>
-      </div>
-    </div>
-          <div class="book-item" data-book-item>
-      <button class="book book-tool book-cover" type="button" aria-expanded="false" aria-controls="book-detail-05" aria-label="Показать описание: ¿Qué hora es ahora?">
-        <span class="book-top">Инструмент<span class="book-lang">испанский</span></span>
-        <span class="book-title">¿Qué hora<br>es ahora?</span>
-        <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
-      </button>
-      <div class="book-detail" id="book-detail-05" aria-hidden="true" inert>
-        <p>Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.</p>
-        <div class="book-detail-actions">
-          <a class="book-open" href="shelves/languages/que-hora-es-ahora.html">Открыть материал <span aria-hidden="true">↗</span></a>
-          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-        </div>
-      </div>
-    </div>
-          <div class="book-item" data-book-item>
-      <button class="book book-reference book-cover" type="button" aria-expanded="false" aria-controls="book-detail-06" aria-label="Показать описание: Verbos españoles">
-        <span class="book-top">Справочник<span class="book-lang">испанский</span></span>
-        <span class="book-title">Verbos<br>españoles</span>
-        <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
-      </button>
-      <div class="book-detail" id="book-detail-06" aria-hidden="true" inert>
-        <p>Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).</p>
-        <div class="book-detail-actions">
-          <a class="book-open" href="shelves/languages/verbos-espanoles.html">Открыть материал <span aria-hidden="true">↗</span></a>
-          <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-        </div>
-      </div>
-    </div>
-        </div>
-      </section>
-
-      <section class="shelf-section" id="math" aria-labelledby="math-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">03</span>
-          <div>
-            <p class="eyebrow">Дроби · проценты · графики</p>
-            <h3 id="math-title">Математика</h3>
-          </div>
-          <span class="shelf-caption">4 материала</span>
-        </div>
-        <div class="bookshelf" aria-label="Материалы по математике">
-          <div class="book-item" data-book-item>
-            <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="math-detail-01" aria-label="Показать описание: Обыкновенные дроби">
-              <span class="book-top">Тренажёр</span>
-              <span class="book-title book-title--long">Обыкновенные<br>дроби</span>
-              <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="math-detail-01" aria-hidden="true" inert>
-              <p>Соберите дробь на полоске, сравните равные записи и сократите её. Сложите дроби с общим и разными знаменателями, затем решите задачи, пока не наберёте 10 верных ответов.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/math/fractions.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item>
-            <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="math-detail-02" aria-label="Показать описание: Пропорции">
-              <span class="book-top">Тренажёр</span>
-              <span class="book-title">Пропорции</span>
-              <span class="book-bottom">02 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="math-detail-02" aria-hidden="true" inert>
-              <p>Разберите основное свойство пропорции, найдите неизвестный член и потренируйтесь различать прямую и обратную зависимость на задачах.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/math/proportions.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item>
-            <button class="book book-trainer book-cover" type="button" aria-expanded="false" aria-controls="math-detail-03" aria-label="Показать описание: Проценты">
-              <span class="book-top">Тренажёр</span>
-              <span class="book-title">Проценты</span>
-              <span class="book-bottom">03 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="math-detail-03" aria-hidden="true" inert>
-              <p>Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/math/percent.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-          <div class="book-item" data-book-item>
-            <button class="book book-reference book-cover" type="button" aria-expanded="false" aria-controls="math-detail-04" aria-label="Показать описание: Графики функций">
-              <span class="book-top">Справочник</span>
-              <span class="book-title book-title--long">Графики<br>функций</span>
-              <span class="book-bottom">04 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="math-detail-04" aria-hidden="true" inert>
-              <p>Интерактивный справочник по графикам школьных функций: прямая, парабола, гипербола, корень, модуль, степени, показательная, логарифм и тригонометрия.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/math/graphs_of_functions.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="shelf-section" id="russian" aria-labelledby="russian-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">04</span>
-          <div>
-            <p class="eyebrow">Орфография · пунктуация · речь</p>
-            <h3 id="russian-title">Русский язык</h3>
-          </div>
-          <span class="shelf-caption">скоро</span>
-        </div>
-        <div class="bookshelf bookshelf--empty" aria-label="Материалы по русскому языку">
-          <p class="shelf-empty">Скоро здесь появятся материалы по русскому языку.</p>
-        </div>
-      </section>
-
-      <section class="shelf-section" id="biology" aria-labelledby="biology-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">05</span>
-          <div>
-            <p class="eyebrow">Клетка · организм · экосистемы</p>
-            <h3 id="biology-title">Биология</h3>
-          </div>
-          <span class="shelf-caption">1 материал</span>
-        </div>
-        <div class="bookshelf" aria-label="Материалы по биологии">
-          <div class="book-item" data-book-item>
-            <button class="book book-reference book-cover" type="button" aria-expanded="false" aria-controls="biology-detail-01" aria-label="Показать описание: Наследование признаков">
-              <span class="book-top">Справочник</span>
-              <span class="book-title book-title--long">Наследование<br>признаков</span>
-              <span class="book-bottom">01 <span aria-hidden="true">↗</span></span>
-            </button>
-            <div class="book-detail" id="biology-detail-01" aria-hidden="true" inert>
-              <p>Разберите решётку Пеннета, доминирование и сцепление с полом: собирайте скрещивания, смотрите генотипы и фенотипы потомства, проверяйте себя по шпаргалке.</p>
-              <div class="book-detail-actions">
-                <a class="book-open" href="shelves/biology/inheritance.html">Открыть материал <span aria-hidden="true">↗</span></a>
-                <button class="book-close" type="button" aria-label="Закрыть описание книги">×</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="shelf-section" id="scores" aria-labelledby="scores-title">
-        <div class="shelf-heading">
-          <span class="shelf-index">06</span>
-          <div>
-            <p class="eyebrow">ЕГЭ · перевод баллов</p>
-            <h3 id="scores-title">Шкала перевода баллов</h3>
-          </div>
-          <span class="shelf-caption">16 предметов</span>
-        </div>
-        <p class="shelf-description">Отметьте выполненные задания, чтобы перевести набранные первичные баллы в тестовые и узнать свой результат.</p>
-        <div class="exam-shelf-wrap" data-exam-shelf>
-          <button class="exam-shelf-arrow exam-shelf-arrow--left" type="button" aria-label="Прокрутить шкалы влево" data-scroll-direction="-1">‹</button>
-          <div class="bookshelf bookshelf--exam" aria-label="Шкалы перевода баллов по предметам ЕГЭ" tabindex="0">
-          <a class="exam-spine" href="shelves/exams/scoring_scale_english.html" aria-label="Шкала перевода баллов по английскому языку">
-            <span class="exam-spine-label">Английский язык</span><span class="exam-spine-index">01</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_biology.html" aria-label="Шкала перевода баллов по предмету Биология">
-            <span class="exam-spine-label">Биология</span><span class="exam-spine-index">02</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_geography.html" aria-label="Шкала перевода баллов по географии">
-            <span class="exam-spine-label">География</span><span class="exam-spine-index">03</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale.html" aria-label="Шкала перевода баллов по предмету Информатика">
-            <span class="exam-spine-label">Информатика</span><span class="exam-spine-index">04</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_spanish.html" aria-label="Шкала перевода баллов по испанскому языку">
-            <span class="exam-spine-label">Испанский язык</span><span class="exam-spine-index">05</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_history.html" aria-label="Шкала перевода баллов по истории">
-            <span class="exam-spine-label">История</span><span class="exam-spine-index">06</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_chinese.html" aria-label="Шкала перевода баллов по китайскому языку">
-            <span class="exam-spine-label">Китайский язык</span><span class="exam-spine-index">07</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_literature.html" aria-label="Шкала перевода баллов по литературе">
-            <span class="exam-spine-label">Литература</span><span class="exam-spine-index">08</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_math_base.html" aria-label="Шкала перевода баллов по базовой математике">
-            <span class="exam-spine-label">Математика Б</span><span class="exam-spine-index">09</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_math_prof.html" aria-label="Шкала перевода баллов по профильной математике">
-            <span class="exam-spine-label">Математика П</span><span class="exam-spine-index">10</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_german.html" aria-label="Шкала перевода баллов по немецкому языку">
-            <span class="exam-spine-label">Немецкий язык</span><span class="exam-spine-index">11</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_social.html" aria-label="Шкала перевода баллов по обществознанию">
-            <span class="exam-spine-label">Обществознание</span><span class="exam-spine-index">12</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_russian.html" aria-label="Шкала перевода баллов по русскому языку">
-            <span class="exam-spine-label">Русский язык</span><span class="exam-spine-index">13</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_physics.html" aria-label="Шкала перевода баллов по физике">
-            <span class="exam-spine-label">Физика</span><span class="exam-spine-index">14</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_french.html" aria-label="Шкала перевода баллов по французскому языку">
-            <span class="exam-spine-label">Французский язык</span><span class="exam-spine-index">15</span>
-          </a>
-          <a class="exam-spine" href="shelves/exams/scoring_scale_chemistry.html" aria-label="Шкала перевода баллов по предмету Химия">
-            <span class="exam-spine-label">Химия</span><span class="exam-spine-index">16</span>
-          </a>
-          </div>
-          <button class="exam-shelf-arrow exam-shelf-arrow--right" type="button" aria-label="Прокрутить шкалы вправо" data-scroll-direction="1">›</button>
-        </div>
-      </section>
+      <div data-catalog-home></div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -367,13 +67,7 @@
         <h2 id="about-title">О методичке</h2>
         <p class="about-copy">Методичка выросла из рабочих материалов к урокам. Идея простая: чтобы придуманное и проверенное на практике не пропадало, а помогало другим — ученикам разобраться, а учителям быстрее подготовиться. Учиться не должно быть мучительно: когда удобно, понимать проще. Формат на корешке подскажет, как работать с материалом.</p>
       </div>
-      <ul class="format-list" aria-label="Типы материалов">
-        <li class="format-book format-book--review"><span class="format-book-spine">Разбор</span><span class="format-description">Идём по задаче или теме шаг за шагом и разбираем, откуда берётся каждый шаг.</span></li>
-        <li class="format-book format-book--tool"><span class="format-book-spine">Инструмент</span><span class="format-description">Компактный интерактивный виджет под одну задачу для разных предметов. Меняем параметры или вводим данные и сразу видим результат, без задач и теории.</span></li>
-        <li class="format-book format-book--trainer"><span class="format-book-spine">Тренажёр</span><span class="format-description">Интерактивы, разбор правил и задачи с мгновенной проверкой для закрепления темы.</span></li>
-        <li class="format-book format-book--reference"><span class="format-book-spine">Справочник</span><span class="format-description">Наглядные правила, интерактивные схемы, таблицы и справочные материалы по предметам — удобно повторять и разбирать на уроках.</span></li>
-        <li class="format-book format-book--quest"><span class="format-book-spine">Квест</span><span class="format-description">Целая работа или маршрут из заданий, который можно пройти самому или использовать на уроке.</span></li>
-      </ul>
+      <ul class="format-list" aria-label="Типы материалов" data-format-list></ul>
     </section>
 
     <section class="about author" id="author" aria-labelledby="author-title">
@@ -405,8 +99,8 @@
     </div>
   </dialog>
 
-  <script src="shelves/informatics/library-data.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="/assets/js/catalog.js" defer></script>
+  <script src="/assets/js/script.js" defer></script>
   <footer class="site-footer">
     <span>С теплом к знаниям &lt;3</span>
     <div class="footer-right">

@@ -1,0 +1,11 @@
+# macOS metadata
+.DS_Store
+
+# Local editor and operating system files
+.idea/
+.vscode/
+Thumbs.db
+
+# Local test output
+.pytest_cache/
+__pycache__/

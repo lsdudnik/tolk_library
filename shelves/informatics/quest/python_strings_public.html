@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F5F5">
+    <meta name="description" content="Строковый квест по Python: методы строк, поиск, замена, проверки, индексы и срезы.">
+    <title>Строковый квест: методы строк в Python — ТОЛКовая методичка</title>
+    <link rel="stylesheet" href="/assets/css/fonts.css">
+    <style>
+        :root {
+            --paper: #F5F5F5; --paper-warm: #D8D6C9; --ink: #303236;
+            --ink-soft: #52555A; --muted: #6F7378; --line: rgba(77,79,84,.12);
+            --orange: #E85416; --orange-dark: #A14214; --orange-light: #F68352;
+            --wrong: #A83224; --success: #26734D; --body: 'Zen Maru Gothic', sans-serif;
+            --heading: 'Unbounded', sans-serif; --mono: 'Anonymous Pro', monospace;
+        }
+        * { box-sizing: border-box; }
+        html { min-height: 100%; }
+        body {
+            font-family: var(--body); background-color: var(--paper);
+            background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 24px, rgba(77,79,84,.055) 25px);
+            color: var(--ink); margin: 0; display: flex; flex-direction: column;
+            align-items: stretch; justify-content: flex-start; min-height: 100vh; min-height: 100dvh; padding: 0;
+        }
+        #quest-page { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; width: 100%; min-width: 0; padding: clamp(14px, 3vw, 42px); }
+        #game-container {
+            width: min(100%, 1440px); margin-inline: auto; padding: clamp(20px, 4vw, 54px);
+            border: 1px solid rgba(77,79,84,.16); border-top: 5px solid var(--orange);
+            border-radius: 16px; background: rgba(255,255,255,.88);
+            box-shadow: 0 24px 60px rgba(48,50,54,.1), 0 5px 0 rgba(216,214,201,.8);
+        }
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn .35s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .start-screen, #result-screen { max-width: 1000px; margin-inline: auto; text-align: center; }
+        .quest-kicker { margin: 0 0 14px; color: var(--orange-dark); font: 700 13px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+        h1, h2 { margin: 0; color: var(--ink); font-family: var(--heading); font-weight: 500; letter-spacing: -.04em; }
+        h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.17; }
+        h2 { font-size: clamp(25px, 4vw, 36px); line-height: 1.2; }
+        .intro-text { max-width: 820px; margin: 18px auto 24px; color: var(--ink-soft); font-size: clamp(16px, 2vw, 18px); line-height: 1.65; }
+        .start-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+        .start-topics li { padding: 7px 12px; border: 1px solid rgba(48,50,54,.14); border-radius: 999px; background: var(--orange-light); color: var(--ink); font-size: 14px; }
+        .start-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
+        .start-meta div { padding: 12px 14px; border-left: 3px solid var(--paper-warm); background: rgba(216,214,201,.2); }
+        .start-meta b { display: block; color: var(--ink); font: 700 14px var(--mono); }
+        .start-meta span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+        .btn {
+            display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+            background: var(--orange); color: #fff; border: 1px solid var(--orange);
+            padding: 12px 22px; font: 500 13px var(--heading); letter-spacing: -.02em; border-radius: 999px;
+            cursor: pointer; transition: background-color .2s, transform .2s, box-shadow .2s;
+        }
+        .btn:hover:not(:disabled) { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(161,66,20,.2); }
+        .btn:focus-visible, .option-btn:focus-visible, .match-item:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 3px; }
+        .quest-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font: 700 14px var(--mono); }
+        .progress-container { height: 7px; margin: 0 0 24px; overflow: hidden; border-radius: 999px; background: var(--paper-warm); }
+        #progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--orange); transition: width .35s ease; }
+        .question-text { margin-bottom: 22px; color: var(--ink); font-size: clamp(17px, 2.3vw, 21px); font-weight: 500; line-height: 1.5; }
+        .inline-code, .question-text code { color: var(--orange-dark); font-family: var(--mono); font-size: .94em; font-weight: 700; }
+        .question-text code { padding: .04em .25em; border-radius: 4px; background: rgba(216,214,201,.35); }
+        pre { max-width: 100%; margin: 16px 0 0; padding: 14px 16px; overflow-x: auto; border-left: 4px solid var(--orange); border-radius: 4px; background: var(--ink); color: var(--paper); text-align: left; font: 15px/1.6 var(--mono); white-space: pre; }
+        .options-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 1160px; gap: 10px; }
+        .option-btn {
+            width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid rgba(77,79,84,.22);
+            border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; text-align: left;
+            transition: border-color .18s, background-color .18s, color .18s; font: 16px/1.45 var(--body);
+        }
+        .option-btn:hover:not(:disabled) { border-color: var(--orange); background: rgba(246,131,82,.09); }
+        .option-btn.correct { border-color: var(--orange); background: rgba(246,131,82,.15); color: var(--ink); }
+        .option-btn.wrong { border-color: var(--wrong); background: rgba(168,50,36,.08); }
+        .answer-feedback { display: none; margin-top: 16px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 10px; background: rgba(216,214,201,.18); }
+        .answer-feedback:not(:empty) { display: block; }
+        .feedback-status { display: block; margin-bottom: 5px; font: 700 16px var(--heading); }
+        .answer-feedback p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+        .answer-feedback.is-correct { border-color: rgba(38,115,77,.38); background: rgba(38,115,77,.07); }
+        .answer-feedback.is-correct .feedback-status, .pair-review-item.is-correct .feedback-status { color: var(--success); }
+        .answer-feedback.is-wrong { border-color: rgba(168,50,36,.35); background: rgba(168,50,36,.055); }
+        .answer-feedback.is-wrong .feedback-status, .pair-review-item.is-wrong .feedback-status { color: var(--wrong); }
+        .pair-feedback-heading { margin-bottom: 10px; font-weight: 700; }
+        .pair-review-list { display: grid; gap: 8px; }
+        .pair-review-item { display: grid; grid-template-columns: minmax(86px, auto) 1fr; align-items: start; gap: 8px 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+        .pair-review-item .feedback-status { margin: 0; font: 700 13px var(--mono); }
+        .pair-review-item p { min-width: 0; overflow-wrap: anywhere; }
+        .matching-container { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 12px; }
+        .matching-column { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+        .match-item {
+            width: 100%; min-width: 0; min-height: 50px; padding: 11px 14px;
+            border: 1px solid rgba(77,79,84,.22); border-radius: 8px; background: #fff; color: var(--ink);
+            cursor: pointer; text-align: left; overflow-wrap: anywhere; font: 14px/1.4 var(--body);
+            position: relative; display: flex; align-items: center; transition: border-color .18s, background-color .18s;
+        }
+        .match-item:hover { border-color: var(--orange); }
+        .match-item.selected { border-color: var(--orange); background: rgba(246,131,82,.13); }
+        .match-item.paired { border-color: var(--paper-warm); padding-right: 34px; }
+        .match-item.eval-correct { border-color: var(--orange) !important; background: rgba(246,131,82,.16) !important; }
+        .match-item.eval-wrong { border-color: var(--wrong) !important; background: rgba(168,50,36,.08) !important; }
+        .pair-label {
+            position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+            display: grid; width: 21px; height: 21px; place-items: center; border-radius: 50%;
+            background: var(--orange); color: #fff; font: 700 12px var(--mono);
+        }
+        .right-col .pair-label { right: 6px; left: auto; background: var(--ink-soft); }
+        .result-box { margin: 24px 0; padding: clamp(18px, 4vw, 32px); border: 1px solid var(--line); border-radius: 12px; background: rgba(216,214,201,.18); }
+        .result-label { color: var(--muted); font: 700 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+        #final-score-display { margin: 8px 0; color: var(--orange-dark); font: 500 clamp(42px, 9vw, 64px)/1.2 var(--heading); }
+        #final-rank { margin-top: 12px; color: var(--ink); font: 500 clamp(18px, 3vw, 23px) var(--heading); }
+        @media (max-width: 560px) {
+            #quest-page { align-items: flex-start; padding: 12px 10px 22px; }
+            #game-container { padding: 22px 16px; border-radius: 12px; }
+            .start-meta { grid-template-columns: 1fr; gap: 7px; }
+            .start-meta div { display: flex; align-items: baseline; gap: 9px; padding: 9px 12px; }
+            .start-meta span { margin: 0; }
+            .quest-header { align-items: flex-start; flex-wrap: wrap; font-size: 13px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .matching-container { gap: 8px; }
+            .matching-column { gap: 8px; }
+            .match-item { min-height: 46px; padding: 10px 12px; font-size: 13px; }
+            .pair-label { right: 3px; width: 19px; height: 19px; font-size: 11px; }
+            .right-col .pair-label { right: 3px; left: auto; }
+            .btn { min-height: 46px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+    </style>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+<main id="quest-page">
+<div id="game-container">
+    <div id="start-screen" class="screen start-screen active">
+        <p class="quest-kicker">Информатика · Python</p>
+        <h1>Строковый квест</h1>
+        <p class="intro-text">Повторите методы строк в Python: изменение регистра, поиск и замена, проверка символов, индексы и срезы. Вас ждут вопросы с выбором ответа и задания на сопоставление.</p>
+        <ul class="start-topics" aria-label="Темы квеста">
+            <li>Регистр</li><li>Поиск и замена</li><li>Проверка символов</li><li>Индексы и срезы</li>
+        </ul>
+        <div class="start-meta" aria-label="О квесте">
+            <div><b>20 вопросов</b><span>один за другим</span></div>
+            <div><b>Выбор и пары</b><span>ответьте или сопоставьте</span></div>
+            <div><b>До 25 баллов</b><span>за пары начисляются части балла</span></div>
+        </div>
+        <button class="btn" onclick="startGame()">Начать квест <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div class="progress-container"><div id="progress-fill"></div></div>
+        <div class="quest-header"><span id="level-display"></span><span id="score-display">0 / 25 баллов</span></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="interactive-container"></div>
+        <div id="answer-feedback" class="answer-feedback" role="status" aria-live="polite"></div>
+        <div style="margin-top:26px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button id="check-btn" class="btn" style="display:none; flex:1 1 180px;" onclick="evaluateMatch()">Проверить пары</button>
+            <button id="next-btn" class="btn" style="display:none; flex:1 1 180px;" onclick="nextQuestion()">Следующий вопрос</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <p class="quest-kicker">Квест завершён</p>
+        <h2>Ваш результат</h2>
+        <div class="result-box">
+            <div class="result-label">Набрано баллов</div>
+            <div id="final-score-display"></div>
+            <div id="final-rank"></div>
+        </div>
+        <button class="btn" onclick="location.reload()">Пройти ещё раз</button>
+    </div>
+</div>
+</main>
+
+<script>
+    const questions = [
+        {
+            type: "match",
+            q: "Сопоставьте метод строки и результат его применения к строке 'hElLo wOrLd':",
+            left: ["capitalize()", "swapcase()", "title()", "lower()", "upper()"],
+            right: ["'Hello world'", "'HeLlO WoRlD'", "'Hello World'", "'hello world'", "'HELLO WORLD'"],
+            pairNotes: ["Делает первую букву заглавной, остальные — строчными.", "Меняет регистр каждой буквы на противоположный.", "Делает заглавной первую букву каждого слова.", "Переводит все буквы в нижний регистр.", "Переводит все буквы в верхний регистр."],
+            correctMap: {0:0, 1:1, 2:2, 3:3, 4:4}
+        },
+        { q: "Что выведет следующий код?<pre>s = 'Python'\nprint(s[1])</pre>", options: ["P", "y", "t", "Ошибка", "n"], correct: 1, explanation: "Индексация начинается с нуля: индекс 1 указывает на второй символ строки — y." },
+        { q: "Какой индекс у последнего символа строки 'Hello'?", options: ["4", "5", "4 и -1", "-1", "0"], correct: 2, explanation: "В строке из пяти символов последний индекс слева — 4. При отсчёте с конца последний символ имеет индекс -1." },
+        { q: "Что выведет код?<pre>s = 'Innopolis'\nprint(s[0:4])</pre>", options: ["Inno", "Innop", "nno", "Innopolis", "In"], correct: 0, explanation: "В срезе правая граница не включается: берутся символы с индексами 0, 1, 2 и 3." },
+        {
+            type: "match",
+            q: "Сопоставьте методы поиска и очистки с их действием:",
+            left: ["count()", "startswith()", "find()", "strip()", "replace()"],
+            right: ["Считает вхождения", "Проверяет начало", "Ищет индекс или -1", "Очистка по бокам", "Замена подстроки"],
+            pairNotes: ["Считает, сколько раз подстрока встречается в строке.", "Проверяет, начинается ли строка с указанного фрагмента.", "Возвращает индекс найденного фрагмента или -1.", "Удаляет пробельные символы с обоих краёв строки.", "Заменяет указанный фрагмент другим."],
+            correctMap: {0:0, 1:1, 2:2, 3:3, 4:4}
+        },
+        { q: "Что вернёт 'hello'.find('z')?", options: ["0", "False", "-1", "None", "ошибка"], correct: 2, explanation: "Если подстрока не найдена, find() возвращает -1. В отличие от index(), этот метод не вызывает исключение." },
+        { q: "Как удалить пробелы только в конце строки?", options: ["strip()", "lstrip()", "rstrip()", "delspace()", "clear()"], correct: 2, explanation: "rstrip() удаляет пробельные символы справа. strip() удаляет их с обоих краёв, а lstrip() — слева." },
+        { q: "Что выведет код?<pre>s = 'video.mp4'\nprint(s.endswith('.mp4'))</pre>", options: ["True", "False", "1", "0", "None"], correct: 0, explanation: "endswith() проверяет окончание строки. Строка video.mp4 действительно заканчивается на .mp4." },
+        { q: "Результат выполнения:<pre>s = 'apple'\nprint(s.replace('p', 'b', 1))</pre>", options: ["abble", "able", "abple", "apple", "bbple"], correct: 2, explanation: "Третий аргумент 1 ограничивает замену первым найденным символом p: apple превращается в abple." },
+        {
+            type: "match",
+            q: "Сопоставьте методы проверки с тем, что они проверяют:",
+            left: ["isalnum()", "isalpha()", "isdigit()", "islower()", "isupper()", "isspace()"],
+            right: ["Буквы и цифры", "Только буквы", "Только цифры", "Нижний регистр", "Верхний регистр", "Пробельные символы"],
+            pairNotes: ["Проверяет, что все символы — буквы или цифры.", "Проверяет, что все символы — буквы.", "Проверяет, что все символы — цифры.", "Проверяет, что буквы записаны в нижнем регистре.", "Проверяет, что буквы записаны в верхнем регистре.", "Проверяет, что строка состоит из пробельных символов."],
+            correctMap: {0:0, 1:1, 2:2, 3:3, 4:4, 5:5}
+        },
+        { q: "Какое значение вернёт '123a'.isdigit()?", options: ["True", "False", "ошибка", "None", "1"], correct: 1, explanation: "isdigit() возвращает True, только если все символы строки — цифры. Буква a делает результат False." },
+        { q: "Для какой строки isalnum() вернёт True?", options: ["Python 3", "Python!", "Python3", "123!", "Py_3"], correct: 2, explanation: "isalnum() возвращает True, если строка содержит только буквы и цифры. Пробел, восклицательный знак и подчёркивание не подходят." },
+        { q: "Что вернёт 'ПРИВЕТ'.islower()?", options: ["True", "False", "None", "ошибка", "0"], correct: 1, explanation: "islower() проверяет, находятся ли буквы в нижнем регистре. Здесь все буквы заглавные, поэтому результат — False." },
+        { q: "Что выведет код?<pre>print('banana'.replace('a', 'o', 2))</pre>", options: ["bonono", "bonona", "banana", "boona", "baono"], correct: 1, explanation: "replace() заменяет не больше двух вхождений: первые две буквы a меняются на o, последняя остаётся без изменений." },
+        { q: "В чём отличие find() от index()?", options: ["find() возвращает -1, index() вызывает ValueError", "Методы работают одинаково", "find() вызывает ValueError, index() возвращает -1", "find() работает быстрее", "index() надёжнее"], correct: 0, explanation: "Оба метода ищут подстроку. Если её нет, find() возвращает -1, а index() вызывает исключение ValueError." },
+        { q: "Результат: <pre>'ABC'.lower() == 'abc'</pre>", options: ["True", "False", "None", "ошибка", "abc"], correct: 0, explanation: "lower() переводит буквы в нижний регистр. Получается строка abc, поэтому сравнение истинно." },
+        { q: "Какой метод делает первую букву каждого слова заглавной?", options: ["capitalize()", "upper()", "title()", "upperall()", "swapcase()"], correct: 2, explanation: "title() переводит первую букву каждого слова в верхний регистр, а остальные буквы — в нижний." },
+        { q: "Что вернёт '   '.isspace()?", options: ["True", "False", "ошибка", "None", "1"], correct: 0, explanation: "isspace() возвращает True, если строка непустая и состоит только из пробельных символов." },
+        { q: "Что вернёт срез s[::-1] для строки '123'?", options: ["'123'", "ошибка", "'321'", "'312'", "'231'"], correct: 2, explanation: "Отрицательный шаг -1 проходит по строке в обратном направлении, поэтому символы идут как 3, 2, 1." },
+        { q: "Правда ли, что строки в Python неизменяемы?", options: ["Да", "Нет", "Только короткие", "Только длинные", "Зависит от версии"], correct: 0, explanation: "Символы уже созданной строки нельзя заменить на месте. Методы вроде replace() возвращают новую строку." }
+    ];
+
+    let currentIdx = 0, score = 0, selectedLeft = null, userPairs = {};
+
+    function startGame() {
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('game-screen').classList.add('active');
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = questions[currentIdx], container = document.getElementById('interactive-container');
+        renderQuestionText(document.getElementById('question-text'), q.q);
+        document.getElementById('level-display').innerText = `ШАГ ${currentIdx + 1} ИЗ ${questions.length}`;
+        document.getElementById('score-display').innerText = `${score.toFixed(1)} / 25 БАЛЛОВ`;
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('check-btn').style.display = 'none';
+        document.getElementById('answer-feedback').replaceChildren();
+        container.innerHTML = '';
+        userPairs = {}; selectedLeft = null;
+
+        if (q.type === "match") {
+            const wrap = document.createElement('div'); wrap.className = 'matching-container';
+            const leftCol = document.createElement('div'); leftCol.className = 'matching-column';
+            const rightCol = document.createElement('div'); rightCol.className = 'matching-column right-col';
+            const rOrder = [...Array(q.right.length).keys()].sort(() => Math.random() - 0.5);
+
+            q.left.forEach((text, i) => {
+                const item = document.createElement('button'); item.type = 'button'; item.className = 'match-item'; item.dataset.idx = i;
+                appendFormattedText(item, text);
+                item.onclick = () => {
+                    if(document.getElementById('next-btn').style.display === 'block') return;
+                    document.querySelectorAll('.matching-column:first-child .match-item').forEach(el=>el.classList.remove('selected'));
+                    item.classList.add('selected'); selectedLeft = i;
+                };
+                leftCol.appendChild(item);
+            });
+
+            rOrder.forEach(idx => {
+                const item = document.createElement('button'); item.type = 'button'; item.className = 'match-item'; item.dataset.idx = idx;
+                appendFormattedText(item, q.right[idx]);
+                item.onclick = () => {
+                    if(selectedLeft === null || document.getElementById('next-btn').style.display === 'block') return;
+                    for (let lKey in userPairs) { if(userPairs[lKey] === idx) delete userPairs[lKey]; }
+                    userPairs[selectedLeft] = idx;
+                    renderPairs();
+                    if(Object.keys(userPairs).length === q.left.length) document.getElementById('check-btn').style.display = 'block';
+                };
+                rightCol.appendChild(item);
+            });
+            wrap.appendChild(leftCol); wrap.appendChild(rightCol); container.appendChild(wrap);
+        } else {
+            const grid = document.createElement('div'); grid.className = 'options-grid';
+            q.options.forEach((opt, i) => {
+                const b = document.createElement('button'); b.className = 'option-btn';
+                appendFormattedText(b, opt);
+                b.onclick = () => {
+                    grid.querySelectorAll('button').forEach(btn => btn.disabled = true);
+                    const isCorrect = i === q.correct;
+                    if(isCorrect) { score += 1; b.classList.add('correct'); }
+                    else { b.classList.add('wrong'); grid.children[q.correct].classList.add('correct'); }
+                    showAnswerFeedback(isCorrect, isCorrect
+                        ? q.explanation
+                        : `Правильный ответ: ${q.options[q.correct]}. ${q.explanation}`);
+                    document.getElementById('score-display').innerText = `${score.toFixed(1)} / 25 БАЛЛОВ`;
+                    document.getElementById('next-btn').style.display = 'block';
+                };
+                grid.appendChild(b);
+            });
+            container.appendChild(grid);
+        }
+        document.getElementById('progress-fill').style.width = ((currentIdx + 1)/questions.length*100)+'%';
+    }
+
+    function showAnswerFeedback(isCorrect, explanation) {
+        const box = document.getElementById('answer-feedback');
+        box.className = `answer-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+        const status = document.createElement('strong');
+        status.className = 'feedback-status';
+        status.textContent = isCorrect ? '✓ Верно' : '× Неверно';
+        const detail = document.createElement('p');
+        appendFormattedText(detail, explanation);
+        box.replaceChildren(status, detail);
+    }
+
+    function appendFormattedText(target, text) {
+        const pattern = /'[^']*'|[A-Za-z_]\w*(?:\([^)]*\)|\[[^\]]*\])|\b(?:True|False|None|ValueError)\b/g;
+        let lastIndex = 0;
+        for (const match of String(text).matchAll(pattern)) {
+            target.append(document.createTextNode(text.slice(lastIndex, match.index)));
+            const token = document.createElement('code');
+            token.className = 'inline-code';
+            token.textContent = match[0];
+            target.append(token);
+            lastIndex = match.index + match[0].length;
+        }
+        target.append(document.createTextNode(String(text).slice(lastIndex)));
+    }
+
+    function renderQuestionText(target, markup) {
+        const template = document.createElement('template');
+        template.innerHTML = markup;
+        template.content.childNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'PRE') {
+                target.append(node.cloneNode(true));
+            } else {
+                appendFormattedText(target, node.textContent);
+            }
+        });
+    }
+
+    function renderPairs() {
+        const items = document.querySelectorAll('.match-item');
+        items.forEach(el => { el.classList.remove('paired'); const lbl = el.querySelector('.pair-label'); if(lbl) lbl.remove(); });
+        let counter = 1;
+        for (let lIdx in userPairs) {
+            const rIdx = userPairs[lIdx];
+            const lEl = document.querySelector(`.matching-column:first-child .match-item[data-idx="${lIdx}"]`);
+            const rEl = document.querySelector(`.matching-column:last-child .match-item[data-idx="${rIdx}"]`);
+            if(lEl && rEl) {
+                lEl.classList.add('paired'); rEl.classList.add('paired');
+                const lblL = document.createElement('div'); lblL.className = 'pair-label'; lblL.innerText = counter;
+                const lblR = document.createElement('div'); lblR.className = 'pair-label'; lblR.innerText = counter;
+                lEl.appendChild(lblL); rEl.appendChild(lblR);
+                counter++;
+            }
+        }
+    }
+
+    function evaluateMatch() {
+        const q = questions[currentIdx];
+        document.getElementById('check-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'block';
+        const feedback = document.getElementById('answer-feedback');
+        feedback.className = 'answer-feedback pair-feedback';
+        const reviewList = document.createElement('div');
+        reviewList.className = 'pair-review-list';
+        let correctCount = 0;
+        for (let lIdx in userPairs) {
+            const rIdx = userPairs[lIdx];
+            const isCorrect = q.correctMap[lIdx] === rIdx;
+            const lEl = document.querySelector(`.matching-column:first-child .match-item[data-idx="${lIdx}"]`);
+            const rEl = document.querySelector(`.matching-column:last-child .match-item[data-idx="${rIdx}"]`);
+            if(isCorrect) { score += 0.5; correctCount++; lEl.classList.add('eval-correct'); rEl.classList.add('eval-correct'); }
+            else { lEl.classList.add('eval-wrong'); rEl.classList.add('eval-wrong'); }
+
+            const row = document.createElement('div');
+            row.className = `pair-review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            const status = document.createElement('strong');
+            status.className = 'feedback-status';
+            status.textContent = isCorrect ? '✓ Верно' : '× Неверно';
+            const detail = document.createElement('p');
+            const expected = q.right[q.correctMap[lIdx]];
+            const explanation = isCorrect
+                ? `${q.left[lIdx]} → ${expected}. ${q.pairNotes[lIdx]}`
+                : `${q.left[lIdx]} → ${q.right[rIdx]}. Верное соответствие: ${expected}. ${q.pairNotes[lIdx]}`;
+            appendFormattedText(detail, explanation);
+            row.append(status, detail);
+            reviewList.appendChild(row);
+        }
+        const heading = document.createElement('p');
+        heading.className = 'pair-feedback-heading';
+        heading.textContent = `Верно: ${correctCount} из ${q.left.length} пар · +${(correctCount * 0.5).toFixed(1)} балла`;
+        feedback.replaceChildren(heading, reviewList);
+        document.getElementById('score-display').innerText = `${score.toFixed(1)} / 25 БАЛЛОВ`;
+    }
+
+    function nextQuestion() { currentIdx++; if(currentIdx < questions.length) showQuestion(); else showResult(); }
+
+    function showResult() {
+        document.getElementById('game-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        document.getElementById('final-score-display').innerText = `${score.toFixed(1)} / 25`;
+        let rank = "";
+        if(score >= 23) rank = "Мастер строк";
+        else if(score >= 19) rank = "Отличный результат";
+        else if(score >= 13) rank = "Хорошая база";
+        else rank = "Повторите методы строк";
+        document.getElementById('final-rank').innerText = rank;
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué hora es ahora?</title>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<style>
+:root{
+  --ink:#303236;
+  --muted:#52555A;
+  --paper:#F5F5F5;
+  --paper-warm:#D8D6C9;
+  --line:rgba(48,50,54,.2);
+  --orange:#E85416;
+  --orange-light:#F68352;
+  --day:#EEE9DB;
+  --night:#3D4043;
+  --night-ink:#F5F5F5;
+  --body:'Zen Maru Gothic',sans-serif;
+  --heading:'Unbounded',var(--body),sans-serif;
+  --mono:'Anonymous Pro',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  padding:14px clamp(14px,3vw,28px);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
+  font:16px/1.5 var(--body);
+}
+.clock-page{width:min(100%,1080px);margin:0 auto;padding:clamp(24px,4vw,44px) 0}
+.clock-heading{margin:0 0 clamp(22px,4vw,38px);text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--orange-ink,#A14214);font:700 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h1{margin:0;color:var(--ink);font:500 clamp(28px,4vw,42px)/1.2 var(--heading);letter-spacing:-.04em}
+.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);
+  gap:clamp(22px,4.5vw,52px);
+  align-items:center;
+  width:100%;
+  margin:0 auto;
+}
+.clock-face{display:grid;min-width:0;place-items:center}
+svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.hand{cursor:grab}
+.hand:active{cursor:grabbing}
+.cards{display:grid;min-width:0;gap:12px;grid-auto-rows:1fr}
+.card{min-width:0;padding:clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
+.day{background:var(--day);color:var(--ink)}
+.night{background:var(--night);color:var(--night-ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:700 clamp(18px,2.4vw,23px)/1 var(--mono)}
+.night .dig{color:var(--orange-light)}
+.es{min-height:5.2em;margin:10px 0 14px;font:500 clamp(22px,2.6vw,29px)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:700 14px var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
+.btn:hover{background:var(--orange-ink,#A14214)}
+.night .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.night .btn:hover{background:var(--paper-warm)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.hand:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
+.hand:focus-visible{filter:drop-shadow(0 0 3px var(--orange))}
+.hint{max-width:600px;margin:clamp(18px,3vw,28px) auto 0;color:var(--muted);font:14px/1.5 var(--body);text-align:center}
+@media(max-width:720px){
+  .clock-page{max-width:540px}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  svg{width:min(100%,340px)}
+  .cards{width:100%}
+}
+@media(max-width:480px){
+  body{padding-inline:14px}
+  .clock-page{padding-block:22px}
+  .clock-heading{margin-bottom:20px;text-align:left}
+  .eyebrow{font-size:12px}
+  h1{font-size:clamp(26px,8vw,34px)}
+  .wrap{gap:18px}
+  svg{width:min(100%,300px)}
+  .cards{gap:10px}
+  .card{padding:15px}
+  .top{align-items:flex-start;font-size:12px}
+  .dig{font-size:18px}
+  .es{min-height:5.2em;font-size:clamp(21px,6.8vw,26px)}
+  .hint{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+<main class="clock-page">
+  <header class="clock-heading">
+    <p class="eyebrow">Español · práctica</p>
+    <h1>¿Qué hora es ahora?</h1>
+  </header>
+<div class="wrap">
+  <div class="clock-face">
+  <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Reloj analógico">
+    <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="6"/>
+    <circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Georgia,serif" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="hh" class="hand" tabindex="0" role="slider" aria-label="Hora" aria-valuemin="1" aria-valuemax="12">
+      <line x1="150" y1="150" x2="150" y2="90" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="150" cy="82" r="15" fill="var(--ink)" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/>
+    </g>
+    <g id="mh" class="hand" tabindex="0" role="slider" aria-label="Minutos" aria-valuemin="0" aria-valuemax="55" aria-valuestep="5">
+      <line x1="150" y1="150" x2="150" y2="42" stroke="var(--orange)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="150" cy="34" r="15" fill="var(--orange)" fill-opacity=".18" stroke="var(--orange)" stroke-width="2"/>
+    </g>
+    <circle cx="150" cy="150" r="8" fill="var(--ink)"/>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card day">
+      <div class="top"><span>☀️ De día</span><span class="dig" id="d1"></span></div>
+      <div class="es" id="s1"></div>
+      <button class="btn" data-say="s1" aria-label="Escuchar">🔊 Escuchar</button>
+    </div>
+    <div class="card night">
+      <div class="top"><span>🌙 De noche</span><span class="dig" id="d2"></span></div>
+      <div class="es" id="s2"></div>
+      <button class="btn" data-say="s2" aria-label="Escuchar">🔊 Escuchar</button>
+    </div>
+  </div>
+</div>
+<p class="hint">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</p>
+</main>
+
+<script>
+var NS="http://www.w3.org/2000/svg",svg=document.getElementById("clock");
+var hr=3,mn=5; // hr 1..12, mn 0..55
+
+// ticks and numerals
+var ticks=document.getElementById("ticks"),nums=document.getElementById("nums");
+for(var i=0;i<60;i++){
+  var a=i*6*Math.PI/180,big=i%5===0,r1=big?112:118,r2=126;
+  var l=document.createElementNS(NS,"line");
+  l.setAttribute("x1",150+r1*Math.sin(a));l.setAttribute("y1",150-r1*Math.cos(a));
+  l.setAttribute("x2",150+r2*Math.sin(a));l.setAttribute("y2",150-r2*Math.cos(a));
+  l.setAttribute("stroke","var(--ink)");l.setAttribute("stroke-width",big?3:1);
+  ticks.appendChild(l);
+}
+for(var n=1;n<=12;n++){
+  var b=n*30*Math.PI/180,t=document.createElementNS(NS,"text");
+  t.setAttribute("x",150+92*Math.sin(b));t.setAttribute("y",150-92*Math.cos(b));
+  t.textContent=n;nums.appendChild(t);
+}
+
+// Spanish
+var U=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte"];
+function num(n){return n<=20?U[n]:(n===22?"veintidós":n===23?"veintitrés":n===26?"veintiséis":"veinti"+U[n-20]);}
+function period(h24){return h24<3?"de la madrugada":h24<12?"de la mañana":h24<19?"de la tarde":"de la noche";}
+function phrase(h12,m,pm){
+  var h24=(h12%12)+(pm?12:0);
+  if(m===0&&h12===12)return pm?"Es el mediodía.":"Es la medianoche.";
+  var hh=h12,mm=m;
+  if(m>30){hh=h12%12+1;mm=60-m;}
+  var s=(hh===1?"Es la una":"Son las "+num(hh));
+  if(m===0)s+=" en punto";
+  else if(m<=30)s+=m===15?" y cuarto":m===30?" y media":" y "+num(m);
+  else s+=mm===15?" menos cuarto":" menos "+num(mm);
+  return s+" "+period(h24)+".";
+}
+function p2(x){return(x<10?"0":"")+x;}
+
+function render(){
+  var ha=(hr%12)*30+mn*0.5,ma=mn*6;
+  document.getElementById("hh").setAttribute("transform","rotate("+ha+" 150 150)");
+  document.getElementById("mh").setAttribute("transform","rotate("+ma+" 150 150)");
+  document.getElementById("hh").setAttribute("aria-valuenow",hr);
+  document.getElementById("mh").setAttribute("aria-valuenow",mn);
+  document.getElementById("d1").textContent=p2(hr%12)+":"+p2(mn);
+  document.getElementById("d2").textContent=p2(hr%12+12)+":"+p2(mn);
+  document.getElementById("s1").textContent=phrase(hr,mn,false);
+  document.getElementById("s2").textContent=phrase(hr,mn,true);
+}
+
+// dragging
+var active=null;
+function angleAt(e){
+  var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+  var p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  var a=Math.atan2(p.x-150,150-p.y)*180/Math.PI;
+  return(a+360)%360;
+}
+["hh","mh"].forEach(function(id){
+  document.getElementById(id).addEventListener("pointerdown",function(e){
+    active=id;svg.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+});
+svg.addEventListener("pointermove",function(e){
+  if(!active)return;
+  var a=angleAt(e);
+  if(active==="mh"){mn=(Math.round(a/30)*5)%60;}
+  else{var h=Math.round((a-mn*0.5)/30);h=((h%12)+12)%12;hr=h===0?12:h;}
+  render();
+});
+function stop(){active=null;}
+svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
+
+// keyboard: arrows
+document.getElementById("mh").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowUp"){mn=(mn+5)%60;render();e.preventDefault();}
+  if(e.key==="ArrowLeft"||e.key==="ArrowDown"){mn=(mn+55)%60;render();e.preventDefault();}
+});
+document.getElementById("hh").addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowUp"){hr=hr%12+1;render();e.preventDefault();}
+  if(e.key==="ArrowLeft"||e.key==="ArrowDown"){hr=hr===1?12:hr-1;render();e.preventDefault();}
+});
+
+// speech
+document.querySelectorAll(".btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    try{
+      var u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).textContent);
+      u.lang="es-ES";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
+    }catch(err){}
+  });
+});
+render();
+</script>
+</body>
+</html>

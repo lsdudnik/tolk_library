@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <title>Проценты — ТОЛКовая методичка</title>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --mut: #52555A;
+      --card: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .16);
+      --or: #E85416;
+      --or2: #F68352;
+      --oi: #A14214;
+      --tape: #1E8E7E;
+      --state: #C98A00;
+      --prog: #6A4FD1;
+      --ok: #1E8E5A;
+      --bad: #C93C50;
+      --body: 'Zen Maru Gothic', sans-serif;
+      --mono: 'Anonymous Pro', monospace;
+      --head: 'Unbounded', sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: 16px/1.55 var(--body);
+      overflow-x: hidden
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 14px var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .nav-toggle span {
+      color: var(--or);
+      font: 700 16px var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 14px var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      font: 700 13px var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(245, 245, 245, .7)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #FBE0D3;
+      border-color: var(--or2)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--or);
+      border-color: var(--or);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .12);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--or), var(--or2));
+      transition: width .5s
+    }
+
+    .card {
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font: 500 clamp(22px, 3.2vw, 36px)/1.16 var(--head);
+      letter-spacing: -.04em
+    }
+
+    h2 em {
+      font-style: normal;
+      color: var(--or);
+      margin-right: .35em
+    }
+
+    .lead {
+      font-size: clamp(17px, 1.8vw, 20px);
+      font-weight: 500;
+      max-width: 920px;
+      margin: 0 0 14px
+    }
+
+    p {
+      margin: 0 0 12px
+    }
+
+    .btn {
+      font: 700 14px var(--mono);
+      padding: 10px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--or);
+      background: var(--card);
+      color: var(--oi);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #FBE0D3;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--or);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--or2)
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    .chip:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap
+    }
+
+    .tip {
+      background: #EEE9DA;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 12px;
+      align-items: center
+    }
+
+    .chip {
+      font: 700 16px var(--mono);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 3px solid var(--tape);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .chip:hover {
+      transform: translateY(-3px)
+    }
+
+    .chip.on {
+      background: var(--tape);
+      color: #fff
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+      margin: 6px 0 12px;
+      font: 700 14px var(--mono);
+      color: var(--mut)
+    }
+
+    .ctrl input[type=range] {
+      accent-color: var(--or);
+      width: 170px;
+      vertical-align: middle
+    }
+
+    .ctrl b {
+      color: var(--ink);
+      font-size: 17px
+    }
+
+    .ctrl input[type=number],
+    .ctrl select {
+      font: 700 16px var(--mono);
+      padding: 6px 10px;
+      border: 2px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .msg {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.05em;
+      min-height: 1.5em
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .bad {
+      color: var(--bad)
+    }
+
+    .q {
+      background: #EEE9DA;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 8px 0;
+      font-size: 1.05em
+    }
+
+    .q:empty {
+      display: none
+    }
+
+    /* сетка 10x10 и шкалы */
+    .lab {
+      font: 700 13px var(--mono);
+      color: var(--mut);
+      margin: 10px 0 4px
+    }
+
+    .grid100 {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 3px;
+      max-width: 420px;
+      padding: 8px;
+      border: 2px dashed var(--tape);
+      border-radius: 10px;
+      background: rgba(30, 142, 126, .08)
+    }
+
+    .cell100 {
+      aspect-ratio: 1;
+      border: 1.5px solid var(--tape);
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      transition: transform .15s, background .2s;
+      padding: 0
+    }
+
+    .cell100:hover {
+      transform: scale(1.08);
+      background: #E3F3F0
+    }
+
+    .cell100.on {
+      background: var(--or);
+      border-color: var(--oi)
+    }
+
+    .cell100.on:hover {
+      background: var(--or2)
+    }
+
+    .meter {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid var(--tape);
+      background: #fff;
+      overflow: hidden;
+      max-width: 680px;
+      margin: 6px 0 10px
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: rgba(30, 142, 126, .26);
+      border-right: 2px solid var(--tape);
+      transition: width .35s
+    }
+
+    .meter-fill.alt {
+      background: rgba(48, 50, 54, .10);
+      border-right: 2px solid var(--tape)
+    }
+
+    .meter-txt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font: 700 14px var(--mono);
+      color: var(--ink)
+    }
+
+    /* дроби и формулы */
+    .fr {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      font: 700 .95em/1.12 var(--mono)
+    }
+
+    .fr i {
+      font-style: normal;
+      padding: 0 6px
+    }
+
+    .fr i:first-child {
+      border-bottom: 3px solid currentColor
+    }
+
+    .big {
+      font-size: clamp(26px, 4.2vw, 44px);
+      margin: 10px 0;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-weight: 700
+    }
+
+    .big .fr i {
+      padding: 0 10px
+    }
+
+    .big .op {
+      color: var(--ink);
+      margin: 0 4px
+    }
+
+    .ans-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .ans-box input {
+      width: 110px;
+      font: 700 22px var(--mono);
+      text-align: center;
+      padding: 6px 8px;
+      border: 2px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .task {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 700;
+      margin: 8px 0;
+      max-width: 900px
+    }
+
+    .score {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      align-items: center
+    }
+
+    .tile {
+      padding: 6px 16px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-top: 5px solid var(--or);
+      text-align: center;
+      font: 700 12px var(--mono);
+      color: var(--mut);
+      text-transform: uppercase
+    }
+
+    .tile b {
+      display: block;
+      font-size: clamp(22px, 3vw, 34px);
+      color: var(--or)
+    }
+
+    .cards3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 10px 0
+    }
+
+    .pcard {
+      background: #fff;
+      border: 2px solid var(--bd);
+      border-top: 5px solid var(--tape);
+      border-radius: 8px;
+      padding: 12px 14px
+    }
+
+    .pcard b.k {
+      display: block;
+      font: 700 12px var(--mono);
+      color: var(--mut);
+      text-transform: uppercase;
+      margin-bottom: 4px
+    }
+
+    .pcard .v {
+      font: 700 24px var(--mono);
+      color: var(--or)
+    }
+
+    details {
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 0
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .tw {
+      overflow: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left
+    }
+
+    th {
+      background: #E9E4F8;
+      color: var(--prog);
+      font: 700 12px var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      .nav-list>button span {
+        display: none
+      }
+
+      #nav .nav-list>button {
+        padding: 4px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+
+<body>
+  <div class="tm" id="tm">
+    <nav id="nav" aria-label="Содержание"></nav>
+    <div class="main">
+      <div class="pbar"><i id="bar"></i></div>
+      <div class="card" id="card"></div>
+    </div>
+  </div>
+  <script>
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const gcd = (a, b) => { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); return b ? gcd(b, a % b) : a || 1 };
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[rnd(0, a.length - 1)];
+    const fmt = n => { const r = Math.round(n * 10000) / 10000; return String(r).replace('.', ',') };
+    const fr = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+    const chips = (list, cur, id) => `<div class="chips" id="${id}">` + list.map((x, k) => `<button class="chip ${k == cur ? 'on' : ''}" data-k="${k}">${x}</button>`).join('') + '</div>';
+    const bindChips = (n, id, fn) => $$('#' + id + ' .chip', n).forEach(b => b.onclick = () => { $$('#' + id + ' .chip', n).forEach(x => x.classList.remove('on')); b.classList.add('on'); fn(+b.dataset.k) });
+
+    const S = [
+/* 1 */{
+        t: 'Что такое процент', h: `<p class="lead"><b>Процент (%)</b> — это сотая доля целого. Всё целое всегда принимают за <b>100%</b>.</p>
+<div class="ctrl">
+  <label>Процентов: <input type="range" id="sl" min="0" max="100" value="25"> <b id="pv">25%</b></label>
+  <button class="btn" id="clr">Очистить</button>
+  <button class="btn" id="full">100%</button>
+</div>
+<div class="lab">Сетка из 100 клеток (нажмите на любую клетку или двигайте ползунок)</div>
+<div class="grid100" id="g"></div>
+<div class="big" id="eq"></div>
+<div class="q" id="exp"></div>
+<div class="tip">💡 Слово «процент» происходит от латинского <i>pro centum</i> — «с сотни». 1% — это одна клетка из ста, то есть ${fr(1, 100)} или <b>0,01</b>.</div>`,
+        i(n) {
+          let p = 25;
+          const drawGrid = () => { const g = $('#g', n); g.innerHTML = ''; for (let k = 0; k < 100; k++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cell100' + (k < p ? ' on' : ''); b.setAttribute('aria-label', `Клетка ${k + 1}`); b.onclick = () => { p = (k < p) ? k : k + 1; sync() }; g.appendChild(b) } };
+          const sync = () => {
+            const dec = fmt(p / 100); const gDiv = gcd(p, 100);
+            $('#sl', n).value = p; $('#pv', n).textContent = p + '%';
+            $$('.cell100', n).forEach((c, idx) => c.classList.toggle('on', idx < p));
+            $('#eq', n).innerHTML = `<span>${p}%</span><span class="op">=</span>${fr(p, 100)}<span class="op">=</span><span>${dec}</span>` + (gDiv > 1 && p > 0 && p < 100 ? `<span class="op">=</span>${fr(p / gDiv, 100 / gDiv)}` : '');
+            $('#exp', n).innerHTML = `Закрашено <b>${p}</b> из <b>100</b> равных долей целого.` + (p === 100 ? ' 🎉 Это целое (1).' : p === 0 ? ' Ничего не закрашено (0).' : '')
+          };
+          $('#sl', n).oninput = e => { p = +e.target.value; sync() };
+          $('#clr', n).onclick = () => { p = 0; sync() };
+          $('#full', n).onclick = () => { p = 100; sync() };
+          drawGrid(); sync()
+        }
+      },
+
+/* 2 */{
+        t: 'Процент и дробь', h: `<p class="lead">Любой процент легко записать обыкновенной или десятичной дробью — и наоборот.</p>
+<div id="c"></div>
+<div class="cards3" id="cards"></div>
+<div class="q" id="rule"></div>
+<div class="tip">💡 Чтобы перевести десятичную дробь в проценты, умножьте её на 100 (перенесите запятую на 2 знака вправо). Чтобы перевести проценты в дробь — разделите на 100.</div>`,
+        i(n) {
+          const L = [
+            { p: 50, note: 'Половина целого.' },
+            { p: 25, note: 'Четверть целого.' },
+            { p: 20, note: 'Пятая часть целого.' },
+            { p: 10, note: 'Десятая часть целого.' },
+            { p: 75, note: 'Три четверти целого.' },
+            { p: 12.5, note: 'Восьмая часть целого (12,5%).' }
+          ]; let cur = 0; $('#c', n).innerHTML = chips(L.map(x => fmt(x.p) + '%'), 0, 'ch');
+          const r = () => {
+            const item = L[cur], p = item.p;
+            const num = Math.round(p * 10), den = 1000, g = gcd(num, den);
+            $('#cards', n).innerHTML = `
+   <div class="pcard"><b class="k">В процентах</b><div class="v">${fmt(p)}%</div></div>
+   <div class="pcard"><b class="k">Десятичная дробь</b><div class="v">${fmt(p / 100)}</div></div>
+   <div class="pcard"><b class="k">Несократимая дробь</b><div class="v">${fr(num / g, den / g)}</div></div>`;
+            $('#rule', n).innerHTML = `${item.note} Запись через сотые: ${fr(fmt(p), 100)} → после сокращения получаем ${fr(num / g, den / g)}.`
+          };
+          bindChips(n, 'ch', x => { cur = x; r() }); r()
+        }
+      },
+
+/* 3 */{
+        t: 'Процент от числа', h: `<p class="lead">Как найти процент от целого числа: сначала найдите <b>1%</b> (разделите на 100), затем умножьте на число процентов.</p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Целое (100%): <input type="number" id="tot" min="1" max="10000" value="200" style="width:105px"></label>
+  <label>Процент: <input type="range" id="pr" min="0" max="100" value="15"> <b id="prv">15%</b></label>
+</div>
+<div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Быстрый способ: 10% от числа — это просто десятая доля (делим на 10), 50% — половина (делим на 2), 25% — четверть (делим на 4).</div>`,
+        i(n) {
+          const presets = [
+            { tot: 200, p: 15, lbl: '15% от 200' },
+            { tot: 80, p: 25, lbl: '25% от 80' },
+            { tot: 450, p: 10, lbl: '10% от 450' },
+            { tot: 60, p: 75, lbl: '75% от 60' }
+          ]; $('#c', n).innerHTML = chips(presets.map(x => x.lbl), -1, 'ch');
+          const r = () => {
+            const tot = Math.max(1, +($('#tot', n).value) || 200), p = +($('#pr', n).value);
+            const one = tot / 100, res = tot * p / 100;
+            $('#prv', n).textContent = p + '%';
+            $('#mf', n).style.width = p + '%';
+            $('#m1', n).textContent = `Часть (${p}%): ${fmt(res)}`;
+            $('#m2', n).textContent = `Всего (100%): ${fmt(tot)}`;
+            $('#f', n).innerHTML = `<span>${p}% от ${fmt(tot)}</span><span class="op">=</span><span>${fmt(res)}</span>`;
+            $('#st', n).innerHTML = `1) 1% от ${fmt(tot)} равен ${fmt(tot)} : 100 = <b>${fmt(one)}</b>.<br>2) Умножаем на ${p}: ${fmt(one)} · ${p} = <b>${fmt(res)}</b>.`
+          };
+          bindChips(n, 'ch', k => { $('#tot', n).value = presets[k].tot; $('#pr', n).value = presets[k].p; r() });
+          $('#tot', n).oninput = r; $('#pr', n).oninput = r; r()
+        }
+      },
+
+/* 4 */{
+        t: 'Целое по проценту', h: `<p class="lead">Если известна часть и какой процент она составляет — найдите сначала <b>1%</b> (разделите часть на проценты), затем умножьте на <b>100</b>.</p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Известная часть: <input type="number" id="part" min="1" max="10000" value="30" style="width:105px"></label>
+  <label>Это составляет: <input type="range" id="pp" min="1" max="100" value="15"> <b id="ppv">15%</b></label>
+</div>
+<div class="meter"><div class="meter-fill alt" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Проверка всегда простая: найдите выбранный процент от полученного целого — должно получиться исходное число части.</div>`,
+        i(n) {
+          const presets = [
+            { part: 30, p: 15, lbl: '30 — это 15%' },
+            { part: 18, p: 50, lbl: '18 — это 50%' },
+            { part: 45, p: 25, lbl: '45 — это 25%' },
+            { part: 12, p: 20, lbl: '12 — это 20%' }
+          ]; $('#c', n).innerHTML = chips(presets.map(x => x.lbl), -1, 'ch');
+          const r = () => {
+            const part = Math.max(1, +($('#part', n).value) || 30), p = Math.max(1, +($('#pp', n).value));
+            const one = part / p, tot = one * 100;
+            $('#ppv', n).textContent = p + '%';
+            $('#mf', n).style.width = p + '%';
+            $('#m1', n).textContent = `Часть (${p}%): ${fmt(part)}`;
+            $('#m2', n).textContent = `Целое (100%): ${fmt(tot)}`;
+            $('#f', n).innerHTML = `<span>100%</span><span class="op">=</span><span>${fmt(tot)}</span>`;
+            $('#st', n).innerHTML = `1) Находим 1%: ${fmt(part)} : ${p} = <b>${fmt(one)}</b>.<br>2) Находим всё целое (100%): ${fmt(one)} · 100 = <b>${fmt(tot)}</b>.`
+          };
+          bindChips(n, 'ch', k => { $('#part', n).value = presets[k].part; $('#pp', n).value = presets[k].p; r() });
+          $('#part', n).oninput = r; $('#pp', n).oninput = r; r()
+        }
+      },
+
+/* 5 */{
+        t: 'Какой процент', h: `<p class="lead">Чтобы узнать, сколько процентов одно число составляет от другого, разделите часть на целое и умножьте на <b>100%</b>.</p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Часть: <input type="number" id="a" min="0" max="10000" value="12" style="width:105px"></label>
+  <label>Целое: <input type="number" id="b" min="1" max="10000" value="60" style="width:105px"></label>
+</div>
+<div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Если часть больше целого (например, 150 из 100), ответ будет больше 100% — это нормально, величина выросла.</div>`,
+        i(n) {
+          const presets = [
+            { a: 12, b: 60, lbl: '12 из 60' },
+            { a: 15, b: 50, lbl: '15 из 50' },
+            { a: 9, b: 36, lbl: '9 из 36' },
+            { a: 40, b: 160, lbl: '40 из 160' }
+          ]; $('#c', n).innerHTML = chips(presets.map(x => x.lbl), -1, 'ch');
+          const r = () => {
+            const a = Math.max(0, +($('#a', n).value) || 0), b = Math.max(1, +($('#b', n).value) || 1);
+            const pct = (a / b) * 100, vis = Math.min(100, Math.max(0, pct));
+            $('#mf', n).style.width = vis + '%';
+            $('#m1', n).textContent = `${fmt(a)} из ${fmt(b)}`;
+            $('#m2', n).textContent = `${fmt(pct)}%`;
+            $('#f', n).innerHTML = `${fr(fmt(a), fmt(b))}<span class="op">· 100% =</span><span>${fmt(pct)}%</span>`;
+            $('#st', n).innerHTML = `Делим часть на целое: ${fmt(a)} : ${fmt(b)} = <b>${fmt(a / b)}</b>, затем умножаем на 100: <b>${fmt(pct)}%</b>.`
+          };
+          bindChips(n, 'ch', k => { $('#a', n).value = presets[k].a; $('#b', n).value = presets[k].b; r() });
+          $('#a', n).oninput = r; $('#b', n).oninput = r; r()
+        }
+      },
+
+/* 6 */{
+        t: 'Скидки и рост', h: `<p class="lead">В задачах на скидку и подорожание сначала находят сумму изменения в рублях (или штуках), а затем вычитают или прибавляют.</p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Начальная цена: <input type="number" id="pr0" min="1" max="100000" value="800" style="width:110px"></label>
+  <label>Изменение (%): <input type="range" id="dp" min="5" max="70" step="5" value="20"> <b id="dpv">20%</b></label>
+  <select id="kind"><option value="off">Скидка (−)</option><option value="up">Подорожание (+)</option></select>
+</div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Скидка 20% означает, что вы платите 100% − 20% = <b>80%</b> от начальной цены.</div>`,
+        i(n) {
+          const L = ['Скидка 20% с 800 ₽', 'Скидка 15% с 1200 ₽', 'Подорожание на 10% с 500 ₽', 'Подорожание на 25% с 400 ₽'];
+          $('#c', n).innerHTML = chips(L, -1, 'ch');
+          const r = () => {
+            const p0 = Math.max(1, +($('#pr0', n).value) || 800), dp = +($('#dp', n).value), kind = $('#kind', n).value;
+            const diff = p0 * dp / 100, fin = kind === 'off' ? p0 - diff : p0 + diff;
+            $('#dpv', n).textContent = dp + '%';
+            $('#f', n).innerHTML = `<span>${fmt(p0)}</span><span class="op">${kind === 'off' ? '−' : '+'}</span><span>${dp}%</span><span class="op">=</span><span>${fmt(fin)}</span>`;
+            $('#st', n).innerHTML = `1) Находим ${dp}% от ${fmt(p0)}: ${fmt(p0)} · ${dp} : 100 = <b>${fmt(diff)}</b>.<br>2) ${kind === 'off' ? 'Вычитаем скидку' : 'Прибавляем надбавку'}: ${fmt(p0)} ${kind === 'off' ? '−' : '+'} ${fmt(diff)} = <b>${fmt(fin)}</b>.`
+          };
+          bindChips(n, 'ch', k => {
+            const map = [[800, 20, 'off'], [1200, 15, 'off'], [500, 10, 'up'], [400, 25, 'up']][k];
+            $('#pr0', n).value = map[0]; $('#dp', n).value = map[1]; $('#kind', n).value = map[2]; r()
+          });
+          $('#pr0', n).oninput = r; $('#dp', n).oninput = r; $('#kind', n).onchange = r; r()
+        }
+      },
+
+/* 7 */{
+        t: 'Тренажёр', h: `<p class="lead">Решайте задачи 5–6 класса. Чтобы закончить, получите 10 верных ответов.</p>
+<div id="c"></div>
+<div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst">↺ Сбросить счёт</button></div>
+<div class="task" id="q"></div>
+<div class="big" id="ans"></div>
+<div id="hb"></div>
+<button class="btn p" id="chk">Проверить</button><button class="btn" id="hn">💡 Подсказка</button><button class="btn" id="nx2">Новая задача</button>
+<div class="msg" id="m"></div>`,
+        i(n) {
+          const modes = ['Дробь ↔ %', '% от числа', 'Целое по %', 'Какой %', 'Скидка/рост', 'Всё вперемешку'];
+          let mode = 5, T, ok = 0, sr = 0, tt = 0; $('#c', n).innerHTML = chips(modes, 5, 'ch');
+          const updScore = () => { const o = $('#ok', n), s = $('#sr', n), t = $('#tt', n); if (o) o.textContent = ok; if (s) s.textContent = sr; if (t) t.textContent = tt };
+          const gen = () => {
+            const ty = mode == 5 ? rnd(0, 4) : mode;
+            if (ty == 0) {
+              const pairs = [[1, 2, 50], [1, 4, 25], [3, 4, 75], [1, 5, 20], [2, 5, 40], [3, 5, 60], [1, 10, 10], [3, 10, 30], [7, 10, 70]];
+              const [a, b, p] = pick(pairs); T = { exp: p, unit: '%', txt: `Запишите обыкновенную дробь ${fr(a, b)} в процентах:`, hint: `Умножьте дробь на 100: ${a} · 100 : ${b}.` }
+            }
+            else if (ty == 1) {
+              const tot = pick([50, 80, 100, 120, 200, 250, 300, 400, 500]), p = pick([5, 10, 15, 20, 25, 30, 40, 50, 75]);
+              T = { exp: tot * p / 100, unit: '', txt: `Найдите ${p}% от числа ${tot}:`, hint: `Разделите ${tot} на 100 и умножьте на ${p}.` }
+            }
+            else if (ty == 2) {
+              const p = pick([10, 20, 25, 50]), one = rnd(2, 12), part = one * p;
+              T = { exp: one * 100, unit: '', txt: `Число ${part} составляет ${p}% некоторого числа. Найдите это число:`, hint: `${part} — это ${p} таких долей по 1%. Найдите 1% (${part} : ${p}), а затем умножьте на 100.` }
+            }
+            else if (ty == 3) {
+              const b = pick([20, 25, 40, 50, 80, 100, 200]), p = pick([5, 10, 15, 20, 25, 30, 40, 50, 60, 75]), a = b * p / 100;
+              T = { exp: p, unit: '%', txt: `Сколько процентов составляет число ${a} от ${b}?`, hint: `Разделите ${a} на ${b} и умножьте на 100.` }
+            }
+            else {
+              const p0 = pick([200, 400, 500, 600, 800, 1000, 1200]), dp = pick([10, 15, 20, 25, 30]), off = rnd(0, 1) === 0;
+              const diff = p0 * dp / 100;
+              T = {
+                exp: off ? p0 - diff : p0 + diff, unit: '₽', txt: off ? `Товар стоил ${p0} ₽. Скидка составила ${dp}%. Какова новая цена?` : `Цена товара была ${p0} ₽ и выросла на ${dp}%. Сколько теперь стоит товар?`,
+                hint: `Сначала найдите ${dp}% от ${p0} (это ${diff} ₽), затем ${off ? 'вычтите' : 'прибавьте'} к ${p0} ₽.`
+              }
+            }
+            $('#q', n).innerHTML = T.txt; $('#hb', n).innerHTML = ''; $('#m', n).textContent = '';
+            $('#ans', n).innerHTML = `<span class="ans-box"><span class="op">Ответ:</span><input type="text" inputmode="decimal" id="x" aria-label="ответ"><span class="op">${T.unit}</span></span>`;
+            const inp = $('#x', n); inp.focus()
+          };
+          const msg = (h, c) => { const m = $('#m', n); m.className = 'msg ' + c; m.innerHTML = h };
+          const chk = () => {
+            const raw = $('#x', n).value.trim().replace(',', '.');
+            if (raw === '') return msg('Введите числовой ответ.', 'bad');
+            const val = Number(raw);
+            if (!Number.isFinite(val)) return msg('Проверьте написание числа.', 'bad');
+            tt++; const good = Math.abs(val - T.exp) < 1e-6;
+            if (good) { ok++; sr++; msg(ok >= 10 ? '🏆 Десять верных ответов! Отличная работа с процентами.' : '✅ Верно! Нажмите «Новая задача».', 'ok') }
+            else { sr = 0; msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.', 'bad') }
+            updScore(); if (good) $('#nx2', n).focus()
+          };
+          $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { $('#hb', n).innerHTML = `<div class="q">💡 ${T.hint}</div>` };
+          $('#nx2', n).onclick = gen;
+          $('#rst', n).onclick = () => { ok = 0; sr = 0; tt = 0; updScore(); $('#m', n).textContent = ''; $('#m', n).className = 'msg'; const x = $('#x', n); if (x) x.focus() };
+          bindChips(n, 'ch', x => { mode = x; gen() });
+          n.addEventListener('keydown', e => { if (e.key == 'Enter' && e.target.id === 'x') chk() }); gen()
+        }
+      },
+
+/* 8 */{
+        t: 'Шпаргалка', h: `<p class="lead">Коротко о главном</p>
+<div class="tw"><table><thead><tr><th>Задача</th><th>Как решать</th><th>Пример</th></tr></thead><tbody>
+<tr><td>Процент в десятичную дробь</td><td>Разделить число процентов на 100</td><td>25% = 25 : 100 = <b>0,25</b></td></tr>
+<tr><td>Десятичная дробь в проценты</td><td>Умножить дробь на 100</td><td><b>0,6</b> = 0,6 · 100% = 60%</td></tr>
+<tr><td>Найти процент от числа</td><td>Число разделить на 100 и умножить на %</td><td>20% от 150 = 150 : 100 · 20 = <b>30</b></td></tr>
+<tr><td>Найти целое по его проценту</td><td>Часть разделить на % и умножить на 100</td><td>Если 12 — это 30%, то 12 : 30 · 100 = <b>40</b></td></tr>
+<tr><td>Сколько % одно число от другого</td><td>Часть разделить на целое и умножить на 100%</td><td>15 от 60: 15 : 60 · 100% = <b>25%</b></td></tr>
+<tr><td>Скидка или надбавка</td><td>Найти сумму % и вычесть или прибавить</td><td>Скидка 10% с 300 ₽: 300 − 30 = <b>270 ₽</b></td></tr></tbody></table></div>
+<details open><summary>Что берём за 100%</summary>За 100% всегда принимают то число, с которым сравнивают или от которого берут часть («от числа», «стоил изначально», «всего учеников»).</details>
+<details><summary>Удобные ориентиры: 10%, 25%, 50%</summary>10% — десятая часть (делим на 10). 25% — четверть (делим на 4). 50% — половина (делим на 2). Зная их, удобно прикидывать ответ в уме.</details>
+<details><summary>Почему бывает больше 100%</summary>Если величина выросла в 2 раза — это уже 200% от прежнего значения. Проценты больше 100% показывают превышение целого.</details>`, i() { }
+      }
+    ];
+
+    const tm = $('#tm'), nav = $('#nav'), seen = new Set(); let card = $('#card'), cur = 0;
+    const NAV_KEY = 'tolk_percents_nav_collapsed';
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'nav-toggle';
+    toggleBtn.innerHTML = '<span class="label">Содержание</span><span>‹</span>';
+    nav.appendChild(toggleBtn);
+    const navList = document.createElement('div');
+    navList.className = 'nav-list';
+    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b><span>${s.t}</span>`; b.title = s.t; b.onclick = () => go(k); navList.appendChild(b) });
+    nav.appendChild(navList);
+    function setNavCollapsed(collapsed, save = true) {
+      nav.classList.toggle('collapsed', collapsed);
+      tm.classList.toggle('nav-collapsed', collapsed);
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.setAttribute('aria-label', collapsed ? 'Развернуть меню разделов' : 'Свернуть меню разделов');
+      toggleBtn.title = collapsed ? 'Развернуть меню разделов' : 'Свернуть меню разделов';
+      const arrow = toggleBtn.lastElementChild;
+      if (arrow) arrow.textContent = collapsed ? '›' : '‹';
+      if (save) { try { localStorage.setItem(NAV_KEY, collapsed ? '1' : '0') } catch (e) { } }
+    }
+    let savedNav = false;
+    try { savedNav = localStorage.getItem(NAV_KEY) === '1' } catch (e) { }
+    setNavCollapsed(savedNav, false);
+    toggleBtn.onclick = () => setNavCollapsed(!nav.classList.contains('collapsed'));
+    function go(k) {
+      k = Math.max(0, Math.min(S.length - 1, k)); seen.add(k); cur = k; try { history.replaceState(null, '', '#s' + (k + 1)) } catch (e) { }
+      [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
+      navList.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      $('#bar').style.width = (k + 1) / S.length * 100 + '%';
+      const s = S[k], n = card.cloneNode(false);
+      n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+      card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1); $('#nx', n).onclick = () => go(k + 1);
+      const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
+      s.i(n)
+    }
+    document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });
+    let h0 = 1; try { h0 = +location.hash.slice(2) || 1 } catch (e) { } go(Math.max(0, h0 - 1));
+  </script>
+</body>
+
+</html>

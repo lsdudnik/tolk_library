@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbos españoles · Presente y construcciones</title>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<style>
+:root{
+  --ink:#303236;
+  --orange:#E85416;
+  --orange-light:#F68352;
+  --slate:#6F7378;
+  --paper:#F5F5F5;
+  --paper-warm:#D8D6C9;
+  --line:rgba(48,50,54,.16);
+  --soft:#E9E7DE;
+  --soft-warm:#F8E7DC;
+  --muted:#6F7378;
+  --body:'Zen Maru Gothic',sans-serif;
+  --heading:'Unbounded',var(--body),sans-serif;
+  --mono:'Anonymous Pro',ui-monospace,monospace;
+  --accent-irr:var(--orange);
+  --accent-stem:var(--slate);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font:16px/1.5 var(--body);
+  background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
+  color:var(--ink);
+  padding:16px 20px 36px;
+  max-width:1220px;
+  margin-inline:auto;
+}
+.dict-header{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+h1{
+  margin:0;
+  color:var(--ink);
+  font:500 clamp(25px,3.4vw,38px)/1.2 var(--heading);
+  letter-spacing:-.04em;
+}
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  font:500 13px/1.4 var(--body);
+}
+.legend{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:var(--muted);
+  margin-right:4px;
+}
+.dot{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  margin-right:5px;
+}
+.dot-irr{background:var(--accent-irr)}
+.dot-stem{background:var(--accent-stem)}
+
+.btn-pill{
+  min-height:40px;
+  padding:7px 13px;
+  font:600 13px/1.3 var(--body);
+  border:1px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  border-radius:5px;
+  cursor:pointer;
+  transition:background-color .12s, color .12s, border-color .12s;
+}
+.btn-pill:hover{background:var(--ink);color:var(--paper)}
+.btn-primary{
+  background:var(--orange);
+  border-color:var(--orange);
+  color:#FFFFFF;
+}
+.btn-primary:hover{
+  background:var(--slate);
+  border-color:var(--slate);
+  color:#FFFFFF;
+}
+
+.cols-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  align-items:start;
+}
+.cols-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
+}
+.col-head{
+  font:700 13px var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:7px 14px;
+  border-radius:5px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  color:var(--ink);
+  text-align:center;
+  margin-bottom:10px;
+}
+.stack{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.bubble{
+  border:1px solid rgba(48,50,54,.18);
+  border-radius:6px;
+  background:var(--paper);
+  transition:transform .14s ease, box-shadow .14s ease, background-color .14s ease;
+  overflow:hidden;
+}
+.bubble:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(48,50,54,.1);
+}
+.bubble.open{
+  background:var(--soft);
+  border-radius:6px;
+  box-shadow:0 6px 18px rgba(48,50,54,.12);
+}
+
+.b-head{
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
+  color:inherit;
+  padding:11px 16px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.b-head:focus-visible{
+  outline:3px solid var(--orange-light);
+  outline-offset:-3px;
+  border-radius:6px;
+}
+.b-title{
+  font-family:var(--body);
+  font-size:21px;
+  font-weight:700;
+  line-height:1.15;
+}
+.b-gloss{
+  font:400 13px var(--body);
+  color:var(--muted);
+  margin-top:2px;
+  line-height:1.3;
+}
+.tag-wrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+.tag{
+  font:700 11px var(--mono);
+  padding:3px 8px;
+  border-radius:999px;
+  border:1.5px solid currentColor;
+}
+.tag-stem{color:var(--slate);background:var(--soft)}
+.tag-irr{color:var(--orange);background:var(--soft-warm)}
+.tag-reg{color:var(--muted)}
+
+.b-body{
+  display:none;
+  padding:2px 16px 14px;
+  border-top:1.5px dashed var(--line);
+}
+.bubble.open .b-body{display:block}
+
+.forms{
+  list-style:none;
+  margin:8px 0 10px;
+  padding:0;
+  display:grid;
+  gap:4px;
+}
+.form-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 8px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:17px;
+}
+.form-row:hover{background:rgba(48,50,54,.06)}
+.form-left{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pron{
+  font:600 13px var(--body);
+  color:var(--slate);
+  min-width:52px;
+}
+.v-txt{font-weight:600}
+.irr{color:var(--orange);font-weight:700}
+.stem{color:var(--slate);font-weight:700}
+.f-sub{
+  font:400 12.5px var(--body);
+  color:var(--muted);
+}
+
+.phrases-list{
+  list-style:none;
+  margin:8px 0 10px;
+  padding:0;
+  display:grid;
+  gap:6px;
+}
+.phrase-item{
+  padding:7px 10px;
+  border-radius:5px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  cursor:pointer;
+  transition:border-color .12s, background-color .12s;
+}
+.phrase-item:hover{
+  border-color:var(--orange);
+  background:var(--soft-warm);
+}
+.ph-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+}
+.ph-es{
+  font:700 15px var(--body);
+  color:var(--ink);
+}
+.ph-ru{
+  font:500 13.5px var(--body);
+  color:var(--orange);
+  margin-top:2px;
+}
+.ph-note{
+  font:400 12px var(--body);
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.note{
+  font:13px/1.38 var(--body);
+  color:var(--ink);
+  background:var(--soft-warm);
+  border-left:3px solid var(--orange);
+  padding:7px 10px;
+  border-radius:5px;
+  margin:8px 0 10px;
+}
+.ex{
+  font:italic 15px/1.35 var(--body);
+  margin:6px 0 10px;
+  padding-left:10px;
+  border-left:3px solid var(--orange);
+}
+.ex span{
+  display:block;
+  font:normal 12.5px var(--body);
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.b-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn-say{
+  min-height:40px;
+  font:600 13px var(--body);
+  border:1px solid var(--slate);
+  border-radius:5px;
+  padding:7px 12px;
+  cursor:pointer;
+  background:var(--slate);
+  color:#FFFFFF;
+}
+.btn-say:hover{background:var(--orange)}
+.btn-say:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn-del{
+  min-height:40px;
+  font:600 12px var(--body);
+  border:1px solid var(--orange);
+  background:transparent;
+  color:var(--orange);
+  border-radius:5px;
+  padding:6px 10px;
+  cursor:pointer;
+}
+.btn-del:hover{background:var(--orange);color:#FFFFFF}
+.mini-hint{
+  font:12px var(--body);
+  color:var(--muted);
+}
+
+hr.sep{
+  border:0;
+  border-top:2px solid var(--line);
+  margin:26px 0 18px;
+}
+.sec-title{
+  font:700 18px var(--body);
+  margin:0 0 12px;
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.sec-title small{
+  font-weight:400;
+  font-size:13.5px;
+  color:var(--muted);
+}
+
+/* Modal */
+dialog{
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--paper);
+  color:var(--ink);
+  padding:clamp(16px,3vw,24px);
+  width:min(540px,calc(100vw - 28px));
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 16px 40px rgba(48,50,54,.22);
+}
+dialog::backdrop{
+  background:rgba(48,50,54,.48);
+  backdrop-filter:blur(2px);
+}
+.m-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.m-head h3{
+  margin:0;
+  font:700 19px var(--body);
+}
+.m-close{
+  background:none;
+  border:0;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  color:var(--muted);
+  padding:2px 6px;
+}
+.f-grid{
+  display:grid;
+  gap:11px;
+  font:500 13px var(--body);
+}
+.f-row-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+@media (max-width:520px){.f-row-2{grid-template-columns:1fr}}
+label.field{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+input[type="text"], select{
+  min-height:44px;
+  font:15px var(--body);
+  padding:8px 10px;
+  border-radius:5px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  width:100%;
+}
+input[type="text"]:focus, select:focus{
+  outline:2px solid var(--orange);
+  border-color:var(--orange);
+}
+.forms-editor{
+  display:grid;
+  gap:6px;
+  background:var(--soft);
+  padding:10px;
+  border-radius:6px;
+  border:1px solid var(--line);
+}
+.fe-line{
+  display:grid;
+  grid-template-columns:minmax(48px,56px) minmax(0,1fr) minmax(96px,118px);
+  gap:7px;
+  align-items:center;
+}
+.m-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+.m-tools{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.btn-xs{
+  min-height:36px;
+  font:500 12px var(--body);
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--ink);
+  border-radius:8px;
+  padding:5px 9px;
+  cursor:pointer;
+}
+.btn-xs:hover{border-color:var(--orange)}
+
+input:focus-visible,select:focus-visible,
+.btn-pill:focus-visible,.btn-say:focus-visible,.btn-del:focus-visible,
+.btn-xs:focus-visible,.m-close:focus-visible,.form-row:focus-visible{
+  outline:3px solid var(--orange-light);
+  outline-offset:2px;
+}
+
+@media(max-width:760px){
+  .cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  body{padding:12px 14px 28px}
+  .dict-header{align-items:flex-start}
+  .controls{width:100%;gap:8px}
+  .legend{flex-wrap:wrap;gap:6px 10px}
+  .col-head{font-size:12px;letter-spacing:.04em;padding:7px 9px}
+  .b-head{padding:10px 12px;gap:8px}
+  .b-title{font-size:18px}
+  .b-gloss{font-size:12px}
+  .b-body{padding:3px 12px 12px}
+  .form-row{font-size:15px}
+  .pron{min-width:44px;font-size:12px}
+  .sec-title{font-size:16px}
+  .sec-title small{font-size:13px}
+}
+@media(max-width:520px){
+  .cols-3,.cols-2{grid-template-columns:minmax(0,1fr)}
+  .dict-header{gap:10px;margin-bottom:18px}
+  h1{font-size:clamp(24px,7vw,32px)}
+  .controls{align-items:stretch}
+  .legend{width:100%;font-size:12px}
+  .btn-pill{flex:1 1 auto;min-height:42px}
+  .col-head{font-size:13px}
+  .tag{font-size:10px}
+  .b-title{font-size:19px}
+  .b-gloss{font-size:12.5px}
+  .form-row{padding:7px 8px}
+  .phrase-item{padding:8px 9px}
+  .ph-es{font-size:14px}
+  .ph-ru{font-size:13px}
+  .note,.ex{font-size:13px}
+  .btn-say,.btn-del{min-height:42px}
+  .f-row-2{grid-template-columns:1fr}
+  .fe-line{grid-template-columns:44px minmax(0,1fr) 88px;gap:5px}
+  .f-grid{font-size:13px}
+  .m-foot{align-items:stretch}
+  .m-tools{width:100%}
+  .m-tools .btn-xs{flex:1 1 auto}
+  .m-foot > .btn-pill{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+
+<header class="dict-header">
+  <h1>Verbos españoles · Presente</h1>
+  <div class="controls">
+    <div class="legend">
+      <span><i class="dot dot-stem"></i>чередование (e→ie, o→ue, e→i)</span>
+      <span><i class="dot dot-irr"></i>особая форма / неправильный</span>
+    </div>
+    <button class="btn-pill btn-primary" id="openAdd">+ Добавить</button>
+    <button class="btn-pill" id="closeAll">Свернуть все (0/3)</button>
+  </div>
+</header>
+
+<section class="cols-3" id="conjugations">
+  <div>
+    <div class="col-head">-AR · 1 спряжение</div>
+    <div class="stack" id="col-ar"></div>
+  </div>
+  <div>
+    <div class="col-head">-ER · 2 спряжение</div>
+    <div class="stack" id="col-er"></div>
+  </div>
+  <div>
+    <div class="col-head">-IR · 3 спряжение</div>
+    <div class="stack" id="col-ir"></div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<h2 class="sec-title">Глаголы типа gustar и конструкции <small>нажмите на пузырь, чтобы раскрыть формы или устойчивые сочетания</small></h2>
+<section class="cols-2">
+  <div>
+    <div class="col-head">Глаголы чувств, состояний и фразовые</div>
+    <div class="stack" id="col-gustar"></div>
+  </div>
+  <div>
+    <div class="col-head">Перифразы и модальные обороты</div>
+    <div class="stack" id="col-periphrasis"></div>
+  </div>
+</section>
+
+<dialog id="addModal">
+  <form id="addForm" method="dialog">
+    <div class="m-head">
+      <h3>Новый пузырь на доску</h3>
+      <button type="button" class="m-close" id="cancelModal" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="f-grid">
+      <div class="f-row-2">
+        <label class="field">
+          <span>Куда добавить</span>
+          <select id="fTarget">
+            <option value="ar">1 спряжение (-AR)</option>
+            <option value="er">2 спряжение (-ER)</option>
+            <option value="ir">3 спряжение (-IR)</option>
+            <option value="gustar">Глаголы чувств, состояний и фразовые</option>
+            <option value="periphrasis">Перифразы и обороты</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Метка особенности</span>
+          <input type="text" id="fTag" placeholder="e→ie, yo -go, фразы...">
+        </label>
+      </div>
+
+      <div class="f-row-2">
+        <label class="field">
+          <span>Инфинитив / конструкция *</span>
+          <input type="text" id="fInf" required placeholder="volver / volver a + inf.">
+        </label>
+        <label class="field">
+          <span>Значение (перевод) *</span>
+          <input type="text" id="fGloss" required placeholder="возвращаться">
+        </label>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <span>Формы при раскрытии</span>
+          <button type="button" class="btn-xs" id="autoFillBtn">Автозаполнить по окончанию</button>
+        </div>
+        <div class="forms-editor" id="formsEditor"></div>
+      </div>
+
+      <div class="f-row-2">
+        <label class="field">
+          <span>Пример (необязательно)</span>
+          <input type="text" id="fEx" placeholder="Vuelvo a casa a las seis.">
+        </label>
+        <label class="field">
+          <span>Перевод примера</span>
+          <input type="text" id="fExTrans" placeholder="Я возвращаюсь домой в шесть.">
+        </label>
+      </div>
+    </div>
+
+    <div class="m-foot">
+      <div class="m-tools">
+        <button type="button" class="btn-xs" id="exportBtn" title="Скачать резервную копию добавленных глаголов">Экспорт JSON</button>
+        <button type="button" class="btn-xs" id="importBtn" title="Загрузить сохранённый JSON">Импорт JSON</button>
+        <input type="file" id="importFile" accept=".json" hidden>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-pill" id="cancelModal2">Отмена</button>
+        <button type="submit" class="btn-pill btn-primary">Добавить на доску</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const STORAGE_KEY = "es_verbs_board_custom_v1";
+
+const DEFAULT_VERBS = [
+  // -AR
+  {
+    inf: "cerrar", conj: "ar", tag: "e→ie", tagType: "stem",
+    gloss: "закрывать",
+    forms: [
+      ["(yo)", "cierro", "stem"],
+      ["(tú)", "cierras", "stem"],
+      ["(él)", "cierra", "stem"],
+      ["(ns)", "cerramos", ""],
+      ["(vs)", "cerráis", ""],
+      ["(ellos)", "cierran", "stem"]
+    ]
+  },
+  {
+    inf: "dar", conj: "ar", tag: "yo -oy", tagType: "irr",
+    gloss: "давать",
+    forms: [
+      ["(yo)", "doy", "irr"],
+      ["(tú)", "das", ""],
+      ["(él)", "da", ""],
+      ["(ns)", "damos", ""],
+      ["(vs)", "dais", ""],
+      ["(ellos)", "dan", ""]
+    ]
+  },
+  {
+    inf: "empezar", conj: "ar", tag: "e→ie", tagType: "stem",
+    gloss: "начинать",
+    forms: [
+      ["(yo)", "empiezo", "stem"],
+      ["(tú)", "empiezas", "stem"],
+      ["(él)", "empieza", "stem"],
+      ["(ns)", "empezamos", ""],
+      ["(vs)", "empezáis", ""],
+      ["(ellos)", "empiezan", "stem"]
+    ]
+  },
+  {
+    inf: "estar", conj: "ar", tag: "irreg.", tagType: "irr",
+    gloss: "быть, находиться (временное состояние / место)",
+    forms: [
+      ["(yo)", "estoy", "irr"],
+      ["(tú)", "estás", "irr"],
+      ["(él)", "está", "irr"],
+      ["(ns)", "estamos", ""],
+      ["(vs)", "estáis", ""],
+      ["(ellos)", "están", "irr"]
+    ]
+  },
+  {
+    inf: "jugar", conj: "ar", tag: "u→ue", tagType: "stem",
+    gloss: "играть",
+    forms: [
+      ["(yo)", "juego", "stem"],
+      ["(tú)", "juegas", "stem"],
+      ["(él)", "juega", "stem"],
+      ["(ns)", "jugamos", ""],
+      ["(vs)", "jugáis", ""],
+      ["(ellos)", "juegan", "stem"]
+    ]
+  },
+  {
+    inf: "pensar", conj: "ar", tag: "e→ie", tagType: "stem",
+    gloss: "думать, планировать",
+    forms: [
+      ["(yo)", "pienso", "stem"],
+      ["(tú)", "piensas", "stem"],
+      ["(él)", "piensa", "stem"],
+      ["(ns)", "pensamos", ""],
+      ["(vs)", "pensáis", ""],
+      ["(ellos)", "piensan", "stem"]
+    ]
+  },
+
+  // -ER
+  {
+    inf: "conocer", conj: "er", tag: "yo -zco", tagType: "irr",
+    gloss: "знать (быть знакомым)",
+    forms: [
+      ["(yo)", "conozco", "irr"],
+      ["(tú)", "conoces", ""],
+      ["(él)", "conoce", ""],
+      ["(ns)", "conocemos", ""],
+      ["(vs)", "conocéis", ""],
+      ["(ellos)", "conocen", ""]
+    ]
+  },
+  {
+    inf: "hacer", conj: "er", tag: "yo -go", tagType: "irr",
+    gloss: "делать",
+    forms: [
+      ["(yo)", "hago", "irr"],
+      ["(tú)", "haces", ""],
+      ["(él)", "hace", ""],
+      ["(ns)", "hacemos", ""],
+      ["(vs)", "hacéis", ""],
+      ["(ellos)", "hacen", ""]
+    ]
+  },
+  {
+    inf: "poder", conj: "er", tag: "o→ue", tagType: "stem",
+    gloss: "мочь",
+    forms: [
+      ["(yo)", "puedo", "stem"],
+      ["(tú)", "puedes", "stem"],
+      ["(él)", "puede", "stem"],
+      ["(ns)", "podemos", ""],
+      ["(vs)", "podéis", ""],
+      ["(ellos)", "pueden", "stem"]
+    ]
+  },
+  {
+    inf: "poner", conj: "er", tag: "yo -go", tagType: "irr",
+    gloss: "класть, ставить",
+    forms: [
+      ["(yo)", "pongo", "irr"],
+      ["(tú)", "pones", ""],
+      ["(él)", "pone", ""],
+      ["(ns)", "ponemos", ""],
+      ["(vs)", "ponéis", ""],
+      ["(ellos)", "ponen", ""]
+    ]
+  },
+  {
+    inf: "querer", conj: "er", tag: "e→ie", tagType: "stem",
+    gloss: "хотеть, любить",
+    forms: [
+      ["(yo)", "quiero", "stem"],
+      ["(tú)", "quieres", "stem"],
+      ["(él)", "quiere", "stem"],
+      ["(ns)", "queremos", ""],
+      ["(vs)", "queréis", ""],
+      ["(ellos)", "quieren", "stem"]
+    ]
+  },
+  {
+    inf: "saber", conj: "er", tag: "yo sé", tagType: "irr",
+    gloss: "знать (информацию), уметь",
+    forms: [
+      ["(yo)", "sé", "irr"],
+      ["(tú)", "sabes", ""],
+      ["(él)", "sabe", ""],
+      ["(ns)", "sabemos", ""],
+      ["(vs)", "sabéis", ""],
+      ["(ellos)", "saben", ""]
+    ]
+  },
+  {
+    inf: "ser", conj: "er", tag: "irreg.", tagType: "irr",
+    gloss: "быть, являться (постоянный признак)",
+    forms: [
+      ["(yo)", "soy", "irr"],
+      ["(tú)", "eres", "irr"],
+      ["(él)", "es", "irr"],
+      ["(ns)", "somos", "irr"],
+      ["(vs)", "sois", "irr"],
+      ["(ellos)", "son", "irr"]
+    ]
+  },
+  {
+    inf: "soler", conj: "er", tag: "o→ue", tagType: "stem",
+    gloss: "иметь обыкновение = переводится как «обычно»",
+    forms: [
+      ["(yo)", "suelo", "stem"],
+      ["(tú)", "sueles", "stem"],
+      ["(él)", "suele", "stem"],
+      ["(ns)", "solemos", ""],
+      ["(vs)", "soléis", ""],
+      ["(ellos)", "suelen", "stem"]
+    ]
+  },
+  {
+    inf: "tener", conj: "er", tag: "yo -go / e→ie", tagType: "irr",
+    gloss: "иметь",
+    forms: [
+      ["(yo)", "tengo", "irr"],
+      ["(tú)", "tienes", "stem"],
+      ["(él)", "tiene", "stem"],
+      ["(ns)", "tenemos", ""],
+      ["(vs)", "tenéis", ""],
+      ["(ellos)", "tienen", "stem"]
+    ]
+  },
+  {
+    inf: "ver", conj: "er", tag: "yo veo", tagType: "irr",
+    gloss: "видеть, смотреть",
+    forms: [
+      ["(yo)", "veo", "irr"],
+      ["(tú)", "ves", ""],
+      ["(él)", "ve", ""],
+      ["(ns)", "vemos", ""],
+      ["(vs)", "veis", ""],
+      ["(ellos)", "ven", ""]
+    ]
+  },
+
+  // -IR
+  {
+    inf: "decir", conj: "ir", tag: "yo -go / e→i", tagType: "irr",
+    gloss: "говорить, сказать",
+    forms: [
+      ["(yo)", "digo", "irr"],
+      ["(tú)", "dices", "stem"],
+      ["(él)", "dice", "stem"],
+      ["(ns)", "decimos", ""],
+      ["(vs)", "decís", ""],
+      ["(ellos)", "dicen", "stem"]
+    ]
+  },
+  {
+    inf: "dormir", conj: "ir", tag: "o→ue", tagType: "stem",
+    gloss: "спать",
+    forms: [
+      ["(yo)", "duermo", "stem"],
+      ["(tú)", "duermes", "stem"],
+      ["(él)", "duerme", "stem"],
+      ["(ns)", "dormimos", ""],
+      ["(vs)", "dormís", ""],
+      ["(ellos)", "duermen", "stem"]
+    ]
+  },
+  {
+    inf: "ir", conj: "ir", tag: "irreg.", tagType: "irr",
+    gloss: "идти, ехать",
+    forms: [
+      ["(yo)", "voy", "irr"],
+      ["(tú)", "vas", "irr"],
+      ["(él)", "va", "irr"],
+      ["(ns)", "vamos", "irr"],
+      ["(vs)", "vais", "irr"],
+      ["(ellos)", "van", "irr"]
+    ]
+  },
+  {
+    inf: "pedir", conj: "ir", tag: "e→i", tagType: "stem",
+    gloss: "просить, заказывать",
+    forms: [
+      ["(yo)", "pido", "stem"],
+      ["(tú)", "pides", "stem"],
+      ["(él)", "pide", "stem"],
+      ["(ns)", "pedimos", ""],
+      ["(vs)", "pedís", ""],
+      ["(ellos)", "piden", "stem"]
+    ]
+  },
+  {
+    inf: "salir", conj: "ir", tag: "yo -go", tagType: "irr",
+    gloss: "выходить, уезжать",
+    forms: [
+      ["(yo)", "salgo", "irr"],
+      ["(tú)", "sales", ""],
+      ["(él)", "sale", ""],
+      ["(ns)", "salimos", ""],
+      ["(vs)", "salís", ""],
+      ["(ellos)", "salen", ""]
+    ]
+  },
+  {
+    inf: "venir", conj: "ir", tag: "yo -go / e→ie", tagType: "irr",
+    gloss: "приходить, приезжать",
+    forms: [
+      ["(yo)", "vengo", "irr"],
+      ["(tú)", "vienes", "stem"],
+      ["(él)", "viene", "stem"],
+      ["(ns)", "venimos", ""],
+      ["(vs)", "venís", ""],
+      ["(ellos)", "vienen", "stem"]
+    ]
+  }
+];
+
+const DEFAULT_PHRASAL = [
+  {
+    inf: "aburrir", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "вызывать скуку, наскучить",
+    forms: [
+      ["ед. ч.", "me / te / le aburre", ""],
+      ["мн. ч.", "nos / os / les aburren", ""]
+    ],
+    example: "Me aburre esta película.",
+    exTrans: "Мне скучен этот фильм."
+  },
+  {
+    inf: "doler", group: "gustar", tag: "o→ue", tagType: "stem",
+    gloss: "болеть (о части тела)",
+    forms: [
+      ["ед. ч.", "me / te / le duele", "stem"],
+      ["мн. ч.", "nos / os / les duelen", "stem"]
+    ],
+    example: "Me duele la cabeza. / Me duelen los pies.",
+    exTrans: "У меня болит голова. / У меня болят ноги."
+  },
+  {
+    inf: "encantar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "очень нравиться, обожать",
+    forms: [
+      ["ед. ч.", "me / te / le encanta", ""],
+      ["мн. ч.", "nos / os / les encantan", ""]
+    ],
+    example: "Nos encanta viajar.",
+    exTrans: "Нам очень нравится путешествовать."
+  },
+  {
+    inf: "estar +", group: "gustar", tag: "состояния", tagType: "irr",
+    gloss: "состояния, настроения, положение и место",
+    phrases: [
+      { es: "estar en casa", ru: "быть дома" },
+      { es: "estar triste / alegre", ru: "быть грустным / весёлым" },
+      { es: "estar bien / mal / enfermo", ru: "чувствовать себя хорошо / плохо / быть больным" },
+      { es: "estar cansado/a (de una cosa)", ru: "быть уставшим, устать (от чего-либо)" },
+      { es: "estar casado/a (con una persona)", ru: "быть женатым / замужем (на ком-то)" },
+      { es: "estar ocupado/a (con una cosa/una persona)", ru: "быть занятым (чем-то, с кем-то)" },
+      { es: "estar de acuerdo (con una persona)", ru: "быть согласным (с кем-то)" },
+      { es: "estar seguro/a (de una cosa)", ru: "быть уверенным (в чём-либо)" },
+      { es: "estar acostado", ru: "лежать" }
+    ]
+  },
+  {
+    inf: "gustar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "нравиться",
+    forms: [
+      ["ед. ч.", "me / te / le gusta", ""],
+      ["мн. ч.", "nos / os / les gustan", ""]
+    ],
+    note: "Согласуется с тем, что нравится: ед. ч. / инфинитив → gusta, мн. ч. → gustan.",
+    example: "Me gusta el café. / Me gustan los libros.",
+    exTrans: "Мне нравится кофе. / Мне нравятся книги."
+  },
+  {
+    inf: "interesar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "интересовать",
+    forms: [
+      ["ед. ч.", "me / te / le interesa", ""],
+      ["мн. ч.", "nos / os / les interesan", ""]
+    ],
+    example: "¿Te interesa el arte?",
+    exTrans: "Тебя интересует искусство?"
+  },
+  {
+    inf: "irritar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "раздражать",
+    forms: [
+      ["ед. ч.", "me / te / le irrita", ""],
+      ["мн. ч.", "nos / os / les irritan", ""]
+    ],
+    example: "Me irrita el ruido.",
+    exTrans: "Меня раздражает шум."
+  },
+  {
+    inf: "molestar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "мешать, докучать, беспокоить",
+    forms: [
+      ["ед. ч.", "me / te / le molesta", ""],
+      ["мн. ч.", "nos / os / les molestan", ""]
+    ],
+    example: "¿Te molesta si abro la ventana?",
+    exTrans: "Тебе не помешает, если я открою окно?"
+  },
+  {
+    inf: "preocupar", group: "gustar", tag: "me/te/le...", tagType: "reg",
+    gloss: "беспокоить, волновать",
+    forms: [
+      ["ед. ч.", "me / te / le preocupa", ""],
+      ["мн. ч.", "nos / os / les preocupan", ""]
+    ],
+    example: "Me preocupa el examen.",
+    exTrans: "Меня беспокоит экзамен."
+  },
+  {
+    inf: "tener +", group: "gustar", tag: "фразы", tagType: "irr",
+    gloss: "устойчивые выражения с tener (состояния и ощущения)",
+    phrases: [
+      { es: "Tener hambre", ru: "испытывать голод", note: "el hambre — женского рода (la hambre, но артикль el перед ударным a-)" },
+      { es: "Tener sed", ru: "хотеть пить, испытывать жажду", note: "la sed — женского рода" },
+      { es: "Tener sueño", ru: "хотеть спать" },
+      { es: "Tener miedo (de/a una cosa, una persona)", ru: "бояться (чего-то, кого-то)" },
+      { es: "Tener prisa", ru: "торопиться, досл. иметь спешку" },
+      { es: "Tener problemas (con algo)", ru: "иметь проблемы (с чем-либо)" },
+      { es: "Tener razón", ru: "быть правым", note: "la razón — женского рода" },
+      { es: "Tener suerte", ru: "везти, досл. иметь удачу, судьбу", note: "la suerte — женского рода" },
+      { es: "Tener frío / calor", ru: "чувствовать холод / чувствовать жару" },
+      { es: "Tener ganas de + Infinitivo (tener muchas ganas)", ru: "иметь желание сделать что-либо" }
+    ]
+  },
+
+  // Перифразы и модальные обороты
+  {
+    inf: "acabar de + inf.", group: "periphrasis", tag: "только что", tagType: "reg",
+    gloss: "только что сделать что-либо",
+    forms: [
+      ["(yo)", "acabo de + inf.", ""],
+      ["(tú)", "acabas de + inf.", ""],
+      ["(él)", "acaba de + inf.", ""],
+      ["(ns)", "acabamos de + inf.", ""],
+      ["(vs)", "acabáis de + inf.", ""],
+      ["(ellos)", "acaban de + inf.", ""]
+    ],
+    example: "Acabo de llegar a casa.",
+    exTrans: "Я только что пришёл домой."
+  },
+  {
+    inf: "comenzar a + inf.", group: "periphrasis", tag: "e→ie", tagType: "stem",
+    gloss: "начинать делать (синоним empezar a)",
+    forms: [
+      ["(yo)", "comienzo a + inf.", "stem"],
+      ["(tú)", "comienzas a + inf.", "stem"],
+      ["(él)", "comienza a + inf.", "stem"],
+      ["(ns)", "comenzamos a + inf.", ""],
+      ["(vs)", "comenzáis a + inf.", ""],
+      ["(ellos)", "comienzan a + inf.", "stem"]
+    ],
+    example: "Comenzamos a estudiar español.",
+    exTrans: "Мы начинаем учить испанский."
+  },
+  {
+    inf: "empezar a + inf.", group: "periphrasis", tag: "e→ie", tagType: "stem",
+    gloss: "начинать делать что-либо",
+    forms: [
+      ["(yo)", "empiezo a + inf.", "stem"],
+      ["(tú)", "empiezas a + inf.", "stem"],
+      ["(él)", "empieza a + inf.", "stem"],
+      ["(ns)", "empezamos a + inf.", ""],
+      ["(vs)", "empezáis a + inf.", ""],
+      ["(ellos)", "empiezan a + inf.", "stem"]
+    ],
+    example: "Empiezo a trabajar a las nueve.",
+    exTrans: "Я начинаю работать в девять."
+  },
+  {
+    inf: "hace falta + inf. / сущ.", group: "periphrasis", tag: "нужно", tagType: "reg",
+    gloss: "нужно, необходимо / не хватает",
+    forms: [
+      ["общ. / ед. ч.", "hace falta + inf. / сущ.", ""],
+      ["мн. ч. сущ.", "hacen falta + сущ. мн. ч.", ""],
+      ["кому? (опц.)", "me / te / le hace falta...", ""]
+    ],
+    example: "Hace falta practicar más. / Me hacen falta dos libros.",
+    exTrans: "Нужно больше практиковаться. / Мне нужны две книги."
+  },
+  {
+    inf: "hay que + inf.", group: "periphrasis", tag: "неизм.", tagType: "irr",
+    gloss: "нужно, следует, надо (безлично — всем / вообще)",
+    forms: [
+      ["всегда", "hay que + inf.", "irr"]
+    ],
+    note: "Не изменяется по лицам и числам.",
+    example: "Hay que estudiar todos los días.",
+    exTrans: "Нужно заниматься каждый день."
+  },
+  {
+    inf: "se + 3-е лицо мод. глагола", group: "periphrasis", tag: "безличн.", tagType: "stem",
+    gloss: "можно / нельзя / следует (se puede, se debe...)",
+    forms: [
+      ["ед. ч. / inf.", "se puede / se debe + inf.", "stem"],
+      ["мн. ч. сущ.", "se pueden / se deben + мн. ч.", "stem"]
+    ],
+    example: "¿Se puede pasar? / Aquí no se puede fumar.",
+    exTrans: "Можно войти? / Здесь нельзя курить."
+  },
+  {
+    inf: "tener que + inf.", group: "periphrasis", tag: "yo -go / e→ie", tagType: "irr",
+    gloss: "быть должным, приходиться сделать (личный долг)",
+    forms: [
+      ["(yo)", "tengo que + inf.", "irr"],
+      ["(tú)", "tienes que + inf.", "stem"],
+      ["(él)", "tiene que + inf.", "stem"],
+      ["(ns)", "tenemos que + inf.", ""],
+      ["(vs)", "tenéis que + inf.", ""],
+      ["(ellos)", "tienen que + inf.", "stem"]
+    ],
+    example: "Tengo que hacer los deberes.",
+    exTrans: "Мне нужно (я должен) сделать домашнее задание."
+  },
+  {
+    inf: "terminar de + inf.", group: "periphrasis", tag: "по правилу", tagType: "reg",
+    gloss: "заканчивать делать что-либо",
+    forms: [
+      ["(yo)", "termino de + inf.", ""],
+      ["(tú)", "terminas de + inf.", ""],
+      ["(él)", "termina de + inf.", ""],
+      ["(ns)", "terminamos de + inf.", ""],
+      ["(vs)", "termináis de + inf.", ""],
+      ["(ellos)", "terminan de + inf.", ""]
+    ],
+    example: "Terminamos de comer a las tres.",
+    exTrans: "Мы заканчиваем обедать в три."
+  }
+];
+
+function loadCustom() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustom(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+let customItems = loadCustom();
+
+const MAX_OPEN = 3;
+const openQueue = [];
+
+function speak(text) {
+  try {
+    const clean = text
+      .replace(/\+ inf\.?/g, "algo")
+      .replace(/\+ Infinitivo/gi, "algo")
+      .replace(/\(una cosa[^)]*\)/g, "")
+      .replace(/\(una persona[^)]*\)/g, "")
+      .replace(/\(con algo\)/g, "")
+      .replace(/\(de\/a[^)]*\)/g, "")
+      .replace(/\(tener muchas ganas\)/gi, "")
+      .replace(/\//g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "es-ES";
+    u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function updateCounter() {
+  document.getElementById("closeAll").textContent = `Свернуть все (${openQueue.length}/${MAX_OPEN})`;
+}
+
+function toggleBubble(el) {
+  const idx = openQueue.indexOf(el);
+  if (idx !== -1) {
+    el.classList.remove("open");
+    openQueue.splice(idx, 1);
+  } else {
+    if (openQueue.length >= MAX_OPEN) {
+      const oldest = openQueue.shift();
+      oldest.classList.remove("open");
+    }
+    el.classList.add("open");
+    openQueue.push(el);
+  }
+  updateCounter();
+}
+
+function createBubble(item) {
+  const card = document.createElement("article");
+  card.className = "bubble";
+
+  const head = document.createElement("button");
+  head.type = "button";
+  head.className = "b-head";
+  head.innerHTML = `
+    <div>
+      <div class="b-title">${item.inf}</div>
+      <div class="b-gloss">${item.gloss}</div>
+    </div>
+    <div class="tag-wrap">
+      ${item.tag ? `<span class="tag tag-${item.tagType || "reg"}">${item.tag}</span>` : ""}
+    </div>
+  `;
+  head.addEventListener("click", () => toggleBubble(card));
+
+  const body = document.createElement("div");
+  body.className = "b-body";
+
+  if (item.note) {
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = item.note;
+    body.appendChild(note);
+  }
+
+  if (Array.isArray(item.phrases) && item.phrases.length) {
+    const pList = document.createElement("ul");
+    pList.className = "phrases-list";
+    item.phrases.forEach(ph => {
+      const li = document.createElement("li");
+      li.className = "phrase-item";
+      li.title = "Нажмите, чтобы прослушать выражение";
+      li.innerHTML = `
+        <div class="ph-top">
+          <span class="ph-es">${ph.es}</span>
+          <span aria-hidden="true">🔈</span>
+        </div>
+        <div class="ph-ru">${ph.ru}</div>
+        ${ph.note ? `<div class="ph-note">${ph.note}</div>` : ""}
+      `;
+      li.addEventListener("click", (e) => {
+        e.stopPropagation();
+        speak(ph.es);
+      });
+      pList.appendChild(li);
+    });
+    body.appendChild(pList);
+  }
+
+  if (Array.isArray(item.forms) && item.forms.length) {
+    const ul = document.createElement("ul");
+    ul.className = "forms";
+    item.forms.forEach(([pron, form, cls]) => {
+      const li = document.createElement("li");
+      li.className = "form-row";
+      li.title = "Нажмите, чтобы прослушать форму";
+      li.innerHTML = `<div class="form-left"><span class="pron">${pron}</span> <span class="v-txt ${cls}">${form}</span></div><span aria-hidden="true">🔈</span>`;
+      li.addEventListener("click", (e) => {
+        e.stopPropagation();
+        speak(form);
+      });
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+  }
+
+  if (item.example) {
+    const ex = document.createElement("div");
+    ex.className = "ex";
+    ex.innerHTML = `${item.example}<span>${item.exTrans || ""}</span>`;
+    ex.style.cursor = "pointer";
+    ex.title = "Нажмите, чтобы прослушать пример";
+    ex.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speak(item.example);
+    });
+    body.appendChild(ex);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "b-actions";
+
+  const btnSay = document.createElement("button");
+  btnSay.type = "button";
+  btnSay.className = "btn-say";
+  btnSay.textContent = "🔊 Escuchar todo";
+  btnSay.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (Array.isArray(item.phrases) && item.phrases.length) {
+      speak(item.phrases.map(p => p.es).join(". "));
+    } else if (Array.isArray(item.forms) && item.forms.length) {
+      const allForms = item.forms.map(f => f[1]).join(". ");
+      speak(`${item.inf}. ${allForms}`);
+    }
+  });
+  actions.appendChild(btnSay);
+
+  if (item.customId) {
+    const btnDel = document.createElement("button");
+    btnDel.type = "button";
+    btnDel.className = "btn-del";
+    btnDel.textContent = "Удалить";
+    btnDel.addEventListener("click", (e) => {
+      e.stopPropagation();
+      customItems = customItems.filter(x => x.customId !== item.customId);
+      saveCustom(customItems);
+      renderAll();
+    });
+    actions.appendChild(btnDel);
+  } else {
+    const hint = document.createElement("span");
+    hint.className = "mini-hint";
+    hint.textContent = "клик по строке — звук";
+    actions.appendChild(hint);
+  }
+
+  body.appendChild(actions);
+  card.appendChild(head);
+  card.appendChild(body);
+  return card;
+}
+
+const byAlpha = (a, b) => a.inf.localeCompare(b.inf, "es");
+
+function renderAll() {
+  openQueue.length = 0;
+  updateCounter();
+
+  const allVerbs = [...DEFAULT_VERBS, ...customItems.filter(x => ["ar", "er", "ir"].includes(x.conj))];
+  const allPhrasal = [...DEFAULT_PHRASAL, ...customItems.filter(x => ["gustar", "periphrasis"].includes(x.group))];
+
+  ["ar", "er", "ir"].forEach(conj => {
+    const container = document.getElementById(`col-${conj}`);
+    container.innerHTML = "";
+    allVerbs.filter(v => v.conj === conj).sort(byAlpha).forEach(v => {
+      container.appendChild(createBubble(v));
+    });
+  });
+
+  ["gustar", "periphrasis"].forEach(grp => {
+    const container = document.getElementById(`col-${grp}`);
+    container.innerHTML = "";
+    allPhrasal.filter(p => p.group === grp).sort(byAlpha).forEach(p => {
+      container.appendChild(createBubble(p));
+    });
+  });
+}
+
+document.getElementById("closeAll").addEventListener("click", () => {
+  while (openQueue.length) {
+    openQueue.pop().classList.remove("open");
+  }
+  updateCounter();
+});
+
+// --- Модальное окно добавления ---
+const modal = document.getElementById("addModal");
+const fTarget = document.getElementById("fTarget");
+const formsEditor = document.getElementById("formsEditor");
+const PRONS_6 = ["(yo)", "(tú)", "(él)", "(ns)", "(vs)", "(ellos)"];
+const PRONS_GUSTAR = ["ед. ч.", "мн. ч."];
+
+function buildFormInputs(mode) {
+  formsEditor.innerHTML = "";
+  const labels = mode === "gustar" ? PRONS_GUSTAR : PRONS_6;
+  labels.forEach(pron => {
+    const row = document.createElement("div");
+    row.className = "fe-line";
+    row.innerHTML = `
+      <input type="text" class="fe-pron-in" value="${pron}" aria-label="Местоимение">
+      <input type="text" class="fe-val" placeholder="${mode === "gustar" ? "me / te / le ..." : "форма глагола"}">
+      <select class="fe-cls" aria-label="Выделение">
+        <option value="">обычная</option>
+        <option value="stem">чередование</option>
+        <option value="irr">неправильная</option>
+      </select>
+    `;
+    formsEditor.appendChild(row);
+  });
+}
+
+fTarget.addEventListener("change", () => {
+  buildFormInputs(fTarget.value === "gustar" ? "gustar" : "6");
+});
+
+document.getElementById("autoFillBtn").addEventListener("click", () => {
+  const raw = document.getElementById("fInf").value.trim().toLowerCase();
+  const baseWord = raw.split(/\s+/)[0];
+  const tail = raw.slice(baseWord.length);
+  if (baseWord.length < 3) return;
+  const stem = baseWord.slice(0, -2);
+  const end = baseWord.slice(-2);
+  let endings = null;
+  if (end === "ar") endings = ["o", "as", "a", "amos", "áis", "an"];
+  else if (end === "er") endings = ["o", "es", "e", "emos", "éis", "en"];
+  else if (end === "ir") endings = ["o", "es", "e", "imos", "ís", "en"];
+  if (!endings) return;
+
+  if (fTarget.value === "gustar") {
+    const vals = formsEditor.querySelectorAll(".fe-val");
+    const e3 = end === "ar" ? ["a", "an"] : ["e", "en"];
+    if (vals[0]) vals[0].value = `me / te / le ${stem}${e3[0]}`;
+    if (vals[1]) vals[1].value = `nos / os / les ${stem}${e3[1]}`;
+    return;
+  }
+
+  const vals = formsEditor.querySelectorAll(".fe-val");
+  endings.forEach((e, i) => {
+    if (vals[i]) vals[i].value = `${stem}${e}${tail}`;
+  });
+});
+
+document.getElementById("openAdd").addEventListener("click", () => {
+  document.getElementById("addForm").reset();
+  buildFormInputs("6");
+  modal.showModal();
+});
+document.getElementById("cancelModal").addEventListener("click", () => modal.close());
+document.getElementById("cancelModal2").addEventListener("click", () => modal.close());
+
+document.getElementById("addForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const target = fTarget.value;
+  const inf = document.getElementById("fInf").value.trim();
+  const gloss = document.getElementById("fGloss").value.trim();
+  const tag = document.getElementById("fTag").value.trim();
+  const example = document.getElementById("fEx").value.trim();
+  const exTrans = document.getElementById("fExTrans").value.trim();
+
+  const rows = [...formsEditor.querySelectorAll(".fe-line")];
+  const forms = rows.map(r => {
+    const p = r.querySelector(".fe-pron-in").value.trim();
+    const v = r.querySelector(".fe-val").value.trim();
+    const c = r.querySelector(".fe-cls").value;
+    return v ? [p, v, c] : null;
+  }).filter(Boolean);
+
+  if (!inf || !gloss || !forms.length) return;
+
+  const hasIrr = forms.some(f => f[2] === "irr");
+  const hasStem = forms.some(f => f[2] === "stem");
+  const tagType = hasIrr ? "irr" : hasStem ? "stem" : "reg";
+
+  const item = {
+    customId: "c_" + Date.now(),
+    inf,
+    gloss,
+    tag,
+    tagType,
+    forms,
+    ...(example ? { example, exTrans } : {})
+  };
+
+  if (["ar", "er", "ir"].includes(target)) item.conj = target;
+  else item.group = target;
+
+  customItems.push(item);
+  saveCustom(customItems);
+  renderAll();
+  modal.close();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(customItems, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mis-verbos.json";
+  a.click();
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (Array.isArray(parsed)) {
+        customItems = parsed;
+        saveCustom(customItems);
+        renderAll();
+        modal.close();
+      }
+    } catch (err) {}
+  };
+  reader.readAsText(file);
+});
+
+renderAll();
+</script>
+</body>
+</html>

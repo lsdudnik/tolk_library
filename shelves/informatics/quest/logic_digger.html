@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Логический спуск — квест по системам счисления, логическим выражениям и таблицам истинности.">
+  <title>Логический спуск — квест по информатике | ТОЛКовая методичка</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <style>
+    :root {
+      --paper:#F5F5F5; --warm:#D8D6C9; --ink:#303236; --soft:#52555A; --muted:#6F7378;
+      --orange:#E85416; --orange-dark:#A14214; --orange-light:#F68352; --green:#26734D; --red:#A83224;
+      --gold:#B27A12; --gold-pale:#F0DFB5; --body:'Zen Maru Gothic',sans-serif; --heading:'Unbounded',sans-serif; --mono:'Anonymous Pro',monospace;
+    }
+    * { box-sizing:border-box; }
+    body { color:var(--ink); background-color:var(--paper); background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(77,79,84,.055) 25px); font-family:var(--body); }
+    #quest-page { display:flex; flex:1 0 auto; align-items:center; justify-content:center; width:100%; padding:clamp(14px,3vw,42px); }
+    #game-layout { display:grid; grid-template-columns:minmax(0,1fr) 170px; align-items:stretch; gap:20px; width:min(100%,1440px); margin:auto; }
+    #main-content { min-width:0; display:flex; flex-direction:column; justify-content:center; }
+    .card { min-width:0; padding:clamp(22px,4vw,48px); border:1px solid rgba(77,79,84,.16); border-top:5px solid var(--orange); border-radius:16px; background:rgba(255,255,255,.9); box-shadow:0 22px 50px rgba(48,50,54,.1),0 5px 0 rgba(216,214,201,.8); }
+    #start-screen { max-width:980px; margin:auto; text-align:center; }
+    .quest-kicker { margin:0 0 14px; color:var(--orange-dark); font:700 13px/1.4 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+    h1,h2 { margin:0; font-family:var(--heading); font-weight:500; letter-spacing:-.045em; line-height:1.2; }
+    h1 { font-size:clamp(32px,6vw,58px); }
+    h2 { font-size:clamp(24px,4vw,36px); }
+    .intro-text { max-width:760px; margin:18px auto 22px; color:var(--soft); font-size:clamp(16px,2vw,18px); line-height:1.65; }
+    .start-topics { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 26px; padding:0; list-style:none; }
+    .start-topics li { padding:7px 12px; border:1px solid rgba(48,50,54,.12); border-radius:999px; background:var(--gold-pale); color:var(--ink); font-size:14px; }
+    .start-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:850px; margin:0 auto 26px; text-align:left; }
+    .start-meta div { min-width:0; padding:12px 14px; border-left:3px solid var(--warm); background:rgba(216,214,201,.2); }
+    .start-meta b { display:block; font:700 14px var(--mono); }
+    .start-meta span { display:block; margin-top:4px; color:var(--muted); font-size:13px; line-height:1.45; }
+    .btn,.secondary-btn { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:8px; padding:11px 22px; border:1px solid var(--orange); border-radius:999px; background:var(--orange); color:white; font:500 13px var(--heading); cursor:pointer; transition:background .2s,transform .2s,box-shadow .2s; }
+    .btn:hover:not(:disabled),.secondary-btn:hover { transform:translateY(-1px); background:var(--orange-dark); box-shadow:0 5px 14px rgba(161,66,20,.2); }
+    .secondary-btn { border-color:rgba(48,50,54,.24); background:transparent; color:var(--ink); font-family:var(--mono); font-weight:700; }
+    .secondary-btn:hover { border-color:var(--orange-dark); color:#fff; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; }
+    .start-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    #save-status { min-height:1.4em; margin:12px 0 0; color:var(--muted); font:14px var(--mono); }
+    #game-ui { display:flex; flex-direction:column; width:100%; }
+    .stats-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; width:100%; margin-bottom:14px; }
+    .stat-item { padding:12px 14px; border:1px solid rgba(77,79,84,.12); border-radius:10px; background:rgba(255,255,255,.78); color:var(--muted); font:700 13px var(--mono); }
+    .stat-item span { color:var(--ink); }
+    .quest-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid rgba(77,79,84,.14); color:var(--muted); font:700 14px var(--mono); }
+    .card h2 { margin-bottom:18px; }
+    #q-text { margin-bottom:22px; font-size:clamp(17px,2.2vw,21px); font-weight:500; line-height:1.6; }
+    #q-text code { padding:.04em .22em; border-radius:4px; background:rgba(216,214,201,.38); color:var(--orange-dark); font:700 .94em var(--mono); }
+    #input-area { min-width:0; }
+    input { max-width:100%; min-height:48px; padding:10px 13px; border:1px solid rgba(48,50,54,.24); border-radius:8px; background:#fff; color:var(--ink); font:700 18px var(--mono); outline:none; }
+    #ans { width:min(100%,360px); }
+    input:focus-visible { border-color:var(--orange); outline:3px solid rgba(246,131,82,.28); }
+    input.input-error { border-color:var(--red)!important; background:#fff0ed; }
+    input.input-right { border-color:var(--green)!important; background:#edf7f0; }
+    #feedback { min-height:28px; margin-top:16px; font-weight:700; line-height:1.5; }
+    .success { color:var(--green); } .error { color:var(--red); }
+    .feedback-explanation { margin:6px 0 0; color:var(--soft); font-size:15px; font-weight:400; }
+    .hint { min-height:1.5em; margin-top:8px; color:var(--muted); font-size:14px; }
+    #submit-btn { margin-top:20px; min-width:min(100%,220px); }
+    .progress-controls { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-top:14px; }
+    .progress-controls button { min-height:40px; padding:8px 12px; border:1px solid rgba(48,50,54,.18); border-radius:999px; background:rgba(255,255,255,.7); color:var(--soft); font:700 12px var(--mono); cursor:pointer; }
+    .progress-controls button:hover { border-color:var(--orange); color:var(--orange-dark); }
+    .table-scroll { max-width:100%; overflow-x:auto; border:1px solid rgba(77,79,84,.16); border-radius:8px; }
+    table { width:100%; min-width:640px; border-collapse:collapse; background:rgba(255,255,255,.75); font:14px var(--mono); }
+    th,td { padding:7px 5px; border:1px solid rgba(77,79,84,.16); text-align:center; }
+    th { background:rgba(216,214,201,.35); color:var(--ink); }
+    .cell-input { width:38px; min-height:38px; padding:4px; text-align:center; }
+    .table-help { margin:0 0 10px; color:var(--muted); font-size:14px; }
+    .result-summary { margin:18px 0; padding:18px; border-radius:10px; background:rgba(216,214,201,.25); color:var(--soft); }
+    .result-summary strong { display:block; color:var(--ink); font:500 clamp(26px,5vw,42px) var(--heading); }
+    #game-sidebar { position:relative; min-height:570px; overflow:hidden; border:1px solid rgba(77,79,84,.14); border-radius:16px; background:linear-gradient(180deg,#F1E8D4,#D8C59B); box-shadow:0 8px 20px rgba(48,50,54,.08); }
+    #game-sidebar::before { position:absolute; inset:0; background:repeating-linear-gradient(180deg,transparent 0,transparent 58px,rgba(77,61,38,.12) 59px,transparent 61px); content:""; }
+    .map-label { position:absolute; z-index:2; top:18px; right:8px; left:8px; color:#71582f; text-align:center; font:700 11px/1.4 var(--mono); text-transform:uppercase; }
+    .maze-path { position:absolute; top:58px; bottom:34px; left:calc(50% - 8px); width:16px; border-radius:999px; background:linear-gradient(90deg,#B9A577,#E9D8AE 45%,#B9A577); box-shadow:inset 0 0 0 1px rgba(85,67,35,.18); }
+    #milestones { position:absolute; inset:0; }
+    .milestone { position:absolute; left:0; display:grid; width:100%; place-items:center; transform:translateY(-50%); font-size:23px; opacity:.28; transition:opacity .35s,transform .35s; }
+    .milestone.reached { opacity:1; transform:translateY(-50%) scale(1.2); }
+    .milestone.bytecoin-milestone { color:var(--gold); }
+    #digger { position:absolute; z-index:3; top:0; left:calc(50% - 24px); display:grid; width:48px; height:48px; place-items:center; border:2px solid rgba(255,255,255,.9); border-radius:50%; background:var(--orange); box-shadow:0 3px 10px rgba(48,50,54,.2); font-size:25px; transition:top .7s cubic-bezier(.4,0,.2,1); }
+    #digger.collecting { animation:collect .6s ease-out; }
+    @keyframes collect { 50% { transform:scale(1.25) rotate(12deg); } }
+    .coin-animation { position:fixed; z-index:10; font-size:24px; animation:coin-float 1.1s ease-out forwards; pointer-events:none; }
+    @keyframes coin-float { to { transform:translateY(-70px) scale(.7); opacity:0; } }
+    .notification { position:fixed; z-index:20; top:18px; right:18px; max-width:min(380px,calc(100vw - 36px)); padding:12px 16px; border:1px solid rgba(48,50,54,.12); border-radius:10px; background:#fff; color:var(--ink); box-shadow:0 8px 28px rgba(48,50,54,.16); font:700 14px var(--mono); animation:fadeIn .2s ease-out; }
+    .notification.success { border-left:4px solid var(--gold); }
+    @media (max-width:900px) { #game-layout { grid-template-columns:minmax(0,1fr) 120px; gap:12px; } #game-sidebar { min-height:520px; } .card { padding:clamp(20px,3vw,32px); } }
+    @media (max-width:680px) {
+      #quest-page { align-items:flex-start; padding:14px 16px 24px; }
+      #game-layout { grid-template-columns:minmax(0,1fr); width:min(100%,600px); }
+      #main-content { grid-column:1; grid-row:2; }
+      #game-sidebar { grid-column:1; grid-row:1; display:block; min-height:76px; margin-bottom:12px; }
+      .map-label { top:8px; right:auto; bottom:8px; left:6px; display:grid; width:54px; place-items:center; font-size:10px; }
+      .maze-path { top:calc(50% - 6px); right:32px; bottom:auto; left:68px; width:auto; height:12px; background:linear-gradient(180deg,#B9A577,#E9D8AE 45%,#B9A577); }
+      .milestone { top:50%!important; width:30px; height:34px; transform:translate(-50%,-50%); }
+      .milestone.reached { transform:translate(-50%,-50%) scale(1.05); }
+      #digger { top:calc(50% - 24px)!important; transition:left .7s cubic-bezier(.4,0,.2,1); }
+      .card { padding:22px 18px; border-radius:13px; }
+      .start-meta { grid-template-columns:1fr; gap:8px; }
+      .start-meta div { display:grid; grid-template-columns:minmax(110px,.7fr) 1fr; align-items:center; gap:8px; }
+      .start-meta span { margin:0; }
+      .stats-bar { gap:6px; }
+      .stat-item { padding:10px 8px; font-size:11px; }
+      #q-text { margin-bottom:16px; }
+      .progress-controls { justify-content:flex-start; }
+    }
+    @media (max-width:420px) { .quest-header { align-items:flex-start; flex-direction:column; gap:5px; } .start-topics { gap:6px; } .start-topics li { font-size:13px; } .btn { width:100%; } .start-actions { flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+</head>
+<body>
+<main id="quest-page">
+  <div id="game-layout">
+    <section id="main-content" aria-label="Логический спуск">
+      <div id="start-screen" class="card">
+        <p class="quest-kicker">Информатика · логика и системы счисления</p>
+        <h1>Логический спуск</h1>
+        <p class="intro-text">Спускайтесь по шахте задач: переводите числа между системами счисления, проверяйте логические условия и заполните таблицу истинности в финале. За правильные ответы собирайте байткоины, а за результат не ниже 80% откроется бонусный сундук.</p>
+        <ul class="start-topics" aria-label="Темы квеста"><li>Системы счисления</li><li>Логические выражения</li><li>Условия и диапазоны</li><li>Таблицы истинности</li></ul>
+        <div class="start-meta" aria-label="О квесте">
+          <div><b>13 заданий</b><span>короткие задачи и финальная таблица</span></div>
+          <div><b>До 16 баллов</b><span>за таблицу можно получить часть баллов</span></div>
+          <div><b>До 5 наград</b><span>4 байткоина и бонусный сундук</span></div>
+        </div>
+        <div class="start-actions"><button class="btn" onclick="game.startNew()">Начать квест <span aria-hidden="true">→</span></button><button class="secondary-btn" id="continue-btn" style="display:none" onclick="game.continueSaved()">Продолжить</button></div>
+        <p id="save-status" aria-live="polite"></p>
+      </div>
+      <div id="game-ui" style="display:none">
+        <div class="stats-bar" aria-label="Результат квеста">
+          <div class="stat-item">БАЛЛЫ <span id="score">0.0</span> / 16</div>
+          <div class="stat-item">НАГРАДЫ <span id="coins">0/5</span></div>
+          <div class="stat-item">ПОПЫТКИ <span id="tries">2</span></div>
+        </div>
+        <div class="card">
+          <div class="quest-header"><span id="level-display">ЗАДАНИЕ 1 ИЗ 13</span><span id="score-label">До 16 баллов</span></div>
+          <div id="q-text"></div><div id="input-area"></div>
+          <div id="feedback" role="status" aria-live="polite"></div><div id="hint-area" class="hint"></div>
+          <button id="submit-btn" class="btn" aria-label="Проверить ответ">Проверить ответ</button>
+        </div>
+        <div class="progress-controls"><button type="button" onclick="game.saveProgress()">Сохранить прогресс</button><button type="button" onclick="game.resetAndRestart()">Начать заново</button></div>
+      </div>
+    </section>
+    <aside id="game-sidebar" aria-label="Карта шахты">
+      <div class="map-label">Глубина<br>квеста</div><div class="maze-path"></div><div id="milestones"></div><div id="digger" aria-hidden="true">⛏️</div>
+    </aside>
+  </div>
+</main>
+<script>
+class LogicDiggerGame {
+    constructor() {
+        this.questions = [
+            { q: "Сколько единиц в двоичной записи десятичного числа 130?", a: "2", hint: "Разложите 130 на степени двойки.", explanation: "130 = 128 + 2, поэтому двоичная запись — 10000010₂. В ней две единицы." },
+            { q: "Сколько натуральных чисел x удовлетворяют условию 1101100₂ ≤ x < 10F₁₆?", a: "163", hint: "Переведите обе границы в десятичную систему.", explanation: "1101100₂ = 108, а 10F₁₆ = 271. Подходят числа от 108 до 270 включительно: 270 − 108 + 1 = 163." },
+            { q: "Сколько чётных чисел лежит в диапазоне 1010101₂ < x ≤ 11E₁₆?", a: "101", hint: "Переведите границы в десятичную систему и начните с первого чётного числа после нижней границы.", explanation: "1010101₂ = 85, 11E₁₆ = 286. Чётные числа идут от 86 до 286 с шагом 2: (286 − 86) / 2 + 1 = 101." },
+            { q: "Вычислите 1101111₂ − 244₈ + 9A₁₆. Запишите ответ в десятичной системе.", a: "101", hint: "Переведите каждое число в десятичную систему.", explanation: "1101111₂ = 111, 244₈ = 164, 9A₁₆ = 154. Вычисление: 111 − 164 + 154 = 101." },
+            { q: "Найдите наибольшее целое x, для которого НЕ(x ≤ 17) И (x < 29).", a: "28", hint: "Первое условие означает x > 17. Найдите наибольшее целое число меньше 29.", explanation: "Оба условия выполняются для целых чисел от 18 до 28. Наибольшее из них — 28." },
+            { q: "Найдите наименьшее целое чётное x, для которого НЕ(x < 10) И (x > 15).", a: "16", hint: "После отрицания первого условия получаем x ≥ 10. Затем учтите x > 15 и чётность.", explanation: "Нужно целое чётное число больше 15. Первое подходящее число — 16." },
+            { q: "Для какого имени истинно условие «вторая буква — согласная И последняя буква — гласная»? Артём, Иван, Пётр, Илья.", a: "Илья", hint: "Проверьте отдельно вторую и последнюю буквы каждого имени.", explanation: "У имени Илья вторая буква л — согласная, последняя я — гласная. У остальных имён хотя бы одна часть условия не выполняется." },
+            { q: "Какое двоичное число удовлетворяет условию 130₈ < x < 62₁₆? Варианты: 1101111₂, 1011001₂, 1101011₂, 1010100₂.", a: "1011001", hint: "Переведите границы и варианты в десятичную систему.", explanation: "130₈ = 88, 62₁₆ = 98. Из вариантов только 1011001₂ = 89 лежит строго между 88 и 98." },
+            { q: "Каково наименьшее основание системы счисления, в которой может использоваться цифра 5?", a: "6", hint: "Основание должно быть больше наибольшей цифры в записи.", explanation: "В системе счисления основание всегда больше любой используемой цифры. Для цифры 5 наименьшее возможное основание — 6." },
+            { q: "Сколько натуральных чисел входит в промежуток 3C₁₆ ≤ x ≤ 110₈?", a: "13", hint: "Переведите границы в десятичную систему. Обе границы включены.", explanation: "3C₁₆ = 60, 110₈ = 72. Включая обе границы, получаем 72 − 60 + 1 = 13 чисел." },
+            { q: "Переведите 173₁₀ в двоичную систему. Сколько нулей будет в записи?", a: "3", hint: "Представьте 173 как сумму степеней двойки.", explanation: "173₁₀ = 10101101₂. В записи три нуля." },
+            { q: "Вычислите сумму 10101₂ + 77₈. Запишите ответ в десятичной системе.", a: "84", hint: "Переведите оба слагаемых в десятичную систему.", explanation: "10101₂ = 21, а 77₈ = 63. Сумма равна 21 + 63 = 84." },
+            { type: "table", q: "Заполните таблицу истинности для выражения F = (x ∨ ¬z) ∧ (y ∨ ¬x).", hint: "Сначала вычислите отрицания ¬z и ¬x, затем выражения в скобках и итоговое F.", explanation: "Для каждой строки сначала меняются значения x и z на противоположные в ¬x и ¬z. Затем вычисляются ИЛИ в скобках, а результаты соединяются операцией И." }
+        ];
+
+        this.state = {
+            current: 0,
+            score: 0,
+            tries: 2,
+            gameState: 'ask',
+            maxScore: 16,
+            bytecoins: 0,
+            chestEarned: false,
+            totalBytecoins: 5
+        };
+
+        this.elements = {};
+        this.init();
+    }
+
+    init() {
+        this.cacheElements();
+        this.bindEvents();
+        this.initMap();
+        this.moveDigger(false);
+        this.checkSavedProgress();
+    }
+
+    cacheElements() {
+        this.elements = {
+            startScreen: document.getElementById('start-screen'),
+            gameUI: document.getElementById('game-ui'),
+            continueBtn: document.getElementById('continue-btn'),
+            saveStatus: document.getElementById('save-status'),
+            questionText: document.getElementById('q-text'),
+            levelDisplay: document.getElementById('level-display'),
+            inputArea: document.getElementById('input-area'),
+            feedback: document.getElementById('feedback'),
+            hintArea: document.getElementById('hint-area'),
+            submitBtn: document.getElementById('submit-btn'),
+            scoreEl: document.getElementById('score'),
+            triesEl: document.getElementById('tries'),
+            coinsEl: document.getElementById('coins'),
+            milestones: document.getElementById('milestones'),
+            digger: document.getElementById('digger'),
+            questionCard: document.querySelector('#game-ui .card')
+        };
+    }
+
+    bindEvents() {
+        this.elements.submitBtn.addEventListener('click', () => this.process());
+
+        // Enter для отправки ответа
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.id === 'ans' && this.state.gameState === 'ask') {
+                this.process();
+            }
+        });
+
+        // Автосохранение при закрытии
+        window.addEventListener('beforeunload', () => this.saveProgress(true));
+        window.addEventListener('resize', () => {
+            this.initMap();
+            this.moveDigger(false);
+        });
+    }
+
+    startNew() {
+        this.resetProgress();
+        this.showGame();
+        this.initMap();
+        this.render();
+    }
+
+    continueSaved() {
+        this.loadProgress();
+        this.showGame();
+        this.initMap();
+        this.render();
+        this.moveDigger(false);
+        this.updateUI();
+    }
+
+    showGame() {
+        this.elements.startScreen.style.display = 'none';
+        this.elements.gameUI.style.display = 'flex';
+    }
+
+    checkSavedProgress() {
+        try {
+            const data = JSON.parse(localStorage.getItem('logicDiggerState') || 'null');
+            if (data && Number.isInteger(data.current) && data.current >= 0 && data.current < this.questions.length) {
+                this.elements.continueBtn.style.display = 'inline-block';
+                this.elements.saveStatus.textContent = `Сохранённый прогресс · задание ${data.current + 1} из ${this.questions.length} · ${Number(data.score || 0).toFixed(1)} баллов`;
+            }
+        } catch { localStorage.removeItem('logicDiggerState'); }
+    }
+
+    saveProgress(quiet = false) {
+        const nextQuestion = this.state.current + (this.state.gameState === 'next' ? 1 : 0);
+        if (nextQuestion >= this.questions.length) {
+            localStorage.removeItem('logicDiggerState');
+            return;
+        }
+        const saveData = {
+            current: nextQuestion,
+            score: this.state.score,
+            timestamp: Date.now()
+        };
+        localStorage.setItem('logicDiggerState', JSON.stringify(saveData));
+        if (!quiet) this.showNotification('Прогресс сохранён', 'success');
+    }
+
+    loadProgress() {
+        const saved = localStorage.getItem('logicDiggerState');
+        if (saved) {
+            const data = JSON.parse(saved);
+            this.state.current = data.current || 0;
+            this.state.score = data.score || 0;
+            this.state.bytecoins = Math.floor(this.state.score / 4);
+            this.state.chestEarned = this.state.score >= this.state.maxScore * 0.8;
+        }
+    }
+
+    resetProgress() {
+        localStorage.removeItem('logicDiggerState');
+        this.state.current = 0;
+        this.state.score = 0;
+        this.state.tries = 2;
+        this.state.gameState = 'ask';
+        this.state.bytecoins = 0;
+        this.state.chestEarned = false;
+    }
+
+    resetAndRestart() {
+        this.resetProgress();
+        this.elements.gameUI.style.display = 'none';
+        this.elements.startScreen.style.display = 'block';
+        this.elements.continueBtn.style.display = 'none';
+        this.elements.saveStatus.textContent = '';
+        this.initMap();
+        this.moveDigger(false);
+    }
+
+    initMap() {
+        const container = this.elements.milestones;
+        container.innerHTML = '';
+        const horizontal = window.matchMedia('(max-width: 680px)').matches;
+        const mapStart = horizontal ? 68 : 76;
+        const maxDepth = horizontal
+            ? Math.max(0, container.clientWidth - mapStart - 32)
+            : Math.max(0, container.clientHeight - mapStart - 48);
+        const bytecoinPositions = [4, 8, 12, 16];
+        for(let i = 0; i < bytecoinPositions.length; i++) {
+            const points = bytecoinPositions[i];
+            const ratio = points / this.state.maxScore;
+            const depth = mapStart + ratio * maxDepth;
+
+            let m = document.createElement('div');
+            m.className = 'milestone bytecoin-milestone';
+            if (horizontal) {
+                m.style.left = `${depth}px`;
+                m.style.top = '50%';
+            } else {
+                m.style.top = depth + 'px';
+                m.style.left = '0';
+            }
+            m.innerHTML = '🪙';
+            m.id = 'bytecoin-' + (i + 1);
+            container.appendChild(m);
+        }
+
+        let chest = document.createElement('div');
+        chest.className = 'milestone';
+        const chestRatio = 0.8;
+        const chestDepth = mapStart + chestRatio * maxDepth;
+        if (horizontal) {
+            chest.style.left = `${chestDepth}px`;
+            chest.style.top = '50%';
+        } else {
+            chest.style.top = chestDepth + 'px';
+            chest.style.left = '0';
+        }
+        chest.innerHTML = '🎁';
+        chest.id = 'chest';
+        container.appendChild(chest);
+    }
+
+    render() {
+        const q = this.questions[this.state.current];
+        this.elements.levelDisplay.textContent = `ЗАДАНИЕ ${this.state.current + 1} ИЗ ${this.questions.length}`;
+        this.renderQuestion(q.q);
+        this.elements.inputArea.innerHTML = '';
+        this.elements.feedback.innerHTML = '';
+        this.elements.hintArea.innerHTML = '';
+        this.state.tries = 2;
+        this.updateUI();
+
+        if(q.type === 'table') {
+            this.renderTable();
+        } else {
+            this.renderInput();
+        }
+
+        this.state.gameState = 'ask';
+        this.elements.submitBtn.textContent = 'Проверить ответ';
+        this.elements.submitBtn.disabled = false;
+        this.elements.levelDisplay.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    renderQuestion(text) {
+        this.elements.questionText.replaceChildren();
+        const codeLike = /(?:[0-9A-F]+[₀₁₂₈₆]+|[xyz]\s*(?:[≤<>]=?|[∨∧])\s*[xyz0-9]+|¬[xyz]|F\s*=)/g;
+        let cursor = 0, match;
+        while ((match = codeLike.exec(text))) {
+            this.elements.questionText.append(document.createTextNode(text.slice(cursor, match.index)));
+            const code = document.createElement('code');
+            code.textContent = match[0];
+            this.elements.questionText.append(code);
+            cursor = match.index + match[0].length;
+        }
+        this.elements.questionText.append(document.createTextNode(text.slice(cursor)));
+    }
+
+    renderInput() {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'ans';
+        input.autocomplete = 'off';
+        input.placeholder = 'Ответ...';
+        input.setAttribute('aria-label', 'Ваш ответ');
+        this.elements.inputArea.appendChild(input);
+
+        // Валидация ввода
+        input.addEventListener('input', () => {
+            input.classList.remove('input-error', 'input-right');
+        });
+    }
+
+    renderTable() {
+        let html = '<p class="table-help">Введите 0 или 1 в каждую ячейку. На узком экране таблицу можно прокручивать по горизонтали.</p><div class="table-scroll"><table><thead><tr><th scope="col">x</th><th scope="col">y</th><th scope="col">z</th><th scope="col">¬z</th><th scope="col">x ∨ ¬z</th><th scope="col">¬x</th><th scope="col">y ∨ ¬x</th><th scope="col">F</th></tr></thead><tbody>';
+
+        for(let i = 0; i < 8; i++) {
+            let x = (i >> 2) & 1;
+            let y = (i >> 1) & 1;
+            let z = i & 1;
+
+            html += `<tr>
+                <td>${x}</td><td>${y}</td><td>${z}</td>
+                <td><input class="cell-input" id="t1-${i}" maxlength="1" inputmode="numeric" aria-label="Строка ${i + 1}, не z"></td>
+                <td><input class="cell-input" id="t2-${i}" maxlength="1" inputmode="numeric" aria-label="Строка ${i + 1}, x или не z"></td>
+                <td><input class="cell-input" id="t3-${i}" maxlength="1" inputmode="numeric" aria-label="Строка ${i + 1}, не x"></td>
+                <td><input class="cell-input" id="t4-${i}" maxlength="1" inputmode="numeric" aria-label="Строка ${i + 1}, y или не x"></td>
+                <td><input class="cell-input" id="tf-${i}" maxlength="1" inputmode="numeric" aria-label="Строка ${i + 1}, итог F"></td>
+            </tr>`;
+        }
+
+        this.elements.inputArea.innerHTML = html + '</tbody></table></div>';
+
+        // Валидация для таблицы
+        this.elements.inputArea.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                if (value && !['0', '1'].includes(value)) {
+                    e.target.value = '';
+                }
+                e.target.classList.remove('input-error', 'input-right');
+            });
+        });
+    }
+
+    validateAnswer(answer, questionType) {
+        return answer.trim().length > 0;
+    }
+
+    process() {
+        if (this.state.gameState === 'next') {
+            this.nextQuestion();
+            return;
+        }
+
+        const q = this.questions[this.state.current];
+        let correct = true;
+        let userAnswer;
+
+        let tableResult = null;
+        if (q.type === 'table') {
+            tableResult = this.checkTableAnswer();
+            if (tableResult.answers.some((value) => value === '')) {
+                this.showFeedback(false, 'Заполните все 40 ячеек числами 0 или 1 — попытка не потрачена.', 'error');
+                const firstEmpty = Array.from(this.elements.inputArea.querySelectorAll('input')).find((input) => !input.value.trim());
+                firstEmpty?.focus();
+                return;
+            }
+            correct = tableResult.correct;
+            userAnswer = tableResult.answers;
+        } else {
+            const input = document.getElementById('ans');
+            userAnswer = input.value.trim();
+
+            if (!this.validateAnswer(userAnswer, q.type)) {
+                this.showFeedback(false, 'Введите ответ!', 'error');
+                input.classList.add('input-error');
+                return;
+            }
+
+            correct = (userAnswer === q.a);
+            input.className = correct ? 'input-right' : 'input-error';
+        }
+
+        if (correct) {
+            this.handleCorrectAnswer(q);
+        } else {
+            this.handleWrongAnswer(q, tableResult);
+        }
+
+        this.updateUI();
+    }
+
+    checkTableAnswer() {
+        let correct = true;
+        const answers = [];
+
+        for(let i = 0; i < 8; i++) {
+            let x = (i >> 2) & 1;
+            let y = (i >> 1) & 1;
+            let z = i & 1;
+
+            const notZ = z ? 0 : 1;
+            const xOrNotZ = Number(Boolean(x || notZ));
+            const notX = x ? 0 : 1;
+            const yOrNotX = Number(Boolean(y || notX));
+            const finalResult = Number(Boolean(xOrNotZ && yOrNotX));
+
+            const logic = [
+                {id: `t1-${i}`, expected: notZ},
+                {id: `t2-${i}`, expected: xOrNotZ},
+                {id: `t3-${i}`, expected: notX},
+                {id: `t4-${i}`, expected: yOrNotX},
+                {id: `tf-${i}`, expected: finalResult}
+            ];
+
+            logic.forEach(item => {
+                const el = document.getElementById(item.id);
+                const value = el.value.trim();
+                answers.push(value);
+
+                if (value !== String(item.expected)) {
+                    correct = false;
+                    el.classList.add('input-error');
+                } else {
+                    el.classList.remove('input-error');
+                    el.classList.add('input-right');
+                }
+            });
+        }
+
+        return { correct, answers, correctCount: answers.filter((value, index) => {
+            const row = Math.floor(index / 5), column = index % 5;
+            const x = (row >> 2) & 1, y = (row >> 1) & 1, z = row & 1;
+            const expected = [1-z, Number(Boolean(x || !z)), 1-x, Number(Boolean(y || !x)), Number(Boolean((x || !z) && (y || !x)))][column];
+            return value === String(expected);
+        }).length, total: answers.length };
+    }
+
+    handleCorrectAnswer(question) {
+        const points = (this.state.tries === 2 ? 1 : 0.5) * (question.type === 'table' ? 4 : 1);
+        this.state.score += points;
+        const previousBytecoins = this.state.bytecoins;
+        const previousChest = this.state.chestEarned;
+        this.state.gameState = 'next';
+        this.moveDigger();
+
+        // Проверка получения нового байткоина
+        const newBytecoins = Math.floor(this.state.score / 4);
+        let reward = newBytecoins > previousBytecoins ? ' · получен байткоин' : '';
+        if (!previousChest && this.state.chestEarned) reward += ' · открыт бонусный сундук';
+        this.showFeedback(true, `Верно · +${points.toFixed(1)} балла${reward}`, 'success', question.explanation);
+
+        if (question.type === 'table') this.showTableAnswers();
+        this.elements.submitBtn.textContent = 'Следующее задание';
+        this.saveProgress(true);
+    }
+
+    handleWrongAnswer(question, tableResult = null) {
+        this.state.tries--;
+
+        if (this.state.tries > 0) {
+            this.showFeedback(false, 'Пока неверно. Осталась ещё одна попытка.', 'error');
+            if (this.state.tries === 1 && question.hint) {
+                this.showHint(question.hint);
+            }
+        } else {
+            let answerText = '';
+            if (question.type === 'table' && tableResult) {
+                const points = (tableResult.correctCount / tableResult.total) * 4;
+                this.state.score += points;
+                this.state.gameState = 'next';
+                this.moveDigger();
+                answerText = `Верно заполнено ячеек: ${tableResult.correctCount} из ${tableResult.total}. Начислено ${points.toFixed(1)} из 4 баллов.`;
+                this.showTableAnswers();
+            } else if (question.a) {
+                answerText = `Правильный ответ: ${question.a}.`;
+                const input = document.getElementById('ans');
+                if (input) {
+                    input.value = question.a;
+                    input.classList.remove('input-error');
+                    input.classList.add('input-right');
+                }
+            }
+            this.state.gameState = 'next';
+            this.showFeedback(false, `Попытки закончились. ${answerText}`, 'error', question.explanation);
+            this.elements.submitBtn.textContent = 'Следующее задание';
+            this.saveProgress(true);
+        }
+    }
+
+    showFeedback(isSuccess, message, type, explanation = '') {
+        this.elements.feedback.replaceChildren();
+        const status = document.createElement('span');
+        status.className = type;
+        status.textContent = message;
+        this.elements.feedback.appendChild(status);
+        if (explanation) {
+            const detail = document.createElement('p');
+            detail.className = 'feedback-explanation';
+            detail.textContent = explanation;
+            this.elements.feedback.appendChild(detail);
+        }
+    }
+
+    showTableAnswers() {
+        for (let i = 0; i < 8; i++) {
+            const x = (i >> 2) & 1, y = (i >> 1) & 1, z = i & 1;
+            const notZ = 1 - z, xOrNotZ = Number(Boolean(x || notZ));
+            const notX = 1 - x, yOrNotX = Number(Boolean(y || notX));
+            [notZ, xOrNotZ, notX, yOrNotX, Number(Boolean(xOrNotZ && yOrNotX))].forEach((value, column) => {
+                const input = document.getElementById(`${['t1','t2','t3','t4','tf'][column]}-${i}`);
+                if (input) {
+                    input.value = String(value);
+                    input.classList.remove('input-error');
+                    input.classList.add('input-right');
+                }
+            });
+        }
+    }
+
+    showHint(hint) {
+        this.elements.hintArea.innerHTML = `💡 Подсказка: ${hint}`;
+    }
+
+    collectBytecoin(bytecoinNumber) {
+        // Анимация копателя
+        this.elements.digger.classList.add('collecting');
+        setTimeout(() => this.elements.digger.classList.remove('collecting'), 800);
+
+        // Создание анимации монеты
+        const coin = document.createElement('div');
+        coin.className = 'coin-animation';
+        coin.innerHTML = '🪙';
+        const diggerPosition = this.elements.digger.getBoundingClientRect();
+        coin.style.left = `${diggerPosition.left + diggerPosition.width / 2}px`;
+        coin.style.top = `${diggerPosition.top + diggerPosition.height / 2}px`;
+
+        document.body.appendChild(coin);
+        setTimeout(() => coin.remove(), 2000);
+
+        // Показываем уведомление о награде.
+        this.showNotification(`Получен байткоин ${bytecoinNumber} из 4`, 'success');
+    }
+
+    showNotification(message, type) {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.setAttribute('role', 'status');
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => notification.remove(), 3000);
+    }
+
+    nextQuestion() {
+        this.state.current++;
+        if (this.state.current < this.questions.length) {
+            this.render();
+        } else {
+            this.finish();
+        }
+    }
+
+    moveDigger(animate = true) {
+        const ratio = Math.min(this.state.score / this.state.maxScore, 1);
+        const horizontal = window.matchMedia('(max-width: 680px)').matches;
+        const mapStart = horizontal ? 68 : 76;
+        const mapLength = horizontal
+            ? Math.max(0, this.elements.milestones.clientWidth - mapStart - 32)
+            : Math.max(0, this.elements.milestones.clientHeight - mapStart - 48);
+        const depth = mapStart + ratio * mapLength;
+        if (horizontal) this.elements.digger.style.left = `${depth - 24}px`;
+        else {
+            this.elements.digger.style.left = '';
+            this.elements.digger.style.top = `${depth - 24}px`;
+        }
+
+        // Подсчет байткоинов (4 балла = 1 байткоин)
+        const newBytecoins = Math.floor(this.state.score / 4);
+        const previousBytecoins = this.state.bytecoins;
+        this.state.bytecoins = newBytecoins;
+
+        // Анимация получения новых байткоинов
+        for(let i = previousBytecoins; i < newBytecoins && i < 4; i++) {
+            if (animate) this.collectBytecoin(i + 1);
+        }
+
+        // Подсветка байткоин-вех
+        for(let i = 1; i <= 4; i++) {
+            const milestone = document.getElementById('bytecoin-' + i);
+            if (newBytecoins >= i) {
+                milestone.classList.add('reached');
+            }
+        }
+
+        // Сундук за 80% работы
+        if (this.state.score >= this.state.maxScore * 0.8) {
+            this.state.chestEarned = true;
+            document.getElementById('chest').classList.add('reached');
+        }
+    }
+
+    updateUI() {
+        this.elements.scoreEl.textContent = this.state.score.toFixed(1);
+        this.elements.triesEl.textContent = this.state.tries;
+        this.elements.coinsEl.textContent = (this.state.bytecoins + (this.state.chestEarned ? 1 : 0)) + '/' + this.state.totalBytecoins;
+    }
+
+    finish() {
+        const finalBytecoins = Math.floor(this.state.score / 4);
+        const chestBonus = (this.state.score >= this.state.maxScore * 0.8) ? 1 : 0;
+        const totalBytecoins = Math.min(finalBytecoins + chestBonus, this.state.totalBytecoins);
+
+        // Определяем что показывать в зависимости от наличия бонуса
+        const displayText = chestBonus ? `${totalBytecoins}/5 · включая сундук` : `${totalBytecoins}/5`;
+
+        this.elements.questionCard.innerHTML = `
+          <p class="quest-kicker">Квест завершён</p>
+          <h2>Спуск завершён</h2>
+          <p class="intro-text">За верные ответы начисляются баллы. В таблице истинности баллы начисляются за каждую верно заполненную ячейку.</p>
+          <div class="result-summary"><strong>${this.state.score.toFixed(1)} / ${this.state.maxScore}</strong>баллов · награды: ${displayText}</div>
+          <p>${chestBonus ? 'Бонусный сундук открыт — отличный результат!' : 'Пройдите квест ещё раз, чтобы открыть бонусный сундук: для этого нужно набрать не менее 80% баллов.'}</p>
+          <button class="btn" onclick="location.reload()">Пройти ещё раз <span aria-hidden="true">→</span></button>`;
+        localStorage.removeItem('logicDiggerState');
+    }
+}
+
+// Инициализация игры
+const game = new LogicDiggerGame();
+
+</script>
+</body>
+</html>

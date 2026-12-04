@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Check local links and fragment targets in this static HTML site."""
+
+from __future__ import annotations
+
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKIP_DIRS = {".git", ".github"}
+CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
+
+
+class PageParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[str] = []
+        self.ids: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if values.get("id"):
+            self.ids.add(values["id"] or "")
+        if tag == "a" and values.get("href"):
+            self.links.append(values["href"] or "")
+        if tag in {"script", "img", "iframe", "source", "audio", "video", "link"}:
+            key = "href" if tag == "link" else "src"
+            if values.get(key):
+                self.links.append(values[key] or "")
+
+
+def html_files() -> list[Path]:
+    return sorted(
+        path
+        for path in ROOT.rglob("*.html")
+        if not any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts)
+    )
+
+
+def css_files() -> list[Path]:
+    return sorted(
+        path
+        for path in ROOT.rglob("*.css")
+        if not any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts)
+    )
+
+
+def resolve_target(page: Path, raw_url: str) -> tuple[Path | None, str]:
+    parsed = urlsplit(raw_url.strip())
+    if parsed.scheme or parsed.netloc or raw_url.startswith(("//", "#")):
+        return (page if raw_url.startswith("#") else None), unquote(parsed.fragment)
+    if not parsed.path:
+        return page, unquote(parsed.fragment)
+    path = unquote(parsed.path)
+    target = (ROOT / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
+    target = target.resolve()
+    try:
+        target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None, ""
+    if target.is_dir():
+        target /= "index.html"
+    return target, unquote(parsed.fragment)
+
+
+def main() -> int:
+    pages = html_files()
+    parsed_pages: dict[Path, PageParser] = {}
+    errors: list[str] = []
+
+    for page in pages:
+        parser = PageParser()
+        try:
+            parser.feed(page.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{page.relative_to(ROOT)}: cannot read HTML ({error})")
+            continue
+        parsed_pages[page.resolve()] = parser
+
+    for page, parser in parsed_pages.items():
+        for raw_url in parser.links:
+            target, fragment = resolve_target(page, raw_url)
+            if target is None:
+                continue
+            label = f"{page.relative_to(ROOT)}: {raw_url}"
+            if not target.is_file():
+                errors.append(f"{label} -> missing file {target.relative_to(ROOT)}")
+                continue
+            if fragment and target.suffix.lower() == ".html":
+                destination = parsed_pages.get(target.resolve())
+                if destination is None:
+                    continue
+                if fragment not in destination.ids:
+                    errors.append(f"{label} -> missing fragment #{fragment}")
+
+    for stylesheet in css_files():
+        try:
+            content = stylesheet.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as error:
+            errors.append(f"{stylesheet.relative_to(ROOT)}: cannot read CSS ({error})")
+            continue
+        for raw_url in CSS_URL.findall(content):
+            target, _ = resolve_target(stylesheet, raw_url[1].strip())
+            if target is not None and not target.is_file():
+                errors.append(f"{stylesheet.relative_to(ROOT)}: {raw_url[1]} -> missing file {target.relative_to(ROOT)}")
+
+    catalog_path = ROOT / "data" / "catalog.json"
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        errors.append(f"data/catalog.json: cannot read valid JSON ({error})")
+        catalog = {}
+
+    if catalog:
+        dictionaries = {
+            name: {entry.get("id") for entry in catalog.get(name, []) if isinstance(entry, dict)}
+            for name in ("subjects", "sections", "formats", "exams", "publicationStatuses")
+        }
+        for name, ids in dictionaries.items():
+            entries = catalog.get(name, [])
+            if not isinstance(entries, list) or any(not isinstance(entry, dict) for entry in entries):
+                errors.append(f"data/catalog.json: {name} must be a list of objects")
+                continue
+            if None in ids or len(ids) != len(entries):
+                errors.append(f"data/catalog.json: {name} IDs must be present and unique")
+
+        formats = catalog.get("formats", [])
+        subjects = catalog.get("subjects", [])
+        if isinstance(formats, list) and isinstance(subjects, list):
+            for subject in subjects:
+                if not isinstance(subject, dict) or not isinstance(subject.get("id"), str):
+                    continue
+                subject_root = ROOT / "shelves" / subject["id"]
+                for item_format in formats:
+                    if not isinstance(item_format, dict) or not isinstance(item_format.get("id"), str):
+                        continue
+                    folder = subject_root / item_format["id"]
+                    if not folder.is_dir() or not (folder / ".gitkeep").is_file():
+                        errors.append(f"shelves/{subject['id']}/{item_format['id']}: format folder and .gitkeep are required")
+
+        materials = catalog.get("materials", [])
+        if not isinstance(materials, list):
+            errors.append("data/catalog.json: materials must be a list")
+            materials = []
+        material_ids = [item.get("id") for item in materials if isinstance(item, dict)]
+        if len(material_ids) != len(materials) or any(not item_id for item_id in material_ids) or len(set(material_ids)) != len(material_ids):
+            errors.append("data/catalog.json: material IDs must be present and unique")
+
+        for item in materials:
+            if not isinstance(item, dict):
+                continue
+            item_id = item.get("id", "<without id>")
+            for field in ("title", "description", "url"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    errors.append(f"data/catalog.json: {item_id} needs a non-empty {field}")
+            for field, dictionary in (("subjectId", "subjects"), ("sectionId", "sections"),
+                                      ("formatId", "formats"), ("status", "publicationStatuses")):
+                if item.get(field) not in dictionaries[dictionary]:
+                    errors.append(f"data/catalog.json: {item_id} has unknown {field} {item.get(field)!r}")
+            if item.get("examId") is not None and item["examId"] not in dictionaries["exams"]:
+                errors.append(f"data/catalog.json: {item_id} has unknown examId {item['examId']!r}")
+            if not isinstance(item.get("keywords"), list) or any(not isinstance(word, str) for word in item["keywords"]):
+                errors.append(f"data/catalog.json: {item_id} keywords must be a list of strings")
+            if not isinstance(item.get("showOnHome"), bool):
+                errors.append(f"data/catalog.json: {item_id} showOnHome must be a boolean")
+            if item.get("showOnHome") and item.get("status") != "published":
+                errors.append(f"data/catalog.json: {item_id} cannot be featured unless published")
+            if isinstance(item.get("url"), str):
+                target, _ = resolve_target(ROOT / "index.html", item["url"])
+                if target is None or not target.is_file():
+                    errors.append(f"data/catalog.json: {item_id} points to missing local page {item['url']}")
+
+    if errors:
+        print("Static site checks failed:")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+
+    print(f"Checked {len(parsed_pages)} HTML pages, local CSS files, catalog records, and subject-format folders.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

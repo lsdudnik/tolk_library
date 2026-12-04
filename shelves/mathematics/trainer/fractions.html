@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D8D6C9">
+<title>Обыкновенные дроби — ТОЛКовая методичка</title>
+<script src="/assets/js/site-chrome.js" defer></script>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 14px var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.nav-toggle span{color:var(--or);font:700 16px var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.pbar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{margin:0 0 14px;font:500 clamp(22px,3.2vw,36px)/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+.lead{font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:900px;margin:0 0 14px}
+p{margin:0 0 12px}
+.btn{font:700 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,.nav-toggle:focus-visible,#nav .nav-list>button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
+.chip{font:700 18px var(--mono);padding:8px 14px;border-radius:8px;border:3px solid var(--tape);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-3px)}.chip.on{background:var(--tape);color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:6px 0 12px;font:700 14px var(--mono);color:var(--mut)}
+.ctrl input[type=range]{accent-color:var(--or);width:150px;vertical-align:middle}.ctrl b{color:var(--ink);font-size:17px}
+.msg{margin:8px 0;font-weight:700;font-size:1.05em;min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.q{background:#EEE9DA;border-radius:6px;padding:12px 14px;margin:8px 0;font-size:1.05em}.q:empty{display:none}
+/* полоски */
+.lab{font:700 13px var(--mono);color:var(--mut);margin:10px 0 3px}
+.bar2{display:flex;gap:3px;padding:6px;border:2px dashed var(--tape);border-radius:10px;background:rgba(30,142,126,.08)}
+.c{flex:1;min-width:0;height:clamp(34px,6vw,58px);border:2px solid var(--tape);border-radius:6px;background:#fff;transition:background .3s,transform .2s}
+.c.on{background:var(--or)}.c.on2{background:var(--prog)}
+.c.sep{margin-left:10px}
+.pick .c{cursor:pointer}.pick .c:hover{transform:translateY(-3px);background:#E3F3F0}.pick .c.on:hover{background:var(--or2)}
+/* дроби */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 5px;font:700 1em/1.15 var(--mono)}
+.fr i{font-style:normal;padding:0 6px}.fr i:first-child{border-bottom:3px solid currentColor}
+.big{font-size:clamp(30px,5vw,54px);margin:8px 0;color:var(--or);display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-family:var(--mono);font-weight:700}
+.big .fr i{padding:0 10px}.big .op{color:var(--ink);margin:0 6px}
+.fr input{width:74px;font:700 24px var(--mono);text-align:center;padding:4px;border:2px solid var(--bd);border-radius:6px;background:#fff;margin:0}
+.fr input+input{margin-top:0;border-top:3px solid currentColor;border-top-left-radius:0;border-top-right-radius:0}
+.fr input:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.task{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:6px 0}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.tile{padding:6px 16px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--or);text-align:center;font:700 12px var(--mono);color:var(--mut);text-transform:uppercase}
+.tile b{display:block;font-size:clamp(22px,3vw,34px);color:var(--or)}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:700}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;border-bottom:1px solid var(--bd);text-align:left}th{background:#E9E4F8;color:var(--prog);font:700 12px var(--mono);text-transform:uppercase}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow-x:auto;padding-bottom:4px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex-direction:row;min-width:0;overflow-x:auto}.nav-list>button span{display:none}#nav .nav-list>button{padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.c.sep{margin-left:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+<div class="tm" id="tm">
+<nav id="nav" aria-label="Содержание"></nav>
+<div class="main"><div class="pbar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const bar=(N,f,cls='')=>`<div class="bar2 ${cls}">`+Array.from({length:N},(_,k)=>`<b class="c ${f(k)}" data-k="${k}"></b>`).join('')+'</div>';
+const chips=(list,cur,id)=>`<div class="chips" id="${id}">`+list.map((x,k)=>`<button class="chip ${k==cur?'on':''}" data-k="${k}">${x}</button>`).join('')+'</div>';
+const bindChips=(n,id,fn)=>$$('#'+id+' .chip',n).forEach(b=>b.onclick=()=>{$$('#'+id+' .chip',n).forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset.k)});
+
+const S=[
+/* 1 */{t:'Что такое дробь',h:`<p class="lead">Дробь показывает, сколько равных частей целого вы взяли.</p>
+<div class="ctrl"><label>Разделить целое на частей: <input type="range" id="n" min="2" max="12" value="4"> <b id="nv"></b></label></div>
+<div id="b"></div><div class="big" id="f"></div><div class="q" id="t"></div>
+<div class="tip">💡 Нажимайте на части полоски — они будут закрашиваться. Двигайте ползунок и смотрите, как меняется дробь.</div>`,
+i(n){let N=4,sel=new Set([0]);
+ const r=()=>{$('#nv',n).textContent=N;$('#b',n).innerHTML=bar(N,k=>sel.has(k)?'on':'','pick');
+  $$('.c',n).forEach(c=>c.onclick=()=>{const k=+c.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);r()});
+  const m=sel.size;$('#f',n).innerHTML=fr(m,N);
+  $('#t',n).innerHTML=`Целое разделено на <b>${N}</b> равных частей — это <b>знаменатель</b> (число снизу).<br>Вы закрасили <b>${m}</b> — это <b>числитель</b> (число сверху).`+(m==N?'<br>🎉 Закрашено всё целое: дробь равна 1.':m==0?'<br>Ничего не закрашено: дробь равна 0.':'')};
+ $('#n',n).oninput=e=>{N=+e.target.value;sel=new Set([...sel].filter(k=>k<N));r()};r()}},
+/* 2 */{t:'Равные дроби',h:`<p class="lead">Одну и ту же часть целого можно записать разными дробями.</p>
+<div id="c"></div><div class="ctrl"><label>Разрезать каждую часть на: <input type="range" id="k" min="1" max="6" value="2"> <b id="kv"></b> <span>кусочков</span></label></div>
+<div class="lab">Было</div><div id="b1"></div><div class="lab">Стало</div><div id="b2"></div><div class="big" id="f"></div><div class="q" id="t"></div>
+<div class="tip">💡 Закрашенная площадь не меняется, а числитель и знаменатель умножаются на одно и то же число.</div>`,
+i(n){const L=[[1,2],[2,3],[3,4],[2,5]];let cur=0,k=2;$('#c',n).innerHTML=chips(L.map(x=>x[0]+'/'+x[1]),0,'ch');
+ const r=()=>{const[a,b]=L[cur];$('#kv',n).textContent=k;$('#b1',n).innerHTML=bar(b,j=>j<a?'on':'');$('#b2',n).innerHTML=bar(b*k,j=>j<a*k?'on':'');
+  $('#f',n).innerHTML=`${fr(a,b)}<span class="op">=</span>${fr(a+'·'+k,b+'·'+k)}<span class="op">=</span>${fr(a*k,b*k)}`;
+  $('#t',n).innerHTML=k==1?'Пока ничего не разрезано — дробь та же.':`Каждую из <b>${b}</b> частей разрезали на <b>${k}</b> кусочка(ов). Всего кусочков: ${b*k}, закрашено: ${a*k}. Дробь изменила вид, но не величину.`};
+ bindChips(n,'ch',x=>{cur=x;r()});$('#k',n).oninput=e=>{k=+e.target.value;r()};r()}},
+/* 3 */{t:'Сокращение',h:`<p class="lead">Сократить дробь — значит разделить числитель и знаменатель на одно и то же число.</p>
+<div id="c"></div><div class="big" id="f"></div><div id="b"></div>
+<div class="ctrl" style="margin-top:12px">Разделить числитель и знаменатель на: <span id="d"></span><button class="btn" id="rs">↺ Сначала</button></div>
+<div class="msg" id="m"></div>
+<div class="tip">💡 Дробь готова, когда сократить её больше нельзя: у числителя и знаменателя нет общих делителей, кроме 1. Такая дробь называется <b>несократимой</b>.</div>`,
+i(n){const L=[[6,8],[12,18],[15,25],[8,12],[18,24],[20,30]];let cur=0,a,b,st;
+ $('#c',n).innerHTML=chips(L.map(x=>x[0]+'/'+x[1]),0,'ch');
+ $('#d',n).innerHTML=[2,3,5,7,11].map(d=>`<button class="btn" data-d="${d}">${d}</button>`).join('');
+ const syncBtns=()=>{const done=gcd(a,b)==1;$$('[data-d]',n).forEach(x=>{x.disabled=done})};
+ const r=(msg,cls)=>{$('#f',n).innerHTML=fr(a,b);$('#b',n).innerHTML=bar(b,j=>j<a?'on':'');const m=$('#m',n);m.className='msg '+(cls||'');
+  m.innerHTML=msg||(gcd(a,b)==1?`✅ Дробь несократима. Шагов: ${st}.`:'Выберите число, на которое делятся и числитель, и знаменатель.');syncBtns()};
+ const reset=()=>{[a,b]=L[cur];st=0;r()};
+ $$('[data-d]',n).forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(gcd(a,b)==1)return r(`✅ Дробь уже несократима. Шагов: ${st}.`,'ok');
+  if(a%d||b%d)return r(`❌ ${a} и ${b} нельзя разделить на ${d} нацело. Попробуйте другое число.`,'bad');
+  a/=d;b/=d;st++;r(gcd(a,b)==1?`✅ Дробь несократима. Шагов: ${st}.`:`Разделили на ${d}. Можно ли сократить ещё?`,gcd(a,b)==1?'ok':'')});
+ $('#rs',n).onclick=reset;bindChips(n,'ch',x=>{cur=x;reset()});reset()}},
+/* 4 */{t:'Сложение',h:`<p class="lead">Складывать можно только одинаковые по размеру кусочки. Если знаменатели разные, сначала приведите их к общему.</p>
+<div id="c"></div><div class="big" id="f"></div><div id="b"></div><div class="q" id="t"></div>
+<button class="btn p" id="go">Дальше ▶</button><button class="btn" id="rs">↺ Сначала</button>`,
+i(n){const L=[[2,7,3,7],[1,2,1,3],[1,4,1,6],[3,4,1,2],[1,3,1,6]];let cur=0,st=0;
+ $('#c',n).innerHTML=chips(L.map(x=>`${x[0]}/${x[1]}+${x[2]}/${x[3]}`),0,'ch');
+ const r=()=>{const[a,b,c,d]=L[cur],M=lcm(b,d),a2=a*M/b,c2=c*M/d,s=a2+c2,g=gcd(s,M);
+  const f=$('#f',n),B=$('#b',n),t=$('#t',n),go=$('#go',n);go.disabled=false;
+  if(st==0){f.innerHTML=`${fr(a,b)}<span class="op">+</span>${fr(c,d)}`;
+   B.innerHTML=`<div class="lab">Первая дробь</div>`+bar(b,j=>j<a?'on':'')+`<div class="lab">Вторая дробь</div>`+bar(d,j=>j<c?'on2':'');
+   t.innerHTML=b==d?`Знаменатели <b>одинаковые</b> (оба ${b}): кусочки одного размера, их можно просто сложить.`:`Знаменатели <b>разные</b> (${b} и ${d}): кусочки разного размера, складывать их нельзя. Нужен общий знаменатель.`;}
+  else if(st==1){f.innerHTML=`${fr(a,b)}<span class="op">+</span>${fr(c,d)}<span class="op">=</span>${fr(a2,M)}<span class="op">+</span>${fr(c2,M)}`;
+   B.innerHTML=`<div class="lab">Первая дробь, кусочки по 1/${M}</div>`+bar(M,j=>j<a2?'on':'')+`<div class="lab">Вторая дробь, кусочки по 1/${M}</div>`+bar(M,j=>j<c2?'on2':'');
+   t.innerHTML=b==d?`Приводить ничего не нужно — знаменатель уже общий: <b>${M}</b>.`:`Общий знаменатель — наименьшее число, которое делится и на ${b}, и на ${d}. Это <b>${M}</b>. Первую дробь умножили на ${M/b}, вторую — на ${M/d}.`;}
+  else{const over=s>M,N=over?2*M:M;f.innerHTML=`${fr(a2,M)}<span class="op">+</span>${fr(c2,M)}<span class="op">=</span>${fr(s,M)}`;
+   B.innerHTML=`<div class="lab">Сумма${over?' (два целых по '+M+' частей)':''}</div>`+bar(N,j=>(j<a2?'on':j<s?'on2':'')+(over&&j===M?' sep':''));
+   t.innerHTML=`Складываем числители: ${a2} + ${c2} = <b>${s}</b>, знаменатель не меняется. `+(over?`Числитель больше знаменателя — это <b>неправильная дробь</b>, она больше целого: ${Math.floor(s/M)}${s%M?' '+fr(s%M,M):''}. `:'')+(g>1?`Сократим на ${g}: ${fr(s/g,M/g)}.`:'Сократить нельзя — ответ готов.');go.disabled=true}};
+ $('#go',n).onclick=()=>{st++;r()};$('#rs',n).onclick=()=>{st=0;r()};bindChips(n,'ch',x=>{cur=x;st=0;r()});r()}},
+/* 5 */{t:'Тренажёр',h:`<p class="lead">Решайте задачи. Чтобы закончить, получите 10 верных ответов.</p>
+<div id="c"></div><div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst">↺ Сбросить счёт</button></div>
+<div class="task" id="q"></div><div class="big" id="ans"></div><div id="hb"></div>
+<button class="btn p" id="chk">Проверить</button><button class="btn" id="hn">💡 Подсказка</button><button class="btn" id="nx2">Новая задача</button><div class="msg" id="m"></div>`,
+i(n){const M=['Сокращение','Сложение (знаменатели равны)','Сложение (разные)','Сравнение','Всё вперемешку'];let mode=4,T,ok=0,sr=0,tt=0;
+ $('#c',n).innerHTML=chips(M,4,'ch');
+ const updScore=()=>{const o=$('#ok',n),s=$('#sr',n),t=$('#tt',n);if(o)o.textContent=ok;if(s)s.textContent=sr;if(t)t.textContent=tt};
+ const gen=()=>{const ty=mode==4?rnd(0,3):mode;
+  if(ty==0){const g=rnd(2,6),p=pick([[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[3,7],[5,6],[4,9]]);T={ty,a:p[0]*g,b:p[1]*g,exp:p,txt:`Сократите дробь ${fr(p[0]*g,p[1]*g)}`,hint:`Найдите число, на которое делятся и ${p[0]*g}, и ${p[1]*g}. Можно сокращать по шагам.`}}
+  else if(ty==1){const q=rnd(4,10),a=rnd(1,q-2),c=rnd(1,q-1-a),s=a+c,g=gcd(s,q);T={ty,exp:[s/g,q/g],txt:`Найдите сумму: ${fr(a,q)} + ${fr(c,q)}`,hint:`Знаменатели одинаковые — сложите числители (${a}+${c}), знаменатель оставьте ${q}. Потом проверьте, можно ли сократить.`}}
+  else if(ty==2){let b,d,a,c;do{b=pick([2,3,4,5,6]);d=pick([2,3,4,5,6]);a=rnd(1,b-1);c=rnd(1,d-1)}while(b==d);const m=lcm(b,d),s=a*m/b+c*m/d,g=gcd(s,m);T={ty,exp:[s/g,m/g],txt:`Найдите сумму: ${fr(a,b)} + ${fr(c,d)}`,hint:`Общий знаменатель — ${m}. Первую дробь умножьте на ${m/b}, вторую на ${m/d}, затем сложите числители и сократите.`}}
+  else{let b,d,a,c;do{b=rnd(2,9);d=rnd(2,9);a=rnd(1,b-1);c=rnd(1,d-1)}while(b==d);const x=a*d,y=c*b;T={ty,exp:x<y?'<':x>y?'>':'=',txt:`Что больше? ${fr(a,b)} ? ${fr(c,d)}`,hint:`Приведите к общему знаменателю ${lcm(b,d)}: получится ${fr(a*lcm(b,d)/b,lcm(b,d))} и ${fr(c*lcm(b,d)/d,lcm(b,d))}. Теперь сравните числители.`}}
+  $('#q',n).innerHTML=T.txt;$('#hb',n).innerHTML='';$('#m',n).textContent='';
+  $('#ans',n).innerHTML=T.ty==3?['<','=','>'].map(s=>`<button class="chip" data-s="${s}">${s}</button>`).join(''):`<span class="op">Ответ:</span><span class="fr"><input type="number" id="x" min="0" aria-label="числитель"><input type="number" id="y" min="1" aria-label="знаменатель"></span>`;
+  $$('[data-s]',n).forEach(b=>b.onclick=()=>chk(b.dataset.s));const x=$('#x',n);if(x)x.focus()};
+ const msg=(h,c)=>{const m=$('#m',n);m.className='msg '+c;m.innerHTML=h};
+ const chk=s=>{let good,val;
+  if(T.ty==3)val=s;else{
+   const rx=$('#x',n).value.trim(),ry=$('#y',n).value.trim();
+   if(rx===''||ry==='')return msg('Впишите числитель и знаменатель.','bad');
+   const x=+rx,y=+ry;
+   if(Number.isNaN(x)||Number.isNaN(y)||y<=0)return msg('Знаменатель должен быть больше нуля.','bad');
+   if(x===0)return msg('Числитель равен 0 — проверьте вычисления.','bad');
+   if(x*T.exp[1]===y*T.exp[0]&&!(x===T.exp[0]&&y===T.exp[1]))return msg('Величина верная, но дробь ещё можно сократить. Сократите её до конца.','bad');
+   val=[x,y]}
+  good=T.ty==3?val===T.exp:val[0]===T.exp[0]&&val[1]===T.exp[1];tt++;
+  if(good){ok++;sr++;msg(ok>=10?'🏆 Десять верных ответов! Вы отлично владеете дробями.':'✅ Верно! Нажмите «Новая задача».','ok')}else{sr=0;msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.','bad')}
+  updScore();if(good)$('#nx2',n).focus()};
+ $('#chk',n).onclick=()=>T.ty==3?msg('Выберите знак: <, = или >.','bad'):chk();
+ $('#hn',n).onclick=()=>{$('#hb',n).innerHTML=`<div class="q">💡 ${T.hint}</div>`};
+ $('#nx2',n).onclick=gen;
+ $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus()};
+ bindChips(n,'ch',x=>{mode=x;gen()});
+ n.addEventListener('keydown',e=>{if(e.key=='Enter'&&T.ty!=3)chk()});gen()}},
+/* 6 */{t:'Шпаргалка',h:`<p class="lead">Коротко о главном.</p>
+<div class="tw"><table><thead><tr><th>Что нужно сделать</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
+<tr><td>Прочитать дробь</td><td>Сверху — сколько частей взяли, снизу — на сколько частей поделили</td><td>${fr(3,4)}: взяли 3 из 4</td></tr>
+<tr><td>Получить равную дробь</td><td>Умножить числитель и знаменатель на одно число</td><td>${fr(1,2)} = ${fr(3,6)}</td></tr>
+<tr><td>Сократить дробь</td><td>Разделить числитель и знаменатель на одно число</td><td>${fr(6,8)} = ${fr(3,4)}</td></tr>
+<tr><td>Сложить с одинаковыми знаменателями</td><td>Сложить числители, знаменатель оставить</td><td>${fr(2,7)} + ${fr(3,7)} = ${fr(5,7)}</td></tr>
+<tr><td>Сложить с разными знаменателями</td><td>Привести к общему знаменателю, потом сложить</td><td>${fr(1,2)} + ${fr(1,3)} = ${fr(5,6)}</td></tr>
+<tr><td>Сравнить дроби</td><td>Привести к общему знаменателю и сравнить числители</td><td>${fr(2,3)} &gt; ${fr(1,2)}, так как ${fr(4,6)} &gt; ${fr(3,6)}</td></tr></tbody></table></div>
+<details open><summary>Числитель и знаменатель</summary>Знаменатель говорит, на сколько равных частей поделили целое. Числитель — сколько таких частей взяли.</details>
+<details><summary>Общий знаменатель</summary>Это число, которое делится на оба знаменателя. Удобнее всего брать наименьшее такое число.</details>
+<details><summary>Неправильная дробь</summary>Дробь, у которой числитель больше знаменателя или равен ему. Она не меньше одного целого.</details>`,i(){}}
+];
+const tm=$('#tm'),nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
+const NAV_KEY='tolk_fractions_nav_collapsed';
+const toggleBtn=document.createElement('button');
+toggleBtn.type='button';
+toggleBtn.className='nav-toggle';
+toggleBtn.innerHTML='<span class="label">Содержание</span><span>‹</span>';
+nav.appendChild(toggleBtn);
+const navList=document.createElement('div');
+navList.className='nav-list';
+S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+nav.appendChild(navList);
+function setNavCollapsed(collapsed,save=true){
+ nav.classList.toggle('collapsed',collapsed);
+ tm.classList.toggle('nav-collapsed',collapsed);
+ toggleBtn.setAttribute('aria-expanded',String(!collapsed));
+ toggleBtn.setAttribute('aria-label',collapsed?'Развернуть меню разделов':'Свернуть меню разделов');
+ toggleBtn.title=collapsed?'Развернуть меню разделов':'Свернуть меню разделов';
+ const arrow=toggleBtn.lastElementChild;
+ if(arrow)arrow.textContent=collapsed?'›':'‹';
+ if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch(e){}}
+}
+let savedNav=false;
+try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
+setNavCollapsed(savedNav,false);
+toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
+function go(k){k=Math.max(0,Math.min(S.length-1,k));seen.add(k);cur=k;try{history.replaceState(null,'','#s'+(k+1))}catch(e){}
+ [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
+ navList.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
+ const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n)}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>

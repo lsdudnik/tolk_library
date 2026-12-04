@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Заучка — быстрый тренажёр для запоминания слов и понятий.">
+  <title>Заучка — ТОЛКовая методичка</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+</head>
+
+<body>
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Быстро. Удобно. Легко</p>
+      <h1>Заучка<span>.</span></h1>
+      <p class="intro-copy">Выберите язык, вставьте слова или фразы и сразу начинайте учить. Ничего лишнего — только
+        список и тренировка.</p>
+    </section>
+
+    <section class="workspace" aria-live="polite">
+      <div class="step-line">
+        <span class="step active" data-step="0">00 <i>Язык</i></span>
+        <span class="step" data-step="1">01 <i>Список</i></span>
+        <span class="step" data-step="2">02 <i>Проверка</i></span>
+        <span class="step" data-step="3">03 <i>Учёба</i></span>
+      </div>
+
+      <!-- ШАГ 00: ВЫБОР ЯЗЫКА -->
+      <section id="lang-screen" class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Шаг 00 · направление</p>
+            <h2>Какой язык учим?</h2>
+            <p class="section-copy">Будет выполнен автоперевод. Но если магия не сработает, то любой вариант легко
+              поправить вручную.</p>
+          </div>
+          <span class="panel-mark">⇄</span>
+        </div>
+
+        <div class="lang-grid" id="lang-presets"></div>
+
+        <div class="lang-pair-bar">
+          <div class="mode-choice">
+            <label for="source-lang">Изучаемый язык</label>
+            <select id="source-lang"></select>
+          </div>
+          <button type="button" class="swap-btn" id="swap-langs-btn" title="Поменять языки местами"
+            aria-label="Поменять языки местами">⇄</button>
+          <div class="mode-choice">
+            <label for="target-lang">Язык перевода</label>
+            <select id="target-lang"></select>
+          </div>
+        </div>
+
+        <div class="entry-actions">
+          <button type="button" class="button button-primary" id="confirm-lang-btn">Перейти к списку
+            <span>↗</span></button>
+        </div>
+
+        <div class="saved-area" id="saved-area-step0" hidden>
+          <div class="saved-heading">
+            <div>
+              <p class="eyebrow">Быстрый старт</p>
+              <h3>Сохранённые наборы</h3>
+            </div>
+          </div>
+          <div id="saved-list-step0" class="saved-list"></div>
+        </div>
+      </section>
+
+      <!-- ШАГ 01: ВВОД СПИСКА -->
+      <section id="entry-screen" class="panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Шаг 01 · <span id="active-pair-label">Испанский → Русский</span></p>
+            <h2>Что будем учить?</h2>
+          </div>
+          <button type="button" class="text-button" id="change-lang-btn">← Сменить язык</button>
+        </div>
+        <label class="field-label" for="word-input">Вставьте слова, фразы или понятия</label>
+        <textarea id="word-input" rows="7"
+          placeholder="empezar&#10;terminar&#10;acabar&#10;tener ganas&#10;darse cuenta"></textarea>
+        <div class="field-hint"><span>Каждый элемент с новой строки или через «;» (запятые внутри фраз
+            сохраняются)</span><span id="input-count">0 элементов</span></div>
+        <div class="entry-actions">
+          <button type="button" class="button button-primary" id="translate-btn">Найти переводы <span>↗</span></button>
+          <button type="button" class="button button-quiet" id="manual-btn">Ввести вручную</button>
+        </div>
+        <div class="saved-area" id="saved-area" hidden>
+          <div class="saved-heading">
+            <div>
+              <p class="eyebrow">Ваши наборы</p>
+              <h3>Продолжить или повторить</h3>
+            </div>
+          </div>
+          <div id="saved-list" class="saved-list"></div>
+        </div>
+        <p class="privacy-note">Списки и прогресс хранятся только в этом браузере на вашем устройстве.</p>
+      </section>
+
+      <!-- ШАГ 02: ПРОВЕРКА -->
+      <section id="review-screen" class="panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Шаг 02 · проверка списка</p>
+            <h2>Всё ли правильно?</h2>
+            <p class="section-copy">Переводы можно менять, ненужные строки удалять, а пропущенные — добавлять.</p>
+          </div>
+          <span class="panel-mark">✎</span>
+        </div>
+        <div class="review-toolbar">
+          <span id="review-count">0 элементов</span>
+          <button type="button" class="text-button" id="add-row-btn">＋ Добавить строку</button>
+        </div>
+        <div class="word-table-wrap">
+          <table class="word-table">
+            <thead>
+              <tr>
+                <th id="th-term">Слово или фраза</th>
+                <th id="th-meaning">Перевод / значение</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="word-rows"></tbody>
+          </table>
+        </div>
+        <div class="study-settings">
+          <div class="mode-choice">
+            <label for="mode-select">Как будем учить?</label>
+            <select id="mode-select">
+              <option value="flash">Карточки</option>
+              <option value="match">Сопоставление</option>
+              <option value="quiz">Выбрать вариант</option>
+              <option value="mixed" selected>Смешанный режим</option>
+            </select>
+          </div>
+          <div class="mode-choice" id="flash-direction-setting">
+            <label for="flash-direction">Лицевая сторона</label>
+            <select id="flash-direction">
+              <option value="term" id="dir-term-opt">Испанский → Русский</option>
+              <option value="meaning" id="dir-meaning-opt">Русский → Испанский</option>
+            </select>
+          </div>
+        </div>
+        <div class="entry-actions review-actions">
+          <button type="button" class="button button-primary" id="start-btn">Всё верно, начать <span>↗</span></button>
+          <button type="button" class="button button-quiet" id="back-edit-btn">Назад</button>
+        </div>
+        <p class="privacy-note" id="translation-status"></p>
+      </section>
+
+      <!-- ШАГ 03: УЧЁБА -->
+      <section id="study-screen" class="panel study-panel" hidden>
+        <div class="study-top">
+          <div>
+            <p class="eyebrow">Шаг 03 · тренировка</p>
+            <h2 id="study-title">Карточки</h2>
+          </div>
+          <button type="button" class="text-button" id="exit-study-btn">← К списку</button>
+        </div>
+        <div class="progress-row"><span id="progress-label">1 / 5</span><span id="score-label">Верно: 0</span></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+
+        <div id="flash-mode" class="exercise" hidden>
+          <p class="exercise-kicker">Нажмите на карточку или <kbd>Space</kbd>, чтобы перевернуть</p>
+          <div class="flash-stage">
+            <div class="flash-card" id="flash-card" role="button" tabindex="0" aria-label="Перевернуть карточку">
+              <div class="flash-face flash-front">
+                <span class="flash-tag" id="flash-front-tag">Слово</span>
+                <div class="flash-word" id="flash-word">empezar</div>
+              </div>
+              <div class="flash-face flash-back">
+                <span class="flash-tag" id="flash-back-tag">Перевод</span>
+                <div class="flash-answer" id="flash-answer">начинать</div>
+              </div>
+            </div>
+          </div>
+          <div class="flash-controls">
+            <button type="button" class="button button-quiet" id="speak-flash-btn">🔊 Озвучить <kbd>A</kbd></button>
+            <button type="button" class="button button-primary centered" id="reveal-btn">Перевернуть
+              <kbd>Space</kbd></button>
+          </div>
+          <div class="flash-rating" id="flash-rating" hidden>
+            <button type="button" class="button button-quiet" id="again-btn">↻ Повторить <kbd>1</kbd></button>
+            <button type="button" class="button button-primary" id="know-btn">Знаю ✓ <kbd>2</kbd></button>
+          </div>
+        </div>
+
+        <div id="quiz-mode" class="exercise" hidden>
+          <p class="exercise-kicker">Выберите правильный перевод</p>
+          <div class="quiz-head">
+            <div class="flash-word" id="quiz-word">empezar</div>
+            <button type="button" class="button button-quiet speak-mini" id="speak-quiz-btn" aria-label="Озвучить"
+              title="Озвучить">🔊</button>
+          </div>
+          <div class="options" id="quiz-options"></div>
+          <p class="feedback" id="quiz-feedback" aria-live="polite"></p>
+          <button type="button" class="button button-primary centered" id="next-quiz-btn" hidden>Дальше →</button>
+        </div>
+
+        <div id="match-mode" class="exercise" hidden>
+          <p class="exercise-kicker">Найдите пары: выберите элемент, затем соответствующий перевод</p>
+          <div class="match-board" id="match-board"></div>
+          <p class="feedback" id="match-feedback" aria-live="polite"></p>
+          <button type="button" class="button button-primary centered" id="next-match-btn" hidden>Следующая подборка
+            →</button>
+        </div>
+
+        <div id="result-mode" class="exercise result" hidden>
+          <div class="result-symbol">✳</div>
+          <p class="eyebrow">Подход завершён</p>
+          <h2 id="result-title">Хорошая работа!</h2>
+          <p class="result-score" id="result-score">5 из 5</p>
+          <p class="section-copy" id="result-copy"></p>
+          <div class="result-actions">
+            <button type="button" class="button button-primary" id="repeat-errors-btn">Повторить ошибки</button>
+            <button type="button" class="button button-quiet" id="restart-btn">Заново</button>
+            <button type="button" class="button button-quiet" id="finish-btn">К своим спискам</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>

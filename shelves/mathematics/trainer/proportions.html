@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <title>Пропорции — ТОЛКовая методичка</title>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --mut: #52555A;
+      --card: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .16);
+      --or: #E85416;
+      --or2: #F68352;
+      --oi: #A14214;
+      --tape: #1E8E7E;
+      --state: #C98A00;
+      --prog: #6A4FD1;
+      --ok: #1E8E5A;
+      --bad: #C93C50;
+      --body: 'Zen Maru Gothic', sans-serif;
+      --mono: 'Anonymous Pro', monospace;
+      --head: 'Unbounded', sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: 16px/1.55 var(--body);
+      overflow-x: hidden
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 14px var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .nav-toggle span {
+      color: var(--or);
+      font: 700 16px var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 14px var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      font: 700 13px var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(245, 245, 245, .7)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #FBE0D3;
+      border-color: var(--or2)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--or);
+      border-color: var(--or);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .12);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--or), var(--or2));
+      transition: width .5s
+    }
+
+    .card {
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font: 500 clamp(22px, 3.2vw, 36px)/1.16 var(--head);
+      letter-spacing: -.04em
+    }
+
+    h2 em {
+      font-style: normal;
+      color: var(--or);
+      margin-right: .35em
+    }
+
+    .lead {
+      font-size: clamp(17px, 1.8vw, 20px);
+      font-weight: 500;
+      max-width: 920px;
+      margin: 0 0 14px
+    }
+
+    p {
+      margin: 0 0 12px
+    }
+
+    .btn {
+      font: 700 14px var(--mono);
+      padding: 10px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--or);
+      background: var(--card);
+      color: var(--oi);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #FBE0D3;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--or);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--or2)
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    .chip:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap
+    }
+
+    .tip {
+      background: #EEE9DA;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 12px;
+      align-items: center
+    }
+
+    .chip {
+      font: 700 16px var(--mono);
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 3px solid var(--tape);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .chip:hover {
+      transform: translateY(-3px)
+    }
+
+    .chip.on {
+      background: var(--tape);
+      color: #fff
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+      margin: 6px 0 12px;
+      font: 700 14px var(--mono);
+      color: var(--mut)
+    }
+
+    .ctrl input[type=range] {
+      accent-color: var(--or);
+      width: 170px;
+      vertical-align: middle
+    }
+
+    .ctrl b {
+      color: var(--ink);
+      font-size: 17px
+    }
+
+    .ctrl input[type=number],
+    .ctrl select {
+      font: 700 16px var(--mono);
+      padding: 6px 10px;
+      border: 2px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .msg {
+      margin: 8px 0;
+      font-weight: 700;
+      font-size: 1.05em;
+      min-height: 1.5em
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .bad {
+      color: var(--bad)
+    }
+
+    .q {
+      background: #EEE9DA;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 8px 0;
+      font-size: 1.05em
+    }
+
+    .q:empty {
+      display: none
+    }
+
+    .lab {
+      font: 700 13px var(--mono);
+      color: var(--mut);
+      margin: 10px 0 4px
+    }
+
+    .meter {
+      position: relative;
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid var(--tape);
+      background: #fff;
+      overflow: hidden;
+      max-width: 680px;
+      margin: 6px 0 10px
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: rgba(30, 142, 126, .24);
+      border-right: 2px solid var(--tape);
+      transition: width .35s
+    }
+
+    .meter-fill.soft {
+      background: rgba(48, 50, 54, .10);
+      border-right: 2px solid var(--tape)
+    }
+
+    .meter-txt {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font: 700 14px var(--mono);
+      color: var(--ink)
+    }
+
+    .fr {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      font: 700 .95em/1.12 var(--mono)
+    }
+
+    .fr i {
+      font-style: normal;
+      padding: 0 6px
+    }
+
+    .fr i:first-child {
+      border-bottom: 3px solid currentColor
+    }
+
+    .big {
+      font-size: clamp(24px, 4vw, 42px);
+      margin: 10px 0;
+      color: var(--or);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-weight: 700
+    }
+
+    .big .fr i {
+      padding: 0 10px
+    }
+
+    .big .op {
+      color: var(--ink);
+      margin: 0 4px
+    }
+
+    .tag-ext {
+      color: var(--oi);
+      background: #FBE0D3;
+      padding: 2px 8px;
+      border-radius: 6px
+    }
+
+    .tag-mid {
+      color: var(--tape);
+      background: rgba(30, 142, 126, .14);
+      padding: 2px 8px;
+      border-radius: 6px
+    }
+
+    .ans-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .ans-box input {
+      width: 110px;
+      font: 700 22px var(--mono);
+      text-align: center;
+      padding: 6px 8px;
+      border: 2px solid var(--bd);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .task {
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-weight: 700;
+      margin: 8px 0;
+      max-width: 900px
+    }
+
+    .score {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      align-items: center
+    }
+
+    .tile {
+      padding: 6px 16px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--bd);
+      border-top: 5px solid var(--or);
+      text-align: center;
+      font: 700 12px var(--mono);
+      color: var(--mut);
+      text-transform: uppercase
+    }
+
+    .tile b {
+      display: block;
+      font-size: clamp(22px, 3vw, 34px);
+      color: var(--or)
+    }
+
+    details {
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 0
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700
+    }
+
+    .tw {
+      overflow: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left
+    }
+
+    th {
+      background: #E9E4F8;
+      color: var(--prog);
+      font: 700 12px var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      .nav-list>button span {
+        display: none
+      }
+
+      #nav .nav-list>button {
+        padding: 4px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+
+<body>
+  <div class="tm" id="tm">
+    <nav id="nav" aria-label="Содержание"></nav>
+    <div class="main">
+      <div class="pbar"><i id="bar"></i></div>
+      <div class="card" id="card"></div>
+    </div>
+  </div>
+  <script>
+    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[rnd(0, a.length - 1)];
+    const fmt = n => { const r = Math.round(n * 10000) / 10000; return String(r).replace('.', ',') };
+    const fr = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+    const chips = (list, cur, id) => `<div class="chips" id="${id}">` + list.map((x, k) => `<button class="chip ${k == cur ? 'on' : ''}" data-k="${k}">${x}</button>`).join('') + '</div>';
+    const bindChips = (n, id, fn) => $$('#' + id + ' .chip', n).forEach(b => b.onclick = () => { $$('#' + id + ' .chip', n).forEach(x => x.classList.remove('on')); b.classList.add('on'); fn(+b.dataset.k) });
+
+    const S = [
+/* 1 */{
+        t: 'Что такое пропорция', h: `<p class="lead"><b>Пропорция</b> — это равенство двух отношений: <code>a : b = c : d</code> или ${fr('a', 'b')} = ${fr('c', 'd')}.</p>
+<div id="c"></div>
+<div class="big" id="eq"></div>
+<div class="q" id="info"></div>
+<div class="tip">💡 В записи <code>a : b = c : d</code> числа <b>a</b> и <b>d</b> называют <b>крайними членами</b>, а <b>b</b> и <b>c</b> — <b>средними членами</b> пропорции.</div>`,
+        i(n) {
+          const L = [
+            { a: 2, b: 4, c: 3, d: 6 },
+            { a: 3, b: 5, c: 6, d: 10 },
+            { a: 4, b: 6, c: 6, d: 9 },
+            { a: 2, b: 5, c: 4, d: 9 }
+          ]; let cur = 0; $('#c', n).innerHTML = chips(L.map(x => `${x.a}:${x.b} = ${x.c}:${x.d}`), 0, 'ch');
+          const r = () => {
+            const { a, b, c, d } = L[cur], r1 = a / b, r2 = c / d, isProp = Math.abs(r1 - r2) < 1e-9;
+            $('#eq', n).innerHTML = `<span class="tag-ext">${a}</span><span class="op">:</span><span class="tag-mid">${b}</span><span class="op">=</span><span class="tag-mid">${c}</span><span class="op">:</span><span class="tag-ext">${d}</span>`;
+            $('#info', n).innerHTML = `Первое отношение: ${a} : ${b} = <b>${fmt(r1)}</b>. Второе отношение: ${c} : ${d} = <b>${fmt(r2)}</b>.<br>` +
+              (isProp ? `Отношения равны — это <b>верная пропорция</b>. Крайние члены: <b>${a}</b> и <b>${d}</b>, средние: <b>${b}</b> и <b>${c}</b>.` :
+                `Отношения не равны (${fmt(r1)} ≠ ${fmt(r2)}) — это <b>не пропорция</b>.`)
+          };
+          bindChips(n, 'ch', x => { cur = x; r() }); r()
+        }
+      },
+
+/* 2 */{
+        t: 'Основное свойство', h: `<p class="lead">В верной пропорции произведение <b>крайних членов</b> равно произведению <b>средних членов</b>: <code>a · d = b · c</code>.</p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>a = <input type="number" id="a" value="3" style="width:75px"></label>
+  <label>b = <input type="number" id="b" value="4" style="width:75px"></label>
+  <label>c = <input type="number" id="c2" value="6" style="width:75px"></label>
+  <label>d = <input type="number" id="d" value="8" style="width:75px"></label>
+</div>
+<div class="big" id="f"></div>
+<div class="msg" id="m"></div>
+<div class="tip">💡 Если произведение крайних не равно произведению средних, равенство не является верной пропорцией.</div>`,
+        i(n) {
+          const presets = [[3, 4, 6, 8], [2, 6, 3, 9], [5, 10, 2, 4], [4, 7, 8, 12]];
+          $('#c', n).innerHTML = chips(presets.map(x => `${x[0]}:${x[1]} = ${x[2]}:${x[3]}`), -1, 'ch');
+          const r = () => {
+            const a = +($('#a', n).value) || 0, b = +($('#b', n).value) || 0, c = +($('#c2', n).value) || 0, d = +($('#d', n).value) || 0;
+            const ext = a * d, mid = b * c, ok = ext === mid;
+            $('#f', n).innerHTML = `<span>${a} · ${d}</span><span class="op">${ok ? '=' : '≠'}</span><span>${b} · ${c}</span>`;
+            const m = $('#m', n); m.className = 'msg ' + (ok ? 'ok' : 'bad');
+            m.innerHTML = ok ? `✅ Верно: ${ext} = ${mid}. Пропорция составлена верно.` : `❌ Не совпадает: крайние дают ${ext}, а средние — ${mid}.`
+          };
+          bindChips(n, 'ch', k => { const p = presets[k]; $('#a', n).value = p[0]; $('#b', n).value = p[1]; $('#c2', n).value = p[2]; $('#d', n).value = p[3]; r() });
+          ['a', 'b', 'c2', 'd'].forEach(id => ($('#' + id, n).oninput = r)); r()
+        }
+      },
+
+/* 3 */{
+        t: 'Неизвестный член', h: `<p class="lead">Чтобы найти неизвестный член пропорции, перемножьте известные числа по диагонали и разделите на число напротив <b>x</b>.</p>
+<div id="c"></div>
+<div class="big" id="eq"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Например, если ${fr('x', '6')} = ${fr('2', '3')}, то <code>x = (6 · 2) : 3 = 4</code>.</div>`,
+        i(n) {
+          const L = [
+            { a: 'x', b: 6, c: 2, d: 3, sol: 4, calc: '6 · 2 : 3' },
+            { a: 3, b: 5, c: 'x', d: 10, sol: 6, calc: '3 · 10 : 5' },
+            { a: 4, b: 6, c: 6, d: 'x', sol: 9, calc: '6 · 6 : 4' },
+            { a: 5, b: 'x', c: 10, d: 8, sol: 4, calc: '5 · 8 : 10' }
+          ]; let cur = 0; $('#c', n).innerHTML = chips(L.map(x => `${x.a}:${x.b} = ${x.c}:${x.d}`), 0, 'ch');
+          const r = () => {
+            const t = L[cur];
+            $('#eq', n).innerHTML = `${fr(t.a, t.b)}<span class="op">=</span>${fr(t.c, t.d)}<span class="op">⇒</span><span>x = ${t.sol}</span>`;
+            $('#st', n).innerHTML = `Перемножаем известные члены по диагонали и делим на оставшийся: <code>x = (${t.calc}) = <b>${t.sol}</b></code>.`
+          };
+          bindChips(n, 'ch', x => { cur = x; r() }); r()
+        }
+      },
+
+/* 4 */{
+        t: 'Прямая зависимость', h: `<p class="lead">Две величины называют <b>прямо пропорциональными</b>, если при увеличении одной в несколько раз другая увеличивается во столько же раз.</p>
+<div class="ctrl">
+  <label>Цена 1 кг (₽): <input type="number" id="pr" min="10" max="2000" value="120" style="width:100px"></label>
+  <label>Масса (кг): <input type="range" id="kg" min="1" max="10" value="3"> <b id="kgv">3 кг</b></label>
+</div>
+<div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Во сколько раз больше купили товара — во столько же раз больше заплатили (при постоянной цене).</div>`,
+        i(n) {
+          const r = () => {
+            const pr = Math.max(1, +($('#pr', n).value) || 120), kg = +($('#kg', n).value), cost = pr * kg;
+            $('#kgv', n).textContent = kg + ' кг';
+            $('#mf', n).style.width = (kg * 10) + '%';
+            $('#m1', n).textContent = `Масса: ${kg} кг`;
+            $('#m2', n).textContent = `Стоимость: ${fmt(cost)} ₽`;
+            $('#f', n).innerHTML = `${fr(1, kg)}<span class="op">=</span>${fr(pr, cost)}<span class="op">⇒</span><span>${fmt(cost)} ₽</span>`;
+            $('#st', n).innerHTML = `1 кг стоит ${fmt(pr)} ₽, значит ${kg} кг стоят в ${kg} раз больше: ${fmt(pr)} · ${kg} = <b>${fmt(cost)} ₽</b>.`
+          };
+          $('#pr', n).oninput = r; $('#kg', n).oninput = r; r()
+        }
+      },
+
+/* 5 */{
+        t: 'Обратная зависимость', h: `<p class="lead">Две величины называют <b>обратно пропорциональными</b>, если при увеличении одной в несколько раз другая уменьшается во столько же раз.</p>
+<div class="ctrl">
+  <label>Расстояние (км): <input type="number" id="dist" min="20" max="1200" value="240" style="width:100px"></label>
+  <label>Скорость (км/ч): <input type="range" id="spd" min="20" max="120" step="10" value="60"> <b id="spdv">60 км/ч</b></label>
+</div>
+<div class="meter"><div class="meter-fill soft" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
+<div class="big" id="f"></div>
+<div class="q" id="st"></div>
+<div class="tip">💡 Чем быстрее едем, тем меньше времени уйдёт на тот же путь: <code>t = S : v</code>.</div>`,
+        i(n) {
+          const r = () => {
+            const s = Math.max(1, +($('#dist', n).value) || 240), v = +($('#spd', n).value), t = s / v;
+            $('#spdv', n).textContent = v + ' км/ч';
+            $('#mf', n).style.width = Math.min(100, Math.round(v / 120 * 100)) + '%';
+            $('#m1', n).textContent = `Скорость: ${v} км/ч`;
+            $('#m2', n).textContent = `Время: ${fmt(t)} ч`;
+            $('#f', n).innerHTML = `<span>t</span><span class="op">=</span>${fr(s, v)}<span class="op">=</span><span>${fmt(t)} ч</span>`;
+            $('#st', n).innerHTML = `При скорости ${v} км/ч весь путь ${s} км займёт ${s} : ${v} = <b>${fmt(t)} ч</b>.`
+          };
+          $('#dist', n).oninput = r; $('#spd', n).oninput = r; r()
+        }
+      },
+
+/* 6 */{
+        t: 'Тренажёр', h: `<p class="lead">Решайте задачи на пропорции. Чтобы закончить, получите 10 верных ответов.</p>
+<div id="c"></div>
+<div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst">↺ Сбросить счёт</button></div>
+<div class="task" id="q"></div>
+<div class="big" id="ans"></div>
+<div id="hb"></div>
+<button class="btn p" id="chk">Проверить</button><button class="btn" id="hn">💡 Подсказка</button><button class="btn" id="nx2">Новая задача</button>
+<div class="msg" id="m"></div>`,
+        i(n) {
+          const modes = ['Найти x', 'Прямая', 'Обратная', 'Всё вперемешку'];
+          let mode = 3, T, ok = 0, sr = 0, tt = 0; $('#c', n).innerHTML = chips(modes, 3, 'ch');
+          const updScore = () => { const o = $('#ok', n), s = $('#sr', n), t = $('#tt', n); if (o) o.textContent = ok; if (s) s.textContent = sr; if (t) t.textContent = tt };
+          const gen = () => {
+            const ty = mode == 3 ? rnd(0, 2) : mode;
+            if (ty == 0) {
+              const k = rnd(2, 5), a = rnd(2, 5), b = rnd(2, 6), c = a * k, d = b * k;
+              T = { exp: d, unit: '', txt: `Найдите неизвестный член пропорции ${fr(a, b)} = ${fr(c, 'x')}:`, hint: `Перемножьте известные числа по диагонали (${b} · ${c}) и разделите на ${a}.` }
+            }
+            else if (ty == 1) {
+              const pr = pick([50, 80, 100, 120, 150]), k1 = rnd(2, 4), k2 = k1 + rnd(1, 3), ans = pr * k2;
+              T = { exp: ans, unit: '₽', txt: `${k1} кг яблок стоят ${pr * k1} ₽. Сколько стоят ${k2} кг таких же яблок?`, hint: `Цена 1 кг равна ${pr} ₽. Умножьте её на ${k2} кг.` }
+            }
+            else {
+              const v1 = pick([40, 50, 60, 80]), t1 = pick([2, 3, 4, 6]), s = v1 * t1, v2 = pick([20, 30, 40, 60, 80, 120].filter(x => s % x === 0 && x !== v1));
+              T = { exp: s / v2, unit: 'ч', txt: `Автомобиль проехал путь со скоростью ${v1} км/ч за ${t1} ч. За сколько часов он проедет тот же путь со скоростью ${v2} км/ч?`, hint: `Сначала найдите весь путь: ${v1} · ${t1} = ${s} км, затем разделите на новую скорость ${v2}.` }
+            }
+            $('#q', n).innerHTML = T.txt; $('#hb', n).innerHTML = ''; $('#m', n).textContent = '';
+            $('#ans', n).innerHTML = `<span class="ans-box"><span class="op">Ответ:</span><input type="text" inputmode="decimal" id="x" aria-label="ответ"><span class="op">${T.unit}</span></span>`;
+            $('#x', n).focus()
+          };
+          const msg = (h, c) => { const m = $('#m', n); m.className = 'msg ' + c; m.innerHTML = h };
+          const chk = () => {
+            const raw = $('#x', n).value.trim().replace(',', '.');
+            if (raw === '') return msg('Введите числовой ответ.', 'bad');
+            const val = Number(raw);
+            if (!Number.isFinite(val)) return msg('Проверьте написание числа.', 'bad');
+            tt++; const good = Math.abs(val - T.exp) < 1e-6;
+            if (good) { ok++; sr++; msg(ok >= 10 ? '🏆 Десять верных ответов! Отличная работа с пропорциями.' : '✅ Верно! Нажмите «Новая задача».', 'ok') }
+            else { sr = 0; msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.', 'bad') }
+            updScore(); if (good) $('#nx2', n).focus()
+          };
+          $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { $('#hb', n).innerHTML = `<div class="q">💡 ${T.hint}</div>` };
+          $('#nx2', n).onclick = gen;
+          $('#rst', n).onclick = () => { ok = 0; sr = 0; tt = 0; updScore(); $('#m', n).textContent = ''; $('#m', n).className = 'msg'; const x = $('#x', n); if (x) x.focus() };
+          bindChips(n, 'ch', x => { mode = x; gen() });
+          n.addEventListener('keydown', e => { if (e.key == 'Enter' && e.target.id === 'x') chk() }); gen()
+        }
+      },
+
+/* 7 */{
+        t: 'Шпаргалка', h: `<p class="lead">Коротко о главном</p>
+<div class="tw"><table><thead><tr><th>Понятие / тип</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
+<tr><td>Пропорция</td><td>Равенство двух отношений: <code>a : b = c : d</code></td><td>2 : 3 = 4 : 6</td></tr>
+<tr><td>Основное свойство</td><td>Произведение крайних = произведению средних</td><td>2 · 6 = 3 · 4 (12 = 12)</td></tr>
+<tr><td>Неизвестный член</td><td>Диагональное произведение разделить на третий член</td><td>${fr('x', '6')} = ${fr('2', '3')} ⇒ x = 6·2:3 = <b>4</b></td></tr>
+<tr><td>Прямая зависимость</td><td>Больше во сколько-то раз → и другая больше во столько же</td><td>Больше кг → больше цена</td></tr>
+<tr><td>Обратная зависимость</td><td>Больше во сколько-то раз → другая меньше во столько же</td><td>Больше скорость → меньше время</td></tr></tbody></table></div>
+<details open><summary>Крайние и средние члены</summary>В записи <code>a : b = c : d</code> крайние — первое и последнее числа (<code>a</code> и <code>d</code>), средние — внутренние (<code>b</code> и <code>c</code>).</details>
+<details><summary>Как отличить прямую от обратной</summary>Спросите себя: при росте одной величины вторая тоже растёт (прямая) или падает (обратная)?</details>`, i() { }
+      }
+    ];
+
+    const tm = $('#tm'), nav = $('#nav'), seen = new Set(); let card = $('#card'), cur = 0;
+    const NAV_KEY = 'tolk_proportions_nav_collapsed';
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'nav-toggle';
+    toggleBtn.innerHTML = '<span class="label">Содержание</span><span>‹</span>';
+    nav.appendChild(toggleBtn);
+    const navList = document.createElement('div');
+    navList.className = 'nav-list';
+    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b><span>${s.t}</span>`; b.title = s.t; b.onclick = () => go(k); navList.appendChild(b) });
+    nav.appendChild(navList);
+    function setNavCollapsed(collapsed, save = true) {
+      nav.classList.toggle('collapsed', collapsed);
+      tm.classList.toggle('nav-collapsed', collapsed);
+      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+      toggleBtn.setAttribute('aria-label', collapsed ? 'Развернуть меню разделов' : 'Свернуть меню разделов');
+      toggleBtn.title = collapsed ? 'Развернуть меню разделов' : 'Свернуть меню разделов';
+      const arrow = toggleBtn.lastElementChild;
+      if (arrow) arrow.textContent = collapsed ? '›' : '‹';
+      if (save) { try { localStorage.setItem(NAV_KEY, collapsed ? '1' : '0') } catch (e) { } }
+    }
+    let savedNav = false;
+    try { savedNav = localStorage.getItem(NAV_KEY) === '1' } catch (e) { }
+    setNavCollapsed(savedNav, false);
+    toggleBtn.onclick = () => setNavCollapsed(!nav.classList.contains('collapsed'));
+    function go(k) {
+      k = Math.max(0, Math.min(S.length - 1, k)); seen.add(k); cur = k; try { history.replaceState(null, '', '#s' + (k + 1)) } catch (e) { }
+      [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
+      navList.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      $('#bar').style.width = (k + 1) / S.length * 100 + '%';
+      const s = S[k], n = card.cloneNode(false);
+      n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+      card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1); $('#nx', n).onclick = () => go(k + 1);
+      const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
+      s.i(n)
+    }
+    document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });
+    let h0 = 1; try { h0 = +location.hash.slice(2) || 1 } catch (e) { } go(Math.max(0, h0 - 1));
+  </script>
+</body>
+
+</html>

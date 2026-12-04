@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 1,
+  "subjects": [
+    {
+      "id": "informatics",
+      "name": "Информатика"
+    },
+    {
+      "id": "foreign-languages",
+      "name": "Иностранные языки"
+    },
+    {
+      "id": "spanish",
+      "name": "Испанский язык"
+    },
+    {
+      "id": "mathematics",
+      "name": "Математика"
+    },
+    {
+      "id": "biology",
+      "name": "Биология"
+    },
+    {
+      "id": "english",
+      "name": "Английский язык"
+    },
+    {
+      "id": "geography",
+      "name": "География"
+    },
+    {
+      "id": "history",
+      "name": "История"
+    },
+    {
+      "id": "chinese",
+      "name": "Китайский язык"
+    },
+    {
+      "id": "literature",
+      "name": "Литература"
+    },
+    {
+      "id": "mathematics-basic",
+      "name": "Математика (базовая)"
+    },
+    {
+      "id": "mathematics-profile",
+      "name": "Математика (профильная)"
+    },
+    {
+      "id": "german",
+      "name": "Немецкий язык"
+    },
+    {
+      "id": "social-studies",
+      "name": "Обществознание"
+    },
+    {
+      "id": "russian",
+      "name": "Русский язык"
+    },
+    {
+      "id": "physics",
+      "name": "Физика"
+    },
+    {
+      "id": "french",
+      "name": "Французский язык"
+    },
+    {
+      "id": "chemistry",
+      "name": "Химия"
+    }
+  ],
+  "sections": [
+    {
+      "id": "informatics",
+      "name": "Информатика",
+      "order": 1,
+      "homeAnchor": "informatics",
+      "eyebrow": "Логика · практика · алгоритмы",
+      "emptyMessage": "Скоро здесь появятся материалы по информатике.",
+      "catalogUrl": "shelves/informatics/index.html",
+      "catalogDescription": "Разбирайте задания, пробуйте инструменты и проходите квесты. Все материалы собраны по формату."
+    },
+    {
+      "id": "languages",
+      "name": "Иностранные языки",
+      "order": 2,
+      "homeAnchor": "spanish",
+      "eyebrow": "Слова · грамматика · практика",
+      "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам."
+    },
+    {
+      "id": "math",
+      "name": "Математика",
+      "order": 3,
+      "homeAnchor": "math",
+      "eyebrow": "Дроби · проценты · графики",
+      "emptyMessage": "Скоро здесь появятся материалы по математике."
+    },
+    {
+      "id": "russian",
+      "name": "Русский язык",
+      "order": 4,
+      "homeAnchor": "russian",
+      "eyebrow": "Орфография · пунктуация · речь",
+      "emptyMessage": "Скоро здесь появятся материалы по русскому языку."
+    },
+    {
+      "id": "biology",
+      "name": "Биология",
+      "order": 5,
+      "homeAnchor": "biology",
+      "eyebrow": "Клетка · организм · экосистемы",
+      "emptyMessage": "Скоро здесь появятся материалы по биологии."
+    },
+    {
+      "id": "scores",
+      "name": "Шкала перевода баллов",
+      "order": 6,
+      "homeAnchor": "scores",
+      "eyebrow": "ЕГЭ · перевод баллов",
+      "description": "Отметьте выполненные задания, чтобы перевести набранные первичные баллы в тестовые и узнать свой результат.",
+      "displayMode": "exam-spines"
+    }
+  ],
+  "formats": [
+    {
+      "id": "review",
+      "name": "Разбор",
+      "cardClass": "book-review",
+      "legendClass": "format-book--review",
+      "description": "Идём по задаче или теме шаг за шагом и разбираем, откуда берётся каждый шаг.",
+      "showInLegend": true
+    },
+    {
+      "id": "tool",
+      "name": "Инструмент",
+      "cardClass": "book-tool",
+      "legendClass": "format-book--tool",
+      "description": "Компактный интерактивный виджет под одну задачу для разных предметов. Меняем параметры или вводим данные и сразу видим результат, без задач и теории.",
+      "showInLegend": true
+    },
+    {
+      "id": "trainer",
+      "name": "Тренажёр",
+      "cardClass": "book-trainer",
+      "legendClass": "format-book--trainer",
+      "description": "Интерактивы, разбор правил и задачи с мгновенной проверкой для закрепления темы.",
+      "showInLegend": true
+    },
+    {
+      "id": "reference",
+      "name": "Справочник",
+      "cardClass": "book-reference",
+      "legendClass": "format-book--reference",
+      "description": "Наглядные правила, интерактивные схемы, таблицы и справочные материалы по предметам — удобно повторять и разбирать на уроках.",
+      "showInLegend": true
+    },
+    {
+      "id": "quest",
+      "name": "Квест",
+      "cardClass": "book-quest",
+      "legendClass": "format-book--quest",
+      "description": "Целая работа или маршрут из заданий, который можно пройти самому или использовать на уроке.",
+      "showInLegend": true
+    },
+    {
+      "id": "score-scale",
+      "name": "Шкала баллов",
+      "cardClass": "book-reference",
+      "legendClass": "",
+      "description": "",
+      "showInLegend": false
+    }
+  ],
+  "exams": [
+    {
+      "id": "ege",
+      "name": "ЕГЭ"
+    }
+  ],
+  "publicationStatuses": [
+    {
+      "id": "published",
+      "name": "Опубликован",
+      "discoverable": true
+    },
+    {
+      "id": "unlisted",
+      "name": "Не включён в каталог",
+      "discoverable": false
+    },
+    {
+      "id": "draft",
+      "name": "Черновик",
+      "discoverable": false
+    },
+    {
+      "id": "archived",
+      "name": "Архив",
+      "discoverable": false
+    }
+  ],
+  "materials": [
+    {
+      "id": "server-log",
+      "title": "Журнал сервера",
+      "description": "Интерактивный разбор задания 26 из демоверсии ЕГЭ‑2027 на данных типового примера.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "review",
+      "keywords": [
+        "егэ",
+        "задание 26",
+        "демоверсия",
+        "журнал сервера",
+        "сортировка",
+        "алгоритмы"
+      ],
+      "url": "shelves/informatics/review/server-log-trainer.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 2
+    },
+    {
+      "id": "divisors",
+      "title": "Делители и множители",
+      "description": "Введите число от 1 до 100 млн, чтобы увидеть его делители и разложение на простые множители. Помогает разобраться с делимостью.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "tool",
+      "keywords": [
+        "делители",
+        "простые множители",
+        "разложение",
+        "делимость",
+        "егэ",
+        "задание 25"
+      ],
+      "url": "shelves/informatics/tool/divisors-widget.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 3
+    },
+    {
+      "id": "bits",
+      "title": "Сборка числа из битов",
+      "description": "Соберите число, нажимая на биты. Тренажёр покажет их веса, двоичную запись и итог в десятичной системе.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "tool",
+      "keywords": [
+        "биты",
+        "байт",
+        "двоичная система",
+        "системы счисления",
+        "степени двойки",
+        "перевод чисел"
+      ],
+      "url": "shelves/informatics/tool/bits-widget.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 6
+    },
+    {
+      "id": "ip-masks",
+      "title": "IP-адреса и маски",
+      "description": "Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "trainer",
+      "keywords": [
+        "ip",
+        "ipv4",
+        "маска подсети",
+        "адрес сети",
+        "широковещательный адрес",
+        "побитовое И",
+        "егэ",
+        "задание 13"
+      ],
+      "url": "shelves/informatics/trainer/ip-masks.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 5
+    },
+    {
+      "id": "recursion",
+      "title": "Рекурсия",
+      "description": "Проследите на примерах факториала и чисел Фибоначчи, как работает стек вызовов. Меняйте аргументы, сравнивайте рекурсию с мемоизацией и циклом; есть задачи и песочница.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "trainer",
+      "keywords": [
+        "рекурсия",
+        "факториал",
+        "фибоначчи",
+        "стек вызовов",
+        "мемоизация",
+        "егэ",
+        "задание 16"
+      ],
+      "url": "shelves/informatics/trainer/recursion.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 5,
+      "homeOrder": 1
+    },
+    {
+      "id": "turing-machine",
+      "title": "Машина Тьюринга",
+      "description": "Изучите ленту, головку и команды машины Тьюринга. Запускайте алгоритмы пошагово, меняйте двоичные числа и создавайте свои программы в песочнице.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "trainer",
+      "keywords": [
+        "машина тьюринга",
+        "лента",
+        "алгоритмы",
+        "песочница",
+        "команды",
+        "двоичные числа"
+      ],
+      "url": "shelves/informatics/trainer/turing-machine.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 6
+    },
+    {
+      "id": "logic-digger",
+      "title": "Логический спуск",
+      "description": "13 заданий по системам счисления и логике: перевод чисел, диапазоны, логические условия и финальная таблица истинности. Получайте подсказки, сохраняйте прогресс и собирайте награды за правильные ответы.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "quest",
+      "keywords": [
+        "логика",
+        "таблица истинности",
+        "системы счисления",
+        "логические выражения",
+        "диапазоны",
+        "огэ",
+        "егэ"
+      ],
+      "url": "shelves/informatics/quest/logic_digger.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 7
+    },
+    {
+      "id": "string-quest",
+      "title": "Строковый квест",
+      "description": "Повторите работу со строками в Python: 20 вопросов о регистре, поиске и замене, проверке символов, индексах и срезах. Есть вопросы с выбором ответа и задания на сопоставление.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "quest",
+      "keywords": [
+        "python",
+        "питон",
+        "строки",
+        "срезы",
+        "индексы",
+        "методы строк",
+        "тест"
+      ],
+      "url": "shelves/informatics/quest/python_strings_public.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 8,
+      "homeOrder": 4
+    },
+    {
+      "id": "zauchka",
+      "title": "Заучка.",
+      "description": "Вставьте список слов или фраз — и сразу начинайте учить. Ничего лишнего: только слова, перевод и тренировка.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "trainer",
+      "keywords": [
+        "заучка",
+        "слова",
+        "фразы",
+        "запоминание",
+        "лексика",
+        "иностранные языки",
+        "тренажёр"
+      ],
+      "url": "shelves/foreign-languages/trainer/zauchka/index.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 7
+    },
+    {
+      "id": "que-hora-es-ahora",
+      "title": "¿Qué hora es ahora?",
+      "description": "Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.",
+      "subjectId": "spanish",
+      "sectionId": "languages",
+      "formatId": "tool",
+      "keywords": [
+        "испанский",
+        "время",
+        "часы",
+        "произношение",
+        "озвучка",
+        "que hora es"
+      ],
+      "url": "shelves/spanish/tool/que-hora-es-ahora.html",
+      "status": "published",
+      "showOnHome": true,
+      "language": "испанский",
+      "order": 2,
+      "homeOrder": 8
+    },
+    {
+      "id": "verbos-espanoles",
+      "title": "Verbos españoles",
+      "description": "Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).",
+      "subjectId": "spanish",
+      "sectionId": "languages",
+      "formatId": "reference",
+      "keywords": [
+        "испанский",
+        "глаголы",
+        "presente",
+        "спряжение",
+        "gustar",
+        "грамматика"
+      ],
+      "url": "shelves/spanish/reference/verbos-espanoles.html",
+      "status": "published",
+      "showOnHome": true,
+      "language": "испанский",
+      "order": 3,
+      "homeOrder": 9
+    },
+    {
+      "id": "fractions",
+      "title": "Обыкновенные дроби",
+      "description": "Соберите дробь на полоске, сравните равные записи и сократите её. Сложите дроби с общим и разными знаменателями, затем решите задачи, пока не наберёте 10 верных ответов.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": [
+        "дроби",
+        "обыкновенные дроби",
+        "числитель",
+        "знаменатель",
+        "сокращение",
+        "сложение дробей",
+        "сравнение дробей",
+        "математика"
+      ],
+      "url": "shelves/mathematics/trainer/fractions.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 10
+    },
+    {
+      "id": "proportions",
+      "title": "Пропорции",
+      "description": "Разберите основное свойство пропорции, найдите неизвестный член и потренируйтесь различать прямую и обратную зависимость на задачах.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": [
+        "пропорции",
+        "пропорция",
+        "отношения",
+        "крайние члены",
+        "средние члены",
+        "неизвестный член",
+        "прямая пропорциональность",
+        "обратная пропорциональность",
+        "математика"
+      ],
+      "url": "shelves/mathematics/trainer/proportions.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 11
+    },
+    {
+      "id": "percent",
+      "title": "Проценты",
+      "description": "Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": [
+        "проценты",
+        "процент",
+        "доля",
+        "процент от числа",
+        "число по проценту",
+        "скидки",
+        "подорожание",
+        "математика"
+      ],
+      "url": "shelves/mathematics/trainer/percent.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 12
+    },
+    {
+      "id": "graphs-of-functions",
+      "title": "Графики функций",
+      "description": "Интерактивный справочник по графикам школьных функций: прямая, парабола, гипербола, корень, модуль, степени, показательная, логарифм и тригонометрия.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "reference",
+      "keywords": [
+        "графики",
+        "функции",
+        "линейная функция",
+        "парабола",
+        "гипербола",
+        "квадратичная функция",
+        "корень",
+        "модуль",
+        "логарифм",
+        "тригонометрия",
+        "алгебра",
+        "математика"
+      ],
+      "url": "shelves/mathematics/reference/graphs_of_functions.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 13
+    },
+    {
+      "id": "stress-trainer-ege",
+      "title": "Ударения: ЕГЭ № 4",
+      "description": "Тренажёр по орфоэпическому списку ЕГЭ: выбирайте нормативное ударение, проверяйте себя и повторяйте слова, в которых ошиблись.",
+      "subjectId": "russian",
+      "sectionId": "russian",
+      "formatId": "trainer",
+      "examId": "ege",
+      "keywords": [
+        "русский язык",
+        "ударения",
+        "орфоэпия",
+        "егэ",
+        "задание 4",
+        "тренажёр"
+      ],
+      "url": "shelves/russian/trainer/stress-trainer-ege.html",
+      "status": "unlisted",
+      "showOnHome": false,
+      "order": 1
+    },
+    {
+      "id": "inheritance",
+      "title": "Наследование признаков",
+      "description": "Разберите решётку Пеннета, доминирование и сцепление с полом: собирайте скрещивания, смотрите генотипы и фенотипы потомства, проверяйте себя по шпаргалке.",
+      "subjectId": "biology",
+      "sectionId": "biology",
+      "formatId": "reference",
+      "keywords": [
+        "биология",
+        "генетика",
+        "наследование признаков",
+        "решётка Пеннета",
+        "доминантность",
+        "рецессивность",
+        "генотип",
+        "фенотип",
+        "неполное доминирование",
+        "сцепление с полом",
+        "дигибридное скрещивание",
+        "законы Менделя",
+        "огэ",
+        "егэ"
+      ],
+      "url": "shelves/biology/reference/inheritance.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 14
+    },
+    {
+      "id": "scale-english",
+      "title": "Шкала перевода баллов: Английский язык",
+      "description": "Перевод первичных баллов ЕГЭ по английскому языку в тестовые.",
+      "subjectId": "english",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "английский язык"
+      ],
+      "url": "shelves/english/score-scale/scoring_scale_english.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 15
+    },
+    {
+      "id": "scale-biology",
+      "title": "Шкала перевода баллов: Биология",
+      "description": "Перевод первичных баллов ЕГЭ по биологии в тестовые.",
+      "subjectId": "biology",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "биология"
+      ],
+      "url": "shelves/biology/score-scale/scoring_scale_biology.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 16
+    },
+    {
+      "id": "scale-geography",
+      "title": "Шкала перевода баллов: География",
+      "description": "Перевод первичных баллов ЕГЭ по географии в тестовые.",
+      "subjectId": "geography",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "география"
+      ],
+      "url": "shelves/geography/score-scale/scoring_scale_geography.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 17
+    },
+    {
+      "id": "scale-informatics",
+      "title": "Шкала перевода баллов: Информатика",
+      "description": "Перевод первичных баллов ЕГЭ по информатике в тестовые.",
+      "subjectId": "informatics",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "информатика"
+      ],
+      "url": "shelves/informatics/score-scale/scoring_scale.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 18
+    },
+    {
+      "id": "scale-spanish",
+      "title": "Шкала перевода баллов: Испанский язык",
+      "description": "Перевод первичных баллов ЕГЭ по испанскому языку в тестовые.",
+      "subjectId": "spanish",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "испанский язык"
+      ],
+      "url": "shelves/spanish/score-scale/scoring_scale_spanish.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 5,
+      "homeOrder": 19
+    },
+    {
+      "id": "scale-history",
+      "title": "Шкала перевода баллов: История",
+      "description": "Перевод первичных баллов ЕГЭ по истории в тестовые.",
+      "subjectId": "history",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "история"
+      ],
+      "url": "shelves/history/score-scale/scoring_scale_history.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 6,
+      "homeOrder": 20
+    },
+    {
+      "id": "scale-chinese",
+      "title": "Шкала перевода баллов: Китайский язык",
+      "description": "Перевод первичных баллов ЕГЭ по китайскому языку в тестовые.",
+      "subjectId": "chinese",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "китайский язык"
+      ],
+      "url": "shelves/chinese/score-scale/scoring_scale_chinese.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 7,
+      "homeOrder": 21
+    },
+    {
+      "id": "scale-literature",
+      "title": "Шкала перевода баллов: Литература",
+      "description": "Перевод первичных баллов ЕГЭ по литературе в тестовые.",
+      "subjectId": "literature",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "литература"
+      ],
+      "url": "shelves/literature/score-scale/scoring_scale_literature.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 8,
+      "homeOrder": 22
+    },
+    {
+      "id": "scale-math-base",
+      "title": "Шкала перевода баллов: Математика Б",
+      "description": "Перевод первичных баллов ЕГЭ по базовой математике в оценку.",
+      "subjectId": "mathematics-basic",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "оценка",
+        "математика",
+        "базовая математика"
+      ],
+      "url": "shelves/mathematics-basic/score-scale/scoring_scale_math_base.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 9,
+      "homeOrder": 23
+    },
+    {
+      "id": "scale-math-prof",
+      "title": "Шкала перевода баллов: Математика П",
+      "description": "Перевод первичных баллов ЕГЭ по профильной математике в тестовые.",
+      "subjectId": "mathematics-profile",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "математика",
+        "профильная математика"
+      ],
+      "url": "shelves/mathematics-profile/score-scale/scoring_scale_math_prof.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 10,
+      "homeOrder": 24
+    },
+    {
+      "id": "scale-german",
+      "title": "Шкала перевода баллов: Немецкий язык",
+      "description": "Перевод первичных баллов ЕГЭ по немецкому языку в тестовые.",
+      "subjectId": "german",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "немецкий язык"
+      ],
+      "url": "shelves/german/score-scale/scoring_scale_german.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 11,
+      "homeOrder": 25
+    },
+    {
+      "id": "scale-social",
+      "title": "Шкала перевода баллов: Обществознание",
+      "description": "Перевод первичных баллов ЕГЭ по обществознанию в тестовые.",
+      "subjectId": "social-studies",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "обществознание"
+      ],
+      "url": "shelves/social-studies/score-scale/scoring_scale_social.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 12,
+      "homeOrder": 26
+    },
+    {
+      "id": "scale-russian",
+      "title": "Шкала перевода баллов: Русский язык",
+      "description": "Перевод первичных баллов ЕГЭ по русскому языку в тестовые.",
+      "subjectId": "russian",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "русский язык"
+      ],
+      "url": "shelves/russian/score-scale/scoring_scale_russian.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 13,
+      "homeOrder": 27
+    },
+    {
+      "id": "scale-physics",
+      "title": "Шкала перевода баллов: Физика",
+      "description": "Перевод первичных баллов ЕГЭ по физике в тестовые.",
+      "subjectId": "physics",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "физика"
+      ],
+      "url": "shelves/physics/score-scale/scoring_scale_physics.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 14,
+      "homeOrder": 28
+    },
+    {
+      "id": "scale-french",
+      "title": "Шкала перевода баллов: Французский язык",
+      "description": "Перевод первичных баллов ЕГЭ по французскому языку в тестовые.",
+      "subjectId": "french",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "французский язык"
+      ],
+      "url": "shelves/french/score-scale/scoring_scale_french.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 15,
+      "homeOrder": 29
+    },
+    {
+      "id": "scale-chemistry",
+      "title": "Шкала перевода баллов: Химия",
+      "description": "Перевод первичных баллов ЕГЭ по химии в тестовые.",
+      "subjectId": "chemistry",
+      "sectionId": "scores",
+      "formatId": "score-scale",
+      "keywords": [
+        "егэ",
+        "шкала",
+        "перевод баллов",
+        "первичные баллы",
+        "тестовые баллы",
+        "химия"
+      ],
+      "url": "shelves/chemistry/score-scale/scoring_scale_chemistry.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 16,
+      "homeOrder": 30
+    }
+  ]
+}

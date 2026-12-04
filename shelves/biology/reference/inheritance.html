@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D8D6C9">
+<title>Наследование признаков — ТОЛКовая методичка</title>
+<script src="/assets/js/site-chrome.js" defer></script>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<style>
+:root{
+  --bg:#D8D6C9;
+  --ink:#303236;
+  --ink2:#4D4F54;
+  --mut:#52555A;
+  --sub:#6F7378;
+  --card:#ECEAE2;
+  --sheet:#F5F5F5;
+  --line:rgba(48,50,54,.055);
+  --bd:rgba(48,50,54,.18);
+  --or:#E85416;
+  --or2:#F68352;
+  --oi:#A14214;
+  --ok:#1E8E5A;
+  --body:'Zen Maru Gothic',sans-serif;
+  --mono:'Anonymous Pro',monospace;
+  --head:'Unbounded',sans-serif
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 14px var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.nav-toggle span{color:var(--or);font:700 16px var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--sheet);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(236,234,226,.85)}
+#nav .nav-list>button.seen b{background:#E3E0D5;border-color:var(--sub)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.pbar{height:6px;border-radius:6px;background:rgba(48,50,54,.14);overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sub),var(--or));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h2{min-width:0;overflow-wrap:break-word}
+h2{margin:0 0 14px;font:500 clamp(22px,3.2vw,36px)/1.16 var(--head);letter-spacing:-.04em;color:var(--ink)}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+.grade{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:999px;background:#DFDDD3;color:var(--ink2);font:700 12px var(--mono);vertical-align:middle}
+.lead{font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:940px;margin:0 0 14px;color:var(--ink2)}
+p{margin:0 0 12px;color:var(--ink)}
+.btn{font:700 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--sheet);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,.nav-toggle:focus-visible,#nav .nav-list>button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#E2DFD5;border-left:5px solid var(--sub);border-radius:6px;padding:10px 14px;margin:14px 0;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
+.chip{font:700 15px var(--mono);padding:7px 13px;border-radius:8px;border:2px solid var(--sub);background:var(--sheet);color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-2px);background:#E6E4DC}.chip.on{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:6px 0 12px;font:700 14px var(--mono);color:var(--mut)}
+.ctrl select{font:700 15px var(--mono);padding:6px 10px;border:2px solid var(--sub);border-radius:6px;background:var(--sheet);color:var(--ink)}
+.q{background:#E2DFD5;border-radius:6px;padding:12px 14px;margin:8px 0;font-size:1.02em;color:var(--ink2)}.q:empty{display:none}
+.pennett-layout{display:grid;grid-template-columns:minmax(0,400px) minmax(260px,1fr);gap:18px;align-items:start;margin:10px 0}
+.pennett{display:grid;grid-template-columns:72px repeat(2,minmax(0,1fr));gap:6px;background:var(--sheet);border:2px solid var(--sub);border-radius:10px;padding:10px}
+.pennett.g4{max-width:560px;grid-template-columns:68px repeat(4,minmax(0,1fr))}
+.p-corner,.p-head,.p-cell{border-radius:6px;padding:9px 6px;text-align:center;font-family:var(--mono);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px}
+.pennett.g4 .p-corner,.pennett.g4 .p-head,.pennett.g4 .p-cell{min-height:64px;padding:7px 4px}
+.p-corner{background:#E2DFD5;color:var(--ink2);font-size:13px;min-height:52px}
+.p-head{background:#DFDDD3;color:var(--ink);font-size:18px;min-height:52px}
+.pennett.g4 .p-head{font-size:15px}
+.p-cell{border:1.5px solid var(--bd);background:#FAF9F5;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.p-cell:hover{transform:translateY(-2px);background:#ECEAE2}
+.p-cell.dom{border-top:4px solid var(--or)}
+.p-cell.mid{border-top:4px solid var(--ink2)}
+.p-cell.rec{border-top:4px solid var(--sub)}
+.p-cell.sel{background:#FBE0D3;border-color:var(--or)}
+.geno{font-size:19px;color:var(--ink)}
+.pennett.g4 .geno{font-size:15px}
+.pheno{font-size:12px;font-family:var(--body);font-weight:700;color:var(--ink2);margin-top:3px}
+.pennett.g4 .pheno{font-size:11px}
+.side-box{background:var(--sheet);border:1.5px solid var(--bd);border-radius:8px;padding:14px}
+.side-title{font:700 18px var(--mono);color:var(--or);margin-bottom:8px}
+.kv{margin:6px 0;font-size:15px}.kv b{font-family:var(--mono)}
+.cards2,.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.gcard{background:var(--sheet);border:1.5px solid var(--bd);border-top:5px solid var(--sub);border-radius:8px;padding:14px}
+.gcard.accent{border-top-color:var(--or)}
+.gcard b.k{display:block;font:700 12px var(--mono);color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.gcard .v{font:700 21px var(--mono);color:var(--ink);margin-bottom:6px}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--sheet)}th,td{padding:8px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:#DFDDD3;color:var(--ink);font:700 12px var(--mono);text-transform:uppercase}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:960px){.pennett-layout{grid-template-columns:minmax(0,1fr)}.pennett{max-width:420px}.pennett.g4{max-width:100%}}
+@media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow-x:auto;padding-bottom:4px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex-direction:row;min-width:0;overflow-x:auto}.nav-list>button span{display:none}#nav .nav-list>button{padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/js/metrika.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+<div class="tm" id="tm">
+<nav id="nav" aria-label="Содержание"></nav>
+<div class="main"><div class="pbar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const chips=(list,cur,id)=>`<div class="chips" id="${id}">`+list.map((x,k)=>`<button class="chip ${k==cur?'on':''}" data-k="${k}">${x}</button>`).join('')+'</div>';
+const bindChips=(n,id,fn)=>$$('#'+id+' .chip',n).forEach(b=>b.onclick=()=>{$$('#'+id+' .chip',n).forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset.k)});
+
+function normPair(g1, g2){
+  if(g1===g2)return g1+g2;
+  if(g1===g1.toUpperCase()&&g2===g2.toLowerCase())return g1+g2;
+  if(g2===g2.toUpperCase()&&g1===g1.toLowerCase())return g2+g1;
+  return g1+g2;
+}
+
+function gametesDihybrid(geno){
+  // geno вида 'AaBb' -> ['AB','Ab','aB','ab']
+  const a=[geno[0],geno[1]], b=[geno[2],geno[3]], out=[];
+  for(const x of a)for(const y of b)out.push(x+y);
+  return out;
+}
+
+function normDi(g1, g2){
+  // g1='AB', g2='ab' -> 'AaBb'
+  return normPair(g1[0], g2[0]) + normPair(g1[1], g2[1]);
+}
+
+const S=[
+/* 1 */{t:'Доминантность и аллели',h:`<p class="lead">У диплоидного организма каждый ген представлен парой аллелей. <b>Доминантный</b> аллель проявляет себя даже в паре с другим, а <b>рецессивный</b> — только в паре с таким же. <span class="grade">9–11 кл.</span></p>
+<div id="c"></div>
+<div class="cards2" id="cards"></div>
+<div class="q" id="ex"></div>
+<div class="tip">💡 Доминантный аллель обычно записывают заглавной буквой (<b>A</b>), рецессивный — строчной (<b>a</b>). В паре от родителей один аллель приходит от матери, другой — от отца.</div>`,
+i(n){const traits=[
+  {lbl:'Горох: жёлтые / зелёные',dom:'Жёлтый цвет (A)',rec:'Зелёный цвет (a)',het:'Aa → жёлтые семена (проявляется доминантный A)',D:'A',d:'a'},
+  {lbl:'Горох: гладкие / морщинистые',dom:'Гладкие семена (B)',rec:'Морщинистые (b)',het:'Bb → гладкие семена (проявляется доминантный B)',D:'B',d:'b'},
+  {lbl:'Человек: карие / голубые глаза',dom:'Карие глаза (A)',rec:'Голубые глаза (a)',het:'Aa → карие глаза (проявляется доминантный A)',D:'A',d:'a'}
+ ];let cur=0;$('#c',n).innerHTML=chips(traits.map(t=>t.lbl),0,'ch');
+ const r=()=>{const t=traits[cur];
+  $('#cards',n).innerHTML=`
+   <div class="gcard accent"><b class="k">Доминантный признак</b><div class="v">${t.dom}</div><p class="kv">Проявляется и в <b>${t.D}${t.D}</b>, и в <b>${t.D}${t.d}</b>.</p></div>
+   <div class="gcard"><b class="k">Рецессивный признак</b><div class="v">${t.rec}</div><p class="kv">Проявляется только в <b>${t.d}${t.d}</b>.</p></div>`;
+  $('#ex',n).innerHTML=`Гетерозигота: <b>${t.het}</b>.`};
+ bindChips(n,'ch',i=>{cur=i;r()});r()}},
+
+/* 2 */{t:'Генотип и фенотип',h:`<p class="lead"><b>Генотип</b> — набор аллелей особи, а <b>фенотип</b> — видимый признак, формирующийся на его основе. <span class="grade">9–11 кл.</span></p>
+<div id="c"></div>
+<div class="cards3" id="info"></div>
+<div class="q" id="note"></div>
+<div class="tip">💡 Разные генотипы могут давать одинаковый фенотип (<b>AA</b> и <b>Aa</b> при полном доминировании выглядят одинаково), но образуют разные наборы гамет.</div>`,
+i(n){const items=[
+  {g:'AA',kind:'Гомозигота доминантная',ph:'Доминантный признак',gam:'Гаметы: только A (100%)'},
+  {g:'Aa',kind:'Гетерозигота',ph:'Доминантный признак',gam:'Гаметы: A (50%) и a (50%)'},
+  {g:'aa',kind:'Гомозигота рецессивная',ph:'Рецессивный признак',gam:'Гаметы: только a (100%)'}
+ ];let cur=0;$('#c',n).innerHTML=chips(items.map(x=>x.g),0,'ch');
+ const r=()=>{const x=items[cur];
+  $('#info',n).innerHTML=`
+   <div class="gcard accent"><b class="k">Генотип</b><div class="v">${x.g}</div><p class="kv"><b>${x.kind}</b></p></div>
+   <div class="gcard"><b class="k">Фенотип</b><div class="v">${x.ph}</div><p class="kv">Видимое проявление признака.</p></div>
+   <div class="gcard"><b class="k">Гаметы</b><div class="v">${x.g==='Aa'?'A, a':x.g[0]}</div><p class="kv">${x.gam}</p></div>`;
+  $('#note',n).innerHTML=`При составлении решётки Пеннета каждую гамету родителя выносят в отдельную строку или столбец.`};
+ bindChips(n,'ch',i=>{cur=i;r()});r()}},
+
+/* 3 */{t:'Решётка Пеннета (2×2)',h:`<p class="lead"><b>Решётка Пеннета</b> соединяет гаметы двух родителей и показывает все возможные комбинации аллелей у потомства. <span class="grade">9–11 кл.</span></p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Родитель 1: <select id="p1"><option value="Aa">Aa</option><option value="AA">AA</option><option value="aa">aa</option></select></label>
+  <label>Родитель 2: <select id="p2"><option value="Aa">Aa</option><option value="AA">AA</option><option value="aa">aa</option></select></label>
+</div>
+<div class="pennett-layout">
+  <div class="pennett" id="grid"></div>
+  <div class="side-box" id="side"></div>
+</div>
+<div class="tip">💡 Нажмите на любую клетку, чтобы увидеть, какие гаметы родителей встретились и какой генотип/фенотип получился.</div>`,
+i(n){const presets=[
+  {lbl:'Aa × Aa (3 : 1)',p1:'Aa',p2:'Aa'},
+  {lbl:'Aa × aa (1 : 1)',p1:'Aa',p2:'aa'},
+  {lbl:'AA × aa (единообразие)',p1:'AA',p2:'aa'},
+  {lbl:'AA × Aa',p1:'AA',p2:'Aa'}
+ ];
+ $('#c',n).innerHTML=chips(presets.map(p=>p.lbl),-1,'ch');
+ let selIdx=0;
+ const r=()=>{const p1=$('#p1',n).value,p2=$('#p2',n).value;
+  const g1=[p1[0],p1[1]], g2=[p2[0],p2[1]], cells=[];
+  for(let row=0;row<2;row++){
+    for(let col=0;col<2;col++){
+      const gen=normPair(g2[row],g1[col]), isDom=gen.includes('A');
+      cells.push({row,col,aTop:g1[col],aSide:g2[row],gen,isDom});
+    }
+  }
+  const domCnt=cells.filter(c=>c.isDom).length, recCnt=4-domCnt;
+  const counts={}; cells.forEach(c=>{counts[c.gen]=(counts[c.gen]||0)+1});
+  const genStr=Object.entries(counts).map(([k,v])=>`${k}: ${v/4*100}%`).join(', ');
+  const grid=$('#grid',n);
+  grid.innerHTML=`
+    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-head">${g1[0]}</div>
+    <div class="p-head">${g1[1]}</div>
+    <div class="p-head">${g2[0]}</div>
+    <button type="button" class="p-cell ${cells[0].isDom?'dom':'rec'} ${selIdx===0?'sel':''}" data-i="0"><span class="geno">${cells[0].gen}</span><span class="pheno">${cells[0].isDom?'Доминант.':'Рецессив.'}</span></button>
+    <button type="button" class="p-cell ${cells[1].isDom?'dom':'rec'} ${selIdx===1?'sel':''}" data-i="1"><span class="geno">${cells[1].gen}</span><span class="pheno">${cells[1].isDom?'Доминант.':'Рецессив.'}</span></button>
+    <div class="p-head">${g2[1]}</div>
+    <button type="button" class="p-cell ${cells[2].isDom?'dom':'rec'} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].isDom?'Доминант.':'Рецессив.'}</span></button>
+    <button type="button" class="p-cell ${cells[3].isDom?'dom':'rec'} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].isDom?'Доминант.':'Рецессив.'}</span></button>
+  `;
+  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  const picked=cells[selIdx];
+  $('#side',n).innerHTML=`
+    <div class="side-title">Скрещивание ${p1} × ${p2}</div>
+    <p class="kv">По фенотипу: <b>${domCnt*25}%</b> доминантных, <b>${recCnt*25}%</b> рецессивных.</p>
+    <p class="kv">По генотипу: <b>${genStr}</b>.</p>
+    <div class="q">Выбрана клетка: гаметы <b>${picked.aTop}</b> и <b>${picked.aSide}</b> дают <b>${picked.gen}</b> (${picked.isDom?'доминантный признак':'рецессивный признак'}).</div>
+  `;
+ };
+ bindChips(n,'ch',i=>{const pr=presets[i];$('#p1',n).value=pr.p1;$('#p2',n).value=pr.p2;selIdx=0;r()});
+ $('#p1',n).onchange=()=>{selIdx=0;r()};$('#p2',n).onchange=()=>{selIdx=0;r()};r()}},
+
+/* 4 */{t:'Неполное доминирование',h:`<p class="lead">При <b>неполном доминировании</b> гетерозигота <b>Aa</b> проявляет промежуточный признак — нечто среднее между <b>AA</b> и <b>aa</b>. <span class="grade">10–11 кл.</span></p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Родитель 1: <select id="p1"><option value="Aa">Aa</option><option value="AA">AA</option><option value="aa">aa</option></select></label>
+  <label>Родитель 2: <select id="p2"><option value="Aa">Aa</option><option value="AA">AA</option><option value="aa">aa</option></select></label>
+</div>
+<div class="pennett-layout">
+  <div class="pennett" id="grid"></div>
+  <div class="side-box" id="side"></div>
+</div>
+<div class="tip">💡 Классический пример — окраска цветков ночной красавицы: <b>AA</b> — красные, <b>aa</b> — белые, <b>Aa</b> — розовые. При <b>Aa × Aa</b> фенотипы расщепляются в отношении <b>1 : 2 : 1</b> (совпадает с генотипом!).</div>`,
+i(n){const presets=[
+  {lbl:'Aa × Aa (1 : 2 : 1)',p1:'Aa',p2:'Aa'},
+  {lbl:'AA × aa (все розовые)',p1:'AA',p2:'aa'},
+  {lbl:'Aa × aa (1 : 1)',p1:'Aa',p2:'aa'}
+ ];
+ $('#c',n).innerHTML=chips(presets.map(p=>p.lbl),-1,'ch');
+ let selIdx=0;
+ const phenoOf=g=>g==='AA'?'Красный (AA)':g==='aa'?'Белый (aa)':'Розовый (Aa)';
+ const clsOf=g=>g==='AA'?'dom':g==='aa'?'rec':'mid';
+ const r=()=>{const p1=$('#p1',n).value,p2=$('#p2',n).value;
+  const g1=[p1[0],p1[1]],g2=[p2[0],p2[1]],cells=[];
+  for(let row=0;row<2;row++){
+    for(let col=0;col<2;col++){
+      const gen=normPair(g2[row],g1[col]);
+      cells.push({aTop:g1[col],aSide:g2[row],gen,ph:phenoOf(gen),cls:clsOf(gen)});
+    }
+  }
+  const cAA=cells.filter(x=>x.gen==='AA').length;
+  const cAa=cells.filter(x=>x.gen==='Aa').length;
+  const caa=cells.filter(x=>x.gen==='aa').length;
+  const grid=$('#grid',n);
+  grid.innerHTML=`
+    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-head">${g1[0]}</div>
+    <div class="p-head">${g1[1]}</div>
+    <div class="p-head">${g2[0]}</div>
+    <button type="button" class="p-cell ${cells[0].cls} ${selIdx===0?'sel':''}" data-i="0"><span class="geno">${cells[0].gen}</span><span class="pheno">${cells[0].ph.split(' ')[0]}</span></button>
+    <button type="button" class="p-cell ${cells[1].cls} ${selIdx===1?'sel':''}" data-i="1"><span class="geno">${cells[1].gen}</span><span class="pheno">${cells[1].ph.split(' ')[0]}</span></button>
+    <div class="p-head">${g2[1]}</div>
+    <button type="button" class="p-cell ${cells[2].cls} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].ph.split(' ')[0]}</span></button>
+    <button type="button" class="p-cell ${cells[3].cls} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].ph.split(' ')[0]}</span></button>
+  `;
+  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  const picked=cells[selIdx];
+  $('#side',n).innerHTML=`
+    <div class="side-title">Неполное доминирование: ${p1} × ${p2}</div>
+    <p class="kv">Красные (<b>AA</b>): <b>${cAA*25}%</b> · Розовые (<b>Aa</b>): <b>${cAa*25}%</b> · Белые (<b>aa</b>): <b>${caa*25}%</b>.</p>
+    <div class="q">Клетка: гаметы <b>${picked.aTop}</b> и <b>${picked.aSide}</b> → <b>${picked.ph}</b>.</div>
+  `;
+ };
+ bindChips(n,'ch',i=>{const pr=presets[i];$('#p1',n).value=pr.p1;$('#p2',n).value=pr.p2;selIdx=0;r()});
+ $('#p1',n).onchange=()=>{selIdx=0;r()};$('#p2',n).onchange=()=>{selIdx=0;r()};r()}},
+
+/* 5 */{t:'Сцепление с полом',h:`<p class="lead">Некоторые гены лежат в <b>X-хромосоме</b> и отсутствуют в Y. Поэтому у мужчин (<b>XY</b>) рецессивный аллель на X проявляется сразу, даже в единственном экземпляре. <span class="grade">10–11 кл.</span></p>
+<div id="c"></div>
+<div class="ctrl">
+  <label>Мать (♀): <select id="mom"><option value="XAXa">XᴬXᵃ (носительница)</option><option value="XAXA">XᴬXᴬ (здорова)</option><option value="XaXa">XᵃXᵃ (проявлен)</option></select></label>
+  <label>Отец (♂): <select id="dad"><option value="XAY">XᴬY (здоров)</option><option value="XaY">XᵃY (проявлен)</option></select></label>
+</div>
+<div class="pennett-layout">
+  <div class="pennett" id="grid"></div>
+  <div class="side-box" id="side"></div>
+</div>
+<div class="tip">💡 Сын получает свою единственную X-хромосому только от матери, а Y — от отца. Поэтому при сцепленном с X рецессивном признаке у сыновей часто проявляется аллель, который у матери был скрыт.</div>`,
+i(n){const presets=[
+  {lbl:'Носительница × здоровый',mom:'XAXa',dad:'XAY'},
+  {lbl:'Носительница × признак у отца',mom:'XAXa',dad:'XaY'},
+  {lbl:'Здоровая × признак у отца',mom:'XAXA',dad:'XaY'}
+ ];
+ $('#c',n).innerHTML=chips(presets.map(p=>p.lbl),-1,'ch');
+ const parseMom=m=>m==='XAXa'?['Xᴬ','Xᵃ']:m==='XAXA'?['Xᴬ','Xᴬ']:['Xᵃ','Xᵃ'];
+ const parseDad=d=>d==='XAY'?['Xᴬ','Y']:['Xᵃ','Y'];
+ const makeChild=(mGam,dGam)=>{
+  if(dGam==='Y')return {sex:'сын (XY)',gen:`X${mGam.slice(1)}Y`,aff:mGam.includes('ᵃ')};
+  const a1=mGam.includes('ᴬ'),a2=dGam.includes('ᴬ');
+  const gen=(a1||a2)?(a1&&a2?'XᴬXᴬ':'XᴬXᵃ'):'XᵃXᵃ';
+  return {sex:'дочь (XX)',gen,aff:!(a1||a2)};
+ };
+ let selIdx=0;
+ const r=()=>{const mom=$('#mom',n).value,dad=$('#dad',n).value;
+  const mG=parseMom(mom),dG=parseDad(dad),cells=[];
+  for(let row=0;row<2;row++){
+    for(let col=0;col<2;col++){
+      cells.push({...makeChild(mG[row],dG[col]),mG:mG[row],dG:dG[col]});
+    }
+  }
+  const sons=cells.filter(c=>c.sex.startsWith('сын'));
+  const sonsAff=sons.filter(c=>c.aff).length;
+  const grid=$('#grid',n);
+  grid.innerHTML=`
+    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-head">${dG[0]}</div>
+    <div class="p-head">${dG[1]}</div>
+    <div class="p-head">${mG[0]}</div>
+    <button type="button" class="p-cell ${cells[0].aff?'dom':'rec'} ${selIdx===0?'sel':''}" data-i="0"><span class="geno">${cells[0].gen}</span><span class="pheno">${cells[0].sex.split(' ')[0]} · ${cells[0].aff?'признак':'норма'}</span></button>
+    <button type="button" class="p-cell ${cells[1].aff?'dom':'rec'} ${selIdx===1?'sel':''}" data-i="1"><span class="geno">${cells[1].gen}</span><span class="pheno">${cells[1].sex.split(' ')[0]} · ${cells[1].aff?'признак':'норма'}</span></button>
+    <div class="p-head">${mG[1]}</div>
+    <button type="button" class="p-cell ${cells[2].aff?'dom':'rec'} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].sex.split(' ')[0]} · ${cells[2].aff?'признак':'норма'}</span></button>
+    <button type="button" class="p-cell ${cells[3].aff?'dom':'rec'} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].sex.split(' ')[0]} · ${cells[3].aff?'признак':'норма'}</span></button>
+  `;
+  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  const p=cells[selIdx];
+  $('#side',n).innerHTML=`
+    <div class="side-title">${mom} × ${dad}</div>
+    <p class="kv">Среди сыновей признак проявляется в <b>${sonsAff}/${sons.length}</b> (${Math.round(sonsAff/sons.length*100)}%) случаев.</p>
+    <div class="q">Выбрана клетка: от матери <b>${p.mG}</b>, от отца <b>${p.dG}</b> → <b>${p.sex}</b>, генотип <b>${p.gen}</b> (${p.aff?'рецессивный признак проявлен':'доминантный признак / носительство'}).</div>
+  `;
+ };
+ bindChips(n,'ch',i=>{const pr=presets[i];$('#mom',n).value=pr.mom;$('#dad',n).value=pr.dad;selIdx=0;r()});
+ $('#mom',n).onchange=()=>{selIdx=0;r()};$('#dad',n).onchange=()=>{selIdx=0;r()};r()}},
+
+/* 6 */{t:'Дигибридное (4×4)',h:`<p class="lead">При скрещивании по <b>двум независимым генам</b> каждый родитель с генотипом <b>AaBb</b> даёт 4 типа гамет: <b>AB, Ab, aB, ab</b>. <span class="grade">10–11 кл.</span></p>
+<div id="c"></div>
+<div class="pennett-layout">
+  <div class="pennett g4" id="grid"></div>
+  <div class="side-box" id="side"></div>
+</div>
+<div class="tip">💡 При <b>AaBb × AaBb</b> (независимое наследование) классическое расщепление по фенотипу — <b>9 : 3 : 3 : 1</b> (из 16 клеток: 9 с обоими доминантными признаками, по 3 с одним доминантным и 1 рецессивная по обоим генам).</div>`,
+i(n){const presets=[
+  {lbl:'AaBb × AaBb (9:3:3:1)',p1:'AaBb',p2:'AaBb'},
+  {lbl:'AaBb × aabb (1:1:1:1)',p1:'AaBb',p2:'aabb'}
+ ];
+ $('#c',n).innerHTML=chips(presets.map(p=>p.lbl),0,'ch');
+ let p1='AaBb',p2='AaBb',selIdx=0;
+ const phenoDihybrid=g=>{
+  const dA=g.includes('A'), dB=g.includes('B');
+  if(dA&&dB)return {lbl:'A_B_',short:'A_B_',cls:'dom'};
+  if(dA&&!dB)return {lbl:'A_bb',short:'A_bb',cls:'mid'};
+  if(!dA&&dB)return {lbl:'aaB_',short:'aaB_',cls:'mid'};
+  return {lbl:'aabb',short:'aabb',cls:'rec'};
+ };
+ const r=()=>{const g1=gametesDihybrid(p1),g2=gametesDihybrid(p2),cells=[];
+  for(let row=0;row<4;row++){
+    for(let col=0;col<4;col++){
+      const gen=normDi(g2[row],g1[col]), ph=phenoDihybrid(gen);
+      cells.push({gen,gTop:g1[col],gSide:g2[row],...ph});
+    }
+  }
+  const cnt={}; cells.forEach(c=>{cnt[c.lbl]=(cnt[c.lbl]||0)+1});
+  const sumStr=['A_B_','A_bb','aaB_','aabb'].filter(k=>cnt[k]).map(k=>`${k}: ${cnt[k]}/16`).join(', ');
+  const grid=$('#grid',n);
+  let html=`<div class="p-corner">♀ \\ ♂</div>`+g1.map(x=>`<div class="p-head">${x}</div>`).join('');
+  cells.forEach((c,idx)=>{
+    if(idx%4===0)html+=`<div class="p-head">${g2[idx/4]}</div>`;
+    html+=`<button type="button" class="p-cell ${c.cls} ${selIdx===idx?'sel':''}" data-i="${idx}"><span class="geno">${c.gen}</span><span class="pheno">${c.short}</span></button>`;
+  });
+  grid.innerHTML=html;
+  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  const picked=cells[selIdx];
+  $('#side',n).innerHTML=`
+    <div class="side-title">${p1} × ${p2}</div>
+    <p class="kv">Фенотипы: <b>${sumStr}</b>.</p>
+    <div class="q">Клетка: гаметы <b>${picked.gTop}</b> и <b>${picked.gSide}</b> дают генотип <b>${picked.gen}</b> (группа <b>${picked.lbl}</b>).</div>
+  `;
+ };
+ bindChips(n,'ch',i=>{const pr=presets[i];p1=pr.p1;p2=pr.p2;selIdx=0;r()});r()}},
+
+/* 7 */{t:'Шпаргалка по генетике',h:`<p class="lead">Сводная памятка по типовым скрещиваниям, законам и частым ошибкам.</p>
+<div class="tw"><table><thead><tr><th>Скрещивание / случай</th><th>Потомство по генотипу</th><th>Потомство по фенотипу</th><th>Суть правила</th></tr></thead><tbody>
+<tr><td><code>AA × aa</code></td><td>100% <code>Aa</code></td><td>100% доминантных</td><td>Единообразие гибридов первого поколения</td></tr>
+<tr><td><code>Aa × Aa</code></td><td>25% <code>AA</code>, 50% <code>Aa</code>, 25% <code>aa</code></td><td>75% доминантных : 25% рецессивных (3 : 1)</td><td>Расщепление признаков в потомстве</td></tr>
+<tr><td><code>Aa × aa</code></td><td>50% <code>Aa</code>, 50% <code>aa</code></td><td>50% : 50% (1 : 1)</td><td>Анализирующее скрещивание (с рецессивной формой)</td></tr>
+<tr><td>Неполное доминирование <code>Aa × Aa</code></td><td>25% <code>AA</code>, 50% <code>Aa</code>, 25% <code>aa</code></td><td>1 : 2 : 1 (промежуточный признак у <code>Aa</code>)</td><td>Фенотип гетерозиготы отличается от обеих гомозигот</td></tr>
+<tr><td><code>AaBb × AaBb</code></td><td>9 вариантов генотипов (16 клеток)</td><td>9 : 3 : 3 : 1</td><td>Независимое наследование двух пар признаков</td></tr></tbody></table></div>
+<details open><summary>Зачем делают анализирующее скрещивание (с aa)</summary>Если особь имеет доминантный фенотип (<code>AA</code> или <code>Aa</code>), по внешнему виду генотип не виден. Скрещивая её с рецессивной гомозиготой <code>aa</code>, по потомству определяют, был ли скрытый рецессивный аллель <code>a</code>.</details>
+<details><summary>Частая путаница: вероятность в каждой клетке vs число детей</summary>Вероятность 25% (1/4) относится к каждому отдельному потомку, а не к гарантированному распределению ровно в одной семье из четырёх детей.</details>`,i(){}}
+];
+
+const tm=$('#tm'),nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
+const NAV_KEY='tolk_genetics_nav_collapsed';
+const toggleBtn=document.createElement('button');
+toggleBtn.type='button';
+toggleBtn.className='nav-toggle';
+toggleBtn.innerHTML='<span class="label">Содержание</span><span>‹</span>';
+nav.appendChild(toggleBtn);
+const navList=document.createElement('div');
+navList.className='nav-list';
+S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+nav.appendChild(navList);
+function setNavCollapsed(collapsed,save=true){
+ nav.classList.toggle('collapsed',collapsed);
+ tm.classList.toggle('nav-collapsed',collapsed);
+ toggleBtn.setAttribute('aria-expanded',String(!collapsed));
+ toggleBtn.setAttribute('aria-label',collapsed?'Развернуть меню разделов':'Свернуть меню разделов');
+ toggleBtn.title=collapsed?'Развернуть меню разделов':'Свернуть меню разделов';
+ const arrow=toggleBtn.lastElementChild;
+ if(arrow)arrow.textContent=collapsed?'›':'‹';
+ if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch(e){}}
+}
+let savedNav=false;
+try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
+setNavCollapsed(savedNav,false);
+toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
+function go(k){k=Math.max(0,Math.min(S.length-1,k));seen.add(k);cur=k;try{history.replaceState(null,'','#s'+(k+1))}catch(e){}
+ [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
+ navList.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ $('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
+ const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n)}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>
