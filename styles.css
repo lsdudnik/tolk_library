@@ -112,7 +112,7 @@ h1 span { color: var(--orange); }
   background: linear-gradient(180deg, rgba(216,214,201,.2), rgba(216,214,201,.06));
   box-shadow: 0 12px 18px -17px rgba(48,50,54,.75), 0 5px 0 -2px #ded8c9;
 }
-/* Home shelves stay in one row; all front-facing books use the shared card size above. */
+/* Home shelves stay in one row on desktop; all front-facing books use the shared card size above. */
 #shelves .bookshelf:not(.bookshelf--exam) { flex-wrap: nowrap; }
 .shelf-more { display: flex; justify-content: center; padding: 18px 0 4px; }
 .shelf-more a, .catalog-back {
@@ -485,12 +485,12 @@ h1 span { color: var(--orange); }
   .site-footer { font-size: 13px; }
 }
 @media (max-width: 680px) {
-  #shelves .bookshelf--informatics:not(.bookshelf--exam) {
+  #shelves .bookshelf:not(.bookshelf--exam):not(.bookshelf--empty) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, var(--book-card-width)));
     justify-content: start;
   }
-  #shelves .bookshelf--informatics:not(.bookshelf--exam) > .book-item {
+  #shelves .bookshelf:not(.bookshelf--exam):not(.bookshelf--empty) > .book-item {
     width: var(--book-card-width);
     max-width: var(--book-card-width);
     flex: none;
