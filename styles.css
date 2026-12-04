@@ -334,11 +334,11 @@ h1 span { color: var(--orange); }
 .format-book--quest { --book-spine: var(--book-quest-color); --book-title-color: #303236; }
 .format-description { color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 28px; color: var(--muted); font: var(--text-small) var(--mono); }
-.footer-feedback { flex: 1 0 100%; margin: 0; }
+.footer-feedback { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 0; }
 .footer-feedback a { color: var(--orange-ink); text-underline-offset: 3px; }
 .footer-feedback a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 4px; }
 .footer-feedback a span { color: var(--orange); }
-.footer-legal { color: var(--muted); }
+.footer-legal { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
 .footer-legal a,
 .footer-legal button { color: var(--muted); text-underline-offset: 3px; }
 .footer-legal button { padding: 0; border: 0; background: transparent; font: inherit; text-decoration: underline; cursor: pointer; }

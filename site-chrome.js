@@ -73,7 +73,7 @@
         <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="site-channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
-    <p class="site-footer-feedback">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a><span class="site-footer-legal"> · <a href="${cookieHref}">Согласие на использование cookie</a> · <a href="${privacyHref}">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>`;
+    <p class="site-footer-feedback"><span class="site-footer-note">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a></span><span class="site-footer-legal"><a href="${cookieHref}">Согласие на использование cookie</a> · <a href="${privacyHref}">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>`;
 
   const copyHint = document.createElement('div');
   copyHint.className = 'site-copy-hint';
