@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#E85416"/>
-  <text x="32" y="45" text-anchor="middle" fill="#F5F5F5" font-family="Unbounded,Arial,sans-serif" font-size="38" font-weight="600">Т</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1076.958 1076.958">
+  <defs>
+    <style>
+      .uf3b429339c-cls-1{fill:#e85416}
+      .uf3b429339c-cls-2{fill:#ffffff}
+    </style>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="uf3b429339c-Layer_1" data-name="Layer 1">
+    <circle cx="538.479" cy="538.479" r="538.479" class="uf3b429339c-cls-1"/>
+  </g>
+  <g id="uf3b429339c-Layer_2" data-name="Layer 2">
+    <path d="M531.461 321.703 C520.435 313.726 524.484 308.767 537.842 311.364 L736.208 348.193 C742.178 349.354 748.9 350.819 748.9 365.104 L748.9 449.65 L860.926 449.65 C867.524 449.65 872.873 444.301 872.873 437.704 L872.873 232.561 C872.873 225.963 867.524 220.615 860.926 220.615 L216.032 220.615 C209.434 220.615 204.086 225.963 204.086 232.561 L204.086 437.704 C204.086 444.301 209.434 449.65 216.032 449.65 L439.729 449.65 L439.729 849.777 C439.729 853.868 441.816 857.676 445.264 859.878 L618.794 970.681 C626.772 975.775 637.229 970.045 637.229 960.58 L637.229 449.65 L637.229 387.531 C637.229 381.485 633.887 375.934 628.544 373.105 Z" class="uf3b429339c-cls-2"/>
+  </g>
 </svg>
