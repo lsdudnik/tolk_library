@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Короткое описание материала: что он делает и для кого.">
+  <title>Название материала — ТОЛКовая методичка</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --paper-warm: #D8D6C9;
+      --paper: #F5F5F5;
+      --ink: #303236;
+      --ink-soft: #52555A;
+      --muted: #6F7378;
+      --orange: #E85416;
+      --orange-light: #F68352;
+      --orange-ink: #A14214;
+      --body: 'Zen Maru Gothic', sans-serif;
+      --heading: 'Unbounded', sans-serif;
+      --mono: 'Anonymous Pro', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--paper-warm);
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 24px, rgba(48, 50, 54, .055) 25px);
+      color: var(--ink);
+      font: 16px/1.55 var(--body);
+    }
+
+    .material {
+      width: min(960px, calc(100% - 32px));
+      margin: clamp(24px, 5vw, 64px) auto;
+      padding: clamp(18px, 4vw, 40px);
+      border: 1px solid rgba(48, 50, 54, .16);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font: 500 clamp(32px, 5vw, 48px)/1.12 var(--heading);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0 0 24px;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 2vw, 19px);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      min-height: 44px;
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--orange-light);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 480px) {
+      .material {
+        width: calc(100% - 24px);
+        margin-block: 16px;
+        padding: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="material">
+    <h1>Название материала</h1>
+    <p class="lead">Короткое вступление: что здесь можно сделать и как этим пользоваться.</p>
+
+    <!-- Содержимое материала. Не добавляйте сюда общую шапку и футер. -->
+  </main>
+</body>
+</html>

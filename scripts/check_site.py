@@ -20,9 +20,29 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
         self.ids: set[str] = set()
+        self.html_lang = ""
+        self.meta_names: set[str] = set()
+        self.has_site_header = False
+        self.has_site_footer = False
+        self.is_catalog_page = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        classes = (values.get("class") or "").split()
+        if any(name.startswith("data-catalog-") for name in values):
+            self.is_catalog_page = True
+        if tag == "html":
+            self.html_lang = values.get("lang") or ""
+        if tag == "meta":
+            if values.get("charset"):
+                self.meta_names.add("charset")
+            name = values.get("name") or values.get("property")
+            if name:
+                self.meta_names.add(name.lower())
+        if tag == "header" and ("site-header" in classes or values.get("id") == "site-header"):
+            self.has_site_header = True
+        if tag == "footer" and ("site-footer" in classes or values.get("id") == "site-footer"):
+            self.has_site_footer = True
         if values.get("id"):
             self.ids.add(values["id"] or "")
         if tag == "a" and values.get("href"):
@@ -65,6 +85,42 @@ def resolve_target(page: Path, raw_url: str) -> tuple[Path | None, str]:
     if target.is_dir():
         target /= "index.html"
     return target, unquote(parsed.fragment)
+
+
+def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    shared_links = {
+        "/assets/images/favicon.svg": "favicon",
+        "/assets/css/fonts.css": "fonts.css",
+        "/assets/js/metrika.js": "metrika.js",
+    }
+    for page, parser in parsed_pages.items():
+        relative = page.relative_to(ROOT)
+        if relative.parts[0] != "shelves":
+            continue
+        label = relative.as_posix()
+
+        if not parser.html_lang:
+            errors.append(f"{label}: <html> needs a lang attribute")
+        for meta_name in ("charset", "viewport"):
+            if meta_name not in parser.meta_names:
+                errors.append(f"{label}: missing meta {meta_name}")
+
+        for link, name in shared_links.items():
+            count = parser.links.count(link)
+            if count == 0:
+                errors.append(f"{label}: missing {name}")
+            elif count > 1:
+                errors.append(f"{label}: {name} included more than once")
+
+        if parser.is_catalog_page:
+            continue
+        chrome_count = parser.links.count("/assets/js/site-chrome.js")
+        if chrome_count == 0:
+            errors.append(f"{label}: missing site-chrome.js")
+        elif chrome_count > 1:
+            errors.append(f"{label}: site-chrome.js included more than once")
+        if parser.has_site_header or parser.has_site_footer:
+            errors.append(f"{label}: do not copy site header/footer; site-chrome.js adds them")
 
 
 def main() -> int:
@@ -194,6 +250,8 @@ def main() -> int:
                 shared_shelf = shared_formats.get(item.get("formatId"))
                 if shared_shelf and not item["url"].startswith(f"shelves/{shared_shelf}/"):
                     errors.append(f"data/catalog.json: {item_id} must live in shelves/{shared_shelf}/")
+
+    check_shelf_pages(parsed_pages, errors)
 
     if errors:
         print("Static site checks failed:")
