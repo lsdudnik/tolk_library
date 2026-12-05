@@ -41,7 +41,7 @@
   const backHref = isScoreScalesPage
     ? `${rootIndexPath}#scores`
     : isInformaticsPage
-      ? 'index.html'
+      ? new URL('shelves/informatics/index.html', siteRoot).pathname
       : isLanguagesPage
         ? `${rootIndexPath}#languages`
         : isMathPage
