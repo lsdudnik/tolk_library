@@ -19,6 +19,8 @@
 
 ```html
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site-chrome.css">
 <script src="/assets/js/site-chrome.js" defer></script>
 ```

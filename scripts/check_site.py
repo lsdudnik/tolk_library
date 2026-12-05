@@ -27,6 +27,8 @@ class PageParser(HTMLParser):
         self.has_site_footer = False
         self.has_apple_touch_icon = False
         self.has_favicon_preload = False
+        self.has_catalog_preload = False
+        self.font_preloads: set[str] = set()
         self.is_catalog_page = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -47,6 +49,20 @@ class PageParser(HTMLParser):
             and values.get("href") == "/assets/images/favicon.svg"
         ):
             self.has_favicon_preload = True
+        if (
+            tag == "link"
+            and values.get("rel") == "preload"
+            and values.get("as") == "fetch"
+            and values.get("href") == "/data/catalog.json"
+        ):
+            self.has_catalog_preload = True
+        if (
+            tag == "link"
+            and values.get("rel") == "preload"
+            and values.get("as") == "font"
+            and values.get("href")
+        ):
+            self.font_preloads.add(values["href"] or "")
         if tag == "html":
             self.html_lang = values.get("lang") or ""
         if tag == "meta":
@@ -169,6 +185,36 @@ def check_site_chrome(parsed_pages: dict[Path, PageParser], errors: list[str]) -
             errors.append(f"{label}: {chrome_css} included more than once")
         if parser.links.index(chrome_css) > parser.links.index(chrome_js):
             errors.append(f"{label}: {chrome_css} must come before {chrome_js}")
+
+
+CRITICAL_FONTS = {
+    "/assets/fonts/unbounded-cyrillic-variable.woff2",
+    "/assets/fonts/zen-maru-gothic-cyrillic-400.woff2",
+}
+LEGACY_FONT_REFERENCE = re.compile(r"\.(?:ttf|otf|woff)(?!2)\b", re.IGNORECASE)
+
+
+def check_critical_preloads(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page, parser in parsed_pages.items():
+        label = page.relative_to(ROOT).as_posix()
+        if "/assets/css/fonts.css" in parser.links:
+            for font in sorted(CRITICAL_FONTS - parser.font_preloads):
+                errors.append(f"{label}: missing preload for {font}")
+        if "/assets/js/catalog.js" in parser.links and not parser.has_catalog_preload:
+            errors.append(f"{label}: missing /data/catalog.json preload")
+
+
+def check_font_formats(errors: list[str]) -> None:
+    font_dir = ROOT / "assets" / "fonts"
+    if font_dir.is_dir():
+        for font in sorted(font_dir.iterdir()):
+            if font.is_file() and font.suffix.lower() != ".woff2":
+                errors.append(f"{font.relative_to(ROOT).as_posix()}: fonts must use .woff2")
+    fonts_css = ROOT / "assets" / "css" / "fonts.css"
+    if fonts_css.is_file():
+        content = fonts_css.read_text(encoding="utf-8")
+        if LEGACY_FONT_REFERENCE.search(content):
+            errors.append(f"{fonts_css.relative_to(ROOT).as_posix()}: reference fonts only as .woff2")
 
 
 def main() -> int:
@@ -315,6 +361,8 @@ def main() -> int:
     check_shelf_pages(parsed_pages, errors)
     check_bookmark_icons(parsed_pages, errors)
     check_site_chrome(parsed_pages, errors)
+    check_critical_preloads(parsed_pages, errors)
+    check_font_formats(errors)
 
     if errors:
         print("Static site checks failed:")
@@ -322,7 +370,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Checked {len(parsed_pages)} HTML pages, bookmark icons, shared chrome, local CSS files, catalog records, and subject-format folders.")
+    print(f"Checked {len(parsed_pages)} HTML pages, critical preloads, woff2 fonts, bookmark icons, shared chrome, local CSS files, catalog records, and subject-format folders.")
     return 0
 
 

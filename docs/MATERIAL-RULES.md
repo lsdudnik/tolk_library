@@ -30,6 +30,8 @@ shelves/<subject-id>/<format-id>/<page>.html
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css">
 <script src="/assets/js/site-chrome.js" defer></script>
@@ -45,6 +47,9 @@ shelves/<subject-id>/<format-id>/<page>.html
 - `site-chrome.css` подключается в `<head>` до `site-chrome.js`. Иначе общая шапка успевает появиться без стилей и логотип на миг растягивается.
 - В шапке используется маленький `/assets/images/favicon.svg` с атрибутами `width` и `height`. Не вставляйте туда большой `icon_tolk.png`.
 - `favicon.svg` предварительно загружается через `<link rel="preload" as="image" ...>`: он же служит логотипом в шапке и не должен появляться с задержкой.
+- Критические шрифты (`Unbounded` для заголовков и `Zen Maru Gothic` 400 для текста) предзагружаются с `crossorigin`. Без `crossorigin` браузер скачает шрифт повторно.
+- Шрифты хранятся только в `.woff2`. Не добавляйте TTF, OTF или WOFF: `check_site.py` считает это ошибкой.
+- Если страница использует `catalog.js`, добавьте в `<head>` `<link rel="preload" as="fetch" href="/data/catalog.json" type="application/json" crossorigin>`, чтобы карточки не ждали лишний запрос.
 - Пути к общим ресурсам начинаются с `/assets/`: страница может лежать на любой глубине.
 - Если странице нужен общий `styles.css`, подключайте его после `fonts.css`.
 - Если рядом со страницей лежит собственный `styles.css`, подключите его после общих стилей: `<link rel="stylesheet" href="styles.css">`. `check_site.py` сообщает о локальном CSS, который не подключён ни одной страницей.
