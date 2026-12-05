@@ -69,7 +69,7 @@
     <div class="site-header-right">
       <button class="site-copy-link" type="button">Скопировать ссылку</button>
       <a class="site-brand" href="${rootIndexPath}" aria-label="ТОЛКовая методичка — на главную">
-        <span class="site-brand-mark" aria-hidden="true">Т</span>
+        <img class="site-brand-mark" src="${new URL('assets/images/icon_tolk.png', siteRoot).pathname}" alt="" aria-hidden="true">
         <span class="site-brand-name">ТОЛКовая<br>методичка</span>
       </a>
     </div>`;

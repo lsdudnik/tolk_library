@@ -95,15 +95,12 @@ body.has-site-chrome {
 }
 
 #site-header .site-brand-mark {
-  display: grid;
+  display: block;
   width: 43px;
   height: 43px;
   flex: 0 0 43px;
-  place-items: center;
   border-radius: 50%;
-  background: var(--chrome-orange);
-  color: var(--chrome-paper);
-  font: 600 18px var(--chrome-heading);
+  object-fit: contain;
 }
 
 #site-header .site-brand-name {
