@@ -27,6 +27,8 @@ shelves/<subject-id>/<format-id>/<page>.html
 <meta name="description" content="Короткое описание: что делает материал и для кого.">
 <title>Название материала — ТОЛКовая методичка</title>
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
@@ -36,6 +38,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 
 - `lang` у `<html>` соответствует языку содержания: `ru` для русского, `es` для испанского и т.д.
 - Заголовок страницы всегда заканчивается на `— ТОЛКовая методичка`.
+- `apple-touch-icon` и PNG-иконка нужны, чтобы сайт сохранялся в Safari «Избранное» и на домашний экран с картинкой, а не только с текстом.
 - `site-chrome.js` и `metrika.js` подключаются ровно один раз.
 - Пути к общим ресурсам начинаются с `/assets/`: страница может лежать на любой глубине.
 - Если странице нужен общий `styles.css`, подключайте его после `fonts.css`.
@@ -152,7 +155,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 python3 scripts/check_site.py
 ```
 
-Она проверяет локальные ссылки, ресурсы CSS, каталог, папки форматов, обязательные общие подключения и отсутствие скопированных шапки/футера.
+Она проверяет локальные ссылки, ресурсы CSS, каталог, папки форматов, обязательные общие подключения, иконку для избранного и отсутствие скопированных шапки/футера.
 
 Ручная проверка:
 

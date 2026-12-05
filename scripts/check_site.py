@@ -24,6 +24,7 @@ class PageParser(HTMLParser):
         self.meta_names: set[str] = set()
         self.has_site_header = False
         self.has_site_footer = False
+        self.has_apple_touch_icon = False
         self.is_catalog_page = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -31,6 +32,9 @@ class PageParser(HTMLParser):
         classes = (values.get("class") or "").split()
         if any(name.startswith("data-catalog-") for name in values):
             self.is_catalog_page = True
+        if tag == "link" and "apple-touch-icon" in (values.get("rel") or "").split():
+            if values.get("href") == "/assets/images/apple-touch-icon.png":
+                self.has_apple_touch_icon = True
         if tag == "html":
             self.html_lang = values.get("lang") or ""
         if tag == "meta":
@@ -121,6 +125,14 @@ def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -
             errors.append(f"{label}: site-chrome.js included more than once")
         if parser.has_site_header or parser.has_site_footer:
             errors.append(f"{label}: do not copy site header/footer; site-chrome.js adds them")
+
+
+def check_bookmark_icons(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page, parser in parsed_pages.items():
+        if parser.has_apple_touch_icon:
+            continue
+        label = page.relative_to(ROOT).as_posix()
+        errors.append(f"{label}: missing apple-touch-icon link to /assets/images/apple-touch-icon.png")
 
 
 def main() -> int:
@@ -265,6 +277,7 @@ def main() -> int:
                     errors.append(f"data/catalog.json: {item_id} must live in shelves/{shared_shelf}/")
 
     check_shelf_pages(parsed_pages, errors)
+    check_bookmark_icons(parsed_pages, errors)
 
     if errors:
         print("Static site checks failed:")
@@ -272,7 +285,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Checked {len(parsed_pages)} HTML pages, local CSS files, catalog records, and subject-format folders.")
+    print(f"Checked {len(parsed_pages)} HTML pages, bookmark icons, local CSS files, catalog records, and subject-format folders.")
     return 0
 
 
