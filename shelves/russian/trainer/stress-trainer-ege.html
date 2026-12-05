@@ -4,7 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ударения: ЕГЭ № 4 — тренажёр</title>
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Тренажёр по ударениям для задания 4 ЕГЭ по русскому языку: выбирайте ударный гласный и повторяйте трудные слова.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <title>Ударения: ЕГЭ № 4 — ТОЛКовая методичка</title>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
   <style>
     :root {
       --bg: #eceeed;
@@ -82,7 +88,7 @@
       align-items: center
     }
 
-    button {
+    main button {
       font: inherit;
       color: var(--ink);
       background: var(--btn);
@@ -95,16 +101,16 @@
       touch-action: manipulation
     }
 
-    button:hover:not(:disabled) {
+    main button:hover:not(:disabled) {
       background: var(--btnh)
     }
 
-    button:disabled {
+    main button:disabled {
       cursor: default
     }
 
-    button:focus-visible,
-    summary:focus-visible {
+    main button:focus-visible,
+    main summary:focus-visible {
       outline: 3px solid var(--ink);
       outline-offset: 2px
     }
@@ -184,9 +190,10 @@
       justify-content: center;
       align-items: center;
       margin: clamp(8px, 3vw, 16px) 0;
-      font: 500 40px/1.2 var(--h);
+      font: 500 clamp(28px, 7vw, 40px)/1.2 var(--h);
       white-space: nowrap;
-      overflow: hidden
+      overflow: hidden;
+      max-width: 100%
     }
 
     .word span {
@@ -200,7 +207,8 @@
       border-width: .03em;
       border-radius: .2em;
       background: var(--card);
-      margin: 0
+      margin: 0;
+      color: var(--ink)
     }
 
     .word button.right {
