@@ -531,9 +531,10 @@
         "тренажёр"
       ],
       "url": "shelves/russian/trainer/stress-trainer-ege.html",
-      "status": "unlisted",
-      "showOnHome": false,
-      "order": 1
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 1
     },
     {
       "id": "inheritance",
