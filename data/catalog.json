@@ -10,20 +10,12 @@
       "name": "Иностранные языки"
     },
     {
-      "id": "spanish",
-      "name": "Испанский язык"
-    },
-    {
       "id": "mathematics",
       "name": "Математика"
     },
     {
       "id": "biology",
       "name": "Биология"
-    },
-    {
-      "id": "english",
-      "name": "Английский язык"
     },
     {
       "id": "geography",
@@ -34,24 +26,8 @@
       "name": "История"
     },
     {
-      "id": "chinese",
-      "name": "Китайский язык"
-    },
-    {
       "id": "literature",
       "name": "Литература"
-    },
-    {
-      "id": "mathematics-basic",
-      "name": "Математика (базовая)"
-    },
-    {
-      "id": "mathematics-profile",
-      "name": "Математика (профильная)"
-    },
-    {
-      "id": "german",
-      "name": "Немецкий язык"
     },
     {
       "id": "social-studies",
@@ -64,10 +40,6 @@
     {
       "id": "physics",
       "name": "Физика"
-    },
-    {
-      "id": "french",
-      "name": "Французский язык"
     },
     {
       "id": "chemistry",
@@ -89,7 +61,7 @@
       "id": "languages",
       "name": "Иностранные языки",
       "order": 2,
-      "homeAnchor": "spanish",
+      "homeAnchor": "languages",
       "eyebrow": "Слова · грамматика · практика",
       "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам."
     },
@@ -174,7 +146,9 @@
       "cardClass": "book-reference",
       "legendClass": "",
       "description": "",
-      "showInLegend": false
+      "showInLegend": false,
+      "shared": true,
+      "sharedShelf": "score-scales"
     }
   ],
   "exams": [
@@ -403,7 +377,7 @@
       "id": "que-hora-es-ahora",
       "title": "¿Qué hora es ahora?",
       "description": "Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.",
-      "subjectId": "spanish",
+      "subjectId": "foreign-languages",
       "sectionId": "languages",
       "formatId": "tool",
       "keywords": [
@@ -414,7 +388,7 @@
         "озвучка",
         "que hora es"
       ],
-      "url": "shelves/spanish/tool/que-hora-es-ahora.html",
+      "url": "shelves/foreign-languages/tool/que-hora-es-ahora.html",
       "status": "published",
       "showOnHome": true,
       "language": "испанский",
@@ -425,7 +399,7 @@
       "id": "verbos-espanoles",
       "title": "Verbos españoles",
       "description": "Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).",
-      "subjectId": "spanish",
+      "subjectId": "foreign-languages",
       "sectionId": "languages",
       "formatId": "reference",
       "keywords": [
@@ -436,7 +410,7 @@
         "gustar",
         "грамматика"
       ],
-      "url": "shelves/spanish/reference/verbos-espanoles.html",
+      "url": "shelves/foreign-languages/reference/verbos-espanoles.html",
       "status": "published",
       "showOnHome": true,
       "language": "испанский",
@@ -594,7 +568,7 @@
       "id": "scale-english",
       "title": "Шкала перевода баллов: Английский язык",
       "description": "Перевод первичных баллов ЕГЭ по английскому языку в тестовые.",
-      "subjectId": "english",
+      "subjectId": "foreign-languages",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -605,11 +579,12 @@
         "тестовые баллы",
         "английский язык"
       ],
-      "url": "shelves/english/score-scale/scoring_scale_english.html",
+      "url": "shelves/score-scales/scoring_scale_english.html",
       "status": "published",
       "showOnHome": true,
       "order": 1,
-      "homeOrder": 15
+      "homeOrder": 15,
+      "scaleLabel": "Английский язык"
     },
     {
       "id": "scale-biology",
@@ -626,11 +601,12 @@
         "тестовые баллы",
         "биология"
       ],
-      "url": "shelves/biology/score-scale/scoring_scale_biology.html",
+      "url": "shelves/score-scales/scoring_scale_biology.html",
       "status": "published",
       "showOnHome": true,
       "order": 2,
-      "homeOrder": 16
+      "homeOrder": 16,
+      "scaleLabel": "Биология"
     },
     {
       "id": "scale-geography",
@@ -647,11 +623,12 @@
         "тестовые баллы",
         "география"
       ],
-      "url": "shelves/geography/score-scale/scoring_scale_geography.html",
+      "url": "shelves/score-scales/scoring_scale_geography.html",
       "status": "published",
       "showOnHome": true,
       "order": 3,
-      "homeOrder": 17
+      "homeOrder": 17,
+      "scaleLabel": "География"
     },
     {
       "id": "scale-informatics",
@@ -668,17 +645,18 @@
         "тестовые баллы",
         "информатика"
       ],
-      "url": "shelves/informatics/score-scale/scoring_scale.html",
+      "url": "shelves/score-scales/scoring_scale.html",
       "status": "published",
       "showOnHome": true,
       "order": 4,
-      "homeOrder": 18
+      "homeOrder": 18,
+      "scaleLabel": "Информатика"
     },
     {
       "id": "scale-spanish",
       "title": "Шкала перевода баллов: Испанский язык",
       "description": "Перевод первичных баллов ЕГЭ по испанскому языку в тестовые.",
-      "subjectId": "spanish",
+      "subjectId": "foreign-languages",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -689,11 +667,12 @@
         "тестовые баллы",
         "испанский язык"
       ],
-      "url": "shelves/spanish/score-scale/scoring_scale_spanish.html",
+      "url": "shelves/score-scales/scoring_scale_spanish.html",
       "status": "published",
       "showOnHome": true,
       "order": 5,
-      "homeOrder": 19
+      "homeOrder": 19,
+      "scaleLabel": "Испанский язык"
     },
     {
       "id": "scale-history",
@@ -710,17 +689,18 @@
         "тестовые баллы",
         "история"
       ],
-      "url": "shelves/history/score-scale/scoring_scale_history.html",
+      "url": "shelves/score-scales/scoring_scale_history.html",
       "status": "published",
       "showOnHome": true,
       "order": 6,
-      "homeOrder": 20
+      "homeOrder": 20,
+      "scaleLabel": "История"
     },
     {
       "id": "scale-chinese",
       "title": "Шкала перевода баллов: Китайский язык",
       "description": "Перевод первичных баллов ЕГЭ по китайскому языку в тестовые.",
-      "subjectId": "chinese",
+      "subjectId": "foreign-languages",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -731,11 +711,12 @@
         "тестовые баллы",
         "китайский язык"
       ],
-      "url": "shelves/chinese/score-scale/scoring_scale_chinese.html",
+      "url": "shelves/score-scales/scoring_scale_chinese.html",
       "status": "published",
       "showOnHome": true,
       "order": 7,
-      "homeOrder": 21
+      "homeOrder": 21,
+      "scaleLabel": "Китайский язык"
     },
     {
       "id": "scale-literature",
@@ -752,17 +733,18 @@
         "тестовые баллы",
         "литература"
       ],
-      "url": "shelves/literature/score-scale/scoring_scale_literature.html",
+      "url": "shelves/score-scales/scoring_scale_literature.html",
       "status": "published",
       "showOnHome": true,
       "order": 8,
-      "homeOrder": 22
+      "homeOrder": 22,
+      "scaleLabel": "Литература"
     },
     {
       "id": "scale-math-base",
       "title": "Шкала перевода баллов: Математика Б",
       "description": "Перевод первичных баллов ЕГЭ по базовой математике в оценку.",
-      "subjectId": "mathematics-basic",
+      "subjectId": "mathematics",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -774,17 +756,18 @@
         "математика",
         "базовая математика"
       ],
-      "url": "shelves/mathematics-basic/score-scale/scoring_scale_math_base.html",
+      "url": "shelves/score-scales/scoring_scale_math_base.html",
       "status": "published",
       "showOnHome": true,
       "order": 9,
-      "homeOrder": 23
+      "homeOrder": 23,
+      "scaleLabel": "Математика Б"
     },
     {
       "id": "scale-math-prof",
       "title": "Шкала перевода баллов: Математика П",
       "description": "Перевод первичных баллов ЕГЭ по профильной математике в тестовые.",
-      "subjectId": "mathematics-profile",
+      "subjectId": "mathematics",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -796,17 +779,18 @@
         "математика",
         "профильная математика"
       ],
-      "url": "shelves/mathematics-profile/score-scale/scoring_scale_math_prof.html",
+      "url": "shelves/score-scales/scoring_scale_math_prof.html",
       "status": "published",
       "showOnHome": true,
       "order": 10,
-      "homeOrder": 24
+      "homeOrder": 24,
+      "scaleLabel": "Математика П"
     },
     {
       "id": "scale-german",
       "title": "Шкала перевода баллов: Немецкий язык",
       "description": "Перевод первичных баллов ЕГЭ по немецкому языку в тестовые.",
-      "subjectId": "german",
+      "subjectId": "foreign-languages",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -817,11 +801,12 @@
         "тестовые баллы",
         "немецкий язык"
       ],
-      "url": "shelves/german/score-scale/scoring_scale_german.html",
+      "url": "shelves/score-scales/scoring_scale_german.html",
       "status": "published",
       "showOnHome": true,
       "order": 11,
-      "homeOrder": 25
+      "homeOrder": 25,
+      "scaleLabel": "Немецкий язык"
     },
     {
       "id": "scale-social",
@@ -838,11 +823,12 @@
         "тестовые баллы",
         "обществознание"
       ],
-      "url": "shelves/social-studies/score-scale/scoring_scale_social.html",
+      "url": "shelves/score-scales/scoring_scale_social.html",
       "status": "published",
       "showOnHome": true,
       "order": 12,
-      "homeOrder": 26
+      "homeOrder": 26,
+      "scaleLabel": "Обществознание"
     },
     {
       "id": "scale-russian",
@@ -859,11 +845,12 @@
         "тестовые баллы",
         "русский язык"
       ],
-      "url": "shelves/russian/score-scale/scoring_scale_russian.html",
+      "url": "shelves/score-scales/scoring_scale_russian.html",
       "status": "published",
       "showOnHome": true,
       "order": 13,
-      "homeOrder": 27
+      "homeOrder": 27,
+      "scaleLabel": "Русский язык"
     },
     {
       "id": "scale-physics",
@@ -880,17 +867,18 @@
         "тестовые баллы",
         "физика"
       ],
-      "url": "shelves/physics/score-scale/scoring_scale_physics.html",
+      "url": "shelves/score-scales/scoring_scale_physics.html",
       "status": "published",
       "showOnHome": true,
       "order": 14,
-      "homeOrder": 28
+      "homeOrder": 28,
+      "scaleLabel": "Физика"
     },
     {
       "id": "scale-french",
       "title": "Шкала перевода баллов: Французский язык",
       "description": "Перевод первичных баллов ЕГЭ по французскому языку в тестовые.",
-      "subjectId": "french",
+      "subjectId": "foreign-languages",
       "sectionId": "scores",
       "formatId": "score-scale",
       "keywords": [
@@ -901,11 +889,12 @@
         "тестовые баллы",
         "французский язык"
       ],
-      "url": "shelves/french/score-scale/scoring_scale_french.html",
+      "url": "shelves/score-scales/scoring_scale_french.html",
       "status": "published",
       "showOnHome": true,
       "order": 15,
-      "homeOrder": 29
+      "homeOrder": 29,
+      "scaleLabel": "Французский язык"
     },
     {
       "id": "scale-chemistry",
@@ -922,11 +911,12 @@
         "тестовые баллы",
         "химия"
       ],
-      "url": "shelves/chemistry/score-scale/scoring_scale_chemistry.html",
+      "url": "shelves/score-scales/scoring_scale_chemistry.html",
       "status": "published",
       "showOnHome": true,
       "order": 16,
-      "homeOrder": 30
+      "homeOrder": 30,
+      "scaleLabel": "Химия"
     }
   ]
 }

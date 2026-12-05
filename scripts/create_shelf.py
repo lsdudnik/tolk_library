@@ -22,6 +22,8 @@ def create_subject_shelves(subject_id: str, formats: list[dict[str, object]]) ->
     subject_root.mkdir(parents=True, exist_ok=True)
     created: list[Path] = []
     for item_format in formats:
+        if item_format.get("shared"):
+            continue
         format_id = item_format["id"]
         if not isinstance(format_id, str) or not SAFE_ID.fullmatch(format_id):
             raise ValueError(f"Unsafe format ID: {format_id!r}")

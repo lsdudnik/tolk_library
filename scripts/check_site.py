@@ -130,6 +130,22 @@ def main() -> int:
 
         formats = catalog.get("formats", [])
         subjects = catalog.get("subjects", [])
+        shared_formats: dict[str, str] = {}
+        if isinstance(formats, list):
+            for item_format in formats:
+                if not isinstance(item_format, dict) or not isinstance(item_format.get("id"), str):
+                    continue
+                if not item_format.get("shared"):
+                    continue
+                shared_shelf = item_format.get("sharedShelf")
+                if not isinstance(shared_shelf, str) or not shared_shelf:
+                    errors.append(f"data/catalog.json: shared format {item_format['id']!r} needs sharedShelf")
+                    continue
+                shared_formats[item_format["id"]] = shared_shelf
+                shared_dir = ROOT / "shelves" / shared_shelf
+                if not shared_dir.is_dir():
+                    errors.append(f"shelves/{shared_shelf}: shared format folder is required")
+
         if isinstance(formats, list) and isinstance(subjects, list):
             for subject in subjects:
                 if not isinstance(subject, dict) or not isinstance(subject.get("id"), str):
@@ -137,6 +153,8 @@ def main() -> int:
                 subject_root = ROOT / "shelves" / subject["id"]
                 for item_format in formats:
                     if not isinstance(item_format, dict) or not isinstance(item_format.get("id"), str):
+                        continue
+                    if item_format["id"] in shared_formats:
                         continue
                     folder = subject_root / item_format["id"]
                     if not folder.is_dir() or not (folder / ".gitkeep").is_file():
@@ -173,6 +191,9 @@ def main() -> int:
                 target, _ = resolve_target(ROOT / "index.html", item["url"])
                 if target is None or not target.is_file():
                     errors.append(f"data/catalog.json: {item_id} points to missing local page {item['url']}")
+                shared_shelf = shared_formats.get(item.get("formatId"))
+                if shared_shelf and not item["url"].startswith(f"shelves/{shared_shelf}/"):
+                    errors.append(f"data/catalog.json: {item_id} must live in shelves/{shared_shelf}/")
 
     if errors:
         print("Static site checks failed:")

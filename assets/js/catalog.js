@@ -171,7 +171,7 @@
           link.setAttribute("aria-label", material.title);
           const label = document.createElement("span");
           label.className = "exam-spine-label";
-          label.textContent = subject?.name || material.title;
+          label.textContent = material.scaleLabel || subject?.name || material.title;
           const position = document.createElement("span");
           position.className = "exam-spine-index";
           position.textContent = String(index + 1).padStart(2, "0");

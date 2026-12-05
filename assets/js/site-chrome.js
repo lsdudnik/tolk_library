@@ -32,38 +32,37 @@
   header.className = 'site-header';
   const pathParts = location.pathname.split('/').filter(Boolean);
   const subjectId = pathParts[0] === 'shelves' ? pathParts[1] : '';
-  const formatId = pathParts[0] === 'shelves' ? pathParts[2] : '';
+  const isScoreScalesPage = subjectId === 'score-scales';
   const isInformaticsPage = subjectId === 'informatics';
-  const isLanguagesPage = ['foreign-languages', 'spanish'].includes(subjectId);
-  const isMathPage = ['mathematics', 'mathematics-basic', 'mathematics-profile'].includes(subjectId);
+  const isLanguagesPage = subjectId === 'foreign-languages';
+  const isMathPage = subjectId === 'mathematics';
   const isRussianPage = subjectId === 'russian';
   const isBiologyPage = subjectId === 'biology';
-  const isExamPage = formatId === 'score-scale';
-  const backHref = isInformaticsPage
-    ? 'index.html'
-    : isLanguagesPage
-      ? `${rootIndexPath}#spanish`
-      : isMathPage
-        ? `${rootIndexPath}#math`
-        : isRussianPage
-          ? `${rootIndexPath}#russian`
-          : isBiologyPage
-            ? `${rootIndexPath}#biology`
-            : isExamPage
-              ? `${rootIndexPath}#scores`
+  const backHref = isScoreScalesPage
+    ? `${rootIndexPath}#scores`
+    : isInformaticsPage
+      ? 'index.html'
+      : isLanguagesPage
+        ? `${rootIndexPath}#languages`
+        : isMathPage
+          ? `${rootIndexPath}#math`
+          : isRussianPage
+            ? `${rootIndexPath}#russian`
+            : isBiologyPage
+              ? `${rootIndexPath}#biology`
               : rootIndexPath;
-  const backLabel = isInformaticsPage
-    ? 'На полку'
-    : isLanguagesPage
-      ? 'К языкам'
-      : isMathPage
-        ? 'К математике'
-        : isRussianPage
-          ? 'К русскому языку'
-          : isBiologyPage
-            ? 'К биологии'
-            : isExamPage
-              ? 'К шкалам'
+  const backLabel = isScoreScalesPage
+    ? 'К шкалам'
+    : isInformaticsPage
+      ? 'На полку'
+      : isLanguagesPage
+        ? 'К языкам'
+        : isMathPage
+          ? 'К математике'
+          : isRussianPage
+            ? 'К русскому языку'
+            : isBiologyPage
+              ? 'К биологии'
               : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
