@@ -164,6 +164,19 @@ def main() -> int:
             if target is not None and not target.is_file():
                 errors.append(f"{stylesheet.relative_to(ROOT)}: {raw_url[1]} -> missing file {target.relative_to(ROOT)}")
 
+    linked_css: set[Path] = set()
+    for page, parser in parsed_pages.items():
+        for raw_url in parser.links:
+            target, _ = resolve_target(page, raw_url)
+            if target is not None and target.suffix.lower() == ".css":
+                linked_css.add(target)
+    for stylesheet in css_files():
+        relative = stylesheet.relative_to(ROOT)
+        if relative.parts[0] != "shelves":
+            continue
+        if stylesheet.resolve() not in linked_css:
+            errors.append(f"{relative.as_posix()}: local stylesheet is not linked by any page")
+
     catalog_path = ROOT / "data" / "catalog.json"
     try:
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
