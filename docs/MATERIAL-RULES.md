@@ -29,7 +29,9 @@ shelves/<subject-id>/<format-id>/<page>.html
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
 ```
@@ -40,6 +42,9 @@ shelves/<subject-id>/<format-id>/<page>.html
 - Заголовок страницы всегда заканчивается на `— ТОЛКовая методичка`.
 - `apple-touch-icon` и PNG-иконка нужны, чтобы сайт сохранялся в Safari «Избранное» и на домашний экран с картинкой, а не только с текстом.
 - `site-chrome.js` и `metrika.js` подключаются ровно один раз.
+- `site-chrome.css` подключается в `<head>` до `site-chrome.js`. Иначе общая шапка успевает появиться без стилей и логотип на миг растягивается.
+- В шапке используется маленький `/assets/images/favicon.svg` с атрибутами `width` и `height`. Не вставляйте туда большой `icon_tolk.png`.
+- `favicon.svg` предварительно загружается через `<link rel="preload" as="image" ...>`: он же служит логотипом в шапке и не должен появляться с задержкой.
 - Пути к общим ресурсам начинаются с `/assets/`: страница может лежать на любой глубине.
 - Если странице нужен общий `styles.css`, подключайте его после `fonts.css`.
 - Если рядом со страницей лежит собственный `styles.css`, подключите его после общих стилей: `<link rel="stylesheet" href="styles.css">`. `check_site.py` сообщает о локальном CSS, который не подключён ни одной страницей.
@@ -47,7 +52,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 
 ## 3. Общие шапка и футер
 
-Общую шапку и футер создаёт `assets/js/site-chrome.js`. Не копируйте их разметку в страницу.
+Общую шапку и футер создаёт `assets/js/site-chrome.js`. Не копируйте их разметку в страницу. Стили шапки и футера лежат в `assets/css/site-chrome.css` и подключаются статически в `<head>` до скрипта.
 
 - Не добавляйте `<header class="site-header">` и `<footer class="site-footer">` вручную.
 - Не дублируйте ссылки «На главную», «Скопировать ссылку» и подвал.

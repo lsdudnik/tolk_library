@@ -74,7 +74,7 @@
     <div class="site-header-right">
       <button class="site-copy-link" type="button">Скопировать ссылку</button>
       <a class="site-brand" href="${rootIndexPath}" aria-label="ТОЛКовая методичка — на главную">
-        <img class="site-brand-mark" src="${new URL('assets/images/icon_tolk.png', siteRoot).pathname}" alt="" aria-hidden="true">
+        <img class="site-brand-mark" src="${new URL('assets/images/favicon.svg', siteRoot).pathname}" width="43" height="43" alt="" aria-hidden="true">
         <span class="site-brand-name">ТОЛКовая<br>методичка</span>
       </a>
     </div>`;
@@ -181,10 +181,13 @@
     }
   });
 
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../css/site-chrome.css', scriptEl.src).href;
-  document.head.append(stylesheet);
+  if (!document.querySelector('link[href$="site-chrome.css"]')) {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = new URL('../css/site-chrome.css', scriptEl.src).href;
+    stylesheet.setAttribute('data-site-chrome', '');
+    document.head.append(stylesheet);
+  }
 
   if (scriptEl && !document.querySelector('script[data-tolk-cookie-consent]')) {
     const consentScript = document.createElement('script');

@@ -19,12 +19,14 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.icon_hrefs: list[str] = []
         self.ids: set[str] = set()
         self.html_lang = ""
         self.meta_names: set[str] = set()
         self.has_site_header = False
         self.has_site_footer = False
         self.has_apple_touch_icon = False
+        self.has_favicon_preload = False
         self.is_catalog_page = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -35,6 +37,16 @@ class PageParser(HTMLParser):
         if tag == "link" and "apple-touch-icon" in (values.get("rel") or "").split():
             if values.get("href") == "/assets/images/apple-touch-icon.png":
                 self.has_apple_touch_icon = True
+        if tag == "link" and "icon" in (values.get("rel") or "").split():
+            if values.get("href"):
+                self.icon_hrefs.append(values["href"] or "")
+        if (
+            tag == "link"
+            and values.get("rel") == "preload"
+            and values.get("as") == "image"
+            and values.get("href") == "/assets/images/favicon.svg"
+        ):
+            self.has_favicon_preload = True
         if tag == "html":
             self.html_lang = values.get("lang") or ""
         if tag == "meta":
@@ -93,7 +105,6 @@ def resolve_target(page: Path, raw_url: str) -> tuple[Path | None, str]:
 
 def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
     shared_links = {
-        "/assets/images/favicon.svg": "favicon",
         "/assets/css/fonts.css": "fonts.css",
         "/assets/js/metrika.js": "metrika.js",
     }
@@ -108,6 +119,12 @@ def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -
         for meta_name in ("charset", "viewport"):
             if meta_name not in parser.meta_names:
                 errors.append(f"{label}: missing meta {meta_name}")
+
+        favicon_count = parser.icon_hrefs.count("/assets/images/favicon.svg")
+        if favicon_count == 0:
+            errors.append(f"{label}: missing favicon")
+        elif favicon_count > 1:
+            errors.append(f"{label}: favicon included more than once")
 
         for link, name in shared_links.items():
             count = parser.links.count(link)
@@ -133,6 +150,25 @@ def check_bookmark_icons(parsed_pages: dict[Path, PageParser], errors: list[str]
             continue
         label = page.relative_to(ROOT).as_posix()
         errors.append(f"{label}: missing apple-touch-icon link to /assets/images/apple-touch-icon.png")
+
+
+def check_site_chrome(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    chrome_js = "/assets/js/site-chrome.js"
+    chrome_css = "/assets/css/site-chrome.css"
+    for page, parser in parsed_pages.items():
+        if chrome_js not in parser.links:
+            continue
+        label = page.relative_to(ROOT).as_posix()
+        if not parser.has_favicon_preload:
+            errors.append(f"{label}: missing favicon.svg preload for the shared header logo")
+        css_count = parser.links.count(chrome_css)
+        if css_count == 0:
+            errors.append(f"{label}: missing {chrome_css} in <head>")
+            continue
+        if css_count > 1:
+            errors.append(f"{label}: {chrome_css} included more than once")
+        if parser.links.index(chrome_css) > parser.links.index(chrome_js):
+            errors.append(f"{label}: {chrome_css} must come before {chrome_js}")
 
 
 def main() -> int:
@@ -278,6 +314,7 @@ def main() -> int:
 
     check_shelf_pages(parsed_pages, errors)
     check_bookmark_icons(parsed_pages, errors)
+    check_site_chrome(parsed_pages, errors)
 
     if errors:
         print("Static site checks failed:")
@@ -285,7 +322,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Checked {len(parsed_pages)} HTML pages, bookmark icons, local CSS files, catalog records, and subject-format folders.")
+    print(f"Checked {len(parsed_pages)} HTML pages, bookmark icons, shared chrome, local CSS files, catalog records, and subject-format folders.")
     return 0
 
 
