@@ -38,10 +38,15 @@
   const isMathPage = subjectId === 'mathematics';
   const isRussianPage = subjectId === 'russian';
   const isBiologyPage = subjectId === 'biology';
+  const previousPage = document.referrer ? new URL(document.referrer) : null;
+  const cameFromHome = previousPage?.origin === location.origin
+    && [rootIndexPath, siteRoot.pathname].includes(previousPage.pathname);
   const backHref = isScoreScalesPage
     ? `${rootIndexPath}#scores`
     : isInformaticsPage
-      ? new URL('shelves/informatics/index.html', siteRoot).pathname
+      ? (cameFromHome
+        ? `${rootIndexPath}#informatics`
+        : new URL('shelves/informatics/index.html', siteRoot).pathname)
       : isLanguagesPage
         ? `${rootIndexPath}#languages`
         : isMathPage
@@ -54,7 +59,7 @@
   const backLabel = isScoreScalesPage
     ? 'К шкалам'
     : isInformaticsPage
-      ? 'На полку'
+      ? (cameFromHome ? 'К информатике' : 'На полку')
       : isLanguagesPage
         ? 'К языкам'
         : isMathPage

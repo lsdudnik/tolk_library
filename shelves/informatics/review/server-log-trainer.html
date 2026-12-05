@@ -13,7 +13,7 @@ body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1p
 .dots{display:flex;gap:clamp(4px,1vw,6px)}
 .dots i{width:clamp(20px,6vw,28px);height:6px;border-radius:3px;background:rgba(48,50,54,.16)}
 .dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
-main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;padding:24px 32px;overflow:auto;align-items:start;min-width:0}
+main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:auto;align-items:start;min-width:0}
 main>div{min-width:0}
 .left h1{font:500 clamp(32px,5vw,48px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;hyphens:auto;overflow-wrap:break-word}
 .left .n{font:700 13px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
@@ -100,7 +100,7 @@ pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6
 pre.py em{color:var(--acc2);font-style:normal}
 @media(max-width:760px){main{grid-template-columns:1fr}}
 @media(min-width:761px){.left h1{font-size:clamp(26px,3vw,42px)}}
-@media(max-width:680px){main{padding:20px 16px}.trainer-footer{width:min(600px,calc(100% - 32px))}}
+@media(max-width:680px){main{width:min(600px,calc(100% - 32px));padding:20px 0}.trainer-footer{width:min(600px,calc(100% - 32px))}}
 @media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;margin-right:0;text-align:center;font-size:13px}.trainer-footer .nav{flex:1 1 0;padding:10px 14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 

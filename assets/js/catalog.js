@@ -265,6 +265,11 @@
       renderHome(catalog);
       renderSectionCatalog(catalog, "informatics");
       renderFormatLegend(catalog);
+      if (window.location.hash) {
+        requestAnimationFrame(() => {
+          document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+        });
+      }
       window.dispatchEvent(new CustomEvent("tolk:catalog-ready", { detail: catalog }));
       return catalog;
     })
