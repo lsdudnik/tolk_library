@@ -152,7 +152,7 @@ def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -
             elif count > 1:
                 errors.append(f"{label}: {name} included more than once")
 
-        for meta_name in ("og:type", "og:title", "og:description", "og:url", "og:image", "twitter:card"):
+        for meta_name in ("og:type", "og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:image"):
             if meta_name not in parser.meta_names:
                 errors.append(f"{label}: missing meta {meta_name}")
 
