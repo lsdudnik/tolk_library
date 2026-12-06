@@ -165,6 +165,8 @@ def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -
 
 def check_bookmark_icons(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
     for page, parser in parsed_pages.items():
+        if page.relative_to(ROOT).as_posix() == "yandex_837d3a0fd6101d19.html":
+            continue
         if parser.has_apple_touch_icon:
             continue
         label = page.relative_to(ROOT).as_posix()
@@ -210,6 +212,8 @@ def check_critical_preloads(parsed_pages: dict[Path, PageParser], errors: list[s
 def check_canonicals(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
     for page, parser in parsed_pages.items():
         relative = page.relative_to(ROOT)
+        if relative.as_posix() == "yandex_837d3a0fd6101d19.html":
+            continue
         if relative.parts[0] == "docs":
             continue
         if relative.as_posix() == "index.html":
