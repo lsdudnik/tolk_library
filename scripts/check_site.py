@@ -30,6 +30,7 @@ class PageParser(HTMLParser):
         self.has_catalog_preload = False
         self.font_preloads: set[str] = set()
         self.is_catalog_page = False
+        self.canonical_href = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -42,6 +43,8 @@ class PageParser(HTMLParser):
         if tag == "link" and "icon" in (values.get("rel") or "").split():
             if values.get("href"):
                 self.icon_hrefs.append(values["href"] or "")
+        if tag == "link" and "canonical" in (values.get("rel") or "").split():
+            self.canonical_href = values.get("href") or ""
         if (
             tag == "link"
             and values.get("rel") == "preload"
@@ -204,6 +207,23 @@ def check_critical_preloads(parsed_pages: dict[Path, PageParser], errors: list[s
             errors.append(f"{label}: missing /data/catalog.json preload")
 
 
+def check_canonicals(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page, parser in parsed_pages.items():
+        relative = page.relative_to(ROOT)
+        if relative.parts[0] == "docs":
+            continue
+        if relative.as_posix() == "index.html":
+            expected = "https://tolk.ldudnik.ru/"
+        elif relative.as_posix().endswith("/index.html"):
+            expected = "https://tolk.ldudnik.ru/" + relative.as_posix()[: -len("index.html")]
+        else:
+            expected = "https://tolk.ldudnik.ru/" + relative.as_posix()
+        if not parser.canonical_href:
+            errors.append(f"{relative.as_posix()}: missing canonical link")
+        elif parser.canonical_href != expected:
+            errors.append(f"{relative.as_posix()}: canonical must be {expected}")
+
+
 def check_font_formats(errors: list[str]) -> None:
     font_dir = ROOT / "assets" / "fonts"
     if font_dir.is_dir():
@@ -362,6 +382,7 @@ def main() -> int:
     check_bookmark_icons(parsed_pages, errors)
     check_site_chrome(parsed_pages, errors)
     check_critical_preloads(parsed_pages, errors)
+    check_canonicals(parsed_pages, errors)
     check_font_formats(errors)
 
     if errors:

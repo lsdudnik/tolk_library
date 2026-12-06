@@ -26,6 +26,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 <meta name="theme-color" content="#F5F5F5">
 <meta name="description" content="Короткое описание: что делает материал и для кого.">
 <title>Название материала — ТОЛКовая методичка</title>
+<link rel="canonical" href="https://tolk.ldudnik.ru/путь/к/странице.html">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -41,6 +42,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 Правила:
 
 - `lang` у `<html>` соответствует языку содержания: `ru` для русского, `es` для испанского и т.д.
+- `canonical` указывает на абсолютный адрес этой же страницы на `https://tolk.ldudnik.ru/`. Для страниц-каталогов с `index.html` используйте адрес с косой чертой на конце.
 - Заголовок страницы всегда заканчивается на `— ТОЛКовая методичка`.
 - `apple-touch-icon` и PNG-иконка нужны, чтобы сайт сохранялся в Safari «Избранное» и на домашний экран с картинкой, а не только с текстом.
 - `site-chrome.js` и `metrika.js` подключаются ровно один раз.
