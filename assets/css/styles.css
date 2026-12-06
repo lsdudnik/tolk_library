@@ -308,9 +308,9 @@ h1 span { color: var(--orange); }
   min-height: 44px;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border: 1px solid var(--orange-light);
-  border-radius: 7px;
+  border-radius: 999px;
   background: #fff;
   color: var(--orange-ink);
   font: 700 var(--text-small)/1 var(--body);
