@@ -27,6 +27,21 @@ shelves/<subject-id>/<format-id>/<page>.html
 <meta name="description" content="Короткое описание: что делает материал и для кого.">
 <title>Название материала — ТОЛКовая методичка</title>
 <link rel="canonical" href="https://tolk.ldudnik.ru/путь/к/странице.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Название материала — ТОЛКовая методичка">
+<meta property="og:description" content="Короткое описание: что делает материал и для кого.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/путь/к/странице.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Название материала — ТОЛКовая методичка">
+<meta name="twitter:description" content="Короткое описание: что делает материал и для кого.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -43,6 +58,7 @@ shelves/<subject-id>/<format-id>/<page>.html
 
 - `lang` у `<html>` соответствует языку содержания: `ru` для русского, `es` для испанского и т.д.
 - `canonical` указывает на абсолютный адрес этой же страницы на `https://tolk.ldudnik.ru/`. Для страниц-каталогов с `index.html` используйте адрес с косой чертой на конце.
+- Для карточек в соцсетях обязательны `og:title`, `og:description`, `og:url` и `og:image`. В качестве картинки материала используется значок проекта `https://tolk.ldudnik.ru/assets/images/icon_tolk.png`.
 - Заголовок страницы всегда заканчивается на `— ТОЛКовая методичка`.
 - `apple-touch-icon` и PNG-иконка нужны, чтобы сайт сохранялся в Safari «Избранное» и на домашний экран с картинкой, а не только с текстом.
 - `site-chrome.js` и `metrika.js` подключаются ровно один раз.
