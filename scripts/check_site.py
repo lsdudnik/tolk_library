@@ -30,10 +30,13 @@ class PageParser(HTMLParser):
         self.has_catalog_preload = False
         self.font_preloads: set[str] = set()
         self.is_catalog_page = False
+        self.embed_workspaces = 0
         self.canonical_href = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if "data-embed-workspace" in values:
+            self.embed_workspaces += 1
         classes = (values.get("class") or "").split()
         if any(name.startswith("data-catalog-") for name in values):
             self.is_catalog_page = True
@@ -382,6 +385,8 @@ def main() -> int:
                 target, _ = resolve_target(ROOT / "index.html", item["url"])
                 if target is None or not target.is_file():
                     errors.append(f"data/catalog.json: {item_id} points to missing local page {item['url']}")
+                elif target in parsed_pages and parsed_pages[target].embed_workspaces != 1:
+                    errors.append(f"{item['url']}: expected exactly one data-embed-workspace")
                 shared_shelf = shared_formats.get(item.get("formatId"))
                 if shared_shelf and not item["url"].startswith(f"shelves/{shared_shelf}/"):
                     errors.append(f"data/catalog.json: {item_id} must live in shelves/{shared_shelf}/")

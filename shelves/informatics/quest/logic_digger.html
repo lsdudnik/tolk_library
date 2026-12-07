@@ -146,7 +146,7 @@
           <div><b>До 16 баллов</b><span>за таблицу можно получить часть баллов</span></div>
           <div><b>До 5 наград</b><span>4 байткоина и бонусный сундук</span></div>
         </div>
-        <div class="start-actions"><button class="btn" onclick="game.startNew()">Начать квест <span aria-hidden="true">→</span></button><button class="secondary-btn" id="continue-btn" style="display:none" onclick="game.continueSaved()">Продолжить</button></div>
+        <div class="start-actions" data-embed-workspace><button class="btn" onclick="game.startNew()">Начать квест <span aria-hidden="true">→</span></button><button class="secondary-btn" id="continue-btn" style="display:none" onclick="game.continueSaved()">Продолжить</button></div>
         <p id="save-status" aria-live="polite"></p>
       </div>
       <div id="game-ui" style="display:none">
@@ -269,6 +269,12 @@ class LogicDiggerGame {
     showGame() {
         this.elements.startScreen.style.display = 'none';
         this.elements.gameUI.style.display = 'flex';
+        const root = document.documentElement;
+        if (root.style.getPropertyValue('--embed-workspace-top')) {
+            root.classList.remove('site-embed-aligned');
+            root.style.removeProperty('--embed-workspace-top');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
     }
 
     checkSavedProgress() {

@@ -8,6 +8,11 @@
   --chrome-mono: 'Anonymous Pro', monospace;
 }
 
+html.site-embed-aligned {
+  min-height: calc(100vh + var(--embed-workspace-top, 0px));
+  min-height: calc(100dvh + var(--embed-workspace-top, 0px));
+}
+
 body.has-site-chrome {
   display: flex !important;
   min-height: 100vh !important;

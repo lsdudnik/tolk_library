@@ -165,7 +165,7 @@
             <div><b>Выбор и пары</b><span>ответьте или сопоставьте</span></div>
             <div><b>До 25 баллов</b><span>за пары начисляются части балла</span></div>
         </div>
-        <button class="btn" onclick="startGame()">Начать квест <span aria-hidden="true">→</span></button>
+        <button class="btn" onclick="startGame()" data-embed-workspace>Начать квест <span aria-hidden="true">→</span></button>
     </div>
 
     <div id="game-screen" class="screen">
@@ -243,6 +243,12 @@
     function startGame() {
         document.getElementById('start-screen').classList.remove('active');
         document.getElementById('game-screen').classList.add('active');
+        const root = document.documentElement;
+        if (root.style.getPropertyValue('--embed-workspace-top')) {
+            root.classList.remove('site-embed-aligned');
+            root.style.removeProperty('--embed-workspace-top');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
         showQuestion();
     }
 

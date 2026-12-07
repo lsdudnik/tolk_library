@@ -8,7 +8,25 @@
     ? location.pathname + 'index.html'
     : location.pathname;
   if (currentPath === rootIndexPath) return;
-  if (new URLSearchParams(location.search).get('embed') === '1') return;
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    const workspace = document.querySelector('[data-embed-workspace]');
+    if (workspace && !location.hash) {
+      // Wait for the material's deferred scripts to build its initial screen.
+      document.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => {
+          if (window.scrollY !== 0) return;
+          const top = Math.max(0, Math.ceil(workspace.getBoundingClientRect().top));
+          if (top === 0) return;
+          // Leave enough document height to align even a short workspace.
+          const root = document.documentElement;
+          root.style.setProperty('--embed-workspace-top', top + 'px');
+          root.classList.add('site-embed-aligned');
+          window.scrollTo({ top, behavior: 'instant' });
+        });
+      }, { once: true });
+    }
+    return;
+  }
   if (document.body.classList.contains('has-site-chrome')) return;
 
   const body = document.body;
