@@ -154,7 +154,10 @@ h1 span { color: var(--orange); }
 .book:focus-visible, .main-nav a:focus-visible, .scroll-cue:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 4px; }
 .book-top { font: 700 var(--book-meta-size) var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .88; }
 .book-lang { display: block; margin-top: 2px; opacity: .82; }
-.book-title { max-width: 100%; min-width: 0; overflow-wrap: anywhere; hyphens: auto; font: 500 var(--heading-item)/1.38 var(--heading); letter-spacing: -.025em; }
+.book-title { max-width: 100%; min-width: 0; overflow-wrap: break-word; word-break: normal; hyphens: manual; font: 500 var(--heading-item)/1.38 var(--heading); letter-spacing: -.025em; }
+@supports ((hyphenate-limit-chars: 8 4 3) or (-webkit-hyphenate-limit-chars: 8 4 3)) {
+  .book-title { hyphens: auto; -webkit-hyphenate-limit-chars: 8 4 3; hyphenate-limit-chars: 8 4 3; }
+}
 .book-title--long { font-size: var(--heading-item); }
 .book-bottom { display: flex; justify-content: space-between; align-items: center; font: 700 var(--book-meta-size) var(--mono); opacity: .88; }
 .book-bottom span { font-size: var(--heading-item); }
