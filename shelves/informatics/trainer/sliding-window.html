@@ -72,6 +72,10 @@ code{font:700 .95em var(--mono);background:#E6E2D3;padding:1px 7px;border-radius
 .tile small{display:block;font:700 12px var(--mono);letter-spacing:.04em;color:var(--mut);overflow-wrap:anywhere}.tile b{display:block;font:700 clamp(22px,3.6vw,40px)/1.15 var(--mono)}
 .tile.a{border-top-color:var(--prog)}.tile.a b{color:var(--prog)}.tile.b{border-top-color:var(--or)}.tile.b b{color:var(--or)}.tile.c{border-top-color:var(--bad)}.tile.c b{color:var(--bad)}.tile.d{border-top-color:var(--ok)}.tile.d b{color:var(--ok)}
 .tile b.pop{animation:pop .45s}
+#nv{display:inline-block;min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+#cmp{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cmp .tile b{white-space:nowrap}
+@media(max-width:680px){#cmp{grid-template-columns:minmax(0,1fr)}}
 .rc{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:10px}.rc label{font:700 14px var(--mono);color:var(--mut);display:flex;align-items:center;gap:8px}
 .rc input[type=range]{accent-color:var(--or);width:130px}.rc b{color:var(--ink)}
 .msg{margin:8px 0;font-weight:700;font-size:1.05em;min-height:1.6em}.ok{color:var(--ok)}.bad{color:var(--bad)}
@@ -163,7 +167,9 @@ const S=[
 {t:'Окно на ленте',h:'<p class="lead">Условие: в окне должно быть не больше k «плохих» букв (они красные). Нажимайте «Шаг» и следите за указателями. Меняйте k и пример.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',code:0})}},
 {t:'Шаг за вас',h:'<p class="lead">Теперь вы управляете окном. Выберите нужное действие: расширить или сжать. Тренажёр подскажет, если ошибётесь.</p><div id="m"></div>',i(d){Me($('#m',d))}},
 {t:'Почему быстро',h:'<p class="lead">Перебор всех подстрок проверяет примерно n²/2 вариантов. Окно делает не больше 2n шагов: каждый указатель проходит строку один раз. Подвигайте длину строки.</p><div class="rc"><label>длина строки n = <b id="nv">10</b><input type="range" id="np" min="1" max="6" value="1"></label></div><div class="dash" id="cmp"></div><div class="tip">Для файла в 10⁶ символов перебор — это сотни миллиардов операций, а окно — два миллиона.</div>',
- i(d){const f=()=>{const n=10**$('#np',d).value,A=n*(n+1)/2,B=2*n;$('#nv',d).textContent=n.toLocaleString('ru-RU');$('#cmp',d).innerHTML=`<div class="tile c"><small>перебор</small><b>${A.toLocaleString('ru-RU')}</b></div><div class="tile d"><small>окно (≤ 2n)</small><b>${B.toLocaleString('ru-RU')}</b></div><div class="tile b"><small>быстрее в</small><b>${Math.round(A/B).toLocaleString('ru-RU')}</b></div>`};$('#np',d).oninput=f;f()}},
+ i(d){const cmp=$('#cmp',d),fit=()=>{cmp.querySelectorAll('.tile b').forEach(b=>{b.style.fontSize='';const avail=b.clientWidth;if(!avail)return;let fs=parseFloat(getComputedStyle(b).fontSize);for(let i=0;i<4&&b.scrollWidth>avail;i++){fs*=avail/b.scrollWidth*.97;b.style.fontSize=fs+'px'}})};
+  const f=()=>{const n=10**$('#np',d).value,A=n*(n+1)/2,B=2*n;$('#nv',d).textContent=n.toLocaleString('ru-RU');cmp.innerHTML=`<div class="tile c"><small>перебор</small><b>${A.toLocaleString('ru-RU')}</b></div><div class="tile d"><small>окно (≤ 2n)</small><b>${B.toLocaleString('ru-RU')}</b></div><div class="tile b"><small>быстрее в</small><b>${Math.round(A/B).toLocaleString('ru-RU')}</b></div>`;fit()};
+  const ro=new ResizeObserver(fit);ro.observe(cmp);STOPS.push(()=>ro.disconnect());$('#np',d).oninput=f;f()}},
 {t:'Переменные',h:'<p class="lead">Переводим окно на язык Python. Выберите переменную: она подсветится в коде. Имена выбраны так, чтобы код читался как рассказ.</p><div class="chips" id="b"></div><div class="note" id="x"></div><pre class="codeb" id="c"></pre>',
  i(d){const V={left:'левая граница окна; начинаем с 0 и двигаем, когда окно нарушено',right:'правая граница; её даёт цикл for, она пробегает все индексы строки',forbidden_count:'сколько букв-нарушителей лежит в окне прямо сейчас',max_length:'рекорд: длина самого длинного корректного окна',max_allowed:'сколько нарушителей разрешено условием задачи (k)'};
   const show=k=>{$('#x',d).textContent=k+' — '+V[k];$('#c',d).innerHTML=CODE.map(([t])=>`<span class="${new RegExp('\\b'+k+'\\b').test(t)?'hl':''}">${t}</span>`).join('');[...$('#b',d).children].forEach(b=>b.classList.toggle('on',b.textContent==k))};
