@@ -22,6 +22,8 @@
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+
+
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
@@ -37,7 +39,11 @@ main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px
 main>div{min-width:0}
 .left h1{font:500 clamp(32px,5vw,48px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;hyphens:auto;overflow-wrap:break-word}
 .left .n{font:700 13px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.left p{color:var(--mut);margin:0;max-width:34ch;font-size:18px;line-height:1.55}
+.left p{color:var(--mut);margin:0 0 10px;max-width:40ch;font-size:17px}
+.left h2{font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin:0 0 6px}
+.left hr{border:0;border-top:3px solid var(--ink);margin:18px 0 14px;max-width:40ch}
+.left ol{margin:0;padding-left:22px;max-width:40ch;color:var(--mut);font-size:16px}
+.left li{margin:0 0 6px}
 .vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
@@ -56,7 +62,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .trainer-footer .nav:disabled{border-color:var(--soft);color:var(--soft);opacity:1}
 code,.mono{font-family:var(--mono)}
 .task{margin:18px 0 8px;font-weight:600}
-.task-sheet{max-width:74ch}
+.task-sheet{max-width:74ch;margin-inline:auto}
 .task-sheet p{margin:0 0 12px;color:var(--mut);font-size:16px;line-height:1.6}
 .task-sheet .lead{color:var(--ink)}
 .task-sheet h3{margin:20px 0 6px;font:700 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--net)}
@@ -66,7 +72,7 @@ code,.mono{font-family:var(--mono)}
 .fb.good{background:var(--bg);border-color:var(--ink)}
 .fb.badm{background:var(--hostl);border-color:var(--host)}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.opts button{max-width:100%;overflow-wrap:anywhere;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:14px/1.4 var(--mono)}
+.opts button{max-width:100%;overflow-wrap:anywhere;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:14px/1.4 var(--mono);color:var(--ink)}
 .opts button:hover{border-color:var(--ink)}
 .opts button.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .opts button.bad{background:var(--host);color:var(--card);border-color:var(--host)}
@@ -193,7 +199,8 @@ function mem(b,a,k){const sc=Math.max(k,b+a),w=x=>(x/sc*100)+'%';return `<div cl
 const rows=f=>`<table class="t"><tr><th>время</th><th>C</th><th>S, Кбайт</th></tr>${LOG.map(([t,c,s],i)=>`<tr class="${f(c,i)}"><td>${t}</td><td>${c}</td><td>${fmt(s)}</td></tr>`).join('')}</table>`;
 const S=[];
 
-S.push({intro:true,t:'Условие задачи',x:'Прочитайте условие целиком: далее разберём его по шагам — от формата журнала до готовой программы. Сначала познакомимся с данными и типовым примером, затем разберём память, подсчёт по клиентам и отбор копий по времени.',
+S.push({intro:true,t:'Условие задачи',x:'Разберём задачу по шагам — от формата журнала до готовой программы. Сначала познакомимся с данными и типовым примером, затем разберём память, подсчёт по клиентам и отбор копий по времени.',
+steps:['Прочитайте условие целиком.', 'Посмотрите, какие два числа нужно найти в типовом примере.', 'Нажмите «Дальше».'],
 r(v,ok){v.innerHTML=`<div class="task-sheet">
  <p class="lead">Сервер выполняет запросы на передачу данных, при этом сведения о каждом выполненном запросе (время регистрации, идентификатор клиента, объём переданных данных) сохраняются в журнале работы, а переданные данные – в специальном разделе памяти сервера, имеющем ограниченный объём. Каждый раз, когда остаётся недостаточно свободной памяти, сервер создаёт резервную копию всех накопленных там данных, после чего освобождает раздел и продолжает выполнение запросов. Напишите программу обработки журнала работы сервера и определите идентификатор клиентского устройства, с которого на сервер был передан наибольший общий объём данных, а также сумму объёмов (в Кбайт) двух наибольших резервных копий специального раздела, созданных не позднее 11:59:59.</p>
  <h3>Входные данные</h3>
@@ -214,14 +221,16 @@ r(v,ok){v.innerHTML=`<div class="task-sheet">
 </div>`;
  ok()}});
 
-S.push({t:'Что дано и что найти',x:'Журнал удобно представить как таблицу: каждая строка — один запрос, а три значения в ней — время, идентификатор клиента и объём данных. На этой сцене разберёмся, что означают столбцы и какие два числа нужно получить в ответе.',
+S.push({t:'Что дано и что найти',x:'Журнал удобно представить как таблицу. Каждая строка — один запрос с тремя значениями: время, идентификатор клиента и объём данных.',
+steps:['Посмотрите на первую строку журнала и определите, что означают числа 101 и 20 000.', 'Ответьте на вопросы под таблицей и определите, какие числа нужны для ответа.'],
 r(v,ok){const f=cnt(3,ok);
  v.innerHTML=`<div class="mono">N = 8 строк · K = ${fmt(K)} Кбайт (вместимость памяти)</div><div style="margin-top:10px">${rows((c,i)=>i===0?'cur':'')}</div>`;
  quiz(v,'Что означает число 101 в первой строке?',['время запроса','идентификатор клиента (C)','объём данных (S)','вместимость памяти (K)'],1,'101 — это C: номер клиентского устройства, приславшего запрос.','Время записано с двоеточиями, а объём — число в Кбайт в конце строки.',f);
  quiz(v,'Что означает 20 000 в той же строке?',['время запроса','идентификатор клиента','объём данных запроса в Кбайт (S)'],2,'20 000 — это S: сколько Кбайт данных передал этот запрос.','Идентификатор уже найден. Что осталось в строке?',f);
  quiz(v,'Сколько чисел нужно записать в ответ?',['одно','два: клиент и сумма двух копий','восемь — по числу строк'],1,'Два числа: (1) клиент с наибольшим суммарным объёмом, (2) сумма двух наибольших резервных копий до 11:59:59.','Перечитайте раздел «Выходные данные»: сначала идентификатор, затем сумма.',f)}});
 
-S.push({t:'Память как стакан',x:'Данные запросов накапливаются в разделе памяти ограниченного объёма K. Подвигайте ползунки: если сумма уже занятой памяти и нового запроса превышает K, сервер сначала сохраняет резервную копию, очищает раздел и только затем записывает запрос. Обратите внимание: равенство K ещё допустимо — копия в этом случае не нужна.',
+S.push({t:'Память как стакан',x:'Данные запросов накапливаются в разделе памяти объёмом K. Если занятая память вместе с новым запросом превышает K, сервер сохраняет копию, очищает раздел и записывает запрос. При равенстве K копия не нужна.',
+steps:['Подвигайте оба ползунка и сравните, что происходит при разных объёмах.', 'Ответьте на вопросы о границе K и содержимом копии.'],
 r(v,ok){const f=cnt(2,ok);
  v.innerHTML=`<div class="row"><small>в памяти</small><input type="range" id="sb" min="0" max="140000" step="1000" value="130000" style="flex:1"></div><div class="row"><small>запрос S</small><input type="range" id="ss" min="1000" max="139000" step="1000" value="90000" style="flex:1"></div><div id="mm"></div><div class="fb" id="vd" style="margin-top:14px;font-size:16px"></div>`;
  const up=()=>{const b=+$('#sb',v).value,s=+$('#ss',v).value,n=b+s>K;$('#mm',v).innerHTML=mem(b,s,K);const vd=$('#vd',v);vd.className='fb '+(n?'badm':'good');
@@ -230,7 +239,8 @@ r(v,ok){const f=cnt(2,ok);
  quiz(v,'В памяти 100 000, K = 140 000, приходит запрос 40 000. Что будет?',['создаётся копия','запрос помещается — ровно до краёв'],1,'100 000 + 40 000 = 140 000, это не больше K. Места хватает, копия не нужна.','Копия нужна, только если сумма БОЛЬШЕ K. Здесь она равна K.',f);
  quiz(v,'Что попадает в копию, когда запрос не поместился?',['только то, что было в памяти ДО этого запроса','всё, включая новый запрос'],0,'Копия — это содержимое памяти до нового запроса. Новый запрос записывается уже после очистки.','Вспомните пример: в 05:05:05 копия на 130 000, а не на 220 000.',f)}});
 
-S.push({t:'Прокручиваем журнал',x:'Разберём весь типовой пример по шагам. Для каждого запроса сначала решите, поместится ли он в память или потребуется резервная копия, затем сверьтесь с таблицами копий и итогов. Так станет видно, в какой момент память очищается и как меняются суммы по клиентам.',
+S.push({t:'Прокручиваем журнал',x:'На типовом примере проследим, в какой момент память очищается и как меняются суммы по клиентам.',
+steps:['Для каждого запроса выберите «Поместится» или «Нужна копия».', 'Сверьтесь с таблицами копий и итогов, затем нажмите «Следующий запрос».', 'После последнего запроса ответьте на вопрос об остатке в памяти.'],
 r(v,ok){const st={i:0,buf:0,nb:0,cp:[],tot:{},w:0};
  v.innerHTML='<div id="cur" class="mono"></div><div id="mm"></div><div class="opts" id="bt"></div><div class="fb" id="f3"></div><div class="two"><div><b>Резервные копии</b><table class="t" id="tc"></table></div><div><b>Итоги клиентов</b><table class="t" id="tt"></table></div></div><div id="qz"></div>';
  const draw=()=>{const tc=st.cp.length?st.cp.map(c=>`<tr><td>${c.t}</td><td>${fmt(c.v)}</td></tr>`).join(''):'<tr><td colspan="2">пока нет</td></tr>';
@@ -248,7 +258,8 @@ r(v,ok){const st={i:0,buf:0,nb:0,cp:[],tot:{},w:0};
   setfb(f,1,`${fmt(st.buf)} + ${fmt(s)} = ${fmt(st.buf+s)} ${n?'&gt;':'≤'} ${fmt(K)}. `+(n?`Не помещается: копия на ${fmt(st.buf)}, память очищена, затем записан запрос.`:'Помещается: просто добавляем к памяти.'));
   if(n){st.cp.push({t,v:st.buf});st.nb=s}else st.nb=st.buf+s;st.tot[c]=(st.tot[c]||0)+s;st.w=1;draw()}}});
 
-S.push({t:'Сумма по клиентам',x:'Второй вопрос задачи — про клиентов. Выбирайте номера клиентов и смотрите, какие строки журнала к ним относятся: так удобнее проверить, что итоговая сумма складывается из всех запросов одного клиента. Сравните итоги четырёх клиентов и найдите наибольший.',
+S.push({t:'Сумма по клиентам',x:'Итог клиента складывается из объёмов всех его запросов в журнале.',
+steps:['Нажмите номера клиентов и проследите, какие строки входят в каждую сумму.', 'Сравните итоги четырёх клиентов и выберите клиента с наибольшим объёмом.'],
 r(v,ok){const seen=new Set();
  v.innerHTML=`<div class="chips" id="ch">${[101,202,303,404].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><div id="tb">${rows(()=> '')}</div><div class="mono" id="ex" style="margin:10px 0;min-height:24px">Выберите клиента.</div><div id="bars"></div><div class="fb" style="min-height:0"></div>`;
  const tt=sim().tot;
@@ -260,7 +271,8 @@ r(v,ok){const seen=new Set();
  v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Зависимость: для каждого клиента нужен свой «счётчик». Приходит запрос от C с объёмом S — прибавляем S к счётчику клиента C.</p>');
  quiz(v,'Какой клиент передал больше всех данных?',['101','202','303','404'],2,'У 303: 62 000 + 120 000 = 182 000 — больше, чем у остальных.','Сначала посчитайте итоги всех четырёх клиентов (нажмите на каждый номер) и сравните.',ok)}});
 
-S.push({t:'Время «не позднее»',x:'Для ответа нужны только резервные копии, созданные не позднее 11:59:59. Двигайте крайнее время: подходящие копии подсвечиваются, а под шкалой сразу видно, какие объёмы можно сложить. Найдите две наибольшие подходящие копии и их сумму.',
+S.push({t:'Время «не позднее»',x:'Для ответа подходят резервные копии, созданные до 11:59:59 включительно.',
+steps:['Подвигайте ползунок и посмотрите, какие копии подсвечиваются.', 'Установите 11:59:59, найдите две наибольшие подходящие копии и введите сумму их объёмов.'],
 r(v,ok){const cp=sim().cp,sec=t=>t.split(':').reduce((a,x)=>a*60+ +x,0),T=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
  v.innerHTML='<div class="mono">Крайнее время: <span class="big" id="dl"></span></div><div class="tl" id="tl"></div><input type="range" id="sd" min="0" max="86399" value="43199"><div class="mono" id="ls" style="margin-top:12px"></div>';
  const up=()=>{const d=+$('#sd',v).value,p=x=>x/86400*100+'%';$('#dl',v).textContent=T(d);
@@ -271,7 +283,8 @@ r(v,ok){const cp=sim().cp,sec=t=>t.split(':').reduce((a,x)=>a*60+ +x,0),T=s=>[s/
  v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Время вида ЧЧ:ММ:СС с нулями можно сравнивать как строки: «05:05:05» ≤ «11:59:59».</p>');
  ask(v,'Чему равна сумма двух наибольших копий не позднее 11:59:59?','220000','Подходят копии 05:05:05 (130 000) и 07:07:07 (90 000). 130 000 + 90 000 = 220 000. Копии вечером уже не считаются.','Поставьте ползунок на 11:59:59 и сложите две наибольшие из подходящих копий.',ok,'число')}});
 
-S.push({t:'Собираем алгоритм',x:'Соберите алгоритм: выбирайте шаги в том порядке, в котором их выполняет программа. Если шаг выбран не вовремя, подсказка объяснит, какая зависимость нарушена. Обратите внимание, что проверка памяти должна стоять до записи нового запроса.',
+S.push({t:'Собираем алгоритм',x:'Порядок шагов важен. Например, свободное место проверяют до записи нового запроса.',
+steps:['Выбирайте шаги в том порядке, в котором их выполняет программа.', 'Если шаг выбран не вовремя, прочитайте подсказку и выберите следующий подходящий шаг.'],
 r(v,ok){const ST=['Прочитать n и k','used = 0 · sums = [0] * 1000000 · copies = []','Для каждой строки: прочитать time, client, size','Если used + size > k: copies.append((time, used)); used = 0','used += size','sums[client] += size','Найти client с максимальным sums[client]','Из copies не позднее 11:59:59 взять две наибольшие и сложить'];
  const HT=['Сначала нужно узнать, сколько строк и какая вместимость.','Перед обработкой нужны начальные значения: память пуста, итоги нулевые.','Здесь начинается цикл: сперва нужно прочитать строку журнала.','Проверку делают ДО записи запроса: если он не помещается, сначала нужна копия.','Запрос записывают в память после проверки.','Итог клиента обновляется при обработке строки, внутри цикла.','Итоги подводят только после обработки всего журнала.','Копии нужны полностью готовыми — это делается после цикла.'];
  const G=[[0,1],[2],[3],[4,5],[6,7]],ord=[5,2,7,0,6,3,1,4];let gi=0,left=new Set(G[0]);const placed=[];
@@ -282,7 +295,8 @@ r(v,ok){const ST=['Прочитать n и k','used = 0 · sums = [0] * 1000000 
   left.delete(i);placed.push(i);draw();fb.className='fb';fb.textContent='';
   if(!left.size){gi++;if(G[gi])left=new Set(G[gi]);else{setfb(fb,1,'Главное в алгоритме: сначала проверка «поместится ли», и только потом запись запроса в память. Шаги внутри цикла сдвинуты вправо.');ok()}}}}});
 
-S.push({t:'Части кода',x:'Теперь превратим каждый шаг в строку Python. В программе четыре пропуска: условие создания копии, содержимое копии, счётчик клиента и отбор копий по времени. Выберите верные варианты — после этого код запустится на типовом примере и покажет ответ.',
+S.push({t:'Части кода',x:'Переведём алгоритм на Python. В программе четыре пропуска: условие создания копии, содержимое копии, счётчик клиента и отбор копий по времени.',
+steps:['Выберите подходящий вариант для каждого пропуска.', 'Сверьте результат запуска с ответом в типовом примере.'],
 r(v,ok){const H=['used + size > k','used','client',"copy_time <= '11:59:59'"],f=cnt(4,()=>{const R=sim(),b=+Object.keys(R.tot).sort((x,y)=>R.tot[y]-R.tot[x])[0],big=R.cp.filter(c=>c.t<='11:59:59').map(c=>c.v).sort((x,y)=>y-x);
   v.insertAdjacentHTML('beforeend',`<div class="q"><b>Запуск на типовом примере</b><pre class="py">>>> ${b} ${big[0]+big[1]}</pre><div class="fb good">Совпало с ответом из условия: <b>303&nbsp;&nbsp;&nbsp;220&nbsp;000</b>.</div></div>`);ok()});
  const h=i=>`<span class="hole" id="h${i}">  ???  </span>`;
@@ -296,7 +310,9 @@ r(v,ok){const H=['used + size > k','used','client',"copy_time <= '11:59:59'"],f=
 let cur=0;const dn=Array(S.length).fill(0);
 const sceneTotal=S.filter(s=>!s.intro).length;
 function go(i){cur=i;const s=S[i];const sceneNo=S.slice(0,i+1).filter(s=>!s.intro).length;
- $('#left').innerHTML=`<div class="n">${s.intro?'Демоверсия 2027':`Сцена ${sceneNo} из ${sceneTotal}`}</div><h1>${s.t}</h1><p>${s.x}</p>`;
+ $('#left').innerHTML=`<div class="n">${s.intro?'Задание 26 · Демоверсия 2027':`Сцена ${sceneNo} из ${sceneTotal}`}</div>
+  <h1>${s.t}</h1><h2>Объяснение</h2><p>${s.x}</p>
+  <hr><h2>Что сделать</h2><ol>${s.steps.map(step=>`<li>${step}</li>`).join('')}</ol>`;
  const v=$('#vis');const nv=v.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');v.replaceWith(nv);
  s.r(nv,()=>{dn[i]=1;upd()});upd()}
 function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
