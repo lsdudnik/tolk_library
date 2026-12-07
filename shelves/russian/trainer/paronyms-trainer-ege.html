@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Тренажёр по паронимам для задания 5 ЕГЭ по русскому языку: выбирайте нужное слово или вписывайте пароним, как в экзамене.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <title>Паронимы. ЕГЭ — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/russian/trainer/paronyms-trainer-ege.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Паронимы. ЕГЭ — ТОЛКовая методичка">
+  <meta property="og:description" content="Тренажёр по паронимам для задания 5 ЕГЭ по русскому языку: выбирайте нужное слово или вписывайте пароним, как в экзамене.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/russian/trainer/paronyms-trainer-ege.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2250">
+  <meta property="og:image:height" content="2250">
+  <meta property="og:image:alt" content="ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Паронимы. ЕГЭ — ТОЛКовая методичка">
+  <meta name="twitter:description" content="Тренажёр по паронимам для задания 5 ЕГЭ по русскому языку: выбирайте нужное слово или вписывайте пароним, как в экзамене.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #eceeed;
+      --surface: #f5f5f5;
+      --card: #fafafa;
+      --line: #c3c6c8;
+      --ink: #2c2f34;
+      --ink2: #52565e;
+      --btn: #e1e3e4;
+      --btnh: #d4d7d8;
+      --ok: #dbe6dc;
+      --okb: #6d8a70;
+      --bad: #ecdcdb;
+      --badb: #a07471;
+      --hint: #ece6d2;
+      --hintb: #a39560;
+      --h: 'Unbounded', 'Trebuchet MS', system-ui, sans-serif;
+      --t: 'Zen Maru Gothic', 'Segoe UI', system-ui, sans-serif;
+      --m: 'Anonymous Pro', 'Courier New', monospace;
+      --pad: clamp(10px, 3.5vw, 16px);
+      --r: clamp(8px, 2.5vw, 14px);
+      --bw: clamp(1px, .4vw, 2px);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: clamp(15px, 3.8vw, 18px)/1.45 var(--t);
+      min-height: 100vh
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(10px, 3vw, 20px) clamp(8px, 3vw, 16px) 40px
+    }
+
+    h1 {
+      font: 600 clamp(15px, 4.6vw, 24px)/1.25 var(--h);
+      margin: 0 0 2px
+    }
+
+    h2 {
+      font: 600 clamp(14px, 4vw, 18px)/1.3 var(--h);
+      margin: 0 0 8px
+    }
+
+    .sub {
+      color: var(--ink2);
+      margin: 0 0 clamp(8px, 2.5vw, 16px);
+      font-size: clamp(13px, 3.5vw, 16px)
+    }
+
+    .panel {
+      background: var(--surface);
+      border: var(--bw) solid var(--line);
+      border-radius: var(--r);
+      padding: var(--pad);
+      margin-bottom: clamp(8px, 2.5vw, 14px)
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(6px, 2vw, 8px);
+      align-items: center
+    }
+
+    main button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--btn);
+      border: var(--bw) solid var(--line);
+      border-radius: clamp(7px, 2vw, 10px);
+      padding: clamp(6px, 2vw, 8px) clamp(10px, 3vw, 14px);
+      cursor: pointer;
+      transition: background .15s;
+      min-height: 44px;
+      touch-action: manipulation
+    }
+
+    main button:hover:not(:disabled) {
+      background: var(--btnh)
+    }
+
+    main button.opt[aria-pressed="true"]:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--surface)
+    }
+
+    main button:disabled {
+      cursor: default
+    }
+
+    main button:focus-visible,
+    main summary:focus-visible,
+    main input:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px
+    }
+
+    .grp {
+      display: grid;
+      gap: clamp(4px, 1.5vw, 8px);
+      margin-bottom: 10px
+    }
+
+    #modes {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr))
+    }
+
+    #poss {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    #sizes {
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+    }
+
+    .opt {
+      min-width: 0;
+      text-align: center;
+      line-height: 1.25;
+      padding: clamp(6px, 2vw, 8px) clamp(6px, 2vw, 10px);
+      white-space: nowrap
+    }
+
+    .size {
+      font-family: var(--m);
+      font-size: clamp(17px, 5vw, 22px);
+      padding: 6px 0
+    }
+
+    .opt[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink)
+    }
+
+    .opt[aria-pressed="true"]::before {
+      content: "✓ "
+    }
+
+    .opt small {
+      display: block;
+      opacity: .8;
+      font-size: .8em;
+      white-space: normal
+    }
+
+    .lbl {
+      margin: 6px 0 6px;
+      font: 600 clamp(13px, 3.6vw, 16px) var(--h)
+    }
+
+    .prim {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink)
+    }
+
+    main .prim:hover:not(:disabled) {
+      background: #43474e
+    }
+
+    .big {
+      width: 100%;
+      font-size: clamp(16px, 4.5vw, 20px);
+      padding: 12px 20px;
+      margin-top: 4px
+    }
+
+    .prog {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--m);
+      font-size: clamp(16px, 4.5vw, 20px);
+      color: var(--ink2)
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--btn);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 4px 0 clamp(8px, 3vw, 16px)
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--ink2);
+      transition: width .3s
+    }
+
+    .ctx {
+      color: var(--ink2);
+      text-align: center;
+      min-height: 2.9em;
+      font-style: italic;
+      font-size: clamp(13px, 3.6vw, 16px)
+    }
+
+    .sent {
+      margin: clamp(10px, 3vw, 16px) 0;
+      font: 500 clamp(17px, 4.8vw, 24px)/1.5 var(--t);
+      min-height: 4.5em;
+      overflow-wrap: anywhere
+    }
+
+    .mark {
+      font: 600 .9em var(--h);
+      letter-spacing: .02em;
+      text-decoration: underline;
+      text-decoration-thickness: .1em;
+      text-underline-offset: .2em;
+      background: var(--hint);
+      border-radius: .2em;
+      padding: .05em .25em
+    }
+
+    .gap {
+      display: inline-block;
+      min-width: 3.2em;
+      border-bottom: .12em solid var(--ink);
+      text-align: center
+    }
+
+    .fix {
+      font: 600 .9em var(--h);
+      background: var(--ok);
+      border-radius: .2em;
+      padding: .05em .25em
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+      min-height: 70px
+    }
+
+    main .opts button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35em;
+      font: 500 clamp(15px, 4.2vw, 20px) var(--h);
+      min-height: 56px;
+      background: var(--card);
+      overflow-wrap: anywhere;
+      min-width: 0
+    }
+
+    .opts .marker {
+      flex: 0 0 1.2em;
+      text-align: center
+    }
+
+    .opts .word {
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    main .opts button.right {
+      background: var(--ok);
+      border-color: var(--okb)
+    }
+
+    main .opts button.wrong {
+      background: var(--bad);
+      border-color: var(--badb)
+    }
+
+    main .opts button.wrong .word {
+      text-decoration: line-through
+    }
+
+    .ans {
+      flex: 1 1 200px;
+      min-width: 0;
+      font: 500 22px var(--t);
+      color: var(--ink);
+      background: var(--card);
+      border: var(--bw) solid var(--line);
+      border-radius: clamp(7px, 2vw, 10px);
+      padding: 8px 12px;
+      min-height: 48px
+    }
+
+    .ans:disabled {
+      background: var(--btn)
+    }
+
+    .box {
+      border: var(--bw) solid;
+      border-radius: clamp(7px, 2vw, 10px);
+      padding: 8px clamp(10px, 3vw, 14px);
+      margin: 8px 0;
+      font-size: clamp(14px, 3.8vw, 17px)
+    }
+
+    .box p {
+      margin: 4px 0
+    }
+
+    .hint {
+      background: var(--hint);
+      border-color: var(--hintb)
+    }
+
+    .res.ok {
+      background: var(--ok);
+      border-color: var(--okb)
+    }
+
+    .res.bad {
+      background: var(--bad);
+      border-color: var(--badb)
+    }
+
+    .stat {
+      font: 600 clamp(14px, 4vw, 17px) var(--h)
+    }
+
+    .feedback {
+      display: flex;
+      flex-direction: column
+    }
+
+    .feedback-empty {
+      max-width: 34ch;
+      margin: auto;
+      text-align: center;
+      color: var(--ink2)
+    }
+
+    .score {
+      font: 600 clamp(28px, 9vw, 52px) var(--h);
+      text-align: center;
+      margin: 4px 0 0
+    }
+
+    .pct {
+      text-align: center;
+      font-family: var(--m);
+      font-size: clamp(18px, 5vw, 24px);
+      color: var(--ink2);
+      margin: 0
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none
+    }
+
+    li.err,
+    li.pr {
+      background: var(--card);
+      border: var(--bw) solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      overflow-wrap: anywhere
+    }
+
+    li.err b,
+    li.pr b {
+      font-family: var(--h);
+      font-weight: 600;
+      font-size: clamp(14px, 4vw, 17px)
+    }
+
+    .small {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: var(--ink2)
+    }
+
+    .notes ul {
+      list-style: disc;
+      padding-left: 20px
+    }
+
+    .notes li {
+      margin: 5px 0;
+      font-size: clamp(13px, 3.5vw, 15px)
+    }
+
+    summary {
+      cursor: pointer;
+      font: 600 clamp(13px, 3.6vw, 16px) var(--h);
+      padding: 2px 0
+    }
+
+    .find {
+      width: 100%;
+      margin: 8px 0;
+      font-size: 16px
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px
+    }
+
+    .stack button {
+      flex: 1 1 140px
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media (max-width:359px) {
+      #poss {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      .ctx {
+        min-height: 4.35em
+      }
+    }
+
+    @media (max-width:499px) {
+      .opts {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 120px
+      }
+    }
+
+    @media (min-width:600px) {
+      .big {
+        width: auto;
+        min-width: 220px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Паронимы. ЕГЭ</h1>
+    <p class="sub">Задание 5 · лексические нормы · подбор паронима</p>
+
+    <!-- Сцена 0: старт -->
+    <section id="scene0">
+      <div class="panel">
+        <h2>Как потренируемся?</h2>
+        <div class="grp" id="modes" role="group" aria-label="Режим"></div>
+        <p class="lbl">Какие слова?</p>
+        <div class="grp" id="poss" role="group" aria-label="Часть речи"></div>
+        <p class="lbl">Сколько заданий?</p>
+        <div class="grp" id="sizes" role="group" aria-label="Размер сессии"></div>
+        <p class="small" id="avail"></p>
+        <button id="start" class="prim big" type="button">Начать</button>
+      </div>
+      <div class="panel notes">
+        <details id="notes">
+          <summary>О задании 5</summary>
+          <ul>
+            <li>Пароним — слово, близкое по звучанию к другому, но с другим значением: «адресат» и «адресант», «одеть» и «надеть». Их легко перепутать.</li>
+            <li>В задании 5 ЕГЭ выделенное слово употреблено неверно. Нужно подобрать к нему пароним, который подходит по смыслу, и записать его.</li>
+            <li>В режиме «Как на ЕГЭ» впишите слово в той же форме, что и выделенное: падеж, число, род и время менять не нужно. Буквы е и ё при проверке не различаются.</li>
+            <li>В режиме «Выбрать из двух» достаточно решить, какое слово подходит по смыслу.</li>
+            <li>Словарь составлен по официальному списку паронимов ФИПИ. Значения слов даны кратко — для самопроверки и подсказок.</li>
+            <li>Предложения составлены для тренировки на типичных парах паронимов и не взяты из КИМ.</li>
+          </ul>
+        </details>
+      </div>
+      <div class="panel">
+        <details id="pairsBox">
+          <summary>Словарь паронимов</summary>
+          <label class="small" for="find">Найдите слово</label>
+          <input id="find" class="ans find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ru">
+          <ul id="pairs"></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Сцена 1: тренировка -->
+    <section id="scene1" hidden>
+      <div class="panel">
+        <div class="row">
+          <button id="toStart" type="button">← К настройкам</button>
+          <button id="restart" type="button">↻ Заново</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
+        <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
+            id="bar"></i></div>
+        <div class="ctx" id="task"></div>
+        <div class="sent" id="sent"></div>
+        <div class="opts" id="opts" hidden></div>
+        <div class="row" id="typing" hidden>
+          <label class="small" for="ans" style="flex-basis:100%">Ваше слово</label>
+          <input id="ans" class="ans" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru">
+          <button id="check" class="prim" type="button">Проверить</button>
+          <button id="skip" type="button">Не знаю</button>
+        </div>
+        <div class="row" id="hintRow" style="justify-content:center;margin-top:8px;min-height:46px">
+          <button id="hintBtn" type="button">💡 Подсказка</button>
+          <button id="next" class="prim" type="button" hidden>Дальше →</button>
+        </div>
+        <div class="feedback" id="feedback">
+          <p class="feedback-empty small" id="fbEmpty">Подсказка объяснит разницу в значениях, а после ответа здесь появится разбор.</p>
+          <div class="box hint" id="hint" hidden></div>
+          <div class="box res" id="res" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена 2: итоги -->
+    <section id="scene2" hidden>
+      <div class="panel">
+        <h2 style="text-align:center">Результат</h2>
+        <p class="score" id="fin"></p>
+        <p class="pct" id="pct"></p>
+        <div id="errs"></div>
+        <div class="stack">
+          <button id="again" class="prim" type="button">Новая сессия</button>
+          <button id="redo" type="button" hidden>Повторить ошибки</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between">
+          <strong>История сессий</strong>
+          <button id="clr" type="button">Очистить</button>
+        </div>
+        <ul id="hist" class="small"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Внешний файл со словарём паронимов -->
+  <script src="/shelves/russian/trainer/paronyms-dict.js?v=2"></script>
+
+  <script>
+    /* База заданий загружается из paronyms-dict.js (window.PARONYMS_RAW).
+       p — часть речи (n, a, v); s — предложение с неверным словом в {фигурных скобках};
+       r — верное слово в той же форме; lw, lr — неверное и верное слово в начальной форме;
+       dw, dr — их значения. */
+    const RAW_DATA = Array.isArray(window.PARONYMS_RAW) ? window.PARONYMS_RAW : [];
+    const GROUPS = Array.isArray(window.PARONYMS_GROUPS) ? window.PARONYMS_GROUPS : [];
+
+    const DICT = RAW_DATA.map(o => {
+      const m = o.s.match(/^(.*)\{(.+)\}(.*)$/);
+      if (!m) return null;
+      return Object.assign({}, o, { pre: m[1], w: m[2], post: m[3] });
+    }).filter(Boolean);
+
+    const PLAB = { all: "Все", n: "Существительные", a: "Прилагательные", v: "Глаголы" };
+    const MODES = [
+      { id: "type", name: "Как на ЕГЭ", note: "впишите слово" },
+      { id: "choose", name: "Выбрать из двух", note: "полегче" }
+    ];
+    const SIZES = [10, 20, 30, 0];
+    const KEY = "tolk-paronyms-history-v1";
+    let mode = "type", posF = "all", size = 10, queue = [], pos = 0, score = 0, errors = [], answered = false, hintLvl = 0;
+
+    const $ = id => document.getElementById(id);
+    const store = {
+      get() { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch (e) { return [] } },
+      set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
+    };
+    const shuffle = a => {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.random() * (i + 1) | 0;
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const scene = n => [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+    const pool = () => posF === "all" ? DICT : DICT.filter(d => d.p === posF);
+    const qLen = () => size === 0 ? pool().length : Math.min(size, pool().length);
+    const norm = t => t.toLowerCase().replace(/ё/g, "е").replace(/[^а-я-]/g, "");
+    const plural = (n, one, few, many) => {
+      const a = Math.abs(n) % 100, b = a % 10;
+      if (a > 10 && a < 20) return many;
+      if (b === 1) return one;
+      if (b >= 2 && b <= 4) return few;
+      return many;
+    };
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+
+    function mkBtn(parent, cls, html, onClick) {
+      const b = el("button", cls);
+      b.type = "button";
+      if (html.t) b.append(html.t);
+      if (html.n) {
+        const s = el("small", "", html.n);
+        b.append(s);
+      }
+      b.addEventListener("click", onClick);
+      parent.appendChild(b);
+      return b;
+    }
+
+    function buildSettings() {
+      MODES.forEach(m => {
+        const b = mkBtn($("modes"), "opt mode", { t: m.name, n: m.note }, () => { mode = m.id; mark(); });
+        b.dataset.v = m.id;
+      });
+      Object.keys(PLAB).forEach(k => {
+        const cnt = k === "all" ? DICT.length : DICT.filter(d => d.p === k).length;
+        const b = mkBtn($("poss"), "opt posb", { t: PLAB[k], n: cnt + " " + plural(cnt, "задание", "задания", "заданий") }, () => { posF = k; mark(); });
+        b.dataset.v = k;
+      });
+      SIZES.forEach(n => {
+        const b = mkBtn($("sizes"), "opt size", { t: n === 0 ? "Все" : String(n) }, () => { size = n; mark(); });
+        b.dataset.n = n;
+        b.setAttribute("aria-label", n === 0 ? "Все задания" : n + " заданий");
+      });
+      mark();
+    }
+
+    function mark() {
+      document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === mode)));
+      document.querySelectorAll(".posb").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === posF)));
+      document.querySelectorAll(".size").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.n === size)));
+
+      if (!DICT.length) {
+        $("avail").textContent = "Ошибка загрузки словаря (paronyms-dict.js не найден или пуст).";
+        $("start").disabled = true;
+        return;
+      }
+
+      const total = pool().length;
+      const len = qLen();
+      $("avail").textContent = "В сессии: " + len + " из " + total + " " + plural(total, "задания", "заданий", "заданий") + ".";
+      $("start").disabled = len === 0;
+    }
+
+    function sentence(q, kind, word) {
+      const f = document.createDocumentFragment();
+      f.append(q.pre);
+      if (kind === "mark") {
+        f.append(el("span", "mark", q.w.toUpperCase()));
+      } else if (kind === "gap") {
+        const g = el("span", "gap", "");
+        g.setAttribute("aria-label", "пропуск");
+        f.append(g);
+      } else {
+        f.append(el("span", "fix", word));
+      }
+      f.append(q.post);
+      return f;
+    }
+
+    function begin(list) {
+      const base = list || shuffle(pool());
+      if (!base.length) return;
+      queue = base.slice(0, list ? list.length : qLen());
+      pos = 0;
+      score = 0;
+      errors = [];
+      scene(1);
+      show();
+      fitFeedback();
+    }
+
+    function defText(s) { return s.replace(/[.!?]+$/, "").replace(/^./, c => c.toLowerCase()); }
+
+    function hintText(q, lvl) {
+      if (lvl >= 2) {
+        const formHint = mode === "type" ? " Впишите его в той же форме." : "";
+        return "«" + q.lw + "» — " + defText(q.dw) + ". Нужно: " + defText(q.dr) + "." + formHint;
+      }
+      return "«" + q.lw + "» — " + defText(q.dw) + ". Здесь не подходит.";
+    }
+
+    function fitFeedback() {
+      const fb = $("feedback");
+      const w = fb.clientWidth;
+      if (!w || !queue.length) return;
+      const mirror = el("div", "feedback");
+      mirror.setAttribute("aria-hidden", "true");
+      mirror.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;min-height:0;width:" + w + "px";
+      queue.forEach(q => {
+        [1, 2].forEach(lvl => {
+          const h = el("div", "box hint");
+          h.append(el("p", "", hintText(q, lvl)));
+          mirror.append(h);
+        });
+        const r = el("div", "box res bad");
+        r.append(
+          el("div", "stat", "Правильный ответ:"),
+          defLine(q.lr, q.dr),
+          defLine(q.lw, q.dw)
+        );
+        mirror.append(r);
+      });
+      document.body.append(mirror);
+      let need = 0;
+      [...mirror.children].forEach(c => {
+        const r = c.getBoundingClientRect();
+        const cs = getComputedStyle(c);
+        need = Math.max(need, r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+      });
+      mirror.remove();
+      fb.style.minHeight = Math.ceil(need) + "px";
+    }
+
+    function show() {
+      const q = queue[pos];
+      answered = false;
+      hintLvl = 0;
+      $("cnt").textContent = (pos + 1) + " / " + queue.length;
+      $("sc").textContent = "верно: " + score;
+      const pr = Math.round(pos / queue.length * 100);
+      $("bar").style.width = pr + "%";
+      $("barw").setAttribute("aria-valuenow", pr);
+
+      const sent = $("sent");
+      sent.replaceChildren();
+      const opts = $("opts");
+      opts.replaceChildren();
+
+      if (mode === "type") {
+        $("task").textContent = "Выделенное слово употреблено неверно. Впишите пароним, который подходит по смыслу.";
+        sent.append(sentence(q, "mark"));
+        opts.hidden = true;
+        $("typing").hidden = false;
+        const a = $("ans");
+        a.value = "";
+        a.disabled = false;
+        $("check").disabled = false;
+        $("skip").disabled = false;
+      } else {
+        $("task").textContent = "Выберите слово, которое подходит по смыслу.";
+        sent.append(sentence(q, "gap"));
+        $("typing").hidden = true;
+        opts.hidden = false;
+        shuffle([q.w, q.r]).forEach(wd => {
+          const b = el("button", "");
+          b.type = "button";
+          b.dataset.w = wd;
+          const mk = el("span", "marker");
+          mk.setAttribute("aria-hidden", "true");
+          b.append(mk, el("span", "word", wd));
+          b.addEventListener("click", () => judge(wd === q.r, wd));
+          opts.appendChild(b);
+        });
+      }
+
+      const hb = $("hintBtn");
+      hb.disabled = false;
+      hb.hidden = false;
+      hb.textContent = "💡 Подсказка";
+      $("fbEmpty").hidden = false;
+      $("hint").hidden = true;
+      $("res").hidden = true;
+      $("next").hidden = true;
+
+      if (mode === "type") {
+        $("ans").focus();
+      } else if (opts.firstElementChild) {
+        opts.firstElementChild.focus();
+      }
+    }
+
+    function defLine(lemma, def) {
+      const p = el("p", "small");
+      const b = el("b", "", "«" + lemma + "»");
+      p.append(b, " — " + defText(def));
+      return p;
+    }
+
+    function judge(ok, given) {
+      if (answered) return;
+      answered = true;
+      const q = queue[pos];
+      if (ok) score++;
+      else errors.push({ q, given });
+
+      if (mode === "choose") {
+        [...$("opts").children].forEach(b => {
+          b.disabled = true;
+          const mk = b.querySelector(".marker");
+          if (b.dataset.w === q.r) {
+            b.classList.add("right");
+            if (mk) mk.textContent = "✓";
+          } else if (b.dataset.w === given) {
+            b.classList.add("wrong");
+            if (mk) mk.textContent = "✗";
+          }
+        });
+      } else {
+        $("ans").disabled = true;
+        $("check").disabled = true;
+        $("skip").disabled = true;
+      }
+
+      $("sc").textContent = "верно: " + score;
+      const r = $("res");
+      r.className = "box res " + (ok ? "ok" : "bad");
+      r.replaceChildren();
+
+      let titleText = "Правильный ответ:";
+      if (ok) titleText = "Верно!";
+      else if (given) titleText = "Не совсем.";
+
+      $("sent").replaceChildren(sentence(q, "fix", q.r));
+      const st = el("div", "stat", titleText);
+      r.append(st, defLine(q.lr, q.dr), defLine(q.lw, q.dw));
+      r.hidden = false;
+
+      $("fbEmpty").hidden = true;
+      $("hint").hidden = true;
+      $("hintBtn").disabled = true;
+      $("hintBtn").hidden = true;
+      const nx = $("next");
+      nx.textContent = pos === queue.length - 1 ? "Завершить" : "Дальше →";
+      nx.hidden = false;
+      nx.focus();
+    }
+
+    function check(skipped) {
+      if (answered) return;
+      const raw = $("ans").value.trim();
+      if (skipped) {
+        judge(false, "");
+        return;
+      }
+      if (!norm(raw)) {
+        $("ans").focus();
+        $("fbEmpty").hidden = true;
+        $("hint").hidden = false;
+        $("hint").textContent = "Впишите слово, чтобы проверить ответ.";
+        return;
+      }
+      judge(norm(raw) === norm(queue[pos].r), raw);
+    }
+
+    function finish() {
+      const n = queue.length, p = Math.round(score / n * 100);
+      $("fin").textContent = score + " из " + n;
+      $("pct").textContent = p + "%";
+      const box = $("errs");
+      box.replaceChildren();
+
+      if (!errors.length) {
+        const m = el("p", "small", "Ошибок нет. Отличная работа!");
+        m.style.textAlign = "center";
+        box.appendChild(m);
+      } else {
+        const ul = el("ul");
+        errors.forEach(({ q, given }) => {
+          const li = el("li", "err");
+          const b = el("div");
+          b.append(sentence(q, "fix", q.r));
+          const t = el("div", "small", (given ? "Вы ответили: «" + given + "». " : "") + "«" + q.lr + "» — " + q.dr + "; «" + q.lw + "» — " + q.dw + ".");
+          li.append(b, t);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+
+      $("redo").hidden = !errors.length;
+      const h = store.get();
+      h.unshift({ d: new Date().toLocaleString("ru-RU"), s: score, n, m: mode });
+      store.set(h.slice(0, 20));
+      renderHist();
+      scene(2);
+      $("again").focus();
+    }
+
+    function renderHist() {
+      const ul = $("hist");
+      ul.replaceChildren();
+      const h = store.get();
+      if (!h.length) {
+        ul.appendChild(el("li", "", "Пока пусто."));
+        return;
+      }
+      h.forEach(x => ul.appendChild(el("li", "", x.d + " — " + x.s + " из " + x.n + (x.m === "choose" ? " (выбор)" : " (вписать)"))));
+    }
+
+    function renderPairs() {
+      const ul = $("pairs"), f = norm($("find").value);
+      ul.replaceChildren();
+
+      if (!DICT.length) {
+        ul.appendChild(el("li", "", "Словарь не загружен."));
+        return;
+      }
+
+      // В справочнике показываем все слова из словаря, даже если они не попали в задания.
+      const groups = GROUPS.length
+        ? GROUPS.map(g => ({
+            words: g.words.slice().sort((a, b) => a.lemma.localeCompare(b.lemma, "ru"))
+          }))
+        : DICT.map(d => ({
+            words: [
+              { lemma: d.lw, def: d.dw },
+              { lemma: d.lr, def: d.dr }
+            ].sort((a, b) => a.lemma.localeCompare(b.lemma, "ru"))
+          }));
+
+      groups.sort((a, b) => a.words[0].lemma.localeCompare(b.words[0].lemma, "ru"));
+
+      const seen = groups.filter(g =>
+        !f || g.words.some(word => norm(word.lemma).includes(f))
+      );
+
+      if (!seen.length) {
+        ul.appendChild(el("li", "", "Ничего не найдено."));
+        return;
+      }
+
+      seen.forEach(g => {
+        const li = el("li", "pr");
+        const b = el("b", "", g.words.map(word => word.lemma).join(" — "));
+        li.appendChild(b);
+        g.words.forEach(word => li.appendChild(defLine(word.lemma, word.def)));
+        ul.appendChild(li);
+      });
+    }
+
+    $("start").addEventListener("click", () => begin());
+    $("restart").addEventListener("click", () => begin());
+    $("toStart").addEventListener("click", () => { mark(); scene(0); });
+    $("check").addEventListener("click", () => check(false));
+    $("skip").addEventListener("click", () => check(true));
+    $("ans").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(false); } });
+    $("hintBtn").addEventListener("click", () => {
+      if (answered) return;
+      const q = queue[pos], h = $("hint");
+      hintLvl++;
+      h.replaceChildren();
+      h.append(el("p", "", hintText(q, hintLvl)));
+      if (hintLvl >= 2) {
+        $("hintBtn").disabled = true;
+        $("hintBtn").textContent = "Подсказки закончились";
+      } else {
+        $("hintBtn").textContent = "💡 Ещё подсказка";
+      }
+      $("fbEmpty").hidden = true;
+      h.hidden = false;
+    });
+    $("next").addEventListener("click", () => { pos++; pos >= queue.length ? finish() : show(); });
+    $("again").addEventListener("click", () => { mark(); scene(0); });
+    $("redo").addEventListener("click", () => begin(shuffle(errors.map(e => e.q))));
+    $("clr").addEventListener("click", () => { store.set([]); renderHist(); });
+    $("find").addEventListener("input", renderPairs);
+
+    let fitT;
+    window.addEventListener("resize", () => {
+      clearTimeout(fitT);
+      fitT = setTimeout(() => { if (!$("scene1").hidden && $("scene2").hidden) fitFeedback(); }, 150);
+    });
+
+    if (window.innerWidth >= 600) $("notes").open = true;
+    buildSettings();
+    renderHist();
+    renderPairs();
+    scene(0);
+  </script>
+</body>
+
+</html>

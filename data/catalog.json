@@ -578,6 +578,29 @@
       "homeOrder": 1
     },
     {
+      "id": "paronyms-trainer-ege",
+      "title": "Паронимы. ЕГЭ",
+      "description": "Тренажёр по паронимам для задания 5 ЕГЭ: выберите нужное слово или впишите пароним, как на экзамене. Словарь составлен по списку ФИПИ.",
+      "subjectId": "russian",
+      "sectionId": "russian",
+      "formatId": "trainer",
+      "examId": "ege",
+      "keywords": [
+        "русский язык",
+        "паронимы",
+        "лексические нормы",
+        "егэ",
+        "задание 5",
+        "тренажёр",
+        "словарь"
+      ],
+      "url": "shelves/russian/trainer/paronyms-trainer-ege.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 2
+    },
+    {
       "id": "inheritance",
       "title": "Наследование признаков",
       "description": "Разберите решётку Пеннета, доминирование и сцепление с полом: собирайте скрещивания, смотрите генотипы и фенотипы потомства, проверяйте себя по шпаргалке.",
