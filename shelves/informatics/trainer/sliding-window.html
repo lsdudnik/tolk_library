@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Тренажёр по задаче 24 ЕГЭ: ищем самую длинную подстроку скользящим окном — без перебора всех вариантов. Пошаговые примеры, сборка кода на Python и практика.">
+<title>Строки. Скользящее окно — ТОЛКовая методичка</title>
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/trainer/sliding-window.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Строки. Скользящее окно — ТОЛКовая методичка">
+<meta property="og:description" content="Тренажёр по задаче 24 ЕГЭ: ищем самую длинную подстроку скользящим окном — без перебора всех вариантов. Пошаговые примеры, сборка кода на Python и практика.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/trainer/sliding-window.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Строки. Скользящее окно — ТОЛКовая методичка">
+<meta name="twitter:description" content="Тренажёр по задаче 24 ЕГЭ: ищем самую длинную подстроку скользящим окном — без перебора всех вариантов. Пошаговые примеры, сборка кода на Python и практика.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6B6E75;--ok:#1E8E5A;--bad:#C93C50;--body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,Menlo,monospace;--head:'Unbounded',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:16px/1.55 var(--body);overflow-x:hidden}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 14px var(--body);cursor:pointer}
+.nav-toggle span{color:var(--or);font:700 16px var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 14px var(--body);color:var(--mut);cursor:pointer}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 13px var(--mono);color:var(--ink)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);display:flex;flex-direction:column;animation:up .45s both}
+.card>.body{flex:1}.top{display:flex;justify-content:space-between;gap:12px}
+h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,38px)/1.16 var(--head);letter-spacing:-.04em}h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 18px var(--head);letter-spacing:-.03em}
+.lead{font-size:clamp(17px,1.8vw,20px);font-weight:500;max-width:900px;margin:0 0 14px}p{margin:0 0 12px}
+.btn{font:700 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn.p{background:var(--or);color:#fff}.btn:disabled{opacity:.35;pointer-events:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+code{font:700 .95em var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+.tape{padding:8px 8px 52px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape);margin:10px 0}
+.cells{display:flex;flex-wrap:wrap;gap:8px;padding-top:26px}
+.cell{position:relative;width:clamp(34px,5.6vw,58px);aspect-ratio:1/1.15;display:grid;place-items:center;border:2px solid var(--tape);border-radius:8px;background:#fff;font:700 clamp(18px,3vw,36px) var(--mono);transition:background .3s}
+.cell small{position:absolute;top:2px;left:5px;font:400 11px var(--mono);color:var(--mut)}
+.cell.bad{color:var(--bad)}.cell.in{background:#CFE9E4;box-shadow:0 0 0 3px var(--tape)}.cell.bad.in{background:#F6D3D8}
+.cell .pr,.cell .pl{position:absolute;left:50%;transform:translateX(-50%);padding:1px 9px;border-radius:20px;color:#fff;font:700 13px var(--mono);white-space:nowrap}
+.cell .pr{bottom:calc(100% + 8px);background:var(--or)}.cell .pl{top:calc(100% + 8px);background:var(--prog)}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{padding:8px 10px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.tile small{display:block;font:700 12px var(--mono);letter-spacing:.04em;color:var(--mut);overflow-wrap:anywhere}.tile b{display:block;font:700 clamp(22px,3.6vw,40px)/1.15 var(--mono)}
+.tile.a{border-top-color:var(--prog)}.tile.a b{color:var(--prog)}.tile.b{border-top-color:var(--or)}.tile.b b{color:var(--or)}.tile.c{border-top-color:var(--bad)}.tile.c b{color:var(--bad)}.tile.d{border-top-color:var(--ok)}.tile.d b{color:var(--ok)}
+.tile b.pop{animation:pop .45s}
+.rc{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:10px}.rc label{font:700 14px var(--mono);color:var(--mut);display:flex;align-items:center;gap:8px}
+.rc input[type=range]{accent-color:var(--or);width:130px}.rc b{color:var(--ink)}
+.msg{margin:8px 0;font-weight:700;font-size:1.05em;min-height:1.6em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.note{background:#EEE9DA;border-radius:6px;padding:10px 14px;margin:8px 0;min-height:3.2em}
+.codeb{background:#2B2D31;color:#F5F5F5;border-radius:6px;padding:12px 0;margin:10px 0;font:700 clamp(14px,1.6vw,17px)/1.6 var(--mono);overflow-x:auto}
+.codeb span{display:block;padding:0 16px;white-space:pre;border-left:4px solid transparent}.codeb span.cur{background:rgba(246,131,82,.28);border-left-color:var(--or2)}.codeb span.hl{background:rgba(160,163,170,.4);border-left-color:#C9CBD0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chip{font:700 18px var(--mono);padding:8px 16px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer}.chip.on{background:var(--or);color:#fff}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 16px}
+.part{padding:14px;border-radius:6px;border:2px solid;background:#fff}.part span{font-size:30px}.part p{margin:0}.part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.h{border-color:var(--or)}.part.h h3{color:var(--or)}.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.right{border-color:var(--ok);color:var(--ok)}.opt.wrong{border-color:var(--bad);color:var(--bad)}
+input[type=number]{font:700 16px var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;width:90px}
+table{border-collapse:collapse;width:100%;font:700 15px var(--mono)}th,td{padding:6px 12px;border-bottom:1px solid var(--bd);text-align:left}th{background:#E4E3DC;color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.tw{overflow-x:auto;background:#fff;border:2px solid var(--prog);border-radius:6px}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes pop{40%{transform:scale(1.3)}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row}.nav-list{flex-direction:row;overflow-x:auto}.nav-list>button span{display:none}.card{min-height:60vh}}
+@media(max-width:680px){.tm{width:calc(100% - 24px)}.dash{grid-template-columns:repeat(2,1fr)}}
+.part.h h3{color:var(--oi)}.part.t h3{color:#147568}
+.btn.p{background:var(--oi);border-color:var(--oi)}
+.btn.p:hover{background:#8A3510;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tm" id="tm">
+<nav id="nav" aria-label="Содержание"><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button><div class="nav-list" id="nav-list"></div></nav>
+<div class="main" role="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+let STOPS=[];const killAll=()=>{STOPS.forEach(f=>f());STOPS=[]};
+const PRE=[{t:'ABBABAAB',c:'B',k:1},{t:'AACABAACAAB',c:'C',k:1},{t:'BAABBAABAB',c:'A',k:2}];
+const CODE=[['def longest_window(text, forbidden_letter, max_allowed):',-1],['    left = 0',0],['    forbidden_count = 0',0],['    max_length = 0',0],['    for right in range(len(text)):',1],['        if text[right] == forbidden_letter:',1],['            forbidden_count += 1',1],['        while forbidden_count > max_allowed:',2],['            if text[left] == forbidden_letter:',3],['                forbidden_count -= 1',3],['            left += 1',4],['        max_length = max(max_length, right - left + 1)',5],['    return max_length',6]];
+function trace(text,letter,k){const T=[],n=text.length;let left=0,count=0,best=0;
+ const P=(line,right,note)=>T.push({line,left,right,count,best,note});
+ P(0,-1,'Старт: окно пустое. left = 0, forbidden_count = 0, max_length = 0.');
+ for(let right=0;right<n;right++){const ch=text[right];if(ch===letter)count++;
+  P(1,right,`right = ${right}: символ «${ch}» ${ch===letter?`— нарушитель, forbidden_count = ${count}`:'— обычный, счётчик не меняется'}.`);
+  while(count>k){P(2,right,`forbidden_count = ${count} больше допустимых ${k}: окно нарушено, сжимаем слева.`);
+   const out=text[left];if(out===letter)count--;P(3,right,`left = ${left}: символ «${out}» покидает окно${out===letter?`, forbidden_count = ${count}`:', счётчик не меняется'}.`);
+   left++;P(4,right,`left стал ${left}.`)}
+  if(right-left+1>best)best=right-left+1;P(5,right,`Окно [${left}…${right}] корректно, длина ${right-left+1}. max_length = ${best}.`)}
+ P(6,n-1,`Цикл закончился. Ответ: ${best}.`);return T}
+
+function W(host,o){o=Object.assign({ui:'',code:1,speed:600,k:1,pi:0},o);let{text,letter,k}=o,T,idx,tm=null,prev=[];
+ const root=E('div','rec');host.appendChild(root);
+ root.innerHTML='<div class="rc"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note"></div><div class="msg"></div><pre class="codeb"></pre>';
+ const q=s=>$(s,root),halt=()=>{clearInterval(tm);tm=null;const b=q('[data-a=p]');if(b)b.textContent='▶ Запуск'};
+ STOPS.push(halt);
+ function ctl(){let h='';if(o.ui.includes('p'))h+=`<label>пример <select data-a="pr">${PRE.map((p,i)=>`<option value="${i}" ${i==o.pi?'selected':''}>${p.t}`).join('')}</select></label>`;
+  if(o.ui.includes('k'))h+=`<label>допустимо «${letter}»: <b>${k}</b><input type="range" data-a="k" min="0" max="3" value="${k}"></label>`;
+  h+='<span><button class="btn p" data-a="s">Шаг</button><button class="btn" data-a="p">▶ Запуск</button><button class="btn" data-a="e">⏭ В конец</button><button class="btn" data-a="r">↺ Сначала</button></span>';q('.rc').innerHTML=h}
+ function build(){halt();T=trace(text,letter,k);idx=-1;prev=[];draw()}
+ function draw(){const s=idx<0?{line:-1,left:0,right:-1,count:0,best:0,note:`Нажмите «Шаг». Окно пока пустое. Условие: «${letter}» в окне не больше ${k}.`}:T[idx];
+  q('.cells').innerHTML=[...text].map((c,i)=>`<div class="cell${c===letter?' bad':''}${i>=s.left&&i<=s.right?' in':''}"><small>${i}</small>${c}${i===s.right?'<span class="pr">right</span>':''}${i===s.left&&idx>=0?'<span class="pl">left</span>':''}</div>`).join('');
+  const v=[s.left,s.right,s.count,s.best];q('.dash').innerHTML=[['left','a'],['right','b'],['forbidden_count','c'],['max_length','d']].map(([t,c],i)=>`<div class="tile ${c}"><small>${t}</small><b class="${prev.length&&prev[i]!==v[i]?'pop':''}">${v[i]}</b></div>`).join('');prev=v;
+  q('.note').textContent=s.note;const end=idx>=T.length-1;q('.msg').innerHTML=end?`<span class="ok">Готово: самое длинное подходящее окно — ${s.best}</span>`:'';
+  q('.codeb').style.display=o.code?'':'none';q('.codeb').innerHTML=CODE.map(([t,g])=>`<span class="${g===s.line?'cur':''}">${t}</span>`).join('')}
+ function step(){if(idx>=T.length-1){halt();return}idx++;if(idx>=T.length-1)halt();draw()}
+ root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;if(x=='s')step();else if(x=='r')build();else if(x=='e'){halt();idx=T.length-1;draw()}else if(x=='p'){if(tm)halt();else{if(idx>=T.length-1)build();tm=setInterval(step,o.speed);a.textContent='⏸ Пауза'}}};
+ root.oninput=e=>{const a=e.target.dataset.a;if(a=='k'){k=+e.target.value;ctl();build()}else if(a=='pr'){o.pi=+e.target.value;({t:text,c:letter,k}=PRE[o.pi]);ctl();build()}};
+ ctl();build()}
+
+function Me(host){let pi=0,L,R,best,done;const root=E('div','rec');host.appendChild(root);
+ const P=()=>PRE[pi],cnt=()=>[...P().t.slice(L,R)].filter(c=>c===P().c).length,valid=()=>cnt()<=P().k;
+ root.innerHTML='<div class="chips"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note"></div><div class="rc"><span><button class="btn p" data-a="x">Расширить: right += 1</button><button class="btn p" data-a="y">Сжать: left += 1</button><button class="btn" data-a="r">↺ Сначала</button></span></div>';
+ const q=s=>$(s,root),fb=(t,c)=>{q('.note').innerHTML=`<span class="${c||''}">${t}</span>`};
+ PRE.forEach((p,i)=>{const b=E('button','chip',p.t);b.onclick=()=>{pi=i;reset()};q('.chips').appendChild(b)});
+ function reset(){L=R=best=0;done=false;[...q('.chips').children].forEach((b,i)=>b.classList.toggle('on',i==pi));fb(`Условие: «${P().c}» в окне не больше ${P().k}. Окно пока пустое, значит, оно корректно. Что делаем?`);draw()}
+ function draw(){const p=P();q('.cells').innerHTML=[...p.t].map((c,i)=>`<div class="cell${c===p.c?' bad':''}${i>=L&&i<R?' in':''}"><small>${i}</small>${c}${i===R-1&&R>L?'<span class="pr">right</span>':''}${i===L&&R>L?'<span class="pl">left</span>':''}</div>`).join('');
+  q('.dash').innerHTML=[['«'+p.c+'» в окне',cnt(),'c'],['допустимо',p.k,'a'],['длина окна',R-L,'b'],['max_length',best,'d']].map(([t,v,c])=>`<div class="tile ${c}"><small>${t}</small><b>${v}</b></div>`).join('');
+  $('[data-a=x]',root).disabled=$('[data-a=y]',root).disabled=done}
+ root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a,p=P();if(x=='r')return reset();
+  if(x=='x'){if(!valid())return fb(`Нет: «${p.c}» уже ${cnt()}, а можно ${p.k}. Нарушенное окно расширять нельзя, сначала сожмите его.`,'bad');
+   if(R>=p.t.length)return fb('Правый указатель уже в конце строки.','bad');R++;fb('Верно: окно было корректным, расширяем вправо.','ok')}
+  else{if(valid())return fb('Рано сжимать: окно корректно. Расширяйте, чтобы найти окно подлиннее.','bad');L++;fb('Верно: окно нарушено, убираем левый символ.','ok')}
+  if(valid()&&R-L>best)best=R-L;
+  if(R==p.t.length&&valid()){done=true;fb(`🎉 Готово! Самое длинное подходящее окно — ${best}. Правый указатель сделал ${R} шагов, левый — ${L}.`,'ok')}draw()};
+ reset()}
+
+const STEPS=[
+ {t:'Шаг 1. Заготовки',c:'def longest_window(text, forbidden_letter, max_allowed):\n    left = 0\n    forbidden_count = 0\n    max_length = 0',q:'Что хранит переменная forbidden_count?',o:['Сколько букв-нарушителей сейчас внутри окна','Длину всей строки','Номер правой границы'],e:'Счётчик относится к окну, а не ко всей строке. Поэтому его нужно менять при любом движении границ.'},
+ {t:'Шаг 2. Расширяем окно',c:'    for right in range(len(text)):\n        if text[right] == forbidden_letter:\n            forbidden_count += 1',q:'Почему цикл идёт по right, а не по left?',o:['Правая граница проходит по всем символам, левая только догоняет её','Так короче записывать','Левая граница не нужна'],e:'Правый указатель шагает по каждому символу ровно один раз. Левый двигается, только когда окно нарушено.'},
+ {t:'Шаг 3. Сжимаем, пока окно нарушено',c:'        while forbidden_count > max_allowed:\n            if text[left] == forbidden_letter:\n                forbidden_count -= 1\n            left += 1',q:'Почему сначала проверяем text[left], а потом делаем left += 1?',o:['Нужно учесть символ, который покидает окно, пока мы знаем его позицию','Чтобы код был длиннее','Порядок не важен'],e:'Если сдвинуть left раньше, мы потеряем символ, который вышел из окна, и счётчик станет неверным.'},
+ {t:'Шаг 4. Запоминаем рекорд',c:'        max_length = max(max_length, right - left + 1)\n    return max_length',q:'Почему длина окна равна right - left + 1?',o:['Обе границы входят в окно, поэтому добавляем 1','Так принято в Python','Из-за нумерации с нуля у строки'],e:'Окно — это text[left…right] включительно. При left = 2 и right = 4 в нём три символа: 2, 3, 4.'}];
+
+const S=[
+{t:'Что за метод',h:'<p class="lead">🪟 В задаче 24 нужно найти <b>самую длинную подстроку</b> с заданным свойством. Перебирать все подстроки слишком долго: в файле до миллиона символов. Скользящее окно решает задачу за один проход.</p><div class="trio"><div class="part p"><span>⬅️</span><h3>left</h3><p>левая граница окна</p></div><div class="part h"><span>➡️</span><h3>right</h3><p>правая граница окна</p></div><div class="part t"><span>🪟</span><h3>окно</h3><p>всё, что между ними</p></div></div><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,code:0,speed:700})}},
+{t:'Правило окна',h:'<p class="lead">Окно всё время проверяют на условие. От результата зависит, какой указатель двигать.</p><div class="trio"><div class="part t"><h3>Условие выполнено</h3><p>Окно можно <b>расширить</b>: <code>right</code> шагает вправо. Если окно рекордное, запоминаем длину.</p></div><div class="part p"><h3>Условие нарушено</h3><p>Окно нужно <b>сжать</b>: <code>left</code> шагает вправо, пока условие не вернётся.</p></div><div class="part h"><h3>Конец строки</h3><p><code>right</code> дошёл до конца: ответ — рекорд длины.</p></div></div><div class="tip">Оба указателя ходят только вперёд и никогда не возвращаются. Поэтому метод быстрый.</div><div class="tip">Важное условие: метод работает, если убрать символ из корректного окна можно без вреда, оно останется корректным. Для «не более k» это так. Для «ровно k» это не так, там нужен другой приём.</div>',i(){}},
+{t:'Окно на ленте',h:'<p class="lead">Условие: в окне должно быть не больше k «плохих» букв (они красные). Нажимайте «Шаг» и следите за указателями. Меняйте k и пример.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',code:0})}},
+{t:'Шаг за вас',h:'<p class="lead">Теперь вы управляете окном. Выберите нужное действие: расширить или сжать. Тренажёр подскажет, если ошибётесь.</p><div id="m"></div>',i(d){Me($('#m',d))}},
+{t:'Почему быстро',h:'<p class="lead">Перебор всех подстрок проверяет примерно n²/2 вариантов. Окно делает не больше 2n шагов: каждый указатель проходит строку один раз. Подвигайте длину строки.</p><div class="rc"><label>длина строки n = <b id="nv">10</b><input type="range" id="np" min="1" max="6" value="1"></label></div><div class="dash" id="cmp"></div><div class="tip">Для файла в 10⁶ символов перебор — это сотни миллиардов операций, а окно — два миллиона.</div>',
+ i(d){const f=()=>{const n=10**$('#np',d).value,A=n*(n+1)/2,B=2*n;$('#nv',d).textContent=n.toLocaleString('ru-RU');$('#cmp',d).innerHTML=`<div class="tile c"><small>перебор</small><b>${A.toLocaleString('ru-RU')}</b></div><div class="tile d"><small>окно (≤ 2n)</small><b>${B.toLocaleString('ru-RU')}</b></div><div class="tile b"><small>быстрее в</small><b>${Math.round(A/B).toLocaleString('ru-RU')}</b></div>`};$('#np',d).oninput=f;f()}},
+{t:'Переменные',h:'<p class="lead">Переводим окно на язык Python. Выберите переменную: она подсветится в коде. Имена выбраны так, чтобы код читался как рассказ.</p><div class="chips" id="b"></div><div class="note" id="x"></div><pre class="codeb" id="c"></pre>',
+ i(d){const V={left:'левая граница окна; начинаем с 0 и двигаем, когда окно нарушено',right:'правая граница; её даёт цикл for, она пробегает все индексы строки',forbidden_count:'сколько букв-нарушителей лежит в окне прямо сейчас',max_length:'рекорд: длина самого длинного корректного окна',max_allowed:'сколько нарушителей разрешено условием задачи (k)'};
+  const show=k=>{$('#x',d).textContent=k+' — '+V[k];$('#c',d).innerHTML=CODE.map(([t])=>`<span class="${new RegExp('\\b'+k+'\\b').test(t)?'hl':''}">${t}</span>`).join('');[...$('#b',d).children].forEach(b=>b.classList.toggle('on',b.textContent==k))};
+  Object.keys(V).forEach(k=>{const b=E('button','chip',k);b.style.fontSize='15px';b.onclick=()=>show(k);$('#b',d).appendChild(b)});show('left')}},
+{t:'Собираем код',h:'<p class="lead">Собираем функцию по частям. Новая часть подсвечена. Ответьте на вопрос, и появится следующая, а всё собранное останется на экране.</p><pre class="codeb" id="cc"></pre><div id="m"></div>',
+ i(d){let n=0;const cc=$('#cc',d),box=$('#m',d);
+  const show=(upTo,hl)=>{cc.innerHTML=STEPS.slice(0,upTo+1).map((s,j)=>s.c.split('\n').map(l=>`<span class="${hl&&j==upTo?'cur':''}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('')).join('')};
+  const add=()=>{const s=STEPS[n],c=E('div','tip');c.innerHTML=`<b>${s.t}</b><p>${s.q}</p><div class="o"></div><div class="msg"></div>`;show(n,1);
+   s.o.forEach((t,j)=>{const b=E('button','btn opt',t);b.onclick=()=>{if(j){b.classList.add('wrong');$('.msg',c).innerHTML='<span class="bad">Пока нет. Подумайте ещё.</span>';return}b.classList.add('right');$('.o',c).querySelectorAll('button').forEach(x=>x.disabled=true);$('.msg',c).innerHTML=`<span class="ok">Верно. ${s.e}</span>`;n++;if(n<STEPS.length)add();else{show(STEPS.length-1,0);box.appendChild(E('div','tip','<b>Готово: функция собрана целиком.</b> Посмотрите, как она работает, на следующей сцене.'))}};$('.o',c).appendChild(b)});box.appendChild(c)};
+  add()}},
+{t:'Код в действии',h:'<p class="lead">Запускайте код по шагам: подсвечена выполняемая строка, а выше видно окно. Значения переменных совпадают с картинкой.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',speed:700})}},
+{t:'Тренировка',h:'<p class="lead">Найдите длину самого длинного окна, в котором «плохой» буквы не больше k. Впишите ответ и нажмите «Проверить». Затем посмотрите решение по шагам.</p><div id="m"></div>',
+ i(d){const box=$('#m',d);const nx=()=>{killAll();const al='ABC',n=11,t=[...Array(n)].map(()=>al[Math.floor(Math.random()*3)]).join(''),c=al[Math.floor(Math.random()*3)],k=1+Math.floor(Math.random()*2),ans=trace(t,c,k).pop().best;
+  box.innerHTML=`<div class="tape"><div class="cells">${[...t].map((x,i)=>`<div class="cell${x===c?' bad':''}"><small>${i}</small>${x}</div>`).join('')}</div></div><p>Буква «${c}» может встречаться в окне не более ${k} раз(а). Самая длинная подстрока: <input id="a" type="number"></p><p><button class="btn p" id="ck">Проверить</button><button class="btn" id="nw">Другой пример</button></p><div class="msg" id="r"></div><div id="w"></div>`;
+  $('#ck',box).onclick=()=>{const v=+$('#a',box).value;$('#r',box).innerHTML=`<span class="${v==ans?'ok':'bad'}">${v==ans?'✔ Верно':'✘ Правильный ответ'}: ${ans}</span>`;killAll();$('#w',box).innerHTML='';W($('#w',box),{text:t,letter:c,k,code:0,speed:350})};$('#nw',box).onclick=nx};nx()}},
+{t:'Шпаргалка',h:'<p class="lead">Что менять в шаблоне под другое условие задачи 24.</p><div class="trio"><div class="part p"><h3>1. Что храним</h3><p>Счётчик нарушений, сумму или набор символов внутри окна.</p></div><div class="part h"><h3>2. Когда сжимаем</h3><p>Пока окно нарушает условие, двигаем <code>left</code>.</p></div><div class="part t"><h3>3. Когда запоминаем</h3><p>Когда окно корректно: <code>max_length = max(…, right - left + 1)</code>.</p></div></div><div class="tw"><table><tr><th>Условие задачи<th>Что хранить в окне<th>Окно нарушено, если</tr><tr><td>не более k букв «B»<td>счётчик «B»<td>счётчик &gt; k</tr><tr><td>не более k разных символов<td>словарь счётчиков (ключ с нулём удаляют)<td>len(словарь) &gt; k</tr><tr><td>сумма не больше S<td>сумма окна<td>сумма &gt; S</tr></table></div><details open><summary>Почему left не возвращается назад?</summary>Окна с левым краем левее текущего left уже нарушены. Если [l…right] нарушено, то [l…right+1] нарушено тем более: оно только длиннее. Значит, возвращаться назад незачем.</details><details><summary>А если условие про «подряд идущие» символы?</summary>Часто окно не сжимают, а начинают заново с места нарушения: <code>left = right</code>.</details>',i(){}}
+];
+const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
+$('#nav-toggle').onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);$('#nav-toggle span[aria-hidden]').textContent=c?'▸':'◂'};
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+function go(k){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+ [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2></div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);s.i(n)}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>
