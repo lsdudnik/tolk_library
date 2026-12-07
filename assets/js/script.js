@@ -27,46 +27,106 @@
     updateArrows();
   });
 
-  let openItem = null;
+  const items = Array.from(document.querySelectorAll("[data-book-item]"));
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  function setExpanded(item, expanded) {
-    item.querySelector(".book-cover").setAttribute("aria-expanded", String(expanded));
-    item.querySelector(".book-detail").hidden = !expanded;
-    openItem = expanded ? item : null;
-  }
-
-  function closeItem(item) {
-    const detail = item.querySelector(".book-detail");
-    if (detail.contains(document.activeElement)) {
-      item.querySelector(".book-cover").focus();
-    }
-    setExpanded(item, false);
-  }
-
-  document.querySelectorAll("[data-book-item]").forEach((item) => {
+  function sync(item) {
     const toggle = item.querySelector(".book-cover");
+    const detail = item.querySelector(".book-detail");
+    const expanded = item.classList.contains("is-open")
+      || item.classList.contains("is-peeked")
+      || item.classList.contains("is-focused");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    detail.setAttribute("aria-hidden", String(!expanded));
+    detail.inert = !expanded;
+  }
+
+  function resetPreview(item) {
+    item.classList.remove("is-peeked", "is-focused");
+    sync(item);
+  }
+
+  function closeItem(item, restoreFocus = false) {
+    item.classList.remove("is-open", "is-peeked", "is-focused");
+    item.dataset.suppressFocusPreview = restoreFocus ? "true" : "false";
+    sync(item);
+    if (restoreFocus) item.querySelector(".book-cover").focus();
+  }
+
+  items.forEach((item) => {
+    const toggle = item.querySelector(".book-cover");
+    const detail = item.querySelector(".book-detail");
+    const close = item.querySelector(".book-close");
+
     toggle.addEventListener("click", () => {
-      if (openItem === item) {
-        closeItem(item);
+      if (item.classList.contains("is-open")) {
+        closeItem(item, true);
         return;
       }
-      if (openItem) closeItem(openItem);
-      setExpanded(item, true);
+
+      items.forEach((other) => {
+        if (other !== item && other.classList.contains("is-open")) {
+          closeItem(other, other.contains(document.activeElement));
+        }
+      });
+
+      item.classList.remove("is-peeked");
+      item.classList.add("is-open");
+      sync(item);
+      requestAnimationFrame(() => item.querySelector(".book-open").focus());
     });
-    item.querySelector(".book-close").addEventListener("click", () => {
-      toggle.focus();
-      closeItem(item);
+
+    item.addEventListener("pointerenter", (event) => {
+      if (canHover.matches && event.pointerType !== "touch") {
+        item.classList.add("is-peeked");
+        sync(item);
+      }
     });
+
+    item.addEventListener("pointerleave", () => {
+      if (!item.classList.contains("is-open")) resetPreview(item);
+    });
+
+    item.addEventListener("focusin", () => {
+      if (item.dataset.suppressFocusPreview !== "true") {
+        item.classList.add("is-focused");
+        sync(item);
+      }
+    });
+
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget)) {
+        item.classList.remove("is-focused");
+        item.dataset.suppressFocusPreview = "false";
+        if (!item.classList.contains("is-open")) resetPreview(item);
+        else sync(item);
+      }
+    });
+
+    close.addEventListener("click", () => closeItem(item, true));
+    sync(item);
   });
 
   document.addEventListener("click", (event) => {
-    if (openItem && !event.target.closest("[data-book-item]")) closeItem(openItem);
+    if (!event.target.closest("[data-book-item]")) {
+      items.forEach((item) => {
+        if (item.classList.contains("is-open")) {
+          closeItem(item, item.contains(document.activeElement));
+        } else {
+          resetPreview(item);
+        }
+      });
+    }
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && openItem?.contains(document.activeElement)) {
+    if (event.key !== "Escape") return;
+    const activeItem = items.find((item) =>
+      item.classList.contains("is-open") && item.contains(document.activeElement)
+    ) || items.find((item) => item.classList.contains("is-open"));
+    if (activeItem) {
       event.preventDefault();
-      closeItem(openItem);
+      closeItem(activeItem, true);
     }
   });
 

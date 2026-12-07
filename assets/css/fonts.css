@@ -1,6 +1,6 @@
 /* Self-hosted fonts: Anonymous Pro, Unbounded, Zen Maru Gothic only */
 
-/* Shared text and control sizes for the catalog and material navigation. */
+/* Shared tokens used by material pages and site chrome. */
 :root {
   --interface-text-small: .875rem;
   --interface-target-size: 44px;

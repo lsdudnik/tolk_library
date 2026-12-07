@@ -34,7 +34,7 @@
     cover.className = `book ${format.cardClass} book-cover`;
     cover.setAttribute("aria-expanded", "false");
     cover.setAttribute("aria-controls", `material-detail-${material.id}`);
-    cover.setAttribute("aria-label", `Описание: ${material.title}`);
+    cover.setAttribute("aria-label", `Показать описание: ${material.title}`);
 
     const top = document.createElement("span");
     top.className = "book-top";
@@ -56,14 +56,15 @@
     bottom.append(document.createTextNode(String(index).padStart(2, "0")));
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "⌄";
+    arrow.textContent = "↗";
     bottom.append(arrow);
     cover.append(top, title, bottom);
 
     const detail = document.createElement("div");
     detail.className = "book-detail";
     detail.id = `material-detail-${material.id}`;
-    detail.hidden = true;
+    detail.setAttribute("aria-hidden", "true");
+    detail.inert = true;
     const description = document.createElement("p");
     description.textContent = material.description;
     const actions = document.createElement("div");
@@ -123,15 +124,23 @@
 
       const heading = document.createElement("div");
       heading.className = "shelf-heading";
+      const number = document.createElement("span");
+      number.className = "shelf-index";
+      number.textContent = String(section.order).padStart(2, "0");
+      const headingCopy = document.createElement("div");
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "eyebrow";
+      eyebrow.textContent = section.eyebrow;
       const title = document.createElement("h3");
       title.id = `section-title-${section.id}`;
       title.textContent = section.name;
+      headingCopy.append(eyebrow, title);
       const count = document.createElement("span");
       count.className = "shelf-caption";
       count.textContent = published.length
         ? (section.id === "scores" ? `${published.length} предметов` : `${published.length} ${getMaterialForm(published.length)}`)
         : "скоро";
-      heading.append(title, count);
+      heading.append(number, headingCopy, count);
       wrapper.append(heading);
 
       if (section.displayMode === "exam-spines") {
