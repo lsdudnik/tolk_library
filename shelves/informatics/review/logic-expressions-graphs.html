@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Задание 15 ЕГЭ, которое не получится решить кодом: графическое и аналитическое решения.">
+<title>Логические выражения. Графики — ТОЛКовая методичка</title>
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/review/logic-expressions-graphs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Логические выражения. Графики — ТОЛКовая методичка">
+<meta property="og:description" content="Задание 15 ЕГЭ, которое не получится решить кодом: графическое и аналитическое решения.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/review/logic-expressions-graphs.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Логические выражения. Графики — ТОЛКовая методичка">
+<meta name="twitter:description" content="Задание 15 ЕГЭ, которое не получится решить кодом: графическое и аналитическое решения.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.55 var(--body);display:flex;flex-direction:column}
+.scene-bar{display:flex;justify-content:center;padding:10px 16px 4px}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.dots i{width:clamp(16px,4vw,26px);height:6px;border-radius:3px;background:var(--line)}
+.dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
+main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:auto;align-items:start;min-width:0}
+main>div{min-width:0}
+.left h1{font:500 clamp(26px,3vw,42px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;overflow-wrap:break-word}
+.left .n{font:700 13px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.left p{color:var(--mut);margin:0 0 10px;max-width:40ch;font-size:17px}
+.left .lb{font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--oi);margin:0 0 6px}
+.left hr{border:0;border-top:3px solid var(--ink);margin:18px 0 14px;max-width:40ch}
+.left ol{margin:0;padding-left:22px;max-width:40ch;color:var(--ink);font-size:16px}.left li{margin:0 0 6px}
+.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
+.trainer-footer span{color:var(--mut);font-size:14px;margin-right:auto}
+button{font:inherit;cursor:pointer}
+.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-weight:600}
+.nav.go{border-color:var(--host);color:var(--oi)}
+.nav:hover{border-color:var(--host);color:var(--oi)}
+.nav:disabled{border-color:var(--soft);color:var(--soft);cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.mono,code{font-family:var(--mono)}
+.big{font:700 clamp(18px,2.6vw,26px)/1.4 var(--mono);margin-bottom:10px}
+.pa{background:var(--hostl);padding:0 6px;border-radius:4px}.pb{background:var(--bg);padding:0 6px;border-radius:4px}
+.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:18px}
+.stx{margin:14px 0 4px;font-weight:600}
+.fb{margin-top:10px;font-size:14px}
+.fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
+.fb.good{background:var(--bg);border-color:var(--ink)}.fb.badm{background:var(--hostl);border-color:var(--host)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.opts button{max-width:100%;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:14px/1.4 var(--mono)}
+.opts button:hover{border-color:var(--ink)}
+.opts button.ok{background:var(--ink);color:var(--card)}.opts button.bad{background:var(--host);color:var(--card);border-color:var(--host)}
+.ask{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ask input,.inp{font:16px var(--mono);padding:9px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 140px;width:100%;max-width:200px}
+.ask button{padding:9px 18px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
+.q{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}.q>b{display:block}
+.row{display:flex;gap:10px;align-items:center;margin:6px 0;font-family:var(--mono);flex-wrap:wrap}
+.row label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--host)}
+table.t{border-collapse:collapse;font:14px var(--mono);width:100%}
+table.t td,table.t th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.t th{color:var(--mut);font-family:var(--body)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.two h3{margin:0 0 6px;font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
+.two ol{margin:0;padding-left:20px}.two li{margin:0 0 8px}
+.cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:14px var(--mono);margin:3px}
+.cl.in{background:var(--ink);color:var(--card)}.cl.pt{border-color:var(--host);box-shadow:0 0 0 3px var(--hostl)}
+pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:14px/1.6 var(--mono)}
+svg{display:block;width:100%;max-width:420px;height:auto}
+svg text{font:10px var(--mono);fill:var(--ink)}
+@media(max-width:760px){main{grid-template-columns:1fr;width:min(600px,calc(100% - 32px))}.two{grid-template-columns:1fr}.trainer-footer{width:min(600px,calc(100% - 32px))}}
+@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;text-align:center}.trainer-footer .nav{flex:1 1 0;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+</head><body>
+<div class="scene-bar"><div class="dots" id="dots" role="group" aria-label="Индикаторы сцен"></div></div>
+<main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
+<footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script>
+const $=(s,e=document)=>e.querySelector(s),fmt=n=>n.toLocaleString('ru'),M=78125;
+function setfb(el,ok,h){el.className='fb '+(ok?'good':'badm');el.innerHTML=(ok?'✔ ':'✖ ')+h}
+function quiz(el,q,o,c,ex,hint,ok){
+ el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="opts">${o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb"></div></div>`);
+ const box=el.lastElementChild,fb=$('.fb',box);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b||box.dataset.d)return;
+  if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);ok()}else{b.classList.add('bad');setfb(fb,0,'Не совсем. '+hint)}}}
+function ask(el,q,ans,ex,hint,ok,ph){
+ el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="ask"><input inputmode="numeric" aria-label="Ответ" placeholder="${ph||'ответ'}"><button>Проверить</button></div><div class="fb"></div></div>`);
+ const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);
+ const chk=()=>{if(box.dataset.d)return;if(inp.value.replace(/\s/g,'')===ans){box.dataset.d=1;inp.disabled=true;setfb(fb,1,ex);ok()}else setfb(fb,0,hint)};
+ $('button',box).onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
+const cnt=(n,f)=>{let c=0;return()=>{if(++c===n)f()}};
+function seq(v,st,ok){let i=0;const nx=()=>{if(i>=st.length){ok();return}const s=st[i++];v.insertAdjacentHTML('beforeend',`<p class="stx">${s.t}</p>`);s.a!==undefined?ask(v,s.q,s.a,s.e,s.h,nx):quiz(v,s.q,s.o,s.c,s.e,s.h,nx)};nx()}
+/* учебная модель: y+4x=25 */
+const X=x=>24+x*10,Y=y=>276-y*10,MP=[1,2,3,4,5,6].map(k=>[k,25-4*k]);
+function G(o){let s=`<svg viewBox="0 0 300 300" role="img" aria-label="${o.al}">`;
+ for(let k=0;k<=25;k+=5)s+=`<path d="M${X(k)} ${Y(0)}V${Y(25)}M${X(0)} ${Y(k)}H${X(25)}" stroke="rgba(48,50,54,.12)"/><text x="${X(k)}" y="292" text-anchor="middle">${k}</text><text x="18" y="${Y(k)+3}" text-anchor="end">${k}</text>`;
+ s+=`<path d="M24 276H292M24 276V8" stroke="#303236" stroke-width="2"/><text x="288" y="270">x</text><text x="30" y="14">y</text>`;
+ if(o.A)s+=`<rect x="24" y="${Y(o.A)}" width="${o.A*10}" height="${o.A*10}" fill="rgba(246,131,82,.18)" stroke="#E85416" stroke-width="2" stroke-dasharray="5 3"/>`;
+ if(o.diag)s+=`<path d="M24 276L274 26" stroke="#6F7378" stroke-dasharray="3 3"/><text x="240" y="40">y = x</text>`;
+ if(o.line)s+=`<path d="M${X(0)} ${Y(25)}L${X(6.25)} ${Y(0)}" stroke="#303236" stroke-width="2"/>`;
+ for(const[x,y]of o.pts)s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${o.A&&x<o.A&&y<o.A?'#303236':'#E85416'}"><title>(${x}; ${y})</title></circle>`;
+ return s+'</svg>'}
+/* настоящий масштаб */
+function R(A){const k=260/80000,x=v=>24+v*k,y=v=>276-v*k;
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="Прямая y = 78125 − 4x и квадрат со стороной A"><rect x="24" y="${y(A)}" width="${A*k}" height="${A*k}" fill="rgba(246,131,82,.18)" stroke="#E85416" stroke-width="2" stroke-dasharray="5 3"/><path d="M24 276H292M24 276V8" stroke="#303236" stroke-width="2"/><path d="M24 276L274 26" stroke="#6F7378" stroke-dasharray="3 3"/><path d="M${x(0)} ${y(M)}L${x(M/4)} ${y(0)}" stroke="#303236" stroke-width="2"/><circle cx="${x(1)}" cy="${y(78121)}" r="4" fill="#E85416"/><circle cx="${x(19531)}" cy="${y(1)}" r="4" fill="#E85416"/><circle cx="${x(15625)}" cy="${y(15625)}" r="4" fill="#303236"/><text x="32" y="30">(1; 78121)</text><text x="${x(19531)-30}" y="262">(19531; 1)</text><text x="${x(15625)-40}" y="${y(15625)-8}">(15625; 15625)</text></svg>`}
+
+const S=[];
+S.push({intro:true,t:'Условие задачи',x:'Прочитайте условие. Дальше разберём его по шагам: сначала поймём, почему перебор не годится, затем решим задачу на графике и с помощью формул.',
+r(v,ok){v.innerHTML=`<div class="task-sheet"><p class="lead">Для какого наименьшего целого неотрицательного числа А логическое выражение</p><p class="big">(78125 ≠ y+4x) ∨ (A>x) ∧ (A>y)</p><p class="lead">истинно (т.е. принимает значение 1) при любых целых положительных х и у?</p></div>`;ok()}});
+
+S.push({t:'Читаем выражение',x:'Выражение — это две части, соединённые «или». Подставьте свои числа и посмотрите, как считается каждая часть. Попробуйте x = 1, y = 78121 и разные A.',
+r(v,ok){v.innerHTML=`<div class="big"><span class="pa">(78125 ≠ y+4x)</span> ∨ <span class="pb">(A>x) ∧ (A>y)</span></div><p>Операция ∧ («и») выполняется раньше ∨ («или»), поэтому вторая часть — это два условия сразу.</p><div class="row"><label>x<input class="inp" id="cx" type="number" value="1"></label><label>y<input class="inp" id="cy" type="number" value="78121"></label><label>A<input class="inp" id="ca" type="number" value="10"></label></div><div id="cr"></div>`;
+ const up=()=>{const x=+$('#cx',v).value,y=+$('#cy',v).value,a=+$('#ca',v).value,p=M!==y+4*x,q=a>x&&a>y,r=$('#cr',v);r.className='fb '+(p||q?'good':'badm');r.innerHTML=`78125 ≠ ${y+4*x}: <b>${+p}</b> · (A>x)∧(A>y): <b>${+q}</b> · итог: <b>${p||q?'1 — истинно':'0 — ложно'}</b>`};
+ v.oninput=up;up();
+ quiz(v,'Когда выражение с «или» ложно?',['когда обе части ложны','когда хотя бы одна часть ложна','когда обе части истинны'],0,'«Или» ложно только если ложны обе части: y+4x = 78125, и при этом A не больше x или не больше y. Именно такие пары (x; y) нам нужно «обезвредить».','Выражение с «или» истинно, если истинна хотя бы одна часть. Значит, ложным оно бывает в единственном случае.',ok)}});
+
+S.push({t:'Почему не перебором',x:'Можно написать три вложенных цикла: по A, по x и по y. Двигайте ползунок: смотрите, сколько шагов потребуется и сколько времени это займёт.',
+r(v,ok){v.innerHTML=`<div class="row"><label>Диапазон чисел N = <b id="nv"></b></label><input type="range" id="nn" min="1" max="78125" value="1000" aria-label="N"></div><div id="nt"></div><p>Запись <b>O(N)</b> читается так: шагов примерно столько, сколько чисел. Удвоили N — шагов вдвое больше. У <b>O(N³)</b> удвоение N даёт рост уже в 8 раз.</p>`;
+ const E=n=>n<1e7?fmt(Math.round(n)):(n/10**Math.floor(Math.log10(n))).toFixed(1)+'·10<sup>'+Math.floor(Math.log10(n))+'</sup>',
+ T=s=>s<1?'меньше секунды':s<60?Math.round(s)+' с':s<3600?Math.round(s/60)+' мин':s<86400?Math.round(s/3600)+' ч':s<3.15e7?Math.round(s/86400)+' суток':(s/3.15e7).toFixed(1)+' лет',
+ L=[['Один цикл (по x)',n=>n,'O(N)'],['Два цикла (x, y)',n=>n*n,'O(N²)'],['Три цикла (A, x, y)',n=>n**3,'O(N³)']];
+ const up=()=>{const n=+$('#nn',v).value;$('#nv',v).textContent=fmt(n);$('#nt',v).innerHTML=`<table class="t"><tr><th>Способ</th><th>Шагов</th><th>Время</th></tr>${L.map(([a,f,o])=>`<tr><td>${a}<br>${o}</td><td>${E(f(n))}</td><td>${T(f(n)/1e8)}</td></tr>`).join('')}</table><p style="font-size:13px;color:var(--mut)">Считаем 100 млн шагов в секунду — это быстрее, чем Python.</p>`};
+ $('#nn',v).oninput=up;up();
+ quiz(v,'N увеличили в 2 раза. Во сколько раз дольше работает тройной цикл?',['в 2 раза','в 6 раз','в 8 раз'],2,'2·2·2 = 8. Для N = 78 125 получается около 4,8·10<sup>14</sup> шагов — это примерно 55 суток работы. Есть и хорошая новость: один цикл по x справится мгновенно, но чтобы его написать, нужно уже знать идею решения. Её мы и найдём.','Три цикла, и в каждом чисел стало вдвое больше: 2·2·2.',ok)}});
+
+S.push({t:'График: строим точки',x:'Возьмём учебное число 25 вместо 78125: картина та же, но числа маленькие. Каждая пара (x; y) — точка на плоскости. Найдите y для каждого x, и точки появятся на графике.',
+r(v,ok){const got=[];v.innerHTML=`<p class="stx">Опасны только пары с y + 4x = 25. Для каждого x найдите y.</p><div class="two"><div id="tb"></div><div id="gr"></div></div><div id="qq"></div>`;
+ $('#tb',v).innerHTML=[1,2,3,4,5,6].map(k=>`<label class="row">x = ${k}, y = <input class="inp" data-k="${k}" inputmode="numeric" aria-label="y при x = ${k}" style="max-width:90px"><b></b></label>`).join('');
+ const draw=()=>$('#gr',v).innerHTML=G({pts:got.map(k=>[k,25-4*k]),line:got.length===6,al:'Точки, для которых y + 4x = 25'});draw();
+ $('#tb',v).oninput=e=>{const i=e.target,k=+i.dataset.k;if(!k||got.includes(k)||i.value.trim()!==String(25-4*k))return;i.disabled=true;i.nextElementSibling.textContent=' ✔';got.push(k);draw();
+  if(got.length===6)quiz($('#qq',v),'Почему нельзя взять x = 7?',['тогда y = −3, а y должен быть положительным','x должен быть чётным','тогда y — дробное'],0,'Точки лежат на отрезке прямой y = 25 − 4x, только там, где x ≥ 1 и y ≥ 1. Целые точки — это ровно шесть найденных.','Подставьте x = 7 в y = 25 − 4x.',ok)}}});
+
+S.push({t:'График: квадрат',x:'Условия A>x и A>y задают квадрат со стороной A. Точка внутри квадрата — выражение для неё истинно. Точка на границе или снаружи — ложно. Двигайте A.',
+r(v,ok){v.innerHTML=`<div class="row"><label>A = <b id="av">10</b></label><input type="range" id="as" min="0" max="26" value="10" aria-label="A"></div><div id="gr"></div><div class="fb" id="cc"></div><p style="font-size:14px;color:var(--mut)">Тёмные точки — внутри квадрата, оранжевые — вне его. Пунктир — диагональ y = x: прямая пересекает её в точке (5; 5), левее неё точек выше диагонали, их ограничивает y.</p>`;
+ const up=()=>{const a=+$('#as',v).value,out=MP.filter(([x,y])=>!(x<a&&y<a)).length;$('#av',v).textContent=a;$('#gr',v).innerHTML=G({pts:MP,line:1,A:a,diag:1,al:'Квадрат со стороной A и точки прямой'});const c=$('#cc',v);c.className='fb '+(out?'badm':'good');c.innerHTML=out?`Точек вне квадрата: <b>${out}</b> — для них выражение ложно`:'Все точки внутри квадрата — выражение истинно'};
+ $('#as',v).oninput=up;up();
+ ask(v,'Наименьшее целое A, при котором все 6 точек внутри (для числа 25):','22','Самая «высокая» точка — (1; 21). Нужно A > 21, значит A = 22.','Найдите точку с наибольшей координатой: чтобы она оказалась строго внутри, A должно быть больше этой координаты.',ok)}});
+
+S.push({t:'График: настоящие числа',x:'Теперь настоящие числа. Прямая y = 78125 − 4x идёт от (1; 78121) до (19531; 1). Самая «дальняя» точка — левая верхняя. Подвигайте A около 78121.',
+r(v,ok){v.innerHTML=`<div class="two"><div id="gr"></div><div><div class="row"><label>A = <b id="av"></b></label><input type="range" id="as" min="78116" max="78128" value="78120" aria-label="A"></div><div id="ln"></div><div class="fb" id="cc"></div></div></div>`;
+ const up=()=>{const a=+$('#as',v).value;$('#av',v).textContent=a;$('#gr',v).innerHTML=R(a);let h='';for(let n=78116;n<=78128;n++)h+=`<span class="cl ${n<a?'in':''} ${n===78121?'pt':''}">${n}</span>`;$('#ln',v).innerHTML=h+'<p style="font-size:13px;color:var(--mut)">Тёмные — значения y строго ниже верхней стороны квадрата. Оранжевая рамка — y точки (1; 78121).</p>';
+  const c=$('#cc',v),good=a>78121;c.className='fb '+(good?'good':'badm');c.innerHTML=good?'78121 < A: точка (1; 78121) внутри. Остальные точки прямой ближе к началу, выражение истинно при всех x, y.':'78121 ≥ A: при x = 1, y = 78121 выражение ложно (A>y не выполнено).'};
+ $('#as',v).oninput=up;up();
+ ask(v,'Наименьшее целое A:','78122','A = 78122: при A = 78121 точка (1; 78121) оказывается на границе, а неравенство A>y строгое.','Нужно A строго больше 78121.',ok)}});
+
+S.push({t:'Аналитика: выражаем y',x:'Теперь то же самое без рисунка — формулами. Сначала превратим «ложно только при…» в понятное правило, затем найдём границы для x.',
+r(v,ok){v.innerHTML='<p class="stx">Выражение ложно только при y + 4x = 78125, если не выполнено A>x и A>y. Значит, нужно, чтобы <b>из y + 4x = 78125 следовало A>x и A>y</b>.</p>';
+ seq(v,[{t:'Шаг 1. Выразим y из равенства.',q:'Чему равен y?',o:['y = 78125 − 4x','y = 4x − 78125','y = (78125 − x) / 4'],c:0,e:'y = 78125 − 4x.',h:'Перенесите 4x в другую часть со знаком минус.'},
+ {t:'Шаг 2. y — положительное, значит y ≥ 1, то есть 78125 − 4x ≥ 1, или 4x ≤ 78124.',q:'Наибольшее целое x:',a:'19531',e:'78124 / 4 = 19531. Итак, x меняется от 1 до 19531.',h:'Разделите 78124 на 4.'}],ok)}});
+
+S.push({t:'Аналитика: два неравенства',x:'Нужно сравнить A с наибольшими значениями x и y на прямой. Найдём их и выберем более строгое условие.',
+r(v,ok){v.innerHTML='';seq(v,[{t:'Шаг 3. Условие A>y. Функция y = 78125 − 4x убывает: чем меньше x, тем больше y.',q:'Наибольшее y (при x = 1):',a:'78121',e:'78125 − 4 = 78121. Значит, A > 78121.',h:'Подставьте x = 1.'},
+ {t:'Шаг 4. Условие A>x: наибольшее x равно 19531, значит A > 19531.',q:'Какое условие строже?',o:['A > 78121','A > 19531'],c:0,e:'Если A > 78121, то и A > 19531 выполнено автоматически.',h:'Выберите то, из которого следует второе.'},
+ {t:'Шаг 5. Итог: A > 78121, A — целое неотрицательное.',q:'Наименьшее A:',a:'78122',e:'Ответ: 78122.',h:'Следующее целое после 78121.'}],ok)}});
+
+S.push({t:'Проверка кодом за один цикл',x:'Теперь, когда идея ясна, код тоже простой: один цикл по x, а y вычисляется по формуле. Введите A и проверьте.',
+r(v,ok){v.innerHTML=`<pre class="py">def works(a):
+    for x in range(1, 19532):
+        y = 78125 - 4 * x
+        if not (a > x and a > y):
+            return False, (x, y)
+    return True, None</pre><div class="ask"><input id="ci" inputmode="numeric" aria-label="A" placeholder="A, например 78121"><button>Проверить</button></div><div class="fb" id="cr"></div>`;
+ const run=()=>{const a=+$('#ci',v).value.replace(/\s/g,'');if($('#ci',v).value.trim()===''||!Number.isInteger(a)||a<0){setfb($('#cr',v),0,'Введите целое неотрицательное число.');return}
+  for(let x=1;x<=19531;x++){const y=M-4*x;if(!(a>x&&a>y)){setfb($('#cr',v),0,`A = ${fmt(a)}: контрпример x = ${x}, y = ${fmt(y)}.`);return}}
+  setfb($('#cr',v),1,`A = ${fmt(a)}: выражение истинно при всех x, y.`+(a===78122?' Это наименьшее из таких A.':' Но не наименьшее: попробуйте меньше.'));ok()};
+ $('button',v).onclick=run;$('#ci',v).onkeydown=e=>{if(e.key==='Enter')run()}}});
+
+S.push({t:'Шпаргалка',x:'Два способа в коротком виде. Первый удобен, чтобы увидеть идею, второй — чтобы быстро и точно посчитать.',
+r(v,ok){v.innerHTML=`<div class="two"><div><h3>Графический способ</h3><ol><li>Выражение ложно только при y + 4x = 78125 вне квадрата.</li><li>Нарисуйте прямую y = 78125 − 4x при x ≥ 1, y ≥ 1.</li><li>A>x и A>y — квадрат со стороной A от начала координат; граница не входит.</li><li>Все точки прямой должны быть внутри квадрата.</li><li>Найдите точку с наибольшей координатой: (1; 78121).</li><li>A > 78121, значит A = 78122.</li></ol></div><div><h3>Аналитический способ</h3><ol><li>Запишите: если y + 4x = 78125, то A>x и A>y.</li><li>y = 78125 − 4x; из y ≥ 1 следует x ≤ 19531.</li><li>Наибольшее y — при x = 1: 78121, то есть A > 78121.</li><li>Наибольшее x = 19531, то есть A > 19531 (слабее).</li><li>Берём более строгое: A > 78121, A = 78122.</li></ol></div></div><p class="stx">Типичные ошибки</p><p>Взять x = 0 (тогда y = 78125 и получится 78126). Заменить строгое неравенство нестрогим (получится 78121). Решать перебором — это 55 суток вместо одной формулы.</p>`;ok()}});
+
+const E=["Нужно найти наименьшее A, при котором выражение истинно для всех целых положительных x и y сразу. Это не одна пара, а бесконечный набор пар. Дальше разберём, как справиться с таким «при любых».", "Выражение состоит из двух частей, соединённых «или» (∨). Первая: 78125 ≠ y+4x. Вторая: (A>x) ∧ (A>y); «и» связывает сильнее «или». «Или» ложно только тогда, когда ложны обе части. Значит, опасны лишь пары, где y+4x = 78125: у них первая часть ложна, и всё решает вторая.", "Идея «в лоб»: перебирать A = 0, 1, 2…, а для каждого A проверять все пары x и y. Это три вложенных цикла, и шаги перемножаются: N·N·N = N³. O(N) значит «шагов столько же, сколько N», O(N³) — «в N² раз больше». Компьютер делает около 100 миллионов простых шагов в секунду, и этого не хватает.", "Каждая пара (x; y) — точка на плоскости. Нас интересуют точки, где y+4x равно числу из условия. Чтобы видеть всю картину, берём учебное число 25 вместо 78125. Из y + 4x = 25 получаем y = 25 − 4x, а x и y должны быть целыми и не меньше 1.", "Условия A>x и A>y вместе означают: точка лежит внутри квадрата со стороной A. Граница не входит, ведь неравенства строгие. Выражение ложно у тех опасных точек, что остались вне квадрата. Пунктир y = x — диагональ: выше неё точку ограничивает y, ниже — x.", "Те же рассуждения для числа 78125. Прямая y = 78125 − 4x идёт от (1; 78121) до (19531; 1) и пересекает диагональ в точке (15625; 15625). Левее неё точки выше диагонали, их ограничивает y, правее — x, но x не больше 19531. Самая «дальняя» точка — (1; 78121). Справа лупа около этого значения.", "Аналитический способ даёт тот же вывод, но формулами. Выражение ложно только при y+4x = 78125 вне квадрата, значит, нужно, чтобы из этого равенства следовали оба неравенства. Выразим y и найдём, в каких пределах меняется x.", "Теперь сравним A с самыми большими x и y на прямой. Если A больше них, то оно больше и всех остальных. Функция y = 78125 − 4x убывает с ростом x, поэтому наибольшее y достигается при наименьшем x.", "Когда идея понятна, код получается простым: y вычисляется по формуле, остаётся один цикл по x — около 19 тысяч шагов, то есть мгновенно. Функция ищет контрпример: пару, для которой A>x и A>y не выполнено.", "Два способа в сжатом виде. Графический показывает, почему ответ именно такой, аналитический быстрее на экзамене. Общее правило для строгих неравенств: A = (наибольшая координата точки прямой) + 1."],I=[["Прочитайте условие.", "Обратите внимание на слова «наименьшее», «целое неотрицательное», «при любых положительных».", "Нажмите «Дальше»."], ["Оставьте x = 1, y = 78121 и меняйте A: при каком A итог станет 1?", "Поставьте y = 5: итог всегда 1? Почему?", "Ответьте на вопрос под калькулятором."], ["Поставьте N = 1 000, затем N = 78 125 и сравните время в трёх строках.", "Найдите N, при котором тройной цикл ещё укладывается в минуту (около 1 800).", "Ответьте на вопрос про удвоение N."], ["В каждой строке введите y по формуле y = 25 − 4x.", "Следите, как точки появляются на графике и выстраиваются в прямую.", "Ответьте на вопрос про x = 7."], ["Двигайте ползунок A и следите за числом точек вне квадрата.", "Найдите наименьшее A, при котором таких точек нет.", "Определите, какая точка входит в квадрат последней, и введите A."], ["Поставьте A = 78121 и прочитайте сообщение под лупой.", "Увеличьте A на 1 и сравните сообщения.", "Введите наименьшее целое A."], ["Отвечайте на вопросы по порядку: следующий шаг появится после верного ответа.", "В шаге 2 решите 4x ≤ 78124 и введите наибольшее целое x."], ["Подставьте x = 1 в y = 78125 − 4x.", "Сравните два условия и выберите более строгое.", "Запишите наименьшее целое A."], ["Введите A = 78121 и найдите контрпример.", "Введите A = 78122: контрпримеров быть не должно.", "Введите A = 20000 и посмотрите, какая пара не подошла."], ["Прочитайте оба списка и сравните шаги.", "Проверьте правило на числе 81 вместо 78125: должно получиться 78."]];
+let cur=0;const dn=Array(S.length).fill(0),tot=S.filter(s=>!s.intro).length;
+function go(i){cur=i;const s=S[i],no=S.slice(0,i+1).filter(s=>!s.intro).length;
+ $('#left').innerHTML=`<div class="n">${s.intro?'Задание 15 ЕГЭ · разбор':`Сцена ${no} из ${tot}`}</div><h1>${s.t}</h1><div class="lb">Объяснение</div><p>${E[i]}</p><hr><div class="lb">Что сделать</div><ol>${I[i].map(t=>`<li>${t}</li>`).join('')}</ol>`;
+ const v=$('#vis'),nv=v.cloneNode(false);nv.innerHTML='';v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});upd()}
+function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
+ $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
+ $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
+$('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);go(0);
+</script></body></html>

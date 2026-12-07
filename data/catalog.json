@@ -202,6 +202,26 @@
       "homeOrder": 2
     },
     {
+      "id": "logic-expressions-graphs",
+      "title": "Логические выражения. Графики",
+      "description": "Задание 15 из ЕГЭ, которое не получится решить кодом: графическое и аналитическое решения.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "review",
+      "keywords": [
+        "егэ",
+        "задание 15",
+        "логические выражения",
+        "графический способ",
+        "аналитический способ",
+        "наименьшее a"
+      ],
+      "url": "shelves/informatics/review/logic-expressions-graphs.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 9
+    },
+    {
       "id": "divisors",
       "title": "Делители и множители",
       "description": "Введите число от 1 до 100 млн, чтобы увидеть его делители и разложение на простые множители. Помогает разобраться с делимостью.",
