@@ -450,7 +450,7 @@
           <button id="restart" type="button">↻ Заново</button>
         </div>
       </div>
-      <div class="panel" aria-live="polite">
+      <div class="panel" id="exercise-panel" aria-live="polite">
         <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
         <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
             id="bar"></i></div>
@@ -733,7 +733,16 @@
       set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
     };
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
-    const scene = n => [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+    const embedded = new URLSearchParams(location.search).get("embed") === "1";
+    function scene(n) {
+      [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+      if (!embedded) return;
+      const anchor = n === 1 ? $("exercise-panel") : $("scene" + n);
+      const top = Math.round(anchor.getBoundingClientRect().top + window.scrollY);
+      document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
+      document.documentElement.classList.add("site-embed-aligned");
+      window.scrollTo({ top, behavior: "instant" });
+    }
     const qLen = () => size === 0 ? DICT.length : Math.min(size, DICT.length);
 
     function buildSizes() {

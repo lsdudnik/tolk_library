@@ -105,12 +105,22 @@
     });
   }
 
+  const embedWorkspace = new URLSearchParams(location.search).get("embed") === "1"
+    ? $("[data-embed-workspace]") : null;
+
   function showScreen(id) {
     stopSpeech();
     screens.forEach(s => $("#" + s).hidden = s !== id);
     const stepMap = { "lang-screen": 0, "entry-screen": 1, "review-screen": 2, "study-screen": 3 };
     setStep(stepMap[id] ?? 0);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (embedWorkspace) {
+      const top = Math.round(window.scrollY + embedWorkspace.getBoundingClientRect().top);
+      document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
+      document.documentElement.classList.add("site-embed-aligned");
+      window.scrollTo({ top, behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function countLabel(n) {
