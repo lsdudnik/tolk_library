@@ -125,7 +125,7 @@
       touch-action: manipulation
     }
 
-    main button:hover:not(:disabled) {
+    main button:hover:not(:disabled, [aria-disabled="true"]) {
       background: var(--btnh)
     }
 
@@ -134,7 +134,8 @@
       color: var(--surface)
     }
 
-    main button:disabled {
+    main button:disabled,
+    main button[aria-disabled="true"] {
       cursor: default
     }
 
@@ -205,7 +206,7 @@
       border-color: var(--ink)
     }
 
-    main .prim:hover:not(:disabled) {
+    main .prim:hover:not(:disabled, [aria-disabled="true"]) {
       background: #43474e
     }
 
@@ -337,7 +338,7 @@
       min-height: 48px
     }
 
-    .ans:disabled {
+    .ans:read-only {
       background: var(--btn)
     }
 
@@ -545,7 +546,7 @@
           <button id="restart" type="button">↻ Заново</button>
         </div>
       </div>
-      <div class="panel" aria-live="polite">
+      <div class="panel">
         <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
         <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
             id="bar"></i></div>
@@ -560,13 +561,15 @@
         </div>
         <div class="row" id="hintRow" style="justify-content:center;margin-top:8px;min-height:46px">
           <button id="hintBtn" type="button">💡 Подсказка</button>
-          <button id="next" class="prim" type="button" hidden>Дальше →</button>
         </div>
         <div class="feedback" id="feedback">
           <p class="feedback-empty small" id="fbEmpty">Подсказка объяснит разницу в значениях, а после ответа здесь появится разбор.</p>
-          <div class="box hint" id="hint" hidden></div>
-          <div class="box res" id="res" hidden></div>
+          <div role="status">
+            <div class="box hint" id="hint" hidden></div>
+            <div class="box res" id="res" hidden></div>
+          </div>
         </div>
+        <button id="next" class="prim" type="button" hidden>Дальше →</button>
       </div>
     </section>
 
@@ -789,9 +792,12 @@
         $("typing").hidden = false;
         const a = $("ans");
         a.value = "";
-        a.disabled = false;
-        $("check").disabled = false;
-        $("skip").disabled = false;
+        a.readOnly = false;
+        a.removeAttribute("tabindex");
+        [$("check"), $("skip")].forEach(b => {
+          b.removeAttribute("aria-disabled");
+          b.removeAttribute("tabindex");
+        });
       } else {
         $("task").textContent = "Выберите слово, которое подходит по смыслу.";
         sent.append(sentence(q, "gap"));
@@ -811,7 +817,7 @@
 
       const hb = $("hintBtn");
       hb.disabled = false;
-      hb.hidden = false;
+      $("hintRow").hidden = false;
       hb.textContent = "💡 Подсказка";
       $("fbEmpty").hidden = false;
       $("hint").hidden = true;
@@ -841,7 +847,8 @@
 
       if (mode === "choose") {
         [...$("opts").children].forEach(b => {
-          b.disabled = true;
+          b.setAttribute("aria-disabled", "true");
+          b.tabIndex = -1;
           const mk = b.querySelector(".marker");
           if (b.dataset.w === q.r) {
             b.classList.add("right");
@@ -852,9 +859,12 @@
           }
         });
       } else {
-        $("ans").disabled = true;
-        $("check").disabled = true;
-        $("skip").disabled = true;
+        $("ans").readOnly = true;
+        $("ans").tabIndex = -1;
+        [$("check"), $("skip")].forEach(b => {
+          b.setAttribute("aria-disabled", "true");
+          b.tabIndex = -1;
+        });
       }
 
       $("sc").textContent = "верно: " + score;
@@ -873,12 +883,10 @@
 
       $("fbEmpty").hidden = true;
       $("hint").hidden = true;
-      $("hintBtn").disabled = true;
-      $("hintBtn").hidden = true;
+      $("hintRow").hidden = true;
       const nx = $("next");
       nx.textContent = pos === queue.length - 1 ? "Завершить" : "Дальше →";
       nx.hidden = false;
-      nx.focus();
     }
 
     function check(skipped) {

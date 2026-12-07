@@ -3,7 +3,7 @@
   --chrome-muted: #62676C;
   --chrome-paper: #F5F5F5;
   --chrome-orange: #E85416;
-  --chrome-orange-ink: #A14214;
+  --chrome-orange-ink: var(--interface-focus, #A14214);
   --chrome-heading: 'Unbounded', sans-serif;
   --chrome-mono: 'Anonymous Pro', monospace;
 }
@@ -42,7 +42,7 @@ body.has-site-chrome {
 
 #site-header .site-back {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--interface-target-size, 44px);
   align-items: center;
   gap: 10px;
   color: var(--chrome-muted);
@@ -63,14 +63,14 @@ body.has-site-chrome {
 
 #site-header .site-copy-link {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--interface-target-size, 44px);
   align-items: center;
   padding: 8px 14px;
   border: 1px solid rgba(48, 50, 54, .22);
   border-radius: 999px;
   background: transparent;
   color: var(--chrome-ink);
-  font: 700 13px var(--chrome-mono);
+  font: 700 var(--interface-text-small, .875rem) var(--chrome-mono);
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
@@ -82,7 +82,7 @@ body.has-site-chrome {
 }
 
 #site-header .site-copy-link:focus-visible {
-  outline: 3px solid #F68352;
+  outline: 3px solid var(--chrome-orange-ink);
   outline-offset: 4px;
 }
 
@@ -153,7 +153,7 @@ body.has-site-chrome {
 #site-footer .site-footer-links a:hover,
 #site-footer .site-footer-links a:focus-visible { color: var(--chrome-orange); text-decoration: underline; text-underline-offset: 4px; }
 #site-header a:focus-visible,
-#site-footer a:focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
+#site-footer a:focus-visible { outline: 3px solid var(--chrome-orange-ink); outline-offset: 4px; }
 
 #site-page-content { width: 100%; min-width: 0; margin-inline: auto; }
 
@@ -230,7 +230,7 @@ body.has-site-chrome {
 
 .site-channel-dialog-close:hover { background: #FBE0D3; }
 .site-channel-dialog-close:focus-visible,
-.site-channel-options a:focus-visible { outline: 3px solid #F68352; outline-offset: 3px; }
+.site-channel-options a:focus-visible { outline: 3px solid var(--chrome-orange-ink); outline-offset: 3px; }
 
 .site-channel-dialog-copy { margin: 18px 0 14px; color: #52555A; }
 
@@ -275,7 +275,7 @@ body.has-site-chrome {
 @media (max-width: 480px) {
   #site-header.site-header { flex-wrap: wrap; padding-block: 10px; }
   #site-header .site-header-right { gap: 10px; }
-  #site-header .site-copy-link { padding: 8px 12px; font-size: 12px; }
+  #site-header .site-copy-link { padding-inline: 12px; }
   #site-footer.site-footer { flex-wrap: wrap; gap: 10px; }
   #site-footer .site-footer-right { gap: 12px; }
   #site-footer .site-footer-links { gap: 12px; }

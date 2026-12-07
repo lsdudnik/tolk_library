@@ -1,11 +1,13 @@
 (() => {
   const initializeInteractions = () => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll("[data-exam-shelf]").forEach((wrap) => {
     const shelf = wrap.querySelector(".bookshelf--exam");
     const buttons = Array.from(wrap.querySelectorAll("[data-scroll-direction]"));
     const updateArrows = () => {
       const maxScroll = shelf.scrollWidth - shelf.clientWidth;
       const isScrollable = maxScroll > 1;
+      shelf.tabIndex = isScrollable ? 0 : -1;
       wrap.classList.toggle("is-scrollable", isScrollable);
       buttons.forEach((button) => {
         const direction = Number(button.dataset.scrollDirection);
@@ -15,113 +17,56 @@
       });
     };
     buttons.forEach((button) => button.addEventListener("click", () => {
-      shelf.scrollBy({ left: Number(button.dataset.scrollDirection) * shelf.clientWidth * .72, behavior: "smooth" });
+      shelf.scrollBy({
+        left: Number(button.dataset.scrollDirection) * shelf.clientWidth * .72,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
     }));
     shelf.addEventListener("scroll", updateArrows, { passive: true });
     window.addEventListener("resize", updateArrows);
     updateArrows();
   });
 
-  const items = Array.from(document.querySelectorAll("[data-book-item]"));
-  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  let openItem = null;
 
-  function sync(item) {
-    const toggle = item.querySelector(".book-cover");
+  function setExpanded(item, expanded) {
+    item.querySelector(".book-cover").setAttribute("aria-expanded", String(expanded));
+    item.querySelector(".book-detail").hidden = !expanded;
+    openItem = expanded ? item : null;
+  }
+
+  function closeItem(item) {
     const detail = item.querySelector(".book-detail");
-    const expanded = item.classList.contains("is-open")
-      || item.classList.contains("is-peeked")
-      || item.classList.contains("is-focused");
-    toggle.setAttribute("aria-expanded", String(expanded));
-    detail.setAttribute("aria-hidden", String(!expanded));
-    detail.inert = !expanded;
+    if (detail.contains(document.activeElement)) {
+      item.querySelector(".book-cover").focus();
+    }
+    setExpanded(item, false);
   }
 
-  function resetPreview(item) {
-    item.classList.remove("is-peeked", "is-focused");
-    sync(item);
-  }
-
-  function closeItem(item, restoreFocus = false) {
-    item.classList.remove("is-open", "is-peeked", "is-focused");
-    item.dataset.suppressFocusPreview = restoreFocus ? "true" : "false";
-    sync(item);
-    if (restoreFocus) item.querySelector(".book-cover").focus();
-  }
-
-  items.forEach((item) => {
+  document.querySelectorAll("[data-book-item]").forEach((item) => {
     const toggle = item.querySelector(".book-cover");
-    const detail = item.querySelector(".book-detail");
-    const close = item.querySelector(".book-close");
-
     toggle.addEventListener("click", () => {
-      if (item.classList.contains("is-open")) {
-        closeItem(item, true);
+      if (openItem === item) {
+        closeItem(item);
         return;
       }
-
-      items.forEach((other) => {
-        if (other !== item && other.classList.contains("is-open")) {
-          closeItem(other, other.contains(document.activeElement));
-        }
-      });
-
-      item.classList.remove("is-peeked");
-      item.classList.add("is-open");
-      sync(item);
-      requestAnimationFrame(() => item.querySelector(".book-open").focus());
+      if (openItem) closeItem(openItem);
+      setExpanded(item, true);
     });
-
-    item.addEventListener("pointerenter", (event) => {
-      if (canHover.matches && event.pointerType !== "touch") {
-        item.classList.add("is-peeked");
-        sync(item);
-      }
+    item.querySelector(".book-close").addEventListener("click", () => {
+      toggle.focus();
+      closeItem(item);
     });
-
-    item.addEventListener("pointerleave", () => {
-      if (!item.classList.contains("is-open")) resetPreview(item);
-    });
-
-    item.addEventListener("focusin", () => {
-      if (item.dataset.suppressFocusPreview !== "true") {
-        item.classList.add("is-focused");
-        sync(item);
-      }
-    });
-
-    item.addEventListener("focusout", (event) => {
-      if (!item.contains(event.relatedTarget)) {
-        item.classList.remove("is-focused");
-        item.dataset.suppressFocusPreview = "false";
-        if (!item.classList.contains("is-open")) resetPreview(item);
-        else sync(item);
-      }
-    });
-
-    close.addEventListener("click", () => closeItem(item, true));
-    sync(item);
   });
 
   document.addEventListener("click", (event) => {
-    if (!event.target.closest("[data-book-item]")) {
-      items.forEach((item) => {
-        if (item.classList.contains("is-open")) {
-          closeItem(item, item.contains(document.activeElement));
-        } else {
-          resetPreview(item);
-        }
-      });
-    }
+    if (openItem && !event.target.closest("[data-book-item]")) closeItem(openItem);
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    const activeItem = items.find((item) =>
-      item.classList.contains("is-open") && item.contains(document.activeElement)
-    ) || items.find((item) => item.classList.contains("is-open"));
-    if (activeItem) {
+    if (event.key === "Escape" && openItem?.contains(document.activeElement)) {
       event.preventDefault();
-      closeItem(activeItem, true);
+      closeItem(openItem);
     }
   });
 
