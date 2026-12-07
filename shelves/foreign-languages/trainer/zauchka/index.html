@@ -106,7 +106,12 @@
           </div>
           <button type="button" class="text-button" id="change-lang-btn">← Сменить язык</button>
         </div>
-        <label class="field-label" for="word-input">Вставьте слова, фразы или понятия</label>
+        <fieldset class="entry-format">
+          <legend class="field-label">Что в списке?</legend>
+          <label><input type="radio" name="entry-format" value="words" checked> Только слова</label>
+          <label><input type="radio" name="entry-format" id="pairs-format" value="pairs"> Слова с переводом</label>
+        </fieldset>
+        <label class="field-label" for="word-input" id="input-label">Вставьте слова или фразы</label>
         <textarea id="word-input" rows="7"
           placeholder="empezar&#10;terminar&#10;acabar&#10;tener ganas&#10;darse cuenta"></textarea>
         <div class="field-hint"><span>Каждый элемент с новой строки или через «;» (запятые внутри фраз
@@ -193,19 +198,21 @@
         <div id="flash-mode" class="exercise" hidden>
           <p class="exercise-kicker">Нажмите на карточку или <kbd>Space</kbd>, чтобы перевернуть</p>
           <div class="flash-stage">
-            <div class="flash-card" id="flash-card" role="button" tabindex="0" aria-label="Перевернуть карточку">
+            <div class="flash-card" id="flash-card">
               <div class="flash-face flash-front">
                 <span class="flash-tag" id="flash-front-tag">Слово</span>
                 <div class="flash-word" id="flash-word">empezar</div>
+                <button type="button" class="flash-flip" aria-label="Перевернуть карточку" aria-describedby="flash-word"></button>
+                <button type="button" class="flash-speak" id="speak-flash-btn" aria-label="Озвучить слово" title="Озвучить слово (A)">🔊</button>
               </div>
-              <div class="flash-face flash-back">
+              <div class="flash-face flash-back" inert>
                 <span class="flash-tag" id="flash-back-tag">Перевод</span>
                 <div class="flash-answer" id="flash-answer">начинать</div>
+                <button type="button" class="flash-flip" aria-label="Перевернуть карточку" aria-describedby="flash-answer"></button>
               </div>
             </div>
           </div>
           <div class="flash-controls">
-            <button type="button" class="button button-quiet" id="speak-flash-btn">🔊 Озвучить <kbd>A</kbd></button>
             <button type="button" class="button button-primary centered" id="reveal-btn">Перевернуть
               <kbd>Space</kbd></button>
           </div>

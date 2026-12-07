@@ -279,6 +279,31 @@ h1 span {
 }
 
 /* Поля и кнопки */
+.entry-format {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.entry-format label {
+  display: inline-block;
+  margin: 0 16px 6px 0;
+  cursor: pointer;
+}
+
+.entry-format input {
+  accent-color: var(--orange);
+}
+
+.word-table .has-suggestion {
+  background: #fff3e9;
+}
+
+.translation-suggestion {
+  margin: 4px 8px;
+  text-align: left;
+}
+
 .field-label {
   display: block;
   margin-bottom: 9px;
@@ -679,6 +704,32 @@ kbd {
   -webkit-backface-visibility: hidden;
 }
 
+.flash-flip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flash-speak {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.flash-face:has(.flash-speak) {
+  padding-block: 46px;
+}
+
 .flash-back {
   transform: rotateY(180deg);
   background: linear-gradient(180deg, #fff 0%, #fff7f2 100%);
@@ -1005,10 +1056,6 @@ a:focus-visible,
   .lang-pair-bar {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .swap-btn {
-    width: 100%;
   }
 
   .study-settings {

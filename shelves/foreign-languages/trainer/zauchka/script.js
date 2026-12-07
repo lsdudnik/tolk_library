@@ -38,8 +38,42 @@
   const saveStore = (store) => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   const normalize = (s) => String(s || "").trim().replace(/\s+/g, " ");
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  // Режем только по переводу строки и точке с запятой, чтобы фразы с запятыми не дробились
-  const splitWords = (text) => [...new Set(text.split(/[\n;]+/).map(normalize).filter(Boolean))];
+  function stripListMarkers(text) {
+    return normalize(text).replace(/^(?:(?:[•●▪◦‣·>]+|[*+\p{Pd}−](?=\s|$)|\d+[.)](?=\s|$)|\[[ xX]\])\s*)+/u, "");
+  }
+
+  function cleanEntry(text) {
+    let value = stripListMarkers(text);
+    let previous;
+    do {
+      previous = value;
+      value = value
+        .replace(/[\s,，、:：•●▪◦‣·|\u200B\uFEFF]+$/u, "")
+        .replace(/(?:\s+[\p{Pd}−]+|(?<!\.)\.|。)$/u, match =>
+          match === "." && /(?:\p{L}\.){2,}$/u.test(value) ? match : "")
+        .replace(/^(_{1,3}|\*{1,3}|\x60+)(.+?)\1$/u, "$2")
+        .replace(/[*_\x60]+$/u, "")
+        .trimEnd();
+    } while (value !== previous);
+    return value;
+  }
+
+  function parseEntries(text, pairs) {
+    const entries = new Map();
+    for (const line of text.split(/[\n;]+/)) {
+      const entry = stripListMarkers(line);
+      if (!entry) continue;
+      // Сначала ищем отдельное тире, чтобы сохранить дефисы внутри слов.
+      const dash = pairs && (/\s[\p{Pd}−]+|[\p{Pd}−]+\s/u.exec(entry)
+        || /[–—―−]/u.exec(entry) || /[\p{Pd}]/u.exec(entry));
+      const term = dash ? cleanEntry(entry.slice(0, dash.index)) : cleanEntry(entry);
+      const meaning = dash ? cleanEntry(entry.slice(dash.index + dash[0].length)) : "";
+      if (term || meaning) entries.set(JSON.stringify([term, meaning]), { term, meaning });
+    }
+    return [...entries.values()];
+  }
+
+  const readEntries = () => parseEntries($("#word-input").value, $("#pairs-format").checked);
   const getLang = (code) => LANGUAGES.find(l => l.code === code) || { code, tts: code, name: code.toUpperCase(), short: code.toUpperCase() };
 
   function stopSpeech() {
@@ -152,7 +186,7 @@
     const tgtObj = getLang(targetLang);
 
     $("#active-pair-label").textContent = `${srcObj.name} → ${tgtObj.name}`;
-    $("#word-input").placeholder = srcObj.placeholder || "Введите слова или фразы построчно";
+    updateEntryFormat();
     $("#th-term").textContent = `Слово / фраза (${srcObj.name})`;
     $("#th-meaning").textContent = `Перевод (${tgtObj.name})`;
     $("#dir-term-opt").textContent = `${srcObj.name} → ${tgtObj.name}`;
@@ -181,6 +215,7 @@
       const set = loadStore().sets.find(x => x.id === b.dataset.open);
       if (set) {
         words = structuredClone(set.words);
+        $("#translation-status").textContent = "";
         currentSetId = set.id;
         if (set.sourceLang && set.targetLang) {
           sourceLang = set.sourceLang;
@@ -206,8 +241,17 @@
     renderSavedList("#saved-area-step0", "#saved-list-step0");
   }
 
+  function updateEntryFormat() {
+    const pairs = $("#pairs-format").checked;
+    $("#input-label").textContent = pairs ? "Вставьте пары через тире" : "Вставьте слова или фразы";
+    $("#word-input").placeholder = pairs ? "Слово — перевод" : getLang(sourceLang).placeholder;
+    $("#translate-btn").innerHTML = (pairs ? "Проверить пары" : "Найти переводы") + " <span>↗</span>";
+    $("#manual-btn").hidden = pairs;
+    updateInputCount();
+  }
+
   function updateInputCount() {
-    $("#input-count").textContent = countLabel(splitWords($("#word-input").value).length);
+    $("#input-count").textContent = countLabel(readEntries().length);
   }
 
   // --- Шаг 02: Проверка и редактирование ---
@@ -220,16 +264,40 @@
         <td><input aria-label="Перевод" data-field="meaning" data-index="${i}" value="${escapeHtml(w.meaning || "")}" placeholder="Добавьте перевод"></td>
         <td><button type="button" class="remove-row" data-remove="${i}" aria-label="Удалить строку">×</button></td>`;
       body.append(tr);
+      showSuggestion(tr, w);
     });
     $("#review-count").textContent = countLabel(words.length);
     body.querySelectorAll("input").forEach(input => input.addEventListener("input", () => {
       const w = words[Number(input.dataset.index)];
       w[input.dataset.field] = input.value;
+      w.edited = true;
+      delete w.suggestion;
+      showSuggestion(input.closest("tr"), w);
     }));
     body.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", () => {
       words.splice(Number(btn.dataset.remove), 1);
       renderReview();
     }));
+  }
+
+  function showSuggestion(row, word) {
+    const cell = row.cells[1];
+    cell.querySelector("button")?.remove();
+    cell.classList.toggle("has-suggestion", Boolean(word.suggestion));
+    if (!word.suggestion) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "text-button translation-suggestion";
+    button.textContent = "Заменить на «" + word.suggestion + "» (Google)";
+    button.addEventListener("click", () => {
+      word.meaning = word.suggestion;
+      const input = cell.querySelector("input");
+      input.value = word.meaning;
+      delete word.suggestion;
+      showSuggestion(row, word);
+      input.focus();
+    });
+    cell.append(button);
   }
 
   function addRow() {
@@ -267,13 +335,19 @@
     return false;
   }
 
-  async function fetchGoogleTranslate(query) {
+  async function fetchGoogleTranslate(query, alternatives, from = sourceLang, to = targetLang) {
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sourceLang)}&tl=${encodeURIComponent(targetLang)}&dt=t&dt=bd&q=${encodeURIComponent(query)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(from)}&tl=${encodeURIComponent(to)}&dt=t&dt=bd&q=${encodeURIComponent(query)}`;
       const res = await fetch(url);
       if (!res.ok) return "";
       const data = await res.json();
 
+      const main = Array.isArray(data?.[0]) ? data[0].map(chunk => chunk?.[0] || "").join("") : "";
+      if (alternatives) {
+        const dictionary = Array.isArray(data?.[1]) ? data[1] : [];
+        alternatives.push(...[main, ...dictionary.flatMap(group => group?.[1] || [])]
+          .filter(value => typeof value === "string" && value.trim()));
+      }
       const wordCount = query.split(/\s+/).length;
 
       // Для одиночных слов берём до 3 словарных значений, для фраз и сочетаний — цельный перевод
@@ -292,7 +366,6 @@
         if (variants.length) return variants.join(", ");
       }
 
-      const main = Array.isArray(data?.[0]) ? data[0].map(chunk => chunk?.[0] || "").join("") : "";
       return isGarbageTranslation(query, main) ? "" : normalize(main).toLowerCase();
     } catch {
       return "";
@@ -364,35 +437,67 @@
     return await fetchBackupTranslate(query);
   }
 
+  function differsClearly(meaning, alternatives) {
+    const tokens = text => text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "")
+      .match(/[\p{L}\p{N}]+/gu) || [];
+    const given = tokens(meaning);
+    const known = alternatives.flatMap(tokens);
+    // Общие слова и близкие формы не требуют подсказки.
+    return given.length > 0 && known.length > 0 && !given.some(a => known.some(b =>
+      a === b || (Math.min(a.length, b.length) >= 4 && a.slice(0, 3) === b.slice(0, 3))));
+  }
+
+  async function checkPair(term, meaning) {
+    const forward = [];
+    await fetchGoogleTranslate(term, forward);
+    if (!forward.length) return null;
+    if (!differsClearly(meaning, forward)) return "";
+    // Обратная проверка помогает распознать синоним, пропущенный в прямом переводе.
+    const reverse = [];
+    await fetchGoogleTranslate(meaning, reverse, targetLang, sourceLang);
+    if (!reverse.length) return null;
+    return differsClearly(term, reverse) ? forward[0] : "";
+  }
+
   async function translateList() {
-    const terms = splitWords($("#word-input").value);
-    if (!terms.length) { alert("Сначала добавьте хотя бы одно слово или фразу."); return; }
+    const pairs = $("#pairs-format").checked;
+    const batch = readEntries();
+    if (!batch.length) { alert("Сначала добавьте хотя бы одно слово или фразу."); return; }
     currentSetId = null;
-    words = terms.map(term => ({ term, meaning: "" }));
-    $("#translate-btn").disabled = true;
-    $("#translate-btn").textContent = "Ищу переводы…";
-    $("#translation-status").textContent = "Подбираем точные значения…";
+    words = batch;
+    $("#translation-status").textContent = pairs ? "Сверяем переводы с Google…" : "Подбираем переводы…";
     showScreen("review-screen");
     renderReview();
 
-    for (let i = 0; i < words.length; i++) {
-      try {
-        words[i].meaning = await lookupTranslation(words[i].term);
-      } catch {
-        words[i].meaning = "";
+    const active = () => words === batch && !$("#review-screen").hidden;
+    let unavailable = 0;
+    for (const word of [...batch]) {
+      if (!active()) return;
+      if (!batch.includes(word) || word.edited || !word.term || (pairs && !word.meaning)) continue;
+      const result = pairs
+        ? await checkPair(word.term, word.meaning)
+        : await lookupTranslation(word.term);
+      if (!active()) return;
+      const rowIndex = batch.indexOf(word);
+      if (rowIndex < 0 || word.edited) continue;
+      const row = $("#word-rows").children[rowIndex];
+      if (pairs) {
+        if (result === null) unavailable++;
+        else if (result) {
+          word.suggestion = result;
+          showSuggestion(row, word);
+        }
+      } else {
+        word.meaning = result;
+        row.querySelector('[data-field="meaning"]').value = result;
       }
-      const row = $("#word-rows").children[i];
-      const input = row?.querySelector('[data-field="meaning"]');
-      if (input && document.activeElement !== input) input.value = words[i].meaning;
-      $("#translation-status").textContent = `Обработано ${i + 1} из ${words.length}. Проверьте значения перед началом.`;
     }
 
-    const missing = words.filter(w => !w.meaning).length;
-    $("#translation-status").textContent = missing
-      ? `Не удалось автоматически перевести ${missing} ${countLabel(missing)}. Заполните их вручную.`
-      : "Переводы готовы. Проверьте, подходят ли они к Вашему уроку.";
-    $("#translate-btn").disabled = false;
-    $("#translate-btn").innerHTML = 'Найти переводы <span>↗</span>';
+    const missing = batch.filter(word => !word.term || !word.meaning).length;
+    const status = pairs
+      ? (unavailable ? "Часть переводов не удалось сверить с Google." : "Проверка завершена.")
+      : "Поиск переводов завершён.";
+    $("#translation-status").textContent = status + (missing ? " Заполните пустые поля вручную." : "");
   }
 
   function saveCurrentSet() {
@@ -427,7 +532,7 @@
   }
 
   function startStudy(selectedMode, selectedWords = words) {
-    if (selectedWords.length < 2) { alert("Нужно хотя бы две пары."); return; }
+    if (!selectedWords.length) return;
     mode = selectedMode || "mixed";
     direction = $("#flash-direction").value || "term";
     queue = [...selectedWords].sort(() => Math.random() - .5);
@@ -438,8 +543,8 @@
   }
 
   function activeMode() {
-    if (mode !== "mixed") return mode;
-    return ["flash", "quiz", "match"][index % 3];
+    const exercise = mode === "mixed" ? ["flash", "quiz", "match"][index % 3] : mode;
+    return exercise === "match" && queue.length - index === 1 ? "flash" : exercise;
   }
 
   function updateProgress() {
@@ -474,7 +579,9 @@
     const srcName = getLang(sourceLang).name;
     const tgtName = getLang(targetLang).name;
 
-    card.classList.remove("is-flipped");
+    const studyFace = card.querySelector(isMeaningFront ? ".flash-back" : ".flash-front");
+    studyFace.append($("#speak-flash-btn"));
+    setFlashSide(false);
     $("#flash-front-tag").textContent = isMeaningFront ? tgtName : srcName;
     $("#flash-back-tag").textContent = isMeaningFront ? srcName : tgtName;
     $("#flash-word").textContent = getPrompt(item);
@@ -483,17 +590,36 @@
     $("#flash-rating").hidden = true;
   }
 
+  function setFlashSide(back) {
+    const card = $("#flash-card");
+    const frontFace = card.querySelector(".flash-front");
+    const backFace = card.querySelector(".flash-back");
+    const moveFocus = card.contains(document.activeElement) || document.activeElement === $("#reveal-btn");
+    card.classList.toggle("is-flipped", back);
+    frontFace.inert = back;
+    backFace.inert = !back;
+    if (moveFocus) (back ? backFace : frontFace).querySelector(".flash-flip").focus();
+    if ($("#speak-flash-btn").parentElement.inert) stopSpeech();
+  }
+
+  function speakFlash() {
+    const button = $("#speak-flash-btn");
+    if (!$("#flash-mode").hidden && !button.parentElement.inert && queue[index]) {
+      speakStudyTerm(queue[index].term, button);
+    }
+  }
+
   function revealFlash() {
     if (flashRevealed) return;
     flashRevealed = true;
-    $("#flash-card").classList.add("is-flipped");
+    setFlashSide(true);
     $("#reveal-btn").hidden = true;
     $("#flash-rating").hidden = false;
   }
 
   function toggleFlash() {
     if (!flashRevealed) revealFlash();
-    else $("#flash-card").classList.toggle("is-flipped");
+    else setFlashSide(!$("#flash-card").classList.contains("is-flipped"));
   }
 
   function rateFlash(known) {
@@ -511,8 +637,19 @@
     $("#quiz-feedback").className = "feedback";
     $("#next-quiz-btn").hidden = true;
 
-    const distractors = words.filter(w => w.term !== current.term).sort(() => Math.random() - .5).slice(0, 3);
-    const options = [current, ...distractors].sort(() => Math.random() - .5);
+    const answer = getAnswer(current);
+    const textKey = text => normalize(text).normalize("NFC").toLowerCase();
+    const prompt = textKey(getPrompt(current));
+    const validAnswers = new Set(words.filter(w => textKey(getPrompt(w)) === prompt)
+      .map(w => textKey(getAnswer(w))));
+    const distractors = new Map();
+    for (const word of words) {
+      const candidate = getAnswer(word);
+      const key = textKey(candidate);
+      if (!validAnswers.has(key)) distractors.set(key, candidate);
+    }
+    const otherOptions = [...distractors.values()].sort(() => Math.random() - .5).slice(0, 3);
+    const options = [answer, ...otherOptions].sort(() => Math.random() - .5);
     const wrap = $("#quiz-options");
     wrap.innerHTML = "";
 
@@ -520,11 +657,11 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option";
-      btn.textContent = getAnswer(option);
+      btn.textContent = option;
       btn.addEventListener("click", () => {
         if (quizLocked) return;
         quizLocked = true;
-        const right = option.term === current.term;
+        const right = option === answer;
         btn.classList.add(right ? "correct" : "wrong");
         if (right) {
           correct++;
@@ -534,7 +671,7 @@
           errors.push(current);
           $("#quiz-feedback").textContent = `Не совсем. Правильный ответ: ${getAnswer(current)}`;
           $("#quiz-feedback").classList.add("bad");
-          [...wrap.children].forEach((el, i) => { if (options[i].term === current.term) el.classList.add("correct"); });
+          [...wrap.children].forEach((el, i) => { if (options[i] === answer) el.classList.add("correct"); });
         }
         [...wrap.children].forEach(el => el.disabled = true);
         $("#next-quiz-btn").hidden = false;
@@ -546,8 +683,7 @@
   function renderMatch() {
     $("#match-mode").hidden = false;
     const chunk = queue.slice(index, index + Math.min(5, queue.length - index));
-    if (chunk.length < 2) { index = queue.length; nextExercise(); return; }
-    matchState = { chunk, selected: null, matched: new Set(), mistakes: new Set() };
+    matchState = { chunk, selected: null, remaining: new Set(chunk), mistakes: new Set() };
     $("#match-feedback").textContent = "";
     $("#next-match-btn").hidden = true;
 
@@ -564,7 +700,6 @@
         btn.type = "button";
         btn.className = "match-card";
         btn.textContent = col === 0 ? getPrompt(w) : getAnswer(w);
-        btn.dataset.term = w.term;
         btn.dataset.col = col;
         btn.addEventListener("click", () => selectMatch(btn));
         column.append(btn);
@@ -574,7 +709,7 @@
   }
 
   function selectMatch(btn) {
-    if (!matchState || matchState.matched.has(btn.dataset.term) || btn.disabled) return;
+    if (!matchState || btn.disabled) return;
     if (!matchState.selected) {
       matchState.selected = btn;
       btn.classList.add("selected");
@@ -587,24 +722,25 @@
       btn.classList.add("selected");
       return;
     }
-    const term = first.dataset.col === "0" ? first.dataset.term : btn.dataset.term;
-    const answerText = first.dataset.col === "1" ? first.textContent : btn.textContent;
-    const pair = matchState.chunk.find(w => w.term === term);
+    const prompt = first.dataset.col === "0" ? first.textContent : btn.textContent;
+    const answer = first.dataset.col === "1" ? first.textContent : btn.textContent;
+    const candidates = [...matchState.remaining].filter(w => getPrompt(w) === prompt);
+    const pair = candidates.find(w => getAnswer(w) === answer);
     first.classList.remove("selected");
     matchState.selected = null;
 
-    if (pair && getAnswer(pair) === answerText) {
-      matchState.matched.add(term);
+    if (pair) {
+      matchState.remaining.delete(pair);
       [first, btn].forEach(el => { el.classList.add("matched"); el.disabled = true; });
       correct++;
       $("#match-feedback").textContent = "Есть пара!";
       $("#match-feedback").className = "feedback good";
-      if (matchState.matched.size === matchState.chunk.length) {
+      if (!matchState.remaining.size) {
         $("#next-match-btn").hidden = false;
         $("#match-feedback").textContent = "Все пары найдены!";
       }
     } else {
-      matchState.mistakes.add(term);
+      matchState.mistakes.add(candidates[0]);
       [first, btn].forEach(el => {
         el.classList.add("mismatch");
         setTimeout(() => el.classList.remove("mismatch"), 360);
@@ -617,7 +753,7 @@
 
   function nextMatch() {
     const chunk = matchState.chunk;
-    chunk.forEach(w => { if (matchState.mistakes.has(w.term)) errors.push(w); });
+    chunk.forEach(w => { if (matchState.mistakes.has(w)) errors.push(w); });
     index += chunk.length;
     nextExercise();
   }
@@ -645,12 +781,13 @@
   // --- События навигации, озвучки и клавиатуры ---
   $("#confirm-lang-btn").addEventListener("click", () => showScreen("entry-screen"));
   $("#change-lang-btn").addEventListener("click", () => showScreen("lang-screen"));
+  document.querySelectorAll('[name="entry-format"]').forEach(radio => radio.addEventListener("change", updateEntryFormat));
   $("#word-input").addEventListener("input", updateInputCount);
   $("#translate-btn").addEventListener("click", translateList);
   $("#manual-btn").addEventListener("click", () => {
-    const terms = splitWords($("#word-input").value);
-    if (!terms.length) { alert("Сначала добавьте слова или фразы."); return; }
-    words = terms.map(term => ({ term, meaning: "" }));
+    const entries = readEntries();
+    if (!entries.length) { alert("Сначала добавьте слова или фразы."); return; }
+    words = entries;
     currentSetId = null;
     $("#translation-status").textContent = "Заполните переводы вручную.";
     renderReview();
@@ -668,19 +805,8 @@
   });
 
   $("#reveal-btn").addEventListener("click", revealFlash);
-  $("#flash-card").addEventListener("click", toggleFlash);
-  $("#flash-card").addEventListener("keydown", (e) => {
-    if (e.key === " " || e.key === "Enter") {
-      e.preventDefault();
-      toggleFlash();
-    }
-  });
-
-  $("#speak-flash-btn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    const item = queue[index];
-    if (item) speakStudyTerm(item.term, $("#speak-flash-btn"));
-  });
+  document.querySelectorAll(".flash-flip").forEach(button => button.addEventListener("click", toggleFlash));
+  $("#speak-flash-btn").addEventListener("click", speakFlash);
 
   $("#speak-quiz-btn").addEventListener("click", () => {
     const item = queue[index];
@@ -693,8 +819,7 @@
   $("#next-match-btn").addEventListener("click", nextMatch);
   $("#exit-study-btn").addEventListener("click", exitStudy);
   $("#repeat-errors-btn").addEventListener("click", () => {
-    const unique = [...new Map(errors.map(w => [w.term, w])).values()];
-    startStudy("mixed", unique);
+    startStudy("mixed", [...new Set(errors)]);
   });
   $("#restart-btn").addEventListener("click", () => startStudy(mode, words));
   $("#finish-btn").addEventListener("click", exitStudy);
@@ -704,12 +829,11 @@
     if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 
     if (!$("#flash-mode").hidden) {
-      if (e.key === " ") {
+      if (e.key === " " && !e.target.closest("button")) {
         e.preventDefault();
         toggleFlash();
       } else if (e.key === "a" || e.key === "A" || e.key === "ф" || e.key === "Ф") {
-        const item = queue[index];
-        if (item) speakStudyTerm(item.term, $("#speak-flash-btn"));
+        speakFlash();
       } else if (flashRevealed && e.key === "1") {
         rateFlash(false);
       } else if (flashRevealed && e.key === "2") {
