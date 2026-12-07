@@ -10,19 +10,55 @@
   if (currentPath === rootIndexPath) return;
   if (new URLSearchParams(location.search).get('embed') === '1') {
     const workspace = document.querySelector('[data-embed-workspace]');
-    if (workspace && !location.hash) {
-      // Wait for the material's deferred scripts to build its initial screen.
-      document.addEventListener('DOMContentLoaded', () => {
-        requestAnimationFrame(() => {
-          if (window.scrollY !== 0) return;
-          const top = Math.max(0, Math.ceil(workspace.getBoundingClientRect().top));
-          if (top === 0) return;
+    let anchor = null;
+    if (location.hash) {
+      try {
+        anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch {
+        anchor = null;
+      }
+    }
+    if (workspace && !anchor) {
+      // Wait for the material's deferred scripts and web fonts: both change layout.
+      const align = () => {
+        const root = document.documentElement;
+        const top = Math.max(0, Math.round(workspace.getBoundingClientRect().top + window.scrollY));
+        if (top > 0) {
           // Leave enough document height to align even a short workspace.
-          const root = document.documentElement;
           root.style.setProperty('--embed-workspace-top', top + 'px');
           root.classList.add('site-embed-aligned');
-          window.scrollTo({ top, behavior: 'instant' });
+        }
+        window.scrollTo({ top, behavior: 'instant' });
+        requestAnimationFrame(() => {
+          const delta = Math.round(workspace.getBoundingClientRect().top);
+          if (delta !== 0) window.scrollTo({ top: window.scrollY + delta, behavior: 'instant' });
         });
+      };
+      const waitForAnimations = () => {
+        const animations = typeof document.getAnimations === 'function'
+          ? document.getAnimations().filter((animation) => {
+            const timing = animation.effect && animation.effect.getComputedTiming
+              ? animation.effect.getComputedTiming()
+              : null;
+            return timing && timing.endTime !== Infinity;
+          })
+          : [];
+        if (!animations.length) return Promise.resolve();
+        return Promise.race([
+          Promise.allSettled(animations.map((animation) => animation.finished)),
+          new Promise((resolve) => setTimeout(resolve, 1000)),
+        ]);
+      };
+      const alignAfterFonts = () => {
+        const waitForFonts = document.fonts && document.fonts.ready
+          ? document.fonts.ready.then(() => {}, () => {})
+          : Promise.resolve();
+        waitForFonts.then(waitForAnimations).then(align);
+      };
+      document.addEventListener('DOMContentLoaded', () => {
+        // Force layout so pending fonts start loading before waiting for them.
+        void workspace.offsetHeight;
+        requestAnimationFrame(alignAfterFonts);
       }, { once: true });
     }
     return;

@@ -153,7 +153,7 @@
 <body>
 <main id="quest-page">
 <div id="game-container">
-    <div id="start-screen" class="screen start-screen active">
+    <div id="start-screen" class="screen start-screen active" data-embed-workspace>
         <p class="quest-kicker">Информатика · Python</p>
         <h1>Строковый квест</h1>
         <p class="intro-text">Повторите методы строк в Python: изменение регистра, поиск и замена, проверка символов, индексы и срезы. Вас ждут вопросы с выбором ответа и задания на сопоставление.</p>
@@ -165,7 +165,7 @@
             <div><b>Выбор и пары</b><span>ответьте или сопоставьте</span></div>
             <div><b>До 25 баллов</b><span>за пары начисляются части балла</span></div>
         </div>
-        <button class="btn" onclick="startGame()" data-embed-workspace>Начать квест <span aria-hidden="true">→</span></button>
+        <button class="btn" onclick="startGame()">Начать квест <span aria-hidden="true">→</span></button>
     </div>
 
     <div id="game-screen" class="screen">
