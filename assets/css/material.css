@@ -1,0 +1,92 @@
+:root {
+  --material-paper-warm: #D8D6C9;
+  --material-paper: #F5F5F5;
+  --material-ink: #303236;
+  --material-ink-soft: #52555A;
+  --material-accent: #E85416;
+  --material-action: var(--interface-focus);
+  --material-body-font: 'Zen Maru Gothic', system-ui, sans-serif;
+  --material-heading-font: 'Unbounded', system-ui, sans-serif;
+  --material-mono-font: 'Anonymous Pro', monospace;
+  --material-title: clamp(2rem, 5vw, 3rem);
+  --material-section: clamp(1.375rem, 3vw, 1.875rem);
+  --material-panel: clamp(1.125rem, 2vw, 1.25rem);
+  --material-lead: 1.125rem;
+  --material-text: 1rem;
+  --material-caption: .75rem;
+  --material-value: 1.375rem;
+  --material-gutter: clamp(.75rem, 3vw, 2rem);
+}
+
+.material-page,
+.material-page *,
+.material-page *::before,
+.material-page *::after {
+  box-sizing: border-box;
+}
+
+.material-page {
+  margin: 0;
+  background: var(--material-paper-warm);
+  color: var(--material-ink);
+  font: var(--material-text)/1.55 var(--material-body-font);
+}
+
+.material {
+  width: min(60rem, calc(100% - 2 * var(--material-gutter)));
+  margin: clamp(1rem, 5vw, 4rem) auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid rgba(48, 50, 54, .16);
+  border-radius: .5rem;
+  background: var(--material-paper);
+  overflow-wrap: anywhere;
+}
+
+.material--wide {
+  width: min(90rem, calc(100% - 2 * var(--material-gutter)));
+}
+
+.material-title {
+  margin: 0 0 .75rem;
+  font: 500 var(--material-title)/1.15 var(--material-heading-font);
+  letter-spacing: -.035em;
+}
+
+.material-lead {
+  margin: 0 0 1.5rem;
+  color: var(--material-ink-soft);
+  font-size: var(--material-lead);
+}
+
+.material-prose { max-width: 65ch; }
+
+.material a { color: var(--material-action); }
+
+.material :is(img, svg, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+.material :is(button, input, select, textarea) { font: inherit; }
+
+.material :is(button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  min-width: var(--interface-target-size);
+  min-height: var(--interface-target-size);
+  max-width: 100%;
+}
+
+.material :focus-visible {
+  outline: 3px solid var(--interface-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material,
+  .material *,
+  .material *::before,
+  .material *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
