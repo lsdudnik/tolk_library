@@ -46,6 +46,15 @@
   width: min(90rem, calc(100% - 2 * var(--material-gutter)));
 }
 
+@media (max-height: 800px) {
+  .material-page { --material-title: var(--compact-title); }
+
+  .material {
+    margin-block: 1rem;
+    padding-block: clamp(1rem, 3vh, 1.5rem);
+  }
+}
+
 .material-title {
   margin: 0 0 .75rem;
   font: 500 var(--material-title)/1.15 var(--material-heading-font);

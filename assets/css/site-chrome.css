@@ -286,3 +286,52 @@ body.has-site-chrome {
   #site-footer .site-footer-right { gap: 12px; }
   #site-footer .site-footer-links { gap: 12px; }
 }
+
+@media (max-height: 800px) {
+  body:has([data-embed-workspace]) {
+    --compact-title: clamp(1.5rem, min(5vw, 4.6svh), 2.25rem);
+    --compact-spacing: clamp(.75rem, 2.5svh, 1.25rem);
+
+    #site-header.site-header {
+      min-height: 56px;
+      padding-block: 6px;
+      row-gap: 6px;
+    }
+
+    :is(.scale-intro, .tool-intro, .clock-heading, .intro, #start-screen) h1,
+    .tm[data-embed-workspace] .card h2 {
+      font-size: var(--compact-title);
+    }
+
+    :is(.intro, .tool-main, .clock-page, #quest-page) {
+      padding-block: var(--compact-spacing);
+    }
+
+    :is(.tool-intro, .clock-heading) { margin-block-end: var(--compact-spacing); }
+
+    .bit-tool { margin-block-start: var(--compact-spacing); gap: var(--compact-spacing); }
+
+    .tm[data-embed-workspace] .card {
+      min-height: auto;
+      padding-block: var(--compact-spacing);
+    }
+
+    .tm[data-embed-workspace] canvas.plot { max-width: min(100%, 54svh); }
+
+    .clock-face svg { width: min(100%, 50svh, 380px); }
+    .clock-page .card { padding-block: var(--compact-spacing); }
+    .clock-page .es { min-height: 0; font-size: clamp(1.25rem, 3.3svh, 1.5rem); }
+
+    .app:has(> .scale-intro) {
+      margin-block: var(--compact-spacing);
+      gap: var(--compact-spacing);
+    }
+
+    .app:has(> .scale-intro) .num b { font-size: clamp(2.5rem, 8svh, 4rem); }
+    .app:has(> .scale-intro) .box { padding-block: var(--compact-spacing); gap: .5rem; }
+    .app:has(> .scale-intro) .box input {
+      min-height: 44px;
+      font-size: clamp(1.5rem, 4svh, 2rem);
+    }
+  }
+}
