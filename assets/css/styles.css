@@ -610,32 +610,12 @@ h1 span { color: var(--orange); }
   }
 }
 
-/* Главная: обложка, содержание и непрерывная лента полок. */
-.home-page {
-  --home-header-height: 94px;
-  scroll-padding-top: var(--home-header-height);
+/* Высота сцен главной. Содержимое может увеличивать высоту сцены. */
+.home-cover { min-height: calc(100svh - 94px); }
+.home-contents { min-height: 100svh; }
+@media (max-width: 680px) {
+  .home-cover { min-height: calc(100svh - 76px); }
 }
-.home-page .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--paper);
-  box-shadow: 0 0 0 100vmax var(--paper);
-  clip-path: inset(0 -100vmax);
+@media (max-width: 480px) {
+  .home-cover { min-height: calc(100svh - 119px); }
 }
-.home-page .intro, .home-contents {
-  min-height: calc(100svh - var(--home-header-height));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: clamp(2rem, 6vh, 5rem);
-}
-.home-page .intro { align-items: flex-start; }
-.home-contents { gap: clamp(1.5rem, 4vh, 3rem); }
-.home-contents .shelves-heading,
-.home-contents .formats,
-.home-contents .intro-blocks { padding-top: 0; margin-block: 0; }
-.contents-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-.contents-links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .22em; }
-.home-page .library { padding-top: 1.5rem; }
-.home-page .shelf-section { margin-bottom: clamp(2.5rem, 7vh, 5rem); }

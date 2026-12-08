@@ -110,8 +110,6 @@
     const host = document.querySelector("[data-catalog-home]");
     if (!host) return;
     host.replaceChildren();
-    const links = document.querySelector("[data-shelf-links]");
-    links?.replaceChildren();
     const sectionCount = document.querySelector("[data-section-count]");
     if (sectionCount) sectionCount.textContent = `${catalog.sections.length} разделов`;
 
@@ -122,12 +120,6 @@
       const wrapper = document.createElement("section");
       wrapper.className = "shelf-section";
       wrapper.id = section.homeAnchor;
-      if (links) {
-        const link = document.createElement("a");
-        link.href = "#" + wrapper.id;
-        link.textContent = section.name;
-        links.append(link);
-      }
       wrapper.setAttribute("aria-labelledby", `section-title-${section.id}`);
 
       const heading = document.createElement("div");

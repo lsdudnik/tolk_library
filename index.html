@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" class="home-page">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=home-scenes">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=home-layout">
   <script src="/assets/js/metrika.js" defer></script>
   <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
@@ -50,19 +50,14 @@
   </header>
 
   <main id="top">
-    <section class="intro" aria-labelledby="page-title">
+    <section class="intro home-cover" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
       <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
       <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
       <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
     </section>
 
-    <section class="home-contents" aria-labelledby="contents-title">
-      <div class="shelves-heading">
-        <h2 class="eyebrow shelves-eyebrow" id="contents-title">Содержание библиотеки</h2>
-        <span class="shelf-count" data-section-count></span>
-      </div>
-      <nav class="contents-links" data-shelf-links aria-label="Перейти к полке"></nav>
+    <section class="home-contents" aria-label="О библиотеке и форматах">
       <div class="intro-blocks">
         <details class="intro-block">
           <summary class="intro-block-title">Что это такое?<span class="intro-block-toggle" aria-hidden="true">+</span></summary>
@@ -134,7 +129,11 @@
       </div>
     </section>
 
-    <section class="library" id="shelves" aria-label="Полки с материалами">
+    <section class="library" aria-label="Полки с материалами">
+      <div class="shelves-heading" id="shelves">
+        <p class="eyebrow shelves-eyebrow">Содержание библиотеки</p>
+        <span class="shelf-count" data-section-count></span>
+      </div>
       <div data-catalog-home></div>
     </section>
 
@@ -168,8 +167,8 @@
     </div>
   </dialog>
 
-  <script src="/assets/js/catalog.js?v=home-scenes" defer></script>
-  <script src="/assets/js/script.js?v=home-scenes" defer></script>
+  <script src="/assets/js/catalog.js" defer></script>
+  <script src="/assets/js/script.js" defer></script>
   <footer class="site-footer">
     <span>С теплом к знаниям &lt;3</span>
     <div class="footer-right">
