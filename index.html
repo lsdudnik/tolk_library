@@ -30,12 +30,13 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=home-layout">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=home-cover">
   <script src="/assets/js/metrika.js" defer></script>
   <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
+  <div class="home-header">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="ТОЛКовая методичка — на главную">
       <img class="brand-mark" src="/assets/images/favicon.svg" width="43" height="43" alt="" aria-hidden="true">
@@ -48,37 +49,49 @@
       <a href="#author">Об авторе</a>
     </nav>
   </header>
+  </div>
 
   <main id="top">
     <section class="intro home-cover" aria-labelledby="page-title">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
-      <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
-      <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
-      <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
+      <div class="home-cover-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
+        <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
+        <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
+        <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
+      </div>
+      <img class="home-cover-image" src="/assets/images/home-robot.webp" width="1200" height="800" alt="">
     </section>
 
     <section class="home-contents" aria-label="О библиотеке и форматах">
       <div class="intro-blocks">
-        <details class="intro-block">
-          <summary class="intro-block-title">Что это такое?<span class="intro-block-toggle" aria-hidden="true">+</span></summary>
+        <section class="intro-block">
+          <h2 class="intro-static-title">Что это такое?</h2>
           <div class="intro-block-body">
-            <p>ТОЛКовая методичка — это библиотека небольших интерактивных материалов для учителей и учеников. Каждый из них самостоятельный и посвящён одной теме или задаче: объясняет, показывает процесс или эксперимент, помогает потренироваться и проверить себя.</p>
+            <p>Толковая методичка — это библиотека небольших интерактивных материалов для учителей и учеников. Каждый из них самостоятельный и посвящён одной теме или задаче: объясняет, показывает процесс или эксперимент, помогает потренироваться и проверить себя.</p>
             <p>Разборы, практикумы, виджеты, тренажёры, квесты и справочники делают материал наглядным: меняйте параметры и сразу смотрите на результат. Выбирайте нужный материал и используйте его в подходящий момент. Регистрация не нужна.</p>
-            <a class="intro-block-more" href="/about.html">Подробнее о проекте <span aria-hidden="true">→</span></a>
+            <a class="intro-block-more" href="/about.html">Подробнее о проекте <span aria-hidden="true">↗</span></a>
           </div>
-        </details>
-        <details class="intro-block">
-          <summary class="intro-block-title">Как пользоваться?<span class="intro-block-toggle" aria-hidden="true">+</span></summary>
+        </section>
+        <section class="intro-block">
+          <h2 class="intro-static-title">Как пользоваться?</h2>
           <div class="intro-block-body">
             <ul class="intro-block-list">
-              <li><b>На уроке в школе.</b> Откройте нужный материал на доске и сопровождайте своим объяснением: меняйте параметры вместе с классом и сразу показывайте результат.</li>
-              <li><b>На онлайн-уроке.</b> Материал можно встроить прямо на онлайн-доску, чтобы ученики видели и пробовали всё в одном окне.</li>
-              <li><b>Самостоятельно.</b> Открывайте материалы по ссылке: тренируйтесь на тренажёрах, экспериментируйте в виджетах, разбирайте новые темы и проверяйте, насколько хорошо усвоили материал.</li>
+              <li>
+                <h3>На уроке в школе</h3>
+                <p>Откройте нужный материал на доске и сопровождайте своим объяснением: меняйте параметры вместе с классом и сразу показывайте результат.</p>
+              </li>
+              <li>
+                <h3>На онлайн-уроке</h3>
+                <p>Материал можно встроить прямо на онлайн-доску, чтобы ученики видели и пробовали всё в одном окне.</p>
+              </li>
+              <li>
+                <h3>Самостоятельно</h3>
+                <p>Открывайте материалы по ссылке: тренируйтесь на тренажёрах, экспериментируйте в виджетах, разбирайте новые темы и проверяйте, насколько хорошо усвоили материал.</p>
+              </li>
             </ul>
             <p>Всё работает в браузере на компьютере, интерактивной доске, планшете и телефоне — скачивать ничего не нужно.</p>
           </div>
-        </details>
-        <div class="intro-block intro-block--ghost" aria-hidden="true"></div>
+        </section>
       </div>
       <div class="formats" id="formats">
         <h2 class="formats-title">Форматы</h2>

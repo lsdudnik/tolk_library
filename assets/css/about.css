@@ -11,7 +11,7 @@
 .about-hero h1 {
   max-width: 980px;
   margin: 18px 0 0;
-  font: 500 clamp(34px, 5vw, 56px)/1.12 var(--heading);
+  font: 500 var(--heading-page)/1.12 var(--heading);
   letter-spacing: -.045em;
 }
 
@@ -38,7 +38,7 @@
 .about-section h2 {
   max-width: 320px;
   margin: 0;
-  font: 500 clamp(24px, 3vw, 32px)/1.18 var(--heading);
+  font: 500 var(--heading-editorial-section)/1.18 var(--heading);
   letter-spacing: -.045em;
 }
 .about-section-body { min-width: 0; max-width: 700px; color: var(--ink-soft); }
@@ -65,7 +65,7 @@
 .about-format-icon { width: 22px; height: 28px; flex: 0 0 auto; color: var(--format-color); }
 .about-format--widget .about-format-icon { stroke: rgba(48, 50, 54, .45); stroke-width: 6; stroke-linejoin: round; }
 .about-format h3 { margin: 0 0 4px; font: 500 var(--heading-panel)/1.25 var(--heading); letter-spacing: -.03em; }
-.about-format p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+.about-format p { margin: 0; color: var(--ink-soft); font-size: var(--text-body); line-height: 1.5; }
 .about-format--review { --format-color: #C54412; }
 .about-format--reference { --format-color: #4B607F; }
 .about-format--practicum { --format-color: #303236; }
@@ -116,7 +116,7 @@
   border-radius: 6px;
   background: #fff;
   color: var(--ink);
-  font: 13px/1.55 var(--mono);
+  font: var(--text-small)/1.55 var(--mono);
 }
 .about-code code { font: inherit; white-space: pre; }
 .about-code .tok-punct { color: var(--muted); }
@@ -143,7 +143,10 @@ body.about-page #site-header .site-copy-link { display: none; }
 
 @media (max-width: 680px) {
   .about-main { width: min(600px, calc(100% - 32px)); padding-top: 28px; }
-  .about-hero h1 { font-size: clamp(32px, 9vw, 42px); }
   .about-section { padding: 28px 0; }
-  .about-code { padding: 12px 14px; font-size: 12px; }
+  .about-code { padding: 12px 14px; }
 }
+
+.about-page #site-footer.site-footer,
+.about-page #site-footer .site-footer-links a { font-size: var(--text-small); }
+.about-page #site-footer .site-footer-legal { font-size: var(--text-caption); }
