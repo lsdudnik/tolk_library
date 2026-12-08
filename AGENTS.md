@@ -108,7 +108,7 @@ localStorage.setItem('tolk_cookie_consent_v1', JSON.stringify({ value: 'declined
 
 Не трогайте без прямой задачи:
 
-- `shelves/russian/trainer/paronyms-*`, `shelves/informatics/trainer/sliding-window.html`, `shelves/informatics/review/logic-expressions-graphs.html`;
+- `shelves/russian/trainer/paronyms-*`, `shelves/informatics/practicum/sliding-window.html`, `shelves/informatics/review/logic-expressions-graphs.html`;
 - опубликованные тексты, описания и ссылки материалов;
 - `data/catalog.json` целиком, `sitemap.xml` целиком;
 - общие токены и правила оформления.

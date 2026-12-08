@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f5">
-  <meta name="description" content="ТОЛКовая методичка — тренажёры, разборы, инструменты и справочники для учеников и учителей.">
+  <meta name="description" content="ТОЛКовая методичка — разборы, практикумы, виджеты, тренажёры, квесты и справочники для учеников и учителей.">
   <link rel="canonical" href="https://tolk.ldudnik.ru/">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="ТОЛКовая методичка">
   <meta property="og:title" content="ТОЛКовая методичка">
-  <meta property="og:description" content="Тренажёры, разборы, инструменты и справочники для учёбы и преподавания.">
+  <meta property="og:description" content="Разборы, практикумы, виджеты, тренажёры, квесты и справочники для учёбы и преподавания.">
   <meta property="og:url" content="https://tolk.ldudnik.ru/">
   <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og-image.png">
   <meta property="og:image:type" content="image/png">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="ТОЛКовая методичка: полезное для учёбы собрано по полочкам">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ТОЛКовая методичка">
-  <meta name="twitter:description" content="Тренажёры, разборы, инструменты и справочники для учёбы и преподавания.">
+  <meta name="twitter:description" content="Разборы, практикумы, виджеты, тренажёры, квесты и справочники для учёбы и преподавания.">
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og-image.png">
   <title>ТОЛКовая методичка</title>
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -35,6 +35,7 @@
   <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 <body>
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="ТОЛКовая методичка — на главную">
       <img class="brand-mark" src="/assets/images/favicon.svg" width="43" height="43" alt="" aria-hidden="true">
@@ -42,7 +43,8 @@
     </a>
     <nav class="main-nav" aria-label="Основная навигация">
       <a href="#shelves">Полки</a>
-      <a href="#about">О методичке</a>
+      <a href="/about.html">О проекте</a>
+      <a href="#formats">Форматы</a>
       <a href="#author">Об авторе</a>
     </nav>
   </header>
@@ -51,32 +53,85 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
       <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
-      <p class="intro-copy">Тренажёры, разборы и справочники, которые родились на уроках. Раньше они лежали в папках, теперь собраны на полках — для учеников и для учителей. Заходите, берите, пользуйтесь.</p>
-      <ul class="audience">
-        <li><b>Ученикам.</b> Открывайте, решайте, проверяйте себя, пользуйтесь инструментами. Ошибаться можно — сколько угодно.</li>
-        <li><b>Учителям.</b> Берите на урок целиком или по кусочкам, делитесь ссылкой. Инструменты можно встроить на интерактивную доску. Всё открывается в браузере, ничего устанавливать не нужно.</li>
-      </ul>
+      <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
       <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
+      <div class="intro-blocks">
+        <details class="intro-block">
+          <summary class="intro-block-title">Что это такое?<span class="intro-block-toggle" aria-hidden="true">+</span></summary>
+          <div class="intro-block-body">
+            <p>ТОЛКовая методичка — это библиотека небольших интерактивных материалов для учителей и учеников. Каждый из них самостоятельный и посвящён одной теме или задаче: объясняет, показывает процесс или эксперимент, помогает потренироваться и проверить себя.</p>
+            <p>Разборы, практикумы, виджеты, тренажёры, квесты и справочники делают материал наглядным: меняйте параметры и сразу смотрите на результат. Выбирайте нужный материал и используйте его в подходящий момент. Регистрация не нужна.</p>
+            <a class="intro-block-more" href="/about.html">Подробнее о проекте <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
+        <details class="intro-block">
+          <summary class="intro-block-title">Как пользоваться?<span class="intro-block-toggle" aria-hidden="true">+</span></summary>
+          <div class="intro-block-body">
+            <ul class="intro-block-list">
+              <li><b>На уроке в школе.</b> Откройте нужный материал на доске и сопровождайте своим объяснением: меняйте параметры вместе с классом и сразу показывайте результат.</li>
+              <li><b>На онлайн-уроке.</b> Материал можно встроить прямо на онлайн-доску, чтобы ученики видели и пробовали всё в одном окне.</li>
+              <li><b>Самостоятельно.</b> Открывайте материалы по ссылке: тренируйтесь на тренажёрах, экспериментируйте в виджетах, разбирайте новые темы и проверяйте, насколько хорошо усвоили материал.</li>
+            </ul>
+            <p>Всё работает в браузере на компьютере, интерактивной доске, планшете и телефоне — скачивать ничего не нужно.</p>
+          </div>
+        </details>
+        <div class="intro-block intro-block--ghost" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section class="library" id="shelves" aria-label="Полки с материалами">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Содержание библиотеки</p>
-          <h2>С какой полки начнём?</h2>
-        </div>
+    <section class="library" aria-label="Полки с материалами">
+      <div class="formats" id="formats">
+        <h2 class="formats-title">Форматы</h2>
+        <ul class="formats-grid">
+          <li class="format-item format-item--review">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Разбор</h3>
+              <p class="format-desc">Пошаговое решение одной конкретной задачи: от условия до ответа, с объяснением каждого шага.</p>
+            </div>
+          </li>
+          <li class="format-item format-item--quest">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Квест</h3>
+              <p class="format-desc">Маршрут из заданий с баллами и итоговым результатом. Проходится самостоятельно или всем классом на уроке.</p>
+            </div>
+          </li>
+          <li class="format-item format-item--widget">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Виджет</h3>
+              <p class="format-desc">Небольшая интерактивная модель под одну задачу: при изменении данных или параметров результат виден сразу. Без заданий и теории.</p>
+            </div>
+          </li>
+          <li class="format-item format-item--trainer">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Тренажёр</h3>
+              <p class="format-desc">Множество однотипных заданий с мгновенной проверкой. Навык отрабатывается до тех пор, пока не начнёт получаться без ошибок.</p>
+            </div>
+          </li>
+          <li class="format-item format-item--practicum">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Практикум</h3>
+              <p class="format-desc">Последовательное изучение темы: объяснения, примеры и задания в одном месте. Материал рассчитан на прохождение по порядку.</p>
+            </div>
+          </li>
+          <li class="format-item format-item--reference">
+            <svg class="format-icon" aria-hidden="true" focusable="false"><use href="#format-book-icon"></use></svg>
+            <div>
+              <h3 class="format-name">Справочник</h3>
+              <p class="format-desc">Таблицы, схемы и правила по теме в удобном виде. Порядок не важен: к материалу можно возвращаться в любой момент.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="shelves-heading" id="shelves">
+        <p class="eyebrow shelves-eyebrow">Содержание библиотеки</p>
         <span class="shelf-count" data-section-count></span>
       </div>
       <div data-catalog-home></div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about-intro">
-        <p class="eyebrow">ТОЛКовая методичка</p>
-        <h2 id="about-title">О методичке</h2>
-        <p class="about-copy">Методичка выросла из рабочих материалов к урокам. Идея простая: чтобы придуманное и проверенное на практике не пропадало, а помогало другим — ученикам разобраться, а учителям быстрее подготовиться. Учиться не должно быть мучительно: когда удобно, понимать проще. Формат на корешке подскажет, как работать с материалом.</p>
-      </div>
-      <ul class="format-list" aria-label="Типы материалов" data-format-list></ul>
     </section>
 
     <section class="about author" id="author" aria-labelledby="author-title">
@@ -119,7 +174,7 @@
       <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
     </nav>
     </div>
-    <p class="footer-feedback"><span class="footer-note">Нашли ошибку или хотите предложить материал? <a href="https://t.me/ms_Dudnik" target="_blank" rel="noopener noreferrer">Напишите автору <span aria-hidden="true">↗</span></a></span><span class="footer-legal"><a href="cookie-consent.html">Согласие на использование cookie</a> · <a href="privacy.html">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>
+    <p class="footer-feedback"><span class="footer-legal"><a href="cookie-consent.html">Согласие на использование cookie</a> · <a href="privacy.html">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>
   </footer>
 </body>
 </html>

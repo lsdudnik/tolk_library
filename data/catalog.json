@@ -55,7 +55,8 @@
       "eyebrow": "Логика · практика · алгоритмы",
       "emptyMessage": "Скоро здесь появятся материалы по информатике.",
       "catalogUrl": "shelves/informatics/index.html",
-      "catalogDescription": "Разбирайте задания, пробуйте инструменты и проходите квесты. Все материалы собраны по формату."
+      "catalogFormatOrder": ["practicum", "review", "widget", "quest"],
+      "catalogDescription": "Интерактивные материалы по информатике и программированию: для изучения тем, разбора задач и тренировки."
     },
     {
       "id": "languages",
@@ -105,31 +106,7 @@
       "name": "Разбор",
       "cardClass": "book-review",
       "legendClass": "format-book--review",
-      "description": "Идём по задаче или теме шаг за шагом и разбираем, откуда берётся каждый шаг.",
-      "showInLegend": true
-    },
-    {
-      "id": "tool",
-      "name": "Инструмент",
-      "cardClass": "book-tool",
-      "legendClass": "format-book--tool",
-      "description": "Компактный интерактивный виджет под одну задачу для разных предметов. Меняем параметры или вводим данные и сразу видим результат, без задач и теории.",
-      "showInLegend": true
-    },
-    {
-      "id": "trainer",
-      "name": "Тренажёр",
-      "cardClass": "book-trainer",
-      "legendClass": "format-book--trainer",
-      "description": "Интерактивы, разбор правил и задачи с мгновенной проверкой для закрепления темы.",
-      "showInLegend": true
-    },
-    {
-      "id": "reference",
-      "name": "Справочник",
-      "cardClass": "book-reference",
-      "legendClass": "format-book--reference",
-      "description": "Наглядные правила, интерактивные схемы, таблицы и справочные материалы по предметам — удобно повторять и разбирать на уроках.",
+      "description": "Пошаговое решение одной конкретной задачи: от условия до ответа, с объяснением каждого шага.",
       "showInLegend": true
     },
     {
@@ -137,13 +114,45 @@
       "name": "Квест",
       "cardClass": "book-quest",
       "legendClass": "format-book--quest",
-      "description": "Целая работа или маршрут из заданий, который можно пройти самому или использовать на уроке.",
+      "description": "Маршрут из заданий с баллами и итоговым результатом. Проходится самостоятельно или всем классом на уроке.",
+      "showInLegend": true
+    },
+    {
+      "id": "widget",
+      "name": "Виджет",
+      "cardClass": "book-widget",
+      "legendClass": "format-book--widget",
+      "description": "Небольшая интерактивная модель под одну задачу: при изменении данных или параметров результат виден сразу. Без заданий и теории.",
+      "showInLegend": true
+    },
+    {
+      "id": "trainer",
+      "name": "Тренажёр",
+      "cardClass": "book-trainer",
+      "legendClass": "format-book--trainer",
+      "description": "Множество однотипных заданий с мгновенной проверкой. Навык отрабатывается до тех пор, пока не начнёт получаться без ошибок.",
+      "showInLegend": true
+    },
+    {
+      "id": "practicum",
+      "name": "Практикум",
+      "cardClass": "book-practicum",
+      "legendClass": "format-book--practicum",
+      "description": "Последовательное изучение темы: объяснения, примеры и задания в одном месте. Материал рассчитан на прохождение по порядку.",
+      "showInLegend": true
+    },
+    {
+      "id": "reference",
+      "name": "Справочник",
+      "cardClass": "book-reference",
+      "legendClass": "format-book--reference",
+      "description": "Таблицы, схемы и правила по теме в удобном виде. Порядок не важен: к материалу можно возвращаться в любой момент.",
       "showInLegend": true
     },
     {
       "id": "score-scale",
       "name": "Шкала баллов",
-      "cardClass": "book-reference",
+      "cardClass": "book-score-scale",
       "legendClass": "",
       "description": "",
       "showInLegend": false,
@@ -227,7 +236,7 @@
       "description": "Введите число от 1 до 100 млн, чтобы увидеть его делители и разложение на простые множители. Помогает разобраться с делимостью.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "tool",
+      "formatId": "widget",
       "keywords": [
         "делители",
         "простые множители",
@@ -236,7 +245,7 @@
         "егэ",
         "задание 25"
       ],
-      "url": "shelves/informatics/tool/divisors-widget.html",
+      "url": "shelves/informatics/widget/divisors-widget.html",
       "status": "published",
       "showOnHome": true,
       "order": 2,
@@ -245,10 +254,10 @@
     {
       "id": "bits",
       "title": "Сборка числа из битов",
-      "description": "Соберите число, нажимая на биты. Тренажёр покажет их веса, двоичную запись и итог в десятичной системе.",
+      "description": "Соберите число, нажимая на биты. Покажем их веса, двоичную запись и итог в десятичной системе.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "tool",
+      "formatId": "widget",
       "keywords": [
         "биты",
         "байт",
@@ -257,7 +266,7 @@
         "степени двойки",
         "перевод чисел"
       ],
-      "url": "shelves/informatics/tool/bits-widget.html",
+      "url": "shelves/informatics/widget/bits-widget.html",
       "status": "published",
       "showOnHome": true,
       "order": 3,
@@ -269,7 +278,7 @@
       "description": "Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "ip",
         "ipv4",
@@ -280,7 +289,7 @@
         "егэ",
         "задание 13"
       ],
-      "url": "shelves/informatics/trainer/ip-masks.html",
+      "url": "shelves/informatics/practicum/ip-masks.html",
       "status": "published",
       "showOnHome": true,
       "order": 4,
@@ -292,7 +301,7 @@
       "description": "Проследите на примерах факториала и чисел Фибоначчи, как работает стек вызовов. Меняйте аргументы, сравнивайте рекурсию с мемоизацией и циклом; есть задачи и песочница.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "рекурсия",
         "факториал",
@@ -302,7 +311,7 @@
         "егэ",
         "задание 16"
       ],
-      "url": "shelves/informatics/trainer/recursion.html",
+      "url": "shelves/informatics/practicum/recursion.html",
       "status": "published",
       "showOnHome": true,
       "order": 5,
@@ -314,7 +323,7 @@
       "description": "Изучите ленту, головку и команды машины Тьюринга. Запускайте алгоритмы пошагово, меняйте двоичные числа и создавайте свои программы в песочнице.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "машина тьюринга",
         "лента",
@@ -323,7 +332,7 @@
         "команды",
         "двоичные числа"
       ],
-      "url": "shelves/informatics/trainer/turing-machine.html",
+      "url": "shelves/informatics/practicum/turing-machine.html",
       "status": "published",
       "showOnHome": false,
       "order": 6
@@ -334,7 +343,7 @@
       "description": "Тренажёр по задаче 24 ЕГЭ: ищем самую длинную подстроку скользящим окном — без перебора всех вариантов. Пошаговые примеры, сборка кода на Python и практика.",
       "subjectId": "informatics",
       "sectionId": "informatics",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "строки",
         "python",
@@ -344,7 +353,7 @@
         "егэ",
         "задание 24"
       ],
-      "url": "shelves/informatics/trainer/sliding-window.html",
+      "url": "shelves/informatics/practicum/sliding-window.html",
       "status": "published",
       "showOnHome": false,
       "order": 10
@@ -420,7 +429,7 @@
       "description": "Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.",
       "subjectId": "foreign-languages",
       "sectionId": "languages",
-      "formatId": "tool",
+      "formatId": "widget",
       "keywords": [
         "испанский",
         "время",
@@ -429,7 +438,7 @@
         "озвучка",
         "que hora es"
       ],
-      "url": "shelves/foreign-languages/tool/que-hora-es-ahora.html",
+      "url": "shelves/foreign-languages/widget/que-hora-es-ahora.html",
       "status": "published",
       "showOnHome": true,
       "language": "испанский",
@@ -464,7 +473,7 @@
       "description": "Соберите дробь на полоске, сравните равные записи и сократите её. Сложите дроби с общим и разными знаменателями, затем решите задачи, пока не наберёте 10 верных ответов.",
       "subjectId": "mathematics",
       "sectionId": "math",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "дроби",
         "обыкновенные дроби",
@@ -475,7 +484,7 @@
         "сравнение дробей",
         "математика"
       ],
-      "url": "shelves/mathematics/trainer/fractions.html",
+      "url": "shelves/mathematics/practicum/fractions.html",
       "status": "published",
       "showOnHome": true,
       "order": 1,
@@ -487,7 +496,7 @@
       "description": "Разберите основное свойство пропорции, найдите неизвестный член и потренируйтесь различать прямую и обратную зависимость на задачах.",
       "subjectId": "mathematics",
       "sectionId": "math",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "пропорции",
         "пропорция",
@@ -499,7 +508,7 @@
         "обратная пропорциональность",
         "математика"
       ],
-      "url": "shelves/mathematics/trainer/proportions.html",
+      "url": "shelves/mathematics/practicum/proportions.html",
       "status": "published",
       "showOnHome": true,
       "order": 2,
@@ -511,7 +520,7 @@
       "description": "Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.",
       "subjectId": "mathematics",
       "sectionId": "math",
-      "formatId": "trainer",
+      "formatId": "practicum",
       "keywords": [
         "проценты",
         "процент",
@@ -522,7 +531,7 @@
         "подорожание",
         "математика"
       ],
-      "url": "shelves/mathematics/trainer/percent.html",
+      "url": "shelves/mathematics/practicum/percent.html",
       "status": "published",
       "showOnHome": true,
       "order": 3,

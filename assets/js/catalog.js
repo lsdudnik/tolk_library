@@ -237,7 +237,12 @@
     }
 
     host.replaceChildren();
-    catalog.formats.forEach((format) => {
+    const formatOrder = section.catalogFormatOrder ?? [];
+    const formats = [
+      ...formatOrder.map((id) => catalog.formats.find((format) => format.id === id)).filter(Boolean),
+      ...catalog.formats.filter((format) => !formatOrder.includes(format.id)),
+    ];
+    formats.forEach((format) => {
       const entries = materials.filter((material) => material.formatId === format.id);
       if (!entries.length) return;
       const group = document.createElement("section");
