@@ -1,4 +1,13 @@
 (() => {
+  const header = document.querySelector(".home-page .site-header");
+  if (header) {
+    const updateHeaderHeight = () => document.documentElement.style.setProperty(
+      "--home-header-height", header.offsetHeight + "px"
+    );
+    updateHeaderHeight();
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  }
+
   const initializeInteractions = () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll("[data-exam-shelf]").forEach((wrap) => {
