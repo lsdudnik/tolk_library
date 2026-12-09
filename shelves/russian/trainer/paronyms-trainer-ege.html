@@ -201,9 +201,14 @@
       white-space: normal
     }
 
+    #scene0 h2,
+    .lbl,
+    #scene0 summary {
+      font: 600 var(--fs-body)/1.3 var(--h)
+    }
+
     .lbl {
-      margin: 6px 0 6px;
-      font: 700 var(--fs-hint)/1.45 var(--t)
+      margin: 6px 0
     }
 
     .prim {
@@ -257,7 +262,7 @@
 
     .sent {
       margin: clamp(10px, 3vw, 16px) 0;
-      font: 500 var(--fs-body)/1.6 var(--t);
+      font: 500 20px/1.6 var(--t); /* custom: larger sentences on training cards */
       min-height: 4.5em;
       overflow-wrap: anywhere
     }
