@@ -29,6 +29,12 @@
     <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
     <style>
         :root {
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
             --paper: #F5F5F5; --paper-warm: #D8D6C9; --ink: #303236;
             --ink-soft: #52555A; --muted: #6F7378; --line: rgba(77,79,84,.12);
             --orange: #E85416; --orange-dark: #A14214; --orange-light: #F68352;
@@ -60,7 +66,7 @@
         h2 { font-size: clamp(25px, 4vw, 36px); line-height: 1.2; }
         .intro-text { max-width: 820px; margin: 18px auto 24px; color: var(--ink-soft); font-size: clamp(16px, 2vw, 18px); line-height: 1.65; }
         .start-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
-        .start-topics li { padding: 7px 12px; border: 1px solid rgba(48,50,54,.14); border-radius: 999px; background: var(--orange-light); color: var(--ink); font-size: 14px; }
+        .start-topics li { padding: 7px 12px; border: 1px solid rgba(48,50,54,.14); border-radius: 999px; background: var(--orange-light); color: var(--ink); font-size: var(--fs-hint); }
         .start-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; max-width: 900px; margin: 0 auto 28px; text-align: left; }
         .start-meta div { padding: 12px 14px; border-left: 3px solid var(--paper-warm); background: rgba(216,214,201,.2); }
         .start-meta b { display: block; color: var(--ink); font: 700 14px var(--mono); }
@@ -100,7 +106,7 @@
         .pair-feedback-heading { margin-bottom: 10px; font-weight: 700; }
         .pair-review-list { display: grid; gap: 8px; }
         .pair-review-item { display: grid; grid-template-columns: minmax(86px, auto) 1fr; align-items: start; gap: 8px 12px; padding-top: 8px; border-top: 1px solid var(--line); }
-        .pair-review-item .feedback-status { margin: 0; font: 700 13px var(--mono); }
+        .pair-review-item .feedback-status { margin: 0; font: 700 var(--fs-hint) var(--mono); }
         .pair-review-item p { min-width: 0; overflow-wrap: anywhere; }
         .matching-container { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 12px; }
         .matching-column { flex: 1; display: flex; flex-direction: column; gap: 12px; }
@@ -122,7 +128,7 @@
         }
         .right-col .pair-label { right: 6px; left: auto; background: var(--ink-soft); }
         .result-box { margin: 24px 0; padding: clamp(18px, 4vw, 32px); border: 1px solid var(--line); border-radius: 12px; background: rgba(216,214,201,.18); }
-        .result-label { color: var(--muted); font: 700 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+        .result-label { color: var(--muted); font: 700 var(--fs-hint) var(--mono); letter-spacing: .08em; text-transform: uppercase; }
         #final-score-display { margin: 8px 0; color: var(--orange-dark); font: 500 clamp(42px, 9vw, 64px)/1.2 var(--heading); }
         #final-rank { margin-top: 12px; color: var(--ink); font: 500 clamp(18px, 3vw, 23px) var(--heading); }
         @media (max-width: 560px) {

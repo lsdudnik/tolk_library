@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{
+:root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
   --ink:#303236;
   --orange:#E85416;
   --orange-light:#F68352;
@@ -46,7 +46,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  font:16px/1.5 var(--body);
+  font:var(--fs-body)/1.5 var(--body);
   background:var(--paper);
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
   color:var(--ink);
@@ -492,10 +492,10 @@ input:focus-visible,select:focus-visible,
   .b-title{font-size:18px}
   .b-gloss{font-size:12px}
   .b-body{padding:3px 12px 12px}
-  .form-row{font-size:15px}
+  .form-row{font-size:var(--fs-body)}
   .pron{min-width:44px;font-size:12px}
   .sec-title{font-size:16px}
-  .sec-title small{font-size:13px}
+  .sec-title small{font-size:var(--fs-hint)}
 }
 @media(max-width:520px){
   .cols-3,.cols-2{grid-template-columns:minmax(0,1fr)}
@@ -504,19 +504,19 @@ input:focus-visible,select:focus-visible,
   .controls{align-items:stretch}
   .legend{width:100%;font-size:12px}
   .btn-pill{flex:1 1 auto;min-height:42px}
-  .col-head{font-size:13px}
+  .col-head{font-size:var(--fs-hint)}
   .tag{font-size:10px}
   .b-title{font-size:19px}
   .b-gloss{font-size:12.5px}
   .form-row{padding:7px 8px}
   .phrase-item{padding:8px 9px}
   .ph-es{font-size:14px}
-  .ph-ru{font-size:13px}
-  .note,.ex{font-size:13px}
+  .ph-ru{font-size:var(--fs-hint)}
+  .note,.ex{font-size:var(--fs-hint)}
   .btn-say,.btn-del{min-height:42px}
   .f-row-2{grid-template-columns:1fr}
   .fe-line{grid-template-columns:44px minmax(0,1fr) 88px;gap:5px}
-  .f-grid{font-size:13px}
+  .f-grid{font-size:var(--fs-hint)}
   .m-foot{align-items:stretch}
   .m-tools{width:100%}
   .m-tools .btn-xs{flex:1 1 auto}

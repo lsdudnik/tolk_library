@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
 :root{
+  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
   --bg:#D8D6C9;
   --ink:#303236;
   --mut:#52555A;
@@ -51,7 +52,7 @@ body{
     rgba(48,50,54,.055) 25px
   );
   color:var(--ink);
-  font:16px/1.4 var(--scale-body);
+  font:var(--fs-body)/1.4 var(--scale-body);
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -63,7 +64,7 @@ body{
 .scale-subject{
   margin:0 0 8px;
   color:var(--chrome-orange-ink,#A14214);
-  font:700 clamp(15px,1.5vw,17px)/1.4 'Anonymous Pro',ui-monospace,monospace;
+  font:700 var(--fs-hint)/1.4 'Anonymous Pro',ui-monospace,monospace;
   letter-spacing:.12em;
   text-transform:uppercase;
 }
@@ -95,7 +96,7 @@ body{
 }
 .tab{
   min-height:46px;
-  font:700 clamp(14px,2vw,18px) var(--scale-body);
+  font:700 var(--fs-body) var(--scale-body);
   padding:9px 18px;
   border:1px solid rgba(48,50,54,.28);
   background:var(--card);
@@ -119,7 +120,7 @@ body{
   display:block;
   margin-top:6px;
   color:var(--mut);
-  font-size:clamp(14px,2.2vh,19px);
+  font-size:var(--fs-hint);
   font-weight:400;
   padding:0 8px;
 }
@@ -145,7 +146,7 @@ body{
   gap:clamp(10px,1.2vw,16px);
 }
 .box label{
-  font:700 14px/1.4 var(--scale-body);
+  font:700 var(--fs-hint)/1.4 var(--scale-body);
   color:var(--mut);
 }
 .box input{
@@ -166,7 +167,7 @@ body{
   border-color:var(--ink);
 }
 .box input.invalid{border-color:var(--err);background:#FEF3F2}
-.box span{font-size:13px;color:var(--soft);min-height:1.4em}
+ .box span{font-size:var(--fs-hint);color:var(--soft);min-height:1.4em}
 .box span.err{color:var(--err);font-weight:700}
 
 /* Легенда сложности */
@@ -185,7 +186,7 @@ body{
   border:2px solid var(--ink);
   border-radius:7px;
   background:var(--card);
-  font-size:13px;
+  font-size:var(--fs-hint);
   font-weight:600;
 }
 .swatch{
@@ -268,8 +269,8 @@ body{
 }
 button.task{appearance:none}
 .task:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(48,50,54,.16)}
-.task i{font-style:normal;font-size:13px;color:var(--mut);font-weight:700}
-.task u{text-decoration:none;font-size:20px;font-weight:700;line-height:1.1}
+.task i{font-style:normal;font-size:var(--fs-hint);color:var(--mut);font-weight:700}
+.task u{text-decoration:none;font-size:var(--fs-body);font-weight:700;line-height:1.1}
 
 /* Подсветка уровней сложности */
 .tasks.with-diff .task[data-lvl="Б"]:not(.on):not(.full){background:var(--lvl-b)}
@@ -278,7 +279,7 @@ button.task{appearance:none}
 
 .diff-tag{
   display:none;
-  font-size:11px;
+  font-size:var(--fs-meta);
   font-weight:700;
   padding:1px 6px;
   border-radius:4px;
@@ -300,7 +301,7 @@ button.task{appearance:none}
 .topic{
   display:none;
   font-family:var(--scale-body);
-  font-size:12px;
+  font-size:var(--fs-meta);
   line-height:1.25;
   color:var(--mut);
   margin-top:2px;
@@ -353,7 +354,7 @@ button.task{appearance:none}
 }
 .tools button{
   min-height:42px;
-  font:600 clamp(13px,1.9vh,16px) var(--scale-body);
+  font:600 var(--fs-hint) var(--scale-body);
   padding:8px 14px;
   border:1px solid rgba(48,50,54,.28);
   background:var(--card);
@@ -379,14 +380,14 @@ button.task{appearance:none}
   min-height:clamp(82px,7vw,110px);
   padding:clamp(14px,1.8vw,22px);
   line-height:1.45;
-  font-size:14px;
+  font-size:var(--fs-hint);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
 }
 .th-badge{
-  font:700 13px/1.25 var(--scale-body);
+  font:700 var(--fs-hint)/1.25 var(--scale-body);
   padding:4px 8px;
   border-radius:5px;
   border:1px solid rgba(48,50,54,.25);
@@ -419,7 +420,7 @@ button.task{appearance:none}
   .tasks.with-topics .task-multi{grid-column:span 1}
   .task{box-shadow:2px 2px 0 rgba(48,50,54,.16);padding:7px 4px}
   .tools button{flex:1 1 calc(50% - 8px);text-align:center}
-  .th-card{padding:9px 11px;font-size:13px}
+  .th-card{padding:9px 11px;font-size:var(--fs-hint)}
 }
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

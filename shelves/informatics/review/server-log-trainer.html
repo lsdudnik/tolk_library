@@ -27,10 +27,10 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#993F12;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif}
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#993F12;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.55 var(--body);display:flex;flex-direction:column}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
 .scene-bar{display:flex;align-items:center;justify-content:center;padding:10px clamp(16px,3vw,32px) 4px;background:transparent}
 .dots{display:flex;gap:clamp(4px,1vw,6px)}
 .dots i{width:clamp(20px,6vw,28px);height:6px;border-radius:3px;background:rgba(48,50,54,.16)}
@@ -47,7 +47,7 @@ main>div{min-width:0}
 .vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
-.trainer-footer span{color:var(--mut);font-size:14px;margin-right:auto}
+.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);margin-right:auto}
 button{font:inherit;cursor:pointer}
 .nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:var(--card);border-radius:6px;font-weight:600}
 .nav.go{background:var(--host);border-color:var(--ink);color:var(--card)}
@@ -63,11 +63,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 code,.mono{font-family:var(--mono)}
 .task{margin:18px 0 8px;font-weight:600}
 .task-sheet{max-width:none;margin-inline:0}
-.task-sheet p{margin:0 0 12px;color:var(--mut);font-size:16px;line-height:1.6}
+.task-sheet p{margin:0 0 12px;color:var(--mut);font-size:var(--fs-body);line-height:1.6}
 .task-sheet .lead{color:var(--ink)}
 .task-sheet h3{margin:20px 0 6px;font:700 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--net)}
-.task-sheet pre.task-data{margin:0 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);overflow:auto;font:14px/1.6 var(--mono)}
-.fb{margin-top:10px;padding:0;min-height:0;font-size:14px}
+.task-sheet pre.task-data{margin:0 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
+.fb{margin-top:10px;padding:0;min-height:0;font-size:var(--fs-hint)}
 .fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
 .fb.good{background:var(--bg);border-color:var(--ink)}
 .fb.badm{background:var(--hostl);border-color:var(--host)}
@@ -100,41 +100,41 @@ code,.mono{font-family:var(--mono)}
 .bit.on{background:var(--ink);color:var(--card)}.bit.on i{color:var(--netl)}
 .dec.m{color:var(--host)}
 .dec{margin-top:6px;font:700 22px var(--mono)}
-.dot{font:700 28px var(--mono);margin-top:22px}
+.dot{font:700 var(--fs-title) var(--mono);margin-top:22px}
 .cells{display:flex;gap:10px;flex-wrap:wrap}
 .g{display:flex;gap:2px}
-.cells .c{width:22px;height:30px;display:grid;place-items:center;font:600 14px var(--mono);border-radius:3px}
+.cells .c{width:22px;height:30px;display:grid;place-items:center;font:600 var(--fs-hint) var(--mono);border-radius:3px}
 .cells .c.n{background:var(--netl);color:var(--net);border-bottom:3px solid var(--net)}
 .cells .c.h{background:var(--hostl);color:var(--ink);border-bottom:3px solid var(--host)}
-.leg{display:flex;gap:16px;font-size:14px;margin:8px 0}
+.leg{display:flex;gap:16px;font-size:var(--fs-hint);margin:8px 0}
 .leg b{padding:1px 8px;border-radius:3px}
 .leg .a{background:var(--netl);color:var(--ink)}.leg .b{background:var(--hostl);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--host)}
 .big{font:700 26px var(--mono)}
 .row{display:flex;gap:6px;align-items:center;margin:4px 0;font-family:var(--mono)}
-.row small{width:84px;color:var(--mut);font-family:var(--body);font-size:13px}
+.row small{width:84px;color:var(--mut);font-family:var(--body);font-size:var(--fs-hint)}
 .ribbon{display:flex;height:70px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.ribbon button{border:0;border-right:2px solid var(--ink);padding:6px;text-align:center;font-size:14px;background:var(--netl);color:var(--ink)}
+.ribbon button{border:0;border-right:2px solid var(--ink);padding:6px;text-align:center;font-size:var(--fs-hint);background:var(--netl);color:var(--ink)}
 .ribbon button:nth-child(2){flex:1;background:var(--hostl)}
 .ribbon button:last-child{border:0;background:var(--acc2)}
 .bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0}
 .bar i{display:block;min-width:6px}
 .cloud{flex:1 1 200px;border:2px dashed var(--soft);background:var(--netl);border-radius:14px;padding:14px;text-align:center}
 .cloud .pcx{display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:4px;font-family:var(--mono)}
-.rt{padding:10px 14px;background:var(--ink);color:var(--card);border-radius:6px;align-self:center;font-size:14px}
-pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font:14px/1.6 var(--mono)}
+.rt{padding:10px 14px;background:var(--ink);color:var(--card);border-radius:6px;align-self:center;font-size:var(--fs-hint)}
+pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font:var(--fs-code)/1.6 var(--mono)}
 pre.py em{color:var(--acc2);font-style:normal}
 @media(max-width:760px){main{grid-template-columns:1fr}}
 @media(min-width:761px){.left h1{font-size:clamp(26px,3vw,42px)}}
 @media(max-width:680px){main{width:min(600px,calc(100% - 32px));padding:20px 0}.trainer-footer{width:min(600px,calc(100% - 32px))}}
-@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;margin-right:0;text-align:center;font-size:13px}.trainer-footer .nav{flex:1 1 0;padding:10px 14px;white-space:nowrap}}
+@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;margin-right:0;text-align:center;font-size:var(--fs-hint)}.trainer-footer .nav{flex:1 1 0;padding:10px 14px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .mem{position:relative;display:flex;height:42px;border:2px solid var(--ink);background:var(--card);margin-top:10px}
 .mem i{display:block;height:100%;transition:width .3s}
 .mem .lim{position:absolute;top:-9px;bottom:-9px;width:4px;background:var(--ink)}
-.memt{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut)}
-table.t{border-collapse:collapse;font-family:var(--mono);font-size:14px;width:100%}
+.memt{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:var(--fs-hint);color:var(--mut)}
+table.t{border-collapse:collapse;font-family:var(--mono);font-size:var(--fs-hint);width:100%}
 table.t td,table.t th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
 table.t th{color:var(--mut);font-weight:600;font-family:var(--body)}
 table.t tr.a td{background:var(--hostl)}
@@ -271,7 +271,7 @@ r(v,ok){const seen=new Set();
   $('#tb',v).innerHTML=rows(x=>x===c?'a':'');
   const vs=LOG.filter(r=>r[1]===c).map(r=>fmt(r[2]));$('#ex',v).innerHTML=`${vs.join(' + ')} = <b>${fmt(tt[c])}</b>`;
   $('#bars',v).innerHTML=[...seen].sort().map(k=>`<div class="row"><small>${k}</small><div style="height:18px;background:var(--host);width:${tt[k]/200000*70}%"></div><span>${fmt(tt[k])}</span></div>`).join('')};
- v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Зависимость: для каждого клиента нужен свой «счётчик». Приходит запрос от C с объёмом S — прибавляем S к счётчику клиента C.</p>');
+ v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:var(--fs-hint)">Зависимость: для каждого клиента нужен свой «счётчик». Приходит запрос от C с объёмом S — прибавляем S к счётчику клиента C.</p>');
  quiz(v,'Какой клиент передал больше всех данных?',['101','202','303','404'],2,'У 303: 62 000 + 120 000 = 182 000 — больше, чем у остальных.','Сначала посчитайте итоги всех четырёх клиентов (нажмите на каждый номер) и сравните.',ok)}});
 
 S.push({t:'Время «не позднее»',x:'Для ответа подходят резервные копии, созданные до 11:59:59 включительно.',
@@ -283,7 +283,7 @@ r(v,ok){const cp=sim().cp,sec=t=>t.split(':').reduce((a,x)=>a*60+ +x,0),T=s=>[s/
   const ok2=cp.filter(c=>sec(c.t)<=d).sort((a,b)=>b.v-a.v);
   $('#ls',v).innerHTML=ok2.length?'Подходят: '+ok2.map(c=>fmt(c.v)).join(', ')+(ok2.length>1?`<br>Две наибольшие: ${fmt(ok2[0].v)} + ${fmt(ok2[1].v)} = <b>${fmt(ok2[0].v+ok2[1].v)}</b>`:'<br>Нужно минимум две копии'):'Подходящих копий нет'};
  up();$('#sd',v).oninput=up;
- v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:14px">Время вида ЧЧ:ММ:СС с нулями можно сравнивать как строки: «05:05:05» ≤ «11:59:59».</p>');
+ v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:var(--fs-hint)">Время вида ЧЧ:ММ:СС с нулями можно сравнивать как строки: «05:05:05» ≤ «11:59:59».</p>');
  ask(v,'Чему равна сумма двух наибольших копий не позднее 11:59:59?','220000','Подходят копии 05:05:05 (130 000) и 07:07:07 (90 000). 130 000 + 90 000 = 220 000. Копии вечером уже не считаются.','Поставьте ползунок на 11:59:59 и сложите две наибольшие из подходящих копий.',ok,'число')}});
 
 S.push({t:'Собираем алгоритм',x:'Порядок шагов важен. Например, свободное место проверяют до записи нового запроса.',

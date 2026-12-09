@@ -47,6 +47,12 @@
       --body: 'Zen Maru Gothic', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', sans-serif
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
     }
 
     * {
@@ -62,7 +68,7 @@
     body {
       background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
       color: var(--ink);
-      font: 16px/1.55 var(--body);
+      font: var(--fs-body)/1.55 var(--body);
       overflow-x: hidden
     }
 
@@ -107,7 +113,7 @@
       border-radius: 6px;
       background: var(--card);
       color: var(--ink);
-      font: 700 14px var(--body);
+      font: 700 var(--fs-hint) var(--body);
       text-align: left;
       cursor: pointer
     }
@@ -119,7 +125,7 @@
 
     .nav-toggle span {
       color: var(--or);
-      font: 700 16px var(--mono)
+      font: 700 var(--fs-body) var(--mono)
     }
 
     .nav-toggle .label {
@@ -155,7 +161,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background: none;
-      font: 500 14px var(--body);
+      font: 500 var(--fs-hint) var(--body);
       color: var(--mut);
       cursor: pointer;
       transition: .2s
@@ -169,7 +175,7 @@
       border-radius: 50%;
       background: var(--sheet);
       border: 1px solid var(--bd);
-      font: 700 13px var(--mono);
+      font: 700 var(--fs-hint) var(--mono);
       color: var(--ink)
     }
 
@@ -239,7 +245,7 @@
 
     h2 {
       margin: 0 0 14px;
-      font: 500 clamp(22px, 3.2vw, 36px)/1.16 var(--head);
+      font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--head);
       letter-spacing: -.04em;
       color: var(--ink)
     }
@@ -257,12 +263,12 @@
       border-radius: 999px;
       background: #DFDDD3;
       color: var(--ink2);
-      font: 700 12px var(--mono);
+      font: 700 var(--fs-meta) var(--mono);
       vertical-align: middle
     }
 
     .lead {
-      font-size: clamp(17px, 1.8vw, 20px);
+      font-size: var(--fs-body);
       font-weight: 500;
       max-width: 940px;
       margin: 0 0 14px;
@@ -275,7 +281,7 @@
     }
 
     .btn {
-      font: 700 14px var(--mono);
+      font: 700 var(--fs-body) var(--mono);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -359,7 +365,7 @@
     }
 
     .chip {
-      font: 700 15px var(--mono);
+      font: 700 var(--fs-code) var(--mono);
       padding: 7px 13px;
       border-radius: 8px;
       border: 2px solid var(--sub);
@@ -386,7 +392,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 14px var(--mono);
+      font: 700 var(--fs-body) var(--mono);
       color: var(--mut)
     }
 
@@ -460,7 +466,7 @@
     }
 
     .readout {
-      font: 700 13px var(--mono);
+      font: 700 var(--fs-hint) var(--mono);
       color: var(--sub);
       margin-top: 6px
     }
@@ -486,7 +492,7 @@
     th {
       background: #DFDDD3;
       color: var(--ink);
-      font: 700 12px var(--mono);
+      font: 700 var(--fs-meta) var(--mono);
       text-transform: uppercase
     }
 

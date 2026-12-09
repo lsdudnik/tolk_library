@@ -29,10 +29,10 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif}
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:16px/1.55 var(--body);display:flex;flex-direction:column}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
 .scene-bar{display:flex;justify-content:center;padding:10px 16px 4px}
 .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .dots i{width:clamp(16px,4vw,26px);height:6px;border-radius:3px;background:var(--line)}
@@ -48,7 +48,7 @@ main>div{min-width:0}
 .vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
-.trainer-footer span{color:var(--mut);font-size:14px;margin-right:auto}
+.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);margin-right:auto}
 button{font:inherit;cursor:pointer}
 .nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-weight:600}
 .nav.go{border-color:var(--host);color:var(--oi)}
@@ -58,9 +58,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .mono,code{font-family:var(--mono)}
 .big{font:700 clamp(18px,2.6vw,26px)/1.4 var(--mono);margin-bottom:10px}
 .pa{background:var(--hostl);padding:0 6px;border-radius:4px}.pb{background:var(--bg);padding:0 6px;border-radius:4px}
-.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:18px}
+.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:var(--fs-body)}
 .stx{margin:14px 0 4px;font-weight:600}
-.fb{margin-top:10px;font-size:14px}
+.fb{margin-top:10px;font-size:var(--fs-hint)}
 .fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
 .fb.good{background:var(--bg);border-color:var(--ink)}.fb.badm{background:var(--hostl);border-color:var(--host)}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
@@ -78,11 +78,11 @@ table.t{border-collapse:collapse;font:14px var(--mono);width:100%}
 table.t td,table.t th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
 table.t th{color:var(--mut);font-family:var(--body)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
-.two h3{margin:0 0 6px;font:700 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
+.two h3{margin:0 0 6px;font:700 var(--fs-hint) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
 .two ol{margin:0;padding-left:20px}.two li{margin:0 0 8px}
 .cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:14px var(--mono);margin:3px}
 .cl.in{background:var(--ink);color:var(--card)}.cl.pt{border-color:var(--host);box-shadow:0 0 0 3px var(--hostl)}
-pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:14px/1.6 var(--mono)}
+pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
 svg{display:block;width:100%;max-width:420px;height:auto}
 svg text{font:10px var(--mono);fill:var(--ink)}
 @media(max-width:760px){main{grid-template-columns:1fr;width:min(600px,calc(100% - 32px))}.two{grid-template-columns:1fr}.trainer-footer{width:min(600px,calc(100% - 32px))}}
@@ -139,7 +139,7 @@ r(v,ok){v.innerHTML=`<div class="row"><label>Диапазон чисел N = <b 
  const E=n=>n<1e7?fmt(Math.round(n)):(n/10**Math.floor(Math.log10(n))).toFixed(1)+'·10<sup>'+Math.floor(Math.log10(n))+'</sup>',
  T=s=>s<1?'меньше секунды':s<60?Math.round(s)+' с':s<3600?Math.round(s/60)+' мин':s<86400?Math.round(s/3600)+' ч':s<3.15e7?Math.round(s/86400)+' суток':(s/3.15e7).toFixed(1)+' лет',
  L=[['Один цикл (по x)',n=>n,'O(N)'],['Два цикла (x, y)',n=>n*n,'O(N²)'],['Три цикла (A, x, y)',n=>n**3,'O(N³)']];
- const up=()=>{const n=+$('#nn',v).value;$('#nv',v).textContent=fmt(n);$('#nt',v).innerHTML=`<table class="t"><tr><th>Способ</th><th>Шагов</th><th>Время</th></tr>${L.map(([a,f,o])=>`<tr><td>${a}<br>${o}</td><td>${E(f(n))}</td><td>${T(f(n)/1e8)}</td></tr>`).join('')}</table><p style="font-size:13px;color:var(--mut)">Считаем 100 млн шагов в секунду — это быстрее, чем Python.</p>`};
+ const up=()=>{const n=+$('#nn',v).value;$('#nv',v).textContent=fmt(n);$('#nt',v).innerHTML=`<table class="t"><tr><th>Способ</th><th>Шагов</th><th>Время</th></tr>${L.map(([a,f,o])=>`<tr><td>${a}<br>${o}</td><td>${E(f(n))}</td><td>${T(f(n)/1e8)}</td></tr>`).join('')}</table><p style="font-size:var(--fs-hint);color:var(--mut)">Считаем 100 млн шагов в секунду — это быстрее, чем Python.</p>`};
  $('#nn',v).oninput=up;up();
  quiz(v,'N увеличили в 2 раза. Во сколько раз дольше работает тройной цикл?',['в 2 раза','в 6 раз','в 8 раз'],2,'2·2·2 = 8. Для N = 78 125 получается около 4,8·10<sup>14</sup> шагов — это примерно 55 суток работы. Есть и хорошая новость: один цикл по x справится мгновенно, но чтобы его написать, нужно уже знать идею решения. Её мы и найдём.','Три цикла, и в каждом чисел стало вдвое больше: 2·2·2.',ok)}});
 
@@ -151,14 +151,14 @@ r(v,ok){const got=[];v.innerHTML=`<p class="stx">Опасны только па�
   if(got.length===6)quiz($('#qq',v),'Почему нельзя взять x = 7?',['тогда y = −3, а y должен быть положительным','x должен быть чётным','тогда y — дробное'],0,'Точки лежат на отрезке прямой y = 25 − 4x, только там, где x ≥ 1 и y ≥ 1. Целые точки — это ровно шесть найденных.','Подставьте x = 7 в y = 25 − 4x.',ok)}}});
 
 S.push({t:'График: квадрат',x:'Условия A>x и A>y задают квадрат со стороной A. Точка внутри квадрата — выражение для неё истинно. Точка на границе или снаружи — ложно. Двигайте A.',
-r(v,ok){v.innerHTML=`<div class="row"><label>A = <b id="av">10</b></label><input type="range" id="as" min="0" max="26" value="10" aria-label="A"></div><div id="gr"></div><div class="fb" id="cc"></div><p style="font-size:14px;color:var(--mut)">Тёмные точки — внутри квадрата, оранжевые — вне его. Пунктир — диагональ y = x: прямая пересекает её в точке (5; 5), левее неё точек выше диагонали, их ограничивает y.</p>`;
+r(v,ok){v.innerHTML=`<div class="row"><label>A = <b id="av">10</b></label><input type="range" id="as" min="0" max="26" value="10" aria-label="A"></div><div id="gr"></div><div class="fb" id="cc"></div><p style="font-size:var(--fs-hint);color:var(--mut)">Тёмные точки — внутри квадрата, оранжевые — вне его. Пунктир — диагональ y = x: прямая пересекает её в точке (5; 5), левее неё точек выше диагонали, их ограничивает y.</p>`;
  const up=()=>{const a=+$('#as',v).value,out=MP.filter(([x,y])=>!(x<a&&y<a)).length;$('#av',v).textContent=a;$('#gr',v).innerHTML=G({pts:MP,line:1,A:a,diag:1,al:'Квадрат со стороной A и точки прямой'});const c=$('#cc',v);c.className='fb '+(out?'badm':'good');c.innerHTML=out?`Точек вне квадрата: <b>${out}</b> — для них выражение ложно`:'Все точки внутри квадрата — выражение истинно'};
  $('#as',v).oninput=up;up();
  ask(v,'Наименьшее целое A, при котором все 6 точек внутри (для числа 25):','22','Самая «высокая» точка — (1; 21). Нужно A > 21, значит A = 22.','Найдите точку с наибольшей координатой: чтобы она оказалась строго внутри, A должно быть больше этой координаты.',ok)}});
 
 S.push({t:'График: настоящие числа',x:'Теперь настоящие числа. Прямая y = 78125 − 4x идёт от (1; 78121) до (19531; 1). Самая «дальняя» точка — левая верхняя. Подвигайте A около 78121.',
 r(v,ok){v.innerHTML=`<div class="two"><div id="gr"></div><div><div class="row"><label>A = <b id="av"></b></label><input type="range" id="as" min="78116" max="78128" value="78120" aria-label="A"></div><div id="ln"></div><div class="fb" id="cc"></div></div></div>`;
- const up=()=>{const a=+$('#as',v).value;$('#av',v).textContent=a;$('#gr',v).innerHTML=R(a);let h='';for(let n=78116;n<=78128;n++)h+=`<span class="cl ${n<a?'in':''} ${n===78121?'pt':''}">${n}</span>`;$('#ln',v).innerHTML=h+'<p style="font-size:13px;color:var(--mut)">Тёмные — значения y строго ниже верхней стороны квадрата. Оранжевая рамка — y точки (1; 78121).</p>';
+ const up=()=>{const a=+$('#as',v).value;$('#av',v).textContent=a;$('#gr',v).innerHTML=R(a);let h='';for(let n=78116;n<=78128;n++)h+=`<span class="cl ${n<a?'in':''} ${n===78121?'pt':''}">${n}</span>`;$('#ln',v).innerHTML=h+'<p style="font-size:var(--fs-hint);color:var(--mut)">Тёмные — значения y строго ниже верхней стороны квадрата. Оранжевая рамка — y точки (1; 78121).</p>';
   const c=$('#cc',v),good=a>78121;c.className='fb '+(good?'good':'badm');c.innerHTML=good?'78121 < A: точка (1; 78121) внутри. Остальные точки прямой ближе к началу, выражение истинно при всех x, y.':'78121 ≥ A: при x = 1, y = 78121 выражение ложно (A>y не выполнено).'};
  $('#as',v).oninput=up;up();
  ask(v,'Наименьшее целое A:','78122','A = 78122: при A = 78121 точка (1; 78121) оказывается на границе, а неравенство A>y строгое.','Нужно A строго больше 78121.',ok)}});
