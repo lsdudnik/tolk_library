@@ -70,7 +70,7 @@
     .tool-intro { text-align:center; }
     h1 {
       margin:0;
-      font:500 clamp(28px,4vw,var(--fs-title))/1.16 var(--heading);
+      font:500 clamp(28px,6vw,48px)/1.16 var(--heading); /* custom: 48px title */
       letter-spacing:-.04em;
     }
     .tool-lede {
@@ -81,6 +81,8 @@
     }
     .result-card {
       display:flex;
+      width:50%;
+      justify-self:center;
       min-height:clamp(112px,13vw,164px);
       align-items:center;
       justify-content:center;
@@ -97,7 +99,7 @@
     .result-label { color:var(--mut); font-size:var(--fs-hint); }
     .result-value {
       color:var(--host);
-      font:700 clamp(32px,7vw,var(--fs-hero))/1 var(--mono); /* custom: hero counter, capped at 36px */
+      font:700 clamp(32px,7vw,46px)/1 var(--mono); /* custom: 46px counter */
       font-variant-numeric:tabular-nums;
     }
     .result-range { color:var(--soft); font-size:var(--fs-hint); }
@@ -211,8 +213,8 @@
       .bit-tool { gap:20px; margin-top:22px; }
       .tool-intro { text-align:left; }
       .tool-lede { margin:10px 0 0; }
-      .result-card { min-height:112px; justify-content:space-between; gap:10px; padding:16px; text-align:left; }
-      .result-value { font-size:clamp(48px,15vw,68px); }
+      .result-card { width:100%; min-height:112px; justify-content:space-between; gap:10px; padding:16px; text-align:left; }
+      .result-value { font-size:clamp(36px,15vw,46px); }
       .bits { grid-template-columns:repeat(11,minmax(0,1fr)); gap:clamp(3px,.9vw,6px); }
       .bit { min-height:clamp(70px,18vw,82px); padding:6px 2px; gap:3px; }
       .bit-power,.bit-weight { font-size:clamp(10px,2.6vw,12px); }
