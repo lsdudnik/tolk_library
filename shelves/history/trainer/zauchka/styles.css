@@ -8,7 +8,20 @@
   font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--heading);
   margin: 0;
 }
-#study .exercise { max-width: 860px; }
+#study {
+  display: flex;
+  flex-direction: column;
+  block-size: clamp(480px, 78svh, 740px);
+}
+#study .exercise {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 860px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  padding: 4px;
+}
 #question {
   font: 700 var(--fs-body)/1.55 var(--body);
   text-align: left;

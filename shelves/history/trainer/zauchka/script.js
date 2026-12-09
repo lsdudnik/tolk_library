@@ -155,6 +155,7 @@ function nextRound() {
     else quiz(card);
   }
   byId(type === "flash" ? "date-flash-flip" : "question").focus({ preventScroll: true });
+  byId("study").querySelector(".exercise").scrollTop = 0;
   byId("app").scrollIntoView({ behavior: "instant" });
 }
 
