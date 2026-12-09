@@ -49,7 +49,7 @@ main {
 }
 
 .intro {
-  padding: clamp(44px, 7vw, 72px) 0 32px;
+  padding: 0 0 32px;
   animation: screenIn .45s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -1014,7 +1014,7 @@ a:focus-visible,
   }
 
   .intro {
-    padding: 42px 0 26px;
+    padding: 0 0 26px;
   }
 
   .panel {
