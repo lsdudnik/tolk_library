@@ -75,6 +75,8 @@ button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px
   .settings { grid-template-columns: minmax(0, 1fr); }
   .period { grid-column: auto; }
   .study-top { flex-wrap: wrap; }
+  #date-flash-question { font-size: var(--fs-body); }
+  #answer { font-size: clamp(18px, 4vw, 22px); }
   #date-flash-actions { gap: 4px; }
   #date-flash-actions .button { padding-inline: 8px; }
 }
