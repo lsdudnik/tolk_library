@@ -66,14 +66,16 @@ h1{margin:0;color:var(--ink);font:500 clamp(24px,4vw,var(--fs-title))/1.2 var(--
 svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .hand{cursor:grab}
 .hand:active{cursor:grabbing}
-.cards{display:grid;min-width:0;gap:12px;grid-auto-rows:1fr}
-.card{min-width:0;padding:clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
+.answers{display:grid;min-width:0;gap:12px}
+.answer-toggle{justify-self:start}
+.cards:not([hidden]){display:grid;gap:12px}
+.card{min-width:0;padding:12px clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
 .day{background:var(--day);color:var(--ink)}
 .night{background:var(--night);color:var(--night-ink)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 var(--fs-hint)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:700 var(--fs-body)/1 var(--mono)}
 .night .dig{color:var(--orange-light)}
-.es{min-height:5.2em;margin:10px 0 14px;font:500 var(--fs-title)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
+.es{margin:6px 0 8px;font:500 var(--fs-title)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
 .btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:700 var(--fs-body) var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
 .btn:hover{background:var(--orange-ink,#A14214)}
 .night .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}
@@ -81,7 +83,7 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
 .btn:active{transform:translateY(1px)}
 .btn:focus-visible,.hand:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
 .hand:focus-visible{filter:drop-shadow(0 0 3px var(--orange))}
-.hint{max-width:600px;margin:clamp(18px,3vw,28px) auto 0;color:var(--muted);font:var(--fs-hint)/1.5 var(--body);text-align:center}
+.hint{margin:clamp(18px,3vw,28px) auto 0;color:var(--muted);font:var(--fs-hint)/1.5 var(--body);text-align:center}
 @media(max-width:720px){
   .clock-page{max-width:540px}
   .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
@@ -96,11 +98,11 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
   h1{font-size:clamp(26px,8vw,34px)}
   .wrap{gap:18px}
   svg{width:min(100%,300px)}
-  .cards{gap:10px}
-  .card{padding:15px}
+  .cards:not([hidden]){gap:10px}
+  .card{padding:12px 15px}
   .top{align-items:flex-start;font-size:12px}
   .dig{font-size:18px}
-  .es{min-height:5.2em;font-size:clamp(21px,6.8vw,26px)}
+  .es{font-size:clamp(21px,6.8vw,26px)}
   .hint{font-size:var(--fs-hint)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
@@ -135,16 +137,19 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
     <circle cx="150" cy="150" r="8" fill="var(--ink)"/>
   </svg>
   </div>
-  <div class="cards">
-    <div class="card day">
-      <div class="top"><span>☀️ De día</span><span class="dig" id="d1"></span></div>
-      <div class="es" id="s1"></div>
-      <button class="btn" data-say="s1" aria-label="Escuchar">🔊 Escuchar</button>
-    </div>
-    <div class="card night">
-      <div class="top"><span>🌙 De noche</span><span class="dig" id="d2"></span></div>
-      <div class="es" id="s2"></div>
-      <button class="btn" data-say="s2" aria-label="Escuchar">🔊 Escuchar</button>
+  <div class="answers">
+    <button type="button" class="btn answer-toggle" id="answer-toggle" aria-controls="answer-cards" aria-expanded="false">Показать ответ</button>
+    <div class="cards" id="answer-cards" hidden>
+      <div class="card day">
+        <div class="top"><span>☀️ De día</span><span class="dig" id="d1"></span></div>
+        <div class="es" id="s1"></div>
+        <button class="btn" data-say="s1" aria-label="Escuchar">🔊 Escuchar</button>
+      </div>
+      <div class="card night">
+        <div class="top"><span>🌙 De noche</span><span class="dig" id="d2"></span></div>
+        <div class="es" id="s2"></div>
+        <button class="btn" data-say="s2" aria-label="Escuchar">🔊 Escuchar</button>
+      </div>
     </div>
   </div>
 </div>
@@ -154,6 +159,13 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
 <script>
 var NS="http://www.w3.org/2000/svg",svg=document.getElementById("clock");
 var hr=3,mn=5; // hr 1..12, mn 0..55
+var answerToggle=document.getElementById("answer-toggle"),answerCards=document.getElementById("answer-cards");
+answerToggle.addEventListener("click",function(){
+  var show=answerCards.hidden;
+  answerCards.hidden=!show;
+  answerToggle.setAttribute("aria-expanded",String(show));
+  answerToggle.textContent=show?"Скрыть ответ":"Показать ответ";
+});
 
 // ticks and numerals
 var ticks=document.getElementById("ticks"),nums=document.getElementById("nums");
