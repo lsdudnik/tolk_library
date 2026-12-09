@@ -31,7 +31,10 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
-.scene-bar{display:flex;align-items:center;justify-content:center;padding:10px clamp(16px,3vw,32px) 4px;background:transparent}
+.scene-bar{position:relative;display:flex;align-items:center;justify-content:center;padding:10px clamp(16px,3vw,32px) 4px;background:transparent}
+.fs{position:absolute;right:clamp(16px,3vw,32px);top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:700 18px/1 var(--mono)}
+.fs:hover{border-color:var(--ink);color:var(--ink)}
+#site-page-content:fullscreen{background:var(--bg);overflow:auto}
 .dots{display:flex;gap:clamp(4px,1vw,6px)}
 .dots i{width:clamp(20px,6vw,28px);height:6px;border-radius:3px;background:rgba(48,50,54,.16)}
 .dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
@@ -167,7 +170,7 @@ table.t tr.cur td{background:var(--netl);font-weight:700}
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 </head><body>
-<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" aria-label="Индикаторы сцен"></div></div>
+<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" aria-label="Индикаторы сцен"></div><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Прочитайте условие, затем нажмите «Дальше»</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
 <script>
@@ -322,5 +325,8 @@ function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur
  $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
  $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
+const fsBtn=$('#fs');
+if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
+else fsBtn.hidden=true;
 go(0);
 </script></body></html>
