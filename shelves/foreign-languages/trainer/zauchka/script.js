@@ -869,7 +869,8 @@
       if (document.fullscreenElement !== trainer) return;
       const style = getComputedStyle(trainer);
       const availableWidth = trainer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      trainer.style.setProperty("--fullscreen-workspace-scale", availableWidth / workspaceWidth);
+      const scale = Math.min(1.12, availableWidth / workspaceWidth);
+      trainer.style.setProperty("--fullscreen-workspace-scale", scale);
     }
 
     function exitFullscreen() {
