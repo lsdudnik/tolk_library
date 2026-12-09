@@ -74,6 +74,8 @@ p{margin:0 0 12px}
 .pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
 code,.fm{font:700 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
+.pw canvas{max-width:540px}
+.cw canvas{max-width:clamp(300px,64svh,480px)}
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
 .tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -137,6 +139,7 @@ const LB={l:['Длина l','м',.2,1.5,.05,2],a:['Угол α','°',5,80,1,0],m
 /* маятник: один или два груза, секундомер на 10 колебаний */
 function P(host,o){
  const N=o.bobs.length,B=o.bobs.map(b=>Object.assign({m:200,a:15,l:1,th:0,w:0,pw:0,n:0,t:0,done:0,T:null,tm:0},b)),s={run:0,me:0,fast:!!o.fast,hl:null,last:null},id='p'+(++uid);
+ const pixelsPerMeter=N>1?150:195,pivotY=36,bobRadius=b=>7+b.m/40;
  const root=E('div','pw');
  root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Маятник: ${N>1?'два груза':'груз на нити'}"></canvas>
 <div class="dash"><div class="tile ts"><small>Секундомер</small><b>0,00 с</b></div><div class="tile ty"><small>Колебаний</small><b>0</b></div><div class="tile tn"><small>Период T</small><b>—</b></div></div>
@@ -148,7 +151,11 @@ ${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>
  const cv=$('canvas',root),go=$('[data-r=go]',root),rc=$('[data-r=rc]',root),msg=$('.msg',root),log=$('.log',root),tl=[...root.querySelectorAll('.tile b')];
  if(N>1)tl[2].classList.add('sm');
  const R=()=>{B.forEach(b=>{b.th=b.a*PI/180;b.w=b.pw=0;b.n=b.t=b.done=0;b.T=null});s.run=s.me=0;go.textContent='Отпустить';msg.textContent=''};
- const upd=()=>root.querySelectorAll('input[type=range]').forEach(i=>{const k=i.dataset.k;i.nextElementSibling.textContent=f(+i.value,LB[k][5])+(k=='a'?'°':' '+LB[k][1])});
+ const upd=()=>{
+  root.querySelectorAll('input[type=range]').forEach(i=>{const k=i.dataset.k;i.nextElementSibling.textContent=f(+i.value,LB[k][5])+(k=='a'?'°':' '+LB[k][1])});
+  const height=Math.ceil(pivotY+Math.max(106,...B.map(b=>b.l*pixelsPerMeter+bobRadius(b)+8))+12);
+  if(cv.height!==height)cv.height=height;
+ };
  if(o.chips){const cw=$('.chips',root),tp=$('.tip',root);tp.textContent='Нажмите на название части, чтобы увидеть её на рисунке. Размер шарика на рисунке условный: в модели груз — точка.';
   o.chips.forEach(([k,n,t])=>{const c=E('button','chip',n);c.type='button';c.setAttribute('aria-pressed','false');c.onclick=()=>{s.hl=s.hl==k?null:k;cw.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c&&!!s.hl)));tp.textContent=s.hl?t:'Нажмите на название части, чтобы увидеть её на рисунке.'};cw.appendChild(c)})}
  function fin(){s.run=s.me=0;go.textContent='Отпустить';B.forEach((b,i)=>{b.tm=b.t+(Math.random()-.5)*.1;b.T=b.tm/10;const par=o.sl.filter(x=>x[0]==i).map(([_,k])=>LB[k][0].split(' ')[1]+' = '+f(b[k],LB[k][5])+(k=='a'?'°':' '+LB[k][1])).join(', ')||'l = '+f(b.l)+' м';log.prepend(E('li','',(N>1?b.n+': ':'')+par+' → T = '+f(b.T)+' с'))});
@@ -160,9 +167,9 @@ ${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>
   if(r=='rs')R();if(r=='ms'){R();s.run=s.me=1;go.textContent='Пауза'}
   if(r=='rc'&&s.last){pts.push(s.last);s.last=null;rc.disabled=true;msg.textContent='Измерение записано в таблицу. Сделайте ещё одно с другой длиной.';table()}};
  const step=h=>B.forEach(b=>{b.pw=b.w;b.w-=G/b.l*Math.sin(b.th)*h;b.th+=b.w*h;if(s.me&&!b.done){b.t+=h;if(b.pw*b.w<0&&++b.n>=20)b.done=1}});
- function draw(){const c=cv.getContext('2d'),W=640,Pp=N>1?220:240,hl=N==1?s.hl:null;c.clearRect(0,0,W,420);c.font='700 14px '+FONT;
+ function draw(){const c=cv.getContext('2d'),W=cv.width,hl=N==1?s.hl:null;c.clearRect(0,0,W,cv.height);c.font='700 14px '+FONT;
   const circ=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-  B.forEach((b,i)=>{const x0=W*(i+1)/(N+1),y0=36,Lp=b.l*Pp,r=7+b.m/40,a0=b.a*PI/180,bx=x0+Lp*Math.sin(b.th),by=y0+Lp*Math.cos(b.th),col=i?TEAL:OR;
+  B.forEach((b,i)=>{const x0=W*(i+1)/(N+1),y0=pivotY,Lp=b.l*pixelsPerMeter,r=bobRadius(b),a0=b.a*PI/180,bx=x0+Lp*Math.sin(b.th),by=y0+Lp*Math.cos(b.th),col=i?TEAL:OR;
    c.lineWidth=hl=='eq'?4:1.5;c.strokeStyle=hl=='eq'?OR:MUT;c.setLineDash([6,5]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+Lp+r+8);c.stroke();c.setLineDash([]);
    c.globalAlpha=.22;c.fillStyle=col;circ(x0+Lp*Math.sin(a0),y0+Lp*Math.cos(a0),r);c.globalAlpha=1;
    c.lineWidth=hl=='rod'?6:2.5;c.strokeStyle=hl=='rod'?OR:INK;c.beginPath();c.moveTo(x0,y0);c.lineTo(bx,by);c.stroke();
