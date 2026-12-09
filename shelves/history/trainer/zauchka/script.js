@@ -1,0 +1,305 @@
+"use strict";
+
+const byId = id => document.getElementById(id);
+const titles = { flash: "Карточки", quiz: "Выбрать вариант", match: "Найти пары" };
+let periods = [];
+let pool = [];
+let queue = [];
+let missed = new Set();
+let total = 0;
+let completed = 0;
+let round = 0;
+let direction = "event";
+let mode = "mixed";
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function years(date) {
+  const values = date.match(/\d{3,4}/g).map(Number);
+  return [values[0], values[values.length - 1] + (date.includes("-е годы") ? 9 : 0)];
+}
+
+// A year, an exact day in that year and a range containing it can all be
+// plausible answers. Keep them apart on boards that require one choice.
+function overlaps(a, b) {
+  const [start, end] = years(a.date);
+  const [otherStart, otherEnd] = years(b.date);
+  return start <= otherEnd && otherStart <= end;
+}
+
+function button(parent, label, style, action) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = style;
+  el.textContent = label;
+  el.onclick = action;
+  parent.append(el);
+  return el;
+}
+
+function show(screen, heading) {
+  for (const id of ["setup", "study", "result"]) byId(id).hidden = id !== screen;
+  for (const step of document.querySelectorAll(".step-line [data-screen]")) {
+    const active = step.dataset.screen === screen;
+    step.classList.toggle("active", active);
+    if (active) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  }
+  if (heading) byId(heading).focus({ preventScroll: true });
+  const trainer = byId("top");
+  if (document.fullscreenElement === trainer) trainer.scrollTop = 0;
+  else byId("app").scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function setup() {
+  byId("status").textContent = "";
+  show("setup", "setup-title");
+}
+
+function selectedPeriod() {
+  return periods.find(period => period.id === byId("period").value);
+}
+
+function updatePeriodCount() {
+  byId("all-cards").textContent = `Все карточки периода (${selectedPeriod().cards.length})`;
+}
+
+async function load() {
+  byId("reload").hidden = true;
+  byId("status").textContent = "Загружаем периоды…";
+  try {
+    const response = await fetch("dates.json");
+    if (!response.ok) throw new Error("dictionary");
+    const bank = await response.json();
+    periods = bank.periods;
+    byId("period").replaceChildren(...periods.map(p => new Option(p.title, p.id)));
+    updatePeriodCount();
+    byId("start").disabled = false;
+    byId("status").textContent = "";
+  } catch {
+    byId("status").textContent = "Не удалось загрузить словарь.";
+    byId("reload").hidden = false;
+  }
+}
+
+function start(cards) {
+  queue = shuffled(cards);
+  total = queue.length;
+  completed = round = 0;
+  missed = new Set();
+  show("study");
+  nextRound();
+}
+
+function newSession() {
+  const period = selectedPeriod();
+  pool = period.cards;
+  mode = byId("mode").value;
+  direction = byId("direction").value;
+  byId("context").textContent = period.title;
+  const limit = byId("limit").value;
+  start(shuffled(pool).slice(0, limit === "all" ? pool.length : Number(limit)));
+}
+
+function hint(card) {
+  return card.hints[direction === "event" ? "eventToDate" : "dateToEvent"];
+}
+function solution(card) {
+  return direction === "event" ? card.date : card.event;
+}
+function nextButton(count) {
+  return button(byId("actions"), completed + count === total ? "К результатам" : "Дальше →",
+    "button button-primary", () => { completed += count; nextRound(); });
+}
+
+function nextRound() {
+  byId("feedback").textContent = "";
+  if (!queue.length) {
+    byId("result-count").textContent = "С первого раза: " + (total - missed.size) + " из " + total + ".";
+    byId("retry").hidden = !missed.size;
+    show("result", "result-title");
+    return;
+  }
+  const type = mode === "mixed" ? ["flash", "quiz", "match"][round % 3] : mode;
+  round++;
+  byId("mode-title").textContent = titles[type];
+  byId("progress").textContent = "Пройдено: " + completed + " из " + total;
+  byId("bar").style.width = (completed / total * 100) + "%";
+  byId("board").replaceChildren();
+  byId("board").className = "";
+  byId("actions").replaceChildren();
+  byId("answer").hidden = true;
+  byId("hint").open = false;
+  byId("hint").hidden = false;
+  byId("note").textContent = "";
+  const card = queue.shift();
+  if (type === "match") pairs(card);
+  else {
+    byId("question").textContent = card[direction];
+    byId("hint-text").textContent = hint(card);
+    byId("note").textContent = card.matchNote;
+    if (direction === "date" && card.matchType === "multiple") {
+      byId("note").textContent += " " + hint(card);
+      byId("hint").hidden = true;
+    }
+    if (type === "flash") flash(card);
+    else quiz(card);
+  }
+  byId("question").focus({ preventScroll: true });
+  byId("app").scrollIntoView({ behavior: "instant" });
+}
+
+function flash(card) {
+  button(byId("actions"), "Показать ответ", "button button-primary", () => {
+    byId("answer").textContent = solution(card);
+    byId("answer").hidden = false;
+    byId("actions").replaceChildren();
+    for (const [label, correct] of [["Ещё повторить", false], ["Знаю", true]]) {
+      button(byId("actions"), label, "button " + (correct ? "button-primary" : "button-quiet"), () => {
+        if (!correct) missed.add(card);
+        completed++;
+        nextRound();
+      });
+    }
+    byId("answer").tabIndex = -1;
+    byId("answer").focus();
+  });
+}
+
+function quiz(card) {
+  const board = byId("board");
+  board.className = "options";
+  const choices = [card];
+  for (const candidate of shuffled(pool)) {
+    if (choices.every(item => !overlaps(candidate, item))) choices.push(candidate);
+    if (choices.length === 4) break;
+  }
+  for (const candidate of shuffled(choices)) {
+    button(board, solution(candidate), "option", () => {
+      const correct = candidate === card;
+      if (!correct) missed.add(card);
+      for (const option of board.children) {
+        option.disabled = true;
+        if (option.textContent === solution(card)) option.classList.add("correct");
+        else if (option.textContent === solution(candidate)) option.classList.add("wrong");
+      }
+      byId("feedback").textContent = correct ? "Верно!" : "Правильный ответ: " + solution(card);
+      nextButton(1).focus();
+    });
+  }
+}
+
+function pairs(first) {
+  const cards = [first];
+  for (let i = 0; i < queue.length && cards.length < 3;) {
+    if (cards.some(card => overlaps(card, queue[i]))) i++;
+    else cards.push(queue.splice(i, 1)[0]);
+  }
+  byId("question").textContent = "Соедините даты и события";
+  const leftLabel = direction === "event" ? "События" : "Даты";
+  const rightLabel = direction === "event" ? "Даты" : "События";
+  byId("note").textContent = "Выберите по одному элементу в каждом столбце.";
+  byId("hint-text").textContent = "Выберите элемент, чтобы увидеть подсказку.";
+  const board = byId("board");
+  board.className = "match-board";
+  let selected = [null, null];
+  let solved = 0;
+  const right = [...cards];
+  // Keep the final one-card round meaningful.
+  if (right.length === 1) {
+    const extra = shuffled(pool).find(other => !overlaps(other, first));
+    if (extra) right.push(extra);
+  }
+  for (const [side, items] of [cards, right].entries()) {
+    const column = document.createElement("div");
+    column.className = "match-column";
+    board.append(column);
+    const label = document.createElement("strong");
+    label.textContent = side === 0 ? leftLabel : rightLabel;
+    column.append(label);
+    for (const card of shuffled(items)) {
+      const field = side === 0 ? direction : direction === "event" ? "date" : "event";
+      const el = button(column, card[field], "match-card", () => {
+        if (selected[side]) mark(selected[side].el, false);
+        selected[side] = { card, el };
+        mark(el, true);
+        byId("hint-text").textContent = card.hints[field === "event" ? "eventToDate" : "dateToEvent"];
+        if (!selected[0] || !selected[1]) return;
+        const [a, b] = selected;
+        const correct = a.card === b.card;
+        if (!correct) missed.add(a.card);
+        for (const item of selected) {
+          mark(item.el, false);
+          if (correct) {
+            item.el.disabled = true;
+            item.el.classList.add("matched");
+            item.el.textContent = "✓ " + item.el.textContent;
+          }
+        }
+        selected = [null, null];
+        byId("feedback").textContent = correct ? "Пара найдена." : "Попробуйте другую пару.";
+        if (correct && ++solved === cards.length) {
+          for (const item of board.querySelectorAll("button")) item.disabled = true;
+          nextButton(cards.length).focus();
+        } else if (correct) board.querySelector("button:not(:disabled)")?.focus();
+      });
+      el.setAttribute("aria-pressed", "false");
+    }
+  }
+}
+
+function mark(el, on) {
+  el.classList.toggle("selected", on);
+  el.setAttribute("aria-pressed", String(on));
+}
+
+byId("period").onchange = updatePeriodCount;
+byId("settings").onsubmit = event => { event.preventDefault(); newSession(); };
+byId("retry").onclick = () => start([...missed]);
+byId("restart").onclick = newSession;
+byId("choose").onclick = byId("back").onclick = setup;
+byId("reload").onclick = load;
+
+if (document.fullscreenEnabled && window.top === window.self) {
+  const trainer = byId("top");
+  const workspace = byId("app");
+  const hideTitle = byId("hide-title-btn");
+  let workspaceWidth;
+
+  function resizeFullscreenWorkspace() {
+    if (document.fullscreenElement !== trainer) return;
+    const style = getComputedStyle(trainer);
+    const availableWidth = trainer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    trainer.style.setProperty("--fullscreen-workspace-scale", Math.min(1.12, availableWidth / workspaceWidth));
+  }
+
+  function exitFullscreen() {
+    document.exitFullscreen().catch(error => console.warn("Could not exit fullscreen", error));
+  }
+
+  hideTitle.hidden = false;
+  hideTitle.addEventListener("click", () => {
+    if (document.fullscreenElement === trainer) {
+      exitFullscreen();
+      return;
+    }
+    workspaceWidth = workspace.getBoundingClientRect().width;
+    trainer.style.setProperty("--fullscreen-workspace-width", `${workspaceWidth}px`);
+    trainer.requestFullscreen().catch(error => console.warn("Fullscreen is unavailable", error));
+  });
+  document.querySelector(".close-fullscreen").addEventListener("click", exitFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    hideTitle.textContent = document.fullscreenElement === trainer ? "Показать заголовок" : "Скрыть заголовок";
+    resizeFullscreenWorkspace();
+  });
+  window.addEventListener("resize", resizeFullscreenWorkspace);
+}
+
+load();

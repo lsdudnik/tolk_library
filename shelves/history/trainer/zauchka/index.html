@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Тренажёр дат по истории России для подготовки к ЕГЭ.">
+  <title>Заучка. Даты по истории России — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/history/trainer/zauchka/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Заучка. Даты по истории России — ТОЛКовая методичка">
+  <meta property="og:description" content="Карточки, тест и сопоставление дат и событий по периодам.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/history/trainer/zauchka/">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2250">
+  <meta property="og:image:height" content="2250">
+  <meta property="og:image:alt" content="ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Заучка. Даты по истории России — ТОЛКовая методичка">
+  <meta name="twitter:description" content="Карточки, тест и сопоставление дат и событий по периодам.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <link rel="stylesheet" href="/shelves/foreign-languages/trainer/zauchka/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="top">
+    <header class="intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> История России · ЕГЭ</p>
+      <h1>Заучка<span>.</span><br>Даты</h1>
+      <p class="intro-copy">Вспоминайте даты по событиям и события по датам, повторяйте хронологию истории России. Набор соответствует ЕГЭ-2027.</p>
+    </header>
+    <div class="workspace" id="app" data-embed-workspace>
+      <div class="step-line">
+        <span class="step active" data-screen="setup" aria-current="step">00 <i>Настройки</i></span>
+        <span class="step" data-screen="study">01 <i>Тренировка</i></span>
+        <span class="step" data-screen="result">02 <i>Результат</i></span>
+        <button type="button" class="hide-title" id="hide-title-btn" hidden>Скрыть заголовок</button>
+      </div>
+      <section class="panel" id="setup">
+        <button type="button" class="close-fullscreen" aria-label="Выйти из полноэкранного режима" title="Выйти из полноэкранного режима">×</button>
+        <h2 tabindex="-1" id="setup-title">Что будем повторять?</h2>
+        <form id="settings">
+          <div class="settings">
+            <div class="mode-choice period"><label for="period">Период</label><select id="period" required></select></div>
+            <div class="mode-choice"><label for="mode">Режим</label><select id="mode">
+              <option value="flash">Карточки</option><option value="quiz">Выбрать вариант</option>
+              <option value="match">Найти пары</option><option value="mixed" selected>Смешанный</option>
+            </select></div>
+            <div class="mode-choice"><label for="direction">Направление</label><select id="direction">
+              <option value="event">Событие → дата</option><option value="date">Дата → событие</option>
+            </select></div>
+            <div class="mode-choice"><label for="limit">За тренировку</label><select id="limit">
+              <option value="10">10 карточек</option>
+              <option value="20">20 карточек</option>
+              <option value="30">30 карточек</option>
+              <option value="all" id="all-cards">Все карточки периода</option>
+            </select></div>
+          </div>
+          <button class="button button-primary" id="start" disabled>Начать тренировку</button>
+        </form>
+      </section>
+      <section id="study" class="panel study-panel" hidden>
+        <div class="study-top"><div><p id="context"></p><h2 id="mode-title"></h2></div>
+          <button class="text-button" id="back">← К настройкам</button></div>
+        <div class="progress-row"><span id="progress"></span></div>
+        <div class="progress-track"><span id="bar"></span></div>
+        <div class="exercise">
+          <h3 id="question" tabindex="-1"></h3><p id="note"></p>
+          <details id="hint"><summary>Подсказка</summary><p id="hint-text"></p></details>
+          <div id="board"></div><p id="answer" hidden></p><p id="feedback" role="status"></p><div class="actions" id="actions"></div>
+        </div>
+      </section>
+      <section class="panel" id="result" hidden>
+        <h2 tabindex="-1" id="result-title">Тренировка завершена</h2><p id="result-count"></p>
+        <div class="actions"><button class="button button-primary" id="retry">Повторить ошибки</button>
+        <button class="button button-quiet" id="restart">Ещё раз</button>
+        <button class="button button-quiet" id="choose">К настройкам</button></div>
+      </section>
+      <p role="status" id="status"></p><button class="button button-quiet" id="reload" hidden>Загрузить словарь ещё раз</button>
+    </div>
+  </main>
+</body></html>

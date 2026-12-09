@@ -694,6 +694,22 @@
       "homeOrder": 32
     },
     {
+      "id": "history-zauchka",
+      "title": "Заучка.\nДаты",
+      "coverFormatNote": "ЕГЭ",
+      "coverNote": "История России",
+      "description": "Повторяйте даты и события истории России по периодам: карточки, тест и сопоставление. Тренажёр для подготовки к ЕГЭ.",
+      "subjectId": "history",
+      "sectionId": "history",
+      "formatId": "trainer",
+      "keywords": ["история России", "даты", "события", "хронология", "ЕГЭ"],
+      "url": "shelves/history/trainer/zauchka/index.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 33
+    },
+    {
       "id": "scale-english",
       "title": "Шкала перевода баллов: Английский язык",
       "description": "Перевод первичных баллов ЕГЭ по английскому языку в тестовые.",

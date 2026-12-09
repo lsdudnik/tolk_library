@@ -39,6 +39,9 @@
     const top = document.createElement("span");
     top.className = "book-top";
     top.append(document.createTextNode(format.name));
+    if (material.coverFormatNote) {
+      top.append(document.createTextNode(` · ${material.coverFormatNote}`));
+    }
     const coverNote = material.coverNote || material.language;
     if (coverNote) {
       const note = document.createElement("span");
@@ -50,7 +53,10 @@
     const title = document.createElement("span");
     title.className = "book-title";
     if (material.title.length > 22) title.classList.add("book-title--long");
-    title.textContent = material.title;
+    material.title.split("\n").forEach((line, i) => {
+      if (i) title.append(document.createElement("br"));
+      title.append(document.createTextNode(line));
+    });
 
     const bottom = document.createElement("span");
     bottom.className = "book-bottom";
