@@ -57,6 +57,7 @@ summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-cont
 #note, #hint-text { white-space: pre-line; }
 #note, #context, #result-count { color: var(--ink-soft); }
 .match-card, .option { overflow-wrap: anywhere; min-width: 0; }
+.match-card.matched::before { content: "✓ "; }
 .match-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .match-column {
   grid-row: span var(--match-rows);
@@ -87,4 +88,12 @@ button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px
   #date-flash-actions .button { gap: 3px; padding-inline: 4px; }
   #study .exercise:has(#date-flash-stage:not([hidden])) #hint { margin: 4px 0; }
   #study :is(#actions, #feedback, #note):empty { display: none; }
+  #study :is(.button, .option, .match-card) {
+    animation: none;
+    transition: none;
+  }
+  #study :is(.button, .option, .match-card):is(:hover, :active) { transform: none; }
+  #study .option.correct { font-weight: inherit; }
+  #study .match-card { position: relative; padding-inline-start: 22px; }
+  #study .match-card.matched::before { position: absolute; inset: 6px auto auto 6px; }
 }

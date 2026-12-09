@@ -120,6 +120,10 @@ function nextButton(count) {
     "button button-primary next-action", () => { completed += count; nextRound(); });
 }
 
+function focusAfterChoice(control) {
+  control?.focus({ preventScroll: matchMedia("(max-width: 600px)").matches });
+}
+
 function nextRound() {
   byId("feedback").textContent = "";
   if (!queue.length) {
@@ -258,7 +262,7 @@ function quiz(card) {
         else if (option.textContent === solution(candidate)) option.classList.add("wrong");
       }
       byId("feedback").textContent = correct ? "Верно!" : "Правильный ответ: " + solution(card);
-      nextButton(1).focus();
+      focusAfterChoice(nextButton(1));
     });
   }
 }
@@ -308,15 +312,14 @@ function pairs(first) {
           if (correct) {
             item.el.disabled = true;
             item.el.classList.add("matched");
-            item.el.textContent = "✓ " + item.el.textContent;
           }
         }
         selected = [null, null];
         byId("feedback").textContent = correct ? "Пара найдена." : "Попробуйте другую пару.";
         if (correct && ++solved === cards.length) {
           for (const item of board.querySelectorAll("button")) item.disabled = true;
-          nextButton(cards.length).focus();
-        } else if (correct) board.querySelector("button:not(:disabled)")?.focus();
+          focusAfterChoice(nextButton(cards.length));
+        } else if (correct) focusAfterChoice(board.querySelector("button:not(:disabled)"));
       });
       el.setAttribute("aria-pressed", "false");
     }
