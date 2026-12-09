@@ -8,19 +8,37 @@
   font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--heading);
   margin: 0;
 }
-#question {
-  font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--heading);
+#study .exercise { max-width: 860px; }
+#question, #date-flash-question, #answer {
+  font: 700 var(--fs-body)/1.55 var(--body);
+  text-align: left;
   overflow-wrap: anywhere;
-  margin: 1rem 0;
 }
-#answer { padding: 1rem; background: var(--paper-warm); border-radius: .5rem; font-size: var(--fs-body); }
+#question { margin: 1rem 0; }
+#date-flash-stage { max-width: none; }
+#date-flash-card { display: grid; cursor: default; }
+#date-flash-card:not(.is-flipped) { transition: none; }
+#date-flash-card .flash-face {
+  position: relative;
+  grid-area: 1 / 1;
+  align-items: stretch;
+  min-width: 0;
+}
+#date-flash-question, #answer { margin: 0; }
+#answer .year { color: #a14214; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.actions .next-action { margin-inline-start: auto; }
 details { margin: 1rem 0; }
 summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-content; }
 #note, #context, #feedback { font-size: var(--fs-hint); }
 #note, #context, #result-count { color: var(--ink-soft); }
 .match-card, .option { overflow-wrap: anywhere; min-width: 0; }
-.match-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.match-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.match-column {
+  grid-row: span var(--match-rows);
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
 button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px solid #a14214; outline-offset: 3px; }
 .option.wrong { color: #943006; }
 .text-button { min-height: 44px; }

@@ -116,7 +116,7 @@ function solution(card) {
 }
 function nextButton(count) {
   return button(byId("actions"), completed + count === total ? "К результатам" : "Дальше →",
-    "button button-primary", () => { completed += count; nextRound(); });
+    "button button-primary next-action", () => { completed += count; nextRound(); });
 }
 
 function nextRound() {
@@ -135,7 +135,8 @@ function nextRound() {
   byId("board").replaceChildren();
   byId("board").className = "";
   byId("actions").replaceChildren();
-  byId("answer").hidden = true;
+  byId("question").hidden = type === "flash";
+  byId("date-flash-stage").hidden = type !== "flash";
   byId("hint").open = false;
   byId("hint").hidden = false;
   byId("note").textContent = "";
@@ -152,14 +153,34 @@ function nextRound() {
     if (type === "flash") flash(card);
     else quiz(card);
   }
-  byId("question").focus({ preventScroll: true });
+  byId(type === "flash" ? "date-flash-flip" : "question").focus({ preventScroll: true });
   byId("app").scrollIntoView({ behavior: "instant" });
 }
 
 function flash(card) {
-  button(byId("actions"), "Показать ответ", "button button-primary", () => {
-    byId("answer").textContent = solution(card);
-    byId("answer").hidden = false;
+  const flipCard = byId("date-flash-card");
+  const front = byId("date-flash-front");
+  const back = byId("date-flash-back");
+  const answer = byId("answer");
+  flipCard.classList.remove("is-flipped");
+  front.inert = false;
+  back.inert = true;
+  byId("date-flash-question").textContent = card[direction];
+  answer.textContent = solution(card);
+  if (direction === "event") {
+    answer.replaceChildren(...solution(card).split(/(\d{3,4})/).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const year = document.createElement("strong");
+      year.className = "year";
+      year.textContent = part;
+      return year;
+    }));
+  }
+
+  function reveal() {
+    flipCard.classList.add("is-flipped");
+    front.inert = true;
+    back.inert = false;
     byId("actions").replaceChildren();
     for (const [label, correct] of [["Ещё повторить", false], ["Знаю", true]]) {
       button(byId("actions"), label, "button " + (correct ? "button-primary" : "button-quiet"), () => {
@@ -168,9 +189,11 @@ function flash(card) {
         nextRound();
       });
     }
-    byId("answer").tabIndex = -1;
-    byId("answer").focus();
-  });
+    answer.focus({ preventScroll: true });
+  }
+
+  byId("date-flash-flip").onclick = reveal;
+  button(byId("actions"), "Показать ответ", "button button-primary", reveal);
 }
 
 function quiz(card) {
@@ -217,6 +240,7 @@ function pairs(first) {
     const extra = shuffled(pool).find(other => !overlaps(other, first));
     if (extra) right.push(extra);
   }
+  board.style.setProperty("--match-rows", right.length + 1);
   for (const [side, items] of [cards, right].entries()) {
     const column = document.createElement("div");
     column.className = "match-column";

@@ -82,7 +82,18 @@
         <div class="exercise">
           <h3 id="question" tabindex="-1"></h3><p id="note"></p>
           <details id="hint"><summary>Подсказка</summary><p id="hint-text"></p></details>
-          <div id="board"></div><p id="answer" hidden></p><p id="feedback" role="status"></p><div class="actions" id="actions"></div>
+          <div class="flash-stage" id="date-flash-stage" hidden>
+            <div class="flash-card" id="date-flash-card">
+              <div class="flash-face flash-front" id="date-flash-front">
+                <p id="date-flash-question"></p>
+                <button type="button" class="flash-flip" id="date-flash-flip" aria-label="Показать ответ" aria-describedby="date-flash-question"></button>
+              </div>
+              <div class="flash-face flash-back" id="date-flash-back" inert>
+                <p id="answer" tabindex="-1"></p>
+              </div>
+            </div>
+          </div>
+          <div id="board"></div><p id="feedback" role="status"></p><div class="actions" id="actions"></div>
         </div>
       </section>
       <section class="panel" id="result" hidden>
