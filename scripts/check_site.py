@@ -248,6 +248,36 @@ def check_font_formats(errors: list[str]) -> None:
             errors.append(f"{fonts_css.relative_to(ROOT).as_posix()}: reference fonts only as .woff2")
 
 
+FS_TOKENS = ("--fs-title", "--fs-body", "--fs-hint", "--fs-code", "--fs-meta", "--fs-hero")
+FS_HERO_ALLOWED = {"36px", "32px"}
+
+
+def check_material_typography(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page in parsed_pages:
+        relative = page.relative_to(ROOT)
+        if relative.parts[0] != "shelves":
+            continue
+        # Site-like shelf pages (catalog indexes) are not materials.
+        if relative.name == "index.html":
+            continue
+        try:
+            content = page.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            continue
+        uses_fs = any(token + ":" in content or token + " :" in content for token in FS_TOKENS)
+        if not uses_fs:
+            continue
+        label = relative.as_posix()
+        for token in FS_TOKENS:
+            if not re.search(rf"{re.escape(token)}\s*:", content):
+                errors.append(f"{label}: material typography scale is missing {token}")
+        hero_match = re.search(r"--fs-hero\s*:\s*(\d+px)", content)
+        if hero_match and hero_match.group(1) not in FS_HERO_ALLOWED:
+            errors.append(f"{label}: --fs-hero must be 36px or 32px (found {hero_match.group(1)})")
+        if "--fs-ui" in content:
+            errors.append(f"{label}: use --fs-hint (14px) and --fs-meta (12px) instead of legacy --fs-ui")
+
+
 def main() -> int:
     pages = html_files()
     parsed_pages: dict[Path, PageParser] = {}
@@ -397,6 +427,7 @@ def main() -> int:
     check_critical_preloads(parsed_pages, errors)
     check_canonicals(parsed_pages, errors)
     check_font_formats(errors)
+    check_material_typography(parsed_pages, errors)
 
     if errors:
         print("Static site checks failed:")
@@ -404,7 +435,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Checked {len(parsed_pages)} HTML pages, critical preloads, woff2 fonts, bookmark icons, shared chrome, local CSS files, catalog records, and subject-format folders.")
+    print(f"Checked {len(parsed_pages)} HTML pages, critical preloads, woff2 fonts, bookmark icons, shared chrome, local CSS files, catalog records, subject-format folders, and material typography scale.")
     return 0
 
 
