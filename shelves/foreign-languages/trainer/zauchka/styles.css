@@ -183,23 +183,53 @@ h1 span {
   letter-spacing: -.045em;
 }
 
-#lang-screen:fullscreen {
+#top:fullscreen {
+  padding: 16px;
   background-color: var(--paper);
   overflow: auto;
 }
 
-.hide-title {
+#top:fullscreen .intro,
+#top:fullscreen:has(#lang-screen:not([hidden])) .hide-title {
+  display: none;
+}
+
+#top:fullscreen .workspace {
+  width: var(--fullscreen-workspace-width);
+  margin-inline: auto;
+  zoom: var(--fullscreen-workspace-scale, 1);
+}
+
+.hide-title,
+.close-fullscreen {
   margin-inline-start: auto;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--muted);
+}
+
+.hide-title {
   font-size: var(--fs-hint);
   text-decoration: underline;
 }
 
-.workspace:has(#lang-screen[hidden]) .hide-title {
+.close-fullscreen {
   display: none;
+}
+
+#top:fullscreen #lang-screen {
+  position: relative;
+}
+
+#top:fullscreen .close-fullscreen {
+  display: grid;
+  position: absolute;
+  inset: 4px 4px auto auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 24px;
 }
 
 .section-copy {

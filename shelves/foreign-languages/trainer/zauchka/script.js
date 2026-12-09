@@ -110,13 +110,12 @@
 
   function showScreen(id) {
     stopSpeech();
-    if (id !== "lang-screen" && document.fullscreenElement === $("#lang-screen")) {
-      document.exitFullscreen().catch(error => console.warn("Could not exit fullscreen", error));
-    }
     screens.forEach(s => $("#" + s).hidden = s !== id);
     const stepMap = { "lang-screen": 0, "entry-screen": 1, "review-screen": 2, "study-screen": 3 };
     setStep(stepMap[id] ?? 0);
-    if (embedWorkspace) {
+    if (document.fullscreenElement === $("#top")) {
+      $("#top").scrollTop = 0;
+    } else if (embedWorkspace) {
       const top = Math.round(window.scrollY + embedWorkspace.getBoundingClientRect().top);
       document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
       document.documentElement.classList.add("site-embed-aligned");
@@ -861,11 +860,39 @@
   });
 
   if (document.fullscreenEnabled && window.top === window.self) {
+    const trainer = $("#top");
+    const workspace = $(".workspace");
     const hideTitle = $("#hide-title-btn");
+    let workspaceWidth;
+
+    function resizeFullscreenWorkspace() {
+      if (document.fullscreenElement !== trainer) return;
+      const style = getComputedStyle(trainer);
+      const availableWidth = trainer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      trainer.style.setProperty("--fullscreen-workspace-scale", availableWidth / workspaceWidth);
+    }
+
+    function exitFullscreen() {
+      document.exitFullscreen().catch(error => console.warn("Could not exit fullscreen", error));
+    }
+
     hideTitle.hidden = false;
     hideTitle.addEventListener("click", () => {
-      $("#lang-screen").requestFullscreen().catch(error => console.warn("Fullscreen is unavailable", error));
+      if (document.fullscreenElement === trainer) {
+        exitFullscreen();
+        return;
+      }
+      workspaceWidth = workspace.getBoundingClientRect().width;
+      trainer.style.setProperty("--fullscreen-workspace-width", `${workspaceWidth}px`);
+      trainer.requestFullscreen().catch(error => console.warn("Fullscreen is unavailable", error));
     });
+    $(".close-fullscreen").addEventListener("click", exitFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      const fullscreen = document.fullscreenElement === trainer;
+      hideTitle.textContent = fullscreen ? "Показать заголовок" : "Скрыть заголовок";
+      resizeFullscreenWorkspace();
+    });
+    window.addEventListener("resize", resizeFullscreenWorkspace);
   }
 
   initLanguages();
