@@ -105,6 +105,7 @@ localStorage.setItem('tolk_cookie_consent_v1', JSON.stringify({ value: 'declined
 ## 7. Материалы и каталог
 
 - Новые страницы — по `docs/MATERIAL-RULES.md` и шаблону `docs/templates/material.html`.
+- Для предметных версий «Заучки» используйте [единый стандарт тренажёра](docs/MATERIAL-RULES.md#тренажёры-заучка).
 - Путь: `shelves/<subject-id>/<format-id>/<page>.html`; шкалы — `shelves/score-scales/`.
 - Форматы (`format-id`): `review` — разбор одной задачи, `reference` — справочник, `practicum` — изучение темы, `widget` — интерактивная модель без заданий, `trainer` — много однотипных заданий, `quest` — маршрут с баллами, `score-scale` — шкалы баллов в общей папке.
 - Формат выбирается по действию человека: разбирает задачу, ищет правило, изучает тему, меняет параметры, отрабатывает навык или проходит маршрут. При сомнении спросите автора.
