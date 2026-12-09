@@ -41,6 +41,7 @@
 details { margin: 1rem 0; }
 summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-content; }
 #note, #context, #feedback { font-size: var(--fs-hint); }
+#note, #hint-text { white-space: pre-line; }
 #note, #context, #result-count { color: var(--ink-soft); }
 .match-card, .option { overflow-wrap: anywhere; min-width: 0; }
 .match-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }

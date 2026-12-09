@@ -108,8 +108,9 @@ function newSession() {
   start(shuffled(pool).slice(0, limit === "all" ? pool.length : Number(limit)));
 }
 
-function hint(card) {
-  return card.hints[direction === "event" ? "eventToDate" : "dateToEvent"];
+function hint(card, field = direction) {
+  return card.hints[field === "event" ? "eventToDate" : "dateToEvent"]
+    .replace(/\s+(?=(?:раньше|позже):)/gi, "\n");
 }
 function solution(card) {
   return direction === "event" ? card.date : card.event;
@@ -147,7 +148,7 @@ function nextRound() {
     byId("hint-text").textContent = hint(card);
     byId("note").textContent = card.matchNote;
     if (direction === "date" && card.matchType === "multiple") {
-      byId("note").textContent += " " + hint(card);
+      byId("note").textContent = [card.matchNote, hint(card)].filter(Boolean).join("\n");
       byId("hint").hidden = true;
     }
     if (type === "flash") flash(card);
@@ -296,7 +297,7 @@ function pairs(first) {
         if (selected[side]) mark(selected[side].el, false);
         selected[side] = { card, el };
         mark(el, true);
-        byId("hint-text").textContent = card.hints[field === "event" ? "eventToDate" : "dateToEvent"];
+        byId("hint-text").textContent = hint(card, field);
         if (!selected[0] || !selected[1]) return;
         const [a, b] = selected;
         const correct = a.card === b.card;
