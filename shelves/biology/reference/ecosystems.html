@@ -1,0 +1,2336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#D8D6C9">
+<title>Экосистемы — ТОЛКовая методичка</title>
+<meta name="description" content="Природные и антропогенные экосистемы, биосфера как глобальная экосистема Земли и закономерности их существования.">
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/biology/reference/ecosystems.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Экосистемы — ТОЛКовая методичка">
+<meta property="og:description" content="Природные и антропогенные экосистемы, биосфера как глобальная экосистема Земли и закономерности их существования.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/biology/reference/ecosystems.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Экосистемы — ТОЛКовая методичка">
+<meta name="twitter:description" content="Природные и антропогенные экосистемы, биосфера как глобальная экосистема Земли и закономерности их существования.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="/assets/fonts/unbounded-cyrillic-variable.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<style>
+:root{
+  --fs-title:28px;
+  --fs-body:16px;
+  --fs-hint:14px;
+  --fs-code:14px;
+  --fs-meta:12px;
+  --fs-hero:36px;
+  --bg:#D8D6C9;
+  --ink:#303236;
+  --ink2:#4A4D52;
+  --mut:#575A60;
+  --sub:#6E7379;
+  --card:#ECEAE2;
+  --sheet:#F6F5F0;
+  --line:rgba(48,50,54,.055);
+  --bd:rgba(48,50,54,.18);
+  --or:#EA580C;
+  --or2:#FB923C;
+  --oi:#9A3412;
+  --eco:#1E7F6B;
+  --eco-bg:rgba(30,127,107,.12);
+  --sky:#2B6C8A;
+  --sky-bg:rgba(43,108,138,.12);
+  --ok:#1E8E5A;
+  --warn:#B87400;
+  --bad:#C23B4E;
+  --body:'Zen Maru Gothic',sans-serif;
+  --mono:'Anonymous Pro',monospace;
+  --head:'Unbounded',sans-serif;
+}
+
+*{box-sizing:border-box}
+
+html,body{margin:0;min-height:100%}
+
+body{
+  background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
+  color:var(--ink);
+  font:var(--fs-body)/1.55 var(--body);
+}
+
+.item-stack{display:flex;flex-direction:column;gap:8px}
+.item-stack.roomy{gap:12px}
+.page-title{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+.tm :focus-visible{outline:3px solid var(--oi);outline-offset:3px}
+
+/* Основной каркас приложения с боковой навигацией */
+.tm{
+  width:min(1440px,calc(100% - 32px));
+  margin:12px auto 36px;
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+  transition:grid-template-columns .22s ease,gap .22s ease;
+}
+
+.tm.nav-collapsed{
+  grid-template-columns:56px minmax(0,1fr);
+  gap:14px;
+}
+
+/* Полноэкранный режим (нативный Fullscreen API и фолбэк-оверлей внутри страницы) */
+.tm:fullscreen,
+.tm.pseudo-fs{
+  position:fixed;
+  inset:0;
+  z-index:9990;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(12px,2vw,24px);
+  background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
+  overflow:auto;
+}
+
+.tm.pseudo-fs .card{
+  min-height:calc(100svh - 110px);
+}
+
+/* Боковая панель навигации по блокам */
+#nav{
+  position:sticky;
+  top:12px;
+  background:var(--sheet);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:10px;
+  box-shadow:0 6px 18px rgba(48,50,54,.07);
+  max-height:calc(100svh - 24px);
+  overflow-y:auto;
+}
+
+.nav-toggle{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  padding:9px 11px;
+  border:1px solid var(--bd);
+  border-radius:8px;
+  background:var(--card);
+  color:var(--ink);
+  font:700 var(--fs-hint)/1.45 var(--body);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  cursor:pointer;
+  min-height:40px;
+}
+
+.nav-toggle span.arr{
+  color:var(--or);
+  font-size:var(--fs-body);
+  line-height:1;
+}
+
+.nav-collapsed .nav-toggle{
+  justify-content:center;
+  padding:9px 4px;
+}
+
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-collapsed #nav{padding:8px 6px;overflow:visible}
+
+.nav-group{margin-top:10px}
+.nav-group:first-of-type{margin-top:8px}
+
+.nav-group-title{
+  font:700 var(--fs-meta) var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  color:var(--mut);
+  padding:6px 8px 4px;
+  border-bottom:1px solid var(--bd);
+  margin-bottom:4px;
+}
+
+.nav-collapsed .nav-group-title{display:none}
+
+.nav-list{display:flex;flex-direction:column;gap:3px}
+
+.nav-item{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  text-align:left;
+  padding:6px 8px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:none;
+  font:500 var(--fs-hint)/1.45 var(--body);
+  color:var(--mut);
+  cursor:pointer;
+  transition:.16s;
+  min-height:38px;
+}
+
+.nav-item b{
+  flex:0 0 25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--card);
+  border:1px solid var(--bd);
+  font:700 var(--fs-meta) var(--mono);
+  color:var(--ink);
+}
+
+.nav-item:hover{background:rgba(236,234,226,.9);color:var(--ink)}
+.nav-item.seen b{background:#E3DFD3;border-color:var(--sub)}
+.nav-item.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+.nav-item.on b{background:var(--or);border-color:var(--or);color:#fff}
+
+.nav-collapsed .nav-item{justify-content:center;padding:4px}
+.nav-collapsed .nav-item span.ntxt{display:none}
+
+/* Основная область и шкала прогресса */
+.main{min-width:0}
+
+.meta-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+  font:700 var(--fs-meta) var(--mono);
+  color:var(--mut);
+}
+
+.pbar{
+  height:7px;
+  border-radius:999px;
+  background:rgba(48,50,54,.14);
+  overflow:hidden;
+  margin-bottom:14px;
+}
+
+.pbar i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg, #ffb085 0%, #f97316 55%, #c2410c 100%);
+  transition:width .35s ease;
+}
+
+/* Карточка сцены */
+.card{
+  background:var(--sheet);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:clamp(16px,2.4vw,28px);
+  box-shadow:0 8px 24px rgba(48,50,54,.08);
+}
+
+.top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--bd);
+  margin-bottom:18px;
+}
+
+.block-tag{
+  display:inline-block;
+  font:700 var(--fs-meta) var(--mono);
+  letter-spacing:.04em;
+  color:var(--oi);
+  background:rgba(249,115,22,.13);
+  border:1px solid rgba(194,65,12,.25);
+  border-radius:999px;
+  padding:3px 10px;
+  margin-bottom:8px;
+}
+
+.top h2{
+  margin:0;
+  font:500 clamp(22px,3.2vw,var(--fs-title))/1.16 var(--head);
+  color:var(--ink);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:10px;
+  overflow-wrap:anywhere;
+}
+
+.top h2 em{
+  font-style:normal;
+  font:700 var(--fs-meta) var(--mono);
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:3px 8px;
+  color:var(--or);
+}
+
+.lead{
+  margin:0 0 18px;
+  color:var(--ink2);
+  font-size:var(--fs-body);
+  line-height:1.6;
+}
+
+/* Кнопки и чипсы */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:9px 15px;
+  min-height:40px;
+  border-radius:8px;
+  border:1px solid var(--bd);
+  background:var(--card);
+  color:var(--ink);
+  font:600 var(--fs-body)/1.55 var(--body);
+  cursor:pointer;
+  transition:.15s;
+}
+
+.btn:hover:not(:disabled){background:#E3DFD3;border-color:var(--sub)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}
+.btn.p:hover:not(:disabled){background:var(--oi);border-color:var(--oi)}
+.btn.fs-btn{
+  font:700 var(--fs-code)/1.45 var(--mono);
+  background:var(--card);
+  border-color:var(--sub);
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:16px;
+}
+
+.chip{
+  padding:8px 13px;
+  min-height:38px;
+  border-radius:999px;
+  border:1px solid var(--bd);
+  background:var(--card);
+  color:var(--ink2);
+  font:500 var(--fs-hint)/1.45 var(--body);
+  cursor:pointer;
+  transition:.15s;
+}
+
+.chip:hover{border-color:var(--sub);color:var(--ink)}
+.chip.on{
+  background:var(--or);
+  border-color:var(--or);
+  color:#fff;
+  font-weight:600;
+}
+
+/* Панели, сетки и карточки */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+
+.zone-panel{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:14px;
+}
+
+.zone-panel.biotope{border-top:3px solid var(--sky)}
+.zone-panel.biocenosis{border-top:3px solid var(--eco)}
+
+.zone-title{
+  font:700 var(--fs-meta) var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:var(--mut);
+  margin-bottom:10px;
+}
+
+.node-btn{
+  width:100%;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--bd);
+  background:var(--sheet);
+  color:var(--ink);
+  cursor:pointer;
+  transition:.15s;
+}
+
+.node-btn strong{display:block;font-size:var(--fs-body);font-weight:600;margin-bottom:2px}
+.node-btn small{display:block;font-size:var(--fs-hint);color:var(--mut);line-height:1.45}
+.node-btn:hover{border-color:var(--sub);background:#EFECE4}
+.node-btn.on{
+  background:rgba(249,115,22,.12);
+  border-color:var(--or);
+}
+
+.info-drawer{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-left:4px solid var(--or);
+  border-radius:10px;
+  padding:14px 16px;
+  margin-bottom:16px;
+}
+
+.info-drawer-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+
+.info-drawer-title{font-weight:700;font-size:var(--fs-body);color:var(--ink)}
+.info-drawer-badge{
+  font:700 var(--fs-meta) var(--mono);
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(249,115,22,.14);
+  color:var(--oi);
+}
+
+.info-drawer p{margin:6px 0 0;font-size:var(--fs-body);color:var(--ink2);line-height:1.55}
+
+.stat-box{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:10px;
+  padding:13px 14px;
+}
+
+.stat-box .k{
+  display:block;
+  font:700 var(--fs-meta) var(--mono);
+  text-transform:uppercase;
+  color:var(--mut);
+  margin-bottom:4px;
+}
+
+.stat-box .v{
+  font:700 var(--fs-code)/1.45 var(--mono);
+  color:var(--ink);
+  line-height:1.25;
+}
+
+.stat-box .sub{
+  font-size:var(--fs-hint);
+  color:var(--mut);
+  margin-top:4px;
+  line-height:1.4;
+}
+
+.meter-track{
+  height:8px;
+  border-radius:999px;
+  background:rgba(48,50,54,.12);
+  overflow:hidden;
+  margin-top:8px;
+}
+
+.meter-fill{
+  height:100%;
+  background:var(--ok);
+  transition:width .25s ease;
+}
+
+.meter-fill.warn{background:var(--warn)}
+.meter-fill.bad{background:var(--bad)}
+
+/* Тумблеры и ползунки */
+.ctrl{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.ctrl label{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:var(--fs-hint);
+  font-weight:500;
+}
+
+.ctrl input[type="range"]{
+  accent-color:var(--or);
+  cursor:pointer;
+  min-width:120px;
+}
+
+.toggle-pill{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 13px;
+  min-height:42px;
+  border-radius:8px;
+  border:1px solid var(--bd);
+  background:var(--sheet);
+  color:var(--ink);
+  font-size:var(--fs-hint);
+  font-weight:500;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.toggle-pill:hover{border-color:var(--sub)}
+
+.toggle-pill .pill-state{
+  font:700 var(--fs-meta) var(--mono);
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(48,50,54,.1);
+  color:var(--mut);
+  white-space:nowrap;
+}
+
+.toggle-pill.active{
+  background:rgba(30,127,107,.12);
+  border-color:var(--eco);
+}
+
+.toggle-pill.active .pill-state{
+  background:var(--eco);
+  color:#fff;
+}
+
+.toggle-pill.danger.active{
+  background:rgba(194,59,78,.11);
+  border-color:var(--bad);
+}
+
+.toggle-pill.danger.active .pill-state{
+  background:var(--bad);
+  color:#fff;
+}
+
+/* Пирамиды и таблицы */
+.pyr-row{
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr) 125px;
+  gap:12px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:10px 12px;
+  margin-bottom:8px;
+}
+
+.pyr-bar-wrap{
+  height:14px;
+  border-radius:999px;
+  background:rgba(48,50,54,.1);
+  overflow:hidden;
+}
+
+.pyr-bar{
+  height:100%;
+  background:linear-gradient(90deg, #ffb085 0%, #f97316 55%, #c2410c 100%);
+  transition:width .25s ease;
+}
+
+.tw{
+  overflow-x:auto;
+  border:1px solid var(--bd);
+  border-radius:10px;
+  background:var(--card);
+  margin-bottom:16px;
+}
+
+table{width:100%;border-collapse:collapse;font-size:var(--fs-code);line-height:1.45}
+th,td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:rgba(48,50,54,.06);font:700 var(--fs-meta) var(--mono);color:var(--mut)}
+tr:last-child td{border-bottom:none}
+tr.hi td{background:rgba(249,115,22,.12)}
+
+/* Адаптивный холст */
+.canvas-box{
+  width:100%;
+  background:var(--sheet);
+  border:1px solid var(--bd);
+  border-radius:8px;
+  padding:8px;
+}
+
+.canvas-box canvas{
+  display:block;
+  width:100%;
+  height:210px;
+}
+
+.tip{
+  background:rgba(249,115,22,.09);
+  border:1px solid rgba(194,65,12,.22);
+  border-radius:8px;
+  padding:11px 14px;
+  font-size:var(--fs-hint);
+  color:var(--ink2);
+  margin-bottom:16px;
+}
+
+.pn{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:14px;
+  border-top:1px solid var(--bd);
+}
+
+/* Адаптивность для планшетов и мобильных устройств */
+@media (max-width:960px){
+  .tm{
+    grid-template-columns:1fr;
+    width:calc(100% - 20px);
+    margin:10px auto 28px;
+    gap:14px;
+  }
+  .tm.nav-collapsed{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  #nav{
+    position:static;
+    max-height:none;
+    overflow-y:visible;
+  }
+  .nav-collapsed .nav-item{justify-content:flex-start;padding:6px 8px}
+  .nav-collapsed .nav-item span.ntxt{display:inline}
+  .nav-collapsed .nav-group-title{display:block}
+  .nav-collapsed .nav-toggle{justify-content:space-between;padding:9px 11px}
+  .nav-collapsed .nav-toggle .label{display:inline}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:640px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .pyr-row{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tm,.tm *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="tm" id="tm" data-embed-workspace>
+  <aside id="nav" aria-label="Навигация по блокам и сценам"></aside>
+
+  <main class="main">
+    <h1 class="page-title">Экосистемы</h1>
+    <div class="meta-bar">
+      <span id="metaBlock">БЛОК 1 • СТРУКТУРА И МАСШТАБ</span>
+      <span id="metaProgress">Сцена 1 из 14</span>
+    </div>
+    <div class="pbar" aria-hidden="true">
+      <i id="bar" style="width:7.14%"></i>
+    </div>
+    <section class="card" id="card" aria-live="polite"></section>
+  </main>
+</div>
+
+<script>
+/* Утилиты выбора DOM и безопасного экранирования строк */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v)
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;');
+
+/* Пять тематических блоков — заголовки строго без нумерации сцен */
+const BLOCKS = [
+  { id: 'b1', title: 'БЛОК 1 • СТРУКТУРА И МАСШТАБ', scenes: [0, 1, 2, 3] },
+  { id: 'b2', title: 'БЛОК 2 • ЭНЕРГИЯ И ВЕЩЕСТВА', scenes: [4, 5, 6] },
+  { id: 'b3', title: 'БЛОК 3 • АНТРОПОГЕННЫЕ ЭКОСИСТЕМЫ', scenes: [7, 8, 9] },
+  { id: 'b4', title: 'БЛОК 4 • ДИНАМИКА И ЗАКОНОМЕРНОСТИ', scenes: [10, 11] },
+  { id: 'b5', title: 'БЛОК 5 • БИОСФЕРА И ГЛОБАЛЬНЫЕ ПРОЦЕССЫ', scenes: [12, 13] }
+];
+
+const blockOfScene = idx => BLOCKS.find(b => b.scenes.includes(idx)) || BLOCKS[0];
+
+/* Справочные массивы данных для сцен */
+const BIOTOPE_ITEMS = [
+  {
+    id: 'climatope', group: 'Биотоп', badge: 'Климатоп',
+    name: 'Климатоп (свет, тепло, влага, воздух)',
+    short: 'Солнечная радиация, температура, осадки, ветер, состав воздуха',
+    desc: 'Климатическая составляющая биотопа. Определяет освещённость, тепловой режим, испарение и газовый обмен.',
+    link: 'Обеспечивает фотосинтез продуцентов и задаёт температурные границы для всех организмов.'
+  },
+  {
+    id: 'edaphotope', group: 'Биотоп', badge: 'Эдафотоп',
+    name: 'Эдафотоп (почва и донный субстрат)',
+    short: 'Гумус, минеральные соли, влажность, кислотность, структура грунта',
+    desc: 'Почвенно-грунтовая часть биотопа (в водоёмах — грунт и водная масса). Служит источником минеральных веществ и опорой для корней.',
+    link: 'Пополняется минеральными соединениями при работе редуцентов и питает растения.'
+  }
+];
+
+const BIOCENOSIS_ITEMS = [
+  {
+    id: 'phyto', group: 'Биоценоз', badge: 'Фитоценоз',
+    name: 'Фитоценоз (растения)',
+    short: 'Деревья, кустарники, травы, мхи — основа первичной органики',
+    desc: 'Совокупность растений экосистемы. Формирует ярусность, микроклимат и первичную продукцию.',
+    link: 'Служит пищей для фитофагов и источником растительного опада.'
+  },
+  {
+    id: 'zoo', group: 'Биоценоз', badge: 'Зооценоз',
+    name: 'Зооценоз (животные)',
+    short: 'Беспозвоночные, рыбы, земноводные, пресмыкающиеся, птицы, звери',
+    desc: 'Совокупность животных. Участвует в переносе энергии по цепям питания, опылении, распространении семян и почвообразовании.',
+    link: 'Регулирует численность популяций и оставляет органические остатки.'
+  },
+  {
+    id: 'myco', group: 'Биоценоз', badge: 'Микоценоз',
+    name: 'Микоценоз (грибы)',
+    short: 'Шляпочные грибы, почвенные сапротрофы, микоризные грибы',
+    desc: 'Совокупность грибов. Многие виды образуют микоризу с корнями растений и разлагают сложную органику.',
+    link: 'Расширяет поглощение воды и минеральных солей корнями и участвует в разложении.'
+  },
+  {
+    id: 'microbo', group: 'Биоценоз', badge: 'Микробоценоз',
+    name: 'Микробоценоз (бактерии, археи, простейшие)',
+    short: 'Почвенные и водные микроорганизмы, азотфиксаторы, деструкторы',
+    desc: 'Совокупность микроорганизмов. Завершает минерализацию органики и превращает соединения азота, серы и углерода.',
+    link: 'Замыкает биогеохимический круговорот в экосистеме.'
+  }
+];
+
+const TROPHIC_GROUPS = [
+  {
+    id: 'photo', title: 'Продуценты · Фототрофы', sub: 'Свет → органика',
+    examples: 'Зелёные растения, цианобактерии, одноклеточные водоросли',
+    desc: 'Автотрофы, создающие органические вещества из CO₂ и H₂O за счёт энергии света в ходе фотосинтеза.',
+    noDec: 'При отключении редуцентов быстро теряют доступ к минеральным солям — рост замедляется.'
+  },
+  {
+    id: 'chemo', title: 'Продуценты · Хемотрофы', sub: 'Окисление неорганики → органика',
+    examples: 'Нитрифицирующие, железобактерии, серобактерии',
+    desc: 'Автотрофы, использующие энергию окисления неорганических соединений вместо солнечного света.',
+    noDec: 'Нарушается часть биогеохимических превращений (например, нитрификация и возврат биогенов).'
+  },
+  {
+    id: 'c1', title: 'Консументы I порядка (фитофаги)', sub: 'Поедают продуцентов',
+    examples: 'Тля, гусеницы, зайцы, косули, растительноядный зоопланктон',
+    desc: 'Гетеротрофы, питающиеся живыми продуцентами и переносящие энергию на следующий трофический уровень.',
+    noDec: 'Отмершие остатки и экскременты накапливаются без полноценной минерализации.'
+  },
+  {
+    id: 'c2', title: 'Консументы II порядка (зоофаги)', sub: 'Поедают консументов I',
+    examples: 'Божья коровка, лягушка, мелкие хищные рыбы, насекомоядные птицы',
+    desc: 'Гетеротрофы (хищники или паразиты), питающиеся растительноядными организмами.',
+    noDec: 'Получают около 10% энергии предыдущего уровня; при накоплении опада меняется среда.'
+  },
+  {
+    id: 'c3', title: 'Консументы III порядка и полифаги', sub: 'Вершинные хищники / всеядные',
+    examples: 'Хищные птицы, щука, волк, бурый медведь',
+    desc: 'Организмы верхних звеньев пастбищных цепей; полифаги способны переключаться между разными видами пищи.',
+    noDec: 'На верхних уровнях энергии меньше всего, система чувствительна к разрыву круговорота.'
+  },
+  {
+    id: 'dec', title: 'Редуценты (деструкторы)', sub: 'Органика → минеральные соли',
+    examples: 'Сапротрофные бактерии и грибы',
+    desc: 'Минерализуют мёртвое органическое вещество до простых неорганических соединений. Детритофаги (например, дождевые черви) лишь измельчают и поедают детрит и относятся к гетеротрофным консументам.',
+    noDec: 'КЛЮЧЕВОЙ СБОЙ: круговорот разрывается, накапливается мёртвая органика, продуцентам не хватает минерального питания.'
+  }
+];
+
+const SCALES_DATA = [
+  {
+    id: 'bgc', label: 'Биогеоценоз / экосистема',
+    tier: 'Локальный уровень',
+    example: 'Участок дубравы или лесного пруда',
+    bounds: 'Ограничен конкретным участком с однородными условиями среды (биотопом) и устойчивым сообществом.',
+    autonomy: 'Частично открытая система: получает свет, влагу, часть веществ и мигрантов извне.'
+  },
+  {
+    id: 'tundra', label: 'Биом: Тундра',
+    tier: 'Зональный биом',
+    example: 'Субарктика, многолетняя мерзлота, короткое прохладное лето',
+    bounds: 'Крупная зональная экосистема (макроэкосистема), природная зона, заданная климатом и мерзлотой.',
+    autonomy: 'Сильно зависит от температуры и мерзлоты; видовое разнообразие невысокое.'
+  },
+  {
+    id: 'taiga', label: 'Биом: Тайга',
+    tier: 'Зональный биом',
+    example: 'Хвойные леса умеренного пояса',
+    bounds: 'Обширный пояс хвойных лесов с подзолистыми почвами и выраженной сезонностью.',
+    autonomy: 'Крупный накопитель древесной биомассы с региональным влаго- и энергообменом.'
+  },
+  {
+    id: 'steppe', label: 'Биом: Степь',
+    tier: 'Зональный биом',
+    example: 'Травянистые пространства с чернозёмами и засушливостью',
+    bounds: 'Зона достаточного тепла при ограниченном увлажнении, где доминируют злаки и разнотравье.',
+    autonomy: 'Мощная корневая масса формирует плодородный гумус; чувствительна к распашке.'
+  },
+  {
+    id: 'desert', label: 'Биом: Пустыня',
+    tier: 'Зональный биом',
+    example: 'Резкие колебания температур, дефицит влаги, разреженный покров',
+    bounds: 'Формируется там, где испаряемость заметно превышает количество осадков.',
+    autonomy: 'Виды имеют адаптации к экономии воды; потоки вещества и энергии разрежены.'
+  },
+  {
+    id: 'trop', label: 'Биом: Тропический лес',
+    tier: 'Зональный биом',
+    example: 'Влажные экваториальные леса с круглогодичным теплом и влагой',
+    bounds: 'Приурочен к экваториальному и тропическому поясам с обильными осадками.',
+    autonomy: 'Максимальное видовое богатство и быстрый круговорот; основные биогены в живой биомассе.'
+  },
+  {
+    id: 'biosphere', label: 'Биосфера (глобальная экосистема)',
+    tier: 'Планетарный уровень',
+    example: 'Вся живая оболочка Земли',
+    bounds: 'Охватывает нижнюю тропосферу, всю гидросферу и верхнюю часть литосферы.',
+    autonomy: 'Наиболее автономная экосистема: энергия поступает от Солнца, круговорот веществ замкнут глобально.'
+  }
+];
+
+const NATURAL_ECOS = [
+  {
+    id: 'forest', name: 'Лес', kind: 'Наземная · многоярусная',
+    producers: 'Деревья, кустарники, травы, мхи и лишайники',
+    env: 'Ослабленный ветер, сглаженный ход температур, влажная подстилка и развитая почва.',
+    layers: [
+      { n: '1. Древесный ярус', d: 'Кроны высоких и низких деревьев; перехватывают свет и формируют микроклимат.' },
+      { n: '2. Кустарниковый ярус', d: 'Кустарники и подрост деревьев; переносят полутень, дают укрытие и корм.' },
+      { n: '3. Кустарничковый / травяной ярус', d: 'Черника, брусника, лесные травы и папоротники; используют проникающий свет.' },
+      { n: '4. Мохово-лишайниковый ярус', d: 'Мхи и лишайники на почве, валеже и стволах; удерживают влагу.' },
+      { n: '5. Почва и лесная подстилка', d: 'Опад, гумус, корни, грибы, бактерии и почвенная фауна; зона разложения и минерализации.' }
+    ]
+  },
+  {
+    id: 'steppe_eco', name: 'Луг / степь', kind: 'Наземная · травянистая',
+    producers: 'Злаки, осоки, бобовые и разнотравье с глубокими корнями',
+    env: 'Открытое освещение, ветры, плотная дернина и глубокий корнеобитаемый горизонт.',
+    layers: [
+      { n: '1. Верхний травяной ярус', d: 'Высокие травы и соцветия, конкурирующие за свет и привлекающие опылителей.' },
+      { n: '2. Средний и нижний травяной ярус', d: 'Плотно кустящиеся злаки и прикорневые розетки.' },
+      { n: '3. Наземный / припочвенный слой', d: 'Насекомые, пауки, ящерицы, грызуны и наземные птицы.' },
+      { n: '4. Дернина', d: 'Переплетение корней и растительных остатков, защищающее почву от эрозии.' },
+      { n: '5. Глубокий корнеобитаемый горизонт', d: 'Корни уходят глубоко за влагой и формируют мощный гумусовый слой.' }
+    ]
+  },
+  {
+    id: 'fresh', name: 'Пресный водоём', kind: 'Водная · озеро / пруд',
+    producers: 'Фитопланктон, нитчатые и харовые водоросли, высшие водные растения',
+    env: 'Высокая теплоёмкость воды, растворённые газы, градиент света и кислорода.',
+    layers: [
+      { n: '1. Литораль', d: 'Прибрежное мелководье, освещённое до дна; богатая растительность и молодь.' },
+      { n: '2. Пелагиаль', d: 'Толща открытой воды: фитопланктон, зоопланктон и плавающие рыбы.' },
+      { n: '3. Бенталь', d: 'Донный ил/песок, детрит, донные беспозвоночные и редуценты.' },
+      { n: '4. Фотическая зона', d: 'Освещённый слой, где идёт фотосинтез.' },
+      { n: '5. Афотическая зона', d: 'Глубокий тёмный слой без фотосинтеза; преобладают потребление и разложение.' }
+    ]
+  },
+  {
+    id: 'marine', name: 'Морская экосистема', kind: 'Водная · море / океан',
+    producers: 'Морской фитопланктон, бурые и красные водоросли, зоокcантеллы',
+    env: 'Солёная вода, течения, приливы-отливы, давление и вертикальная зональность.',
+    layers: [
+      { n: '1. Литораль', d: 'Приливно-отливная зона; организмы выдерживают осушение и прибой.' },
+      { n: '2. Пелагиаль', d: 'Открытый океан: планктон, рыбы, головоногие и морские млекопитающие.' },
+      { n: '3. Бенталь', d: 'Морское дно (шельф, склон, ложе) с донными сообществами и детритом.' },
+      { n: '4. Фотическая зона', d: 'Верхний освещённый слой, где возможен фотосинтез водорослей.' },
+      { n: '5. Афотическая зона', d: 'Глубины без солнечного света; жизнь опирается на детрит и хемосинтез.' }
+    ]
+  }
+];
+
+const FOOD_WEBS = {
+  forest: {
+    title: 'Лесная пищевая сеть',
+    grazing: 'Пастбищная цепь: Лист дуба → Гусеница → Большая синица → Хищная птица.',
+    detrital: 'Детритная цепь: Опад и остатки → Дождевой червь / жужелица → Почвенные редуценты.',
+    resilience: 'В сети у видов есть несколько связей: при колебаниях численности одного звена поток энергии перераспределяется.',
+    nodes: [
+      { id: 'oak', name: 'Дуб и лесные травы', role: 'Продуцент', eats: [], eatenBy: ['caterpillar', 'deer'], det: 'Опад → детрит', info: 'Создаёт первичную органику; листопад и отмершие части переходят в детрит.' },
+      { id: 'caterpillar', name: 'Гусеница / листогрызы', role: 'Консумент I', eats: ['oak'], eatenBy: ['tit', 'beetle'], det: 'Остатки → детрит', info: 'Поедает листья продуцентов; численность сдерживается птицами и хищными жуками.' },
+      { id: 'deer', name: 'Косуля / полёвка', role: 'Консумент I', eats: ['oak'], eatenBy: ['owl'], det: 'Остатки → детрит', info: 'Растительноядный консумент; связывает травяной/кустарниковый ярус с хищниками.' },
+      { id: 'tit', name: 'Большая синица', role: 'Консумент II', eats: ['caterpillar'], eatenBy: ['owl'], det: 'Остатки → детрит', info: 'Поедает насекомых-фитофагов и при необходимости переключается на другие корма.' },
+      { id: 'beetle', name: 'Жужелица', role: 'Консумент II / III', eats: ['caterpillar'], eatenBy: ['owl'], det: 'Остатки → детрит', info: 'Хищный жук подстилки; регулирует численность мелких беспозвоночных.' },
+      { id: 'owl', name: 'Хищная птица', role: 'Консумент III', eats: ['tit', 'deer', 'beetle'], eatenBy: [], det: 'Остатки → редуценты', info: 'Вершинный хищник сети; опирается сразу на несколько кормовых видов.' }
+    ]
+  },
+  pond: {
+    title: 'Пищевая сеть пресного водоёма',
+    grazing: 'Пастбищная цепь: Фитопланктон → Дафния → Плотва → Щука.',
+    detrital: 'Детритная цепь: Отмерший планктон и растительные остатки → Донные организмы → Редуценты ила.',
+    resilience: 'Параллельные связи в толще воды и у дна повышают устойчивость сообщества к изменению численности отдельных видов.',
+    nodes: [
+      { id: 'phyto', name: 'Фитопланктон и водоросли', role: 'Продуцент', eats: [], eatenBy: ['daphnia', 'roach'], det: 'Отмирание → донный детрит', info: 'Основа пастбищной цепи водоёма в освещённом слое.' },
+      { id: 'daphnia', name: 'Зоопланктон (дафнии)', role: 'Консумент I', eats: ['phyto'], eatenBy: ['roach', 'perch'], det: 'Остатки → детрит', info: 'Потребляет микроводоросли и служит кормом для рыб.' },
+      { id: 'roach', name: 'Плотва', role: 'Консумент I–II', eats: ['phyto', 'daphnia'], eatenBy: ['pike'], det: 'Остатки → детрит', info: 'Сочетает растительный и животный корм, соединяя ветви сети.' },
+      { id: 'perch', name: 'Окунь', role: 'Консумент II', eats: ['daphnia'], eatenBy: ['pike'], det: 'Остатки → детрит', info: 'Питается беспозвоночными и мелкой рыбой.' },
+      { id: 'pike', name: 'Щука', role: 'Консумент III', eats: ['roach', 'perch'], eatenBy: [], det: 'Остатки → редуценты', info: 'Крупный хищник водоёма, регулирующий численность массовых рыб.' }
+    ]
+  }
+};
+
+/* Состояние навигации и полноэкранного режима */
+let curScene = 0;
+const seen = new Set([0]);
+let navCollapsed = false;
+let pseudoFullscreen = false;
+
+const navEl = $('#nav');
+
+function buildNav() {
+  let html = `
+    <button type="button" class="nav-toggle" id="btnNavToggle" aria-expanded="true" title="Свернуть или развернуть навигацию">
+      <span class="label">Разделы (14 сцен)</span>
+      <span class="arr" id="navArr">‹</span>
+    </button>
+  `;
+  for (const b of BLOCKS) {
+    html += `<div class="nav-group"><div class="nav-group-title">${esc(b.title)}</div><div class="nav-list">`;
+    for (const idx of b.scenes) {
+      const sc = SCENES[idx];
+      html += `
+        <button type="button" class="nav-item" data-go="${idx}" title="${esc(sc.title)}">
+          <b>${idx + 1}</b>
+          <span class="ntxt">${esc(sc.title)}</span>
+        </button>`;
+    }
+    html += `</div></div>`;
+  }
+  navEl.innerHTML = html;
+
+  $('#btnNavToggle').addEventListener('click', () => {
+    navCollapsed = !navCollapsed;
+    $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+    $('#navArr').textContent = navCollapsed ? '›' : '‹';
+    $('#btnNavToggle').setAttribute('aria-expanded', String(!navCollapsed));
+  });
+
+  $$('.nav-item', navEl).forEach(btn => {
+    btn.addEventListener('click', () => go(+btn.dataset.go));
+  });
+}
+
+function updateNavStates() {
+  $$('.nav-item', navEl).forEach(btn => {
+    const idx = +btn.dataset.go;
+    btn.classList.toggle('on', idx === curScene);
+    btn.classList.toggle('seen', idx !== curScene && seen.has(idx));
+  });
+  const blk = blockOfScene(curScene);
+  $('#metaBlock').textContent = blk.title;
+  $('#metaProgress').textContent = `Сцена ${curScene + 1} из ${SCENES.length}`;
+  $('#bar').style.width = `${((curScene + 1) / SCENES.length) * 100}%`;
+}
+
+async function toggleFullscreen() {
+  const tm = $('#tm');
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+      pseudoFullscreen = false;
+      tm.classList.remove('pseudo-fs');
+      return;
+    }
+    if (tm.requestFullscreen) {
+      await tm.requestFullscreen();
+      return;
+    }
+  } catch (_) {
+    /* Фолбэк на полноэкранный оверлей внутри страницы при запрете Fullscreen API */
+  }
+  pseudoFullscreen = !pseudoFullscreen;
+  tm.classList.toggle('pseudo-fs', pseudoFullscreen);
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && !pseudoFullscreen) {
+    $('#tm').classList.remove('pseudo-fs');
+  }
+});
+
+/* Отрисовка сцены */
+function go(idx) {
+  curScene = Math.max(0, Math.min(SCENES.length - 1, idx));
+  seen.add(curScene);
+  updateNavStates();
+
+  const sc = SCENES[curScene];
+  const blk = blockOfScene(curScene);
+  const card = $('#card');
+  const fsButtonHtml = sc.fullscreen
+    ? `<button type="button" class="btn fs-btn" id="btnFs" aria-label="На весь экран" title="На весь экран">⛶ На весь экран</button>`
+    : '';
+
+  card.innerHTML = `
+    <div class="top">
+      <div>
+        <span class="block-tag">${esc(blk.title)}</span>
+        <h2><span>${esc(sc.title)}</span><em>${String(curScene + 1).padStart(2, '0')}</em></h2>
+      </div>
+      ${fsButtonHtml}
+    </div>
+    <div id="sceneBody">${sc.html}</div>
+    <div class="pn">
+      <button type="button" class="btn" id="btnPrev" ${curScene === 0 ? 'disabled' : ''}>← Назад</button>
+      <button type="button" class="btn p" id="btnNext" ${curScene === SCENES.length - 1 ? 'disabled' : ''}>Дальше →</button>
+    </div>
+  `;
+
+  $('#btnPrev').addEventListener('click', () => go(curScene - 1));
+  $('#btnNext').addEventListener('click', () => go(curScene + 1));
+  const fsBtn = $('#btnFs', card);
+  if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+
+  try {
+    sc.init($('#sceneBody'));
+  } catch (err) {
+    $('#sceneBody').innerHTML = `<div class="info-drawer"><p>Ошибка отрисовки сцены: ${esc(err.message)}</p></div>`;
+  }
+}
+
+/* Все 14 сцен справочника */
+const SCENES = [
+  /* 1 (fullscreen: true) */
+  {
+    title: 'Что такое экосистема и биогеоценоз',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Экосистема</b> — любая совокупность совместно обитающих организмов разных видов и условий среды, связанная потоками вещества и энергии; масштаб — от лужи до океана. <b>Биогеоценоз</b> (термин В. Н. Сукачёва) — участок земной поверхности с однородными абиотическими условиями (климатопом и эдафотопом) и занятым ими биоценозом, обычно в границах фитоценоза.</p>
+      <div class="grid-2">
+        <div class="zone-panel biotope">
+          <div class="zone-title">Биотоп · среда обитания</div>
+          <div class="item-stack" id="biotopeList"></div>
+        </div>
+        <div class="zone-panel biocenosis">
+          <div class="zone-title">Биоценоз · компоненты сообщества</div>
+          <div class="item-stack" id="biocenosisList"></div>
+        </div>
+      </div>
+      <div class="info-drawer" id="s1Drawer"></div>
+      <div class="tip">Любой биогеоценоз — это экосистема, но не всякая экосистема — биогеоценоз (например, аквариум или океан целиком рассматривают как экосистемы).</div>
+    `,
+    init(root) {
+      const all = [...BIOTOPE_ITEMS, ...BIOCENOSIS_ITEMS];
+      let activeId = all[0].id;
+
+      function render() {
+        $('#biotopeList', root).innerHTML = BIOTOPE_ITEMS.map(item => `
+          <button type="button" class="node-btn ${item.id === activeId ? 'on' : ''}" data-id="${item.id}">
+            <strong>${esc(item.name)}</strong>
+            <small>${esc(item.short)}</small>
+          </button>
+        `).join('');
+
+        $('#biocenosisList', root).innerHTML = BIOCENOSIS_ITEMS.map(item => `
+          <button type="button" class="node-btn ${item.id === activeId ? 'on' : ''}" data-id="${item.id}">
+            <strong>${esc(item.name)}</strong>
+            <small>${esc(item.short)}</small>
+          </button>
+        `).join('');
+
+        $$('.node-btn', root).forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeId = btn.dataset.id;
+            render();
+          });
+        });
+
+        const cur = all.find(x => x.id === activeId) || all[0];
+        $('#s1Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(cur.name)}</span>
+            <span class="info-drawer-badge">${esc(cur.group)} · ${esc(cur.badge)}</span>
+          </div>
+          <p>${esc(cur.desc)}</p>
+          <p><b>Связь в системе:</b> ${esc(cur.link)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 2 (fullscreen: false) */
+  {
+    title: 'Функциональные группы организмов и живое вещество',
+    fullscreen: false,
+    html: `
+      <p class="lead">По роли в потоках вещества и энергии различают <b>продуцентов</b> (автотрофов), <b>консументов</b> (гетеротрофов) и <b>редуцентов</b>.</p>
+      <div class="chips" id="s2Chips"></div>
+      <div class="ctrl">
+        <button type="button" class="toggle-pill danger" id="btnNoDec" style="max-width:440px">
+          <span>Выключить редуцентов (проверить сбой круговорота)</span>
+          <span class="pill-state" id="noDecState">НОРМА</span>
+        </button>
+      </div>
+      <div class="grid-3" id="s2Stats"></div>
+      <div class="info-drawer" id="s2Drawer"></div>
+      <div class="tip"><b>Важно различать:</b> детритофаги и падальщики (некрофаги) механически измельчают и поедают детрит, оставаясь гетеротрофами-консументами; сапротрофные бактерии и грибы — редуценты, минерализующие органику до простых неорганических соединений.</div>
+    `,
+    init(root) {
+      let curId = TROPHIC_GROUPS[0].id;
+      let decOff = false;
+
+      $('#s2Chips', root).innerHTML = TROPHIC_GROUPS.map((g, i) => `
+        <button type="button" class="chip ${i === 0 ? 'on' : ''}" data-id="${g.id}">${esc(g.title)}</button>
+      `).join('');
+
+      $$('.chip', root).forEach(ch => {
+        ch.addEventListener('click', () => {
+          curId = ch.dataset.id;
+          $$('.chip', root).forEach(x => x.classList.toggle('on', x.dataset.id === curId));
+          render();
+        });
+      });
+
+      $('#btnNoDec', root).addEventListener('click', () => {
+        decOff = !decOff;
+        $('#btnNoDec', root).classList.toggle('active', decOff);
+        $('#noDecState', root).textContent = decOff ? 'ОТКЛЮЧЕНЫ' : 'НОРМА';
+        render();
+      });
+
+      function render() {
+        const g = TROPHIC_GROUPS.find(x => x.id === curId) || TROPHIC_GROUPS[0];
+        $('#s2Stats', root).innerHTML = `
+          <div class="stat-box">
+            <span class="k">Мёртвая органика</span>
+            <div class="v" style="color:${decOff ? 'var(--bad)' : 'var(--ok)'}">${decOff ? 'Накапливается' : 'Баланс'}</div>
+            <div class="sub">${decOff ? 'Опад и остатки не разлагаются' : 'Разложение компенсирует отпад'}</div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Минеральные соли</span>
+            <div class="v" style="color:${decOff ? 'var(--bad)' : 'var(--eco)'}">${decOff ? 'Дефицит' : 'Доступны'}</div>
+            <div class="sub">${decOff ? 'Возврат биогенов нарушен' : 'Круговорот замыкается'}</div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Роль группы</span>
+            <div class="v">${esc(g.sub)}</div>
+            <div class="sub">Примеры: ${esc(g.examples)}</div>
+          </div>
+        `;
+
+        $('#s2Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(g.title)}</span>
+            <span class="info-drawer-badge">${esc(g.sub)}</span>
+          </div>
+          <p>${esc(g.desc)}</p>
+          <p><b>${decOff ? 'При выключенных редуцентах:' : 'Взаимодействие в системе:'}</b> ${esc(g.noDec)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 3 (fullscreen: true) */
+  {
+    title: 'Масштабы: биогеоценоз, биом, биосфера',
+    fullscreen: true,
+    html: `
+      <p class="lead">Различайте уровни масштаба: локальный <b>биогеоценоз</b> — участок с однородными условиями и биоценозом; крупный <b>биом</b> — природная зона (макроэкосистема); <b>биосфера</b> — глобальная экосистема Земли.</p>
+      <div class="chips" id="s3Chips"></div>
+      <div class="grid-3" id="s3Cards"></div>
+      <div class="info-drawer" id="s3Drawer"></div>
+      <div class="tip">С ростом масштаба растёт степень замыкания круговорота веществ; на уровне биосферы он охватывает всю планету.</div>
+    `,
+    init(root) {
+      let curIdx = 0;
+      $('#s3Chips', root).innerHTML = SCALES_DATA.map((s, i) => `
+        <button type="button" class="chip ${i === 0 ? 'on' : ''}" data-i="${i}">${esc(s.label)}</button>
+      `).join('');
+
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          curIdx = +btn.dataset.i;
+          $$('.chip', root).forEach((x, j) => x.classList.toggle('on', j === curIdx));
+          render();
+        });
+      });
+
+      function render() {
+        const s = SCALES_DATA[curIdx];
+        $('#s3Cards', root).innerHTML = `
+          <div class="stat-box">
+            <span class="k">Уровень и пример</span>
+            <div class="v">${esc(s.tier)}</div>
+            <div class="sub">${esc(s.example)}</div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Границы системы</span>
+            <div class="sub" style="color:var(--ink)">${esc(s.bounds)}</div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Автономность</span>
+            <div class="sub" style="color:var(--ink)">${esc(s.autonomy)}</div>
+          </div>
+        `;
+        $('#s3Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(s.label)}</span>
+            <span class="info-drawer-badge">${esc(s.tier)}</span>
+          </div>
+          <p><b>Пример:</b> ${esc(s.example)}.</p>
+          <p><b>Границы:</b> ${esc(s.bounds)}</p>
+          <p><b>Обмен и автономность:</b> ${esc(s.autonomy)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 4 (fullscreen: true) */
+  {
+    title: 'Природные экосистемы: водные и наземные',
+    fullscreen: true,
+    html: `
+      <p class="lead">Наземные экосистемы характеризуются ярусностью растительности и почвенной подстилкой, водные — зонами освещённости и обитания.</p>
+      <div class="chips" id="s4Chips"></div>
+      <div class="grid-2">
+        <div class="zone-panel">
+          <div class="zone-title" id="s4LayersTitle">Ярусы / зоны</div>
+          <div class="item-stack" id="s4Layers"></div>
+        </div>
+        <div class="item-stack roomy">
+          <div class="stat-box">
+            <span class="k">Ведущие продуценты</span>
+            <div class="sub" id="s4Prod" style="color:var(--ink)"></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Особенности среды</span>
+            <div class="sub" id="s4Env" style="color:var(--ink)"></div>
+          </div>
+          <div class="info-drawer" id="s4Drawer" style="margin:0"></div>
+        </div>
+      </div>
+      <div class="tip">У водоёмов различают освещённую фотическую (в продуктивных слоях — эвфотическую) и афотическую зоны, толщу воды — пелагиаль и дно — бенталь; литораль — прибрежная мелководная зона. Ярусность и зональность снижают прямую конкуренцию за ресурсы.</div>
+    `,
+    init(root) {
+      let ecoIdx = 0;
+      let layerIdx = 0;
+
+      $('#s4Chips', root).innerHTML = NATURAL_ECOS.map((e, i) => `
+        <button type="button" class="chip ${i === 0 ? 'on' : ''}" data-i="${i}">${esc(e.name)}</button>
+      `).join('');
+
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          ecoIdx = +btn.dataset.i;
+          layerIdx = 0;
+          $$('.chip', root).forEach((x, j) => x.classList.toggle('on', j === ecoIdx));
+          render();
+        });
+      });
+
+      function render() {
+        const eco = NATURAL_ECOS[ecoIdx];
+        const isAquatic = eco.id === 'fresh' || eco.id === 'marine';
+        $('#s4LayersTitle', root).textContent = isAquatic
+          ? `Зоны водоёма (${eco.name})`
+          : `Ярусы сообщества (${eco.name})`;
+        $('#s4Prod', root).textContent = eco.producers;
+        $('#s4Env', root).textContent = eco.env;
+
+        $('#s4Layers', root).innerHTML = eco.layers.map((l, idx) => `
+          <button type="button" class="node-btn ${idx === layerIdx ? 'on' : ''}" data-l="${idx}">
+            <strong>${esc(l.n)}</strong>
+            <small>${esc(l.d)}</small>
+          </button>
+        `).join('');
+
+        $$('.node-btn', root).forEach(btn => {
+          btn.addEventListener('click', () => {
+            layerIdx = +btn.dataset.l;
+            render();
+          });
+        });
+
+        const curL = eco.layers[layerIdx] || eco.layers[0];
+        $('#s4Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(curL.n)}</span>
+            <span class="info-drawer-badge">${esc(eco.kind)}</span>
+          </div>
+          <p>${esc(curL.d)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 5 (fullscreen: true) */
+  {
+    title: 'Трофические цепи и пищевые сети',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Пастбищная цепь (цепь выедания)</b> начинается с живых продуцентов; <b>детритная цепь (цепь разложения)</b> — с мёртвого органического вещества (детрита, опада, экскрементов). В природе цепи переплетаются в пищевые сети.</p>
+      <div class="chips" id="s5Chips">
+        <button type="button" class="chip on" data-w="forest">Лес</button>
+        <button type="button" class="chip" data-w="pond">Пресный водоём</button>
+      </div>
+      <div class="grid-3" id="s5Nodes"></div>
+      <div class="info-drawer" id="s5Drawer"></div>
+      <div class="grid-2">
+        <div class="stat-box">
+          <span class="k">Пастбищная и детритная цепи</span>
+          <div class="sub" id="s5Chains" style="color:var(--ink)"></div>
+        </div>
+        <div class="stat-box">
+          <span class="k">Устойчивость сети</span>
+          <div class="sub" id="s5Res" style="color:var(--ink)"></div>
+        </div>
+      </div>
+      <div class="tip">Всеядный вид может занимать разные трофические позиции в разных цепях. Детритофаги (например, дождевые черви) измельчают детрит; дальнейшую минерализацию до неорганики выполняют редуценты — бактерии и грибы.</div>
+    `,
+    init(root) {
+      let webKey = 'forest';
+      let nodeId = FOOD_WEBS.forest.nodes[0].id;
+
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          webKey = btn.dataset.w;
+          nodeId = FOOD_WEBS[webKey].nodes[0].id;
+          $$('.chip', root).forEach(x => x.classList.toggle('on', x.dataset.w === webKey));
+          render();
+        });
+      });
+
+      function render() {
+        const w = FOOD_WEBS[webKey];
+        const cur = w.nodes.find(n => n.id === nodeId) || w.nodes[0];
+        const byId = id => w.nodes.find(n => n.id === id)?.name || id;
+
+        $('#s5Nodes', root).innerHTML = w.nodes.map(n => {
+          const isCur = n.id === cur.id;
+          const rel = isCur ? 'Выбрано' : (cur.eats.includes(n.id) ? 'Источник пищи' : (cur.eatenBy.includes(n.id) ? 'Потребитель' : n.role));
+          return `
+            <button type="button" class="node-btn ${isCur ? 'on' : ''}" data-nid="${n.id}">
+              <strong>${esc(n.name)}</strong>
+              <small>${esc(n.role)} · ${esc(rel)}</small>
+            </button>
+          `;
+        }).join('');
+
+        $$('.node-btn', root).forEach(btn => {
+          btn.addEventListener('click', () => {
+            nodeId = btn.dataset.nid;
+            render();
+          });
+        });
+
+        const eatsTxt = cur.eats.length ? cur.eats.map(byId).join(', ') : 'фотосинтез / первичная органика';
+        const eatenByTxt = cur.eatenBy.length ? cur.eatenBy.map(byId).join(', ') : 'нет прямых хищников в схеме';
+
+        $('#s5Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(cur.name)}</span>
+            <span class="info-drawer-badge">${esc(cur.role)}</span>
+          </div>
+          <p>${esc(cur.info)}</p>
+          <p><b>Опирается на:</b> ${esc(eatsTxt)}. <b>Передаёт энергию:</b> ${esc(eatenByTxt)}.</p>
+          <p><b>Детритная ветвь:</b> ${esc(cur.det)}.</p>
+        `;
+        $('#s5Chains', root).innerHTML = `${esc(w.grazing)}<br><br>${esc(w.detrital)}`;
+        $('#s5Res', root).textContent = w.resilience;
+      }
+
+      render();
+    }
+  },
+
+  /* 6 (fullscreen: true) */
+  {
+    title: 'Поток энергии и правило экологической пирамиды',
+    fullscreen: true,
+    html: `
+      <p class="lead">Энергия в экосистеме не совершает круговорот: обычно она поступает от Солнца, проходит по трофическим уровням, частично уходит с детритом и неусвоенной пищей и рассеивается как тепло при дыхании и других процессах жизнедеятельности. В среднем на следующий уровень переходит около <b>10%</b> энергии (правило Линдемана; в задачах ЕГЭ используют это значение).</p>
+      <div class="ctrl">
+        <label>Энергия продуцентов:
+          <input type="range" id="rngEnergy" min="10000" max="100000" step="5000" value="40000">
+          <b id="valEnergy">40 000 кДж</b>
+        </label>
+      </div>
+      <div class="chips" id="s6PyrChips">
+        <button type="button" class="chip on" data-p="energy">Пирамида энергии</button>
+        <button type="button" class="chip" data-p="biomass">Пирамида биомассы</button>
+        <button type="button" class="chip" data-p="numbers">Пирамида чисел</button>
+      </div>
+      <div id="s6Bars"></div>
+      <div class="info-drawer" id="s6Note"></div>
+      <div class="tip">Пирамида энергии всегда сужается вверх, тогда как пирамиды биомассы и чисел в частных случаях могут быть обращёнными.</div>
+    `,
+    init(root) {
+      let baseE = 40000;
+      let pyrType = 'energy';
+
+      $('#rngEnergy', root).addEventListener('input', e => {
+        baseE = +e.target.value;
+        $('#valEnergy', root).textContent = `${baseE.toLocaleString('ru-RU')} кДж`;
+        render();
+      });
+
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          pyrType = btn.dataset.p;
+          $$('.chip', root).forEach(x => x.classList.toggle('on', x.dataset.p === pyrType));
+          render();
+        });
+      });
+
+      function render() {
+        if (pyrType === 'energy') {
+          const l1 = baseE;
+          const l2 = Math.round(l1 * 0.1);
+          const l3 = Math.round(l2 * 0.1);
+          const l4 = Math.round(l3 * 0.1);
+          const rows = [
+            { name: 'Продуценты (I)', val: l1 },
+            { name: 'Консументы I (II)', val: l2 },
+            { name: 'Консументы II (III)', val: l3 },
+            { name: 'Консументы III (IV)', val: l4 }
+          ];
+          $('#s6Bars', root).innerHTML = rows.map(r => {
+            const pct = Math.max(4, Math.round((r.val / l1) * 100));
+            return `
+              <div class="pyr-row">
+                <b>${esc(r.name)}</b>
+                <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${pct}%"></div></div>
+                <span style="font:700 var(--fs-code)/1.45 var(--mono)">${r.val.toLocaleString('ru-RU')} кДж</span>
+              </div>
+            `;
+          }).join('');
+          $('#s6Note', root).innerHTML = `
+            <div class="info-drawer-head">
+              <span class="info-drawer-title">Правило 10%</span>
+              <span class="info-drawer-badge">Однонаправленный поток</span>
+            </div>
+            <p>При запасе <b>${l1.toLocaleString('ru-RU')} кДж</b> у продуцентов на уровень консументов I переходит около <b>${l2.toLocaleString('ru-RU')} кДж</b>, консументов II — <b>${l3.toLocaleString('ru-RU')} кДж</b>, консументов III — <b>${l4.toLocaleString('ru-RU')} кДж</b>. Остальная часть расходуется на дыхание и рассеивается в виде тепла.</p>
+          `;
+        } else if (pyrType === 'biomass') {
+          const rows = [
+            { name: 'Фитопланктон (моментный запас)', w: 24, txt: 'Малая стоячая биомасса' },
+            { name: 'Зоопланктон', w: 60, txt: 'Может превышать в моменте' },
+            { name: 'Мелкие хищники', w: 28, txt: 'Меньше по массе' },
+            { name: 'Крупные хищники', w: 12, txt: 'Наименьшая биомасса' }
+          ];
+          $('#s6Bars', root).innerHTML = rows.map(r => `
+            <div class="pyr-row">
+              <b>${esc(r.name)}</b>
+              <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${r.w}%"></div></div>
+              <span style="font:700 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
+            </div>
+          `).join('');
+          $('#s6Note', root).innerHTML = `
+            <div class="info-drawer-head">
+              <span class="info-drawer-title">Обращённая пирамида биомассы</span>
+              <span class="info-drawer-badge">Пример: водный планктон</span>
+            </div>
+            <p>В планктонных сообществах микроводоросли быстро делятся и быстро выедаются зоопланктоном: мгновенная биомасса консументов I может превышать биомассу продуцентов, но поток энергии у продуцентов остаётся наибольшим.</p>
+          `;
+        } else {
+          const rows = [
+            { name: '1 дерево (продуцент)', w: 14, txt: '1 особь' },
+            { name: 'Насекомые-фитофаги', w: 90, txt: 'Сотни — тысячи особей' },
+            { name: 'Насекомоядные птицы', w: 40, txt: 'Десятки особей' },
+            { name: 'Хищные птицы', w: 15, txt: 'Единичные особи' }
+          ];
+          $('#s6Bars', root).innerHTML = rows.map(r => `
+            <div class="pyr-row">
+              <b>${esc(r.name)}</b>
+              <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${r.w}%"></div></div>
+              <span style="font:700 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
+            </div>
+          `).join('');
+          $('#s6Note', root).innerHTML = `
+            <div class="info-drawer-head">
+              <span class="info-drawer-title">Пирамида чисел</span>
+              <span class="info-drawer-badge">Зависит от размера особей</span>
+            </div>
+            <p>Одно крупное дерево способно прокормить множество мелких растительноядных насекомых, поэтому число особей на втором уровне больше, чем на первом.</p>
+          `;
+        }
+      }
+
+      render();
+    }
+  },
+
+  /* 7 (fullscreen: true) */
+  {
+    title: 'Биогеохимические циклы: круговорот веществ',
+    fullscreen: true,
+    html: `
+      <p class="lead">В отличие от однонаправленного потока энергии, химические элементы совершают <b>биогеохимический круговорот</b> между абиотической средой и живыми организмами.</p>
+      <div class="chips" id="s7Chips">
+        <button type="button" class="chip on" data-c="carbon">Круговорот углерода</button>
+        <button type="button" class="chip" data-c="nitrogen">Круговорот азота</button>
+        <button type="button" class="chip" data-c="water">Круговорот воды</button>
+      </div>
+      <div class="grid-4" id="s7Res"></div>
+      <div class="info-drawer" id="s7Proc"></div>
+      <div class="tip">В круговоротах участвуют продуценты, консументы и редуценты, связывая и возвращая химические элементы.</div>
+    `,
+    init(root) {
+      const CYCLES = {
+        carbon: {
+          title: 'Круговорот углерода (C)',
+          badge: 'Фотосинтез ↔ дыхание и разложение',
+          res: [
+            { r: 'Атмосфера', d: 'Углекислый газ (CO₂) используется фотосинтезирующими организмами.' },
+            { r: 'Гидросфера / океан', d: 'Крупный резервуар растворённого углерода, карбонатов и морской биоты.' },
+            { r: 'Почва и осадки', d: 'Гумус, торф, уголь, нефть, известняки.' },
+            { r: 'Живое вещество', d: 'Органические молекулы всех звеньев экосистемы.' }
+          ],
+          procs: '<b>Фотосинтез</b> связывает CO₂ в органику, а <b>дыхание</b>, <b>разложение</b> редуцентами и <b>горение</b> возвращают углерод в среду; часть углерода надолго связывается в карбонатных осадочных породах и ископаемом топливе, океан служит крупным резервуаром.'
+        },
+        nitrogen: {
+          title: 'Круговорот азота (N)',
+          badge: 'Фиксация, нитрификация, денитрификация',
+          res: [
+            { r: 'Атмосфера', d: 'Молекулярный азот (N₂) — главный газовый резервуар, недоступный напрямую большинству видов.' },
+            { r: 'Почва', d: 'Содержит аммоний, нитриты и нитраты, доступные растениям.' },
+            { r: 'Водная среда', d: 'Растворённые формы азота, вовлекаемые водными организмами.' },
+            { r: 'Живое вещество', d: 'Входит в состав белков, аминокислот и нуклеиновых кислот.' }
+          ],
+          procs: '<b>Азотфиксация</b> переводит N₂ в аммиак/аммоний; <b>аммонификация</b> образует аммоний из органических остатков; <b>нитрификация</b> окисляет аммоний до нитритов и нитратов; <b>денитрификация</b> возвращает азот в атмосферу.'
+        },
+        water: {
+          title: 'Круговорот воды (H₂O)',
+          badge: 'Испарение, транспирация, осадки',
+          res: [
+            { r: 'Мировой океан', d: 'Основной источник влаги при испарении.' },
+            { r: 'Атмосфера', d: 'Водяной пар и облака переносят влагу над сушей и океаном.' },
+            { r: 'Поверхностные и подземные воды', d: 'Реки, озёра, ледники и почвенная влага.' },
+            { r: 'Живое вещество', d: 'Среда протекания метаболических реакций и транспорт веществ.' }
+          ],
+          procs: '<b>Испарение</b> и <b>транспирация</b> поднимают влагу в атмосферу, а <b>конденсация и осадки</b> возвращают её на поверхность Земли.'
+        }
+      };
+
+      let cur = 'carbon';
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          cur = btn.dataset.c;
+          $$('.chip', root).forEach(x => x.classList.toggle('on', x.dataset.c === cur));
+          render();
+        });
+      });
+
+      function render() {
+        const c = CYCLES[cur];
+        $('#s7Res', root).innerHTML = c.res.map(x => `
+          <div class="stat-box">
+            <span class="k">Резервуар</span>
+            <div class="v">${esc(x.r)}</div>
+            <div class="sub">${esc(x.d)}</div>
+          </div>
+        `).join('');
+        $('#s7Proc', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(c.title)}</span>
+            <span class="info-drawer-badge">${esc(c.badge)}</span>
+          </div>
+          <p>${c.procs}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 8 (fullscreen: true) */
+  {
+    title: 'Агроэкосистемы (агроценозы): устройство и особенности',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Агроценоз</b> — созданная человеком система для получения урожая. Для неё типичны низкое видовое разнообразие (часто монокультура), короткие малоразветвлённые пищевые цепи, слабая саморегуляция и низкая устойчивость; без ухода её вытесняют сорняки, вредители и болезни. Урожай отчуждает биомассу и элементы питания, поэтому нужны удобрения. Помимо солнечной энергии система получает дополнительную энергию человека: топливо и техника, удобрения, орошение и защита растений.</p>
+      <div class="chips" id="s8Chips">
+        <button type="button" class="chip on" data-a="field">Поле зерновых</button>
+        <button type="button" class="chip" data-a="orchard">Плодовый сад</button>
+        <button type="button" class="chip" data-a="greenhouse">Теплица</button>
+        <button type="button" class="chip" data-a="farm">Ферма</button>
+      </div>
+      <div class="ctrl">
+        <button type="button" class="toggle-pill active" id="tMach" style="width:auto"><span>Обработка почвы и техника</span><span class="pill-state">ВКЛ</span></button>
+        <button type="button" class="toggle-pill active" id="tFert" style="width:auto"><span>Удобрения</span><span class="pill-state">ВКЛ</span></button>
+        <button type="button" class="toggle-pill active" id="tIrr" style="width:auto"><span>Орошение</span><span class="pill-state">ВКЛ</span></button>
+        <button type="button" class="toggle-pill active" id="tProt" style="width:auto"><span>Защита от вредителей/сорняков</span><span class="pill-state">ВКЛ</span></button>
+      </div>
+      <div class="grid-3" id="s8Metrics"></div>
+      <div class="info-drawer" id="s8Drawer"></div>
+      <div class="tip">При вывозе урожая элементы питания отчуждаются из системы, поэтому без удобрений плодородие постепенно падает.</div>
+    `,
+    init(root) {
+      const AGRO = {
+        field: { name: 'Поле зерновых', base: 'Степь / луг', spec: 'Преобладает один вид культурных растений; высокая продуктивность при регулярном уходе.' },
+        orchard: { name: 'Плодовый сад', base: 'Лесостепь / светлый лес', spec: 'Многолетние насаждения с элементами ярусности, но искусственно отобранным составом.' },
+        greenhouse: { name: 'Теплица', base: 'Регулируемая среда', spec: 'Микроклимат и питание поддерживаются искусственно; без энергозатрат система быстро меняется.' },
+        farm: { name: 'Ферма', base: 'Пастбищные угодья', spec: 'Высокая плотность животных требует завоза кормов и переработки отходов.' }
+      };
+
+      let agroKey = 'field';
+      const flags = { mach: true, fert: true, irr: true, prot: true };
+
+      $$('.chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          agroKey = btn.dataset.a;
+          $$('.chip', root).forEach(x => x.classList.toggle('on', x.dataset.a === agroKey));
+          render();
+        });
+      });
+
+      const bind = (id, key) => {
+        const el = $(id, root);
+        el.addEventListener('click', () => {
+          flags[key] = !flags[key];
+          el.classList.toggle('active', flags[key]);
+          $('.pill-state', el).textContent = flags[key] ? 'ВКЛ' : 'ВЫКЛ';
+          render();
+        });
+      };
+      bind('#tMach', 'mach');
+      bind('#tFert', 'fert');
+      bind('#tIrr', 'irr');
+      bind('#tProt', 'prot');
+
+      function render() {
+        const a = AGRO[agroKey];
+        const count = Object.values(flags).filter(Boolean).length;
+        const yieldPct = Math.round((count / 4) * 100);
+        const selfRegPct = Math.max(15, 62 - count * 11);
+
+        $('#s8Metrics', root).innerHTML = `
+          <div class="stat-box">
+            <span class="k">Уровень продуктивности</span>
+            <div class="v" style="color:${yieldPct >= 75 ? 'var(--ok)' : 'var(--warn)'}">${yieldPct}%</div>
+            <div class="sub">Опирается на дополнительную энергию человека</div>
+            <div class="meter-track"><div class="meter-fill ${yieldPct < 50 ? 'bad' : (yieldPct < 75 ? 'warn' : '')}" style="width:${yieldPct}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Саморегуляция</span>
+            <div class="v" style="color:var(--bad)">${selfRegPct}%</div>
+            <div class="sub">Низкое разнообразие повышает риск вспышек вредителей</div>
+            <div class="meter-track"><div class="meter-fill bad" style="width:${selfRegPct}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Круговорот веществ</span>
+            <div class="v">Частично разомкнут</div>
+            <div class="sub">Урожай изымается за пределы участка</div>
+          </div>
+        `;
+
+        $('#s8Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(a.name)} · аналог: ${esc(a.base)}</span>
+            <span class="info-drawer-badge">Активно: ${count} из 4</span>
+          </div>
+          <p>${esc(a.spec)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 9 (fullscreen: true) */
+  {
+    title: 'Урбоэкосистемы и техногенные ландшафты',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Урбоэкосистема</b> — городская система с изменённой абиотической средой: микроклиматом (включая «остров тепла»), загрязнением воздуха, почв и воды, преобразованными почвами и водным режимом. Здесь преобладают синантропные и рудеральные виды; работа системы зависит от коммунальной и средозащитной инфраструктуры.</p>
+      <div class="grid-2">
+        <div class="item-stack">
+          <button type="button" class="toggle-pill active" id="uAsphalt"><span>Застройка и асфальтовое покрытие</span><span class="pill-state">ВЫСОКОЕ</span></button>
+          <button type="button" class="toggle-pill active" id="uTraffic"><span>Транспорт и выбросы</span><span class="pill-state">ВЫСОКИЙ</span></button>
+          <button type="button" class="toggle-pill" id="uParks"><span>Парки, скверы и озеленение</span><span class="pill-state">БАЗОВЫЙ</span></button>
+          <button type="button" class="toggle-pill" id="uWater"><span>Очистка и ливневой сток</span><span class="pill-state">БАЗОВЫЙ</span></button>
+        </div>
+        <div class="grid-2" id="s9Ind" style="margin:0"></div>
+      </div>
+      <div class="info-drawer" id="s9Species"></div>
+      <div class="tip">Городской «остров тепла» формируется за счёт теплоёмкости застройки, сниженного испарения и антропогенного тепла. Сбор отходов, водоснабжение, канализация, очистные сооружения и зелёная инфраструктура поддерживают работу урбоэкосистемы.</div>
+    `,
+    init(root) {
+      const st = { asphalt: true, traffic: true, parks: false, water: false };
+
+      const bind = (id, key, onTxt, offTxt) => {
+        const el = $(id, root);
+        el.addEventListener('click', () => {
+          st[key] = !st[key];
+          el.classList.toggle('active', st[key]);
+          $('.pill-state', el).textContent = st[key] ? onTxt : offTxt;
+          render();
+        });
+      };
+      bind('#uAsphalt', 'asphalt', 'ВЫСОКОЕ', 'НИЗКОЕ');
+      bind('#uTraffic', 'traffic', 'ВЫСОКИЙ', 'НИЗКИЙ');
+      bind('#uParks', 'parks', 'РАСШИРЕНО', 'БАЗОВЫЙ');
+      bind('#uWater', 'water', 'УСИЛЕНО', 'БАЗОВЫЙ');
+
+      function render() {
+        const heatDelta = +(
+          (st.asphalt ? 2.4 : 0.4) +
+          (st.traffic ? 1.1 : 0.2) -
+          (st.parks ? 1.3 : 0)
+        ).toFixed(1);
+
+        const airQual = Math.max(15, Math.min(95,
+          65 - (st.traffic ? 30 : 0) - (st.asphalt ? 10 : 0) + (st.parks ? 25 : 0)
+        ));
+
+        const waterQual = Math.max(20, Math.min(96,
+          55 - (st.asphalt ? 15 : 0) + (st.water ? 35 : 0) + (st.parks ? 10 : 0)
+        ));
+
+        const bioIndex = Math.max(15, Math.min(90,
+          45 - (st.asphalt ? 18 : 0) - (st.traffic ? 12 : 0) + (st.parks ? 30 : 0) + (st.water ? 10 : 0)
+        ));
+
+        $('#s9Ind', root).innerHTML = `
+          <div class="stat-box">
+            <span class="k">«Остров тепла» (ΔT)</span>
+            <div class="v" style="color:${heatDelta > 2 ? 'var(--bad)' : 'var(--warn)'}">+${heatDelta} °C</div>
+            <div class="sub">Разница температур с окружением</div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Качество воздуха</span>
+            <div class="v">${airQual}%</div>
+            <div class="meter-track"><div class="meter-fill ${airQual < 45 ? 'bad' : (airQual < 70 ? 'warn' : '')}" style="width:${airQual}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Водный баланс и сток</span>
+            <div class="v">${waterQual}%</div>
+            <div class="meter-track"><div class="meter-fill ${waterQual < 50 ? 'warn' : ''}" style="width:${waterQual}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Видовое разнообразие</span>
+            <div class="v">${bioIndex}%</div>
+            <div class="meter-track"><div class="meter-fill ${bioIndex < 45 ? 'bad' : (bioIndex < 70 ? 'warn' : '')}" style="width:${bioIndex}%"></div></div>
+          </div>
+        `;
+
+        $('#s9Species', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">Экологические группы городской среды</span>
+            <span class="info-drawer-badge">Урбоценоз</span>
+          </div>
+          <p><b>Синантропы</b> (голубь, серая ворона, домовый воробей) — виды, связанные с жильём и хозяйством человека.</p>
+          <p><b>Рудеральные виды</b> (одуванчик, подорожник, лебеда) — растения нарушенных мест, обочин и пустырей.</p>
+          <p><b>Городские насаждения</b> — парки и скверы, смягчающие температуру, шум и загрязнение воздуха.</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 10 (fullscreen: false) */
+  {
+    title: 'Природная экосистема vs агроценоз и город',
+    fullscreen: false,
+    html: `
+      <p class="lead">Сопоставьте устойчивость, саморегуляцию, видовое разнообразие, круговорот веществ, источники энергии и характер отбора в природной экосистеме, агроценозе и городе.</p>
+      <div class="ctrl">
+        <button type="button" class="toggle-pill danger" id="btnNoCare" style="max-width:460px">
+          <span>Сценарий: прекращение ухода человека</span>
+          <span class="pill-state" id="noCareState">УХОД СОХРАНЁН</span>
+        </button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Признак</th>
+              <th>Природная экосистема</th>
+              <th>Агроценоз</th>
+              <th>Урбоэкосистема</th>
+            </tr>
+          </thead>
+          <tbody id="s10Rows"></tbody>
+        </table>
+      </div>
+      <div class="info-drawer" id="s10Note"></div>
+      <div class="tip">Без вмешательства человека поле постепенно зарастает дикими видами — запускается вторичная сукцессия.</div>
+    `,
+    init(root) {
+      let noCare = false;
+
+      $('#btnNoCare', root).addEventListener('click', () => {
+        noCare = !noCare;
+        $('#btnNoCare', root).classList.toggle('active', noCare);
+        $('#noCareState', root).textContent = noCare ? 'БЕЗ УХОДА' : 'УХОД СОХРАНЁН';
+        render();
+      });
+
+      function render() {
+        const rows = [
+          {
+            feat: 'Источник энергии',
+            nat: 'Солнечный свет',
+            agro: 'Солнечный свет + дополнительная энергия человека',
+            urb: 'Энергия топлива, электричества и тепла + солнечный свет',
+            hi: false
+          },
+          {
+            feat: 'Замкнутость круговорота',
+            nat: 'Высокая',
+            agro: 'Нарушена (отчуждение урожая)',
+            urb: 'Сильно разомкнута (ввоз ресурсов, вынос отходов)',
+            hi: noCare
+          },
+          {
+            feat: 'Устойчивость',
+            nat: 'Высокая за счёт разнообразия и сетей',
+            agro: noCare ? 'Теряет заданный состав, зарастает сорняками' : 'Низкая без ухода человека',
+            urb: noCare ? 'Зарастание и разрушение инфраструктуры' : 'Требует инженерных систем и озеленения',
+            hi: noCare
+          },
+          {
+            feat: 'Саморегуляция', nat: 'Высокая; поддерживается обратными связями', agro: 'Слабая; требуется регулирование человеком', urb: 'Ограничена, зависит от коммунальной инфраструктуры', hi: false
+          },
+          {
+            feat: 'Видовое разнообразие', nat: 'Обычно высокое', agro: 'Низкое, часто монокультура', urb: 'Перестроено; много синантропов и культурных видов', hi: false
+          },
+          {
+            feat: 'Ведущий отбор',
+            nat: 'Естественный отбор',
+            agro: noCare ? 'Возрастает роль естественного отбора' : 'Искусственный отбор и агротехника',
+            urb: 'Жёсткий средовой отбор',
+            hi: false
+          }
+        ];
+
+        $('#s10Rows', root).innerHTML = rows.map(r => `
+          <tr class="${r.hi ? 'hi' : ''}">
+            <td><b>${esc(r.feat)}</b></td>
+            <td>${esc(r.nat)}</td>
+            <td>${esc(r.agro)}</td>
+            <td>${esc(r.urb)}</td>
+          </tr>
+        `).join('');
+
+        $('#s10Note', root).innerHTML = noCare
+          ? `<div class="info-drawer-head"><span class="info-drawer-title">Без ухода человека</span><span class="info-drawer-badge">Вторичная сукцессия</span></div><p>Культурные виды уступают сорнякам и диким травам, затем формируются кустарниковые и лесные стадии восстановления.</p>`
+          : `<div class="info-drawer-head"><span class="info-drawer-title">Поддержание человеком</span><span class="info-drawer-badge">Управляемый режим</span></div><p>Агротехника и городская инфраструктура удерживают заданную структуру систем, пока продолжается уход.</p>`;
+      }
+
+      render();
+    }
+  },
+
+  /* 11 (fullscreen: true) */
+  {
+    title: 'Сукцессии: первичная и вторичная смена экосистем',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Сукцессия</b> — закономерная смена сообществ от пионерных стадий к устойчивому климаксному сообществу. Первичная начинается на субстрате без сформированной почвы и жизни (скалы, лава, дюны, отмели); вторичная — после нарушения прежнего сообщества, когда почва и/или семена, корневища и споры сохранились, поэтому она идёт быстрее.</p>
+      <div class="chips" id="s11Type">
+        <button type="button" class="chip on" data-t="primary">Первичная сукцессия</button>
+        <button type="button" class="chip" data-t="secondary">Вторичная сукцессия</button>
+      </div>
+      <div class="ctrl">
+        <label>Стадия смены:
+          <input type="range" id="s11Range" min="0" max="4" step="1" value="0">
+          <b id="s11StepLabel">Стадия 1 из 5</b>
+        </label>
+      </div>
+      <div class="chips" id="s11Stages"></div>
+      <div class="grid-4" id="s11Stats"></div>
+      <div class="info-drawer" id="s11Desc"></div>
+      <div class="tip">Пионеры (лишайники, водоросли, мхи) → травы и кустарники → деревья → климаксное сообщество. Примеры вторичной сукцессии: гарь, вырубка, заброшенное поле, последствия наводнения.</div>
+    `,
+    init(root) {
+      const DATA = {
+        primary: [
+          { name: '1. Голая порода / песок', div: 10, bio: 5, prod: 12, speed: 'Медленно', txt: 'Отсутствует почва; заселяют пионерные организмы, способные закрепляться на субстрате.' },
+          { name: '2. Лишайники', div: 22, bio: 14, prod: 22, speed: 'Медленно', txt: 'Лишайники выветривают породу и накапливают первые органические вещества.' },
+          { name: '3. Мхи и травы', div: 45, bio: 32, prod: 48, speed: 'Средне', txt: 'Формируется примитивный почвенный слой, удерживающий влагу.' },
+          { name: '4. Кустарники и светолюбивые деревья', div: 72, bio: 65, prod: 78, speed: 'Средне', txt: 'Углубляется почвенный профиль, появляется сомкнутость крон.' },
+          { name: '5. Климаксное сообщество', div: 92, bio: 96, prod: 55, speed: 'Равновесие', txt: 'Устойчивое сообщество с высоким биоразнообразием и биомассой.' }
+        ],
+        secondary: [
+          { name: '1. Гарь / вырубка / залежь', div: 25, bio: 18, prod: 30, speed: 'Быстрый старт', txt: 'Почва и часть зачатков сохранились после нарушения.' },
+          { name: '2. Однолетники и сорняки', div: 45, bio: 30, prod: 65, speed: 'Быстро', txt: 'Быстрорастущие виды осваивают открытые участки.' },
+          { name: '3. Многолетние травы и кустарники', div: 68, bio: 52, prod: 80, speed: 'Средне', txt: 'Формируется плотный растительный покров.' },
+          { name: '4. Мелколиственный лес', div: 80, bio: 76, prod: 72, speed: 'Средне', txt: 'Накапливаются лесная подстилка и гумус.' },
+          { name: '5. Коренное сообщество', div: 90, bio: 92, prod: 54, speed: 'Равновесие', txt: 'Восстанавливается устойчивое коренное сообщество.' }
+        ]
+      };
+
+      let kind = 'primary';
+      let stIdx = 0;
+
+      $$('#s11Type .chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          kind = btn.dataset.t;
+          stIdx = 0;
+          $$('#s11Type .chip', root).forEach(x => x.classList.toggle('on', x.dataset.t === kind));
+          $('#s11Range', root).value = 0;
+          render();
+        });
+      });
+
+      $('#s11Range', root).addEventListener('input', e => {
+        stIdx = +e.target.value;
+        render();
+      });
+
+      function render() {
+        const list = DATA[kind];
+        const cur = list[stIdx];
+        $('#s11StepLabel', root).textContent = `Стадия ${stIdx + 1} из ${list.length}`;
+
+        $('#s11Stages', root).innerHTML = list.map((s, i) => `
+          <button type="button" class="chip ${i === stIdx ? 'on' : ''}" data-s="${i}">${esc(s.name)}</button>
+        `).join('');
+
+        $$('#s11Stages .chip', root).forEach(b => {
+          b.addEventListener('click', () => {
+            stIdx = +b.dataset.s;
+            $('#s11Range', root).value = stIdx;
+            render();
+          });
+        });
+
+        $('#s11Stats', root).innerHTML = `
+          <div class="stat-box">
+            <span class="k">Разнообразие видов</span>
+            <div class="v">${cur.div}%</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${cur.div}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Общая биомасса</span>
+            <div class="v">${cur.bio}%</div>
+            <div class="meter-track"><div class="meter-fill" style="width:${cur.bio}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Чистая продуктивность</span>
+            <div class="v">${cur.prod}%</div>
+            <div class="meter-track"><div class="meter-fill warn" style="width:${cur.prod}%"></div></div>
+          </div>
+          <div class="stat-box">
+            <span class="k">Темп изменений</span>
+            <div class="v">${esc(cur.speed)}</div>
+            <div class="sub">Замедляется к климаксу</div>
+          </div>
+        `;
+
+        $('#s11Desc', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(cur.name)}</span>
+            <span class="info-drawer-badge">${kind === 'primary' ? 'Первичная' : 'Вторичная'}</span>
+          </div>
+          <p>${esc(cur.txt)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 12 (fullscreen: true) */
+  {
+    title: 'Устойчивость, саморегуляция и лимитирующие факторы',
+    fullscreen: true,
+    html: `
+      <p class="lead"><b>Саморегуляция и гомеостаз</b> поддерживают относительное динамическое равновесие, например колебания численности в системах «хищник — жертва», «паразит — хозяин» и «растение — фитофаг». Чем сложнее пищевая сеть и выше видовое разнообразие, тем выше буферность и устойчивость. Жизнедеятельность ограничивают закон минимума Либиха и закон толерантности Шелфорда.</p>
+      <div class="grid-2">
+        <div class="zone-panel">
+          <div class="zone-title">Колебания численности (растения — фитофаги — хищники)</div>
+          <div class="ctrl" style="margin:6px 0 10px">
+            <button type="button" class="btn" id="btnPulse">Вспышка фитофагов</button>
+            <button type="button" class="btn" id="btnResetPop">Сброс</button>
+          </div>
+          <div class="canvas-box">
+            <canvas id="popCanvas"></canvas>
+          </div>
+          <p id="popInfo" style="font-size:var(--fs-hint);color:var(--ink2);margin:8px 0 0"></p>
+        </div>
+
+        <div class="zone-panel">
+          <div class="zone-title">Толерантность и лимитирующий фактор</div>
+          <div class="ctrl" style="margin:6px 0 10px">
+            <label>Температура: <input type="range" id="rngTemp" min="-5" max="45" value="20"> <b id="valTemp">20 °C</b></label>
+            <label>Влага: <input type="range" id="rngMoist" min="5" max="100" value="70"> <b id="valMoist">70%</b></label>
+            <label>Азот: <input type="range" id="rngNit" min="5" max="100" value="65"> <b id="valNit">65%</b></label>
+          </div>
+          <div class="canvas-box">
+            <canvas id="tolCanvas"></canvas>
+          </div>
+          <p id="tolInfo" style="font-size:var(--fs-hint);color:var(--ink2);margin:8px 0 0"></p>
+        </div>
+      </div>
+      <div class="tip"><b>Лимитирующий фактор</b> — фактор в минимуме или максимуме, сильнее всего ограничивающий жизнедеятельность или продуктивность. По Шелфорду выделяют оптимум, зоны угнетения (пессимума) и пределы выносливости организма.</div>
+    `,
+    init(root) {
+      let pulse = 0;
+
+      function sizeCanvas(cvs) {
+        const rect = cvs.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width || 480));
+        const h = 210;
+        if (cvs.width !== w || cvs.height !== h) {
+          cvs.width = w;
+          cvs.height = h;
+        }
+        return { w, h };
+      }
+
+      function drawPop() {
+        const cvs = $('#popCanvas', root);
+        const { w, h } = sizeCanvas(cvs);
+        const ctx = cvs.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#303236';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(34, 14); ctx.lineTo(34, h - 24); ctx.lineTo(w - 10, h - 24); ctx.stroke();
+
+        const series = [
+          { color: '#1E7F6B', fn: t => 0.65 + 0.17 * Math.cos(t * 0.65 - pulse * 0.9) - pulse * 0.15 * Math.sin(t * 0.7) },
+          { color: '#EA580C', fn: t => 0.45 + 0.21 * Math.sin(t * 0.65 + pulse * 0.8) + pulse * 0.16 * Math.exp(-Math.pow((t - 2.2), 2) / 3) },
+          { color: '#2B6C8A', fn: t => 0.28 + 0.14 * Math.sin(t * 0.65 - 0.6 + pulse * 0.7) }
+        ];
+
+        series.forEach(s => {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let px = 34; px <= w - 12; px += 4) {
+            const t = ((px - 34) / (w - 46)) * 12;
+            const v = Math.max(0.06, Math.min(0.94, s.fn(t)));
+            const py = (h - 24) - v * (h - 42);
+            if (px === 34) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+
+        ctx.font = '700 12px "Anonymous Pro", monospace';
+        ctx.fillStyle = '#1E7F6B'; ctx.fillText('— растения', 44, 22);
+        ctx.fillStyle = '#EA580C'; ctx.fillText('— фитофаги', 142, 22);
+        ctx.fillStyle = '#2B6C8A'; ctx.fillText('— хищники', 252, 22);
+
+        $('#popInfo', root).textContent = pulse > 0
+          ? 'Вспышка фитофагов снижает запас растений и усиливает кормовую базу хищников — отрицательная обратная связь сдерживает рост.'
+          : 'Численность связанных популяций совершает колебания около равновесного уровня.';
+      }
+
+      function drawTol() {
+        const temp = +$('#rngTemp', root).value;
+        const moist = +$('#rngMoist', root).value;
+        const nit = +$('#rngNit', root).value;
+
+        $('#valTemp', root).textContent = `${temp} °C`;
+        $('#valMoist', root).textContent = `${moist}%`;
+        $('#valNit', root).textContent = `${nit}%`;
+
+        const tScore = temp < 2 || temp > 38 ? 0.05 : Math.exp(-Math.pow((temp - 20) / 10, 2));
+        const mScore = moist < 15 ? 0.15 : Math.min(1, moist / 75);
+        const nScore = nit < 15 ? 0.15 : Math.min(1, nit / 70);
+
+        let limiter = 'Температура';
+        let minScore = tScore;
+        if (mScore < minScore) { minScore = mScore; limiter = 'Влага'; }
+        if (nScore < minScore) { minScore = nScore; limiter = 'Азот'; }
+
+        const cvs = $('#tolCanvas', root);
+        const { w, h } = sizeCanvas(cvs);
+        const ctx = cvs.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        const xFromT = t => 34 + ((t + 5) / 50) * (w - 46);
+        const zones = [
+          { x1: -5, x2: 2, col: 'rgba(194,59,78,.14)', lbl: 'Гибель' },
+          { x1: 2, x2: 14, col: 'rgba(184,116,0,.14)', lbl: 'Пессимум' },
+          { x1: 14, x2: 27, col: 'rgba(30,127,107,.16)', lbl: 'Оптимум' },
+          { x1: 27, x2: 38, col: 'rgba(184,116,0,.14)', lbl: 'Пессимум' },
+          { x1: 38, x2: 45, col: 'rgba(194,59,78,.14)', lbl: 'Гибель' }
+        ];
+        zones.forEach(z => {
+          const xa = xFromT(z.x1), xb = xFromT(z.x2);
+          ctx.fillStyle = z.col;
+          ctx.fillRect(xa, 14, xb - xa, h - 38);
+          ctx.fillStyle = '#4A4D52';
+          ctx.font = '700 12px "Anonymous Pro", monospace';
+          ctx.fillText(z.lbl, xa + 3, 25);
+        });
+
+        ctx.strokeStyle = '#303236';
+        ctx.beginPath(); ctx.moveTo(34, 14); ctx.lineTo(34, h - 24); ctx.lineTo(w - 10, h - 24); ctx.stroke();
+
+        ctx.strokeStyle = '#1E7F6B';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let t = -5; t <= 45; t += 1) {
+          const sc = t < 2 || t > 38 ? 0.04 : Math.exp(-Math.pow((t - 20) / 10, 2));
+          const px = xFromT(t);
+          const py = (h - 24) - sc * (h - 52);
+          if (t === -5) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        const mx = xFromT(temp);
+        const my = (h - 24) - Math.min(1, minScore) * (h - 52);
+        ctx.fillStyle = '#EA580C';
+        ctx.beginPath(); ctx.arc(mx, my, 6, 0, Math.PI * 2); ctx.fill();
+
+        const zoneName = temp < 2 || temp > 38 ? 'зона гибели' : ((temp >= 14 && temp <= 27) ? 'зона оптимума' : 'зона пессимума');
+        $('#tolInfo', root).textContent = `Температура: ${zoneName}. Лимитирующий фактор: ${limiter} (реализация потенциала: ${Math.round(minScore * 100)}%).`;
+      }
+
+      $('#btnPulse', root).addEventListener('click', () => { pulse = Math.min(2, pulse + 1); drawPop(); });
+      $('#btnResetPop', root).addEventListener('click', () => { pulse = 0; drawPop(); });
+      ['#rngTemp', '#rngMoist', '#rngNit'].forEach(sel => $(sel, root).addEventListener('input', drawTol));
+
+      drawPop();
+      drawTol();
+      window.addEventListener('resize', () => {
+        if (curScene === 11) {
+          drawPop();
+          drawTol();
+        }
+      });
+    }
+  },
+
+  /* 13 (fullscreen: true) */
+  {
+    title: 'Биосфера как глобальная экосистема и границы оболочек',
+    fullscreen: true,
+    html: `
+      <p class="lead">По В. И. Вернадскому, жизнь распространена в нижней части атмосферы (тропосфере, примерно до озонового слоя), во всей гидросфере и в верхней части литосферы (почвенный слой, кора выветривания и осадочные породы). Живое вещество выполняет газовую, концентрационную, окислительно-восстановительную, биохимическую и другие функции.</p>
+      <div class="chips" id="s13Funcs">
+        <button type="button" class="chip on" data-f="gas">Газовая функция</button>
+        <button type="button" class="chip" data-f="conc">Концентрационная</button>
+        <button type="button" class="chip" data-f="redox">Окислительно-восстановительная</button>
+        <button type="button" class="chip" data-f="biochem">Биохимическая</button>
+      </div>
+      <div class="grid-3">
+        <div class="stat-box">
+          <span class="k">Атмосфера</span>
+          <div class="v">Нижняя тропосфера</div>
+          <div class="sub">Ограничена озоновым экраном, разреженным воздухом и низкими температурами.</div>
+        </div>
+        <div class="stat-box">
+          <span class="k">Гидросфера</span>
+          <div class="v">Вся водная оболочка</div>
+          <div class="sub">От поверхности до глубоководных жёлобов; фотосинтез — в освещённом слое.</div>
+        </div>
+        <div class="stat-box">
+          <span class="k">Верхняя литосфера</span>
+          <div class="v">Почвы и коры выветривания</div>
+          <div class="sub">Основная масса наземной жизни сосредоточена в почве.</div>
+        </div>
+      </div>
+      <div class="info-drawer" id="s13Drawer"></div>
+      <div class="tip">Живое вещество сыграло определяющую роль в формировании современного состава атмосферы и почвенного покрова.</div>
+    `,
+    init(root) {
+      const FUNCS = {
+        gas: {
+          name: 'Газовая функция',
+          badge: 'Обмен газами',
+          desc: 'Организмы поглощают и выделяют газы (O₂, CO₂, N₂, CH₄ и др.), поддерживая газовый состав атмосферы и гидросферы.'
+        },
+        conc: {
+          name: 'Концентрационная функция',
+          badge: 'Накопление элементов',
+          desc: 'Живые организмы избирательно накапливают рассеянные химические элементы из среды.'
+        },
+        redox: {
+          name: 'Окислительно-восстановительная функция',
+          badge: 'Превращение соединений',
+          desc: 'Микроорганизмы и другие организмы изменяют степень окисления элементов, участвуя в геохимических превращениях.'
+        },
+        biochem: {
+          name: 'Биохимическая функция',
+          badge: 'Синтез и разложение',
+          desc: 'Создание и разложение сложных органических веществ, а также формирование биогенных пород.'
+        }
+      };
+
+      let cur = 'gas';
+      $$('#s13Funcs .chip', root).forEach(btn => {
+        btn.addEventListener('click', () => {
+          cur = btn.dataset.f;
+          $$('#s13Funcs .chip', root).forEach(x => x.classList.toggle('on', x.dataset.f === cur));
+          render();
+        });
+      });
+
+      function render() {
+        const f = FUNCS[cur];
+        $('#s13Drawer', root).innerHTML = `
+          <div class="info-drawer-head">
+            <span class="info-drawer-title">${esc(f.name)}</span>
+            <span class="info-drawer-badge">${esc(f.badge)}</span>
+          </div>
+          <p>${esc(f.desc)}</p>
+        `;
+      }
+
+      render();
+    }
+  },
+
+  /* 14 (fullscreen: true) */
+  {
+    title: 'Влияние человека на биосферу и пути сохранения равновесия',
+    fullscreen: true,
+    html: `
+      <p class="lead">Глобальные последствия воздействия человека включают утрату биоразнообразия, разрушение и фрагментацию местообитаний, изменение состава атмосферы и усиление парникового эффекта, загрязнение и истощение ресурсов. Сохранение биосферы требует ООПТ, экологических коридоров, охраны биоразнообразия, очистки, ресурсосбережения, экологического просвещения и устойчивого развития.</p>
+      <div class="grid-2">
+        <div class="zone-panel">
+          <div class="zone-title">Антропогенная нагрузка</div>
+          <div class="item-stack">
+            <button type="button" class="toggle-pill danger active" id="lDefor"><span>Сведение лесов</span><span class="pill-state">ВЫСОКОЕ</span></button>
+            <button type="button" class="toggle-pill danger active" id="lArable"><span>Распашка земель</span><span class="pill-state">ВЫСОКАЯ</span></button>
+            <button type="button" class="toggle-pill danger active" id="lEmiss"><span>Загрязнение и выбросы</span><span class="pill-state">ВЫСОКИЕ</span></button>
+            <button type="button" class="toggle-pill danger active" id="lFrag"><span>Фрагментация местообитаний</span><span class="pill-state">ВЫСОКАЯ</span></button>
+          </div>
+        </div>
+        <div class="zone-panel biocenosis">
+          <div class="zone-title">Меры сохранения и восстановления</div>
+          <div class="item-stack">
+            <button type="button" class="toggle-pill" id="rOopt"><span>ООПТ (заповедники, заказники, нацпарки)</span><span class="pill-state">БАЗОВЫЙ</span></button>
+            <button type="button" class="toggle-pill" id="rCorr"><span>Экологические коридоры</span><span class="pill-state">БАЗОВЫЙ</span></button>
+            <button type="button" class="toggle-pill" id="rRecl"><span>Рекультивация земель</span><span class="pill-state">БАЗОВЫЙ</span></button>
+            <button type="button" class="toggle-pill" id="rRation"><span>Рациональное природопользование</span><span class="pill-state">БАЗОВЫЙ</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="grid-3" id="s14Ind"></div>
+      <div class="tip">Экологические коридоры связывают охраняемые участки и поддерживают обмен особями между популяциями.</div>
+    `,
+    init(root) {
+      const load = { defor: true, arable: true, emiss: true, frag: true };
+      const rest = { oopt: false, corr: false, recl: false, ration: false };
+
+      const bindLoad = (id, k) => {
+        const el = $(id, root);
+        el.addEventListener('click', () => {
+          load[k] = !load[k];
+          el.classList.toggle('active', load[k]);
+          $('.pill-state', el).textContent = load[k] ? 'ВЫСОКОЕ' : 'СНИЖЕНО';
+          render();
+        });
+      };
+      const bindRest = (id, k) => {
+        const el = $(id, root);
+        el.addEventListener('click', () => {
+          rest[k] = !rest[k];
+          el.classList.toggle('active', rest[k]);
+          $('.pill-state', el).textContent = rest[k] ? 'АКТИВНО' : 'БАЗОВЫЙ';
+          render();
+        });
+      };
+
+      bindLoad('#lDefor', 'defor');
+      bindLoad('#lArable', 'arable');
+      bindLoad('#lEmiss', 'emiss');
+      bindLoad('#lFrag', 'frag');
+      bindRest('#rOopt', 'oopt');
+      bindRest('#rCorr', 'corr');
+      bindRest('#rRecl', 'recl');
+      bindRest('#rRation', 'ration');
+
+      function render() {
+        const bio = Math.max(12, Math.min(95,
+          50 - (load.defor ? 14 : 0) - (load.arable ? 10 : 0) - (load.frag ? 12 : 0)
+          + (rest.oopt ? 20 : 0) + (rest.corr ? 15 : 0) + (rest.ration ? 12 : 0)
+        ));
+        const conn = Math.max(10, Math.min(95,
+          55 - (load.frag ? 25 : 0) - (load.arable ? 12 : 0)
+          + (rest.corr ? 28 : 0) + (rest.oopt ? 14 : 0)
+        ));
+        const cyc = Math.max(15, Math.min(95,
+          52 - (load.emiss ? 18 : 0) - (load.defor ? 12 : 0)
+          + (rest.recl ? 16 : 0) + (rest.ration ? 18 : 0)
+        ));
+
+        const cardHtml = (title, val, desc) => {
+          const cls = val < 42 ? 'bad' : (val < 68 ? 'warn' : '');
+          const col = val < 42 ? 'var(--bad)' : (val < 68 ? 'var(--warn)' : 'var(--ok)');
+          return `
+            <div class="stat-box">
+              <span class="k">${esc(title)}</span>
+              <div class="v" style="color:${col}">${val}%</div>
+              <div class="sub">${esc(desc)}</div>
+              <div class="meter-track"><div class="meter-fill ${cls}" style="width:${val}%"></div></div>
+            </div>
+          `;
+        };
+
+        $('#s14Ind', root).innerHTML =
+          cardHtml('Биоразнообразие', bio, 'Сохранность видов и сообществ') +
+          cardHtml('Связность местообитаний', conn, 'Целостность ареалов и миграций') +
+          cardHtml('Устойчивость циклов', cyc, 'Баланс веществ и снижение нагрузки');
+      }
+
+      render();
+    }
+  }
+];
+
+/* Запуск справочника */
+buildNav();
+go(0);
+</script>
+</body>
+</html>

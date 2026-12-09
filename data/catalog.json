@@ -639,6 +639,20 @@
       "homeOrder": 14
     },
     {
+      "id": "ecosystems",
+      "title": "Экосистемы",
+      "description": "Природные и антропогенные экосистемы, биосфера как глобальная экосистема Земли и закономерности их существования.",
+      "subjectId": "biology",
+      "sectionId": "biology",
+      "formatId": "reference",
+      "keywords": ["биология", "экология", "экосистемы", "биосфера", "пищевые цепи"],
+      "url": "shelves/biology/reference/ecosystems.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 31
+    },
+    {
       "id": "scale-english",
       "title": "Шкала перевода баллов: Английский язык",
       "description": "Перевод первичных баллов ЕГЭ по английскому языку в тестовые.",
