@@ -74,7 +74,6 @@
       letter-spacing:-.04em;
     }
     .tool-lede {
-      max-width:620px;
       margin:12px auto 0;
       color:var(--mut);
       font-size:var(--fs-body);
@@ -193,10 +192,10 @@
     }
     .tools button { cursor:pointer; }
     .tools button:hover { background:var(--ink); color:var(--card); }
-    .number-entry { display:flex; min-width:0; align-items:center; gap:10px; }
+    .number-entry { display:flex; min-width:0; align-items:center; justify-content:flex-end; gap:10px; }
     .number-entry label { color:var(--mut); font-size:var(--fs-hint); white-space:nowrap; }
     .tools input {
-      width:100%;
+      width:calc(6ch + 56px);
       min-width:0;
       border:2px solid var(--ink);
       box-shadow:3px 3px 0 var(--bg);
@@ -224,7 +223,7 @@
       .sum { padding:12px; font-size:var(--fs-hint); }
       .tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
       .tools button { padding:9px 10px; }
-      .number-entry { grid-column:1/-1; display:grid; grid-template-columns:1fr; gap:6px; }
+      .number-entry { grid-column:1/-1; display:grid; grid-template-columns:1fr; justify-items:end; gap:6px; }
       .number-entry label { white-space:normal; }
     }
     @media(max-width:360px) {
