@@ -75,8 +75,16 @@ button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px
   .settings { grid-template-columns: minmax(0, 1fr); }
   .period { grid-column: auto; }
   .study-top { flex-wrap: wrap; }
+  #study .study-top { margin-bottom: 8px; }
+  #study #context { margin: 0 0 4px; }
+  #study .exercise { margin-top: 8px; scrollbar-gutter: auto; }
+  #date-flash-stage { margin-bottom: 8px; }
+  #date-flash-card { block-size: clamp(120px, 19svh, 156px); min-height: 0; }
+  #date-flash-card .flash-face { padding: 12px 14px; }
   #date-flash-question { font-size: var(--fs-body); }
   #answer { font-size: clamp(18px, 4vw, 22px); }
-  #date-flash-actions { gap: 4px; }
-  #date-flash-actions .button { padding-inline: 8px; }
+  #date-flash-actions { gap: 4px; margin-top: 8px; }
+  #date-flash-actions .button { gap: 3px; padding-inline: 4px; }
+  #study .exercise:has(#date-flash-stage:not([hidden])) #hint { margin: 4px 0; }
+  #study :is(#actions, #feedback, #note):empty { display: none; }
 }
