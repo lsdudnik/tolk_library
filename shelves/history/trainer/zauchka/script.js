@@ -2,6 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const mobileLayout = matchMedia("(max-width: 600px)");
+const narrowLayout = matchMedia("(max-width: 360px)");
 const titles = { flash: "Карточки", quiz: "Выбрать вариант", match: "Найти пары" };
 let periods = [];
 let pool = [];
@@ -122,13 +123,26 @@ function nextButton(count) {
 }
 
 function nextActions() {
-  return byId(mobileLayout.matches && byId("board").classList.contains("match-board") ? "match-next" : "actions");
+  return byId(mobileLayout.matches ? "study-dock" : "actions");
 }
 
-mobileLayout.addEventListener("change", () => {
+function placeStudyControls() {
+  const stage = byId("date-flash-stage");
+  const flashActions = byId("date-flash-actions");
+  const container = mobileLayout.matches ? byId("study-dock") : stage;
+  if (flashActions.parentElement !== container) container.append(flashActions);
+  flashActions.hidden = stage.hidden;
+
+  const board = byId("board");
+  const hintPanel = byId("hint");
+  if (mobileLayout.matches) board.after(hintPanel);
+  else board.before(hintPanel);
+
   const next = byId("study").querySelector(".next-action");
-  if (next) nextActions().append(next);
-});
+  if (next && next.parentElement !== nextActions()) nextActions().append(next);
+}
+
+mobileLayout.addEventListener("change", placeStudyControls);
 
 function focusAfterChoice(control) {
   control?.focus({ preventScroll: mobileLayout.matches });
@@ -150,9 +164,10 @@ function nextRound() {
   byId("board").replaceChildren();
   byId("board").className = "";
   byId("actions").replaceChildren();
-  byId("match-next").replaceChildren();
+  byId("study-dock").querySelector(".next-action")?.remove();
   byId("question").hidden = type === "flash";
   byId("date-flash-stage").hidden = type !== "flash";
+  placeStudyControls();
   byId("hint").open = false;
   byId("hint").hidden = false;
   byId("note").textContent = "";
@@ -259,9 +274,10 @@ function quiz(card) {
   const board = byId("board");
   board.className = "options";
   const choices = [card];
+  const choiceCount = narrowLayout.matches && direction === "date" ? 2 : 4;
   for (const candidate of shuffled(pool)) {
     if (choices.every(item => !overlaps(candidate, item))) choices.push(candidate);
-    if (choices.length === 4) break;
+    if (choices.length === choiceCount) break;
   }
   for (const candidate of shuffled(choices)) {
     button(board, solution(candidate), "option", () => {
@@ -280,7 +296,8 @@ function quiz(card) {
 
 function pairs(first) {
   const cards = [first];
-  for (let i = 0; i < queue.length && cards.length < 3;) {
+  const pairsPerRound = narrowLayout.matches ? 1 : mobileLayout.matches ? 2 : 3;
+  for (let i = 0; i < queue.length && cards.length < pairsPerRound;) {
     if (cards.some(card => overlaps(card, queue[i]))) i++;
     else cards.push(queue.splice(i, 1)[0]);
   }
@@ -293,14 +310,14 @@ function pairs(first) {
   board.className = "match-board";
   let selected = [null, null];
   let solved = 0;
-  const right = [...cards];
+  const columns = [[...cards], [...cards]];
   // Keep the final one-card round meaningful.
-  if (right.length === 1) {
+  if (cards.length === 1) {
     const extra = shuffled(pool).find(other => !overlaps(other, first));
-    if (extra) right.push(extra);
+    if (extra) columns[mobileLayout.matches && direction === "date" ? 0 : 1].push(extra);
   }
-  board.style.setProperty("--match-rows", right.length + 1);
-  for (const [side, items] of [cards, right].entries()) {
+  board.style.setProperty("--match-rows", Math.max(...columns.map(items => items.length)) + 1);
+  for (const [side, items] of columns.entries()) {
     const column = document.createElement("div");
     column.className = "match-column";
     board.append(column);
@@ -317,7 +334,7 @@ function pairs(first) {
         if (!selected[0] || !selected[1]) return;
         const [a, b] = selected;
         const correct = a.card === b.card;
-        if (!correct) missed.add(a.card);
+        if (!correct) missed.add(cards.includes(a.card) ? a.card : first);
         for (const item of selected) {
           mark(item.el, false);
           if (correct) {
