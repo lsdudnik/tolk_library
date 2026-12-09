@@ -39,14 +39,12 @@
     const top = document.createElement("span");
     top.className = "book-top";
     top.append(document.createTextNode(format.name));
-    if (material.coverNote) {
-      top.append(document.createElement("br"), document.createTextNode(material.coverNote));
-    }
-    if (material.language) {
-      const language = document.createElement("span");
-      language.className = "book-lang";
-      language.textContent = material.language;
-      top.append(language);
+    const coverNote = material.coverNote || material.language;
+    if (coverNote) {
+      const note = document.createElement("span");
+      note.className = "book-lang";
+      note.textContent = coverNote;
+      top.append(note);
     }
 
     const title = document.createElement("span");
