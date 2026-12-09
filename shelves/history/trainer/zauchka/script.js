@@ -1,6 +1,7 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
+const mobileLayout = matchMedia("(max-width: 600px)");
 const titles = { flash: "Карточки", quiz: "Выбрать вариант", match: "Найти пары" };
 let periods = [];
 let pool = [];
@@ -116,12 +117,21 @@ function solution(card) {
   return direction === "event" ? card.date : card.event;
 }
 function nextButton(count) {
-  return button(byId("actions"), completed + count === total ? "К результатам" : "Дальше →",
+  return button(nextActions(), completed + count === total ? "К результатам" : "Дальше →",
     "button button-primary next-action", () => { completed += count; nextRound(); });
 }
 
+function nextActions() {
+  return byId(mobileLayout.matches && byId("board").classList.contains("match-board") ? "match-next" : "actions");
+}
+
+mobileLayout.addEventListener("change", () => {
+  const next = byId("study").querySelector(".next-action");
+  if (next) nextActions().append(next);
+});
+
 function focusAfterChoice(control) {
-  control?.focus({ preventScroll: matchMedia("(max-width: 600px)").matches });
+  control?.focus({ preventScroll: mobileLayout.matches });
 }
 
 function nextRound() {
@@ -140,6 +150,7 @@ function nextRound() {
   byId("board").replaceChildren();
   byId("board").className = "";
   byId("actions").replaceChildren();
+  byId("match-next").replaceChildren();
   byId("question").hidden = type === "flash";
   byId("date-flash-stage").hidden = type !== "flash";
   byId("hint").open = false;

@@ -51,6 +51,7 @@
 #date-flash-actions { justify-content: center; min-height: 46px; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .actions .next-action { margin-inline-start: auto; }
+#match-next:empty { display: none; }
 details { margin: 1rem 0; }
 summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-content; }
 #note, #context, #feedback { font-size: var(--fs-hint); }
@@ -88,6 +89,12 @@ button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px
   #date-flash-actions .button { gap: 3px; padding-inline: 4px; }
   #study .exercise:has(#date-flash-stage:not([hidden])) #hint { margin: 4px 0; }
   #study :is(#actions, #feedback, #note):empty { display: none; }
+  #study:has(.match-board) #match-next {
+    display: flex;
+    flex: none;
+    block-size: 52px;
+    margin-top: 8px;
+  }
   #study :is(.button, .option, .match-card) {
     animation: none;
     transition: none;
