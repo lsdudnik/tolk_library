@@ -857,6 +857,31 @@
     }
   });
 
+  if (document.fullscreenEnabled && window.top === window.self) {
+    const buttons = document.querySelectorAll(".fullscreen-button");
+    for (const button of buttons) {
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else {
+            await ($("#site-page-content") || document.body).requestFullscreen();
+          }
+        } catch (error) {
+          console.warn("Fullscreen is unavailable", error);
+        }
+      });
+    }
+    document.addEventListener("fullscreenchange", () => {
+      const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран";
+      for (const button of buttons) {
+        button.title = label;
+        button.setAttribute("aria-label", label);
+      }
+    });
+  }
+
   initLanguages();
   renderSaved();
   updateInputCount();

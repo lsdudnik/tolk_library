@@ -55,7 +55,7 @@ main {
 }
 
 .intro {
-  padding: 0 0 12px;
+  padding: 10px 0 32px;
   animation: screenIn .45s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -181,14 +181,20 @@ h1 span {
   letter-spacing: -.045em;
 }
 
-.panel-mark {
-  display: grid;
-  place-items: center;
+#site-page-content:fullscreen,
+body:fullscreen {
+  background-color: var(--paper);
+  overflow: auto;
+}
+
+.fullscreen-button {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  background: rgba(232, 84, 22, .09);
-  color: var(--orange);
+  padding: 0;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--muted);
   font: 22px var(--mono);
   flex-shrink: 0;
 }
