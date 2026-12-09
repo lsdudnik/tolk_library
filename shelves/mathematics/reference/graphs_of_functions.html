@@ -46,7 +46,7 @@
       --ok: #1E8E5A;
       --body: 'Zen Maru Gothic', sans-serif;
       --mono: 'Anonymous Pro', monospace;
-      --head: 'Unbounded', sans-serif
+      --head: 'Unbounded', sans-serif;
       --fs-title: 28px;
       --fs-body: 16px;
       --fs-hint: 14px;
@@ -247,6 +247,7 @@
       margin: 0 0 14px;
       font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--head);
       letter-spacing: -.04em;
+      overflow-wrap: anywhere;
       color: var(--ink)
     }
 
@@ -281,7 +282,7 @@
     }
 
     .btn {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -365,7 +366,7 @@
     }
 
     .chip {
-      font: 700 var(--fs-code) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       padding: 7px 13px;
       border-radius: 8px;
       border: 2px solid var(--sub);
@@ -392,7 +393,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -408,7 +409,7 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-      font-size: 16px
+      font: 700 var(--fs-code)/1.45 var(--mono)
     }
 
     .q {
@@ -416,7 +417,7 @@
       border-radius: 6px;
       padding: 12px 14px;
       margin: 8px 0;
-      font-size: 1.02em;
+      font-size: var(--fs-body);
       color: var(--ink2)
     }
 
@@ -451,22 +452,22 @@
     }
 
     .formula-hd {
-      font: 700 20px var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--or);
       margin-bottom: 8px
     }
 
     .kv {
       margin: 6px 0;
-      font-size: 15px
+      font-size: var(--fs-body)
     }
 
     .kv b {
-      font-family: var(--mono)
+      font: 700 var(--fs-code)/1.45 var(--mono)
     }
 
     .readout {
-      font: 700 var(--fs-hint) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--sub);
       margin-top: 6px
     }
@@ -478,7 +479,13 @@
     table {
       border-collapse: collapse;
       width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
       background: var(--sheet)
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono)
     }
 
     th,
