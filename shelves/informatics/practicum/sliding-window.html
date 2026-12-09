@@ -38,6 +38,7 @@
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body);overflow-x:hidden}
 .tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
 .tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
 #nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
 .nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);cursor:pointer}
 .nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
@@ -51,14 +52,14 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .main{min-width:0}.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
 .card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);display:flex;flex-direction:column;animation:up .45s both}
-.card>.body{flex:1}.top{display:flex;justify-content:space-between;gap:12px}
+.card>.body{flex:1}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}h2 em{font-style:normal;color:var(--or);margin-right:.35em}
 h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .lead{font-size:var(--fs-body);font-weight:500;line-height:1.65;max-width:900px;margin:0 0 14px}p{margin:0 0 12px}
-.btn{font:700 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn{font:700 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}.fs{flex:0 0 auto}
 .btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn.p{background:var(--or);color:#fff}.btn:disabled{opacity:.35;pointer-events:none}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
-.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-bottom:0;border-radius:6px;padding:10px 14px;margin:14px 0}
 code{font:700 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 .tape{padding:8px 8px 52px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape);margin:10px 0}
 .cells{display:flex;flex-wrap:wrap;gap:8px;padding-top:26px}
@@ -162,7 +163,7 @@ const STEPS=[
  {t:'Шаг 4. Запоминаем рекорд',c:'        max_length = max(max_length, right - left + 1)\n    return max_length',q:'Почему длина окна равна right - left + 1?',o:['Обе границы входят в окно, поэтому добавляем 1','Так принято в Python','Из-за нумерации с нуля у строки'],e:'Окно — это text[left…right] включительно. При left = 2 и right = 4 в нём три символа: 2, 3, 4.'}];
 
 const S=[
-{t:'Что за метод',h:'<p class="lead">🪟 В задаче 24 нужно найти <b>самую длинную подстроку</b> с заданным свойством. Перебирать все подстроки слишком долго: в файле до миллиона символов. Скользящее окно решает задачу за один проход.</p><div class="trio"><div class="part p"><span>⬅️</span><h3>left</h3><p>левая граница окна</p></div><div class="part h"><span>➡️</span><h3>right</h3><p>правая граница окна</p></div><div class="part t"><span>🪟</span><h3>окно</h3><p>всё, что между ними</p></div></div><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,code:0,speed:700})}},
+{t:'Что за метод',h:'<p class="lead">🪟 В задаче 24 нужно найти <b>самую длинную подстроку</b> с заданным свойством. Перебирать все подстроки слишком долго: в файле до миллиона символов. Скользящее окно решает задачу за один проход.</p><div class="trio"><div class="part p"><h3><span aria-hidden="true">⬅️</span> left</h3><p>левая граница окна</p></div><div class="part h"><h3><span aria-hidden="true">➡️</span> right</h3><p>правая граница окна</p></div><div class="part t"><h3><span aria-hidden="true">🪟</span> окно</h3><p>всё, что между ними</p></div></div><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,code:0,speed:700})}},
 {t:'Правило окна',h:'<p class="lead">Окно всё время проверяют на условие. От результата зависит, какой указатель двигать.</p><div class="trio"><div class="part t"><h3>Условие выполнено</h3><p>Окно можно <b>расширить</b>: <code>right</code> шагает вправо. Если окно рекордное, запоминаем длину.</p></div><div class="part p"><h3>Условие нарушено</h3><p>Окно нужно <b>сжать</b>: <code>left</code> шагает вправо, пока условие не вернётся.</p></div><div class="part h"><h3>Конец строки</h3><p><code>right</code> дошёл до конца: ответ — рекорд длины.</p></div></div><div class="tip">Оба указателя ходят только вперёд и никогда не возвращаются. Поэтому метод быстрый.</div><div class="tip">Важное условие: метод работает, если убрать символ из корректного окна можно без вреда, оно останется корректным. Для «не более k» это так. Для «ровно k» это не так, там нужен другой приём.</div>',i(){}},
 {t:'Окно на ленте',h:'<p class="lead">Условие: в окне должно быть не больше k «плохих» букв (они красные). Нажимайте «Шаг» и следите за указателями. Меняйте k и пример.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',code:0})}},
 {t:'Шаг за вас',h:'<p class="lead">Теперь вы управляете окном. Выберите нужное действие: расширить или сжать. Тренажёр подскажет, если ошибётесь.</p><div id="m"></div>',i(d){Me($('#m',d))}},
@@ -177,8 +178,8 @@ const S=[
 {t:'Собираем код',h:'<p class="lead">Собираем функцию по частям. Новая часть подсвечена. Ответьте на вопрос, и появится следующая, а всё собранное останется на экране.</p><pre class="codeb" id="cc"></pre><div id="m"></div>',
  i(d){let n=0;const cc=$('#cc',d),box=$('#m',d);
   const show=(upTo,hl)=>{cc.innerHTML=STEPS.slice(0,upTo+1).map((s,j)=>s.c.split('\n').map(l=>`<span class="${hl&&j==upTo?'cur':''}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('')).join('')};
-  const add=()=>{const s=STEPS[n],c=E('div','tip');c.innerHTML=`<b>${s.t}</b><p>${s.q}</p><div class="o"></div><div class="msg"></div>`;show(n,1);
-   s.o.forEach((t,j)=>{const b=E('button','btn opt',t);b.onclick=()=>{if(j){b.classList.add('wrong');$('.msg',c).innerHTML='<span class="bad">Пока нет. Подумайте ещё.</span>';return}b.classList.add('right');$('.o',c).querySelectorAll('button').forEach(x=>x.disabled=true);$('.msg',c).innerHTML=`<span class="ok">Верно. ${s.e}</span>`;n++;if(n<STEPS.length)add();else{show(STEPS.length-1,0);box.appendChild(E('div','tip','<b>Готово: функция собрана целиком.</b> Посмотрите, как она работает, на следующей сцене.'))}};$('.o',c).appendChild(b)});box.appendChild(c)};
+  const add=()=>{const s=STEPS[n],c=E('details','tip');c.open=true;c.innerHTML=`<summary>${s.t}</summary><p>${s.q}</p><div class="o"></div><div class="msg"></div>`;show(n,1);
+   s.o.forEach((t,j)=>{const b=E('button','btn opt',t);b.onclick=()=>{if(j){b.classList.add('wrong');$('.msg',c).innerHTML='<span class="bad">Пока нет. Подумайте ещё.</span>';return}b.classList.add('right');$('.o',c).querySelectorAll('button').forEach(x=>x.disabled=true);$('.msg',c).innerHTML=`<span class="ok">Верно. ${s.e}</span>`;[...box.querySelectorAll('details')].forEach(d=>{if(d!==c)d.open=false});n++;if(n<STEPS.length)add();else{show(STEPS.length-1,0);box.appendChild(E('div','tip','<b>Готово: функция собрана целиком.</b> Посмотрите, как она работает, на следующей сцене.'))}};$('.o',c).appendChild(b)});box.appendChild(c)};
   add()}},
 {t:'Код в действии',h:'<p class="lead">Запускайте код по шагам: подсвечена выполняемая строка, а выше видно окно. Значения переменных совпадают с картинкой.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',speed:700})}},
 {t:'Тренировка',h:'<p class="lead">Найдите длину самого длинного окна, в котором «плохой» буквы не больше k. Впишите ответ и нажмите «Проверить». Затем посмотрите решение по шагам.</p><div id="m"></div>',
@@ -192,8 +193,8 @@ $('#nav-toggle').onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm')
 S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
 function go(k){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
  [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
- const s=S[k],n=card.cloneNode(false);n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2></div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
- card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);s.i(n)}
+ const s=S[k],n=card.cloneNode(false);n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em><wbr>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();s.i(n)}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
 let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
 </script>
