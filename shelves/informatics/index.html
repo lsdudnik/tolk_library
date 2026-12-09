@@ -32,21 +32,19 @@
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css">
+  <link rel="stylesheet" href="/assets/css/page-header.css">
+  <script src="/assets/js/page-header.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="../../index.html" aria-label="ТОЛКовая методичка — на главную">
-      <img class="brand-mark" src="/assets/images/favicon.svg" width="43" height="43" alt="" aria-hidden="true">
-      <span class="brand-name">ТОЛКовая<br>методичка</span>
-    </a>
-    <a class="site-back" href="../../index.html"><span aria-hidden="true">←</span> На главную</a>
-  </header>
   <main id="top">
     <section class="catalog-intro" aria-labelledby="page-title" data-catalog-intro="informatics">
       <p class="eyebrow" data-catalog-count></p>
-      <h1 id="page-title" data-section-title></h1>
+      <div class="catalog-title-row">
+        <h1 id="page-title" data-section-title></h1>
+        <a class="catalog-library-link" href="/#shelves" data-catalog-back><span aria-hidden="true">←</span> В библиотеку</a>
+      </div>
       <p data-catalog-description></p>
     </section>
     <div class="library" aria-label="Каталог материалов" data-catalog-section="informatics"></div>

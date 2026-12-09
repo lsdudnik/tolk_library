@@ -31,26 +31,13 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/styles.css?v=home-cover">
+  <link rel="stylesheet" href="/assets/css/page-header.css">
+  <script src="/assets/js/page-header.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <script src="/assets/js/cookie-consent.js" defer></script>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
-  <div class="home-header">
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="ТОЛКовая методичка — на главную">
-      <img class="brand-mark" src="/assets/images/favicon.svg" width="43" height="43" alt="" aria-hidden="true">
-      <span class="brand-name">ТОЛКовая<br>методичка</span>
-    </a>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a href="#shelves">Полки</a>
-      <a href="/about.html">О проекте</a>
-      <a href="#formats">Форматы</a>
-      <a href="#author">Об авторе</a>
-    </nav>
-  </header>
-  </div>
-
   <main id="top">
     <section class="intro home-cover" aria-labelledby="page-title">
       <div class="home-cover-copy">
@@ -62,7 +49,7 @@
       <img class="home-cover-image" src="/assets/images/home-robot.webp" width="1200" height="800" alt="">
     </section>
 
-    <section class="home-contents" aria-label="О библиотеке и форматах">
+    <section class="home-contents" id="formats" aria-label="О библиотеке и форматах">
       <div class="intro-blocks">
         <section class="intro-block">
           <h2 class="intro-static-title">Что это такое?</h2>
@@ -93,7 +80,7 @@
           </div>
         </section>
       </div>
-      <div class="formats" id="formats">
+      <div class="formats">
         <h2 class="formats-title">Форматы</h2>
         <ul class="formats-grid">
           <li class="format-item format-item--review">

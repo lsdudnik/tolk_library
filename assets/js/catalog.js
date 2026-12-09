@@ -60,30 +60,21 @@
     bottom.append(arrow);
     cover.append(top, title, bottom);
 
-    const detail = document.createElement("div");
-    detail.className = "book-detail";
+    const detail = document.createElement("a");
+    detail.className = "book-detail book-open";
     detail.id = `material-detail-${material.id}`;
+    detail.href = materialLink(material);
     detail.setAttribute("aria-hidden", "true");
+    detail.setAttribute("aria-label", `Открыть материал: ${material.title}`);
     detail.inert = true;
     const description = document.createElement("p");
+    description.id = `material-description-${material.id}`;
     description.textContent = material.description;
-    const actions = document.createElement("div");
-    actions.className = "book-detail-actions";
-    const open = document.createElement("a");
-    open.className = "book-open";
-    open.href = materialLink(material);
-    open.append(document.createTextNode("Открыть материал "));
-    const openArrow = document.createElement("span");
-    openArrow.setAttribute("aria-hidden", "true");
-    openArrow.textContent = "↗";
-    open.append(openArrow);
-    const close = document.createElement("button");
-    close.className = "book-close";
-    close.type = "button";
-    close.setAttribute("aria-label", "Закрыть описание книги");
-    close.textContent = "×";
-    actions.append(open, close);
-    detail.append(description, actions);
+    detail.setAttribute("aria-describedby", description.id);
+    const label = document.createElement("span");
+    label.className = "book-open-label";
+    label.textContent = "Открыть материал";
+    detail.append(description, label);
     item.append(cover, detail);
     return item;
   }
@@ -219,9 +210,8 @@
     });
   }
 
-  function renderSectionCatalog(catalog, sectionId) {
-    const host = document.querySelector(`[data-catalog-section="${sectionId}"]`);
-    if (!host) return;
+  function renderSectionCatalog(catalog, host) {
+    const sectionId = host.dataset.catalogSection;
     const section = catalog.sections.find((entry) => entry.id === sectionId);
     if (!section) return;
 
@@ -234,6 +224,10 @@
       heading.querySelector("[data-catalog-count]").textContent = `Полка ${String(section.order).padStart(2, "0")} · ${materials.length} ${getMaterialForm(materials.length)}`;
       heading.querySelector("[data-section-title]").textContent = section.name;
       heading.querySelector("[data-catalog-description]").textContent = section.catalogDescription || "";
+      const backLink = heading.querySelector("[data-catalog-back]");
+      if (backLink && section.homeAnchor) {
+        backLink.href = new URL(`#${section.homeAnchor}`, siteRoot).href;
+      }
     }
 
     host.replaceChildren();
@@ -268,7 +262,7 @@
     .then((catalog) => {
       window.TOLK_CATALOG_DATA = catalog;
       renderHome(catalog);
-      renderSectionCatalog(catalog, "informatics");
+      document.querySelectorAll("[data-catalog-section]").forEach((host) => renderSectionCatalog(catalog, host));
       renderFormatLegend(catalog);
       if (window.location.hash) {
         requestAnimationFrame(() => {

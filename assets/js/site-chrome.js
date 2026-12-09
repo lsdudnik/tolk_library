@@ -179,7 +179,7 @@
   body.style.padding = '0';
   body.style.margin = '0';
   body.style.maxWidth = 'none';
-  body.prepend(header);
+  if (!document.querySelector('script[data-site-chrome-page]')) body.prepend(header);
   body.append(page, footer, copyHint, channelDialog);
 
   footer.querySelector('[data-social-dialog]')?.addEventListener('click', (event) => {

@@ -1,12 +1,7 @@
 (() => {
   const initializeInteractions = () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const homeHeader = document.querySelector(".home-header");
-  if (homeHeader) {
-    const updateHeaderBackground = () => homeHeader.classList.toggle("is-scrolled", window.scrollY > 0);
-    window.addEventListener("scroll", updateHeaderBackground, { passive: true });
-    updateHeaderBackground();
-  }
+  const homeHeader = document.querySelector(".home-cover") && document.querySelector(".page-header");
   if (homeHeader && "onscrollend" in document) {
     const scenes = document.querySelectorAll(".home-cover, .home-contents, #shelves, #author");
     let previousTop = window.scrollY;
@@ -91,7 +86,6 @@
   items.forEach((item) => {
     const toggle = item.querySelector(".book-cover");
     const detail = item.querySelector(".book-detail");
-    const close = item.querySelector(".book-close");
 
     toggle.addEventListener("click", () => {
       if (item.classList.contains("is-open")) {
@@ -108,7 +102,7 @@
       item.classList.remove("is-peeked");
       item.classList.add("is-open");
       sync(item);
-      requestAnimationFrame(() => item.querySelector(".book-open").focus());
+      requestAnimationFrame(() => detail.focus());
     });
 
     item.addEventListener("pointerenter", (event) => {
@@ -138,7 +132,6 @@
       }
     });
 
-    close.addEventListener("click", () => closeItem(item, true));
     sync(item);
   });
 
@@ -157,7 +150,8 @@
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
     const activeItem = items.find((item) =>
-      item.classList.contains("is-open") && item.contains(document.activeElement)
+      item.contains(document.activeElement)
+      && item.querySelector('.book-cover[aria-expanded="true"]')
     ) || items.find((item) => item.classList.contains("is-open"));
     if (activeItem) {
       event.preventDefault();
