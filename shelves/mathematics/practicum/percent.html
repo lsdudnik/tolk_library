@@ -268,7 +268,7 @@
     }
 
     .btn {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -335,7 +335,7 @@
     }
 
     .chip {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 8px 14px;
       border-radius: 8px;
       border: 3px solid var(--tape);
@@ -360,7 +360,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 var(--fs-hint) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -372,12 +372,12 @@
 
     .ctrl b {
       color: var(--ink);
-      font-size: var(--fs-body)
+      font: 700 var(--fs-code)/1.45 var(--mono)
     }
 
     .ctrl input[type=number],
     .ctrl select {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 6px 10px;
       border: 2px solid var(--bd);
       border-radius: 6px;
@@ -414,9 +414,26 @@
 
     /* сетка 10x10 и шкалы */
     .lab {
-      font: 700 var(--fs-hint) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--mut);
       margin: 10px 0 4px
+    }
+
+    .grid-example {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px
+    }
+
+    .grid-example .grid100 {
+      flex: 1 1 min(100%, 280px);
+      min-width: 0
+    }
+
+    .grid-example .big {
+      flex: 1 1 280px;
+      min-width: 0
     }
 
     .grid100 {
@@ -484,7 +501,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      font: 700 var(--fs-code) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--ink)
     }
 
@@ -519,6 +536,10 @@
       font-weight: 700
     }
 
+    .big .fr {
+      font-size: inherit
+    }
+
     .big .fr i {
       padding: 0 10px
     }
@@ -532,12 +553,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      font: 700 var(--fs-body)/1.55 var(--body)
     }
 
     .ans-box input {
       width: 110px;
-      font: 700 var(--fs-title) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--mono);
       text-align: center;
       padding: 6px 8px;
       border: 2px solid var(--bd);
@@ -549,8 +571,12 @@
     .task {
       font-size: var(--fs-body);
       font-weight: 700;
-      margin: 8px 0;
+      margin: 30px 0 8px;
       max-width: 900px
+    }
+
+    #ans {
+      margin-bottom: 30px
     }
 
     .score {
@@ -575,7 +601,7 @@
 
     .tile b {
       display: block;
-      font-size: clamp(22px, 3vw, var(--fs-hero));
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--or)
     }
 
@@ -603,7 +629,7 @@
     }
 
     .pcard .v {
-      font: 700 var(--fs-title) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--or)
     }
 
@@ -623,7 +649,9 @@
 
     table {
       border-collapse: collapse;
-      width: 100%
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45
     }
 
     th,
@@ -732,8 +760,10 @@
   <button class="btn" id="full">100%</button>
 </div>
 <div class="lab">Сетка из 100 клеток (нажмите на любую клетку или двигайте ползунок)</div>
-<div class="grid100" id="g"></div>
-<div class="big" id="eq"></div>
+<div class="grid-example">
+  <div class="grid100" id="g"></div>
+  <div class="big" id="eq"></div>
+</div>
 <div class="q" id="exp"></div>
 <div class="tip">💡 Слово «процент» происходит от латинского <i>pro centum</i> — «с сотни». 1% — это одна клетка из ста, то есть ${fr(1, 100)} или <b>0,01</b>.</div>`,
         i(n) {
