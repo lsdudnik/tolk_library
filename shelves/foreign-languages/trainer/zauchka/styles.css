@@ -183,22 +183,23 @@ h1 span {
   letter-spacing: -.045em;
 }
 
-#site-page-content:fullscreen,
-body:fullscreen {
+#lang-screen:fullscreen {
   background-color: var(--paper);
   overflow: auto;
 }
 
-.fullscreen-button {
-  width: 42px;
-  height: 42px;
+.hide-title {
+  margin-inline-start: auto;
   padding: 0;
-  border: 1px solid var(--muted);
-  border-radius: 6px;
-  background: var(--paper);
+  border: 0;
+  background: transparent;
   color: var(--muted);
-  font: 22px var(--mono);
-  flex-shrink: 0;
+  font-size: var(--fs-hint);
+  text-decoration: underline;
+}
+
+.workspace:has(#lang-screen[hidden]) .hide-title {
+  display: none;
 }
 
 .section-copy {
@@ -210,15 +211,11 @@ body:fullscreen {
 
 /* Шаг 00: Выбор языка */
 #lang-screen .panel-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  row-gap: 10px;
+  display: block;
 }
 
 #lang-screen .section-copy {
-  grid-column: 1 / -1;
   max-width: none;
-  margin: 0;
 }
 
 .lang-grid {
