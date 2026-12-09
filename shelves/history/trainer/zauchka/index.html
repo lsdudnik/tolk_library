@@ -80,19 +80,22 @@
         <div class="progress-row"><span id="progress"></span></div>
         <div class="progress-track"><span id="bar"></span></div>
         <div class="exercise">
-          <h3 id="question" tabindex="-1"></h3><p id="note"></p>
-          <details id="hint"><summary>Подсказка</summary><p id="hint-text"></p></details>
+          <h3 id="question" tabindex="-1"></h3>
           <div class="flash-stage" id="date-flash-stage" hidden>
             <div class="flash-card" id="date-flash-card">
               <div class="flash-face flash-front" id="date-flash-front">
                 <p id="date-flash-question"></p>
-                <button type="button" class="flash-flip" id="date-flash-flip" aria-label="Показать ответ" aria-describedby="date-flash-question"></button>
+                <button type="button" class="flash-flip" id="date-flash-flip" aria-label="Показать ответ" aria-describedby="date-flash-question" aria-keyshortcuts="Space"></button>
               </div>
               <div class="flash-face flash-back" id="date-flash-back" inert>
-                <p id="answer" tabindex="-1"></p>
+                <p id="answer"></p>
+                <button type="button" class="flash-flip" id="date-flash-return" aria-label="Показать вопрос" aria-describedby="answer" aria-keyshortcuts="Space"></button>
               </div>
             </div>
+            <div class="actions" id="date-flash-actions"></div>
           </div>
+          <p id="note"></p>
+          <details id="hint"><summary>Подсказка</summary><p id="hint-text"></p></details>
           <div id="board"></div><p id="feedback" role="status"></p><div class="actions" id="actions"></div>
         </div>
       </section>

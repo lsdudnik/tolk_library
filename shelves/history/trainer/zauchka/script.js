@@ -162,9 +162,15 @@ function flash(card) {
   const front = byId("date-flash-front");
   const back = byId("date-flash-back");
   const answer = byId("answer");
+  const actions = byId("date-flash-actions");
+  const showAnswer = byId("date-flash-flip");
+  const showQuestion = byId("date-flash-return");
+  flipCard.classList.add("resetting");
   flipCard.classList.remove("is-flipped");
   front.inert = false;
   back.inert = true;
+  void flipCard.offsetWidth;
+  flipCard.classList.remove("resetting");
   byId("date-flash-question").textContent = card[direction];
   answer.textContent = solution(card);
   if (direction === "event") {
@@ -177,24 +183,60 @@ function flash(card) {
     }));
   }
 
-  function reveal() {
-    flipCard.classList.add("is-flipped");
-    front.inert = true;
-    back.inert = false;
-    byId("actions").replaceChildren();
-    for (const [label, correct] of [["Ещё повторить", false], ["Знаю", true]]) {
-      button(byId("actions"), label, "button " + (correct ? "button-primary" : "button-quiet"), () => {
-        if (!correct) missed.add(card);
-        completed++;
-        nextRound();
-      });
+  function showFace(revealed, focus = true) {
+    flipCard.classList.toggle("is-flipped", revealed);
+    front.inert = revealed;
+    back.inert = !revealed;
+    actions.replaceChildren();
+    if (revealed) {
+      for (const [label, known, key] of [["Ещё повторить", false, "1"], ["Знаю", true, "2"]]) {
+        const rating = button(actions, label, "button " + (known ? "button-primary" : "button-quiet"), () => {
+          if (!known) missed.add(card);
+          completed++;
+          nextRound();
+        });
+        addShortcut(rating, key);
+      }
+    } else {
+      const reveal = button(actions, "Показать ответ", "button button-primary", () => showFace(true));
+      addShortcut(reveal, "Space");
     }
-    answer.focus({ preventScroll: true });
+    if (focus) (revealed ? showQuestion : showAnswer).focus({ preventScroll: true });
   }
 
-  byId("date-flash-flip").onclick = reveal;
-  button(byId("actions"), "Показать ответ", "button button-primary", reveal);
+  showAnswer.onclick = () => showFace(true);
+  showQuestion.onclick = () => showFace(false);
+  showFace(false, false);
 }
+
+function addShortcut(control, key) {
+  control.setAttribute("aria-keyshortcuts", key);
+  const hint = document.createElement("kbd");
+  hint.textContent = key;
+  hint.setAttribute("aria-hidden", "true");
+  control.append(" ", hint);
+}
+
+document.addEventListener("keydown", event => {
+  if (byId("study").hidden || byId("date-flash-stage").hidden || event.repeat
+    || event.ctrlKey || event.metaKey || event.altKey
+    || event.target.closest("input, textarea, select, [contenteditable]")) return;
+
+  const revealed = byId("date-flash-card").classList.contains("is-flipped");
+  if (event.key === " " && !event.target.closest("button, summary")) {
+    event.preventDefault();
+    byId(revealed ? "date-flash-return" : "date-flash-flip").click();
+  } else if (revealed && ["1", "2"].includes(event.key)) {
+    event.preventDefault();
+    byId("date-flash-actions").querySelector(`[aria-keyshortcuts="${event.key}"]`).click();
+  } else if (["a", "ф"].includes(event.key.toLowerCase()) && "speechSynthesis" in window) {
+    event.preventDefault();
+    const utterance = new SpeechSynthesisUtterance(byId(revealed ? "answer" : "date-flash-question").textContent);
+    utterance.lang = "ru-RU";
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  }
+});
 
 function quiz(card) {
   const board = byId("board");

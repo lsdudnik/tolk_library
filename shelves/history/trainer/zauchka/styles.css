@@ -9,23 +9,33 @@
   margin: 0;
 }
 #study .exercise { max-width: 860px; }
-#question, #date-flash-question, #answer {
+#question {
   font: 700 var(--fs-body)/1.55 var(--body);
   text-align: left;
   overflow-wrap: anywhere;
+  margin: 1rem 0;
 }
-#question { margin: 1rem 0; }
 #date-flash-stage { max-width: none; }
-#date-flash-card { display: grid; cursor: default; }
-#date-flash-card:not(.is-flipped) { transition: none; }
+#date-flash-card { display: grid; block-size: clamp(230px, 32vh, 320px); cursor: default; }
+#date-flash-card.resetting { transition: none; }
 #date-flash-card .flash-face {
   position: relative;
   grid-area: 1 / 1;
   align-items: stretch;
   min-width: 0;
+  min-height: 0;
+  justify-content: safe center;
+  overflow: auto;
 }
-#date-flash-question, #answer { margin: 0; }
+#date-flash-question, #answer {
+  margin: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#date-flash-question { font: 700 clamp(20px, 3vw, var(--fs-title))/1.35 var(--body); }
+#answer { font: 500 clamp(24px, 4vw, var(--fs-hero))/1.25 var(--heading); }
 #answer .year { color: #a14214; }
+#date-flash-actions { justify-content: center; min-height: 46px; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .actions .next-action { margin-inline-start: auto; }
 details { margin: 1rem 0; }
@@ -51,4 +61,6 @@ button:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px
   .settings { grid-template-columns: minmax(0, 1fr); }
   .period { grid-column: auto; }
   .study-top { flex-wrap: wrap; }
+  #date-flash-actions { gap: 4px; }
+  #date-flash-actions .button { padding-inline: 8px; }
 }
