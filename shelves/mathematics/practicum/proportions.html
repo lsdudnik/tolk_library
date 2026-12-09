@@ -267,7 +267,7 @@
     }
 
     .btn {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -359,7 +359,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -371,12 +371,12 @@
 
     .ctrl b {
       color: var(--ink);
-      font-size: 17px
+      font: 700 var(--fs-code)/1.45 var(--mono)
     }
 
     .ctrl input[type=number],
     .ctrl select {
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--body);
       padding: 6px 10px;
       border: 2px solid var(--bd);
       border-radius: 6px;
@@ -412,7 +412,7 @@
     }
 
     .lab {
-      font: 700 var(--fs-hint) var(--mono);
+      font: 700 var(--fs-hint)/1.45 var(--body);
       color: var(--mut);
       margin: 10px 0 4px
     }
@@ -447,7 +447,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--ink)
     }
 
@@ -457,7 +457,7 @@
       align-items: center;
       vertical-align: middle;
       margin: 0 5px;
-      font: 700 .95em/1.12 var(--mono)
+      font: 700 var(--fs-code)/1.12 var(--mono)
     }
 
     .fr i {
@@ -470,7 +470,7 @@
     }
 
     .big {
-      font-size: clamp(24px, 4vw, 42px);
+      font-size: clamp(24px, 4vw, var(--fs-hero));
       margin: 10px 0;
       color: var(--or);
       display: flex;
@@ -479,6 +479,10 @@
       gap: 6px;
       font-family: var(--mono);
       font-weight: 700
+    }
+
+    .big .fr {
+      font-size: inherit
     }
 
     .big .fr i {
@@ -508,12 +512,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap
+      flex-wrap: wrap;
+      font: 700 var(--fs-body)/1.55 var(--body)
     }
 
     .ans-box input {
       width: 110px;
-      font: 700 22px var(--mono);
+      font: 700 var(--fs-body)/1.55 var(--mono);
       text-align: center;
       padding: 6px 8px;
       border: 2px solid var(--bd);
@@ -523,7 +528,7 @@
     }
 
     .task {
-      font-size: clamp(18px, 2.2vw, 23px);
+      font-size: var(--fs-body);
       font-weight: 700;
       margin: 8px 0;
       max-width: 900px
@@ -551,7 +556,7 @@
 
     .tile b {
       display: block;
-      font-size: clamp(22px, 3vw, 34px);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       color: var(--or)
     }
 
@@ -571,7 +576,13 @@
 
     table {
       border-collapse: collapse;
-      width: 100%
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono)
     }
 
     th,
