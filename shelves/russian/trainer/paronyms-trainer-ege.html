@@ -76,7 +76,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font: var(--fs-body)/1.45 var(--t);
+      font: var(--fs-body)/1.55 var(--t);
       min-height: 100vh
     }
 
@@ -88,12 +88,12 @@
     }
 
     h1 {
-      font: 600 clamp(15px, 4.6vw, var(--fs-title))/1.25 var(--h);
+      font: 600 clamp(22px, 4.6vw, var(--fs-title))/1.16 var(--h);
       margin: 0 0 2px
     }
 
     h2 {
-      font: 600 var(--fs-body)/1.3 var(--h);
+      font: 600 clamp(20px, 4vw, var(--fs-title))/1.16 var(--h);
       margin: 0 0 8px
     }
 
@@ -203,7 +203,7 @@
 
     .lbl {
       margin: 6px 0 6px;
-      font: 600 var(--fs-hint) var(--h)
+      font: 700 var(--fs-hint)/1.45 var(--t)
     }
 
     .prim {
@@ -226,8 +226,7 @@
     .prog {
       display: flex;
       justify-content: space-between;
-      font-family: var(--m);
-      font-size: var(--fs-body);
+      font: var(--fs-code)/1.45 var(--m);
       color: var(--ink2)
     }
 
@@ -264,7 +263,8 @@
     }
 
     .mark {
-      font: 600 var(--fs-hint) var(--h);
+      font: inherit;
+      font-weight: 700;
       letter-spacing: .02em;
       text-decoration: underline;
       text-decoration-thickness: .1em;
@@ -282,7 +282,8 @@
     }
 
     .fix {
-      font: 600 var(--fs-hint) var(--h);
+      font: inherit;
+      font-weight: 700;
       background: var(--ok);
       border-radius: .2em;
       padding: .05em .25em
@@ -301,7 +302,7 @@
       align-items: center;
       justify-content: center;
       gap: .35em;
-      font: 500 var(--fs-body) var(--h);
+      font: 500 var(--fs-body) var(--h); /* custom: preserve the training words on the answer cards */
       min-height: 56px;
       background: var(--card);
       overflow-wrap: anywhere;
@@ -335,7 +336,7 @@
     .ans {
       flex: 1 1 200px;
       min-width: 0;
-      font: 500 var(--fs-title) var(--t);
+      font: 500 var(--fs-body)/1.55 var(--t);
       color: var(--ink);
       background: var(--card);
       border: var(--bw) solid var(--line);
@@ -376,7 +377,7 @@
     }
 
     .stat {
-      font: 600 var(--fs-body) var(--h)
+      font: 700 var(--fs-body)/1.55 var(--t)
     }
 
     .feedback {
@@ -392,15 +393,14 @@
     }
 
     .score {
-      font: 600 clamp(28px, 9vw, var(--fs-hero)) var(--h);
+      font: 600 clamp(28px, 9vw, var(--fs-hero))/1.16 var(--h);
       text-align: center;
       margin: 4px 0 0
     }
 
     .pct {
       text-align: center;
-      font-family: var(--m);
-      font-size: var(--fs-title);
+      font: var(--fs-code)/1.45 var(--m);
       color: var(--ink2);
       margin: 0
     }
@@ -423,8 +423,7 @@
 
     li.err b,
     li.pr b {
-      font-family: var(--h);
-      font-weight: 600;
+      font-weight: 700;
       font-size: var(--fs-body)
     }
 
@@ -445,7 +444,7 @@
 
     summary {
       cursor: pointer;
-      font: 600 var(--fs-hint) var(--h);
+      font: 700 var(--fs-hint)/1.45 var(--t);
       padding: 2px 0
     }
 
