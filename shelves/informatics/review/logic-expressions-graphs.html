@@ -33,7 +33,10 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
-.scene-bar{display:flex;justify-content:center;padding:10px 16px 4px}
+.scene-bar{position:relative;display:flex;justify-content:center;padding:10px 16px 4px}
+.fs{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:700 18px/1 var(--mono)}
+.fs:hover{border-color:var(--ink);color:var(--ink)}
+#site-page-content:fullscreen{background:var(--bg);overflow:auto}
 .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .dots i{width:clamp(16px,4vw,26px);height:6px;border-radius:3px;background:var(--line)}
 .dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
@@ -92,7 +95,7 @@ svg text{font:10px var(--mono);fill:var(--ink)}
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
 </head><body>
-<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" role="group" aria-label="Индикаторы сцен"></div></div>
+<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" role="group" aria-label="Индикаторы сцен"></div><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
 <script>
@@ -196,5 +199,9 @@ function go(i){cur=i;const s=S[i],no=S.slice(0,i+1).filter(s=>!s.intro).length;
 function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
  $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
  $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
-$('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);go(0);
+$('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
+const fsBtn=$('#fs');
+if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
+else fsBtn.hidden=true;
+go(0);
 </script></body></html>
