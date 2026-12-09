@@ -134,7 +134,7 @@ i(n){let N=4,sel=new Set([0]);
 <div id="c"></div><div class="ctrl"><label>Разрезать каждую часть на: <input type="range" id="k" min="1" max="6" value="2"> <b id="kv"></b> <span>кусочков</span></label></div>
 <div class="lab">Было</div><div id="b1"></div><div class="lab">Стало</div><div id="b2"></div><div class="big" id="f"></div><div class="q" id="t"></div>
 <div class="tip">💡 Закрашенная площадь не меняется, а числитель и знаменатель умножаются на одно и то же число.</div>`,
-i(n){const L=[[1,2],[2,3],[3,4],[2,5]];let cur=0,k=2;$('#c',n).innerHTML=chips(L.map(x=>x[0]+'/'+x[1]),0,'ch');
+ i(n){const L=[[1,2],[2,3],[3,4],[2,5]];let cur=0,k=2;$('#c',n).innerHTML=chips(L.map(([a,b])=>fr(a,b)),0,'ch');
  const r=()=>{const[a,b]=L[cur];$('#kv',n).textContent=k;$('#b1',n).innerHTML=bar(b,j=>j<a?'on':'');$('#b2',n).innerHTML=bar(b*k,j=>j<a*k?'on':'');
   $('#f',n).innerHTML=`${fr(a,b)}<span class="op">=</span>${fr(a+'·'+k,b+'·'+k)}<span class="op">=</span>${fr(a*k,b*k)}`;
   $('#t',n).innerHTML=k==1?'Пока ничего не разрезано — дробь та же.':`Каждую из <b>${b}</b> частей разрезали на <b>${k}</b> кусочка(ов). Всего кусочков: ${b*k}, закрашено: ${a*k}. Дробь изменила вид, но не величину.`};
@@ -145,7 +145,7 @@ i(n){const L=[[1,2],[2,3],[3,4],[2,5]];let cur=0,k=2;$('#c',n).innerHTML=chips(L
 <div class="msg" id="m"></div>
 <div class="tip">💡 Дробь готова, когда сократить её больше нельзя: у числителя и знаменателя нет общих делителей, кроме 1. Такая дробь называется <b>несократимой</b>.</div>`,
 i(n){const L=[[6,8],[12,18],[15,25],[8,12],[18,24],[20,30]];let cur=0,a,b,st;
- $('#c',n).innerHTML=chips(L.map(x=>x[0]+'/'+x[1]),0,'ch');
+  $('#c',n).innerHTML=chips(L.map(([a,b])=>fr(a,b)),0,'ch');
  $('#d',n).innerHTML=[2,3,5,7,11].map(d=>`<button class="btn" data-d="${d}">${d}</button>`).join('');
  const syncBtns=()=>{const done=gcd(a,b)==1;$$('[data-d]',n).forEach(x=>{x.disabled=done})};
  const r=(msg,cls)=>{$('#f',n).innerHTML=fr(a,b);$('#b',n).innerHTML=bar(b,j=>j<a?'on':'');const m=$('#m',n);m.className='msg '+(cls||'');
@@ -159,7 +159,7 @@ i(n){const L=[[6,8],[12,18],[15,25],[8,12],[18,24],[20,30]];let cur=0,a,b,st;
 <div id="c"></div><div class="big" id="f"></div><div id="b"></div><div class="q" id="t"></div>
 <button class="btn p" id="go">Дальше ▶</button><button class="btn" id="rs">↺ Сначала</button>`,
 i(n){const L=[[2,7,3,7],[1,2,1,3],[1,4,1,6],[3,4,1,2],[1,3,1,6]];let cur=0,st=0;
- $('#c',n).innerHTML=chips(L.map(x=>`${x[0]}/${x[1]}+${x[2]}/${x[3]}`),0,'ch');
+  $('#c',n).innerHTML=chips(L.map(([a,b,c,d])=>`${fr(a,b)} + ${fr(c,d)}`),0,'ch');
  const r=()=>{const[a,b,c,d]=L[cur],M=lcm(b,d),a2=a*M/b,c2=c*M/d,s=a2+c2,g=gcd(s,M);
   const f=$('#f',n),B=$('#b',n),t=$('#t',n),go=$('#go',n);go.disabled=false;
   if(st==0){f.innerHTML=`${fr(a,b)}<span class="op">+</span>${fr(c,d)}`;
