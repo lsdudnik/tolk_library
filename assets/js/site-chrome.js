@@ -92,6 +92,7 @@
   const isMathPage = subjectId === 'mathematics';
   const isRussianPage = subjectId === 'russian';
   const isBiologyPage = subjectId === 'biology';
+  const isPhysicsPage = subjectId === 'physics';
   const previousPage = document.referrer ? new URL(document.referrer) : null;
   const cameFromHome = previousPage?.origin === location.origin
     && [rootIndexPath, siteRoot.pathname].includes(previousPage.pathname);
@@ -109,7 +110,9 @@
             ? `${rootIndexPath}#russian`
             : isBiologyPage
               ? `${rootIndexPath}#biology`
-              : rootIndexPath;
+              : isPhysicsPage
+                ? `${rootIndexPath}#physics`
+                : rootIndexPath;
   const backLabel = isScoreScalesPage
     ? 'К шкалам'
     : isInformaticsPage
@@ -122,7 +125,9 @@
             ? 'К русскому языку'
             : isBiologyPage
               ? 'К биологии'
-              : 'На главную';
+              : isPhysicsPage
+                ? 'К физике'
+                : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">

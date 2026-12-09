@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Математический маятник: меняйте длину, массу и угол, стройте график зависимости периода от длины и находите ускорение свободного падения.">
+<title>Математический маятник — ТОЛКовая методичка</title>
+<meta name="claude:search" content="Интерактивный практикум по физике: математический маятник. Опыты с массой, углом и длиной, график периода, определение ускорения свободного падения, тренировка и шпаргалка с калькулятором.">
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/practicum/pendulum.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Математический маятник — ТОЛКовая методичка">
+<meta property="og:description" content="Опыты с маятником, график T(l) и определение g: объяснения, интерактивы, тренировка и шпаргалка.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/practicum/pendulum.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Математический маятник — ТОЛКовая методичка">
+<meta name="twitter:description" content="Опыты с маятником, график T(l) и определение g.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
+--body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);text-align:left;cursor:pointer;min-height:44px}
+.nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;min-height:44px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
+p{margin:0 0 12px}
+.fs{flex:0 0 auto}
+.btn{font:700 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:#FBE0D3}
+.pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+code,.fm{font:700 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
+.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:700 var(--fs-hint) var(--mono)}
+.row input{accent-color:var(--or);width:100%;min-height:44px}.row output{text-align:right}
+.chk{font-size:var(--fs-hint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.msg{margin:6px 0;font-weight:700;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{font:700 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
+table{border-collapse:collapse;width:100%;font:700 var(--fs-code) var(--mono)}
+th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{background:#E9E4F8;font:700 var(--fs-meta) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
+.gb{position:relative;margin:10px 0}.gb::after{content:'';position:absolute;top:0;bottom:0;left:calc(90px + (100% - 170px) * .8175);border-left:3px dashed var(--ok)}
+.gr{display:grid;grid-template-columns:80px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:4px 0;font:700 var(--fs-code) var(--mono)}
+.gr i{display:block;height:22px;border-radius:4px;background:var(--or);width:var(--w)}.gr b{text-align:right}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px}
+.cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
+.cs b{display:block;font:700 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
+details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
+select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+.steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
+.steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/js/metrika.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+</head>
+<body>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание">
+<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button>
+<div class="nav-list" id="nav-list"></div>
+</nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const G=9.81,PI=Math.PI,K=4*PI*PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.'));
+const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+const agm=(a,b)=>{for(let i=0;i<25;i++)[a,b]=[(a+b)/2,Math.sqrt(a*b)];return a};
+const T0=(l,a)=>2*PI*Math.sqrt(l/G)/agm(1,Math.cos(a*PI/360));
+const meas=(l,a)=>(T0(l,a)*10+(Math.random()-.5)*.1)/10;
+function fit(r){const n=r.length;if(n<3)return null;let sx=0,sy=0,sxx=0,sxy=0;r.forEach(p=>{const y=p.T*p.T;sx+=p.l;sy+=y;sxx+=p.l*p.l;sxy+=p.l*y});const d=n*sxx-sx*sx;if(d<1e-6)return null;const k=(n*sxy-sx*sy)/d;return{k,b:(sy-k*sx)/n,g:K/k}}
+const pts=[],sorted=()=>pts.slice().sort((a,b)=>a.l-b.l);
+let STOPS=[];const killAll=()=>{STOPS.forEach(x=>x());STOPS=[]};
+let uid=0;
+const LB={l:['Длина l','м',.2,1.5,.05,2],a:['Угол α','°',5,80,1,0],m:['Масса m','г',50,500,10,0]};
+/* маятник: один или два груза, секундомер на 10 колебаний */
+function P(host,o){
+ const N=o.bobs.length,B=o.bobs.map(b=>Object.assign({m:200,a:15,l:1,th:0,w:0,pw:0,n:0,t:0,done:0,T:null,tm:0},b)),s={run:0,me:0,fast:!!o.fast,hl:null,last:null},id='p'+(++uid);
+ const root=E('div','pw');
+ root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Маятник: ${N>1?'два груза':'груз на нити'}"></canvas>
+<div class="dash"><div class="tile ts"><small>Секундомер</small><b>0,00 с</b></div><div class="tile ty"><small>Колебаний</small><b>0</b></div><div class="tile tn"><small>Период T</small><b>—</b></div></div>
+${o.chips?'<div class="chips"></div><div class="tip"></div>':''}
+${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>1?' — '+B[i].n:''}</label><input type="range" id="${id}${i}${k}" data-i="${i}" data-k="${k}" min="${LB[k][2]}" max="${LB[k][3]}" step="${LB[k][4]}" value="${B[i][k]}"><output for="${id}${i}${k}"></output></div>`).join('')}
+<div class="btns"><button class="btn p" data-r="go" type="button">Отпустить</button><button class="btn" data-r="rs" type="button">↺ Сначала</button>${o.meas?'<button class="btn" data-r="ms" type="button">Измерить 10 колебаний</button>':''}${o.rec?'<button class="btn" data-r="rc" type="button" disabled>Записать в таблицу</button>':''}</div>
+<label class="chk"><input type="checkbox" ${s.fast?'checked':''}> ускорить показ ×5</label><div class="msg" role="status"></div><ul class="log"></ul>`;
+ host.appendChild(root);
+ const cv=$('canvas',root),go=$('[data-r=go]',root),rc=$('[data-r=rc]',root),msg=$('.msg',root),log=$('.log',root),tl=[...root.querySelectorAll('.tile b')];
+ if(N>1)tl[2].classList.add('sm');
+ const R=()=>{B.forEach(b=>{b.th=b.a*PI/180;b.w=b.pw=0;b.n=b.t=b.done=0;b.T=null});s.run=s.me=0;go.textContent='Отпустить';msg.textContent=''};
+ const upd=()=>root.querySelectorAll('input[type=range]').forEach(i=>{const k=i.dataset.k;i.nextElementSibling.textContent=f(+i.value,LB[k][5])+(k=='a'?'°':' '+LB[k][1])});
+ if(o.chips){const cw=$('.chips',root),tp=$('.tip',root);tp.textContent='Нажмите на название части, чтобы увидеть её на рисунке. Размер шарика на рисунке условный: в модели груз — точка.';
+  o.chips.forEach(([k,n,t])=>{const c=E('button','chip',n);c.type='button';c.setAttribute('aria-pressed','false');c.onclick=()=>{s.hl=s.hl==k?null:k;cw.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c&&!!s.hl)));tp.textContent=s.hl?t:'Нажмите на название части, чтобы увидеть её на рисунке.'};cw.appendChild(c)})}
+ function fin(){s.run=s.me=0;go.textContent='Отпустить';B.forEach((b,i)=>{b.tm=b.t+(Math.random()-.5)*.1;b.T=b.tm/10;const par=o.sl.filter(x=>x[0]==i).map(([_,k])=>LB[k][0].split(' ')[1]+' = '+f(b[k],LB[k][5])+(k=='a'?'°':' '+LB[k][1])).join(', ')||'l = '+f(b.l)+' м';log.prepend(E('li','',(N>1?b.n+': ':'')+par+' → T = '+f(b.T)+' с'))});
+  while(log.children.length>6)log.lastChild.remove();
+  msg.innerHTML=N>1?(o.cmp?o.cmp(B):''):`10 колебаний: t = ${f(B[0].tm)} с, T = t / 10 = ${f(B[0].T)} с`;s.last={l:B[0].l,T:B[0].T};if(rc)rc.disabled=false}
+ root.oninput=e=>{const k=e.target.dataset.k;if(k){B[+e.target.dataset.i][k]=+e.target.value;upd();R()}};
+ root.onchange=e=>{if(e.target.type=='checkbox')s.fast=e.target.checked};
+ root.onclick=e=>{const r=e.target.dataset.r;if(r=='go'){s.run=!s.run;go.textContent=s.run?'Пауза':'Отпустить'}
+  if(r=='rs')R();if(r=='ms'){R();s.run=s.me=1;go.textContent='Пауза'}
+  if(r=='rc'&&s.last){pts.push(s.last);s.last=null;rc.disabled=true;msg.textContent='Измерение записано в таблицу. Сделайте ещё одно с другой длиной.';table()}};
+ const step=h=>B.forEach(b=>{b.pw=b.w;b.w-=G/b.l*Math.sin(b.th)*h;b.th+=b.w*h;if(s.me&&!b.done){b.t+=h;if(b.pw*b.w<0&&++b.n>=20)b.done=1}});
+ function draw(){const c=cv.getContext('2d'),W=640,Pp=N>1?220:240,hl=N==1?s.hl:null;c.clearRect(0,0,W,420);c.font='700 14px '+FONT;
+  const circ=(x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+  B.forEach((b,i)=>{const x0=W*(i+1)/(N+1),y0=36,Lp=b.l*Pp,r=7+b.m/40,a0=b.a*PI/180,bx=x0+Lp*Math.sin(b.th),by=y0+Lp*Math.cos(b.th),col=i?TEAL:OR;
+   c.lineWidth=hl=='eq'?4:1.5;c.strokeStyle=hl=='eq'?OR:MUT;c.setLineDash([6,5]);c.beginPath();c.moveTo(x0,y0);c.lineTo(x0,y0+Lp+r+8);c.stroke();c.setLineDash([]);
+   c.globalAlpha=.22;c.fillStyle=col;circ(x0+Lp*Math.sin(a0),y0+Lp*Math.cos(a0),r);c.globalAlpha=1;
+   c.lineWidth=hl=='rod'?6:2.5;c.strokeStyle=hl=='rod'?OR:INK;c.beginPath();c.moveTo(x0,y0);c.lineTo(bx,by);c.stroke();
+   c.fillStyle=col;circ(bx,by,r);if(hl=='bob'){c.lineWidth=4;c.strokeStyle=INK;c.beginPath();c.arc(bx,by,r+6,0,7);c.stroke()}
+   c.fillStyle=INK;c.fillRect(x0-50,y0-14,100,7);circ(x0,y0,5);
+   if(hl=='pivot'){c.lineWidth=4;c.strokeStyle=OR;c.beginPath();c.arc(x0,y0,16,0,7);c.stroke()}
+   if(hl=='angle'){c.lineWidth=3;c.strokeStyle=OR;const q=PI/2-b.th;c.beginPath();c.arc(x0,y0,70,Math.min(q,PI/2),Math.max(q,PI/2));c.stroke();c.fillStyle=OR;c.fillText('α = '+Math.round(Math.abs(b.th)*180/PI)+'°',x0+(b.th<0?-110:20),y0+95)}
+   if(hl=='eq'||hl=='rod'||hl=='bob'||hl=='pivot'){c.fillStyle=INK;const T={eq:['положение равновесия',x0+8,y0+Lp+r+4],rod:['нить',(x0+bx)/2+10,(y0+by)/2],bob:['груз',bx+r+8,by],pivot:['точка подвеса',x0+60,y0-12]}[hl];c.fillText(T[0],T[1],T[2])}
+   if(N>1){c.fillStyle=INK;c.fillText(b.n,x0-5,y0-22)}})}
+ let raf,last=performance.now();
+ const tick=t=>{const dt=Math.min((t-last)/1000,.05);last=t;
+  if(s.run){const sim=dt*(s.fast?5:1),n=Math.max(1,Math.ceil(sim/.002)),h=sim/n;for(let i=0;i<n&&s.run;i++){step(h);if(s.me&&B.every(b=>b.done))fin()}}
+  const b0=B[0];tl[0].textContent=f(b0.done&&b0.T!=null?b0.tm:b0.t)+' с';tl[1].textContent=b0.done?10:Math.floor(b0.n/2);tl[2].textContent=B.every(b=>b.T!=null)?(N>1?B.map(b=>b.n+' '+f(b.T)).join(' · '):f(b0.T)+' с'):'—';
+  draw();raf=requestAnimationFrame(tick)};
+ STOPS.push(()=>cancelAnimationFrame(raf));upd();R();raf=requestAnimationFrame(tick);return{B}}
+/* таблица измерений */
+function table(){document.querySelectorAll('.tw.data').forEach(t=>{const p=sorted();t.innerHTML=p.length?'<table><tr><th>№<th>l, м<th>T, с<th>T², с²'+p.map((q,i)=>`<tr><td>${i+1}<td>${f(q.l)}<td>${f(q.T,3)}<td>${f(q.T*q.T)}`).join('')+'</table>':''})}
+const BAR='<div class="btns"><button class="btn" data-r="au" type="button">Заполнить автоматически</button><button class="btn" data-r="cl" type="button">Очистить таблицу</button></div>';
+document.addEventListener('click',e=>{const r=e.target.dataset.r;if(r=='au'){[.2,.4,.6,.8,1,1.2,1.4].forEach(l=>{if(!pts.some(p=>Math.abs(p.l-l)<.01))pts.push({l,T:meas(l,10)})});table()}if(r=='cl'){pts.length=0;table()}});
+/* график: y = 'T' или 'T2' */
+function drawChart(cv,p,y,o={}){const c=cv.getContext('2d'),W=640,H=420,m={l:56,r:16,t:20,b:46},ym=y=='T'?2.8:6.5,yt=y=='T'?.5:1,X=v=>m.l+v/1.6*(W-m.l-m.r),Y=v=>H-m.b-v/ym*(H-m.t-m.b);
+ c.clearRect(0,0,W,H);c.font='14px '+FONT;c.lineWidth=1;c.strokeStyle=GRID;c.fillStyle=MUT;
+ for(let v=0;v<=1.601;v+=.2){c.beginPath();c.moveTo(X(v),Y(0));c.lineTo(X(v),Y(ym));c.stroke();c.fillText(f(v,1),X(v)-8,H-m.b+20)}
+ for(let v=0;v<=ym+.001;v+=yt){c.beginPath();c.moveTo(X(0),Y(v));c.lineTo(X(1.6),Y(v));c.stroke();c.fillText(f(v,1),10,Y(v)+5)}
+ c.fillStyle=INK;c.font='700 14px '+FONT;c.fillText('l, м',W-52,H-8);c.fillText(y=='T'?'T, с':'T², с²',m.l+8,m.t+10);
+ const F=fit(p);c.lineWidth=2.5;c.strokeStyle=INK;
+ if(F&&y=='T2'){c.beginPath();c.moveTo(X(0),Y(F.b));c.lineTo(X(1.6),Y(F.k*1.6+F.b));c.stroke()}
+ if(F&&y=='T'&&o.curve){c.beginPath();for(let v=0;v<=1.6;v+=.02){const t=Math.sqrt(Math.max(0,F.k*v+F.b));v?c.lineTo(X(v),Y(t)):c.moveTo(X(v),Y(t))}c.stroke()}
+ c.fillStyle=OR;p.forEach(q=>{c.beginPath();c.arc(X(q.l),Y(y=='T'?q.T:q.T*q.T),6,0,7);c.fill()});return F}
+function C(host,y,calc){let curve=0;const root=E('div','cw');
+ root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График зависимости ${y=='T'?'периода от длины':'квадрата периода от длины'}"></canvas>${BAR}${y=='T'?'<div class="btns"><button class="btn p" data-c="cu" type="button">Плавная кривая</button></div>':''}<div class="msg" role="status"></div>`;
+ host.appendChild(root);const cv=$('canvas',root),msg=$('.msg',root);root.onclick=e=>{if(e.target.dataset.c=='cu')curve=!curve};let raf,key='';
+ const tick=()=>{const p=sorted(),F=drawChart(cv,p,y,{curve});
+  const t=!p.length?'Точек нет. Заполните таблицу в сцене 5 или нажмите «Заполнить автоматически».':!F?`Точек: ${p.length}. Для прямой нужно минимум 3 точки с разной длиной.`:calc?`Наклон прямой k = ${f(F.k)} с²/м<br>g = 4π² / k = ${f(K)} / ${f(F.k)} = <span class="ok">${f(F.g)} м/с²</span><br>Табличное значение 9,81 м/с²; отклонение ${f(Math.abs(F.g-G)/G*100,1)} %.`:`Точек: ${p.length}. ${y=='T2'?'Сдвиг прямой по вертикали b = '+f(F.b,3)+' с² — он близок к нулю.':''}`;
+  if(t!==key){key=t;msg.innerHTML=t}raf=requestAnimationFrame(tick)};
+ STOPS.push(()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(tick)}
+/* серия измерений при разных углах (сцена 9) */
+function series(host){const res=[];host.innerHTML=`<div class="row"><label for="sa">Угол α</label><input type="range" id="sa" min="5" max="80" value="60"><output for="sa">60°</output></div><div class="btns"><button class="btn p" id="sr" type="button">Провести серию (6 длин)</button><button class="btn" id="sc" type="button">Очистить</button></div><div class="gb" id="gb"></div><p>Зелёная пунктирная линия — табличное значение g = 9,81 м/с². Шкала от 0 до 12 м/с².</p><div class="msg" role="status" id="sm"></div>`;
+ const a=$('#sa',host),out=a.nextElementSibling;a.oninput=()=>out.textContent=a.value+'°';
+ const show=()=>{$('#gb',host).innerHTML=res.map(r=>`<div class="gr"><span>α = ${r.a}°</span><i style="--w:${Math.min(100,r.g/12*100)}%"></i><b>${f(r.g)}</b></div>`).join('')};
+ $('#sr',host).onclick=()=>{const al=+a.value,F=fit([.3,.5,.7,.9,1.1,1.3].map(l=>({l,T:meas(l,al)})));res.push({a:al,g:F.g});if(res.length>8)res.shift();show();const d=(F.g-G)/G*100;$('#sm',host).textContent=`При α = ${al}° получилось g = ${f(F.g)} м/с²: ${Math.abs(d)<2?'в пределах погрешности':'на '+f(Math.abs(d),1)+' % '+(d<0?'меньше':'больше')+' табличного'}.`};
+ $('#sc',host).onclick=()=>{res.length=0;show();$('#sm',host).textContent=''}}
+/* тренировка */
+const TK=[
+{q:'10 колебаний маятника заняли 15,8 с. Чему равен период T?',u:'с',a:1.58,tol:.006,ex:'T = t / N = 15,8 с / 10 = 1,58 с.'},
+{q:'Длину нити увеличили в 9 раз. Во сколько раз увеличится период?',u:'раз',a:3,tol:.02,ex:'T пропорционален √l, а √9 = 3.'},
+{q:'Груз массой 100 г заменили грузом 400 г. Длина и угол прежние. Во сколько раз изменится период?',u:'раз',a:1,tol:.02,ex:'От массы период не зависит, поэтому он не изменится: в 1 раз.'},
+{q:'Длина маятника 0,81 м, период 1,8 с. Найдите g (берите 4π² ≈ 39,5).',u:'м/с²',a:9.87,tol:.15,ex:'g = 4π²·l / T² = 39,5 · 0,81 / 3,24 ≈ 9,9 м/с².'},
+{q:'Какой длины нужен маятник с периодом 2 с на Земле (g = 9,81 м/с²)?',u:'м',a:.99,tol:.03,ex:'l = g·T² / 4π² = 9,81 · 4 / 39,5 ≈ 0,99 м.'},
+{q:'На Луне g = 1,62 м/с². Найдите период маятника длиной 1 м.',u:'с',a:4.94,tol:.1,ex:'T = 2π√(l/g) = 6,28 · √(1 / 1,62) ≈ 4,9 с.'},
+{q:'Точки опыта лежат на прямой в осях T² и l (график ниже). Прямая проходит через точку l = 1,0 м, T² = 4,0 с². Найдите g.',u:'м/с²',a:9.87,tol:.2,ex:'Наклон k = 4,0 с²/м, g = 4π² / k = 39,5 / 4,0 ≈ 9,9 м/с².',graph:1},
+{q:'Подберите длину маятника, у которого период равен 2 с. Нажмите «Отпустить» или измерьте, затем «Проверить длину».',sim:1,ex:'Нужна длина около 1 м: l = g·T² / 4π² ≈ 0,99 м.'}];
+function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
+ const rend=()=>{killAll();if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
+  const t=TK[k];
+  box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p><div id="gw"></div>${t.sim?'<div id="sw"></div><div class="btns"><button class="btn p" id="chk" type="button">Проверить длину</button></div>':`<div class="calc"><label>Ответ, ${t.u}<input type="number" step="any" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
+  let sim;if(t.graph)drawChart($('#gw',box).appendChild(E('canvas')),[.25,.5,.75,1,1.25].map(l=>({l,T:Math.sqrt(4*l)})),'T2');
+  const cn=$('#gw',box).firstChild;if(cn){cn.width=640;cn.height=420}
+  if(t.sim)sim=P($('#sw',box),{bobs:[{l:.5,a:5}],sl:[[0,'l']],meas:1,fast:1});
+  const fb=$('#fb',box),nx=$('#nx',box);
+  $('#chk',box).onclick=()=>{let ok,got;if(t.sim){got=sim.B[0].l;ok=Math.abs(T0(got,5)-2)<=.04}else{got=num($('#ans',box).value);if(isNaN(got)){fb.innerHTML='<span class="bad">Введите число.</span>';return}ok=Math.abs(got-t.a)<=t.tol}
+   mark[k]=ok?'ok':'no';if(ok)score++;fb.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+t.ex;$('#chk',box).disabled=true;nx.disabled=false;nx.focus()};
+  nx.onclick=()=>{k++;rend()}};
+ rend()}
+/* калькулятор формулы */
+function calc(d){const w=$('#cc',d);w.innerHTML=`<div class="calc"><label>Найти<select id="wh"><option value="g">g</option><option value="T">T</option><option value="l">l</option></select></label><label>l, м<input type="number" step="any" id="cl" value="1"></label><label>T, с<input type="number" step="any" id="ct" value="2"></label><label>g, м/с²<input type="number" step="any" id="cg" value="9.81"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="cm"></div>`;
+ const wh=$('#wh',w),sync=()=>{[['g','cg'],['T','ct'],['l','cl']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k)};wh.onchange=sync;sync();
+ $('#cb',w).onclick=()=>{const l=num($('#cl',w).value),T=num($('#ct',w).value),g=num($('#cg',w).value),m=$('#cm',w),bad=v=>!(v>0);
+  if(wh.value=='g'){if(bad(l)||bad(T))return m.textContent='Введите положительные l и T.';m.innerHTML=`g = 4π²·l / T² = ${f(K)} · ${f(l)} / ${f(T*T)} = <span class="ok">${f(K*l/T/T)} м/с²</span>`}
+  else if(wh.value=='T'){if(bad(l)||bad(g))return m.textContent='Введите положительные l и g.';m.innerHTML=`T = 2π√(l/g) = 6,283 · √(${f(l)} / ${f(g)}) = <span class="ok">${f(2*PI*Math.sqrt(l/g))} с</span>`}
+  else{if(bad(T)||bad(g))return m.textContent='Введите положительные T и g.';m.innerHTML=`l = g·T² / 4π² = ${f(g)} · ${f(T*T)} / ${f(K)} = <span class="ok">${f(g*T*T/K)} м</span>`}}}
+const CH=[['rod','Нить','Нить нерастяжима и невесома: длина l не меняется, а сама нить на движение не влияет.'],['bob','Груз','Груз считается материальной точкой: его размерами пренебрегают. Длину l отсчитывают до центра груза.'],['pivot','Точка подвеса','Неподвижная точка, на которой висит нить.'],['angle','Угол α','Угол отклонения нити от вертикали. Начальное значение α — размах колебаний.'],['eq','Положение равновесия','Вертикаль, на которой маятник висит в покое. Колебания идут около неё.']];
+const S=[
+{t:'Что такое маятник',h:`<p class="lead"><b>Математический маятник</b> — модель: небольшой груз на длинной нерастяжимой нити. Такой моделью описывают тяжёлый шарик на тонкой нити. Нажмите «Отпустить» и посмотрите на колебания.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Нажмите «Отпустить».</li><li>Измените длину и угол: маятник вернётся в начальное положение.</li><li>Нажимайте на названия частей и находите их на рисунке.</li></ol></div><div id="m"></div>`,i(d){P($('#m',d),{bobs:[{l:1,a:30}],sl:[[0,'l'],[0,'a']],chips:CH})}},
+{t:'Период колебаний',h:`<p class="lead"><span class="pill h">Период T</span> — время одного полного колебания: из крайней точки в противоположную и обратно. Одно колебание слишком короткое для секундомера, поэтому засекают время 10 колебаний и делят на 10. Ошибка из-за вашей реакции тоже делится на 10.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Нажмите «Измерить 10 колебаний» и дождитесь остановки секундомера.</li><li>Разделите время на 10 и сравните с T на экране.</li><li>Измените длину и повторите.</li></ol><span class="fm">T = t / N</span> — период равен времени N колебаний, делённому на N. «Ускорить показ» ускоряет только движение на экране: секундомер показывает обычные секунды.</div><div id="m"></div>`,i(d){P($('#m',d),{bobs:[{l:1,a:15}],sl:[[0,'l'],[0,'a']],meas:1,fast:1})}},
+{t:'Опыт 1: масса',h:`<p class="lead">Гипотеза: тяжёлый груз качается медленнее. Проверим на двух маятниках одинаковой длины и с одним углом: отличается только масса. Правило честного опыта — менять <b>одну</b> величину.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Оставьте массу А 100 г, а для Б поставьте 500 г.</li><li>Нажмите «Отпустить» и посмотрите, расходятся ли маятники.</li><li>Нажмите «Измерить 10 колебаний» и сравните периоды.</li></ol></div>
+<div id="m"></div><div class="tip key"><b>Вывод:</b> период не зависит от массы. Чем тяжелее груз, тем сильнее его притягивает Земля, но тем труднее его разогнать. Оба эффекта растут пропорционально массе и компенсируют друг друга.</div>`,i(d){P($('#m',d),{bobs:[{n:'А',l:1,a:15,m:100},{n:'Б',l:1,a:15,m:500}],sl:[[0,'m'],[1,'m']],meas:1,fast:1,cmp:B=>{const x=Math.abs(B[0].T-B[1].T);return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${x<.015?'Разница меньше погрешности секундомера: периоды совпадают.':'Разница '+f(x,3)+' с — это погрешность измерения, а не влияние массы. Повторите измерение.'}`}})}},
+{t:'Опыт 2: угол',h:`<p class="lead">Теперь меняем размах колебаний — начальный угол α. Маятник А всегда отклонён на 5°, у Б угол можно менять. Длина у обоих 1 м.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Поставьте для Б угол 70° и нажмите «Отпустить»: маятники быстро расходятся.</li><li>Измерьте периоды при 15°, 40° и 70°.</li></ol></div>
+<div id="m"></div><div class="tip key"><b>Вывод:</b> при малых углах (до 10–15°) период почти не зависит от угла: при 15° он больше всего на 0,4 %. При больших углах он растёт: при 60° — на 7 %. Поэтому в опытах берут малые углы.</div>`,i(d){P($('#m',d),{bobs:[{n:'А',l:1,a:5},{n:'Б',l:1,a:40}],sl:[[1,'a']],meas:1,fast:1,cmp:B=>{const x=(B[1].T/B[0].T-1)*100;return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${Math.abs(x)<.6?'Разница меньше погрешности секундомера.':'Маятник Б '+(x>0?'медленнее':'быстрее')+' А на '+f(Math.abs(x),1)+' %.'}`}})}},
+{t:'Опыт 3: длина',h:`<p class="lead">Главная зависимость. Соберите таблицу: несколько длин и период для каждой. Угол держим малым — 10°, масса 200 г.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Установите длину и нажмите «Измерить 10 колебаний».</li><li>Нажмите «Записать в таблицу».</li><li>Повторите для 5–7 длин от 0,2 до 1,5 м.</li><li>Не хотите ждать — нажмите «Заполнить автоматически».</li></ol></div>
+<div id="m"></div>${BAR}<div class="tw data"></div><div class="tip key"><b>Вывод:</b> чем длиннее нить, тем больше период. Пропорциональна ли эта зависимость, покажет график.</div>`,i(d){P($('#m',d),{bobs:[{l:1,a:10}],sl:[[0,'l']],meas:1,rec:1,fast:1})}},
+{t:'График T(l)',h:`<p class="lead">По горизонтали отложена длина, по вертикали — период. Точки лежат не на прямой, а на плавной кривой: период растёт медленнее длины. Длину увеличили в 4 раза — период только в 2 раза. Это корень.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Убедитесь, что таблица заполнена (сцена 5).</li><li>Нажмите «Плавная кривая».</li><li>Найдите по графику: во сколько раз изменится T, если l вырастет с 0,25 до 1 м?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> T ~ √l. Точная формула: <span class="fm">T = 2π√(l/g)</span>.</div>`,i(d){C($('#m',d),'T')}},
+{t:'Выпрямляем график',h:`<p class="lead">Кривую трудно обрабатывать. Возведём формулу в квадрат: <span class="fm">T² = (4π²/g)·l</span>. Это уравнение прямой, которая идёт из начала координат. Если откладывать по вертикали T², точки лягут вдоль прямой.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Посмотрите, как точки легли вдоль прямой.</li><li>Если одна точка выбивается, это погрешность измерения. Прямую проводит компьютер (метод наименьших квадратов): она проходит как можно ближе ко всем точкам.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> по наклону прямой легко найти постоянную величину. Здесь наклон равен 4π²/g.</div>`,i(d){C($('#m',d),'T2')}},
+{t:'Находим g',h:`<p class="lead">Наклон прямой <span class="fm">k = T² / l = 4π² / g</span>. Отсюда <span class="fm">g = 4π² / k</span>. Компьютер нашёл наклон по вашим точкам и сразу посчитал g.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Прочитайте результат под графиком.</li><li>Сравните с табличным значением 9,81 м/с².</li><li>Добавьте измерения и посмотрите, как меняется результат.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> ускорение свободного падения измерено без специального прибора — нитью, грузом и секундомером.</div>`,i(d){C($('#m',d),'T2',1)}},
+{t:'Ловушка большого угла',h:`<p class="lead">Формула <span class="fm">T = 2π√(l/g)</span> верна для малых углов. Проведём ту же серию из шести длин при разных α и посмотрим, что получится с g.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Проведите серию при 10°, затем при 30°, 60° и 80°.</li><li>Сравните столбцы с зелёной линией 9,81.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> чем больше угол, тем меньше получается g. Настоящий период длиннее, чем даёт формула, и в расчёт попадает завышенное T. Берите α не больше 10–15°.</div>`,i(d){series($('#m',d))}},
+{t:'Тренировка',h:`<p class="lead">Восемь задач: считайте, подбирайте и читайте график. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
+{t:'Шпаргалка',h:`<p class="lead">Всё главное о маятнике на одной странице. Калькулятор внизу решает любую из трёх формул.</p>
+<div class="cs"><div><small>Период по измерению</small><b>T = t / N</b><small>t — время N колебаний</small></div><div><small>Период по формуле</small><b>T = 2π√(l/g)</b><small>малые углы, до 10–15°</small></div><div><small>Ускорение свободного падения</small><b>g = 4π²·l / T²</b><small>4π² ≈ 39,5</small></div><div><small>Прямая на графике</small><b>T² = (4π²/g)·l</b><small>наклон k = 4π²/g</small></div></div>
+<details open><summary>От чего зависит и не зависит период</summary><div><ul><li>Зависит от длины нити: T ~ √l (длина ×4 — период ×2).</li><li>Зависит от g: на Луне период больше.</li><li>Не зависит от массы груза.</li><li>Почти не зависит от угла, если он мал (до 10–15°).</li></ul></div></details>
+<details><summary>Как проводить опыт</summary><div><ul><li>Меняйте одну величину, остальные держите постоянными.</li><li>Отклоняйте на малый угол (до 10°).</li><li>Засекайте время 10 колебаний и делите на 10.</li><li>Берите 5–7 разных длин, например от 0,2 до 1,5 м.</li></ul></div></details>
+<details><summary>Как найти g по графику</summary><div><ul><li>Постройте график T² от l: точки лягут вдоль прямой.</li><li>Найдите наклон k = T² / l.</li><li>Посчитайте g = 4π² / k.</li><li>Сравните с 9,81 м/с².</li></ul></div></details>
+<details><summary>Типичные ошибки</summary><div><ul><li>Большой угол: g получается заниженным.</li><li>Длину измеряют до начала шарика, а нужно до его центра.</li><li>Считают время одного колебания вместо десяти.</li><li>Путают T и T²: на графике T от l прямой не будет.</li><li>Длину берут в сантиметрах, а период в минутах: переведите в метры и секунды.</li></ul></div></details>
+<h3 style="margin-top:16px">Калькулятор</h3><div id="cc"></div>`,i(d){calc(d)}}];
+const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
+const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));navToggle.setAttribute('aria-label',c?'Развернуть содержание':'Свернуть содержание')};
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.type='button';b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+function go(k){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+ [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button" ${k<S.length-1?'':'disabled'}>Далее →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx0',n).onclick=()=>go(k+1);
+ const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n);table();n.scrollIntoView({block:'nearest'});$('#nav-list .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>
