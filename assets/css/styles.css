@@ -159,7 +159,7 @@ h1 span { color: var(--orange); }
 .catalog-intro p:last-child { max-width: 620px; margin-bottom: 0; color: var(--ink-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .catalog-intro.is-ready :is([data-catalog-count], [data-section-title], [data-catalog-description]) {
+  .catalog-intro.is-ready :is([data-catalog-count], [data-catalog-description]) {
     animation: catalog-intro-fade 225ms cubic-bezier(0, 0, .2, 1);
   }
 
