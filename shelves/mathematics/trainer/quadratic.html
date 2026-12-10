@@ -86,6 +86,8 @@ th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:
 th{background:#EEE9DA}
 tr{break-inside:avoid}
 .leg{font-size:var(--fs-hint);color:var(--mut);max-width:820px}
+.leg>b{font-size:var(--fs-body)}
+.card.is-report{background:#fff}
 .row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .setup-actions{margin-top:24px}
 ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{margin:0}.leg ul ul{margin:4px 0}
@@ -93,7 +95,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{
 @media screen and (max-width:820px){.tm{grid-template-columns:1fr}#nl{position:static;flex-direction:row;flex-wrap:wrap}#nl button span{display:none}}
 @media screen and (max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:6px;margin:0 0 10px;background:#fff}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 96px;color:var(--mut);font-weight:700}td:last-child{border-bottom:0}}
 .print-head{display:none}
-@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nl,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}th{background:#fff}}
+@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nl,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body)}th{background:#fff}}
 </style>
 </head>
 <body>
@@ -189,6 +191,7 @@ function render(){const nl=$('#nl');nl.innerHTML='';
  STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===5||i===5||(i===6&&!S.done);b.onclick=()=>go(i);nl.append(b)});
  $('#bar').style.width=(S.step===5?S.i/S.n*100:S.step/6*100)+'%';
  card().innerHTML='';[intro,dis,viet,which,setup,train,report][S.step]();
+ card().classList.toggle('is-report',S.step===6);
  card().onclick=e=>{const g=e.target.dataset&&e.target.dataset.go;if(g!=null)go(+g)};save()}
 
 function stepper(host,steps){let k=0;const r=()=>{const last=k===steps.length-1;
@@ -297,11 +300,11 @@ function finish(st){const e=S.cur;e.fin=1;
 
 const tm=ms=>{const s=Math.max(1,Math.round(ms/1000));return s<60?s+' с':Math.floor(s/60)+' мин '+(s%60)+' с'};
 function report(){const R_=S.res,ok=R_.filter(x=>x.st==='верно'),first=ok.filter(x=>x.att===1).length;
- const lb=['№','Уравнение','Ответ','Метод','Попыток','Время','Подсказка','Итог'],mn={'Дискриминант':'Д','Виета':'В'};
- card().innerHTML=`<h2>Отчёт</h2><p><b>Ник:</b> ${esc(S.name)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}<br><b>Тема:</b> квадратные уравнения<br><b>Режим:</b> ${MODES[S.mode]}<br><b>Уравнений:</b> ${R_.length}</p>
+ const lb=['№','Уравнение','Ответы','Метод','Попыток','Время','Подсказка','Итог'],mn={'Дискриминант':'Д','Виета':'В'};
+ card().innerHTML=`<h2>Отчёт</h2><p><b>Ник:</b> ${esc(S.name)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}<br><b>Тема:</b> Квадратные уравнения<br><b>Режим:</b> ${MODES[S.mode]}<br><b>Уравнений:</b> ${R_.length}</p>
  <table><thead><tr>${lb.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>
  ${R_.map((x,i)=>[i+1,'<span class="mono">'+x.eq+'</span>',esc(x.ans),`<span title="${x.m}">${mn[x.m]||x.m}</span>`,x.att,tm(x.ms),x.hint,x.st]).map(r=>'<tr>'+r.map((c,j)=>`<td data-label="${lb[j]}">${c}</td>`).join('')+'</tr>').join('')}</tbody></table>
- <p><b>Итого:</b><br>решено верно: ${ok.length} из ${R_.length}<br>с первой попытки: ${first}<br>образец: ${R_.filter(x=>x.hint==='образец').length}, решение: ${R_.filter(x=>x.hint==='решение').length}<br>общее время: ${tm(R_.reduce((s,x)=>s+x.ms,0))}</p>
+ <p><b>Итого:</b><br>решено верно: <b>${ok.length}</b> из <b>${R_.length}</b><br>с первой попытки: <b>${first}</b><br>образец: <b>${R_.filter(x=>x.hint==='образец').length}</b>, решение: <b>${R_.filter(x=>x.hint==='решение').length}</b><br>общее время: <b>${tm(R_.reduce((s,x)=>s+x.ms,0))}</b></p>
  <div class="leg"><b>Легенда для учителя</b><ul>
  <li><b>Ответ</b> — последний введённый ответ.</li>
  <li><b>Метод</b>: Д — дискриминант, В — Виета.</li>
