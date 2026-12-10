@@ -157,6 +157,17 @@ h1 span { color: var(--orange); }
 .catalog-title-row h1 { margin: 0; overflow-wrap: anywhere; }
 .catalog-library-link { margin-inline-start: auto; }
 .catalog-intro p:last-child { max-width: 620px; margin-bottom: 0; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-intro.is-ready :is([data-catalog-count], [data-section-title], [data-catalog-description]) {
+    animation: catalog-intro-fade 225ms cubic-bezier(0, 0, .2, 1);
+  }
+
+  @keyframes catalog-intro-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
 .catalog-group { margin: 0 0 34px; }
 .catalog-group h2 { margin: 0 0 14px; font: 500 var(--heading-subsection)/1.25 var(--heading); letter-spacing: -.03em; }
 .book {

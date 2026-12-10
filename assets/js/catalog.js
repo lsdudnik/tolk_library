@@ -259,6 +259,7 @@
       group.append(title, bookshelf);
       host.append(group);
     });
+    heading?.classList.add("is-ready");
   }
 
   window.TOLK_CATALOG_READY = fetch(catalogUrl)
