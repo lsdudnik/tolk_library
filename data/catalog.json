@@ -741,6 +741,21 @@
       "homeOrder": 34
     },
     {
+      "id": "density",
+      "title": "Плотность тела",
+      "coverNote": "Эксперименты",
+      "description": "Взвесьте тело, измерьте его объём погружением и определите вещество по плотности. Проверьте, как пузырьки воздуха и неточный отсчёт влияют на результат. Есть тренировка и шпаргалка.",
+      "subjectId": "physics",
+      "sectionId": "physics",
+      "formatId": "practicum",
+      "keywords": ["плотность тела", "масса", "объём", "мензурка", "рычажные весы", "цена деления", "метод погружения", "физика"],
+      "url": "shelves/physics/practicum/density.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 35
+    },
+    {
       "id": "history-zauchka",
       "title": "Заучка.\nДаты",
       "coverFormatNote": "ЕГЭ",

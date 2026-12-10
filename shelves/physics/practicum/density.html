@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Плотность тела: взвесьте тело, измерьте объём мензуркой и погружением, найдите плотность и обойдите ловушки — пузырьки воздуха и неточный отсчёт.">
+<title>Плотность тела — ТОЛКовая методичка</title>
+<meta name="claude:search" content="Интерактивный практикум по физике: плотность тела. Взвешивание на рычажных весах, мензурка, объём погружением, ловушки (пузырьки воздуха, неточный отсчёт), график массы от объёма, тренировка и шпаргалка.">
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/practicum/density.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Плотность тела — ТОЛКовая методичка">
+<meta property="og:description" content="Взвешивание, мензурка и погружение: как найти плотность тела и не попасть в ловушки.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/practicum/density.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Плотность тела — ТОЛКовая методичка">
+<meta name="twitter:description" content="Плотность тела: взвешивание, мензурка, погружение.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
+--body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);text-align:left;cursor:pointer;min-height:44px}
+.nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;min-height:44px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.page-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
+.tm p{margin:0 0 12px}
+.fs{flex:0 0 auto}
+.btn{font:700 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:#FBE0D3}
+.pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+code,.fm{font:700 var(--fs-code)/1.45 var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
+.pw canvas{max-width:540px}
+#m>.pw canvas{margin-inline:auto;background:transparent;border:0}
+.cw canvas{max-width:clamp(300px,64svh,480px);margin-inline:auto}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
+.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:700 var(--fs-hint) var(--mono)}
+.row input{accent-color:var(--or);width:100%;min-height:44px}.row output{text-align:right}
+.chk{font-size:var(--fs-hint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.msg{margin:6px 0;font-weight:700;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{font:700 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
+table{border-collapse:collapse;width:100%;font:700 var(--fs-code)/1.45 var(--mono)}
+th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{background:#E9E4F8;font:700 var(--fs-meta) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
+.gb{position:relative;margin:10px 0}.gb::after{content:'';position:absolute;top:0;bottom:0;left:calc(90px + (100% - 170px) * .8175);border-left:3px dashed var(--ok)}
+.gr{display:grid;grid-template-columns:80px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:4px 0;font:700 var(--fs-code) var(--mono)}
+.gr i{display:block;height:22px;border-radius:4px;background:var(--or);width:var(--w)}.gr b{text-align:right}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px}
+.cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
+.cs b{display:block;font:700 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
+details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
+select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+.steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
+.steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details td:first-child,details th:first-child{text-align:left}
+</style>
+<script src="/assets/js/metrika.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+</head>
+<body>
+<h1 class="page-title">Плотность тела</h1>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание">
+<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button>
+<div class="nav-list" id="nav-list"></div>
+</nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
+const PI=Math.PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.')),rnd=(a,b)=>a+Math.random()*(b-a);
+const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',WATER='#BFE3F2',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+let STOPS=[];const killAll=()=>{STOPS.forEach(x=>x());STOPS=[]};let uid=0;
+const loop=fn=>{let raf,last=performance.now();const t=now=>{const dt=Math.min((now-last)/1000,.05);last=now;fn(dt);raf=requestAnimationFrame(t)};STOPS.push(()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(t)};
+const ease=(a,b,dt,k=6)=>a+(b-a)*Math.min(1,dt*k);
+const MAT=[{id:'al',n:'алюминий',d:2.7,c:'#B8BEC6'},{id:'st',n:'сталь',d:7.8,c:'#6B7078'},{id:'cu',n:'медь',d:8.9,c:'#C77B4A'},{id:'pb',n:'свинец',d:11.3,c:'#4A4F5A'}];
+const MYST=MAT.slice().sort(()=>Math.random()-.5).map((m,i)=>({n:'АБВГ'[i],mat:m,V:+rnd(18,26).toFixed(1)}));
+const nearest=r=>MAT.slice().sort((a,b)=>Math.abs(a.d-r)-Math.abs(b.d-r))[0];
+const ro=Math.round;
+/* график */
+function fitL(r){const n=r.length;if(n<3)return null;let sx=0,sy=0,sxx=0,sxy=0;r.forEach(p=>{sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y});const d=n*sxx-sx*sx;if(d<1e-6)return null;const k=(n*sxy-sx*sy)/d;return{k,b:(sy-k*sx)/n}}
+function chart(cv,o){const c=cv.getContext('2d'),W=640,H=420,m={l:64,r:16,t:20,b:46},X=v=>m.l+v/o.xm*(W-m.l-m.r),Y=v=>H-m.b-v/o.ym*(H-m.t-m.b);
+ c.clearRect(0,0,W,H);c.font='14px '+FONT;c.lineWidth=1;c.strokeStyle=GRID;c.fillStyle=MUT;
+ for(let v=0;v<=o.xm+1e-6;v+=o.xt){c.beginPath();c.moveTo(X(v),Y(0));c.lineTo(X(v),Y(o.ym));c.stroke();c.fillText(f(v,0),X(v)-8,H-m.b+20)}
+ for(let v=0;v<=o.ym+1e-6;v+=o.yt){c.beginPath();c.moveTo(X(0),Y(v));c.lineTo(X(o.xm),Y(v));c.stroke();c.fillText(f(v,0),6,Y(v)+5)}
+ c.fillStyle=INK;c.font='700 14px '+FONT;c.fillText(o.xl,W-90,H-8);c.fillText(o.yl,m.l+8,m.t+10);
+ c.save();c.beginPath();c.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);c.clip();c.lineWidth=2.5;c.strokeStyle=INK;
+ if(o.line){c.beginPath();c.moveTo(X(0),Y(o.line.b));c.lineTo(X(o.xm),Y(o.line.k*o.xm+o.line.b));c.stroke()}
+ c.fillStyle=OR;(o.pts||[]).forEach(q=>{c.beginPath();c.arc(X(q.x),Y(q.y),6,0,7);c.fill()});c.restore()}
+/* мензурка, вид сбоку: шкала на передней стенке, глаз слева */
+const GX={xf:264,xb:336,top:30,bot:390},shiftPx=th=>36*Math.tan(th*PI/180);
+function beaker(c,o){const ppm=(GX.bot-GX.top)/o.max,Y=v=>GX.bot-v*ppm,xc=(GX.xf+GX.xb)/2;c.font='14px '+FONT;
+ if(o.lev>0){c.fillStyle=WATER;c.beginPath();c.moveTo(GX.xf,Y(o.lev)-4);c.quadraticCurveTo(xc,Y(o.lev)+5,GX.xb,Y(o.lev)-4);c.lineTo(GX.xb,GX.bot);c.lineTo(GX.xf,GX.bot);c.closePath();c.fill()}
+ if(o.body){const b=o.body;c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.moveTo(xc,0);c.lineTo(xc,b.y);c.stroke();c.fillStyle=b.c;c.fillRect(xc-20,b.y,40,b.h);c.strokeRect(xc-20,b.y,40,b.h);
+  if(b.bub){c.fillStyle='rgba(255,255,255,.9)';c.strokeStyle=MUT;c.lineWidth=1;[[-16,6],[-6,12],[8,5],[15,14],[0,b.h-8],[-14,b.h-14],[13,b.h-6]].forEach(([dx,dy])=>{c.beginPath();c.arc(xc+dx,b.y+dy,3.5,0,7);c.fill();c.stroke()})}}
+ c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(GX.xf,GX.top);c.lineTo(GX.xf,GX.bot);c.lineTo(GX.xb,GX.bot);c.lineTo(GX.xb,GX.top);c.stroke();
+ c.lineWidth=1.5;c.fillStyle=INK;for(let v=0;v<=o.max+1e-6;v+=o.minor){const mj=Math.abs(v/o.major-ro(v/o.major))<1e-6;c.beginPath();c.moveTo(GX.xf-(mj?16:9),Y(v));c.lineTo(GX.xf,Y(v));c.stroke();if(mj){c.textAlign='right';c.fillText(v,GX.xf-20,Y(v)+5)}}
+ c.textAlign='left';c.fillText('мл',GX.xf-48,GX.top-10);
+ if(o.eye!=null){const ye=Y(o.lev)-240*Math.tan(o.eye*PI/180),ya=ye+(Y(o.lev)-ye)*(GX.xf-60)/(xc-60);c.strokeStyle=MUT;c.lineWidth=1.5;c.setLineDash([6,5]);c.beginPath();c.moveTo(60,ye);c.lineTo(xc,Y(o.lev));c.stroke();c.setLineDash([]);
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.ellipse(60,ye,18,11,0,0,7);c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(66,ye,5,0,7);c.fill();c.fillStyle=OR;c.beginPath();c.arc(GX.xf,ya,6,0,7);c.fill();c.fillText('глаз',40,ye-20)}
+ return{ppm,Y}}
+const row=(id,l)=>`<div class="row"><label for="${id}">${l}</label><input type="range" id="${id}"><output for="${id}"></output></div>`;
+const setR=(el,min,max,step,val)=>{el.min=min;el.max=max;el.step=step;el.value=val};
+/* 1. плотность вещества */
+const M1=[{n:'Вода',d:1,c:'#8EC9E6'},{n:'Лёд',d:.9,c:'#D6EEF7'},{n:'Сосна',d:.4,c:'#D8B77A'},{n:'Алюминий',d:2.7,c:'#B8BEC6'},{n:'Сталь',d:7.8,c:'#6B7078'},{n:'Медь',d:8.9,c:'#C77B4A'},{n:'Свинец',d:11.3,c:'#4A4F5A'}];
+function Den(host){host=wrapIn(host,'pw');let mi=3,V=50;const id='d'+(++uid);
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Два кубика одного объёма: из выбранного вещества и из воды"></canvas><div class="dash"><div class="tile ts"><small>Объём V</small><b></b></div><div class="tile ty"><small>Масса m</small><b></b></div><div class="tile tn"><small>Плотность ρ</small><b></b></div></div><div class="chips">${M1.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==mi}">${m.n}</button>`).join('')}</div><div class="row"><label for="${id}">Объём V</label><input type="range" id="${id}" min="1" max="100" step="1" value="${V}"><output for="${id}"></output></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],inp=$('input',host),msg=$('.msg',host);
+ const upd=()=>{const m=M1[mi],mass=m.d*V;inp.nextElementSibling.textContent=V+' см³';tl[0].textContent=V+' см³';tl[1].textContent=f(mass,1)+' г';tl[2].textContent=f(m.d,1)+' г/см³';msg.innerHTML=`ρ = m / V = ${f(mass,1)} / ${V} = ${f(m.d,1)} г/см³ = ${f(m.d*1000,0)} кг/м³. ${m.d>1?'Кубик тяжелее водяного такого же объёма в '+f(m.d,1)+' раза.':m.d<1?'Кубик легче воды такого же объёма: он плавает.':'Это сама вода.'}`};
+ host.oninput=e=>{if(e.target==inp){V=+inp.value;upd()}};host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){mi=+i;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==mi)));upd()}};
+ loop(()=>{const c=cv.getContext('2d'),m=M1[mi],s=Math.cbrt(V)*50,y0=330;c.clearRect(0,0,640,420);c.font='700 14px '+FONT;c.lineWidth=3;c.strokeStyle=INK;
+  [[110,m,m.d],[390,M1[0],1]].forEach(([x,mm,d],i)=>{c.fillStyle=mm.c;c.fillRect(x,y0-s,s,s);c.strokeRect(x,y0-s,s,s);c.fillStyle=INK;c.fillText(mm.n+' · '+f(d*V,1)+' г',x,y0+26)});
+  c.beginPath();c.moveTo(60,y0);c.lineTo(600,y0);c.stroke()});upd()}
+/* 2. взвешивание на рычажных весах */
+const WT=[100,50,20,20,10,5,2,2,1,.5,.2,.2,.1];
+function Bal(host){host=wrapIn(host,'pw');let mb,on=WT.map(()=>0),ang=0;const nb=()=>{mb=ro(rnd(200,1800))/10;on=WT.map(()=>0)};nb();
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Рычажные весы: слева тело, справа гири"></canvas><div class="dash"><div class="tile ts"><small>Гири на чашке</small><b></b></div><div class="tile ty"><small>Весы</small><b class="sm"></b></div><div class="tile tn"><small>Масса тела</small><b>?</b></div></div><div class="chips">${WT.map((w,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${f(w,w<1?1:0)} г</button>`).join('')}</div><div class="btns"><button class="btn" id="nb" type="button">Новое тело</button><button class="btn" id="cl" type="button">Снять все гири</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),sum=()=>ro(WT.reduce((a,w,i)=>a+on[i]*w,0)*10)/10;
+ const sync=()=>host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(!!on[x.dataset.i])));
+ host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){on[i]=on[i]?0:1;sync()}if(e.target.id=='nb'){nb();sync()}if(e.target.id=='cl'){on=WT.map(()=>0);sync()}};
+ let key='';loop(dt=>{const mw=sum(),d=mb-mw,bal=Math.abs(d)<.05;ang=ease(ang,.21*Math.tanh(d/3),dt);
+  tl[0].textContent=f(mw,1)+' г';tl[1].textContent=bal?'равновесие':d>0?'тело тяжелее':'гири тяжелее';tl[2].textContent=bal?f(mw,1)+' г':'?';
+  const t=bal?`Весы в равновесии: масса тела m = ${f(mw,1)} г. Наименьшая гиря 0,1 г, поэтому масса найдена с точностью до 0,1 г.`:d>0?'Левая чашка тяжелее: добавьте гири.':'Правая чашка тяжелее: уберите лишнюю гирю или замените её на меньшие.';if(t!==key){key=t;msg.textContent=t}
+  const c=cv.getContext('2d'),px=320,py=110,L=220,cs=Math.cos(ang),sn=Math.sin(ang),lx=px-L*cs,ly=py+L*sn,rx=px+L*cs,ry=py-L*sn;
+  c.clearRect(0,0,640,420);c.lineWidth=4;c.strokeStyle=INK;c.lineJoin='round';c.beginPath();c.moveTo(px,py);c.lineTo(px,380);c.moveTo(250,380);c.lineTo(390,380);c.stroke();
+  c.beginPath();c.moveTo(lx,ly);c.lineTo(rx,ry);c.stroke();c.fillStyle=INK;c.beginPath();c.arc(px,py,8,0,7);c.fill();
+  [[lx,ly],[rx,ry]].forEach(([x,y],i)=>{c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x-55,y+120);c.moveTo(x,y);c.lineTo(x+55,y+120);c.stroke();c.lineWidth=4;c.beginPath();c.moveTo(x-60,y+120);c.lineTo(x+60,y+120);c.stroke();
+   if(!i){c.fillStyle='#C77B4A';c.fillRect(x-24,y+120-48,48,48);c.strokeRect(x-24,y+120-48,48,48)}
+   else{let n=0;WT.forEach((w,j)=>{if(on[j]){c.fillStyle=w>=10?'#B8BEC6':'#E6C65A';const bw=w>=10?26:16;c.fillRect(x-56+(n%5)*22,y+120-16-Math.floor(n/5)*16,bw*.8,14);n++}})}});
+  const tip=px+80*Math.sin(Math.max(-1,Math.min(1,ang*4)));c.lineWidth=3;c.beginPath();c.moveTo(px,py);c.lineTo(tip,py+80);c.stroke();c.lineWidth=1.5;c.beginPath();c.moveTo(px-50,py+86);c.lineTo(px+50,py+86);c.stroke();for(let k=-5;k<=5;k++){c.beginPath();c.moveTo(px+k*10,py+86);c.lineTo(px+k*10,py+(k?92:98));c.stroke()}})}
+/* 3. отсчёт по мензурке */
+const CF=[{max:100,major:10,minor:2},{max:250,major:50,minor:5}];
+function Men(host){host=wrapIn(host,'pw');let cfg=0,V0,th=0;const id='n'+(++uid),nv=()=>{V0=cfg?ro(rnd(25,215)):ro(rnd(15,90))};nv();
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка с водой и глаз наблюдателя"></canvas><div class="chips"><button class="chip" type="button" data-c="0" aria-pressed="true">Мензурка 1: цена деления 2 мл</button><button class="chip" type="button" data-c="1" aria-pressed="false">Мензурка 2: цена деления 5 мл</button></div>${row(id,'Положение глаза')}<div class="calc"><label>Ваше показание, мл<input type="number" step="any" id="${id}a" inputmode="decimal"></label><button class="btn p" id="ck" type="button">Проверить</button><button class="btn" id="nw" type="button">Другой уровень</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),eye=$('#'+id,host),msg=$('.msg',host);setR(eye,-15,15,1,0);
+ const lbl=()=>{th=+eye.value;eye.nextElementSibling.textContent=th==0?'на уровне':(th>0?'сверху ':'снизу ')+Math.abs(th)+'°'};lbl();
+ host.oninput=e=>{if(e.target==eye){lbl();msg.textContent=''}};
+ host.onclick=e=>{const c=e.target.dataset.c;if(c!=null){cfg=+c;nv();host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c==cfg)));msg.textContent=''}
+  if(e.target.id=='nw'){nv();msg.textContent='';$('#'+id+'a',host).value=''}
+  if(e.target.id=='ck'){const v=num($('#'+id+'a',host).value),g=CF[cfg].minor;if(isNaN(v)){msg.innerHTML='<span class="bad">Введите число.</span>';return}const ppm=(GX.bot-GX.top)/CF[cfg].max,sh=shiftPx(th)/ppm,ok=Math.abs(v-V0)<=g/2+1e-9;
+   msg.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+`Уровень воды V = ${V0} мл. Цена деления ${g} мл, отсчёт считают с точностью до половины деления: ±${f(g/2,1)} мл.`+(th?` Из-за положения глаза оранжевая метка сдвинута на ${f(Math.abs(sh),1)} мл ${sh>0?'вверх':'вниз'}.`:'')}};
+ loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,Object.assign({lev:V0,eye:th},CF[cfg]))})}
+/* 4. объём погружением */
+function Dip(host){host=wrapIn(host,'pw');const B=[{n:'Тело 1',V:12.4},{n:'Тело 2',V:23.4},{n:'Тело 3',V:37.2}];let bi=1,inn=0,lev=50,by=60;
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка и тело на нити"></canvas><div class="dash"><div class="tile ts"><small>Вода V₁</small><b>50 мл</b></div><div class="tile ty"><small>С телом V₂</small><b></b></div><div class="tile tn"><small>Тело V = V₂ − V₁</small><b></b></div></div><div class="chips">${B.map((b,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==bi}">${b.n}</button>`).join('')}</div><div class="btns"><button class="btn p" id="dp" type="button">Опустить тело</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),h=()=>26+B[bi].V*1.2;
+ host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){bi=+i;inn=0;dp.textContent='Опустить тело';host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==bi)))}if(e.target==dp){inn=!inn;dp.textContent=inn?'Достать тело':'Опустить тело'}};
+ let key='';loop(dt=>{const tg=inn?50+B[bi].V:50,ppm=(GX.bot-GX.top)/100;lev=ease(lev,tg,dt,3);by=ease(by,inn?GX.bot-h():60,dt,3);const set=Math.abs(lev-tg)<.05,v2=ro(lev);
+  tl[1].textContent=inn?v2+' мл':'—';tl[2].textContent=inn&&set?(v2-50)+' мл':'—';const t=inn&&set?`V = V₂ − V₁ = ${v2} − 50 = ${v2-50} мл = ${v2-50} см³ (1 мл = 1 см³). Уровень читают с точностью до половины деления, то есть ±1 мл, поэтому объём тела определён с неточностью до ±2 мл.`:inn?'':'Сначала запишите уровень воды V₁ = 50 мл, затем опустите тело на нити.';if(t!==key){key=t;msg.textContent=t}
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,body:{y:by,h:h(),c:'#C77B4A'}})});}
+/* 5–7. опыт: найти плотность тела */
+function Lab(host,o){host=wrapIn(host,'pw');const id='l'+(++uid),BD=o.mode=='myst'?MYST.map(b=>({n:'Тело '+b.n,mat:b.mat,V:b.V})):o.mode=='known'?MAT.map(m=>({n:m.n[0].toUpperCase()+m.n.slice(1),mat:m,V:22})):[{n:'Маленькое тело',mat:MAT[1],V:6},{n:'Большое тело',mat:MAT[1],V:40}];
+ let bi=o.mode=='known'?2:0,m=null,inn=0,v1=null,bub=0,bv=3,lev=50,by=60,th1=0,th2=0;const sh=t=>10*Math.tan(t*PI/180),rd=Math.round,B=()=>BD[bi],hh=()=>26+B().V*1.2;
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка с водой и тело на нити"></canvas><div class="dash"><div class="tile ts"><small>Масса m</small><b>—</b></div><div class="tile ty"><small>Объём V</small><b>—</b></div><div class="tile tn"><small>Плотность ρ</small><b>—</b></div></div><div class="chips">${BD.map((b,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==bi}">${b.n}</button>`).join('')}</div>${o.eye?row(id+'1','Глаз при отсчёте V₁')+row(id+'2','Глаз при отсчёте V₂'):''}<div class="btns"><button class="btn" id="wg" type="button">Взвесить</button><button class="btn p" id="dp" type="button">Опустить в воду</button>${o.bub?'<button class="btn" id="sk" type="button" disabled>Стряхнуть пузырьки</button>':''}</div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),sk=$('#sk',host);
+ const lb=(el,set)=>{setR(el,-15,15,1,0);const u=()=>{const t=+el.value;set(t);el.nextElementSibling.textContent=t==0?'на уровне':(t>0?'сверху ':'снизу ')+Math.abs(t)+'°'};el.oninput=u;u()};
+ if(o.eye){lb($('#'+id+'1',host),t=>th1=t);lb($('#'+id+'2',host),t=>th2=t)}
+ const rs=()=>{m=null;inn=0;v1=null;bub=0;dp.textContent='Опустить в воду';if(sk)sk.disabled=true};
+ host.onclick=e=>{const t=e.target,i=t.dataset.i;if(i!=null){bi=+i;rs();host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==bi)))}
+  if(t.id=='wg')m=rd((B().mat.d*B().V+rnd(-.2,.2))*2)/2;
+  if(t==dp){inn=!inn;dp.textContent=inn?'Достать тело':'Опустить в воду';if(inn){v1=rd(50+sh(th1));bub=o.bub?1:0;bv=rnd(2,4);if(sk)sk.disabled=!bub}else{v1=null;bub=0;if(sk)sk.disabled=true}}
+  if(t==sk){bub=0;sk.disabled=true}};
+ let key='';loop(dt=>{const V=B().V,tg=inn?50+V+(bub?bv:0):50;lev=ease(lev,tg,dt,3);by=ease(by,inn?GX.bot-hh():60,dt,3);const set=Math.abs(lev-tg)<.05,v2=inn?rd(lev+sh(th2)):null,Vm=inn&&set?v2-v1:null,rho=m!=null&&Vm>0?m/Vm:null;
+  tl[0].textContent=m!=null?f(m,1)+' г':'—';tl[1].textContent=Vm!=null?Vm+' см³':'—';tl[2].textContent=rho!=null?f(rho,2)+' г/см³':'—';
+  let t='Взвесьте тело и опустите его в воду: объём найдёте по подъёму уровня.';
+  if(Vm!=null&&m!=null){if(Vm<=0)t='Объём получился не больше нуля: проверьте отсчёты.';else{const mt=B().mat;t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. ρ = m / V = ${f(m,1)} / ${Vm} = ${f(rho,2)} г/см³ = ${f(rho*1000,0)} кг/м³. `+(o.mode=='myst'?`Ближе всего в таблице: ${nearest(rho).n} (${f(nearest(rho).d,1)} г/см³).`:`Таблица для вещества «${mt.n}»: ${f(mt.d,1)} г/см³. Отличие ${f(Math.abs(rho-mt.d)/mt.d*100,1)} %.`)}}
+  else if(Vm!=null)t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. Теперь взвесьте тело.`;
+  if(t!==key){key=t;msg.textContent=t}
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,eye:o.eye?(inn?th2:th1):null,body:{y:by,h:hh(),c:B().mat.c,bub:inn&&bub&&Math.abs(by-(GX.bot-hh()))<30}})})}
+/* 8. график m(V) */
+function Gr(host){host=wrapIn(host,'cw');let mi=0,p=[];host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График зависимости массы от объёма"></canvas><div class="chips">${MAT.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==0}">${m.n[0].toUpperCase()+m.n.slice(1)}</button>`).join('')}</div><div class="btns"><button class="btn p" id="g1" type="button">Взять тело</button><button class="btn" id="g6" type="button">Взять 6 тел</button><button class="btn" id="gc" type="button">Очистить</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),msg=$('.msg',host),one=()=>{const m=MAT[mi],V=rnd(5,40);p.push({x:V+rnd(-.7,.7),y:m.d*V+rnd(-.25,.25)})},ym=()=>Math.ceil(MAT[mi].d*45/50)*50;
+ host.onclick=e=>{const t=e.target,i=t.dataset.i;if(i!=null){mi=+i;p=[];host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==mi)))}if(t.id=='g1')one();if(t.id=='g6')for(let k=0;k<6;k++)one();if(t.id=='gc')p=[]};
+ let key='';loop(()=>{const F=fitL(p),y=ym();chart(cv,{xm:50,xt:10,ym:y,yt:y/5,xl:'V, см³',yl:'m, г',pts:p,line:F});
+  const t=!p.length?'Выберите вещество и возьмите несколько тел разного объёма.':!F?`Тел: ${p.length}. Для прямой нужно минимум 3 тела разного объёма.`:`Наклон прямой k = Δm / ΔV = ${f(F.k,2)} г/см³. Это и есть плотность вещества. Ближе всего в таблице: ${nearest(F.k).n} (${f(nearest(F.k).d,1)} г/см³).`;if(t!==key){key=t;msg.textContent=t}})}
+/* тренировка */
+const TK=[
+{q:'Масса тела 270 г, объём 100 см³. Найдите плотность.',u:'г/см³',a:2.7,tol:.01,ex:'ρ = m / V = 270 / 100 = 2,7 г/см³.'},
+{q:'Плотность стали 7,8 г/см³. Найдите массу стального бруска объёмом 50 см³.',u:'г',a:390,tol:.5,ex:'m = ρ · V = 7,8 · 50 = 390 г.'},
+{q:'Медная деталь имеет массу 89 г. Плотность меди 8,9 г/см³. Найдите объём детали.',u:'см³',a:10,tol:.1,ex:'V = m / ρ = 89 / 8,9 = 10 см³.'},
+{q:'Плотность алюминия 2,7 г/см³. Выразите её в кг/м³.',u:'кг/м³',a:2700,tol:5,ex:'1 г/см³ = 1000 кг/м³, поэтому 2,7 г/см³ = 2700 кг/м³.'},
+{q:'Уровень воды в мензурке 60 мл. После погружения тела он стал 84 мл. Масса тела 65 г. Найдите плотность.',u:'г/см³',a:2.71,tol:.05,ex:'V = 84 − 60 = 24 мл = 24 см³. ρ = 65 / 24 ≈ 2,7 г/см³ — это алюминий.'},
+{q:'Между отметками 100 и 150 мл на мензурке 10 делений. Найдите цену деления.',u:'мл',a:5,tol:.01,ex:'Цена деления = (150 − 100) / 10 = 5 мл.'},
+{q:'К телу при погружении прилипли пузырьки воздуха. Как изменится найденная плотность?',opts:['Станет больше','Станет меньше','Не изменится'],ok:1,ex:'Пузырьки увеличивают подъём уровня, поэтому объём получается завышенным. Масса не меняется, и ρ = m / V уменьшается.'},
+{q:'Вы смотрите на уровень воды сверху (глаз выше уровня жидкости). Показание мензурки получится…',opts:['завышенным','заниженным','точным'],ok:0,ex:'При взгляде сверху вы видите совмещение с более высокой меткой: показание завышено. Глаз нужно держать на уровне нижней точки мениска.'}];
+function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
+ const rend=()=>{if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
+  const t=TK[k];box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p>${t.opts?`<div class="btns">${t.opts.map((x,i)=>`<button class="btn" data-o="${i}" type="button">${x}</button>`).join('')}</div>`:`<div class="calc"><label>Ответ, ${t.u}<input type="number" step="any" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
+  const fb=$('#fb',box),nx=$('#nx',box),done=ok=>{mark[k]=ok?'ok':'no';if(ok)score++;fb.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+t.ex;box.querySelectorAll('.btn[data-o],#chk').forEach(b=>b.disabled=true);nx.disabled=false;nx.focus()};
+  if(t.opts)box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>done(+b.dataset.o==t.ok));
+  else $('#chk',box).onclick=()=>{const v=num($('#ans',box).value);if(isNaN(v)){fb.innerHTML='<span class="bad">Введите число.</span>';return}done(Math.abs(v-t.a)<=t.tol)};
+  nx.onclick=()=>{k++;rend()}};rend()}
+/* калькуляторы */
+function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Плотность, масса, объём</h3><div class="calc"><label>Найти<select id="wh"><option value="r">ρ</option><option value="m">m</option><option value="v">V</option></select></label><label>m, г<input type="number" step="any" id="cm" value="270"></label><label>V, см³<input type="number" step="any" id="cv" value="100"></label><label>ρ, г/см³<input type="number" step="any" id="cr" value="2.7"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="rm"></div>
+<h3 style="margin-top:16px">Цена деления</h3><div class="calc"><label>Меньшая отметка, мл<input type="number" step="any" id="a1" value="100"></label><label>Большая отметка, мл<input type="number" step="any" id="a2" value="150"></label><label>Делений между ними<input type="number" step="1" id="a3" value="10"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
+ const wh=$('#wh',w),sync=()=>[['r','cr'],['m','cm'],['v','cv']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k);wh.onchange=sync;sync();
+ $('#cb',w).onclick=()=>{const m=num($('#cm',w).value),V=num($('#cv',w).value),r=num($('#cr',w).value),o=$('#rm',w),bad=x=>!(x>0);
+  if(wh.value=='r'){if(bad(m)||bad(V))return o.textContent='Введите положительные m и V.';o.innerHTML=`ρ = m / V = ${f(m)} / ${f(V)} = <span class="ok">${f(m/V,2)} г/см³</span> = ${f(m/V*1000,0)} кг/м³`}
+  else if(wh.value=='m'){if(bad(r)||bad(V))return o.textContent='Введите положительные ρ и V.';o.innerHTML=`m = ρ · V = ${f(r)} · ${f(V)} = <span class="ok">${f(r*V,1)} г</span>`}
+  else{if(bad(m)||bad(r))return o.textContent='Введите положительные m и ρ.';o.innerHTML=`V = m / ρ = ${f(m)} / ${f(r)} = <span class="ok">${f(m/r,1)} см³</span>`}};
+ $('#ab',w).onclick=()=>{const a=num($('#a1',w).value),b=num($('#a2',w).value),n=num($('#a3',w).value),o=$('#am',w);if(!(b>a&&n>0))return o.textContent='Большая отметка должна быть больше меньшей, делений — положительное число.';o.innerHTML=`Цена деления = (${f(b,0)} − ${f(a,0)}) / ${f(n,0)} = <span class="ok">${f((b-a)/n,2)} мл</span>. Отсчёт принимают с точностью ±${f((b-a)/n/2,2)} мл.`}}
+const S=[
+{t:'Что такое плотность',h:`<p class="lead"><span class="pill h">Плотность</span> показывает, какая масса приходится на единицу объёма вещества: <span class="fm">ρ = m / V</span>. Чем плотнее вещество, тем тяжелее кусок одного и того же размера. Плотность — свойство вещества, а не конкретного куска.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите вещество и сравните кубик с кубиком воды того же объёма.</li><li>Меняйте объём: масса растёт, а плотность остаётся прежней.</li><li>Сравните сталь и сосну: во сколько раз различаются их массы при одинаковом объёме?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> масса пропорциональна объёму, а их отношение — плотность. 1 г/см³ = 1000 кг/м³.</div>`,i(d){Den($('#m',d))}},
+{t:'Взвешивание',h:`<p class="lead">Массу тела находят на рычажных весах: на одну чашку кладут тело, на другую — гири, пока весы не придут в равновесие. Масса тела равна общей массе гирь. Подбирать удобно от больших гирь к малым.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Нажмите на гири, чтобы положить их на правую чашку.</li><li>Начните со 100 г: если правая чашка перетянула, уберите гирю и возьмите поменьше.</li><li>Доберитесь до равновесия и прочитайте массу. Нажмите «Новое тело» и повторите.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> точность взвешивания ограничена самой малой гирей. Если наименьшая гиря 0,1 г, массу знаем с точностью до 0,1 г.</div>`,i(d){Bal($('#m',d))}},
+{t:'Мензурка и отсчёт',h:`<p class="lead">Объём жидкости измеряют мензуркой. Сначала найдите <b>цену деления</b>: разность двух подписанных отметок, делённая на число делений между ними. Уровень читают по нижней точке вогнутой поверхности воды (мениска) при взгляде <b>на уровне</b> этой точки.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Найдите цену деления и введите показание, глядя на уровне (положение 0°).</li><li>Сдвиньте глаз вверх и вниз: оранжевая метка на шкале уезжает от истинного уровня.</li><li>Попробуйте обе мензурки: показание принимается с точностью до половины деления.</li></ol></div><div id="m"></div><div class="tip key"><b>Ловушка: неточный отсчёт.</b> Шкала нанесена на передней стенке, а мениск находится посередине сосуда. Взгляд сверху завышает показание, взгляд снизу занижает.</div>`,i(d){Men($('#m',d))}},
+{t:'Объём погружением',h:`<p class="lead">Объём тела неправильной формы находят по подъёму уровня воды. Запишите уровень воды V₁, опустите тело на нити и запишите уровень V₂. Объём тела <span class="fm">V = V₂ − V₁</span>. Один миллилитр равен одному кубическому сантиметру.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите тело и нажмите «Опустить тело».</li><li>Прочитайте V₂ и найдите разность.</li><li>Повторите с другим телом.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> каждый отсчёт точен до ±1 мл, а разность двух отсчётов — до ±2 мл. Чем меньше тело, тем сильнее эта неточность влияет на результат.</div>`,i(d){Dip($('#m',d))}},
+{t:'Опыт: найдите вещество',h:`<p class="lead">Четыре тела А–Г сделаны из разных металлов: алюминия, стали, меди и свинца. Определите плотность каждого и найдите металл по таблице. Для каждого тела нужны два измерения: масса и объём.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите тело и нажмите «Взвесить».</li><li>Нажмите «Опустить в воду» и дождитесь, пока уровень остановится.</li><li>Прочитайте плотность и сравните с таблицей из шпаргалки.</li><li>Повторите для остальных тел.</li></ol></div><div id="m"></div>`,i(d){Lab($('#m',d),{mode:'myst'})}},
+{t:'Ловушка: пузырьки',h:`<p class="lead">При погружении на теле могут остаться пузырьки воздуха. Они занимают место, и уровень воды поднимается выше, чем нужно. Объём тела получается завышенным, а плотность заниженной. Здесь известно вещество, поэтому результат можно сверить с таблицей.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите медь, взвесьте тело и опустите его в воду.</li><li>Сравните найденную плотность с табличной: на сколько она отличается и в какую сторону?</li><li>Приглядитесь к телу, нажмите «Стряхнуть пузырьки» и посмотрите, как изменился результат.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> с пузырьками медь можно принять за сталь. Всегда сверяйте результат с таблицей и стряхивайте или удаляйте пузырьки перед отсчётом.</div>`,i(d){Lab($('#m',d),{mode:'known',bub:1})}},
+{t:'Ловушка: неточный отсчёт',h:`<p class="lead">Если оба отсчёта сделаны под одним углом, постоянный сдвиг метки при вычитании сокращается. Если положение глаза в первый и второй раз разное, ошибка остаётся. На маленьком теле она особенно заметна: объём тела — разность близких чисел.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите маленькое тело, поставьте глаз сверху (+10°) для V₂ и на уровне для V₁.</li><li>Найдите плотность и сравните с таблицей для стали.</li><li>Повторите с большим телом: во сколько раз ошибка меньше?</li><li>Попробуйте одинаковые углы для V₁ и V₂.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> одинаковое положение глаза при обоих отсчётах уменьшает ошибку. Телам лучше брать побольше, чтобы подъём уровня был заметно больше цены деления.</div>`,i(d){Lab($('#m',d),{mode:'size',eye:1})}},
+{t:'График m(V)',h:`<p class="lead">Один опыт может ошибиться из-за пузырька или неточного взгляда. Надёжнее измерить несколько тел из одного вещества и построить график массы от объёма. Точки лягут вдоль прямой из начала координат, а её наклон <span class="fm">k = Δm / ΔV</span> равен плотности.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите вещество и нажмите «Взять 6 тел».</li><li>Посмотрите на точки и на прямую: наклон равен плотности.</li><li>Сравните результат с таблицей и выберите другое вещество.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> чем круче прямая m(V), тем плотнее вещество. Случайные ошибки отдельных точек в графике усредняются.</div>`,i(d){Gr($('#m',d))}},
+{t:'Тренировка',h:`<p class="lead">Восемь задач: расчёт плотности, массы и объёма, перевод единиц, цена деления и две ловушки. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
+{t:'Шпаргалка',h:`<p class="lead">Главное о плотности на одной странице. Калькуляторы внизу считают ρ, m и V и находят цену деления.</p>
+<div class="cs"><div><small>Плотность</small><b>ρ = m / V</b><small>г/см³ или кг/м³</small></div><div><small>Масса</small><b>m = ρ · V</b><small>в граммах или килограммах</small></div><div><small>Объём</small><b>V = m / ρ</b><small>в см³ или м³</small></div><div><small>Объём погружением</small><b>V = V₂ − V₁</b><small>1 мл = 1 см³</small></div></div>
+<details open><summary>Плотности веществ</summary><div><table><tr><th>Вещество<th>г/см³<th>кг/м³</tr><tr><td>Сосна<td>0,4<td>400</tr><tr><td>Лёд<td>0,9<td>900</tr><tr><td>Вода<td>1,0<td>1000</tr><tr><td>Стекло<td>2,5<td>2500</tr><tr><td>Алюминий<td>2,7<td>2700</tr><tr><td>Цинк<td>7,1<td>7100</tr><tr><td>Сталь<td>7,8<td>7800</tr><tr><td>Медь<td>8,9<td>8900</tr><tr><td>Свинец<td>11,3<td>11300</tr><tr><td>Ртуть<td>13,6<td>13600</tr></table></div></details>
+<details><summary>Как измерить плотность тела</summary><div><ul><li>Взвесьте тело на весах: получите массу m.</li><li>Налейте в мензурку воду, запишите V₁.</li><li>Опустите тело на нити, запишите V₂.</li><li>Найдите V = V₂ − V₁ и ρ = m / V.</li><li>Сверьте результат с таблицей.</li></ul></div></details>
+<details><summary>Как читать мензурку</summary><div><ul><li>Цена деления = (большая отметка − меньшая) / число делений между ними.</li><li>Читайте по нижней точке мениска, глаз на уровне этой точки.</li><li>Погрешность отсчёта — половина цены деления.</li></ul></div></details>
+<details><summary>Типичные ошибки</summary><div><ul><li>Пузырьки на теле: объём завышен, плотность занижена.</li><li>Взгляд сверху завышает показание, снизу занижает.</li><li>Разное положение глаза при V₁ и V₂ даёт ошибку в объёме.</li><li>Маленькое тело: разность отсчётов мала, погрешность относительно велика.</li><li>Тело плавает (плотность меньше воды): так объём не найти, нужен груз, который утопит тело.</li><li>Путают граммы с килограммами и см³ с м³: 1 г/см³ = 1000 кг/м³.</li></ul></div></details>
+<div id="cc" style="margin-top:16px"></div>`,i(d){calc(d)}}];
+function table(){}
+const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
+const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));navToggle.setAttribute('aria-label',c?'Развернуть содержание':'Свернуть содержание')};
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.type='button';b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+function go(k){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+ [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button" ${k<S.length-1?'':'disabled'}>Далее →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx0',n).onclick=()=>go(k+1);
+ const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n);table();n.scrollIntoView({block:'nearest'});$('#nav-list .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+</script>
+</body>
+</html>
