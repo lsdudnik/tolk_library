@@ -82,7 +82,10 @@
     label.className = "book-open-label";
     label.textContent = "Открыть материал";
     detail.append(description, label);
-    item.append(cover, detail);
+    const volume = document.createElement("div");
+    volume.className = "book-volume";
+    volume.append(cover, detail);
+    item.append(volume);
     return item;
   }
 
@@ -108,6 +111,16 @@
     const host = document.querySelector("[data-catalog-home]");
     if (!host) return;
     host.replaceChildren();
+    const shelfObserver = "IntersectionObserver" in window
+      && window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ? new IntersectionObserver((entries, observer) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.replace("shelf-awaiting-view", "shelf-first-view");
+          observer.unobserve(target);
+        }
+      })
+      : null;
     const sectionCount = document.querySelector("[data-section-count]");
     if (sectionCount) sectionCount.textContent = `${catalog.sections.length} разделов`;
 
@@ -189,7 +202,13 @@
         bookshelf.className = `bookshelf${section.id === "informatics" ? " bookshelf--informatics" : ""}`;
         bookshelf.setAttribute("aria-label", `Материалы по разделу «${section.name}»`);
         if (featured.length) {
-          featured.forEach((material, index) => bookshelf.append(createBookCard(material, catalog, index + 1)));
+          featured.forEach((material, index) => {
+            const card = createBookCard(material, catalog, index + 1);
+            if (card instanceof HTMLElement) {
+              card.style.setProperty("--shelf-book-delay", `${65 + Math.min(index, 5) * 30}ms`);
+            }
+            bookshelf.append(card);
+          });
         } else {
           bookshelf.classList.add("bookshelf--empty");
           const empty = document.createElement("p");
@@ -213,7 +232,9 @@
         more.append(link);
         wrapper.append(more);
       }
+      if (shelfObserver) wrapper.classList.add("shelf-awaiting-view");
       host.append(wrapper);
+      shelfObserver?.observe(wrapper);
     });
   }
 

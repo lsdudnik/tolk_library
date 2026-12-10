@@ -99,6 +99,19 @@ h1 span { color: var(--orange); }
 .formats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(20px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
 .format-item { display: flex; gap: 14px; align-items: flex-start; padding-top: 14px; border-top: 1px solid rgba(48,50,54,.16); }
 .format-icon { flex: 0 0 auto; width: 22px; height: 28px; color: var(--format-color); }
+@media (hover: hover) and (pointer: fine) {
+  .home-contents .format-icon {
+    transition: transform 180ms ease-out, color 180ms ease-out;
+  }
+  .home-contents .format-item:hover .format-icon {
+    color: color-mix(in srgb, var(--format-color), black 8%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-contents .format-item:hover .format-icon {
+    transform: scale(1.08);
+  }
+}
 .format-name { margin: 0 0 4px; font: 500 var(--heading-panel)/1.25 var(--heading); letter-spacing: -.03em; }
 .format-desc { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
 .format-item--review { --format-color: #C54412; }
@@ -134,6 +147,24 @@ h1 span { color: var(--orange); }
   border-radius: 3px 3px 8px 8px;
   background: linear-gradient(180deg, rgba(216,214,201,.2), rgba(216,214,201,.06));
   box-shadow: 0 12px 18px -17px rgba(48,50,54,.75), 0 5px 0 -2px #ded8c9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-awaiting-view :is(.shelf-heading, .book-item, .bookshelf--exam) {
+    opacity: 0;
+  }
+  .shelf-first-view :is(.shelf-heading, .book-item, .bookshelf--exam) {
+    animation: shelf-first-appearance 180ms ease-out var(--shelf-book-delay, 0ms) backwards;
+  }
+  .shelf-first-view .bookshelf--exam {
+    --shelf-book-delay: 65ms;
+  }
+  :is(.shelf-awaiting-view, .shelf-first-view):focus-within :is(.shelf-heading, .book-item, .bookshelf--exam) {
+    opacity: 1 !important;
+  }
+  @keyframes shelf-first-appearance {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 /* Home shelves stay in one row on desktop; all front-facing books use the shared card size above. */
 #shelves .bookshelf:not(.bookshelf--exam) { flex-wrap: nowrap; }
@@ -194,7 +225,7 @@ h1 span { color: var(--orange); }
   position: absolute; z-index: -1; top: 0; right: 10px; bottom: 0; width: 1px;
   background: rgba(255,255,255,.17); content: "";
 }
-.book:hover { box-shadow: 6px 10px 10px rgba(48,50,54,.2); }
+.book:not(.book-cover):hover { box-shadow: 6px 10px 10px rgba(48,50,54,.2); }
 .book:focus-visible { outline: 3px solid var(--orange-light); outline-offset: 4px; }
 .book-top { font: 700 var(--book-meta-size) var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .88; }
 .book-lang { display: block; margin-top: 2px; opacity: .82; }
@@ -427,6 +458,27 @@ h1 span { color: var(--orange); }
   min-width: 0;
   aspect-ratio: .72;
   align-self: flex-end;
+}
+.bookshelf .book-item::before,
+.bookshelf .book-item::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+.bookshelf .book-item::before {
+  inset: 4px 0 5px 4px;
+  border-radius: 4px;
+  box-shadow: 5px 1px 9px rgba(55, 45, 32, .11);
+}
+.bookshelf .book-item::after {
+  inset: auto -3px -5px;
+  height: 10px;
+  background: radial-gradient(ellipse, rgba(55, 45, 32, .30), transparent 72%);
+}
+.book-volume {
+  position: absolute;
+  inset: 0;
   -webkit-perspective: 1100px;
   perspective: 1100px;
   -webkit-transform-style: preserve-3d;
@@ -477,6 +529,23 @@ h1 span { color: var(--orange); }
   text-decoration: none;
   overflow: hidden;
   box-shadow: 0 4px 8px rgba(48,50,54,.12), inset 0 0 0 3px rgba(216,214,201,.28);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .book-volume {
+    transition: transform 230ms cubic-bezier(.25,.65,.3,1);
+  }
+  .book-detail {
+    transition: box-shadow 230ms ease-out;
+  }
+  .book-item.is-peeked:not(:active) .book-volume {
+    transform: translateY(-4px) scale(1.012);
+  }
+  .book-item.is-peeked:not(:active) .book-detail {
+    box-shadow: 0 7px 14px 1px rgba(48,50,54,.15), inset 0 0 0 3px rgba(216,214,201,.28);
+  }
+  .book-item:active :is(.book-volume, .book-detail) {
+    transition-duration: 100ms;
+  }
 }
 .book-detail p { min-height: 0; margin: 0; overflow-y: auto; overflow-wrap: anywhere; hyphens: auto; color: var(--ink-soft); font-size: 14px; line-height: 1.35; }
 .book-open-label { display: flex; flex: 0 0 auto; min-height: 44px; align-items: center; color: var(--orange-ink); font: 700 15px var(--body); }
