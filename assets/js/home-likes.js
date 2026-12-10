@@ -29,7 +29,11 @@
   function getVisitorId() {
     let id = localStorage.getItem(storageKey);
     if (!uuidPattern.test(id ?? "")) {
-      id = crypto.randomUUID();
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      id = [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
       localStorage.setItem(storageKey, id);
     }
     return id;
@@ -43,7 +47,8 @@
     const url = new URL(`/rest/v1/rpc/${functionName}`, supabaseUrl);
     const readCount = visitorId === undefined;
     const headers = { apikey: supabaseKey };
-    const options = { headers, signal: AbortSignal.timeout(8000) };
+    const controller = new AbortController();
+    const options = { headers, signal: controller.signal };
     if (readCount) {
       options.cache = "no-store";
     } else {
@@ -51,9 +56,14 @@
       options.body = JSON.stringify({ p_visitor_id: visitorId });
       headers["Content-Type"] = "application/json";
     }
-    const response = await fetch(url, options);
-    if (!response.ok) throw new Error("Likes request failed");
-    return response.json();
+    const timer = setTimeout(() => controller.abort(), readCount ? 8000 : 15000);
+    try {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error("Likes request failed");
+      return await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   function showCount(total) {
