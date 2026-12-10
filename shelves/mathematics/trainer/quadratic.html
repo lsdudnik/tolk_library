@@ -53,6 +53,7 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .top h2{flex:1;min-width:0}
 .top .btn{flex:0 0 auto}
+.top #fs{width:26px;height:26px;min-height:0;padding:0;margin:-2px 0 0 auto;font:700 16px/1 var(--mono);display:grid;place-items:center}
 #nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer}
 #nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
 #nl button:disabled{opacity:.45;cursor:default}
@@ -227,7 +228,7 @@ function play(host,showD){host.innerHTML=`<div class="pg">${['a','b','c'].map((v
   const D=b*b-4*a*c;q.innerHTML=`<p class="mono">${eqs(a,b,c)}</p><p>a = ${num(a)}, b = ${num(b)}, c = ${num(c)}</p>`+(showD?`<p>D = ${num(D)} — ${D>0?'два корня':D===0?'один корень':'корней нет'}</p>`:'')};
  rs.forEach(x=>x.oninput=u);u()}
 
-function intro(){card().innerHTML=`<h2><em>1</em>Что такое квадратное уравнение</h2>
+function intro(){card().innerHTML=`<h2><em>01</em>Что такое квадратное уравнение</h2>
 <div class="cols">
 <div><p>Квадратное уравнение имеет вид <br class="d"><span class="mono">ax² + bx + c = 0</span>, где a ≠ 0.</p>
 <p>Числа a, b и c — коэффициенты. <br class="d">Найти корни — значит найти все x, <br class="d">при которых равенство верно.</p></div>
@@ -235,7 +236,7 @@ function intro(){card().innerHTML=`<h2><em>1</em>Что такое квадра�
 <p>В тренажёре корни всегда рациональные: <br class="d">целые числа или обыкновенные дроби. <br class="d">Иногда корней нет совсем — вы научитесь это замечать.</p></div>
 </div><div id="pl"></div>${pager(null,1)}`;play($('#pl'),0)}
 
-function dis(){card().innerHTML=`<h2><em>2</em>Решение через дискриминант</h2>
+function dis(){card().innerHTML=`<h2><em>02</em>Решение через дискриминант</h2>
 <p>Дискриминант D = b² − 4ac показывает, сколько корней у уравнения.</p>
 <p>Разберём пример <span class="mono">x² − 5x + 6 = 0</span>. <br class="d">Нажимайте «Дальше».</p><div id="st"></div>
 <h3>Три случая</h3>
@@ -247,7 +248,7 @@ function dis(){card().innerHTML=`<h2><em>2</em>Решение через дис�
 <h3>Попробуйте сами</h3><div id="pl"></div>${pager(0,2)}`;
  stepper($('#st'),['Выпишите коэффициенты:<br>a = 1, b = −5, c = 6.','Найдите дискриминант:<br>D = (−5)² − 4·1·6 = 25 − 24 = 1.','D &gt; 0, значит два корня:<br>x = (5 ± √1) / 2.','Посчитайте корни:<br>x₁ = (5 − 1) / 2 = 2<br>x₂ = (5 + 1) / 2 = 3','<b>Ответ: 2 и 3.</b>']);play($('#pl'),1)}
 
-function viet(){card().innerHTML=`<h2><em>3</em>Решение по теореме Виета</h2>
+function viet(){card().innerHTML=`<h2><em>03</em>Решение по теореме Виета</h2>
 <div class="cols">
 <div><p>Для уравнения <span class="mono">x² + bx + c = 0</span> <br class="d">корни связаны с коэффициентами:<br>x₁ + x₂ = −b<br>x₁·x₂ = c</p>
 <p>Разберём пример <span class="mono">x² − 7x + 10 = 0</span>. <br class="d">Нажимайте «Дальше».</p></div>
@@ -267,14 +268,14 @@ function viet(){card().innerHTML=`<h2><em>3</em>Решение по теорем
   $('#vr').innerHTML=`Сумма: ${fr(s)} (нужно 7)<br>Произведение: ${fr(p)} (нужно 10)<br>`+(eq(s,[7,1])&&eq(p,[10,1])?'<b class="ok">Пара подходит.</b>':'<b class="bad">Пара не подходит.</b>')};
  $('#u').oninput=$('#w').oninput=f}
 
-function which(){card().innerHTML=`<h2><em>4</em>Какой метод выбрать</h2>
+function which(){card().innerHTML=`<h2><em>04</em>Какой метод выбрать</h2>
 <div class="cols">
 <div><h3>Виета удобна, когда</h3><p>уравнение приведённое или легко сокращается до a = 1, <br class="d">а числа небольшие. <br class="d">Например: <span class="mono">x² − 9x + 20 = 0</span>.</p></div>
 <div><h3>Дискриминант удобен, когда</h3><p>корни дробные, коэффициенты неудобные <br class="d">или вы не уверены, что корни есть. <br class="d">Например: <span class="mono">2x² + 3x − 2 = 0</span>. <br class="d">Он работает всегда.</p></div>
 </div>
 <h3>Как проверить себя</h3><p>Подставьте корни в уравнение. <br class="d">Сумма корней должна быть равна −b/a, <br class="d">а произведение — c/a.</p>${pager(2,4)}`}
 
-function setup(){card().innerHTML=`<h2><em>5</em>Настройка тренировки</h2>
+function setup(){card().innerHTML=`<h2><em>05</em>Настройка тренировки</h2>
 <div class="cols">
 <div><p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p></div>
 <div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. <br class="d">Выберите ник вместе с учителем.</p></div>
