@@ -581,6 +581,27 @@
       "homeOrder": 13
     },
     {
+      "id": "quadratic-equations",
+      "title": "Квадратные уравнения",
+      "description": "Разберите дискриминант и теорему Виета, выберите удобный метод и решите квадратные уравнения с рациональными корнями — с подсказками, разбором и отчётом.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": [
+        "квадратные уравнения",
+        "дискриминант",
+        "теорема Виета",
+        "корни",
+        "алгебра",
+        "математика"
+      ],
+      "url": "shelves/mathematics/trainer/quadratic.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 5,
+      "homeOrder": 14
+    },
+    {
       "id": "stress-trainer-ege",
       "title": "Ударения",
       "coverNote": "ЕГЭ",
