@@ -1,7 +1,23 @@
 (() => {
+  const homeCover = document.querySelector(".home-cover");
+  const robotAnimation = homeCover?.querySelector(".home-cover-art source");
+  if (robotAnimation && "IntersectionObserver" in window) {
+    let sceneVisible = false;
+    const updateRobotAnimation = () => {
+      robotAnimation.media = sceneVisible && !document.hidden
+        ? "(prefers-reduced-motion: no-preference)"
+        : "not all";
+    };
+    new IntersectionObserver(([entry]) => {
+      sceneVisible = entry.isIntersecting && entry.intersectionRatio > 0;
+      updateRobotAnimation();
+    }).observe(homeCover);
+    document.addEventListener("visibilitychange", updateRobotAnimation);
+  }
+
   const initializeInteractions = () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const homeHeader = document.querySelector(".home-cover") && document.querySelector(".page-header");
+  const homeHeader = homeCover && document.querySelector(".page-header");
   if (homeHeader && "onscrollend" in document) {
     const scenes = document.querySelectorAll(".home-cover, .home-contents, #shelves, #author");
     let previousTop = window.scrollY;
