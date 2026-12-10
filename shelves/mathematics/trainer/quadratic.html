@@ -40,7 +40,19 @@
 html,body{margin:0;min-height:100%}
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
 .tm{width:min(1440px,calc(100% - 32px));margin:8px auto 32px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
-#nl{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+#nl{display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
+.nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+#nav.collapsed #nl{display:none}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h2{flex:1;min-width:0}
+.top .btn{flex:0 0 auto}
 #nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer}
 #nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
 #nl button:disabled{opacity:.45;cursor:default}
@@ -60,7 +72,7 @@ p{margin:0 0 12px;max-width:820px}
 .btn.fill{background:var(--or);color:#fff}
 .btn.sec{border-color:var(--bd);color:var(--ink)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn:focus-visible,input:focus-visible,#nl button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 .chip.on{background:var(--or);color:#fff}
 .q{background:#EEE9DA;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;margin:10px 0;max-width:820px}
 #pl .q{min-height:118px}
@@ -93,16 +105,19 @@ tr{break-inside:avoid}
 .setup-actions{margin-top:24px}
 ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{margin:0}.leg ul ul{margin:4px 0}
 .card{overflow-wrap:break-word}.eqbig{overflow-wrap:anywhere}
-@media screen and (max-width:820px){.tm{grid-template-columns:1fr}#nl{position:static;flex-direction:row;flex-wrap:wrap}#nl button span{display:none}}
+@media screen and (max-width:820px){.tm,.tm.nav-collapsed{grid-template-columns:1fr;gap:12px}#nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start}#nl{position:static;flex-direction:row;flex-wrap:wrap}.nav-toggle{width:auto;flex:0 0 auto}.nav-collapsed .nav-toggle{width:auto;padding:10px 12px}.nav-collapsed .nav-toggle .label{display:inline}#nl button span{display:none}}
 @media screen and (max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:6px;margin:0 0 10px;background:#fff}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 96px;color:var(--mut);font-weight:700}td:last-child{border-bottom:0}}
 .print-head{display:none}
-@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nl,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
+@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nav,#fs,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
 </style>
 </head>
 <body>
 <div class="print-head"><img src="/assets/images/favicon.svg" width="36" height="36" alt=""><span>ТОЛКовая<br>методичка</span></div>
-<div class="tm" data-embed-workspace>
-<nav id="nl" aria-label="Содержание"></nav>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание">
+<button type="button" class="nav-toggle" id="navt" aria-controls="nl" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button>
+<div id="nl"></div>
+</nav>
 <div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
 <script>
@@ -180,6 +195,11 @@ function judge(e,m,f){const bad={bad:'Введите числа или дроб�
 const STEPS=['Что это','Дискриминант','Виета','Выбор метода','Настройка','Тренировка','Отчёт'],MODES={d:'Дискриминант',v:'Виета',m:'Любой'};
 const S={step:0,name:'',n:5,mode:'d',list:[],i:0,res:[],done:0,cur:null};
 const card=()=>$('#card');
+const NAV_KEY='tolk-quadratic-nav-collapsed',navEl=$('#nav'),navToggle=$('#navt');
+function setNavCollapsed(c,persist=true){navEl.classList.toggle('collapsed',c);$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));const label=c?'Развернуть меню разделов':'Свернуть меню разделов';navToggle.setAttribute('aria-label',label);navToggle.title=label;navToggle.lastElementChild.textContent=c?'›':'‹';if(persist){try{localStorage.setItem(NAV_KEY,c?'1':'0')}catch(e){}}}
+let navSaved=false;try{navSaved=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
+setNavCollapsed(navSaved,false);
+navToggle.onclick=()=>setNavCollapsed(!navEl.classList.contains('collapsed'));
 const KEY='tolk-quadratic-v1',el=e=>(e.acc||0)+(Date.now()-e.t0);
 function save(){try{const e=S.cur;if(S.step===5&&e&&!e.fin){e.acc=el(e);e.t0=Date.now()}localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='cur'?undefined:v))}catch(_){}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
@@ -193,6 +213,8 @@ function render(){const nl=$('#nl');nl.innerHTML='';
  $('#bar').style.width=(S.step===5?S.i/S.n*100:S.step/6*100)+'%';
  card().innerHTML='';[intro,dis,viet,which,setup,train,report][S.step]();
  card().classList.toggle('is-report',S.step===6);
+ const h2=card().querySelector('h2');
+ if(h2&&document.fullscreenEnabled&&top===self){const topRow=document.createElement('div');topRow.className='top';h2.before(topRow);topRow.appendChild(h2);const fs=E('button','btn','⛶');fs.type='button';fs.id='fs';fs.title='На весь экран';fs.setAttribute('aria-label','На весь экран');fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();topRow.appendChild(fs)}
  card().onclick=e=>{const g=e.target.dataset&&e.target.dataset.go;if(g!=null)go(+g)};save()}
 
 function stepper(host,steps){let k=0;const r=()=>{const last=k===steps.length-1;
