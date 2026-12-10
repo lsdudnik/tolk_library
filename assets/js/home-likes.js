@@ -8,6 +8,8 @@
   const exactCount = new Intl.NumberFormat("ru");
   const compactCount = new Intl.NumberFormat("ru", { notation: "compact", maximumFractionDigits: 0 });
   const storageKey = "tolk_homepage_like_visitor";
+  const countCacheKey = "tolk_homepage_like_count";
+  const countCacheMaxAge = 5 * 60 * 1000;
   const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const errorMessage = "Не удалось сохранить лайк. Попробуйте ещё раз.";
   const { supabaseUrl, supabaseKey } = button.dataset;
@@ -39,14 +41,38 @@
     }
 
     const url = new URL(`/rest/v1/rpc/${functionName}`, supabaseUrl);
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { apikey: supabaseKey, "Content-Type": "application/json" },
-      body: JSON.stringify(visitorId === undefined ? {} : { p_visitor_id: visitorId }),
-      signal: AbortSignal.timeout(8000),
-    });
+    const readCount = visitorId === undefined;
+    const headers = { apikey: supabaseKey };
+    const options = { headers, signal: AbortSignal.timeout(8000) };
+    if (readCount) {
+      options.cache = "no-store";
+    } else {
+      options.method = "POST";
+      options.body = JSON.stringify({ p_visitor_id: visitorId });
+      headers["Content-Type"] = "application/json";
+    }
+    const response = await fetch(url, options);
     if (!response.ok) throw new Error("Likes request failed");
     return response.json();
+  }
+
+  function showCount(total) {
+    count.textContent = (total < 100000 ? exactCount : compactCount).format(total);
+    count.title = exactCount.format(total);
+    count.hidden = false;
+    button.setAttribute("aria-label", `${buttonLabel}. Всего лайков: ${count.title}`);
+  }
+
+  function restoreCount() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(countCacheKey));
+      const age = Date.now() - cached?.savedAt;
+      if (age >= 0 && age < countCacheMaxAge && Number.isSafeInteger(cached.total) && cached.total >= 0) {
+        showCount(cached.total);
+      }
+    } catch {
+      // A blocked or invalid cache does not prevent a server request.
+    }
   }
 
   async function refreshCount() {
@@ -54,10 +80,8 @@
     try {
       const total = await request("tolk_homepage_like_count");
       if (currentRequest !== countRequest || !Number.isSafeInteger(total) || total < 0) return;
-      count.textContent = (total < 100000 ? exactCount : compactCount).format(total);
-      count.title = exactCount.format(total);
-      count.hidden = false;
-      button.setAttribute("aria-label", `${buttonLabel}. Всего лайков: ${count.title}`);
+      showCount(total);
+      localStorage.setItem(countCacheKey, JSON.stringify({ total, savedAt: Date.now() }));
     } catch {
       // Keep the last confirmed value, if available.
     }
@@ -105,6 +129,7 @@
     }
   });
 
-  restoreLike();
+  restoreCount();
   refreshCount();
+  restoreLike();
 })();
