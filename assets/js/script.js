@@ -20,28 +20,34 @@
   const homeHeader = homeCover && document.querySelector(".page-header");
   if (homeHeader && "onscrollend" in document) {
     const scenes = document.querySelectorAll(".home-cover, .home-contents, #shelves, #author");
+    const approachDistance = 32;
     let previousTop = window.scrollY;
+    let correctionTarget = null;
+
     document.addEventListener("scrollend", () => {
-      const direction = Math.sign(window.scrollY - previousTop);
-      previousTop = window.scrollY;
-      if (reducedMotion.matches) return;
+      const currentTop = window.scrollY;
+      const direction = Math.sign(currentTop - previousTop);
+      previousTop = currentTop;
+      const completedCorrection = correctionTarget !== null && Math.abs(currentTop - correctionTarget) <= 1;
+      correctionTarget = null;
+      if (!direction || reducedMotion.matches || completedCorrection) return;
 
       const root = document.documentElement;
       const maxScroll = root.scrollHeight - root.clientHeight;
-      const headerHeight = homeHeader.offsetHeight;
-      const approachDistance = Math.min(88, (root.clientHeight - headerHeight) * .1);
+      const headerOffset = homeHeader.classList.contains("is-hidden") ? 0 : homeHeader.offsetHeight;
       let nearest = null;
 
       for (const scene of scenes) {
         const margin = parseFloat(getComputedStyle(scene).scrollMarginTop) || 0;
-        const top = window.scrollY + scene.getBoundingClientRect().top - headerHeight - margin;
-        const distance = Math.min(maxScroll, Math.max(0, top)) - window.scrollY;
+        const top = currentTop + scene.getBoundingClientRect().top - headerOffset - margin;
+        const distance = Math.min(maxScroll, Math.max(0, top)) - currentTop;
         if (Math.sign(distance) === direction && Math.abs(distance) < Math.abs(nearest ?? approachDistance)) {
           nearest = distance;
         }
       }
 
       if (nearest !== null && Math.abs(nearest) > 1) {
+        correctionTarget = currentTop + nearest;
         window.scrollBy({ top: nearest, behavior: "smooth" });
       }
     });
