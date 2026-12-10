@@ -576,7 +576,8 @@ h1 span { color: var(--orange); }
 .home-cover-copy h1 { font-size: min(82px, 11.65cqw); }
 .home-cover-copy .intro-copy { margin-bottom: 32px; font-size: 20px; }
 .home-cover .scroll-cue { width: min(100%, 240px); }
-.home-cover-image { display: block; justify-self: end; width: 90%; max-width: 413.1px; height: auto; }
+.home-cover-art { justify-self: end; width: 90%; max-width: 413.1px; }
+.home-cover-image { display: block; width: 100%; height: auto; }
 :is(.home-contents, .about.author) {
   max-width: 1180px;
   margin-inline: auto;
@@ -617,9 +618,8 @@ h1 span { color: var(--orange); }
   font: 500 var(--text-body)/1.25 var(--heading);
 }
 @media (max-width: 900px) {
-  .home-cover { grid-template-columns: minmax(0, 1fr); }
   .home-cover-copy h1 { font-size: min(var(--heading-display), 11cqw); }
-  .home-cover-image { width: 76.5%; max-width: 290.7px; }
+  .home-cover-art { width: 100%; max-width: 290.7px; }
 }
 @media (max-width: 680px) {
   .home-cover { min-height: calc(100svh - 76px); }
