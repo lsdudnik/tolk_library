@@ -76,6 +76,10 @@ input[type=text]:disabled{background:#ECECEC}
 input[type=range]{accent-color:var(--or);vertical-align:middle}
 .pg{display:grid;gap:6px;max-width:460px;margin:10px 0}
 .pg label{display:grid;grid-template-columns:28px 1fr 28px;gap:10px;align-items:center;font:700 var(--fs-body) var(--mono)}
+.cols{display:grid;gap:0 40px;align-items:start}
+.cols>*{min-width:0}
+@media screen and (min-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}br.d{display:none}}
+@media screen and (min-width:1000px){.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}.pg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:6px 32px}}
 .mono{font-family:var(--mono);font-weight:700}
 table{border-collapse:collapse;width:100%;font:var(--fs-code)/1.45 var(--body);margin:10px 0}
 th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
@@ -195,30 +199,39 @@ function play(host,showD){host.innerHTML=`<div class="pg">${['a','b','c'].map((v
  rs.forEach(x=>x.oninput=u);u()}
 
 function intro(){card().innerHTML=`<h2><em>1</em>Что такое квадратное уравнение</h2>
-<p>Квадратное уравнение имеет вид<br><span class="mono">ax² + bx + c = 0</span>, где a ≠ 0.</p>
-<p>Числа a, b и c — коэффициенты.<br>Найти корни — значит найти все x,<br>при которых равенство верно.</p>
-<p>Подвигайте ползунки:<br>посмотрите, как коэффициенты попадают в уравнение,<br>и обратите внимание на знаки.</p><div id="pl"></div>
-<p>В тренажёре корни всегда рациональные:<br>целые числа или обыкновенные дроби.<br>Иногда корней нет совсем — вы научитесь это замечать.</p>${pager(null,1)}`;play($('#pl'),0)}
+<div class="cols">
+<div><p>Квадратное уравнение имеет вид <br class="d"><span class="mono">ax² + bx + c = 0</span>, где a ≠ 0.</p>
+<p>Числа a, b и c — коэффициенты. <br class="d">Найти корни — значит найти все x, <br class="d">при которых равенство верно.</p></div>
+<div><p>Подвигайте ползунки: <br class="d">посмотрите, как коэффициенты попадают в уравнение, <br class="d">и обратите внимание на знаки.</p>
+<p>В тренажёре корни всегда рациональные: <br class="d">целые числа или обыкновенные дроби. <br class="d">Иногда корней нет совсем — вы научитесь это замечать.</p></div>
+</div><div id="pl"></div>${pager(null,1)}`;play($('#pl'),0)}
 
 function dis(){card().innerHTML=`<h2><em>2</em>Решение через дискриминант</h2>
 <p>Дискриминант D = b² − 4ac показывает, сколько корней у уравнения.</p>
-<p>Разберём пример <span class="mono">x² − 5x + 6 = 0</span>.<br>Нажимайте «Дальше».</p><div id="st"></div>
+<p>Разберём пример <span class="mono">x² − 5x + 6 = 0</span>. <br class="d">Нажимайте «Дальше».</p><div id="st"></div>
 <h3>Три случая</h3>
+<div class="cols cols3">
 <p><b>D &gt; 0</b> — два корня:<br>x = (−b ± √D) / 2a</p>
 <p><b>D = 0</b> — один корень:<br>x = −b / 2a</p>
 <p><b>D &lt; 0</b> — корней нет.</p>
+</div>
 <h3>Попробуйте сами</h3><div id="pl"></div>${pager(0,2)}`;
  stepper($('#st'),['Выпишите коэффициенты:<br>a = 1, b = −5, c = 6.','Найдите дискриминант:<br>D = (−5)² − 4·1·6 = 25 − 24 = 1.','D &gt; 0, значит два корня:<br>x = (5 ± √1) / 2.','Посчитайте корни:<br>x₁ = (5 − 1) / 2 = 2<br>x₂ = (5 + 1) / 2 = 3','<b>Ответ: 2 и 3.</b>']);play($('#pl'),1)}
 
 function viet(){card().innerHTML=`<h2><em>3</em>Решение по теореме Виета</h2>
-<p>Для уравнения <span class="mono">x² + bx + c = 0</span><br>корни связаны с коэффициентами:<br>x₁ + x₂ = −b<br>x₁·x₂ = c</p>
-<p>Разберём пример <span class="mono">x² − 7x + 10 = 0</span>.<br>Нажимайте «Дальше».</p><div id="st"></div>
-<h3>Проверьте свою пару</h3><p>Введите два числа для этого же уравнения<br>и посмотрите, подходят ли они.</p>
-<label class="fl">x₁ <input type="text" id="u"></label><label class="fl">x₂ <input type="text" id="w"></label><div class="q" id="vr" role="status"></div>
-<h3>Если a ≠ 1</h3>
-<ol><li>Если все коэффициенты делятся на одно число, разделите на него.<br>Например:<br><span class="mono">2x² − 10x + 12 = 0</span><br>даёт <span class="mono">x² − 5x + 6 = 0</span>.</li>
+<div class="cols">
+<div><p>Для уравнения <span class="mono">x² + bx + c = 0</span> <br class="d">корни связаны с коэффициентами:<br>x₁ + x₂ = −b<br>x₁·x₂ = c</p>
+<p>Разберём пример <span class="mono">x² − 7x + 10 = 0</span>. <br class="d">Нажимайте «Дальше».</p></div>
+<div id="st"></div>
+</div>
+<div class="cols">
+<div><h3>Проверьте свою пару</h3><p>Введите два числа для этого же уравнения <br class="d">и посмотрите, подходят ли они.</p>
+<label class="fl">x₁ <input type="text" id="u"></label><label class="fl">x₂ <input type="text" id="w"></label><div class="q" id="vr" role="status"></div></div>
+<div><h3>Если a ≠ 1</h3>
+<ol><li>Если все коэффициенты делятся на одно число, разделите на него.<br class="d">Например:<br class="d"><span class="mono">2x² − 10x + 12 = 0</span><br class="d">даёт <span class="mono">x² − 5x + 6 = 0</span>.</li>
 <li>Решите приведённое уравнение по Виету:<br>корни 2 и 3.</li>
-<li>Если на число не делится, используйте общие формулы:<br>x₁ + x₂ = −b/a<br>x₁·x₂ = c/a</li></ol>${pager(1,3)}`;
+<li>Если на число не делится, используйте общие формулы:<br>x₁ + x₂ = −b/a<br>x₁·x₂ = c/a</li></ol></div>
+</div>${pager(1,3)}`;
  stepper($('#st'),['Запишите коэффициенты:<br>a = 1, b = −7, c = 10.','Запишите формулы Виета:<br>x₁ + x₂ = −b = 7<br>x₁·x₂ = c = 10','Подберите пары чисел с произведением 10:<br>1·10, сумма 11<br>2·5, сумма 7 — подходит.','Проверьте подстановкой:<br>2² − 7·2 + 10 = 0<br>5² − 7·5 + 10 = 0','<b>Ответ: 2 и 5.</b>']);
  const f=()=>{const a=parse($('#u').value),b=parse($('#w').value);if(!a||!b){$('#vr').textContent='';return}
   const s=R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),p=R(a[0]*b[0],a[1]*b[1]);
@@ -226,14 +239,21 @@ function viet(){card().innerHTML=`<h2><em>3</em>Решение по теорем
  $('#u').oninput=$('#w').oninput=f}
 
 function which(){card().innerHTML=`<h2><em>4</em>Какой метод выбрать</h2>
-<h3>Виета удобна, когда</h3><p>уравнение приведённое или легко сокращается до a = 1,<br>а числа небольшие.<br>Например: <span class="mono">x² − 9x + 20 = 0</span>.</p>
-<h3>Дискриминант удобен, когда</h3><p>корни дробные, коэффициенты неудобные<br>или вы не уверены, что корни есть.<br>Например: <span class="mono">2x² + 3x − 2 = 0</span>.<br>Он работает всегда.</p>
-<h3>Как проверить себя</h3><p>Подставьте корни в уравнение.<br>Сумма корней должна быть равна −b/a,<br>а произведение — c/a.</p>${pager(2,4)}`}
+<div class="cols">
+<div><h3>Виета удобна, когда</h3><p>уравнение приведённое или легко сокращается до a = 1, <br class="d">а числа небольшие. <br class="d">Например: <span class="mono">x² − 9x + 20 = 0</span>.</p></div>
+<div><h3>Дискриминант удобен, когда</h3><p>корни дробные, коэффициенты неудобные <br class="d">или вы не уверены, что корни есть. <br class="d">Например: <span class="mono">2x² + 3x − 2 = 0</span>. <br class="d">Он работает всегда.</p></div>
+</div>
+<h3>Как проверить себя</h3><p>Подставьте корни в уравнение. <br class="d">Сумма корней должна быть равна −b/a, <br class="d">а произведение — c/a.</p>${pager(2,4)}`}
 
 function setup(){card().innerHTML=`<h2><em>5</em>Настройка тренировки</h2>
-<p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p>
-<p class="leg">Не пишите фамилию: это персональные данные.<br>Придумайте ник вместе с учителем.</p>
-<h3>Сколько уравнений</h3><div class="row" id="cn"></div><h3>Режим</h3><div class="row" id="md"></div><div class="msg bad" id="msg" role="status"></div>
+<div class="cols">
+<div><p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p></div>
+<div><p class="leg">Не пишите фамилию: это персональные данные. <br class="d">Придумайте ник вместе с учителем.</p></div>
+</div>
+<div class="cols">
+<div><h3>Сколько уравнений</h3><div class="row" id="cn"></div></div>
+<div><h3>Режим</h3><div class="row" id="md"></div></div>
+</div><div class="msg bad" id="msg" role="status"></div>
 <button class="btn fill" id="go">Начать</button>${pager(3,null)}`;
  const chips=(id,items,cur,set)=>{const h=$(id);items.forEach(([v,t])=>{const b=E('button','btn chip'+(v===cur()?' on':''),t);b.onclick=()=>{set(v);h.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')};h.append(b)})};
  chips('#cn',[3,5,10,15,20].map(x=>[x,x]),()=>S.n,v=>S.n=v);chips('#md',Object.entries(MODES),()=>S.mode,v=>S.mode=v);
