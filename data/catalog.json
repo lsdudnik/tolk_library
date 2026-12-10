@@ -503,8 +503,8 @@
       "url": "shelves/mathematics/practicum/fractions.html",
       "status": "published",
       "showOnHome": true,
-      "order": 1,
-      "homeOrder": 10
+      "order": 3,
+      "homeOrder": 12
     },
     {
       "id": "proportions",
@@ -527,8 +527,8 @@
       "url": "shelves/mathematics/practicum/proportions.html",
       "status": "published",
       "showOnHome": true,
-      "order": 2,
-      "homeOrder": 11
+      "order": 4,
+      "homeOrder": 13
     },
     {
       "id": "percent",
@@ -550,8 +550,8 @@
       "url": "shelves/mathematics/practicum/percent.html",
       "status": "published",
       "showOnHome": true,
-      "order": 3,
-      "homeOrder": 12
+      "order": 5,
+      "homeOrder": 14
     },
     {
       "id": "graphs-of-functions",
@@ -577,8 +577,8 @@
       "url": "shelves/mathematics/reference/graphs_of_functions.html",
       "status": "published",
       "showOnHome": true,
-      "order": 4,
-      "homeOrder": 13
+      "order": 2,
+      "homeOrder": 11
     },
     {
       "id": "quadratic-equations",
@@ -598,8 +598,8 @@
       "url": "shelves/mathematics/trainer/quadratic.html",
       "status": "published",
       "showOnHome": true,
-      "order": 5,
-      "homeOrder": 14
+      "order": 1,
+      "homeOrder": 10
     },
     {
       "id": "stress-trainer-ege",
