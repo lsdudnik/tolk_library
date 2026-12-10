@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Сила трения и наклонная плоскость: измерьте силу трения динамометром, найдите коэффициент трения и ускорение тела на наклонной плоскости.">
+<title>Сила трения и наклонная плоскость — ТОЛКовая методичка</title>
+<meta name="claude:search" content="Интерактивный практикум по физике: сила трения и наклонная плоскость. Трение покоя и скольжения, опыт с динамометром, коэффициент трения, разложение силы тяжести, угол срыва, ускорение на наклонной плоскости, тренировка и шпаргалка.">
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/practicum/friction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Сила трения и наклонная плоскость — ТОЛКовая методичка">
+<meta property="og:description" content="Трение, коэффициент трения и тело на наклонной плоскости: объяснения, интерактивы, тренировка и шпаргалка.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/practicum/friction.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2250">
+<meta property="og:image:height" content="2250">
+<meta property="og:image:alt" content="ТОЛКовая методичка">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Сила трения и наклонная плоскость — ТОЛКовая методичка">
+<meta name="twitter:description" content="Сила трения и наклонная плоскость.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
+--body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
+.tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);text-align:left;cursor:pointer;min-height:44px}
+.nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;min-height:44px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1;min-width:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.page-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
+.tm p{margin:0 0 12px}
+#tr .calc{margin-top:24px}
+.fs{flex:0 0 auto}
+.btn{font:700 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
+.tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:#FBE0D3}
+.pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+code,.fm{font:700 var(--fs-code)/1.45 var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
+.pw canvas{max-width:540px}
+#m>.pw canvas{margin-inline:auto;background:transparent;border:0}
+.cw canvas{max-width:clamp(300px,64svh,480px);margin-inline:auto}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
+.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:700 var(--fs-hint) var(--mono)}
+.row input{accent-color:var(--or);width:100%;min-height:44px}.row output{text-align:right}
+.chk{font-size:var(--fs-hint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.msg{margin:6px 0;font-weight:700;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{font:700 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
+table{border-collapse:collapse;width:100%;font:700 var(--fs-code)/1.45 var(--mono)}
+th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+th{background:#E9E4F8;font:700 var(--fs-meta) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
+.gb{position:relative;margin:10px 0}.gb::after{content:'';position:absolute;top:0;bottom:0;left:calc(90px + (100% - 170px) * .8175);border-left:3px dashed var(--ok)}
+.gr{display:grid;grid-template-columns:80px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:4px 0;font:700 var(--fs-code) var(--mono)}
+.gr i{display:block;height:22px;border-radius:4px;background:var(--or);width:var(--w)}.gr b{text-align:right}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px}
+.cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
+.cs b{display:block;font:700 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+.cs div:last-child{container-type:inline-size}
+.cs div:last-child b{font-size:clamp(18px,min(2.4vw,10cqi),var(--fs-title))}
+details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
+details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
+select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+.steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
+.steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="/assets/js/metrika.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+</head>
+<body>
+<h1 class="page-title">Сила трения и наклонная плоскость</h1>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание">
+<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button>
+<div class="nav-list" id="nav-list"></div>
+</nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const mathText=text=>String(text).split(/\s*([=≈·−+])\s*/).map((part,i)=>i%2?`<mo>${part}</mo>`:part.trim()?`<mtext>${part.trim()}</mtext>`:'').join('');
+const formula=(...parts)=>`<math>${parts.map(part=>Array.isArray(part)?`<mfrac>${part.map(term=>`<mrow>${mathText(term)}</mrow>`).join('')}</mfrac>`:mathText(part)).join('')}</math>`;
+const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
+const PI=Math.PI,G=9.81,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.')),rnd=(a,b)=>a+Math.random()*(b-a);
+const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+let STOPS=[];const killAll=()=>{STOPS.forEach(x=>x());STOPS=[]};let uid=0;
+const loop=fn=>{let raf,last=performance.now();const t=now=>{const dt=Math.min((now-last)/1000,.05);last=now;fn(dt);raf=requestAnimationFrame(t)};STOPS.push(()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(t)};
+const ease=(a,b,dt,k=6)=>a+(b-a)*Math.min(1,dt*k),noise=(v,p=.015)=>v*(1+(Math.random()-.5)*2*p);
+const row=(id,l)=>`<div class="row"><label for="${id}">${l}</label><input type="range" id="${id}"><output for="${id}"></output></div>`;
+const setR=(el,min,max,step,val)=>{el.min=min;el.max=max;el.step=step;el.value=val};
+const SURF=[{n:'Лёд',s:.06,k:.05,c:'#9FD3EA'},{n:'Стекло',s:.30,k:.25,c:'#7FC4B8'},{n:'Дерево',s:.45,k:.35,c:'#C9A55F'},{n:'Резина',s:.85,k:.70,c:'#555A60'}];
+const SK=.35,SS=.45; /* скрытая поверхность в опыте 1: дерево */
+const pts=[],sorted=()=>pts.slice().sort((a,b)=>a.x-b.x);
+function fitL(r){const n=r.length;if(n<3)return null;let sx=0,sy=0,sxx=0,sxy=0;r.forEach(p=>{sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y});const d=n*sxx-sx*sx;if(d<1e-6)return null;const k=(n*sxy-sx*sy)/d;return{k,b:(sy-k*sx)/n}}
+function chart(cv,o){const c=cv.getContext('2d'),W=640,H=420,m={l:64,r:16,t:20,b:46},X=v=>m.l+v/o.xm*(W-m.l-m.r),Y=v=>H-m.b-v/o.ym*(H-m.t-m.b);
+ c.clearRect(0,0,W,H);c.font='14px '+FONT;c.lineWidth=1;c.strokeStyle=GRID;c.fillStyle=MUT;
+ for(let v=0;v<=o.xm+1e-6;v+=o.xt){c.beginPath();c.moveTo(X(v),Y(0));c.lineTo(X(v),Y(o.ym));c.stroke();c.fillText(f(v,o.xd||0),X(v)-8,H-m.b+20)}
+ for(let v=0;v<=o.ym+1e-6;v+=o.yt){c.beginPath();c.moveTo(X(0),Y(v));c.lineTo(X(o.xm),Y(v));c.stroke();c.fillText(f(v,o.yd||0),6,Y(v)+5)}
+ c.fillStyle=INK;c.font='700 14px '+FONT;c.fillText(o.xl,W-90,H-8);c.fillText(o.yl,m.l+8,m.t+10);
+ c.save();c.beginPath();c.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);c.clip();c.lineWidth=2.5;c.strokeStyle=INK;
+ if(o.line){c.beginPath();c.moveTo(X(0),Y(o.line.b));c.lineTo(X(o.xm),Y(o.line.k*o.xm+o.line.b));c.stroke()}
+ if(o.poly){c.beginPath();o.poly.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.stroke()}
+ c.fillStyle=OR;(o.pts||[]).forEach(q=>{c.beginPath();c.arc(X(q.x),Y(q.y),6,0,7);c.fill()});
+ if(o.mark){c.fillStyle=TEAL;c.beginPath();c.arc(X(o.mark.x),Y(o.mark.y),8,0,7);c.fill()}c.restore()}
+function arrow(c,x,y,dx,dy,col,lab){const L=Math.hypot(dx,dy);if(L<4)return;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke();const a=Math.atan2(dy,dx),h=12;c.beginPath();c.moveTo(x+dx,y+dy);c.lineTo(x+dx-h*Math.cos(a-.45),y+dy-h*Math.sin(a-.45));c.lineTo(x+dx-h*Math.cos(a+.45),y+dy-h*Math.sin(a+.45));c.closePath();c.fill();
+ if(lab){c.font='700 14px '+FONT;c.textAlign=dx<0?'right':'left';c.fillText(lab,x+dx+(dx<0?-8:8),y+dy+(Math.abs(dy)<4?5:dy>0?18:-8));c.textAlign='left'}}
+const tiles=(a,b,d,sm)=>`<div class="dash"><div class="tile ts"><small>${a}</small><b></b></div><div class="tile ty"><small>${b}</small><b></b></div><div class="tile tn"><small>${d}</small><b${sm?' class="sm"':''}></b></div></div>`;
+/* 1–2. брусок на столе: покой и скольжение */
+function Slide(host,o){const id='s'+(++uid),Fs=.5*G,Fk=.4*G;let F=0,v=0,off=0;
+ const root=E('div','pw');host.appendChild(root);root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Брусок на столе и приложенная горизонтальная сила"></canvas>${tiles('Сила тяги F','Сила трения','Состояние',1)}${row(id,'Сила тяги F')}<div class="btns"><button class="btn" id="stp" type="button">Остановить тело</button></div><div class="msg" role="status"></div>`;if(o.chart)host.appendChild(E('div','cw','<canvas id="cc" width="640" height="420" role="img" aria-label="График силы трения от приложенной силы"></canvas>'));
+ const cv=$('canvas',host),cc=$('#cc',host),tl=[...host.querySelectorAll('.tile b')],sl=$('#'+id,host),msg=$('.msg',host);setR(sl,0,8,.1,0);
+ const out=()=>{F=+sl.value;sl.nextElementSibling.textContent=f(F,1)+' Н'};out();sl.oninput=out;
+ $('#stp',host).onclick=()=>{v=0;F=0;sl.value=0;out()};
+ let key='';loop(dt=>{if(v==0&&F>Fs)v=.01;if(v>0){v+=(F-Fk)*dt;if(v<=0)v=0}off=(off-v*120*dt)%40;
+  const Ft=v>0?Fk:Math.min(F,Fs);tl[0].textContent=f(F,1)+' Н';tl[1].textContent=f(Ft,1)+' Н';tl[2].textContent=v>0?'скользит':'покой';
+  const t=v>0?`Тело скользит: сила трения скольжения ${f(Fk,1)} Н. Она меньше максимума трения покоя (${f(Fs,1)} Н).`:`Тело в покое: сила трения покоя равна приложенной силе, F тр = F = ${f(F,1)} Н. Максимум трения покоя — ${f(Fs,1)} Н.`;if(t!==key){key=t;msg.textContent=t}
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineWidth=3;c.strokeStyle=INK;c.beginPath();c.moveTo(0,300);c.lineTo(640,300);c.stroke();c.lineWidth=2;c.strokeStyle=MUT;for(let x=off-40;x<680;x+=40){c.beginPath();c.moveTo(x,300);c.lineTo(x-14,316);c.stroke()}
+  c.fillStyle='#C9A55F';c.fillRect(260,220,120,80);c.lineWidth=3;c.strokeStyle=INK;c.strokeRect(260,220,120,80);c.fillStyle=INK;c.font='700 14px '+FONT;c.textAlign='center';c.fillText('1 кг',320,266);c.textAlign='left';
+  arrow(c,320,220,0,-70,MUT,'N');arrow(c,320,300,0,0,MUT);arrow(c,320,260,0,0,MUT);arrow(c,380,260,F*28,0,OR,'F');arrow(c,260,260,-Ft*28,0,TEAL,'F тр');
+  c.strokeStyle=MUT;c.fillStyle=MUT;c.lineWidth=3;c.beginPath();c.moveTo(340,300);c.lineTo(340,360);c.stroke();arrow(c,340,300,0,60,MUT,'mg');
+  if(cc)chart(cc,{xm:8,xt:1,ym:6,yt:1,xl:'F, Н',yl:'F тр, Н',poly:[[0,0],[Fs,Fs],[Fs,Fk],[8,Fk]],mark:{x:F,y:Ft}})})}
+/* 3. динамометр: тянем брусок */
+function Din(host){host=wrapIn(host,'pw');const id='d'+(++uid);let nw=1,mode='idle',t=0,r=0,tg=0,nz=0,off=0,nt=0;
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Брусок с грузами и динамометр"></canvas>${tiles('Вес N','Показание F',formula(['F','N']))}${row(id,'Грузы на бруске')}<div class="btns"><button class="btn p" data-m="uni" type="button">Тянуть равномерно</button><button class="btn" data-m="jerk" type="button">Дёрнуть с места</button><button class="btn" data-m="wob" type="button">Тянуть рывками</button><button class="btn" data-m="idle" type="button">Остановить</button><button class="btn p" data-m="rec" type="button">Записать в таблицу</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],sl=$('#'+id,host),msg=$('.msg',host);setR(sl,0,3,1,1);
+ const N=()=>(.2+.1*nw)*G,out=()=>{nw=+sl.value;sl.nextElementSibling.textContent=nw+' × 100 г'};out();sl.oninput=()=>{out();mode='idle';t=0};
+ host.onclick=e=>{const m=e.target.dataset.m;if(!m)return;if(m=='rec'){if(mode=='idle'||r<.02){msg.textContent='Сначала потяните брусок.';return}pts.push({x:N(),y:+r.toFixed(2)});table();
+   msg.textContent=`Записано: N = ${f(N(),2)} Н, F = ${f(r,2)} Н. `+(mode=='wob'?'Показание прыгало: такая запись неточна, тяните равномерно.':mode=='jerk'&&t<.9?'Это пик при трогании с места: сила трения покоя больше силы трения скольжения. Для опыта нужно равномерное движение.':'Брусок двигался равномерно: сила тяги равна силе трения скольжения.');return}
+  mode=m;t=0;nz=rnd(-.015,.015)};
+ loop(dt=>{t+=dt;if(mode=='uni'){nt+=dt;if(nt>.3){nt=0;nz=rnd(-.015,.015)}}const Fk=SK*N(),Fs=SS*N();
+  tg=mode=='idle'?0:mode=='uni'?Fk*(1+nz):mode=='jerk'?(t<.5?Fs*1.1:Fk*(1+nz)):Fk*(1+.4*Math.sin(t*7));
+  r=ease(r,tg,dt,mode=='jerk'&&t<.5?25:10);const mv=mode=='uni'||mode=='wob'||(mode=='jerk'&&t>.5)?1:0;off=(off-mv*60*dt)%40;
+  tl[0].textContent=f(N(),2)+' Н';tl[1].textContent=f(r,2)+' Н';tl[2].textContent=mode=='idle'?'—':f(r/N(),2);
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.font='14px '+FONT;
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.fillRect(80,60,480,70);c.strokeRect(80,60,480,70);c.fillStyle=INK;c.lineWidth=2;
+  for(let i=0;i<=10;i++){const x=100+i*44;c.beginPath();c.moveTo(x,130);c.lineTo(x,i%2?116:104);c.stroke();if(i%2){}else c.fillText(f(i/2,0),x-4,98)}
+  c.font='700 14px '+FONT;c.fillText('Динамометр, Н',90,50);c.fillStyle=OR;const px=100+Math.min(r,5.4)*88;c.beginPath();c.moveTo(px,134);c.lineTo(px-9,156);c.lineTo(px+9,156);c.closePath();c.fill();
+  c.lineWidth=3;c.strokeStyle=INK;c.beginPath();c.moveTo(0,330);c.lineTo(640,330);c.stroke();c.lineWidth=2;c.strokeStyle=MUT;for(let x=off-40;x<680;x+=40){c.beginPath();c.moveTo(x,330);c.lineTo(x-14,346);c.stroke()}
+  for(let i=0;i<nw;i++){c.fillStyle='#B8BEC6';c.fillRect(160,254-i*17,80,16);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(160,254-i*17,80,16)}
+  c.fillStyle='#C9A55F';c.fillRect(150,270,100,60);c.lineWidth=3;c.strokeRect(150,270,100,60);c.fillStyle=INK;c.font='700 14px '+FONT;c.textAlign='center';c.fillText('200 г',200,306);c.textAlign='left';
+  if(mode!='idle')arrow(c,250,300,Math.min(r,5)*40+20,0,OR,'F')})}
+/* график F(N) и μ */
+function table(){document.querySelectorAll('.tw.data').forEach(t=>{const p=sorted();t.innerHTML=p.length?`<table><tr><th>№<th>N, Н<th>F, Н<th>${formula(['F','N'])}`+p.map((q,i)=>`<tr><td>${i+1}<td>${f(q.x,2)}<td>${f(q.y,2)}<td>${f(q.y/q.x,2)}`).join('')+'</table>':''})}
+const BAR='<div class="btns"><button class="btn" data-r="au" type="button">Заполнить автоматически</button><button class="btn" data-r="cl" type="button">Очистить таблицу</button></div>';
+document.addEventListener('click',e=>{const r=e.target.dataset.r;if(r=='au'){[0,1,2,3].forEach(k=>{const N=(.2+.1*k)*G;if(!pts.some(p=>Math.abs(p.x-N)<.01))pts.push({x:N,y:noise(SK*N)})});table()}if(r=='cl'){pts.length=0;table()}});
+function FitW(host){host=wrapIn(host,'cw');const cv=E('canvas');cv.width=640;cv.height=420;cv.setAttribute('role','img');cv.setAttribute('aria-label','График силы трения от силы нормального давления');host.appendChild(cv);host.insertAdjacentHTML('beforeend',BAR+'<div class="msg" role="status"></div>');const msg=$('.msg',host);let key='';
+ loop(()=>{const p=sorted(),F=fitL(p);chart(cv,{pts:p,line:F,xm:6,xt:1,ym:2,yt:.5,yd:1,xl:'N, Н',yl:'F тр, Н'});
+  const t=!p.length?'Точек нет. Заполните таблицу в сцене 3 или нажмите «Заполнить автоматически».':!F?`Точек: ${p.length}. Для прямой нужно минимум 3 точки с разным весом.`:`Наклон прямой ${formula('k =',['ΔF','ΔN'],`= ${f(F.k,3)}`)}, значит μ = ${f(F.k,2)} (безразмерная величина).\nПоверхность стола — дерево, табличное значение μ = ${f(SK,2)}; отличие ${f(Math.abs(F.k-SK)/SK*100,1)} %.`;if(t!==key){key=t;msg.innerHTML=t.replace('\n','<br>')}})}
+/* 5. площадь и поверхность */
+function Area(host){host=wrapIn(host,'pw');let si=2,run=0,FA=0,FB=0,off=0;const N=G;
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Два одинаковых бруска: один лежит на широкой грани, другой стоит на узкой"></canvas>${tiles('Брусок А, широкая грань','Брусок Б, узкая грань','Вес каждого N',0)}<div class="chips">${SURF.map((s,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==si}">${s.n}</button>`).join('')}</div><div class="btns"><button class="btn p" id="go" type="button">Тянуть оба равномерно</button></div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),go=$('#go',host);
+ const draw=()=>{const k=SURF[si].k;FA=noise(k*N);FB=noise(k*N)};
+ host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){si=+i;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==si)));run=0;go.textContent='Тянуть оба равномерно';msg.textContent=''}
+  if(e.target==go){run=!run;go.textContent=run?'Остановить':'Тянуть оба равномерно';if(run){draw();msg.innerHTML=`${formula('μ =',['F','N'])}: А — ${f(FA/N,2)}, Б — ${f(FB/N,2)}. Площадь соприкосновения у Б в 3 раза меньше, а сила трения та же в пределах погрешности. Вид поверхности изменил бы её: смените поверхность и сравните.`}else msg.textContent=''}};
+ loop(dt=>{off=(off-(run?60:0)*dt)%40;tl[0].textContent=run?f(FA,2)+' Н':'—';tl[1].textContent=run?f(FB,2)+' Н':'—';tl[2].textContent=f(N,2)+' Н';
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.fillStyle=SURF[si].c;c.fillRect(0,330,640,28);c.lineWidth=3;c.strokeStyle=INK;c.beginPath();c.moveTo(0,330);c.lineTo(640,330);c.stroke();c.lineWidth=2;c.strokeStyle=MUT;for(let x=off-40;x<680;x+=40){c.beginPath();c.moveTo(x,358);c.lineTo(x-14,372);c.stroke()}
+  c.fillStyle='#C9A55F';c.lineWidth=3;c.strokeStyle=INK;c.fillRect(60,280,150,50);c.strokeRect(60,280,150,50);c.fillRect(360,180,50,150);c.strokeRect(360,180,50,150);c.fillStyle=INK;c.font='700 14px '+FONT;c.textAlign='center';c.fillText('А',135,310);c.fillText('Б',385,260);c.textAlign='left';
+  if(run){arrow(c,210,305,FA*60,0,OR,'F');arrow(c,410,255,FB*60,0,OR,'F')}})}
+/* 6–8. наклонная плоскость */
+function Inc(host,o){host=wrapIn(host,'pw');const id='i'+(++uid),mode=o.mode,L=360,P0=[590,360],DS=mode=='acc'?330:mode=='slip'?210:200;let a=o.a0??25,ms=2,si=o.si??2,d=DS,v=0,mov=0,arr=0,t=0,run=0,sl=null,note='',tm=0,aexp=null;const vis={g:1,c:1,n:1};
+ let message='';
+ const TL={dec:['mg sin α (вдоль)','mg cos α (поперёк)','Сила тяжести mg'],slip:['Угол α','tg α','Состояние'],acc:['Время t','Ускорение из опыта','Ускорение по формуле']}[mode];
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Наклонная плоскость с бруском"></canvas>${tiles(TL[0],TL[1],TL[2],mode=='slip')}${mode=='dec'?'<div class="chips"><button class="chip" type="button" data-v="g" aria-pressed="true">Сила тяжести</button><button class="chip" type="button" data-v="c" aria-pressed="true">Составляющие</button><button class="chip" type="button" data-v="n" aria-pressed="true">Реакция опоры</button></div>':`<div class="chips">${SURF.map((s,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==si}">${s.n}</button>`).join('')}</div>`}${row(id+'a','Угол α')}${mode=='dec'?row(id+'m','Масса m'):''}<div class="btns">${mode=='slip'?'<button class="btn" id="tp" type="button">Постучать по плоскости</button>':''}${mode=='acc'?'<button class="btn p" id="rl" type="button">Отпустить</button>':''}${mode!='dec'?'<button class="btn" id="bk" type="button">Вернуть тело</button>':''}</div><div class="msg" role="status"></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),sa=$('#'+id+'a',host),sm=$('#'+id+'m',host);setR(sa,0,60,mode=='slip'?.5:1,a);if(sm)setR(sm,.5,5,.5,ms);
+ const U=()=>SURF[si],tn=()=>Math.tan(a*PI/180),out=()=>{a=+sa.value;sa.nextElementSibling.textContent=f(a,mode=='slip'?1:0)+'°';if(sm){ms=+sm.value;sm.nextElementSibling.textContent=f(ms,1)+' кг'}};out();
+ const reset=()=>{d=DS;v=0;mov=0;arr=0;t=0;run=0;sl=null;note='';aexp=null};const start=()=>{mov=1;v=.02};
+ host.oninput=()=>{out();if(mode=='acc'){reset()}note=''};
+ host.onclick=e=>{const T=e.target,i=T.dataset.i,vv=T.dataset.v;
+  if(i!=null){si=+i;reset();host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==si)))}
+  if(vv){vis[vv]=!vis[vv];T.setAttribute('aria-pressed',String(!!vis[vv]))}
+  if(T.id=='bk')reset();
+  if(T.id=='tp'&&!mov&&!arr){if(tn()>U().k){sl={a,tap:1};start()}else note='Постукивание не помогло: tg α меньше коэффициента трения скольжения, тело не поедет.'}
+  if(T.id=='rl'&&!mov&&!arr&&!run){if(tn()>U().s){run=1;t=0;start()}else note=`Тело не сдвинулось: tg α = ${f(tn(),2)} не больше коэффициента трения покоя ${f(U().s,2)}. Трение покоя удерживает его. Увеличьте угол.`}};
+ const onArr=()=>{if(mode=='acc'&&run){tm=t+rnd(-.03,.03);aexp=2*1/(tm*tm)}};
+ loop(dt=>{const ar=a*PI/180,ca=Math.cos(ar),sn=Math.sin(ar);
+  if(!mov&&!arr&&mode=='slip'&&tn()>U().s){sl={a,tap:0};start()}
+  if(mov){const as=G*(sn-U().k*ca);v+=as*dt;t+=dt;if(v<=0){v=0;mov=0}else{d-=v*dt*300;if(d<=30){d=30;v=0;mov=0;arr=1;onArr()}}}
+  const af=tn()>U().s?G*(sn-U().k*ca):0;
+  if(mode=='dec'){tl[0].textContent=f(ms*G*sn,1)+' Н';tl[1].textContent=f(ms*G*ca,1)+' Н';tl[2].textContent=f(ms*G,1)+' Н'}
+  else if(mode=='slip'){tl[0].textContent=f(a,1)+'°';tl[1].textContent=f(tn(),2);tl[2].textContent=arr?'у основания':mov?'скользит':'покой'}
+  else{tl[0].textContent=f(run&&!arr?t:run?tm:0,2)+' с';tl[1].textContent=aexp!=null?f(aexp,2)+' м/с²':'—';tl[2].textContent=f(Math.max(af,0),2)+' м/с²'}
+  let m;if(mode=='dec')m=`F∥ = mg sin α = ${f(ms,1)} · 9,81 · ${f(sn,2)} = ${f(ms*G*sn,1)} Н; N = mg cos α = ${f(ms,1)} · 9,81 · ${f(ca,2)} = ${f(ms*G*ca,1)} Н. При α = 45° обе составляющие равны.`;
+  else if(mode=='slip'){m=note||(sl?(sl.tap?`Тело сдвинули постукиванием при α = ${f(sl.a,1)}°: tg α = ${f(Math.tan(sl.a*PI/180),2)}. Это ближе к коэффициенту трения скольжения (${f(U().k,2)}), чем покоя (${f(U().s,2)}). Для μ покоя наклоняйте плавно, без толчков.`:`Тело сорвалось при α = ${f(sl.a,1)}°: μ покоя = tg α = ${f(Math.tan(sl.a*PI/180),2)}. Табличное значение ${f(U().s,2)}. Ползунок идёт шагом 0,5°, поэтому угол известен с погрешностью до 0,5°.`):'Плавно увеличивайте угол. Пока tg α меньше коэффициента трения покоя, тело стоит.')}
+  else m=note||(aexp!=null?`s = 1,0 м, t = ${f(tm,2)} с, поэтому ${formula('a =',['2s','t²'],`= ${f(aexp,2)} м/с²`)}. По формуле ${formula(`a = g(sin α − μ cos α) = ${f(af,2)} м/с²`)}; отличие ${f(Math.abs(aexp-af)/af*100,1)} %.`:run?'Тело скользит вниз…':'Выберите поверхность и угол, затем нажмите «Отпустить».');
+  if(message!==m){message=m;msg.innerHTML=m}
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineWidth=3;c.strokeStyle=INK;c.lineJoin='round';
+  c.fillStyle='#EEE9DA';c.beginPath();c.moveTo(P0[0],P0[1]);c.lineTo(P0[0]-L*ca,P0[1]-L*sn);c.lineTo(P0[0]-L*ca,P0[1]);c.closePath();c.fill();c.stroke();
+  if(mode!='dec'){c.lineWidth=9;c.strokeStyle=U().c;c.beginPath();c.moveTo(P0[0],P0[1]);c.lineTo(P0[0]-L*ca,P0[1]-L*sn);c.stroke()}
+  c.lineWidth=3;c.strokeStyle=INK;c.beginPath();c.moveTo(30,360);c.lineTo(630,360);c.stroke();
+  c.strokeStyle=OR;c.lineWidth=2.5;c.beginPath();c.arc(P0[0],P0[1],62,PI,PI+ar);c.stroke();c.fillStyle=OR;c.font='700 14px '+FONT;c.fillText('α',P0[0]-90*Math.cos(ar/2),P0[1]-90*Math.sin(ar/2)+5);
+  const nx=sn,ny=-ca,Cx=P0[0]-d*ca+nx*30,Cy=P0[1]-d*sn+ny*30;c.save();c.translate(Cx,Cy);c.rotate(ar);c.fillStyle='#C77B4A';c.fillRect(-25,-25,50,50);c.lineWidth=3;c.strokeStyle=INK;c.strokeRect(-25,-25,50,50);c.restore();
+  if(mode=='dec'){const k=4.4,mg=ms*G*k,fp=ms*G*sn*k,fn=ms*G*ca*k;
+   if(vis.g)arrow(c,Cx,Cy,0,mg,INK,'mg');
+   if(vis.c){arrow(c,Cx,Cy,ca*fp,sn*fp,OR,'F∥');arrow(c,Cx,Cy,-nx*fn,-ny*fn,'#6A4FD1','F⊥');c.setLineDash([5,5]);c.strokeStyle=MUT;c.lineWidth=1.5;[[ca*fp,sn*fp],[-nx*fn,-ny*fn]].forEach(([x,y])=>{c.beginPath();c.moveTo(Cx,Cy+mg);c.lineTo(Cx+x,Cy+y);c.stroke()});c.setLineDash([])}
+   if(vis.n)arrow(c,Cx,Cy,nx*fn,ny*fn,TEAL,'N')}})}
+/* тренировка */
+const TK=[
+{q:'Вес бруска 20 Н, коэффициент трения скольжения 0,3. Найдите силу трения при движении по горизонтальному столу.',u:'Н',a:6,tol:.05,ex:'При горизонтальном движении N равна весу: F тр = μN = 0,3 · 20 = 6 Н.'},
+{q:'Брусок массой 1 кг равномерно тянут по столу. Динамометр показывает 3 Н. Найдите коэффициент трения (g = 9,81 м/с²).',u:'',a:.31,tol:.015,ex:`При равномерном движении F тр = F = 3 Н. N = mg = 9,81 Н, поэтому ${formula('μ =',['F тр','N'],'=',['3','9,81'],'≈ 0,31')}.`},
+{q:'Вес бруска увеличили вдвое, поверхность прежняя. Как изменится сила трения скольжения?',opts:['Не изменится','Увеличится вдвое','Уменьшится вдвое'],ok:1,ex:'F тр = μN: она пропорциональна силе нормального давления, а N выросла вдвое.'},
+{q:'Брусок поставили с широкой грани на узкую. Как изменится сила трения скольжения?',opts:['Увеличится','Уменьшится','Не изменится'],ok:2,ex:'От площади соприкосновения сила трения не зависит: вес остался прежним, поверхность тоже.'},
+{q:'Брусок массой 2 кг лежит на наклонной плоскости с углом 30°. Найдите составляющую силы тяжести вдоль плоскости (g = 9,81 м/с²).',u:'Н',a:9.81,tol:.1,ex:'F∥ = mg sin α = 2 · 9,81 · 0,5 = 9,81 Н.'},
+{q:'Брусок массой 5 кг лежит на плоскости с углом 30°. Найдите силу нормальной реакции опоры (g = 9,81 м/с²).',u:'Н',a:42.5,tol:.3,ex:'N = mg cos α = 5 · 9,81 · 0,866 ≈ 42,5 Н.'},
+{q:'Брусок начинает скользить по плоскости при угле 27°. Найдите коэффициент трения покоя.',u:'',a:.51,tol:.02,ex:'Тело срывается при tg α = μ: tg 27° ≈ 0,51.'},
+{q:'Угол плоскости 30°, коэффициент трения скольжения 0,2. Найдите ускорение бруска (g = 9,81 м/с²).',u:'м/с²',a:3.2,tol:.1,ex:'a = g(sin α − μ cos α) = 9,81 · (0,5 − 0,2 · 0,866) ≈ 3,2 м/с².'},
+{q:'Почему динамометр при трогании бруска с места показывает больше, чем при равномерном движении?',opts:['Сила трения покоя больше силы трения скольжения','Брусок становится тяжелее','Площадь соприкосновения увеличивается'],ok:0,ex:'Максимум трения покоя больше силы трения скольжения, поэтому в момент срыва показание — пик. Для μ берут равномерное движение.'}];
+function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
+ const rend=()=>{if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
+  const t=TK[k];box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p>${t.opts?`<div class="btns">${t.opts.map((x,i)=>`<button class="btn" data-o="${i}" type="button">${x}</button>`).join('')}</div>`:`<div class="calc"><label>Ответ${t.u?', '+t.u:''}<input type="number" step="any" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
+  const fb=$('#fb',box),nx=$('#nx',box),done=ok=>{mark[k]=ok?'ok':'no';if(ok)score++;fb.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+t.ex;box.querySelectorAll('.btn[data-o],#chk').forEach(b=>b.disabled=true);nx.disabled=false;nx.focus()};
+  if(t.opts)box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>done(+b.dataset.o==t.ok));
+  else $('#chk',box).onclick=()=>{const v=num($('#ans',box).value);if(isNaN(v)){fb.innerHTML='<span class="bad">Введите число.</span>';return}done(Math.abs(v-t.a)<=t.tol)};
+  nx.onclick=()=>{k++;rend()}};rend()}
+/* калькуляторы */
+function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Сила трения F = μN</h3><div class="calc"><label>Найти<select id="wh"><option value="F">F тр</option><option value="m">μ</option><option value="N">N</option></select></label><label>μ<input type="number" step="any" id="cm" value="0.35"></label><label>N, Н<input type="number" step="any" id="cn" value="9.81"></label><label>F тр, Н<input type="number" step="any" id="cf" value="3.4"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="rm"></div>
+<h3 style="margin-top:16px">Тело на наклонной плоскости</h3><div class="calc"><label>m, кг<input type="number" step="any" id="a1" value="2"></label><label>α, °<input type="number" step="any" id="a2" value="30"></label><label>μ<input type="number" step="any" id="a3" value="0.2"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
+ const wh=$('#wh',w),sync=()=>[['F','cf'],['m','cm'],['N','cn']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k);wh.onchange=sync;sync();
+ $('#cb',w).onclick=()=>{const mu=num($('#cm',w).value),N=num($('#cn',w).value),F=num($('#cf',w).value),o=$('#rm',w),bad=x=>!(x>0);
+  if(wh.value=='F'){if(bad(mu)||bad(N))return o.textContent='Введите положительные μ и N.';o.innerHTML=`F тр = μN = ${f(mu)} · ${f(N)} = <span class="ok">${f(mu*N)} Н</span>`}
+  else if(wh.value=='m'){if(bad(F)||bad(N))return o.textContent='Введите положительные F тр и N.';o.innerHTML=formula('μ =',['F тр','N'],'=',[f(F),f(N)],`= ${f(F/N)}`)}
+  else{if(bad(F)||bad(mu))return o.textContent='Введите положительные F тр и μ.';o.innerHTML=formula('N =',['F тр','μ'],'=',[f(F),f(mu)],`= ${f(F/mu)} Н`)}};
+ $('#ab',w).onclick=()=>{const m=num($('#a1',w).value),al=num($('#a2',w).value),mu=num($('#a3',w).value),o=$('#am',w);if(!(m>0&&al>0&&al<90&&mu>=0))return o.textContent='Введите массу > 0, угол от 0° до 90° и μ ≥ 0.';const r=al*PI/180,N=m*G*Math.cos(r),Fp=m*G*Math.sin(r),slide=Math.tan(r)>mu;
+  o.innerHTML=`F∥ = mg sin α = <span class="ok">${f(Fp,1)} Н</span><br>N = mg cos α = <span class="ok">${f(N,1)} Н</span><br>Максимальная сила трения μN = ${f(mu*N,1)} Н<br>tg α = ${f(Math.tan(r))}, μ = ${f(mu)}: тело ${slide?'скользит с ускорением a = g(sin α − μ cos α) = <span class="ok">'+f(G*(Math.sin(r)-mu*Math.cos(r)))+' м/с²</span>':'<span class="ok">остаётся в покое</span> (μ не меньше tg α)'}.`}}
+const S=[
+{t:'Что такое трение',h:`<p class="lead"><span class="pill h">Сила трения</span> возникает, когда одно тело скользит или пытается скользить по другому, и направлена против этого движения. Пока тяга мала, брусок стоит: трение покоя уравновешивает приложенную силу. Увеличьте тягу — и в какой-то момент брусок «сорвётся».</p>
+<div class="tip"><b>Что делать:</b><ol><li>Плавно увеличивайте силу тяги F и следите за силой трения.</li><li>Найдите момент срыва: что происходит с силой трения?</li><li>Уменьшите F после срыва: брусок продолжает скользить, пока сила тяги больше силы трения скольжения.</li><li>Нажмите «Остановить тело».</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> пока тело покоится, сила трения покоя растёт вместе с приложенной силой и равна ей. Максимум у неё конечный: после него тело скользит.</div>`,i(d){Slide($('#m',d),{})}},
+{t:'Покой и скольжение',h:`<p class="lead">График показывает силу трения в зависимости от приложенной силы. Сначала она растёт вместе с F (трение покоя), затем скачком падает (трение скольжения) и дальше не меняется, сколько бы вы ни тянули. Тянуть сильнее — значит разгонять брусок, а не увеличивать трение.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Двигайте ползунок и следите за точкой на графике.</li><li>Найдите на графике максимум трения покоя (4,9 Н) и силу трения скольжения (3,9 Н).</li><li>Доведите брусок до скольжения, а затем верните F к 3,9 Н.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> максимум трения покоя больше силы трения скольжения. Поэтому сдвинуть тело с места труднее, чем поддерживать его движение.</div>`,i(d){Slide($('#m',d),{chart:1})}},
+{t:'Опыт 1: трение и вес',h:`<p class="lead">Динамометром тянут брусок по столу, поверхность которого неизвестна. При <b>равномерном</b> движении силы уравновешены, и показание динамометра равно силе трения скольжения. Будем менять вес бруска грузами и записывать показания.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Задайте число грузов и нажмите «Тянуть равномерно».</li><li>Когда стрелка установилась, нажмите «Записать в таблицу».</li><li>Повторите для 0, 1, 2 и 3 грузов (грузы по 100 г).</li><li>Проверьте ловушки: запишите показание при «Дёрнуть с места» и «Тянуть рывками» и посмотрите, что скажет программа.</li></ol></div><div id="m"></div>${'<div class="btns"><button class="btn" data-r="au" type="button">Заполнить автоматически</button><button class="btn" data-r="cl" type="button">Очистить таблицу</button></div>'}<div class="tw data"></div><div class="tip key"><b>Ловушка: неравномерное движение.</b> Показание динамометра равно силе трения скольжения только при равномерном движении. При трогании с места он показывает больше (трение покоя), при рывках стрелка «прыгает».</div>`,i(d){Din($('#m',d))}},
+{t:'График F(N) и μ',h:`<p class="lead">По графику видно, что сила трения прямо пропорциональна силе нормального давления: точки лежат вдоль прямой из начала координат. Наклон прямой <span class="fm">${formula('k =',['F тр','N'])}</span> называют <b>коэффициентом трения</b> μ. Для горизонтального стола N равна весу бруска.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Убедитесь, что таблица заполнена (сцена 3).</li><li>Прочитайте μ под графиком и сравните с табличным значением.</li><li>Добавьте измерения и посмотрите, как меняется результат.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> <span class="fm">F тр = μN</span>. Коэффициент μ не имеет единиц и зависит от материалов и состояния поверхностей.</div>`,i(d){FitW($('#m',d))}},
+{t:'Площадь и поверхность',h:`<p class="lead">Два одинаковых бруска лежат на одной поверхности: А на широкой грани, Б на узкой. Площади соприкосновения различаются в 3 раза. Затем меняем поверхность под ними.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Нажмите «Тянуть оба равномерно» и сравните показания А и Б.</li><li>Смените поверхность (лёд, стекло, дерево, резина) и снова сравните.</li><li>Заметьте, как меняется ${formula('μ =',['F','N'])}.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> сила трения скольжения не зависит от площади соприкосновения, но зависит от материалов и состояния поверхностей: на льду она меньше всего, на резине больше всего.</div>`,i(d){Area($('#m',d))}},
+{t:'Наклонная плоскость: силы',h:`<p class="lead">На наклонной плоскости силу тяжести удобно разложить на две составляющие: вдоль плоскости <span class="fm">F∥ = mg sin α</span> (тянет тело вниз по склону) и перпендикулярно ей <span class="fm">F⊥ = mg cos α</span> (прижимает тело к плоскости). Сила нормальной реакции опоры равна <span class="fm">N = mg cos α</span>.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Меняйте угол и массу, следите за стрелками и числами.</li><li>Найдите угол, при котором F∥ равна N (это 45°).</li><li>Поставьте α = 0°: чему равны N и F∥?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> чем круче плоскость, тем больше тянущая составляющая и тем меньше сила давления на плоскость. На горизонтальной поверхности N = mg, а F∥ = 0.</div>`,i(d){Inc($('#m',d),{mode:'dec',a0:30})}},
+{t:'Когда тело соскользнёт',h:`<p class="lead">Тело держится на плоскости, пока трение покоя уравновешивает F∥. Срыв происходит, когда <span class="fm">mg sin α > μ mg cos α</span>, то есть при <span class="fm">tg α > μ</span>. Значит, <b>коэффициент трения равен тангенсу угла срыва</b>: μ = tg α.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите поверхность и плавно увеличивайте угол до срыва.</li><li>Вычислите μ = tg α и сравните с таблицей.</li><li>Верните тело, поставьте угол чуть ниже срыва и нажмите «Постучать по плоскости».</li></ol></div><div id="m"></div><div class="tip key"><b>Ловушка: покой и скольжение.</b> Постукивание или толчок помогают телу тронуться раньше, и вы получите угол ближе к трению скольжения. Для μ покоя наклоняйте плавно. Угол читают с погрешностью около шага ползунка (0,5°).</div>`,i(d){Inc($('#m',d),{mode:'slip',a0:0})}},
+{t:'Ускорение на наклонной',h:`<p class="lead">Если tg α больше μ, тело скользит вниз с ускорением <span class="fm">a = g(sin α − μ cos α)</span>: из тянущей составляющей вычитается трение. Проверим формулу: тело отпускают из состояния покоя и засекают время спуска на 1,0 м.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Выберите поверхность и угол и нажмите «Отпустить».</li><li>Найдите ускорение из опыта: ${formula('a =',['2s','t²'])}.</li><li>Сравните с формулой. Затем поставьте угол так, чтобы тело не тронулось.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> ускорение тем меньше, чем больше μ. Если tg α не больше μ покоя, тело стоит: сначала нужно «сорвать» трение покоя.</div>`,i(d){Inc($('#m',d),{mode:'acc',a0:35})}},
+{t:'Тренировка',h:`<p class="lead">Девять задач: сила трения, коэффициент трения, наклонная плоскость и вопросы про ловушки. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
+{t:'Шпаргалка',h:`<p class="lead">Главное о трении и наклонной плоскости на одной странице. Калькуляторы внизу считают силу трения и разбирают тело на плоскости.</p>
+<div class="cs"><div><small>Сила трения скольжения</small><b>${formula('F тр = μN')}</b><small>на горизонтали ${formula('N = mg')}</small></div><div><small>Вдоль плоскости</small><b>${formula('F∥ = mg sin α')}</b><small>тянет вниз по склону</small></div><div><small>Давление на плоскость</small><b>${formula('N = mg cos α')}</b><small>${formula('F тр = μ mg cos α')}</small></div><div><small>Ускорение на наклонной</small><b>${formula('a = g(sin α − μ cos α)')}</b><small>скользит, если ${formula('tg α &gt; μ')}</small></div></div>
+<details open><summary>Покой и скольжение</summary><div><ul><li>Пока тело покоится, F тр = приложенная сила (трение покоя).</li><li>Максимум трения покоя больше силы трения скольжения.</li><li>При срыве на плоскости tg α = μ покоя.</li></ul></div></details>
+<details><summary>Коэффициенты трения (приближённо)</summary><div><table><tr><th>Дерево по<th>μ скольжения<th>μ покоя</tr><tr><td>льду<td>0,05<td>0,06</tr><tr><td>стеклу<td>0,25<td>0,30</tr><tr><td>дереву<td>0,35<td>0,45</tr><tr><td>резине<td>0,70<td>0,85</tr></table><p>Значения зависят от состояния поверхностей; в разных справочниках они немного различаются.</p></div></details>
+<details><summary>Как измерить μ</summary><div><ul><li>Динамометром: равномерно тяните брусок по горизонтали, ${formula('μ =',['F','mg'])}.</li><li>По углу: плавно наклоняйте плоскость до срыва, ${formula('μ = tg α')}.</li><li>По графику F тр(N): μ — наклон прямой.</li></ul></div></details>
+<details><summary>Типичные ошибки</summary><div><ul><li>Читают динамометр в момент трогания с места или при рывках: показание завышено или «прыгает».</li><li>Постукивают по плоскости при поиске угла срыва: получают μ скольжения, а не покоя.</li><li>Считают, что трение зависит от площади соприкосновения: при прежнем весе она не влияет.</li><li>На наклонной плоскости берут N = mg вместо mg cos α.</li><li>Путают единицы: сила в ньютонах, μ безразмерный.</li></ul></div></details>
+<div id="cc" style="margin-top:16px"></div>`,i(d){calc(d)}}];
+const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
+const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));navToggle.setAttribute('aria-label',c?'Развернуть содержание':'Свернуть содержание')};
+S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.type='button';b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+function go(k,scroll=true){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+ [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
+ const s=S[k],n=card.cloneNode(false);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button" ${k<S.length-1?'':'disabled'}>Далее →</button></div>`;
+ card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx0',n).onclick=()=>go(k+1);
+ const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ s.i(n);table();
+ const active=navList.children[k].getBoundingClientRect(),list=navList.getBoundingClientRect();
+ navList.scrollLeft+=Math.min(0,active.left-list.left)+Math.max(0,active.right-list.right);
+ if(scroll)$('#tm').scrollIntoView({block:'start'})}
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1),false);
+window.addEventListener('load',()=>requestAnimationFrame(()=>{
+ const workspace=$('#tm');
+ window.scrollTo({top:workspace.getBoundingClientRect().top+window.scrollY,behavior:'instant'});
+}),{once:true});
+</script>
+</body>
+</html>

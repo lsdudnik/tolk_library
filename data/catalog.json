@@ -756,6 +756,21 @@
       "homeOrder": 35
     },
     {
+      "id": "friction",
+      "title": "Сила трения и наклонная плоскость",
+      "coverNote": "Эксперименты",
+      "description": "Измерьте силу трения динамометром, найдите коэффициент трения по графику и определите ускорение тела на наклонной плоскости. Есть тренировка и шпаргалка.",
+      "subjectId": "physics",
+      "sectionId": "physics",
+      "formatId": "practicum",
+      "keywords": ["сила трения", "трение покоя", "трение скольжения", "коэффициент трения", "наклонная плоскость", "динамометр", "ускорение", "физика"],
+      "url": "shelves/physics/practicum/friction.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 36
+    },
+    {
       "id": "history-zauchka",
       "title": "Заучка.\nДаты",
       "coverFormatNote": "ЕГЭ",
