@@ -4,18 +4,40 @@ html:has(.page-header) { scroll-padding-top: var(--page-header-height, 94px); }
   position: sticky;
   top: 0;
   z-index: 10;
+  display: grid;
+  align-items: start;
+  min-height: 94px;
+  padding-block: 8px;
   color: #303236;
-  background: #F5F5F5;
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(.2,.65,.3,1);
 }
-.page-header.is-scrolled { background: rgba(245, 245, 245, .92); }
+.page-header.is-hidden {
+  transform: translateY(calc(-100% - 12px));
+}
 .page-header-inner {
   display: flex;
-  width: min(1360px, calc(100% - 64px));
-  min-height: 94px;
+  width: min(1392px, calc(100% - 48px));
+  min-height: 66px;
   margin-inline: auto;
+  padding-inline: 16px;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+  border: 1px solid rgba(48, 50, 54, .08);
+  border-radius: 18px;
+  background: rgba(245, 245, 245, .97);
+  box-shadow: 0 4px 16px rgba(48, 50, 54, .09);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  transition: background-color 220ms ease-out, opacity 220ms ease-out;
+}
+.page-header.is-scrolled .page-header-inner { background-color: rgba(245, 245, 245, .94); }
+.page-header.is-hidden .page-header-inner { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-header, .page-header-inner { transition: none; }
 }
 .page-header .brand,
 .page-header .main-nav a {
@@ -41,34 +63,37 @@ html:has(.page-header) { scroll-padding-top: var(--page-header-height, 94px); }
 .page-header .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 3vw, 34px);
+  gap: clamp(8px, 2vw, 24px);
   font: 14px/1.55 'Zen Maru Gothic', sans-serif;
 }
-.page-header .main-nav a { min-height: 44px; padding: 9px 8px; border-radius: 4px; }
-.page-header .main-nav a:hover { font-weight: 700; }
+.page-header .main-nav a { min-height: 44px; padding: 9px 10px; border-radius: 9px; }
+.page-header .main-nav a:hover { background: rgba(48, 50, 54, .05); font-weight: 700; }
 .page-header .main-nav a:focus-visible { color: #A14214; }
 .page-header a:focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
 
-@media (min-width: 1440px) {
-  .page-header-inner { width: min(1440px, calc(100% - 96px)); }
-}
-@media (max-width: 1024px) {
-  .page-header-inner { width: min(1200px, calc(100% - 48px)); }
-}
 @media (max-width: 680px) {
   html:has(.page-header) { scroll-padding-top: var(--page-header-height, 76px); }
-  .page-header-inner { width: min(600px, calc(100% - 32px)); min-height: 76px; gap: 12px; }
-  .page-header .main-nav { gap: 3px; }
+  .page-header { min-height: 76px; padding-block: 6px; }
+  .page-header-inner {
+    width: calc(100% - 24px);
+    min-height: 60px;
+    padding-inline: 10px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+  .page-header .brand { gap: 8px; }
+  .page-header .main-nav { gap: 2px; }
   .page-header .main-nav a { padding-inline: 5px; }
 }
 @media (max-width: 480px) {
   html:has(.page-header) { scroll-padding-top: var(--page-header-height, 119px); }
-  .page-header-inner { flex-wrap: wrap; padding-block: 10px; }
+  .page-header { min-height: 119px; }
+  .page-header-inner { flex-wrap: wrap; row-gap: 2px; padding-block: 5px; }
   .page-header .main-nav { width: 100%; justify-content: space-between; }
   .page-header .main-nav a { flex: 1 1 auto; justify-content: center; }
 }
 @media (max-width: 390px) {
+  .page-header { min-height: 114px; }
   .page-header .brand-mark { width: 38px; height: 38px; }
   .page-header .brand-name { font-size: 12px; }
-  .page-header .main-nav { gap: 2px; }
 }

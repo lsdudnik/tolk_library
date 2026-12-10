@@ -21,11 +21,34 @@
     </div>`;
   document.body.prepend(header);
 
-  const updateBackground = () => header.classList.toggle("is-scrolled", window.scrollY > 0);
-  window.addEventListener("scroll", updateBackground, { passive: true });
-  updateBackground();
-
   const root = document.documentElement;
+  const scrollThreshold = 12;
+  const getScrollTop = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+  let scrollAnchor = getScrollTop();
+
+  function updateHeader() {
+    const top = getScrollTop();
+    header.classList.toggle("is-scrolled", top > 0);
+
+    if (top <= 2 || header.contains(document.activeElement)) {
+      header.classList.remove("is-hidden");
+      scrollAnchor = top;
+      return;
+    }
+
+    const hidden = header.classList.contains("is-hidden");
+    scrollAnchor = hidden ? Math.max(scrollAnchor, top) : Math.min(scrollAnchor, top);
+    const distance = hidden ? scrollAnchor - top : top - scrollAnchor;
+    if (distance >= scrollThreshold) {
+      header.classList.toggle("is-hidden", !hidden);
+      scrollAnchor = top;
+    }
+  }
+
+  header.addEventListener("focusin", updateHeader);
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+
   new ResizeObserver(() => {
     root.style.setProperty("--page-header-height", `${header.offsetHeight}px`);
   }).observe(header);
