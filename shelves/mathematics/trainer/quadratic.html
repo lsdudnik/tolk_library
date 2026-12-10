@@ -63,6 +63,7 @@ p{margin:0 0 12px;max-width:820px}
 .btn:focus-visible,input:focus-visible,#nl button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
 .chip.on{background:var(--or);color:#fff}
 .q{background:#EEE9DA;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;margin:10px 0;max-width:820px}
+#pl .q{min-height:118px}
 .q:empty{display:none}
 .q p{margin:0 0 6px}
 .msg{min-height:26px;font-weight:700}
@@ -86,7 +87,7 @@ th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:
 th{background:#EEE9DA}
 tr{break-inside:avoid}
 .leg{font-size:var(--fs-hint);color:var(--mut);max-width:820px}
-.leg>b{font-size:var(--fs-body)}
+.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}
 .card.is-report{background:#fff}
 .row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .setup-actions{margin-top:24px}
@@ -95,7 +96,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{
 @media screen and (max-width:820px){.tm{grid-template-columns:1fr}#nl{position:static;flex-direction:row;flex-wrap:wrap}#nl button span{display:none}}
 @media screen and (max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:6px;margin:0 0 10px;background:#fff}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 96px;color:var(--mut);font-weight:700}td:last-child{border-bottom:0}}
 .print-head{display:none}
-@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nl,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body)}th{background:#fff}}
+@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nl,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
 </style>
 </head>
 <body>
@@ -254,7 +255,7 @@ function which(){card().innerHTML=`<h2><em>4</em>Какой метод выбр�
 function setup(){card().innerHTML=`<h2><em>5</em>Настройка тренировки</h2>
 <div class="cols">
 <div><p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p></div>
-<div><p class="leg">Не пишите фамилию: это персональные данные. <br class="d">Придумайте ник вместе с учителем.</p></div>
+<div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. <br class="d">Выберите ник вместе с учителем.</p></div>
 </div>
 <div class="cols">
 <div><h3>Сколько уравнений</h3><div class="row" id="cn"></div></div>
