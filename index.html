@@ -30,7 +30,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=home-cover-wave">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=home-like-narrow">
   <link rel="stylesheet" href="/assets/css/page-header.css">
   <script src="/assets/js/page-header.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
@@ -44,7 +44,16 @@
         <p class="eyebrow"><span class="eyebrow-dot"></span> Библиотека полезного</p>
         <h1 id="page-title">Всё нужное —<br><span>по полочкам</span></h1>
         <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
-        <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
+        <div class="home-cover-actions">
+          <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
+          <button class="scroll-cue home-like" type="button" data-home-like data-supabase-url="https://qwqheddkrxmqxvsbvbxq.supabase.co" data-supabase-key="sb_publishable_VgPaFT160q3BP1DTXu-JNg_Lhz-VNO-">
+            Поддержать лайком
+            <svg class="home-like-heart" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 21 3.8 13a5.2 5.2 0 0 1 7.4-7.4l.8.8.8-.8a5.2 5.2 0 0 1 7.4 7.4Z"/>
+            </svg>
+            <span class="home-like-count" data-home-like-count aria-hidden="true" hidden></span>
+          </button>
+        </div>
       </div>
       <picture class="home-cover-art">
         <source media="not all" srcset="/assets/images/mascot-wave.apng" type="image/apng">
@@ -171,6 +180,7 @@
   </dialog>
 
   <script src="/assets/js/catalog.js" defer></script>
+  <script src="/assets/js/home-likes.js?v=count-layout" defer></script>
   <script src="/assets/js/script.js?v=home-wave" defer></script>
   <footer class="site-footer">
     <span>С теплом к знаниям &lt;3</span>
@@ -182,5 +192,6 @@
     </div>
     <p class="footer-feedback"><span class="footer-legal"><a href="cookie-consent.html">Согласие на использование cookie</a> · <a href="privacy.html">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>
   </footer>
+  <p class="home-like-status" role="status" data-home-like-status></p>
 </body>
 </html>

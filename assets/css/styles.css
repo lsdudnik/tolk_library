@@ -136,6 +136,15 @@ h1 span { color: var(--orange); }
 }
 .shelf-heading h3 { margin: 0; font: 500 var(--heading-card)/1.25 var(--heading); letter-spacing: -.025em; }
 .shelf-caption { margin-left: auto; align-self: end; padding-bottom: 3px; }
+@media (max-width: 360px) {
+  .home-cover ~ .library .shelf-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .home-cover ~ .library .shelf-heading > div { overflow-wrap: anywhere; }
+  .home-cover ~ .library .shelf-caption { grid-column: 2; }
+}
 .bookshelf {
   position: relative;
   display: flex;
@@ -656,6 +665,53 @@ h1 span { color: var(--orange); }
 .home-cover-copy h1 { font-size: min(82px, 11.65cqw); }
 .home-cover-copy .intro-copy { margin-bottom: 32px; font-size: 20px; }
 .home-cover .scroll-cue { width: min(100%, 240px); }
+.home-cover-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.home-cover .home-like { gap: 5px; padding-inline: 8px; background: transparent; cursor: pointer; }
+@container (width < 492px) {
+  .home-cover-actions { display: grid; grid-auto-rows: 1fr; }
+}
+.home-cover .home-like:is(:hover, :focus-visible) { background: var(--orange-light); }
+.home-like-heart { flex: 0 0 auto; color: #E85416; fill: transparent; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.home-like.is-liked .home-like-heart { fill: currentColor; }
+.home-cover .home-like > .home-like-count {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.home-like-status {
+  position: fixed;
+  z-index: 11;
+  inset-inline: 12px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: fit-content;
+  max-width: min(440px, calc(100% - 24px));
+  box-sizing: border-box;
+  margin: 0 auto;
+  color: var(--ink);
+  font-size: var(--text-small);
+  text-align: center;
+  pointer-events: none;
+}
+.home-like-status:not(:empty) {
+  padding: 12px 16px;
+  border: 1px solid rgba(48, 50, 54, .08);
+  border-radius: 18px;
+  background: rgba(245, 245, 245, .97);
+  box-shadow: 0 4px 16px rgba(48, 50, 54, .09);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-like-heart { transition: fill 180ms ease-out; }
+  .home-like.like-pop .home-like-heart { animation: home-like-pop 520ms ease-in-out; }
+  @keyframes home-like-pop {
+    0%, 35%, 100% { transform: scale(1); }
+    17% { transform: scale(1.16); }
+    52% { transform: scale(1.1); }
+  }
+}
 .home-cover-art { justify-self: end; width: 90%; max-width: 413.1px; }
 .home-cover-image { display: block; width: 100%; height: auto; }
 :is(.home-contents, .about.author) {
