@@ -154,7 +154,7 @@
         <a href="https://t.me/tolk_inf" data-social-dialog target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="site-channel-dialog">Подписаться на канал <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
-    <p class="site-footer-feedback"><span class="site-footer-legal"><a href="${cookieHref}">Согласие на использование cookie</a> · <a href="${privacyHref}">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></p>`;
+    <div class="site-footer-feedback"><span class="site-footer-legal"><a href="${cookieHref}">Согласие на использование cookie</a> · <a href="${privacyHref}">Политика обработки персональных данных</a> · <button type="button" data-cookie-settings>Настроить cookie</button></span></div>`;
 
   const copyHint = document.createElement('div');
   copyHint.className = 'site-copy-hint';

@@ -130,7 +130,7 @@ body.has-site-chrome {
   font: 14px var(--chrome-mono);
 }
 
-#site-footer .site-footer-feedback { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 16px; margin: 0; }
+#site-footer .site-footer-feedback { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 16px; margin: 0; max-width: none; }
 #site-footer .site-footer-feedback a { color: var(--chrome-orange-ink); text-underline-offset: 3px; }
 #site-footer .site-footer-feedback a span { color: var(--chrome-orange); }
 #site-footer .site-footer-legal { margin-left: 0; color: var(--chrome-muted); font-size: 11px; text-align: center; }
