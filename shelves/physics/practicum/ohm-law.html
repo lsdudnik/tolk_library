@@ -131,7 +131,8 @@ select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;m
 </div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
-const frac=(numerator,denominator)=>`<math><mfrac><mtext>${numerator}</mtext><mtext>${denominator}</mtext></mfrac></math>`;
+const fraction=(numerator,denominator)=>`<mfrac><mtext>${numerator}</mtext><mtext>${denominator}</mtext></mfrac>`;
+const frac=(numerator,denominator)=>`<math>${fraction(numerator,denominator)}</math>`;
 const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
 const PI=Math.PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.'));
 const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
@@ -270,7 +271,12 @@ const S=[
 <div class="tip"><b>Что делать:</b><ol><li>Выберите цепь и сопротивления, нажмите «Снять ВАХ».</li><li>Сравните R по графику и по формуле.</li><li>Сравните наклон при последовательном и параллельном соединении одних и тех же R₁ и R₂.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> последовательное соединение даёт более пологую ВАХ (сопротивление больше), параллельное — более крутую (сопротивление меньше).</div>`,i(d){Circ($('#m',d))}},
 {t:'Тренировка',h:`<p class="lead">Восемь задач: закон Ома, последовательное и параллельное соединение, ВАХ. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
 {t:'Шпаргалка',h:`<p class="lead">Всё главное о цепях на одной странице. Калькуляторы внизу решают формулы закона Ома и считают два резистора.</p>
-<div class="cs"><div><small>Закон Ома</small><b>I = ${frac('U','R')}</b><small>U = I·R, R = ${frac('U','I')}</small></div><div><small>Последовательно</small><b>R = R₁ + R₂</b><small>I общий, U = U₁ + U₂</small></div><div><small>Параллельно</small><b>${frac('1','R')} = ${frac('1','R₁')} + ${frac('1','R₂')}</b><small>U общее, I = I₁ + I₂</small></div><div><small>Два резистора параллельно</small><b>R = ${frac('R₁R₂','R₁ + R₂')}</b><small>R меньше каждого из них</small></div></div>
+<div class="cs">
+  <div><small>Закон Ома</small><b><math><mtext>I</mtext><mo>=</mo>${fraction('U','R')}</math></b><small><math><mtext>U</mtext><mo>=</mo><mtext>I</mtext><mo>·</mo><mtext>R</mtext></math>, <math><mtext>R</mtext><mo>=</mo>${fraction('U','I')}</math></small></div>
+  <div><small>Последовательно</small><b><math><mtext>R</mtext><mo>=</mo><mtext>R₁</mtext><mo>+</mo><mtext>R₂</mtext></math></b><small>I общий, <math><mtext>U</mtext><mo>=</mo><mtext>U₁</mtext><mo>+</mo><mtext>U₂</mtext></math></small></div>
+  <div><small>Параллельно</small><b><math>${fraction('1','R')}<mo>=</mo>${fraction('1','R₁')}<mo>+</mo>${fraction('1','R₂')}</math></b><small>U общее, <math><mtext>I</mtext><mo>=</mo><mtext>I₁</mtext><mo>+</mo><mtext>I₂</mtext></math></small></div>
+  <div><small>Два резистора параллельно</small><b><math><mtext>R</mtext><mo>=</mo>${fraction('R₁R₂','R₁ + R₂')}</math></b><small>R меньше каждого из них</small></div>
+</div>
 <details open><summary>Приборы и единицы</summary><div><ul><li>Амперметр — последовательно, измеряет I в амперах (А).</li><li>Вольтметр — параллельно участку, измеряет U в вольтах (В).</li><li>Сопротивление R — в омах (Ом).</li></ul></div></details>
 <details><summary>Как читать ВАХ</summary><div><ul><li>По горизонтали U, по вертикали I.</li><li>Прямая из начала координат: сопротивление постоянно.</li><li>Наклон k = ${frac('I','U')} = ${frac('1','R')}, значит R = ${frac('U','I')} для любой точки прямой.</li><li>Круче прямая — меньше сопротивление.</li></ul></div></details>
 <details><summary>Как собрать опыт</summary><div><ul><li>Амперметр ставят в разрыв цепи, вольтметр подключают параллельно резистору.</li><li>Меняйте напряжение ступенями и записывайте пары (U; I).</li><li>Берите 5–7 точек, строите график и проводите прямую.</li></ul></div></details>
