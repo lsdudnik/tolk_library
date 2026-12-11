@@ -55,7 +55,7 @@
       "eyebrow": "Логика · практика · алгоритмы",
       "emptyMessage": "Скоро здесь появятся материалы по информатике.",
       "catalogUrl": "shelves/informatics/index.html",
-      "catalogFormatOrder": ["practicum", "review", "widget", "quest"],
+      "catalogFormatOrder": ["practicum", "reference", "review", "widget", "quest"],
       "catalogDescription": "Интерактивные материалы по информатике и программированию: для изучения тем, разбора задач и тренировки."
     },
     {
