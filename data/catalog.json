@@ -284,9 +284,8 @@
       ],
       "url": "shelves/informatics/widget/bits-widget.html",
       "status": "published",
-      "showOnHome": true,
-      "order": 3,
-      "homeOrder": 6
+      "showOnHome": false,
+      "order": 3
     },
     {
       "id": "ip-masks",
@@ -309,7 +308,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 4,
-      "homeOrder": 5
+      "homeOrder": 6
     },
     {
       "id": "recursion",
@@ -384,8 +383,9 @@
       "keywords": ["python", "питон", "типы данных", "строки", "списки", "словари", "изменяемость", "преобразования типов"],
       "url": "shelves/informatics/reference/python-types.html",
       "status": "published",
-      "showOnHome": false,
-      "order": 11
+      "showOnHome": true,
+      "order": 11,
+      "homeOrder": 4
     },
     {
       "id": "python-str-methods",
@@ -441,7 +441,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 8,
-      "homeOrder": 4
+      "homeOrder": 5
     },
     {
       "id": "zauchka",
