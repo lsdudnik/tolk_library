@@ -1,13 +1,15 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="description" content="Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.">
 <title>IP-адреса и маски — ТОЛКовая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/practicum/ip-masks.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="ТОЛКовая методичка">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="IP-адреса и маски — ТОЛКовая методичка">
-  <meta property="og:description" content="Материал «IP-адреса и маски» из ТОЛКовой методички: тренажёры, разборы и справочники для учеников и учителей.">
+  <meta property="og:description" content="Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.">
   <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/practicum/ip-masks.html">
   <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
   <meta property="og:image:type" content="image/png">
@@ -16,7 +18,7 @@
   <meta property="og:image:alt" content="ТОЛКовая методичка">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="IP-адреса и маски — ТОЛКовая методичка">
-  <meta name="twitter:description" content="Материал «IP-адреса и маски» из ТОЛКовой методички: тренажёры, разборы и справочники для учеников и учителей.">
+  <meta name="twitter:description" content="Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.">
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/icon_tolk.png">
 <meta name="theme-color" content="#D8D6C9">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -133,7 +135,39 @@ pre.py em{color:var(--acc2);font-style:normal}
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "IP-адреса и маски",
+  "description": "Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.",
+  "url": "https://tolk.ldudnik.ru/shelves/informatics/practicum/ip-masks.html",
+  "inLanguage": "ru",
+  "learningResourceType": "Практикум",
+  "keywords": "ip, ipv4, маска подсети, адрес сети, широковещательный адрес, побитовое И, егэ, задание 13",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tolk.ldudnik.ru/#website",
+    "name": "ТОЛКовая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://tolk.ldudnik.ru/#organization",
+    "name": "ТОЛКовая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  }
+}
+</script>
 </head><body>
+<h1 class="visually-hidden">IP-адреса и маски</h1>
+<noscript>
+<section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
+<p><strong>IP-адреса и маски</strong></p>
+<p>Соберите IPv4-адрес, изучите маску и операцию AND. Найдите адрес сети, широковещательный адрес и число адресов для узлов; в конце решите задачу целиком.</p>
+<p><a href="/shelves/informatics/">Все материалы по информатике</a> · <a href="/">На главную</a></p>
+</section>
+</noscript>
 <div class="scene-bar" data-embed-workspace><div class="dots" id="dots" aria-label="Индикаторы сцен"></div></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Выполните задание, чтобы перейти дальше</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
