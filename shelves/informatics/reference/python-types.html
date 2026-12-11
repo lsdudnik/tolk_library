@@ -77,25 +77,8 @@
       font: var(--fs-body)/1.55 var(--body)
     }
 
-    .reference-intro {
-      margin: 8px auto 0;
-    }
-
-    .reference-intro h1 {
-      margin: 0;
-      font: 600 clamp(1.25rem, 4vw, var(--fs-title))/1.2 var(--head);
-    }
-
-    .reference-intro p {
-      margin: .5rem 0 0;
-    }
-
-    .reference-intro,
     .tm {
       width: min(1440px, calc(100% - 64px));
-    }
-
-    .tm {
       margin: 8px auto 32px;
       display: grid;
       grid-template-columns: 250px minmax(0, 1fr);
@@ -135,7 +118,7 @@
       border-radius: 6px;
       background: var(--card);
       color: var(--ink);
-      font: 700 var(--fs-hint) var(--body);
+      font: 700 var(--fs-body)/1.55 var(--body);
       text-align: left;
       cursor: pointer
     }
@@ -178,7 +161,7 @@
       border: 1px solid transparent;
       border-radius: 6px;
       background: none;
-      font: 500 var(--fs-hint) var(--body);
+      font: 500 var(--fs-hint)/1.45 var(--body);
       color: var(--mut);
       cursor: pointer;
       transition: .2s
@@ -192,7 +175,7 @@
       border-radius: 50%;
       background: var(--sheet);
       border: 1px solid var(--bd);
-      font: 700 var(--fs-hint) var(--mono);
+      font: 700 var(--fs-meta) var(--mono);
       color: var(--ink)
     }
 
@@ -288,24 +271,24 @@
       outline-offset: 3px
     }
 
-    h2 {
+    .card h1 {
       margin: 0 48px 14px 0;
-      font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--head);
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
       letter-spacing: -.04em;
       overflow-wrap: anywhere;
       color: var(--ink)
     }
 
-    h2 em {
+    .card h1 em {
       font-style: normal;
       color: var(--or);
       font-weight: 700;
       margin-right: .4em
     }
 
-    h3 {
+    .card h2 {
       margin: 18px 0 8px;
-      font: 700 var(--fs-body)/1.35 var(--head);
+      font: 700 var(--fs-body)/1.55 var(--head);
       color: var(--ink)
     }
 
@@ -507,7 +490,7 @@
       background: var(--mut);
       color: #fff;
       border-radius: 6px;
-      font: 700 var(--fs-body) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       transition: background .3s, transform .3s, box-shadow .3s
     }
 
@@ -578,7 +561,7 @@
       border-radius: 8px;
       padding: 10px 0;
       overflow-x: auto;
-      font: var(--fs-code)/1.7 var(--mono);
+      font: var(--fs-code)/1.45 var(--mono);
       margin: 10px 0
     }
 
@@ -594,6 +577,8 @@
     }
 
     .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
       font-weight: 700;
       min-height: 44px;
       color: var(--ink)
@@ -601,7 +586,7 @@
 
     input {
       min-height: 44px;
-      font: var(--fs-body) var(--mono);
+      font: var(--fs-body)/1.55 var(--body);
       padding: 6px 10px;
       border: 1px solid var(--mut);
       border-radius: 6px;
@@ -709,7 +694,6 @@
     }
 
     @media(max-width:680px) {
-      .reference-intro,
       .tm {
         width: min(600px, calc(100% - 32px))
       }
@@ -726,10 +710,6 @@
 
 <body class="material-page">
   <main>
-    <div class="reference-intro">
-      <h1>Типы данных в Python</h1>
-      <p>Выберите тему в содержании, чтобы разобрать пример по шагам, или откройте сводную таблицу типов.</p>
-    </div>
     <div class="tm" id="tm" data-embed-workspace>
       <nav id="nav" aria-label="Содержание"></nav>
       <div class="main">
@@ -1230,7 +1210,7 @@
       const box = $('#playground', cardEl);
       const spec = P[title];
       if (!box || !spec) return;
-      box.innerHTML = `<h3>Попробуйте сами</h3><div class="ctrl" id="pgCtrls"></div><div class="line" id="pgLine"></div><p class="say" id="pgSay" role="status"></p>`;
+      box.innerHTML = `<h2>Попробуйте сами</h2><div class="ctrl" id="pgCtrls"></div><div class="line" id="pgLine"></div><p class="say" id="pgSay" role="status"></p>`;
       const ctrls = $('#pgCtrls', box);
       const recalc = () => {
         const vals = $$('input', ctrls).map(inp => inp.value);
@@ -1257,7 +1237,7 @@
         </tr>
       `).join('');
       return `
-        <h3 id="tableTitle">Сводная таблица типов</h3>
+        <h2 id="tableTitle">Сводная таблица типов</h2>
         <div class="tw" tabindex="0" role="region" aria-labelledby="tableTitle">
           <table>
             <thead>
@@ -1293,13 +1273,13 @@
 
       const aboutHtml = (item.about || []).map(p => `<p>${p}</p>`).join('');
       const createHtml = item.create
-        ? `<h3>Как создать</h3><pre tabindex="0"><code>${item.create.split('\n').map(l => `<span>${esc(l)}</span>`).join('')}</code></pre>`
+        ? `<h2>Как создать</h2><pre tabindex="0"><code>${item.create.split('\n').map(l => `<span>${esc(l)}</span>`).join('')}</code></pre>`
         : '';
 
       const interactiveHtml = item.cheatTable
         ? renderCheatSheet(item.cheatTable)
         : `
-          <h3>Пошаговый разбор</h3>
+          <h2>Пошаговый разбор</h2>
           <div class="stage" id="stage"></div>
           <p class="say" id="stepSay" role="status"></p>
           <div class="ctrl">
@@ -1318,7 +1298,7 @@
       cardEl.innerHTML = `
         <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран">⛶</button>
         <div class="body">
-          <h2 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)} <span class="grade">${esc(item.lvl)}</span></h2>
+          <h1 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)} <span class="grade">${esc(item.lvl)}</span></h1>
           <p class="lead">${item.lead}</p>
           <div class="like"><b>Аналогия.</b> ${item.like}</div>
           ${aboutHtml}
@@ -1369,7 +1349,7 @@
       });
 
       history.replaceState(null, '', `#s${cur + 1}`);
-      if (focusTopic) $('h2', cardEl).focus();
+      if (focusTopic) $('h1', cardEl).focus();
     }
 
     function codeLinesHtml(codeStr) {
