@@ -1055,7 +1055,7 @@
           '<code>capitalize()</code> переводит первый символ в заглавную форму Unicode (titlecase) и понижает регистр остальных. <code>title()</code> начинает новую последовательность букв после символа без регистра: <code>"don\'t".title()</code> даёт <code>"Don\'T"</code>. <code>swapcase()</code> меняет регистр на противоположный; два вызова подряд не всегда возвращают исходную строку.',
           'Цифры, пробелы и знаки препинания при смене регистра остаются без изменений.'
         ],
-        create: 's = "ПрИвЕт, 2026!"\ns.lower()          # "привет, 2026!"\ns.upper()          # "ПРИВЕТ, 2026!"\ns.capitalize()     # "Привет, 2026!"',
+        create: 's = "ПрИвЕт, 3301!"\ns.lower()          # "привет, 3301!"\ns.upper()          # "ПРИВЕТ, 3301!"\ns.capitalize()     # "Привет, 3301!"',
         cls: 'brick',
         code: 'ans = "Да"\nlow = ans.lower()\nup = ans.upper()\ncap = "кот и пёс".title()',
         steps: [
@@ -1354,7 +1354,7 @@
           <div class="lab" id="lab-case">
             <div class="lab-head"><span>Переключение регистра</span><span class="lab-tag">русский и базовая латиница</span></div>
             <div class="lab-row">
-              <label>Текст: <input id="cs-str" value="информатика ЕГЭ-2026" maxlength="22" style="width:200px"></label>
+              <label>Текст: <input id="cs-str" value="информатика ЕГЭ-3301" maxlength="22" style="width:200px"></label>
               <button type="button" class="btn sm sec on" data-m="lower">.lower()</button>
               <button type="button" class="btn sm sec" data-m="upper">.upper()</button>
               <button type="button" class="btn sm sec" data-m="capitalize">.capitalize()</button>
