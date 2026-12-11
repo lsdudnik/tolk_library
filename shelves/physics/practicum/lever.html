@@ -101,6 +101,7 @@ details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px
 summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
 details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
 .calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
+#answer-form{margin-top:24px}
 select,input[type=number],#ans{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -148,7 +149,9 @@ function num(value){
  const text=String(value).trim().replace(',','.');
  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ? Number(text) : NaN;
 }
-const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',VIO='#6A4FD1',LOAD_FILL='#FBE0D3',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+const fraction=(numerator,denominator)=>`<mfrac><mtext>${numerator}</mtext><mtext>${denominator}</mtext></mfrac>`;
+const frac=(numerator,denominator)=>`<math>${fraction(numerator,denominator)}</math>`;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let draw=null,frame=0,lastFrame=0,uid=0;
 function requestDraw(){
@@ -205,7 +208,7 @@ function beam(c,cx,cy,ang,half){const p=d=>[cx+d*PXC*Math.cos(ang),cy-d*PXC*Math
  const a=p(-half),b=p(half);c.beginPath();c.moveTo(a[0]-nx*8,a[1]-ny*8);c.lineTo(b[0]-nx*8,b[1]-ny*8);c.lineTo(b[0]+nx*8,b[1]+ny*8);c.lineTo(a[0]+nx*8,a[1]+ny*8);c.closePath();c.fill();c.stroke();
  c.lineWidth=1.5;c.fillStyle=INK;c.font='12px '+FONT;for(let d=-30;d<=30;d+=5){const q=p(d);c.beginPath();c.moveTo(q[0]+nx*8,q[1]+ny*8);c.lineTo(q[0]+nx*(d%10?13:18),q[1]+ny*(d%10?13:18));c.stroke();if(d&&d%10==0){c.textAlign='center';c.fillText(Math.abs(d),q[0]-nx*24,q[1]-ny*24+4)}}c.textAlign='left';
  c.fillStyle=INK;c.beginPath();c.arc(cx,cy,6,0,7);c.fill();return p}
-function hang(c,pt,m,lab){const s=36+m/25,x=pt[0],y=pt[1];c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+44);c.stroke();c.fillStyle='#fff';c.fillRect(x-s/2,y+44,s,s);c.lineWidth=2.5;c.strokeRect(x-s/2,y+44,s,s);txt(c,lab||m+' г',x,y+44+s/2+4,INK)}
+function hang(c,pt,m,lab){const s=36+m/25,x=pt[0],y=pt[1];c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+44);c.stroke();c.fillStyle=LOAD_FILL;c.fillRect(x-s/2,y+44,s,s);c.lineWidth=2.5;c.strokeRect(x-s/2,y+44,s,s);txt(c,lab||m+' г',x,y+44+s/2+4,INK)}
 /* 1. части рычага */
 const PCH=[['ful','Опора','Ось, вокруг которой может поворачиваться рычаг. Реакция опоры не создаёт момента относительно этой оси.'],['a1','Плечо l₁','Кратчайшее расстояние от опоры до линии действия силы F₁.'],['a2','Плечо l₂','Кратчайшее расстояние от опоры до линии действия силы F₂.'],['f1','Сила F₁','Покоящийся груз тянет рычаг вниз с силой, равной его весу. Эта сила стремится повернуть рычаг против часовой стрелки.'],['f2','Сила F₂','Сила приложена к рычагу справа и стремится повернуть его по часовой стрелке.']];
 function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите на название, чтобы увидеть часть на рисунке.';
@@ -215,11 +218,11 @@ function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите
  loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineJoin='round';const y=210,fx=230;
   c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(fx,y);c.lineTo(fx-30,y+80);c.lineTo(fx+30,y+80);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(fx-70,y+80);c.lineTo(fx+70,y+80);c.stroke();
   c.fillRect(60,y-8,520,16);c.strokeRect(60,y-8,520,16);
-  if(hl=='ful'){c.strokeStyle=OR;c.lineWidth=4;c.beginPath();c.arc(fx,y,22,0,7);c.stroke();txt(c,'опора',fx,y-34,OR)}
+  if(hl=='ful'){c.strokeStyle=VIO;c.lineWidth=4;c.beginPath();c.arc(fx,y,22,0,7);c.stroke();txt(c,'опора',fx,y-34,VIO)}
   c.fillStyle=INK;c.beginPath();c.arc(fx,y,6,0,7);c.fill();
-  c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(100,y+8);c.lineTo(100,y+60);c.stroke();c.fillStyle='#fff';c.fillRect(70,y+60,60,60);c.lineWidth=3;c.strokeRect(70,y+60,60,60);
-  arrow(c,100,y+8,0,46,hl=='f1'?OR:MUT,null,hl=='f1'?6:4);txt(c,'F₁',118,y+38,hl=='f1'?OR:MUT,'left');arrow(c,520,y-8,0,72,hl=='f2'?OR:MUT,null,hl=='f2'?6:4);txt(c,'F₂',538,y+45,hl=='f2'?OR:MUT,'left');
-  const dim=(x1,x2,yy,lab,on)=>{c.strokeStyle=on?OR:MUT;c.lineWidth=on?4:2;c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy);c.moveTo(x1,yy-8);c.lineTo(x1,yy+8);c.moveTo(x2,yy-8);c.lineTo(x2,yy+8);c.stroke();txt(c,lab,(x1+x2)/2,yy-12,on?OR:MUT)};
+  c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(100,y+8);c.lineTo(100,y+60);c.stroke();c.fillStyle=LOAD_FILL;c.fillRect(70,y+60,60,60);c.lineWidth=3;c.strokeRect(70,y+60,60,60);
+  arrow(c,100,y+8,0,46,OR,null,hl==='f1'?6:4);txt(c,'F₁',118,y+38,OR,'left');arrow(c,520,y-8,0,72,TEAL,null,hl==='f2'?6:4);txt(c,'F₂',538,y+45,TEAL,'left');
+  const dim=(x1,x2,yy,lab,on)=>{c.strokeStyle=VIO;c.lineWidth=on?4:2;c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy);c.moveTo(x1,yy-8);c.lineTo(x1,yy+8);c.moveTo(x2,yy-8);c.lineTo(x2,yy+8);c.stroke();txt(c,lab,(x1+x2)/2,yy-12,VIO)};
   dim(100,fx,y-45,'l₁',hl=='a1');dim(fx,520,y-45,'l₂',hl=='a2');
   c.setLineDash([4,5]);c.strokeStyle=MUT;c.lineWidth=1.5;[100,fx,520].forEach(x=>{c.beginPath();c.moveTo(x,y-45);c.lineTo(x,y-9);c.stroke()});c.setLineDash([])})}
 /* 2. плечо при наклонной силе */
@@ -230,14 +233,14 @@ function Arm(host){host=wrapIn(host,'pw');const id='a'+(++uid),s={ph:60},FF=2,L=
   c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(O[0]-24,O[1]+66);c.lineTo(O[0]+24,O[1]+66);c.closePath();c.fill();c.stroke();c.fillRect(70,182,520,16);c.strokeRect(70,182,520,16);c.fillStyle=INK;c.beginPath();c.arc(O[0],O[1],6,0,7);c.fill();
   const t=((O[0]-A[0])*dx+(O[1]-A[1])*dy),P=[A[0]+dx*t,A[1]+dy*t];
   c.setLineDash([6,5]);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(P[0]-dx*24,P[1]-dy*24);c.lineTo(A[0]+dx*120,A[1]+dy*120);c.stroke();
-  c.setLineDash([]);c.strokeStyle=OR;c.lineWidth=3;c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(P[0],P[1]);c.stroke();
+  c.setLineDash([]);c.strokeStyle=VIO;c.lineWidth=3;c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(P[0],P[1]);c.stroke();
   arrow(c,A[0],A[1],dx*90,dy*90,TEAL,'F');c.fillStyle=INK;c.beginPath();c.arc(A[0],A[1],5,0,7);c.fill();
-  txt(c,'l',(O[0]+P[0])/2-10,(O[1]+P[1])/2+4,OR);txt(c,'L',(O[0]+A[0])/2,176,MUT);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(O[0],160);c.lineTo(A[0],160);c.stroke();
-  c.strokeStyle=OR;c.lineWidth=2;c.beginPath();c.arc(A[0],A[1],44,0,r);c.stroke();txt(c,'φ',A[0]+56,A[1]+14,OR);
+  txt(c,'l',(O[0]+P[0])/2-10,(O[1]+P[1])/2+4,VIO);txt(c,'L',(O[0]+A[0])/2,176,MUT);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(O[0],160);c.lineTo(A[0],160);c.stroke();
+  c.strokeStyle=VIO;c.lineWidth=2;c.beginPath();c.arc(A[0],A[1],44,0,r);c.stroke();txt(c,'φ',A[0]+56,A[1]+14,VIO);
   tl[0].textContent=f(L,2)+' м';tl[1].textContent=f(L*Math.sin(r),3)+' м';tl[2].textContent=f(FF*L*Math.sin(r),2)+' Н·м';
   const m=`Сила F = ${f(FF,1)} Н приложена на расстоянии L = ${f(L,2)} м от опоры, но плечо — это перпендикуляр из опоры к линии действия силы: l = L sin φ = ${f(L*Math.sin(r),3)} м. При φ = 90° плечо равно L, и момент наибольший.`;if(msg.textContent!==m)msg.textContent=m})}
 /* 3. условие равновесия: два груза */
-function Bal(host){host=wrapIn(host,'pw');const id='b'+(++uid),s={m1:300,d1:20,m2:100,d2:30};let ang=0;
+function Bal(host){host=wrapIn(host,'pw');const id='b'+(++uid),s={m1:300,d1:20,m2:100,d2:30};let ang=0,shown='';
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Рычаг с грузами на разных расстояниях от опоры"></canvas>${tiles('Момент слева F₁·l₁','Момент справа F₂·l₂','Перевешивает',0)}${rowsHtml(id,['m1','d1','m2','d2'].map(k=>({k,l:{m1:'Масса слева',d1:'Расстояние слева',m2:'Масса справа',d2:'Расстояние справа'}[k]})))}<div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'m1',min:50,max:500,step:10,v:300,u:'г'},{k:'d1',min:5,max:30,step:1,v:20,u:'см'},{k:'m2',min:50,max:500,step:10,v:100,u:'г'},{k:'d2',min:5,max:30,step:1,v:30,u:'см'}].map((d,i)=>Object.assign(d,{l:''})),s);
  loop(dt=>{const M1=s.m1/1000*G*s.d1,M2=s.m2/1000*G*s.d2,eq=s.m1*s.d1===s.m2*s.d2;
@@ -245,7 +248,8 @@ function Bal(host){host=wrapIn(host,'pw');const id='b'+(++uid),s={m1:300,d1:20,m
   ang=reducedMotion.matches||Math.abs(ang-target)<.001?target:ease(ang,target,dt,5);
   tl[0].textContent=f(M1,1)+' Н·см';tl[1].textContent=f(M2,1)+' Н·см';tl[2].textContent=eq?'нет':M1>M2?'левая':'правая';
   const F1=s.m1/1000*G,F2=s.m2/1000*G,r=Math.max(F1,F2)/Math.min(F1,F2);
-  const m=eq?`F₁l₁ = ${f(F1,2)} · ${s.d1} = ${f(M1,1)} Н·см, F₂l₂ = ${f(F2,2)} · ${s.d2} = ${f(M2,1)} Н·см: моменты равны, рычаг в равновесии. Отношение сил обратно отношению плеч: F₁/F₂ = l₂/l₁ = ${f(s.d2/s.d1,2)}. ${r>1.001?'Меньшая сила на длинном плече уравновешивает большую: выигрыш в силе в '+f(r,2)+' раза.':''}`:`Момент слева ${f(M1,1)} Н·см, справа ${f(M2,1)} Н·см: ${M1>M2?'перевешивает левая':'перевешивает правая'} сторона. Подберите массу или плечо так, чтобы моменты стали равны.`;if(msg.textContent!==m)msg.textContent=m;
+  const m=eq?`F₁l₁ = ${f(F1,2)} · ${s.d1} = ${f(M1,1)} Н·см, F₂l₂ = ${f(F2,2)} · ${s.d2} = ${f(M2,1)} Н·см: моменты равны, рычаг в равновесии. Отношение сил обратно отношению плеч: ${frac('F₁','F₂')} = ${frac('l₂','l₁')} = ${f(s.d2/s.d1,2)}. ${r>1.001?'Меньшая сила на длинном плече уравновешивает большую: выигрыш в силе в '+f(r,2)+' раза.':''}`:`Момент слева ${f(M1,1)} Н·см, справа ${f(M2,1)} Н·см: ${M1>M2?'перевешивает левая':'перевешивает правая'} сторона. Подберите массу или плечо так, чтобы моменты стали равны.`;
+  if(shown!==m){shown=m;msg.innerHTML=m}
   const c=cv.getContext('2d');c.clearRect(0,0,640,420);const p=beam(c,320,150,ang,36);hang(c,p(-s.d1),s.m1);hang(c,p(s.d2),s.m2);
   return ang!==target;
  })}
@@ -301,7 +305,7 @@ document.addEventListener('click',event=>{
 /* 5. график F(1/d₂) и момент при перпендикулярной тяге */
 function FitW(host){
  host=wrapIn(host,'cw');
- host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График силы F от 1 / d₂: круги — перпендикулярная тяга, квадраты — наклонная"></canvas>
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График силы F от обратного расстояния d₂: круги — перпендикулярная тяга, квадраты — наклонная"></canvas>
  <p class="plot-key">● Круги — φ = 90°; □ квадраты — наклонная тяга.</p>${BAR}<div class="msg" role="status"></div>${TABLE}`;
  const cv=$('canvas',host),msg=$('.msg',host);
  loop(()=>{
@@ -310,12 +314,12 @@ function FitW(host){
   const distinct=new Set(perpendicular.map(point=>point.x)).size;
   const fit=distinct>=3?fitL(perpendicular):null;
   const top=points.reduce((max,point)=>Math.max(max,Math.ceil(point.y)),7);
-  chart(cv,{pts:points,line:fit,xm:25,xt:5,ym:top,yt:top>9?2:1,xl:'1 / d₂, 1/м',yl:'F, Н'});
+  chart(cv,{pts:points,line:fit,xm:25,xt:5,ym:top,yt:top>9?2:1,xl:'d₂⁻¹, м⁻¹',yl:'F, Н'});
   const moment=referenceMoment/100;
   const message=fit
-   ? `По ${perpendicular.length} перпендикулярным замерам наклон k = ΔF / Δ(1/d₂) ≈ ${f(fit.k,3)} Н·м. Момент груза: ${f(moment,2)} Н·м. Отличие: ${f(Math.abs(fit.k-moment)/moment*100,1)} %.`
+   ? `По ${perpendicular.length} перпендикулярным замерам наклон k = <math><mfrac><mtext>ΔF</mtext><mrow><mtext>Δ</mtext><mo>(</mo>${fraction('1','d₂')}<mo>)</mo></mrow></mfrac></math> ≈ ${f(fit.k,3)} Н·м. Момент груза: ${f(moment,2)} Н·м. Отличие: ${f(Math.abs(fit.k-moment)/moment*100,1)} %.`
    : `Для расчёта наклона нужны замеры при 90° для трёх разных расстояний d₂. Сейчас таких расстояний: ${distinct}.`;
-  if(msg.textContent!==message)msg.textContent=message;
+  msg.innerHTML=message;
  });
 }
 /* блоки: схема */
@@ -350,9 +354,9 @@ function drawBlk(c,{n,h,F,P}){
  c.lineTo(tail,end);c.stroke();
  const loadTop=bottom+(n>1?47:24);
  c.beginPath();c.moveTo(center,bottom+(n>1?26:0));c.lineTo(center,loadTop);c.stroke();
- c.fillRect(center-32,loadTop,64,54);c.strokeRect(center-32,loadTop,64,54);
+ c.fillStyle=LOAD_FILL;c.fillRect(center-32,loadTop,64,54);c.strokeRect(center-32,loadTop,64,54);
  txt(c,'груз',center,loadTop+31,INK);txt(c,`P = ${f(P,1)} Н`,center,loadTop+76,INK);
- arrow(c,tail,end,0,Math.max(18,Math.min(65,F*8)),OR,'F');
+ arrow(c,tail,end,0,Math.max(18,Math.min(65,F*8)),TEAL,'F');
 }
 
 function moveLift(height,direction,dt){
@@ -361,14 +365,15 @@ function moveLift(height,direction,dt){
  return Math.max(0,Math.min(1,height+direction*dt*.5));
 }
 /* 6. блоки: выигрыш в силе и пути */
-function Blk(host){host=wrapIn(host,'pw');const id='k'+(++uid),s={n:3};let mode=1,h=0,dir=0;
+function Blk(host){host=wrapIn(host,'pw');const id='k'+(++uid),s={n:3};let mode=1,h=0,dir=0,shown='';
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Схема блоков и груза"></canvas>${tiles('Сила F','Выигрыш в силе','Путь конца верёвки s')}<div class="chips"><button class="chip" type="button" data-md="0" aria-pressed="false">Неподвижный блок</button><button class="chip" type="button" data-md="1" aria-pressed="true">Подвижный блок</button><button class="chip" type="button" data-md="2" aria-pressed="false">Полиспаст</button></div>${rowsHtml(id,[{k:'n',l:'Число нитей n'}])}<div class="btns"><button class="btn p" id="up" type="button">Поднять груз на 20 см</button><button class="btn" id="dn" type="button">Опустить</button></div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),P=9.81,nn=()=>mode==0?1:mode==1?2:s.n,sl=$('#'+id+'n',host);bindRows(host,id,[{k:'n',l:'',min:2,max:6,step:1,v:3,u:''}],s);
  const lock=()=>{sl.disabled=mode!=2};lock();
  host.onclick=e=>{const T=e.target;if(T.dataset.md!=null){mode=+T.dataset.md;h=0;dir=0;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.md==mode)));lock()}if(T.id=='up')dir=1;if(T.id=='dn')dir=-1};
  loop(dt=>{h=moveLift(h,dir,dt);if(h===0||h===1)dir=0;const n=nn(),F=P/n;
   tl[0].textContent=f(F,1)+' Н';tl[1].textContent='в '+n+' '+(n==1?'раз':n<5?'раза':'раз');tl[2].textContent=f(n*h*.2,2)+' м';
-  const m=`Вес груза P = ${f(P,1)} Н. Число поддерживающих ветвей верёвки n = ${n}, поэтому F = P / n = ${f(F,1)} Н (трение и вес подвижного блока не учитываем). `+(mode==0?'Неподвижный блок силу не уменьшает, он только меняет её направление.':`Чтобы поднять груз на 20 см, конец верёвки нужно вытянуть на ${f(n*.2,1)} м: во сколько раз выигрываем в силе, во столько раз проигрываем в пути.`);if(msg.textContent!==m)msg.textContent=m;
+  const m=`Вес груза P = ${f(P,1)} Н. Число поддерживающих ветвей верёвки n = ${n}, поэтому F = ${frac('P','n')} = ${f(F,1)} Н (трение и вес подвижного блока не учитываем). `+(mode==0?'Неподвижный блок силу не уменьшает, он только меняет её направление.':`Чтобы поднять груз на 20 см, конец верёвки нужно вытянуть на ${f(n*.2,1)} м: во сколько раз выигрываем в силе, во столько раз проигрываем в пути.`);
+  if(shown!==m){shown=m;msg.innerHTML=m}
   const c=cv.getContext('2d');c.clearRect(0,0,640,420);drawBlk(c,{n,h,F,P});
   return dir!==0;
  })}
@@ -378,33 +383,34 @@ function Lev2(host){host=wrapIn(host,'pw');const id='l'+(++uid),s={P:3,a:.5,W:1}
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'P',l:'',min:1,max:5,step:.5,v:3,u:'Н',d:1},{k:'a',l:'',min:.2,max:.9,step:.1,v:.5,u:'м',d:1},{k:'W',l:'',min:0,max:2,step:.5,v:1,u:'Н',d:1}],s);
  loop(()=>{const F=(s.P*s.a+s.W*L/2)/L,h1=.05,Ap=s.P*h1,Az=F*h1*L/s.a,eta=Ap/Az;
   tl[0].textContent=f(Ap,2)+' Дж';tl[1].textContent=f(Az,2)+' Дж';tl[2].textContent=f(eta*100,0)+' %';
-  const m=`При медленном подъёме вертикальная сила F уравновешивает моменты груза и однородного рычага: F · L = P · a + W · L / 2, откуда F = ${f(F,2)} Н. Если груз поднимется на 5 см, точка приложения силы поднимется на ${f(h1*L/s.a*100,1)} см. Полезная работа Aп = ${f(Ap,2)} Дж, затраченная Aз = ${f(Az,2)} Дж, КПД = ${f(eta*100,0)} %. Трение в оси не учитываем.`;if(msg.textContent!==m)msg.textContent=m;
+  msg.innerHTML=`При медленном подъёме вертикальная сила F уравновешивает моменты груза и однородного рычага: F · L = P · a + ${frac('W · L','2')}, откуда F = ${f(F,2)} Н. Если груз поднимется на 5 см, точка приложения силы поднимется на ${f(h1*L/s.a*100,1)} см. Полезная работа Aп = ${f(Ap,2)} Дж, затраченная Aз = ${f(Az,2)} Дж, КПД = ${f(eta*100,0)} %. Трение в оси не учитываем.`;
   const c=cv.getContext('2d');c.clearRect(0,0,640,420);const ox=70,oy=230,k=500,ang=.12,ca=Math.cos(ang),sa=Math.sin(ang),px=d=>[ox+d*k*ca,oy-d*k*sa];
   c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox-24,oy+80);c.lineTo(ox+24,oy+80);c.closePath();c.fill();c.stroke();
   const a=px(0),b=px(1),nx=sa*8,ny=ca*8;c.beginPath();c.moveTo(a[0]-nx,a[1]-ny);c.lineTo(b[0]-nx,b[1]-ny);c.lineTo(b[0]+nx,b[1]+ny);c.lineTo(a[0]+nx,a[1]+ny);c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(ox,oy,6,0,7);c.fill();
-  const pl=px(s.a);c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(pl[0],pl[1]+8);c.lineTo(pl[0],pl[1]+60);c.stroke();c.fillStyle='#fff';c.fillRect(pl[0]-22,pl[1]+60,44,44);c.lineWidth=3;c.strokeRect(pl[0]-22,pl[1]+60,44,44);arrow(c,pl[0],pl[1]+104,0,Math.min(70,s.P*14),MUT,'P');
-  const pm=px(.5);arrow(c,pm[0],pm[1]+8,0,Math.max(0,Math.min(60,s.W*20)),TEAL,s.W?'W':'');arrow(c,b[0],b[1]+90,0,-80,OR,'F')})}
+  const pl=px(s.a);c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(pl[0],pl[1]+8);c.lineTo(pl[0],pl[1]+60);c.stroke();c.fillStyle=LOAD_FILL;c.fillRect(pl[0]-22,pl[1]+60,44,44);c.lineWidth=3;c.strokeRect(pl[0]-22,pl[1]+60,44,44);arrow(c,pl[0],pl[1]+104,0,Math.min(70,s.P*14),OR,'P');
+  const pm=px(.5);arrow(c,pm[0],pm[1]+8,0,Math.max(0,Math.min(60,s.W*20)),MUT,s.W?'W':'');arrow(c,b[0],b[1]+90,0,-80,TEAL,'F')})}
 /* 8. КПД блока */
-function Eff(host){host=wrapIn(host,'pw');const id='f'+(++uid),s={n:4,P:20,Gb:2,fr:10};let h=0,dir=0;
+function Eff(host){host=wrapIn(host,'pw');const id='f'+(++uid),s={n:4,P:20,Gb:2,fr:10};let h=0,dir=0,shown='';
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Полиспаст с грузом"></canvas>${tiles('Полезная работа A п','Затраченная работа A з','КПД η',0)}${rowsHtml(id,['n','P','Gb','fr'].map(k=>({k,l:{n:'Число нитей n',P:'Вес груза P',Gb:'Вес подвижного блока',fr:'Трение (добавка к силе)'}[k]})))}<div class="btns"><button class="btn p" id="up" type="button">Поднять груз на 20 см</button><button class="btn" id="dn" type="button">Опустить</button></div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'n',l:'',min:2,max:6,step:1,v:4,u:''},{k:'P',l:'',min:10,max:40,step:5,v:20,u:'Н'},{k:'Gb',l:'',min:0,max:4,step:.5,v:2,u:'Н',d:1},{k:'fr',l:'',min:0,max:30,step:5,v:10,u:'%'}],s);
  host.onclick=e=>{if(e.target.id=='up')dir=1;if(e.target.id=='dn')dir=-1};
  loop(dt=>{h=moveLift(h,dir,dt);if(h===0||h===1)dir=0;const n=s.n,F=(s.P+s.Gb)*(1+s.fr/100)/n,hh=.2,Ap=s.P*hh,Az=F*n*hh,eta=Ap/Az;
   tl[0].textContent=f(Ap,2)+' Дж';tl[1].textContent=f(Az,2)+' Дж';tl[2].textContent=f(eta*100,0)+' %';
-  const m=`Без веса блока и трения потребовалось бы P / n = ${f(s.P/n,2)} Н. В модели добавка к силе из-за трения равна ${s.fr} % от силы подъёма груза и подвижного блока: F = (P + Gб) / n · (1 + p / 100) = ${f(F,2)} Н, где p — добавка в процентах. Для подъёма на 0,2 м путь конца верёвки равен ${f(n*hh,1)} м. Aп = ${f(Ap,2)} Дж, Aз = ${f(Az,2)} Дж, КПД = ${f(eta*100,0)} %.`;if(msg.textContent!==m)msg.textContent=m;
+  const m=`Без веса блока и трения потребовалось бы ${frac('P','n')} = ${f(s.P/n,2)} Н. В модели добавка к силе из-за трения равна ${s.fr} % от силы подъёма груза и подвижного блока: F = ${frac('P + Gб','n')} · (1 + ${frac('p','100')}) = ${f(F,2)} Н, где p — добавка в процентах. Для подъёма на 0,2 м путь конца верёвки равен ${f(n*hh,1)} м. Aп = ${f(Ap,2)} Дж, Aз = ${f(Az,2)} Дж, КПД = ${f(eta*100,0)} %.`;
+  if(shown!==m){shown=m;msg.innerHTML=m}
   const c=cv.getContext('2d');c.clearRect(0,0,640,420);drawBlk(c,{n,h,F,P:s.P});
   return dir!==0;
  })}
 /* тренировка */
 const TK=[
-{q:'К рычагу приложены силы F₁ = 20 Н на плече 0,15 м и F₂ на плече 0,6 м. Рычаг в равновесии. Найдите F₂.',u:'Н',a:5,tol:.05,ex:'F₁l₁ = F₂l₂, поэтому F₂ = F₁l₁ / l₂ = 20 · 0,15 / 0,6 = 5 Н.'},
-{q:'Слева на плече 40 см действует сила 3 Н, справа — сила 5 Н. Рычаг в равновесии. Найдите плечо справа.',u:'см',a:24,tol:.2,ex:'l₂ = F₁l₁ / F₂ = 3 · 40 / 5 = 24 см.'},
-{q:'Плечи рычага 10 см и 50 см. Во сколько раз можно выиграть в силе?',u:'раз',a:5,tol:.05,ex:'Выигрыш в силе равен отношению плеч: 50 / 10 = 5.'},
+{q:'К рычагу приложены силы F₁ = 20 Н на плече 0,15 м и F₂ на плече 0,6 м. Рычаг в равновесии. Найдите F₂.',u:'Н',a:5,tol:.05,ex:`F₁l₁ = F₂l₂, поэтому F₂ = ${frac('F₁l₁','l₂')} = ${frac('20 · 0,15','0,6')} = 5 Н.`},
+{q:'Слева на плече 40 см действует сила 3 Н, справа — сила 5 Н. Рычаг в равновесии. Найдите плечо справа.',u:'см',a:24,tol:.2,ex:`l₂ = ${frac('F₁l₁','F₂')} = ${frac('3 · 40','5')} = 24 см.`},
+{q:'Плечи рычага 10 см и 50 см. Во сколько раз можно выиграть в силе?',u:'раз',a:5,tol:.05,ex:`Выигрыш в силе равен отношению плеч: ${frac('50','10')} = 5.`},
 {q:'Сила приложена к рычагу под углом. Что считают плечом этой силы?',opts:['Расстояние от опоры до точки приложения силы','Длину перпендикуляра от опоры до линии действия силы','Длину всего рычага'],ok:1,ex:'Плечо — кратчайшее расстояние от опоры до линии действия силы, то есть перпендикуляр. Оно равно L sin φ.'},
-{q:'Груз весом 40 Н поднимают с помощью подвижного блока. Вес блока и трение не учитывайте. Какая нужна сила?',u:'Н',a:20,tol:.2,ex:'Подвижный блок даёт выигрыш в силе в 2 раза: F = P / 2 = 20 Н.'},
-{q:'Груз весом 80 Н поднимают полиспастом, в котором груз висит на 4 нитях. Найдите силу (идеальный случай).',u:'Н',a:20,tol:.2,ex:'F = P / n = 80 / 4 = 20 Н.'},
+{q:'Груз весом 40 Н поднимают с помощью подвижного блока. Вес блока и трение не учитывайте. Какая нужна сила?',u:'Н',a:20,tol:.2,ex:`Подвижный блок даёт выигрыш в силе в 2 раза: F = ${frac('P','2')} = 20 Н.`},
+{q:'Груз весом 80 Н поднимают полиспастом, в котором груз висит на 4 нитях. Найдите силу (идеальный случай).',u:'Н',a:20,tol:.2,ex:`F = ${frac('P','n')} = ${frac('80','4')} = 20 Н.`},
 {q:'Идеальный рычаг даёт выигрыш в силе в 4 раза. Что происходит с путём точки приложения силы?',opts:['Проигрываем в пути в 4 раза','Выигрываем в пути в 4 раза','Путь не меняется'],ok:0,ex:'Золотое правило механики: без потерь выигрыш в силе сопровождается таким же проигрышем в пути.'},
-{q:'Груз весом 50 Н подняли на 0,4 м, прикладывая постоянную силу 30 Н по направлению движения. Точка приложения силы прошла 0,8 м. Найдите КПД (в процентах).',u:'%',a:83.3333,tol:.5,ex:'Aп = 50 · 0,4 = 20 Дж, Aз = 30 · 0,8 = 24 Дж, η = (20 / 24) · 100 % ≈ 83 %.'},
+{q:'Груз весом 50 Н подняли на 0,4 м, прикладывая постоянную силу 30 Н по направлению движения. Точка приложения силы прошла 0,8 м. Найдите КПД (в процентах).',u:'%',a:83.3333,tol:.5,ex:`Aп = 50 · 0,4 = 20 Дж, Aз = 30 · 0,8 = 24 Дж, η = ${frac('20','24')} · 100 % ≈ 83 %.`},
 {q:'Почему КПД подъёма груза может быть меньше 100 %?',opts:['Часть работы идёт на подъём самого рычага или блока и на преодоление трения','Простые механизмы дают выигрыш в работе','Сила всегда слишком мала'],ok:0,ex:'При подъёме частей механизма растёт их потенциальная энергия, а при трении часть работы превращается во внутреннюю энергию.'}];
 function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
  const rend=()=>{if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
@@ -434,7 +440,7 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Правило рычага
   const {F1,l1,F2,l2}=values;
   const result={F2:()=>F1*l1/l2,l2:()=>F1*l1/F2,F1:()=>F2*l2/l1,l1:()=>F2*l2/F1}[unknown]();
   if(!Number.isFinite(result)||result<=0){output.textContent='Значения слишком велики или малы для расчёта.';return}
-  const formula={F2:'F₂ = F₁l₁ / l₂',l2:'l₂ = F₁l₁ / F₂',F1:'F₁ = F₂l₂ / l₁',l1:'l₁ = F₂l₂ / F₁'}[unknown];
+  const formula={F2:`F₂ = ${frac('F₁l₁','l₂')}`,l2:`l₂ = ${frac('F₁l₁','F₂')}`,F1:`F₁ = ${frac('F₂l₂','l₁')}`,l1:`l₁ = ${frac('F₂l₂','F₁')}`}[unknown];
   const unit=unknown.startsWith('F')?'Н':'м';
   output.innerHTML=`${formula} = <span class="ok">${f(result,3)} ${unit}</span>`;
  };
@@ -444,18 +450,18 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Правило рычага
   const Ap=P*h,Az=F*s,eta=Ap/Az;
   if(!Number.isFinite(eta)||!Number.isFinite(Ap)||!Number.isFinite(Az)||Ap<=0||Az<=0){o.textContent='Значения слишком велики или малы для расчёта.';return}
   if(eta>1+1e-12){o.textContent='Полезная работа больше затраченной. Для этой модели это невозможно: проверьте значения и единицы.';return}
-  o.innerHTML=`Aп = P h = ${f(Ap)} Дж, Aз = F s = ${f(Az)} Дж, η = (Aп / Aз) · 100 % = <span class="ok">${f(eta*100,1)} %</span>`;
+  o.innerHTML=`Aп = P h = ${f(Ap)} Дж, Aз = F s = ${f(Az)} Дж, η = ${frac('Aп','Aз')} · 100 % = <span class="ok">${f(eta*100,1)} %</span>`;
  }}
 const S=[
 {t:'Что такое рычаг',h:`<p class="lead"><span class="pill h">Рычаг</span> — твёрдое тело, которое может поворачиваться вокруг неподвижной оси. Плечо силы — расстояние от оси до линии её действия, измеренное по перпендикуляру. Рычагами служат ломик, ножницы, качели и весы.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Нажмите на название части и найдите её на рисунке.</li><li>Определите, в какую сторону стремится повернуть рычаг каждая сила.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> для равновесия рычага с закреплённой осью сумма моментов относительно этой оси равна нулю. Если действуют два противоположно направленных момента, они равны по модулю.</div>`,i(d){Parts($('#m',d))}},
 {t:'Плечо силы',h:`<p class="lead">Плечо силы — это не расстояние от опоры до точки приложения, а <b>кратчайшее расстояние от опоры до линии действия силы</b>, то есть длина перпендикуляра. Если сила приложена под углом, плечо становится короче. Произведение силы на плечо называют <span class="pill p">моментом силы</span>: M = F · l.</p>
-<div class="tip"><b>Что делать:</b><ol><li>Меняйте угол φ и следите за оранжевым перпендикуляром.</li><li>Найдите угол, при котором плечо наибольшее.</li><li>Сравните плечо при 90° и при 30°.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> плечо l = L sin φ. Перпендикулярная сила имеет наибольшее плечо и наибольший момент.</div>`,i(d){Arm($('#m',d))}},
-{t:'Условие равновесия',h:`<p class="lead">Слева и справа висят грузы. В модели весом рычага пренебрегаем. Моменты в карточках рассчитаны для горизонтального положения: тогда плечи равны расстояниям до опоры вдоль рычага. Условие равновесия двух сил: <span class="fm">F₁ · l₁ = F₂ · l₂</span>, или <span class="fm">F₁ / F₂ = l₂ / l₁</span>.</p>
+<div class="tip"><b>Что делать:</b><ol><li>Меняйте угол φ и следите за фиолетовым перпендикуляром.</li><li>Найдите угол, при котором плечо наибольшее.</li><li>Сравните плечо при 90° и при 30°.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> плечо l = L sin φ. Перпендикулярная сила имеет наибольшее плечо и наибольший момент.</div>`,i(d){Arm($('#m',d))}},
+{t:'Условие равновесия',h:`<p class="lead">Слева и справа висят грузы. В модели весом рычага пренебрегаем. Моменты в карточках рассчитаны для горизонтального положения: тогда плечи равны расстояниям до опоры вдоль рычага. Условие равновесия двух сил: <span class="fm">F₁ · l₁ = F₂ · l₂</span>, или <span class="fm">${frac('F₁','F₂')} = ${frac('l₂','l₁')}</span>.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Оставьте слева 300 г на 20 см. Подберите массу справа при плече 30 см, чтобы рычаг выровнялся.</li><li>Затем поставьте справа 200 г и подберите плечо.</li><li>Сравните: при равновесии какая сила больше — на длинном или на коротком плече?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> силы на плечах обратно пропорциональны плечам. Малая сила на длинном плече уравновешивает большую силу на коротком: это выигрыш в силе.</div>`,i(d){Bal($('#m',d))}},
 {t:'Опыт: динамометр на рычаге',h:`<p class="lead">На горизонтальном рычаге слева в 10 см от опоры висит груз весом 3,0 Н. Справа динамометр тянет в точке на расстоянии d₂ от опоры. В записанные показания добавляется небольшая погрешность измерения.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Оставьте угол 90°, задайте d₂ и нажмите «Записать в таблицу».</li><li>Повторите для 5–6 значений d₂ от 5 до 30 см.</li><li>Сравните столбцы F · d₂ и F · l₂: при 90° они совпадают.</li><li>Наклоните динамометр и запишите ещё один замер. Как изменились оба произведения?</li></ol></div><div id="m"></div>${BAR}<p id="measurement-status" role="status"></p>${TABLE}<div class="tip key"><b>Вывод:</b> при наклонной тяге плечо l₂ = d₂ sin φ короче d₂. Для равновесия нужна бо́льшая сила, но произведение F · l₂ по-прежнему близко к моменту груза, 30 Н·см.</div>`,i(d){Exp($('#m',d))}},
-{t:'График и момент силы',h:`<p class="lead">При перпендикулярной тяге плечо равно d₂, поэтому F = M / d₂. На графике зависимости F от <b>1 / d₂</b> идеальные точки лежат на прямой через начало координат. Наклон этой прямой равен моменту M. Для оценки наклона по измерениям используем только точки при 90°.</p>
+{t:'График и момент силы',h:`<p class="lead">При перпендикулярной тяге плечо равно d₂, поэтому <span class="fm">F = ${frac('M','d₂')}</span>. На графике зависимости F от ${frac('1','d₂')} идеальные точки лежат на прямой через начало координат. Наклон этой прямой равен моменту M. Для оценки наклона по измерениям используем только точки при 90°.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Возьмите данные из опыта или заполните таблицу автоматически.</li><li>Сравните наклон k с моментом груза, 0,30 Н·м.</li><li>Добавьте в опыте замер с наклонной тягой: он появится на графике квадратом и не изменит наклон прямой.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> условие равновесия всегда записывается через плечо: P · d₁ = F · l₂. Подставлять вместо l₂ расстояние d₂ можно при перпендикулярной тяге.</div>`,i(d){FitW($('#m',d))}},
 {t:'Блоки и выигрыш в силе',h:`<p class="lead"><b>Блок</b> — колесо с желобом для верёвки. Неподвижный блок лишь меняет направление силы. В показанной схеме подвижный блок поддерживают две ветви верёвки. У полиспаста с n вертикальными ветвями, поддерживающими движущуюся часть, выигрыш в силе равен n. Считаем верёвку невесомой, весом подвижного блока и трением пренебрегаем.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Выберите блок или полиспаст и нажмите «Поднять груз на 20 см».</li><li>Сравните силу F и путь конца верёвки.</li><li>Для полиспаста меняйте число нитей n.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> выигрыш в силе в n раз сопровождается проигрышем в пути в n раз. Выигрыша в работе нет (золотое правило механики): в идеальном случае F · s = P · h.</div>`,i(d){Blk($('#m',d))}},
@@ -465,9 +471,9 @@ const S=[
 <div class="tip"><b>Что делать:</b><ol><li>Уберите вес блока и трение: КПД станет 100 %.</li><li>Добавляйте вес блока и трение и следите за КПД.</li><li>Увеличьте вес груза при неизменных весе блока и процентной добавке. Как изменится КПД?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> при ненулевом весе блока КПД растёт с весом груза. В этой модели число ветвей КПД не меняет: сила уменьшается, а путь конца верёвки увеличивается во столько же раз.</div>`,i(d){Eff($('#m',d))}},
 {t:'Тренировка',h:`<p class="lead">Девять задач: правило рычага, плечо силы, блоки, золотое правило механики и КПД. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
 {t:'Шпаргалка',h:`<p class="lead">Главное о рычаге и блоках на одной странице. Калькуляторы внизу решают правило рычага и считают КПД.</p>
-<div class="cs"><div><small>Условие равновесия двух моментов</small><b>F₁l₁ = F₂l₂</b><small>M = F · l, F₁ / F₂ = l₂ / l₁</small></div><div><small>Идеальная система блоков</small><b>F = P / n</b><small>n — число вертикальных ветвей, поддерживающих движущуюся часть</small></div><div><small>Золотое правило механики</small><b>F · s = P · h</b><small>без потерь выигрыша в работе нет</small></div><div><small>КПД</small><b>η = (Aп / Aз) · 100 %</b><small>в идеальной модели равен 100 %</small></div></div>
+<div class="cs"><div><small>Условие равновесия двух моментов</small><b><math><mtext>F₁l₁</mtext><mo>=</mo><mtext>F₂l₂</mtext></math></b><small>M = F · l, <math>${fraction('F₁','F₂')}<mo>=</mo>${fraction('l₂','l₁')}</math></small></div><div><small>Идеальная система блоков</small><b><math><mtext>F</mtext><mo>=</mo>${fraction('P','n')}</math></b><small>n — число вертикальных ветвей, поддерживающих движущуюся часть</small></div><div><small>Золотое правило механики</small><b><math><mtext>F · s</mtext><mo>=</mo><mtext>P · h</mtext></math></b><small>без потерь выигрыша в работе нет</small></div><div><small>КПД</small><b><math><mtext>η</mtext><mo>=</mo>${fraction('Aп','Aз')}<mo>·</mo><mtext>100 %</mtext></math></b><small>в идеальной модели равен 100 %</small></div></div>
 <details open><summary>Плечо и момент силы</summary><div><ul><li>Плечо — перпендикуляр от опоры до линии действия силы.</li><li>Момент M = F · l, единица — Н·м.</li><li>При наклонной силе плечо l = L sin φ.</li></ul></div></details>
-<details><summary>Блоки</summary><div><ul><li>Неподвижный блок: F = P, меняет только направление силы.</li><li>Подвижный блок: F = P / 2, путь верёвки вдвое больше.</li><li>Полиспаст с n нитями: F = P / n, путь верёвки в n раз больше.</li><li>Выигрыш в силе в n раз — проигрыш в пути в n раз.</li></ul></div></details>
+<details><summary>Блоки</summary><div><ul><li>Неподвижный блок: F = P, меняет только направление силы.</li><li>Подвижный блок: F = ${frac('P','2')}, путь верёвки вдвое больше.</li><li>Полиспаст с n нитями: F = ${frac('P','n')}, путь верёвки в n раз больше.</li><li>Выигрыш в силе в n раз — проигрыш в пути в n раз.</li></ul></div></details>
 <details><summary>КПД</summary><div><ul><li>Aп = P h — полезная работа при подъёме груза постоянного веса.</li><li>Aз = F s, если сила постоянна и направлена вдоль перемещения точки её приложения.</li><li>Работа над частями механизма и против трения уменьшает долю работы, полезной для груза.</li></ul></div></details>
 <details><summary>Типичные ошибки</summary><div><ul><li>Берут за плечо расстояние до точки приложения вместо перпендикуляра.</li><li>Тянут динамометр под углом: показание завышено.</li><li>Ждут выигрыша в работе: его нет, меняются только сила и путь.</li><li>Забывают про вес подвижного блока и трение: КПД меньше 100 %.</li><li>Путают число нитей n с числом блоков.</li></ul></div></details>
 <div id="cc" style="margin-top:16px"></div>`,i(d){calc(d)}}];
@@ -489,11 +495,12 @@ function go(k,focusScene=false){
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2 tabindex="-1"><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${document.fullscreenEnabled?'<button class="btn fs" id="fs" type="button"></button>':''}</div>
  <div class="body">${s.h}</div>
- <div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button">${k<S.length-1?'Далее →':'В начало практикума ↺'}</button></div>`;
+ <div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button>${k<S.length-1?'<button class="btn p" id="nx0" type="button">Далее →</button>':''}</div>`;
  card.replaceWith(n);
  card=n;
  $('#pv',n).onclick=()=>go(k-1,true);
- $('#nx0',n).onclick=()=>go(k<S.length-1?k+1:0,true);
+ const next=$('#nx0',n);
+ if(next)next.onclick=()=>go(k+1,true);
  const fsb=$('#fs',n);
  if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
  syncFullscreenButton();
