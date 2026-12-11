@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description" content="Интерактивный справочник по типам данных Python с пошаговыми примерами, песочницами и сводной таблицей.">
+  <title>Типы данных в Python — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-types.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Типы данных в Python — ТОЛКовая методичка">
+  <meta property="og:description" content="Справочник по типам данных Python: от чисел до словарей, ссылок, преобразований и шпаргалки.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-types.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-types.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Типы данных в Python — ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Типы данных в Python — ТОЛКовая методичка">
+  <meta name="twitter:description" content="Справочник по типам данных Python: от чисел до словарей, ссылок, преобразований и шпаргалки.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-types.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --oi: #A14214;
+      --tape: #52555A;
+      --ok: #1E8E5A;
+      --body: 'Zen Maru Gothic', sans-serif;
+      --mono: 'Anonymous Pro', monospace;
+      --head: 'Unbounded', sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: var(--fs-body)/1.55 var(--body)
+    }
+
+    .reference-intro {
+      margin: 8px auto 0;
+    }
+
+    .reference-intro h1 {
+      margin: 0;
+      font: 600 clamp(1.25rem, 4vw, var(--fs-title))/1.2 var(--head);
+    }
+
+    .reference-intro p {
+      margin: .5rem 0 0;
+    }
+
+    .reference-intro,
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+    }
+
+    .tm {
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 var(--fs-hint) var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font: 700 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint) var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font: 700 var(--fs-hint) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 700 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    h2 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    h2 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight: 700;
+      margin-right: .4em
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font: 700 var(--fs-body)/1.35 var(--head);
+      color: var(--ink)
+    }
+
+    .grade {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #DFDDD3;
+      color: var(--ink2);
+      font: 700 var(--fs-meta) var(--mono);
+      vertical-align: middle
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+      p, ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 700
+    }
+
+    .btn {
+      font: 700 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font: 700 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font: 700 var(--fs-code) var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 58px;
+      padding: 10px 12px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font: 700 var(--fs-body) var(--mono);
+      transition: background .3s, transform .3s, box-shadow .3s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--ok);
+      color: #fff
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .bag .it {
+      border-radius: 999px
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.7 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-weight: 700;
+      min-height: 44px;
+      color: var(--ink)
+    }
+
+    input {
+      min-height: 44px;
+      font: var(--fs-body) var(--mono);
+      padding: 6px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font: 700 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:960px) {
+      .plot-wrap {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    @media(max-width:1100px) {
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      .nav-list>button span {
+        display: none
+      }
+
+      #nav .nav-list>button {
+        padding: 4px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .reference-intro,
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="reference-intro">
+      <h1>Типы данных в Python</h1>
+      <p>Выберите тему в содержании, чтобы разобрать пример по шагам, или откройте сводную таблицу типов.</p>
+    </div>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const sq = a => a.map((x, i) => `<span class="it">${esc(x)}<small>${i}</small></span>`).join('');
+    const words = t => t.split(',').map(x => x.trim().replace(/[<>&]/g, '')).filter(Boolean);
+
+    const S = [
+      {
+        t: 'Что такое тип',
+        navLabel: 'Что такое <strong>тип</strong>',
+        lvl: 'база',
+        like: 'Склад с коробками: на каждой имя и пометка, что внутри лежит.',
+        lead: 'У каждого значения в программе есть <span class="key-acc">тип</span> — он определяет, какие операции с этим значением допустимы.',
+        about: [
+          '<b>Новые слова.</b> <em>Значение</em> — то, что хранит программа (число, текст). <em>Переменная</em> — имя, по которому к значению обращаются. <span class="key-acc">Тип</span> задаёт поведение значения.',
+          'Запись <code>hp = 100</code> связывает имя <code>hp</code> с целым числом <code>100</code>. Функция <code>type()</code> возвращает тип объекта, а <code>print()</code> выводит результат на экран.'
+        ],
+        create: 'hp = 100          # целое число (int)\nnick = "Fox"      # строка текста (str)\nprint(type(hp))   # <class \'int\'>',
+        cls: '',
+        code: 'hp = 100\nnick = "Fox"\nprint(type(hp))\nprint(type(nick))',
+        steps: [
+          [0, 'hp>100*', 'Создали число 100 и привязали к нему имя hp.'],
+          [1, 'hp>100;nick>"Fox"*', 'Строку «Fox» записали в кавычках и назвали nick.'],
+          [2, 'hp>100*;на_экране>int*', 'type(hp) показал класс int — целое число.'],
+          [3, 'nick>"Fox"*;на_экране>str*', 'type(nick) показал класс str — строку.']
+        ],
+        trap: '<code>100</code> — число, а <code>"100"</code> — текст из трёх символов. Сложить <span class="key-acc">"100" + 1</span> нельзя: Python остановится с <code>TypeError</code>.'
+      },
+      {
+        t: 'int — целое число',
+        navLabel: '<strong>int</strong> — целое число',
+        lvl: 'числа',
+        like: 'Счётчик монет: монету пополам не разрезать.',
+        lead: 'Тип <span class="key-acc">int</span> хранит целые числа без дробной части — положительные, нулевые и отрицательные.',
+        about: [
+          '<b>Арифметика.</b> Кроме <code>+</code>, <code>-</code>, <code>*</code> и степени <code>**</code>, в целочисленных расчётах часто используют <span class="key-acc">//</span> (деление нацело) и <span class="key-acc">%</span> (остаток от деления).',
+          'Подчёркивание в записи числа (например, <code>1_000_000</code>) игнорируется интерпретатором и помогает читать большие значения.'
+        ],
+        create: 'coins = 17\ndebt = -5\ngold = 1_000_000',
+        cls: '',
+        code: 'coins = 17\ncoins = coins + 3\nchests = coins // 6\nrest = coins % 6',
+        steps: [
+          [0, 'coins>17', 'Начальное значение переменной coins равно 17.'],
+          [1, 'coins>20*', 'Вычислили 17 + 3 и перезаписали coins значением 20.'],
+          [2, 'coins>20;chests>3*', 'Деление нацело 20 // 6 даёт 3 полных сундука по 6.'],
+          [3, 'chests>3;rest>2*', 'Остаток 20 % 6 равен 2 — столько монет не вошло в полные сундуки.']
+        ],
+        trap: 'Обычное деление <span class="key-acc">/</span> всегда возвращает <code>float</code>: выражение <code>10 / 2</code> даст <code>5.0</code>, а не <code>5</code>.'
+      },
+      {
+        t: 'float — дробное число',
+        navLabel: '<strong>float</strong> — дробное число',
+        lvl: 'числа',
+        like: 'Линейка с делениями: не каждая длина попадает точно на штрих.',
+        lead: 'Тип <span class="key-acc">float</span> представляет числа с дробной частью. В коде дробным разделителем служит <span class="key-acc">точка</span>.',
+        about: [
+          '<b>Почему возникает «хвост».</b> В двоичной системе счисления многие десятичные дроби (например, <code>0.1</code>) записываются как бесконечная дробь и обрезаются до фиксированной разрядности.',
+          'Функция <code>round(x, n)</code> округляет число до <code>n</code> знаков после точки, но для строгих проверок в вычислениях лучше использовать допустимую погрешность.'
+        ],
+        create: 'speed = 7.5\nhalf = 0.5\nbonus = 2.0    # тоже float',
+        cls: '',
+        code: 'speed = 7.5\nboost = speed * 2\ndamage = 0.1 + 0.2\nprint(damage == 0.3)\nprint(round(damage, 1) == 0.3)',
+        steps: [
+          [0, 'speed>7.5', 'Задали дробное число через точку.'],
+          [1, 'boost>15.0*', 'Умножение на целое 2 дало значение типа float — 15.0.'],
+          [2, 'damage>0.30000000000000004!', '0.1 + 0.2 в двоичном представлении даёт малую погрешность.'],
+          [3, 'равны?>False!', 'Прямое сравнение с 0.3 вернуло False из-за погрешности.'],
+          [4, 'равны?>True*', 'После round(damage, 1) сравнение с 0.3 вернуло True.']
+        ],
+        trap: 'Не сравнивайте результаты вычислений с плавающей точкой через <span class="key-acc">==</span> без округления или допуска (<code>abs(a - b) &lt; 1e-9</code>).'
+      },
+      {
+        t: 'bool — логический тип',
+        navLabel: '<strong>bool</strong> — логический тип',
+        lvl: 'логика',
+        like: 'Переключатель состояния: либо включён, либо выключен.',
+        lead: 'Тип <span class="key-acc">bool</span> имеет ровно два значения: <span class="key-acc">True</span> и <span class="key-acc">False</span>.',
+        about: [
+          'Логические значения обычно получаются из сравнений (<code>&gt;</code>, <code>&lt;</code>, <code>==</code>, <code>!=</code>, <code>&gt;=</code>, <code>&lt;=</code>) и комбинируются операторами <code>and</code>, <code>or</code>, <code>not</code>.',
+          '<code>and</code> истинно только при двух истинных частях; <code>or</code> — если истинна хотя бы одна; <code>not</code> меняет логическое значение на противоположное.'
+        ],
+        create: 'alive = True\nrich = 120 >= 100\nblocked = not alive',
+        cls: '',
+        code: 'hp = 40\nalive = hp > 0\nhas_key = False\nprint(alive and has_key)\nprint(alive or has_key)',
+        steps: [
+          [0, 'hp>40', 'Переменная hp хранит текущее здоровье.'],
+          [1, 'alive>True*', 'Условие 40 > 0 истинно — alive получает True.'],
+          [2, 'alive>True;has_key>False*', 'Переменная has_key задана напрямую как False.'],
+          [3, 'alive>True;has_key>False;and>False!', 'Операция and требует True с обеих сторон — результат False.'],
+          [4, 'alive>True;has_key>False;or>True*', 'Операции or достаточно одного True — результат True.']
+        ],
+        trap: 'Один знак <span class="key-acc">=</span> — это присваивание имени, а два знака <span class="key-acc">==</span> — проверка равенства.'
+      },
+      {
+        t: 'None — отсутствие значения',
+        navLabel: '<strong>None</strong> — отсутствие значения',
+        lvl: 'база',
+        like: 'Пустой слот в инвентаре: слот есть, но предмет в него ещё не положили.',
+        lead: 'Объект <span class="key-acc">None</span> (тип <code>NoneType</code>) обозначает отсутствие значения.',
+        about: [
+          'Удобен как стартовое значение для переменных, которые заполнятся позже, или как сигнал «результат не найден».',
+          'Проверять на <code>None</code> принято через <span class="key-acc">is None</span> и <span class="key-acc">is not None</span>.'
+        ],
+        create: 'weapon = None\nwinner = None',
+        cls: '',
+        code: 'weapon = None\nprint(weapon is None)\nweapon = "sword"\nprint(weapon is None)',
+        steps: [
+          [0, 'weapon>None', 'Изначально предмет не выбран — значение None.'],
+          [1, 'weapon>None;результат>True*', 'Проверка weapon is None возвращает True.'],
+          [2, 'weapon>"sword"*', 'Теперь переменной назначена строка "sword".'],
+          [3, 'weapon>"sword";результат>False', 'Значение уже не пусто — проверка возвращает False.']
+        ],
+        trap: '<span class="key-acc">None</span> — это не <code>0</code>, не <code>False</code> и не пустая строка <code>""</code>: это отдельный объект.'
+      },
+      {
+        t: 'str — строка',
+        navLabel: '<strong>str</strong> — строка',
+        lvl: 'последовательности',
+        like: 'Цепочка символов: знаки идут строго по порядку и не меняются на месте.',
+        lead: 'Тип <span class="key-acc">str</span> хранит текст в одинарных или двойных кавычках. Строки <span class="key-acc">неизменяемы</span>.',
+        about: [
+          '<b>Методы.</b> Команда, вызываемая через точку от объекта (например, <code>nick.upper()</code>), возвращает новую строку, не меняя исходную.',
+          'Оператор <code>+</code> склеивает строки, <code>len()</code> возвращает число символов, а <code>in</code> проверяет вхождение подстроки.'
+        ],
+        create: 'nick = "Dragon"\nclan = \'Fox\'\nempty = ""',
+        cls: 'brick',
+        code: 'nick = "Dragon"\ntitle = nick + "Fox"\nprint(len(nick))\nprint("rag" in nick)\nloud = nick.upper()',
+        steps: [
+          [0, 'D r a g o n', 'Строка из 6 символов.'],
+          [1, 'D r a g o n F* o* x*', 'Оператор + объединил строки в "DragonFox".'],
+          [2, 'на_экране>6*', 'len(nick) вернула длину исходной строки — 6.'],
+          [3, 'на_экране>True*', 'Подстрока "rag" входит в "Dragon" — True.'],
+          [4, 'nick>Dragon;loud>DRAGON*', 'upper() вернула "DRAGON", а nick остался "Dragon".']
+        ],
+        trap: 'Открывающая и закрывающая кавычки у строкового литерала <span class="key-acc">должны совпадать</span>.'
+      },
+      {
+        t: 'Индексы и срезы',
+        navLabel: '<strong>Индексы</strong> и срезы',
+        lvl: 'последовательности',
+        like: 'Нумерация позиций с шагом от начала: первый символ стоит на нулевом шаге.',
+        lead: '<span class="key-acc">Индекс</span> указывает позицию элемента в квадратных скобках; срез <code>[start:stop]</code> выделяет фрагмент.',
+        about: [
+          '<b>Счёт с нуля.</b> Индекс показывает смещение от начала последовательности, поэтому первый элемент имеет индекс <span class="key-acc">0</span>, а последний — <code>len - 1</code>.',
+          'Отрицательные индексы отсчитываются с конца (<code>-1</code> — последний элемент). В срезе <code>[1:4]</code> левая граница включается, правая <code>4</code> <span class="key-acc">не входит</span>.'
+        ],
+        create: 'first = nick[0]\nlast = nick[-1]\npart = nick[1:4]',
+        cls: 'locker',
+        code: 'nick = "Dragon"\nprint(nick[0])\nprint(nick[-1])\nprint(nick[1:4])\nnick[0] = "W"',
+        steps: [
+          [0, 'D/0 r/1 a/2 g/3 o/4 n/5', 'Индексы символов строки "Dragon" от 0 до 5.'],
+          [1, 'D/0* r/1 a/2 g/3 o/4 n/5', 'nick[0] обращается к первому символу — "D".'],
+          [2, 'D/0 r/1 a/2 g/3 o/4 n/-1*', 'nick[-1] берёт последний символ — "n".'],
+          [3, 'D/0 r/1* a/2* g/3* o/4 n/5', 'nick[1:4] берёт символы с индексами 1, 2, 3 ("rag").'],
+          [4, 'D/0! r/1 a/2 g/3 o/4 n/5', 'Попытка изменить символ строки по индексу вызывает TypeError.']
+        ],
+        trap: 'В строке из 6 символов допустимые положительные индексы — от <code>0</code> до <code>5</code>; обращение <code>nick[6]</code> даст <span class="key-acc">IndexError</span>.'
+      },
+      {
+        t: 'list — список',
+        navLabel: '<strong>list</strong> — список',
+        lvl: 'коллекции',
+        like: 'Упорядоченный набор элементов, который можно пополнять и менять на месте.',
+        lead: 'Тип <span class="key-acc">list</span> хранит упорядоченную последовательность элементов в квадратных скобках и <span class="key-acc">допускает изменения</span>.',
+        about: [
+          '<b>Изменяемость.</b> Методы вроде <code>append()</code>, <code>insert()</code>, <code>remove()</code> и <code>pop()</code> меняют сам список.',
+          'В одном списке могут находиться элементы разных типов.'
+        ],
+        create: 'empty = []\nbag = ["bow", "map"]\nmixed = [7, "Fox", True]',
+        cls: 'shelf',
+        code: 'bag = ["bow", "map"]\nbag.append("key")\nbag.insert(0, "gem")\nbag[1] = "axe"\nbag.remove("map")\nbag.pop()',
+        steps: [
+          [0, 'bow/0 map/1', 'Список из двух элементов с индексами 0 и 1.'],
+          [1, 'bow/0 map/1 key/2*', 'append("key") добавил элемент в конец списка.'],
+          [2, 'gem/0* bow/1 map/2 key/3', 'insert(0, "gem") поставил элемент в начало, сдвинув остальные.'],
+          [3, 'gem/0 axe/1* map/2 key/3', 'Присваивание по индексу заменило элемент на позиции 1.'],
+          [4, 'gem/0 axe/1 key/2', 'remove("map") удалил первое вхождение "map".'],
+          [5, 'gem/0 axe/1', 'pop() без аргумента удалил последний элемент.']
+        ],
+        trap: 'Не пишите <span class="key-acc">bag = bag.append("x")</span>: <code>append()</code> изменяет список на месте и возвращает <code>None</code>.'
+      },
+      {
+        t: 'tuple — кортеж',
+        navLabel: '<strong>tuple</strong> — кортеж',
+        lvl: 'коллекции',
+        like: 'Неизменяемая связка значений: элементы на своих местах, менять их нельзя.',
+        lead: 'Тип <span class="key-acc">tuple</span> — <span class="key-acc">неизменяемая</span> упорядоченная коллекция, обычно записываемая в круглых скобках.',
+        about: [
+          'Подходит для фиксированных наборов данных (координаты, RGB-цвет, пара значений) и поддерживает распаковку <code>x, y = spawn</code>.',
+          'Кортеж компактнее списка при сопоставимом числе элементов, так как не резервирует дополнительный буфер под рост.'
+        ],
+        create: 'spawn = (10, 64)\nrgb = 255, 128, 0\nsingle = (5,)',
+        cls: 'glass',
+        code: 'spawn = (10, 64)\nprint(spawn[0])\nx, y = spawn\nspawn[0] = 99',
+        steps: [
+          [0, '10/0 64/1', 'Создан кортеж из двух координат.'],
+          [1, '10/0* 64/1', 'Чтение по индексу spawn[0] возвращает 10.'],
+          [2, 'x>10*;y>64*', 'Распаковка раскладывает элементы кортежа по переменным x и y.'],
+          [3, '10/0! 64/1', 'Изменить элемент кортежа нельзя — возникает TypeError.']
+        ],
+        trap: 'Кортеж из одного элемента требует запятой: <span class="key-acc">(5,)</span>. Без запятой <code>(5)</code> — это просто число <code>5</code>.'
+      },
+      {
+        t: 'range — диапазон',
+        navLabel: '<strong>range</strong> — диапазон',
+        lvl: 'коллекции',
+        like: 'Генератор последовательности по правилу: знает старт, границу и шаг, но не хранит все числа сразу.',
+        lead: 'Тип <span class="key-acc">range</span> задаёт арифметическую прогрессию целых чисел: <code>range(start, stop, step)</code>.',
+        about: [
+          'Граница <span class="key-acc">stop</span> не включается. Если передан один аргумент <code>range(n)</code>, отсчёт идёт от <code>0</code> до <code>n - 1</code> с шагом <code>1</code>.',
+          'Объект <code>range</code> занимает постоянный небольшой объём памяти независимо от длины диапазона.'
+        ],
+        create: 'waves = range(5)       # 0, 1, 2, 3, 4\nodd = range(1, 10, 2)  # 1, 3, 5, 7, 9',
+        cls: '',
+        code: 'for wave in range(1, 4):\n    print(wave)',
+        steps: [
+          [0, 'start=1 stop=4 step=1', 'Цикл получает значения от 1 до 3 (граница 4 не включается).'],
+          [1, 'на_экране>1*', 'Первая итерация тела цикла: wave равно 1.'],
+          [1, 'на_экране>1 2*', 'Вторая итерация тела цикла: wave равно 2.'],
+          [1, 'на_экране>1 2 3*', 'Третья итерация тела цикла: wave равно 3; цикл завершается.']
+        ],
+        trap: '<code>range(5)</code> генерирует числа <code>0, 1, 2, 3, 4</code> — пятёрки в последовательности нет. Шаг <span class="key-acc">0</span> вызывает <code>ValueError</code>.'
+      },
+      {
+        t: 'set — множество',
+        navLabel: '<strong>set</strong> — множество',
+        lvl: 'коллекции',
+        like: 'Набор уникальных меток: дубликаты не накапливаются, а проверка наличия работает быстро.',
+        lead: 'Тип <span class="key-acc">set</span> хранит неупорядоченную коллекцию <span class="key-acc">уникальных</span> элементов в фигурных скобках.',
+        about: [
+          'Поддерживает операции теории множеств: пересечение <code>&amp;</code>, объединение <code>|</code>, разность <code>-</code>.',
+          'Элементы множества должны быть неизменяемыми (хэшируемыми), поэтому <code>list</code> или <code>dict</code> внутрь <code>set</code> положить нельзя.'
+        ],
+        create: 'skins = {"ninja", "mage"}\nempty = set()',
+        cls: 'bag',
+        code: 'mine = {"ninja", "mage"}\nmine.add("mage")\nfriend = {"mage", "orc"}\nprint(mine & friend)\nprint(mine | friend)\nprint(mine - friend)',
+        steps: [
+          [0, 'ninja mage', 'Исходное множество mine.'],
+          [1, 'ninja mage*', 'Элемент "mage" уже есть — повтор не добавляется.'],
+          [2, 'mine>ninja mage;friend>mage orc', 'Сравниваем множества mine и friend.'],
+          [3, 'общие>mage*', 'Пересечение mine & friend даёт общие элементы.'],
+          [4, 'все>ninja* mage* orc*', 'Объединение mine | friend собирает уникальные элементы обоих наборов.'],
+          [5, 'только_мои>ninja*', 'Разность mine - friend оставляет элементы только из mine.']
+        ],
+        trap: 'Запись <span class="key-acc">{}</span> создаёт пустой словарь, а не множество. Пустое множество создают вызовом <span class="key-acc">set()</span>.'
+      },
+      {
+        t: 'dict — словарь',
+        navLabel: '<strong>dict</strong> — словарь',
+        lvl: 'коллекции',
+        like: 'Справочник пар «ключ — значение»: доступ идёт по ключу, а не по порядковому номеру.',
+        lead: 'Тип <span class="key-acc">dict</span> хранит пары <span class="key-acc">ключ: значение</span> в фигурных скобках.',
+        about: [
+          'Ключ должен быть неизменяемым и уникальным в пределах словаря; значение может быть любого типа.',
+          'Обращение <code>d[key]</code> при отсутствии ключа выбрасывает <code>KeyError</code>, тогда как <code>d.get(key)</code> возвращает <code>None</code> (или указанное значение по умолчанию).'
+        ],
+        create: 'empty = {}\np = {"nick": "Fox", "lvl": 7}',
+        cls: 'locker',
+        code: 'p = {"nick": "Fox", "lvl": 7}\nprint(p["lvl"])\np["lvl"] = 8\np["coins"] = 50\nprint(p.get("pet"))\nprint(p["pet"])',
+        steps: [
+          [0, 'Fox/nick 7/lvl', 'Словарь с двумя парами ключ-значение.'],
+          [1, 'Fox/nick 7/lvl*', 'p["lvl"] обращается к значению по ключу "lvl" (7).'],
+          [2, 'Fox/nick 8/lvl*', 'Ключ "lvl" уже существует — его значение обновляется на 8.'],
+          [3, 'Fox/nick 8/lvl 50/coins*', 'Новый ключ "coins" добавляется в словарь со значением 50.'],
+          [4, 'на_экране>None*', 'p.get("pet") безопасно возвращает None, если ключа нет.'],
+          [5, '?/pet!', 'Прямое обращение p["pet"] по отсутствующему ключу вызывает KeyError.']
+        ],
+        trap: 'Присваивание по уже существующему ключу <span class="key-acc">перезаписывает</span> значение без ошибки.'
+      },
+      {
+        t: 'Ссылки и копии',
+        navLabel: '<strong>Ссылки</strong> и копии',
+        lvl: 'практика',
+        like: 'Два ярлыка на одном объекте: переименование ссылки не создаёт второй объект.',
+        lead: 'Переменная в Python хранит <span class="key-acc">ссылку</span> на объект. Присваивание <code>b = a</code> создаёт ещё одну ссылку на тот же объект.',
+        about: [
+          'Для неизменяемых объектов (<code>int</code>, <code>float</code>, <code>bool</code>, <code>str</code>, <code>tuple</code>) общие ссылки безопасны: изменить объект на месте нельзя.',
+          'Для изменяемых коллекций (<code>list</code>, <code>dict</code>, <code>set</code>) изменение через одно имя видно и через другое, пока не сделана копия (например, <span class="key-acc">.copy()</span> для поверхностной копии).'
+        ],
+        create: 'team = squad            # ссылка на тот же список\nbackup = squad.copy()   # поверхностная копия',
+        cls: 'shelf',
+        code: 'squad = ["Max"]\nteam = squad\nteam.append("Neo")\nbackup = squad.copy()\nbackup.append("Kira")',
+        steps: [
+          [0, 'squad>Max', 'Создан список ["Max"], на него указывает squad.'],
+          [1, 'squad+team>Max*', 'team ссылается на тот же список, что и squad.'],
+          [2, 'squad+team>Max Neo*', 'После team.append("Neo") элемент виден и через squad.'],
+          [3, 'squad+team>Max Neo;backup>Max* Neo*', 'squad.copy() создал отдельный список backup.'],
+          [4, 'squad+team>Max Neo;backup>Max Neo Kira*', 'Изменение backup не затронуло squad и team.']
+        ],
+        trap: 'Метод <code>.copy()</code> делает <span class="key-acc">поверхностную</span> копию: если внутри списка лежат вложенные списки, они останутся общими.'
+      },
+      {
+        t: 'Преобразование типов',
+        navLabel: '<strong>Преобразование</strong> типов',
+        lvl: 'практика',
+        like: 'Приведение данных к нужному виду: например, перевод строки из ввода в число.',
+        lead: 'Функции <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, <code>list()</code>, <code>tuple()</code>, <code>set()</code> создают <span class="key-acc">новое значение</span> целевого типа.',
+        about: [
+          'Функция <span class="key-acc">input()</span> всегда возвращает строку <code>str</code>, поэтому для вычислений ввод обычно преобразуют через <code>int()</code> или <code>float()</code>.',
+          'Если строка не подходит под целевой формат (например, <code>int("abc")</code>), возникает <code>ValueError</code>.'
+        ],
+        create: 'age = int(input("Возраст: "))\nlabel = "HP: " + str(100)',
+        cls: '',
+        code: 'text = "42"\ncoins = int(text)\nprice = float(coins)\ndigits = list(text)\nloot = set(["key", "key"])',
+        steps: [
+          [0, 'text>"42"', 'Исходное значение — строка "42".'],
+          [1, 'coins>42*', 'int("42") вернуло целое число 42.'],
+          [2, 'price>42.0*', 'float(42) вернуло дробное число 42.0.'],
+          [3, 'digits>"4"* "2"*', 'list("42") разбил строку на список символов [\'4\', \'2\'].'],
+          [4, 'loot>"key"*', 'set(["key", "key"]) оставил только уникальные элементы.']
+        ],
+        trap: '<code>int("42.5")</code> и <code>int("gg")</code> вызывают <span class="key-acc">ValueError</span>; чтобы получить число из строки с десятичной точкой, сначала используют <code>float("42.5")</code>.'
+      },
+      {
+        t: 'Выбор типа под задачу',
+        navLabel: '<strong>Выбор типа</strong> под задачу',
+        lvl: 'итог',
+        like: 'Подбор структуры данных под задачу: не каждый контейнер одинаково удобен.',
+        lead: 'Выбор типа зависит от того, <span class="key-acc">изменяются ли данные</span>, важен ли порядок, нужен ли поиск по ключу и допустимы ли дубликаты.',
+        about: [
+          '<b>Базовые скалярные типы:</b> <code>int</code>, <code>float</code>, <code>bool</code>, <code>None</code> — для единичных значений и флагов.',
+          '<b>Последовательности и коллекции:</b> <code>str</code> (текст), <code>list</code> (изменяемый список), <code>tuple</code> (неизменяемый набор), <code>range</code> (диапазон чисел), <code>set</code> (уникальные элементы), <code>dict</code> (пары ключ–значение).'
+        ],
+        create: 'inventory = []\nspawn = (0, 0)\nstats = {}\nvisited = set()',
+        cls: '',
+        code: 'inventory = []\nspawn = (0, 0)\nstats = {}\nvisited = set()',
+        steps: [
+          [0, 'list>порядок_и_изменения*', 'Список — когда порядок важен и состав меняется.'],
+          [1, 'tuple>фиксированный_набор*', 'Кортеж — когда набор не должен меняться.'],
+          [2, 'dict>доступ_по_ключу*', 'Словарь — когда значения ищут по ключу.'],
+          [3, 'set>уникальность*', 'Множество — когда важны уникальные элементы и быстрая проверка in.']
+        ],
+        trap: 'Неизменяемые: <span class="key-acc">int, float, bool, str, tuple, range, None</span>. Изменяемые: <span class="key-acc">list, set, dict</span>.'
+      },
+      {
+        t: 'Шпаргалка',
+        navLabel: '<strong>Шпаргалка</strong>',
+        lvl: 'сводка',
+        like: 'Краткий лист быстрого доступа: пример создания, изменяемость и главное правило каждого типа.',
+        lead: 'Сводная таблица типов данных Python для быстрой проверки при написании и разборе кода.',
+        cheatTable: [
+          ['<code>int</code>', '<code>17</code>, <code>-5</code>, <code>1_000</code>', 'нет', 'Целые числа; <code>//</code> — нацело, <code>%</code> — остаток'],
+          ['<code>float</code>', '<code>7.5</code>, <code>2.0</code>', 'нет', 'Дробные числа через точку; возможен «хвост» при сравнении'],
+          ['<code>bool</code>', '<code>True</code>, <code>False</code>', 'нет', 'Логика: <code>and</code>, <code>or</code>, <code>not</code> и результаты сравнений'],
+          ['<code>None</code>', '<code>None</code>', 'нет', 'Отсутствие значения; проверяют через <code>is None</code>'],
+          ['<code>str</code>', '<code>"Fox"</code>, <code>\'hi\'</code>', 'нет', 'Текст; индексы с <code>0</code>, срезы <code>[a:b]</code>, методы возвращают новую строку'],
+          ['<code>list</code>', '<code>[1, "a"]</code>', '<b>да</b>', 'Изменяемый список по порядку; <code>append()</code> меняет на месте'],
+          ['<code>tuple</code>', '<code>(10, 64)</code>, <code>(5,)</code>', 'нет', 'Неизменяемый кортеж; одиночный элемент пишется с запятой'],
+          ['<code>range</code>', '<code>range(1, 5, 2)</code>', 'нет', 'Арифметическая прогрессия целых чисел; <code>stop</code> не входит'],
+          ['<code>set</code>', '<code>{"a", "b"}</code>, <code>set()</code>', '<b>да</b>', 'Уникальные элементы без порядка; пустое — только <code>set()</code>'],
+          ['<code>dict</code>', '<code>{"k": 1}</code>, <code>{}</code>', '<b>да</b>', 'Пары ключ–значение; ключи неизменяемы, <code>.get()</code> безопаснее <code>[]</code>']
+        ],
+        trap: 'Перед изменением коллекции проверьте, <span class="key-acc">не ссылаются ли</span> на неё другие переменные, и не перезаписывайте результат методов вроде <code>.append()</code>.'
+      }
+    ];
+
+    const P = {
+      'Индексы и срезы': {
+        fields: [['слово', 'ДРАКОН'], ['индекс', '0']],
+        run(w, i) {
+          const a = [...String(w).replace(/[<>&]/g, '')];
+          const idx = Number.parseInt(i, 10);
+          if (!Number.isFinite(idx)) return ['', 'Введите целый индекс, например 0 или -1.'];
+          const j = idx < 0 ? a.length + idx : idx;
+          const ok = j >= 0 && j < a.length;
+          return [
+            a.map((ch, k) => `<span class="it${k === j ? (ok ? ' hot' : ' bad') : ''}">${esc(ch)}<small>${k}</small></span>`).join(''),
+            ok ? `По индексу ${idx} (позиция ${j}) находится «${a[j]}».` : `IndexError: индекс ${idx} выходит за пределы длины ${a.length}.`
+          ];
+        }
+      },
+      'list — список': {
+        fields: [['элементы через запятую', 'лук, карта, ключ']],
+        run(t) {
+          const a = words(t);
+          return [sq(a), `Элементов: ${a.length}; последний индекс: ${a.length ? a.length - 1 : 'нет'}.`];
+        }
+      },
+      'tuple — кортеж': {
+        fields: [['число элементов', '3']],
+        run(v) {
+          const n = Math.max(0, Math.min(100000, Math.floor(+v) || 0));
+          return ['', `Ориентир (CPython, 64 бита, без элементов): list ~${56 + 8 * n} байт, tuple ~${40 + 8 * n} байт.`];
+        }
+      },
+      'range — диапазон': {
+        fields: [['start', '1'], ['stop', '10'], ['step', '2']],
+        run(a, b, c) {
+          const start = Number.parseInt(a, 10);
+          const stop = Number.parseInt(b, 10);
+          const step = Number.parseInt(c, 10);
+          if ([start, stop, step].some(Number.isNaN)) return ['', 'Введите целые числа для start, stop и step.'];
+          if (step === 0) return ['', 'ValueError: шаг (step) не может быть равен 0.'];
+          const r = [];
+          for (let x = start; (step > 0 ? x < stop : x > stop) && r.length < 30; x += step) r.push(x);
+          return [
+            r.map(x => `<span class="it">${x}</span>`).join(''),
+            `range(${start}, ${stop}, ${step}): показано чисел ${r.length}${r.length === 30 ? ' (ограничение показа — 30)' : ''}.`
+          ];
+        }
+      },
+      'set — множество': {
+        fields: [['элементы через запятую', 'ninja, mage, ninja']],
+        run(t) {
+          const u = [...new Set(words(t))];
+          return [u.map(x => `<span class="it">${esc(x)}</span>`).join(''), `Уникальных элементов: ${u.length}.`];
+        }
+      },
+      'dict — словарь': {
+        fields: [['ключ (nick, lvl, pet)', 'lvl']],
+        run(k) {
+          const key = String(k).trim();
+          const d = { nick: 'Fox', lvl: 7 };
+          if (Object.hasOwn(d, key)) return [`<span class="it hot">${esc(key)} → ${esc(d[key])}</span>`, `Найдено по ключу "${key}": ${d[key]}.`];
+          return [`<span class="it bad">${esc(key || '—')}</span>`, `KeyError для d["${key}"]; метод d.get("${key}") вернёт None.`];
+        }
+      }
+    };
+
+    const navEl = $('#nav');
+    const cardEl = $('#card');
+    const barEl = $('#bar');
+    const tmEl = $('#tm');
+
+    navEl.innerHTML = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Темы" aria-expanded="true" aria-controls="navList"><span class="label">Темы</span><span aria-hidden="true">☰</span></button><div class="nav-list" id="navList"></div>`;
+    const navListEl = $('#navList');
+    const navToggleEl = $('#navToggle');
+
+    const seen = new Set();
+    let cur = 0, stepIdx = 0, timer = null;
+
+    S.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', item.t);
+      btn.innerHTML = `<b>${idx + 1}</b><span>${item.navLabel}</span>`;
+      btn.onclick = () => go(idx);
+      navListEl.append(btn);
+    });
+
+    function stopPlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      const b = $('#play', cardEl);
+      if (b) b.textContent = '▶ Автошаг';
+    }
+
+    function renderStage(raw, cls) {
+      const stage = $('#stage', cardEl);
+      if (!stage) return;
+      stage.className = `stage ${cls || ''}`.trim();
+      const rows = raw.split(';').map(r => {
+        const idx = r.indexOf('>');
+        const label = idx >= 0 ? r.slice(0, idx) : '';
+        const body = idx >= 0 ? r.slice(idx + 1) : r;
+        const tokens = body.split(' ').filter(Boolean).map(tok => {
+          let stateClass = '';
+          let clean = tok;
+          if (clean.endsWith('*')) { stateClass = ' hot'; clean = clean.slice(0, -1); }
+          else if (clean.endsWith('!')) { stateClass = ' bad'; clean = clean.slice(0, -1); }
+          const [val, sub] = clean.split('/');
+          return `<span class="it${stateClass}">${esc(val)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
+        }).join('');
+        return `<div class="line">${label ? `<b>${esc(label)} →</b>` : ''}${tokens}</div>`;
+      }).join('');
+      stage.innerHTML = rows;
+    }
+
+    function applyStep(idx) {
+      const item = S[cur];
+      if (!item.steps) return;
+      const steps = item.steps;
+      stepIdx = Math.max(0, Math.min(idx, steps.length - 1));
+      const [lineNo, visual, say] = steps[stepIdx];
+      renderStage(visual, item.cls);
+      $$('#codeLines span', cardEl).forEach((sp, j) => sp.classList.toggle('cur', j === lineNo));
+      const sayEl = $('#stepSay', cardEl);
+      if (sayEl) sayEl.textContent = `Шаг ${stepIdx + 1} из ${steps.length}: ${say}`;
+      const backBtn = $('#stepBack', cardEl);
+      const fwdBtn = $('#stepFwd', cardEl);
+      if (backBtn) backBtn.disabled = stepIdx === 0;
+      if (fwdBtn) fwdBtn.disabled = stepIdx === steps.length - 1;
+    }
+
+    function mountPlayground(title) {
+      const box = $('#playground', cardEl);
+      const spec = P[title];
+      if (!box || !spec) return;
+      box.innerHTML = `<h3>Попробуйте сами</h3><div class="ctrl" id="pgCtrls"></div><div class="line" id="pgLine"></div><p class="say" id="pgSay" role="status"></p>`;
+      const ctrls = $('#pgCtrls', box);
+      const recalc = () => {
+        const vals = $$('input', ctrls).map(inp => inp.value);
+        const [htmlOut, msgOut] = spec.run(...vals);
+        $('#pgLine', box).innerHTML = htmlOut;
+        $('#pgSay', box).textContent = msgOut;
+      };
+      spec.fields.forEach(([lbl, val]) => {
+        const lab = document.createElement('label');
+        lab.innerHTML = `${esc(lbl)} <input value="${esc(val)}">`;
+        lab.querySelector('input').addEventListener('input', recalc);
+        ctrls.append(lab);
+      });
+      recalc();
+    }
+
+    function renderCheatSheet(rows) {
+      const bodyRows = rows.map(([t, ex, mut, note]) => `
+        <tr>
+          <td>${t}</td>
+          <td>${ex}</td>
+          <td>${mut}</td>
+          <td>${note}</td>
+        </tr>
+      `).join('');
+      return `
+        <h3 id="tableTitle">Сводная таблица типов</h3>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="tableTitle">
+          <table>
+            <thead>
+              <tr>
+                <th>Тип</th>
+                <th>Примеры</th>
+                <th>Изменяемый</th>
+                <th>Ключевые правила</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function syncFullIcon() {
+      const btn = $('#fullBtn', cardEl);
+      if (!btn) return;
+      const isFull = document.fullscreenElement === tmEl || document.fullscreenElement === cardEl;
+      btn.textContent = isFull ? '✕' : '⛶';
+      btn.setAttribute('aria-label', isFull ? 'Выйти из полноэкранного режима' : 'На весь экран');
+      btn.setAttribute('title', isFull ? 'Выйти из полноэкранного режима' : 'На весь экран');
+    }
+
+    function go(idx, focusTopic = false) {
+      stopPlay();
+      cur = Math.max(0, Math.min(idx, S.length - 1));
+      stepIdx = 0;
+      seen.add(cur);
+      const item = S[cur];
+      const sceneNum = String(cur + 1).padStart(2, '0');
+
+      const aboutHtml = (item.about || []).map(p => `<p>${p}</p>`).join('');
+      const createHtml = item.create
+        ? `<h3>Как создать</h3><pre tabindex="0"><code>${item.create.split('\n').map(l => `<span>${esc(l)}</span>`).join('')}</code></pre>`
+        : '';
+
+      const interactiveHtml = item.cheatTable
+        ? renderCheatSheet(item.cheatTable)
+        : `
+          <h3>Пошаговый разбор</h3>
+          <div class="stage" id="stage"></div>
+          <p class="say" id="stepSay" role="status"></p>
+          <div class="ctrl">
+            <button class="btn sec" id="stepBack" type="button">‹ Шаг назад</button>
+            <button class="btn p" id="play" type="button">▶ Автошаг</button>
+            <button class="btn sec" id="stepFwd" type="button">Шаг вперёд ›</button>
+          </div>
+          <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${codeLinesHtml(item.code)}</code></pre>
+          <div id="playground"></div>
+        `;
+
+      cardEl.style.animation = 'none';
+      void cardEl.offsetWidth;
+      cardEl.style.animation = '';
+
+      cardEl.innerHTML = `
+        <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран">⛶</button>
+        <div class="body">
+          <h2 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)} <span class="grade">${esc(item.lvl)}</span></h2>
+          <p class="lead">${item.lead}</p>
+          <div class="like"><b>Аналогия.</b> ${item.like}</div>
+          ${aboutHtml}
+          ${createHtml}
+          ${interactiveHtml}
+          <div class="tip"><b>Частая ошибка.</b> ${item.trap}</div>
+        </div>
+        <div class="pn">
+          <div class="pn-left">
+            <button class="btn sec" id="prevTopic" type="button" ${cur === 0 ? 'disabled' : ''}>← Предыдущая тема</button>
+          </div>
+          <div class="pn-right">
+            <button class="btn sec" id="nextTopic" type="button" ${cur === S.length - 1 ? 'disabled' : ''}>Следующая тема →</button>
+          </div>
+        </div>
+      `;
+
+      if (!item.cheatTable) {
+        $('#stepBack', cardEl).onclick = () => { stopPlay(); applyStep(stepIdx - 1); };
+        $('#stepFwd', cardEl).onclick = () => { stopPlay(); applyStep(stepIdx + 1); };
+        $('#play', cardEl).onclick = () => {
+          if (timer) return stopPlay();
+          if (stepIdx >= item.steps.length - 1) applyStep(0);
+          $('#play', cardEl).textContent = '■ Стоп';
+          timer = setInterval(() => {
+            applyStep(stepIdx + 1);
+            if (stepIdx >= item.steps.length - 1) stopPlay();
+          }, 1800);
+        };
+        applyStep(0);
+        mountPlayground(item.t);
+      }
+
+      $('#prevTopic', cardEl).onclick = () => go(cur - 1, true);
+      $('#nextTopic', cardEl).onclick = () => go(cur + 1, true);
+      $('#fullBtn', cardEl).onclick = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else tmEl.requestFullscreen?.();
+      };
+      syncFullIcon();
+
+      barEl.style.width = `${((cur + 1) / S.length) * 100}%`;
+      $$('#nav .nav-list > button').forEach((btn, i) => {
+        btn.classList.toggle('on', i === cur);
+        btn.classList.toggle('seen', seen.has(i) && i !== cur);
+        if (i === cur) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+
+      history.replaceState(null, '', `#s${cur + 1}`);
+      if (focusTopic) $('h2', cardEl).focus();
+    }
+
+    function codeLinesHtml(codeStr) {
+      return codeStr.split('\n').map(l => `<span>${esc(l)}</span>`).join('');
+    }
+
+    document.addEventListener('fullscreenchange', syncFullIcon);
+
+    navToggleEl.onclick = () => {
+      const collapsed = tmEl.classList.toggle('nav-collapsed');
+      navEl.classList.toggle('collapsed', collapsed);
+      navToggleEl.setAttribute('aria-expanded', String(!collapsed));
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, pre, .tw')) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+
+    const initial = Number.parseInt(location.hash.replace(/^#s/, ''), 10);
+    go(Number.isFinite(initial) && initial >= 1 && initial <= S.length ? initial - 1 : 0);
+  </script>
+</body>
+
+</html>
