@@ -63,6 +63,19 @@
   border-top: 1px solid rgba(48, 50, 54, .16);
 }
 .about-format-icon { width: 22px; height: 28px; flex: 0 0 auto; color: var(--format-color); }
+@media (hover: hover) and (pointer: fine) {
+  .about-format-icon {
+    transition: transform 180ms ease-out, color 180ms ease-out;
+  }
+  .about-format:hover .about-format-icon {
+    color: color-mix(in srgb, var(--format-color), black 8%);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-format:hover .about-format-icon {
+    transform: scale(1.08);
+  }
+}
 .about-format--widget .about-format-icon { stroke: rgba(48, 50, 54, .45); stroke-width: 6; stroke-linejoin: round; }
 .about-format h3 { margin: 0 0 4px; font: 500 var(--heading-panel)/1.25 var(--heading); letter-spacing: -.03em; }
 .about-format p { margin: 0; color: var(--ink-soft); font-size: var(--text-body); line-height: 1.5; }
