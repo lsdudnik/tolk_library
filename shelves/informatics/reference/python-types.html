@@ -239,7 +239,8 @@
     }
 
     .card>.body {
-      flex: 1
+      flex: 1;
+      container-type: inline-size
     }
 
     .icon-full {
@@ -466,6 +467,19 @@
       flex-direction: column;
       justify-content: center;
       gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
     }
 
     .line {
@@ -1280,14 +1294,20 @@
         ? renderCheatSheet(item.cheatTable)
         : `
           <h2>Пошаговый разбор</h2>
-          <div class="stage" id="stage"></div>
-          <p class="say" id="stepSay" role="status"></p>
-          <div class="ctrl">
-            <button class="btn sec" id="stepBack" type="button">‹ Шаг назад</button>
-            <button class="btn p" id="play" type="button">▶ Автошаг</button>
-            <button class="btn sec" id="stepFwd" type="button">Шаг вперёд ›</button>
+          <div class="step-layout">
+            <div>
+              <div class="stage" id="stage"></div>
+              <p class="say" id="stepSay" role="status"></p>
+            </div>
+            <div>
+              <div class="ctrl">
+                <button class="btn sec" id="stepBack" type="button">‹ Шаг назад</button>
+                <button class="btn p" id="play" type="button">▶ Автошаг</button>
+                <button class="btn sec" id="stepFwd" type="button">Шаг вперёд ›</button>
+              </div>
+              <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${codeLinesHtml(item.code)}</code></pre>
+            </div>
           </div>
-          <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${codeLinesHtml(item.code)}</code></pre>
           <div id="playground"></div>
         `;
 
