@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#D8D6C9">
-  <meta name="description" content="Интерактивный справочник по методам строк Python для школы, ОГЭ и ЕГЭ: пошаговые примеры, живые анимации, песочницы и сводная шпаргалка.">
+  <meta name="description" content="Справочник по методам строк Python для школы, ОГЭ и ЕГЭ: пошаговые примеры, песочницы и сводная шпаргалка.">
   <title>Методы строк в Python — ТОЛКовая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-str-methods.html">
   <meta property="og:type" content="article">
@@ -1308,7 +1308,7 @@
       if (type === 'immut') {
         return `
           <div class="lab" id="lab-immut">
-            <div class="lab-head"><span>Интерактив: неизменяемость строки</span><span class="lab-tag">выбор действия</span></div>
+            <div class="lab-head"><span>Неизменяемость строки</span><span class="lab-tag">выбор действия</span></div>
             <div class="lab-row">
               <button type="button" class="btn sm sec on" data-op="none">Исходная s = "Python"</button>
               <button type="button" class="btn sm sec" data-op="upper">s.upper()</button>
@@ -1323,7 +1323,7 @@
       if (type === 'count') {
         return `
           <div class="lab" id="lab-count">
-            <div class="lab-head"><span>Интерактив: подсветка count() и измерение len()</span><span class="lab-tag">живой поиск</span></div>
+            <div class="lab-head"><span>Длина строки и число вхождений</span><span class="lab-tag">живой поиск</span></div>
             <div class="lab-row">
               <label>Строка s: <input id="cnt-str" value="ababa_aba" maxlength="18" style="width:160px"></label>
               <label>Подстрока sub: <input id="cnt-sub" value="aba" maxlength="8" style="width:95px"></label>
@@ -1337,7 +1337,7 @@
       if (type === 'find') {
         return `
           <div class="lab" id="lab-find">
-            <div class="lab-head"><span>Интерактив: направление поиска find() vs rfind()</span><span class="lab-tag">сравнение индексов</span></div>
+            <div class="lab-head"><span>Поиск слева и справа</span><span class="lab-tag">сравнение индексов</span></div>
             <div class="lab-row">
               <label>Строка: <input id="fnd-str" value="информатика" maxlength="16" style="width:150px"></label>
               <label>Ищем: <input id="fnd-sub" value="а" maxlength="6" style="width:75px"></label>
@@ -1352,7 +1352,7 @@
       if (type === 'case') {
         return `
           <div class="lab" id="lab-case">
-            <div class="lab-head"><span>Интерактив: переключение регистра</span><span class="lab-tag">русский и базовая латиница</span></div>
+            <div class="lab-head"><span>Переключение регистра</span><span class="lab-tag">русский и базовая латиница</span></div>
             <div class="lab-row">
               <label>Текст: <input id="cs-str" value="информатика ЕГЭ-2026" maxlength="22" style="width:200px"></label>
               <button type="button" class="btn sm sec on" data-m="lower">.lower()</button>
@@ -1369,7 +1369,7 @@
       if (type === 'strip') {
         return `
           <div class="lab" id="lab-strip">
-            <div class="lab-head"><span>Интерактив: что отрезает strip()</span><span class="lab-tag">визуальный срез</span></div>
+            <div class="lab-head"><span>Что удаляет strip()</span><span class="lab-tag">очистка краёв</span></div>
             <div class="lab-row">
               <label>Набор символов: <input id="stp-chars" value=" .*" maxlength="6" style="width:80px" title="По умолчанию пробелы"></label>
               <button type="button" class="btn sm sec" data-m="none">Исходная</button>
@@ -1385,7 +1385,7 @@
       if (type === 'replace') {
         return `
           <div class="lab" id="lab-replace">
-            <div class="lab-head"><span>Интерактив: replace(old, new, count)</span><span class="lab-tag">ЕГЭ №12</span></div>
+            <div class="lab-head"><span>Замена подстроки</span><span class="lab-tag">ЕГЭ №12</span></div>
             <div class="lab-row">
               <label>s: <input id="rep-str" value="11100111" maxlength="14" style="width:130px"></label>
               <label>old: <input id="rep-old" value="111" maxlength="5" style="width:65px"></label>
@@ -1402,7 +1402,7 @@
       if (type === 'affix') {
         return `
           <div class="lab" id="lab-affix">
-            <div class="lab-head"><span>Интерактив: проверка префикса и суффикса</span><span class="lab-tag">startswith / endswith</span></div>
+            <div class="lab-head"><span>Проверка префикса и суффикса</span><span class="lab-tag">startswith / endswith</span></div>
             <div class="lab-row">
               <label>Строка: <input id="afx-str" value="https://tolk.ru/ege.py" maxlength="24" style="width:210px"></label>
               <button type="button" class="btn sm sec on" data-q="start:https://">startswith("https://")</button>
@@ -1418,7 +1418,7 @@
       if (type === 'ischeck') {
         return `
           <div class="lab" id="lab-ischeck">
-            <div class="lab-head"><span>Интерактив: сканер символов</span><span class="lab-tag">проверка строки</span></div>
+            <div class="lab-head"><span>Сканер символов</span><span class="lab-tag">проверка строки</span></div>
             <div class="lab-row">
               <label>Введите строку: <input id="isc-str" value="2026" maxlength="14" style="width:140px"></label>
               <button type="button" class="btn sm sec" data-preset="2026">"2026"</button>
@@ -1435,7 +1435,7 @@
       if (type === 'splitjoin') {
         return `
           <div class="lab" id="lab-splitjoin">
-            <div class="lab-head"><span>Интерактив: строка ↔ список</span><span class="lab-tag">split & join</span></div>
+            <div class="lab-head"><span>Строка ↔ список</span><span class="lab-tag">split & join</span></div>
             <div class="lab-row">
               <label>Строка: <input id="sj-str" value="Москва,  Казань,  Сочи" maxlength="28" style="width:210px"></label>
               <label>split:
@@ -1455,7 +1455,7 @@
       if (type === 'chain') {
         return `
           <div class="lab" id="lab-chain">
-            <div class="lab-head"><span>Интерактив: конвейер методов (выберите этап)</span><span class="lab-tag">слева направо</span></div>
+            <div class="lab-head"><span>Конвейер методов (выберите этап)</span><span class="lab-tag">слева направо</span></div>
             <div class="chain-flow" id="chn-flow"></div>
             <div class="lab-cells" id="chn-cells"></div>
             <div class="lab-res" id="chn-res"></div>
@@ -1783,10 +1783,10 @@
     ];
     let qIdx = 0, qPicked = null;
 
-    function renderMethods(rows) {
+    function renderMethods(rows, title = 'Методы и примеры', id = 'methods-title') {
       return `
-        <h2 id="methods-title">Методы и примеры</h2>
-        <div class="tw" tabindex="0" role="region" aria-labelledby="methods-title">
+        <h2 id="${id}">${esc(title)}</h2>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="${id}">
           <table>
             <thead>
               <tr>
@@ -1809,8 +1809,12 @@
 
     function renderCheat() {
       const q = QUIZ[qIdx];
+      const groups = S.map(scene => {
+        const key = scene.methods || scene.widget;
+        return METHODS[key] ? renderMethods(METHODS[key], scene.navLabel, `cheat-${key}`) : '';
+      }).join('');
       return `
-        ${renderMethods(Object.values(METHODS).flat())}
+        ${groups}
         <div class="quiz-box">
           <div class="lab-head"><span>Быстрая проверка (${qIdx + 1} из ${QUIZ.length})</span><span class="lab-tag">формат ОГЭ / ЕГЭ</span></div>
           <div class="quiz-q" tabindex="-1">${q.q}</div>
