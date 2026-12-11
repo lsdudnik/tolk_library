@@ -1158,7 +1158,7 @@
     const barEl = $('#bar');
     const tmEl = $('#tm');
 
-    navEl.innerHTML = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Темы" aria-expanded="true" aria-controls="navList"><span class="label">Темы</span><span aria-hidden="true">☰</span></button><div class="nav-list" id="navList"></div>`;
+    navEl.innerHTML = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Содержание" aria-expanded="true" aria-controls="navList"><span class="label">Содержание</span><span aria-hidden="true">☰</span></button><div class="nav-list" id="navList"></div>`;
     const navListEl = $('#navList');
     const navToggleEl = $('#navToggle');
 
@@ -1331,7 +1331,9 @@
             <button class="btn sec" id="prevTopic" type="button" ${cur === 0 ? 'disabled' : ''}>← Предыдущая тема</button>
           </div>
           <div class="pn-right">
-            <button class="btn sec" id="nextTopic" type="button" ${cur === S.length - 1 ? 'disabled' : ''}>Следующая тема →</button>
+            ${item.cheatTable
+              ? '<button class="btn p" id="nextTopic" type="button">В начало справочника ↺</button>'
+              : `<button class="btn sec" id="nextTopic" type="button" ${cur === S.length - 1 ? 'disabled' : ''}>Следующая тема →</button>`}
           </div>
         </div>
       `;
@@ -1353,7 +1355,7 @@
       }
 
       $('#prevTopic', cardEl).onclick = () => go(cur - 1, true);
-      $('#nextTopic', cardEl).onclick = () => go(cur + 1, true);
+      $('#nextTopic', cardEl).onclick = () => go(item.cheatTable ? 0 : cur + 1, true);
       $('#fullBtn', cardEl).onclick = () => {
         if (document.fullscreenElement) document.exitFullscreen();
         else tmEl.requestFullscreen?.();
