@@ -49,7 +49,6 @@
       --or2: #F68352;
       --oi: #A14214;
       --tape: #52555A;
-      --ok: #176D45;
       --body: 'Zen Maru Gothic', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', sans-serif;
@@ -538,7 +537,7 @@
     }
 
     .it.ok {
-      background: var(--ok);
+      background: var(--oi);
       color: #fff;
       transform: translateY(-2px)
     }
@@ -670,7 +669,7 @@
     }
 
     .lab-res .badge.ok {
-      background: var(--ok)
+      background: var(--oi)
     }
 
     .lab-res .badge.or {
@@ -1309,7 +1308,7 @@
       if (type === 'immut') {
         return `
           <div class="lab" id="lab-immut">
-            <div class="lab-head"><span>Интерактив: неизменяемость строки</span><span class="lab-tag">попробуй кликнуть</span></div>
+            <div class="lab-head"><span>Интерактив: неизменяемость строки</span><span class="lab-tag">выбор действия</span></div>
             <div class="lab-row">
               <button type="button" class="btn sm sec on" data-op="none">Исходная s = "Python"</button>
               <button type="button" class="btn sm sec" data-op="upper">s.upper()</button>
@@ -1338,7 +1337,7 @@
       if (type === 'find') {
         return `
           <div class="lab" id="lab-find">
-            <div class="lab-head"><span>Интерактив: направление поиска find() vs rfind()</span><span class="lab-tag">сравни индексы</span></div>
+            <div class="lab-head"><span>Интерактив: направление поиска find() vs rfind()</span><span class="lab-tag">сравнение индексов</span></div>
             <div class="lab-row">
               <label>Строка: <input id="fnd-str" value="информатика" maxlength="16" style="width:150px"></label>
               <label>Ищем: <input id="fnd-sub" value="а" maxlength="6" style="width:75px"></label>
@@ -1419,7 +1418,7 @@
       if (type === 'ischeck') {
         return `
           <div class="lab" id="lab-ischeck">
-            <div class="lab-head"><span>Интерактив: сканер символов</span><span class="lab-tag">проверь любую строку</span></div>
+            <div class="lab-head"><span>Интерактив: сканер символов</span><span class="lab-tag">проверка строки</span></div>
             <div class="lab-row">
               <label>Введите строку: <input id="isc-str" value="2026" maxlength="14" style="width:140px"></label>
               <button type="button" class="btn sm sec" data-preset="2026">"2026"</button>
@@ -1456,7 +1455,7 @@
       if (type === 'chain') {
         return `
           <div class="lab" id="lab-chain">
-            <div class="lab-head"><span>Интерактив: конвейер методов (нажми на этап)</span><span class="lab-tag">слева направо</span></div>
+            <div class="lab-head"><span>Интерактив: конвейер методов (выберите этап)</span><span class="lab-tag">слева направо</span></div>
             <div class="chain-flow" id="chn-flow"></div>
             <div class="lab-cells" id="chn-cells"></div>
             <div class="lab-res" id="chn-res"></div>
