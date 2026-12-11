@@ -388,6 +388,19 @@
       "order": 11
     },
     {
+      "id": "python-str-methods",
+      "title": "Методы строк в Python",
+      "description": "Справочник по методам str: поиск, регистр, проверки, разбиение, форматирование и кодирование. Есть пошаговые примеры, песочницы и мини-тест.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "reference",
+      "keywords": ["python", "строки", "методы строк", "str", "unicode", "форматирование", "егэ", "огэ"],
+      "url": "shelves/informatics/reference/python-str-methods.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 12
+    },
+    {
       "id": "logic-digger",
       "title": "Логический спуск",
       "description": "13 заданий по системам счисления и логике: перевод чисел, диапазоны, логические условия и финальная таблица истинности. Получайте подсказки, сохраняйте прогресс и собирайте награды за правильные ответы.",

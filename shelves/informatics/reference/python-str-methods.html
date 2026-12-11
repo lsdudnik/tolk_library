@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description" content="Интерактивный справочник по методам строк Python для школы, ОГЭ и ЕГЭ: пошаговые примеры, живые анимации, песочницы и сводная шпаргалка.">
+  <title>Методы строк в Python — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-str-methods.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Методы строк в Python — ТОЛКовая методичка">
+  <meta property="og:description" content="Справочник по методам строк Python: поиск, регистр, очистка, замена, разбиение, проверка символов, цепочки методов и шпаргалка.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-str-methods.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-str-methods.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Методы строк в Python — ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Методы строк в Python — ТОЛКовая методичка">
+  <meta name="twitter:description" content="Справочник по методам строк Python: поиск, регистр, очистка, замена, разбиение, проверка символов, цепочки методов и шпаргалка.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-str-methods.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --oi: #A14214;
+      --tape: #52555A;
+      --ok: #176D45;
+      --body: 'Zen Maru Gothic', sans-serif;
+      --mono: 'Anonymous Pro', monospace;
+      --head: 'Unbounded', sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: var(--fs-body)/1.55 var(--body)
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 var(--fs-body)/1.55 var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font: 700 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font: 700 var(--fs-meta) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1;
+      container-type: inline-size
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 700 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .card h1 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    .card h1 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight: 700;
+      margin-right: .4em
+    }
+
+    .card h2 {
+      margin: 18px 0 8px;
+      font: 700 var(--fs-body)/1.55 var(--head);
+      color: var(--ink)
+    }
+
+    .grade {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #DFDDD3;
+      color: var(--ink2);
+      font: 700 var(--fs-meta) var(--mono);
+      vertical-align: middle
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+      p, ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 700
+    }
+
+    .btn {
+      font: 700 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn.sm {
+      min-height: 44px;
+      padding: 5px 11px;
+      font-size: var(--fs-hint);
+      margin: 2px 6px 2px 0
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    .chain-node:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font: 700 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font: 700 var(--fs-code) var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 46px;
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      transform: translateY(-2px)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--ok);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .it.dim {
+      opacity: .36;
+      transform: scale(.94)
+    }
+
+    .it.cut {
+      background: transparent;
+      color: var(--sub);
+      border: 1.5px dashed var(--sub);
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    .lab {
+      margin-top: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font: 700 var(--fs-hint)/1.4 var(--head);
+      color: var(--ink)
+    }
+
+    .lab-tag {
+      font: 700 var(--fs-meta) var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E2DFD5;
+      color: var(--oi)
+    }
+
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .lab-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      font: 700 var(--fs-hint) var(--body);
+      color: var(--mut)
+    }
+
+    .lab-cells {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      min-height: 62px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px
+    }
+
+    .lab-cells .it {
+      min-width: 38px;
+      padding: 6px 8px
+    }
+
+    .lab-cells.shelf-mode {
+      border: 3px solid var(--mut);
+      gap: 8px;
+      padding: 12px
+    }
+
+    .lab-res {
+      margin-top: 10px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center
+    }
+
+    .lab-res .badge {
+      background: var(--mut);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 5px
+    }
+
+    .lab-res .badge, .it, .tw td {
+      max-width: 100%;
+      overflow-wrap: anywhere
+    }
+
+    .lab-res .badge.ok {
+      background: var(--ok)
+    }
+
+    .lab-res .badge.or {
+      background: var(--oi)
+    }
+
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .chain-node {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 6px;
+      padding: 8px 10px;
+      min-height: 44px;
+      font: 700 var(--fs-code)/1.4 var(--mono);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .chain-node.on {
+      border-color: var(--or);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(232, 84, 22, .15)
+    }
+
+    .chain-node small {
+      display: block;
+      font: 700 var(--fs-meta) var(--body);
+      color: var(--sub)
+    }
+
+    .chain-arr {
+      font: 700 18px var(--mono);
+      color: var(--or)
+    }
+
+    .quiz-box {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px
+    }
+
+    .quiz-q {
+      font: 700 var(--fs-body)/1.5 var(--body);
+      margin-bottom: 10px
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.45 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
+      font-weight: 700;
+      min-height: 44px;
+      color: var(--ink)
+    }
+
+    input, select {
+      min-height: 44px;
+      font: var(--fs-body)/1.55 var(--body);
+      padding: 5px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font: 700 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      #nav .nav-list>button {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 4px 8px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const visChar = ch => ch === ' ' ? '␣' : ch === '\n' ? '↵' : ch === '\t' ? '⇥' : ch;
+    const quote = value => esc(JSON.stringify(value));
+    const pythonSpace = /[\u0009-\u000d\u001c-\u0020\u0085\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]/u;
+    // Unicode Numeric_Type=Digit, excluding decimal digits (which \p{Nd} already covers).
+    const extraDigit = /[\u00b2\u00b3\u00b9\u1369-\u1371\u19da\u2070\u2074-\u2079\u2080-\u2089\u2460-\u2468\u2474-\u247c\u2488-\u2490\u24ea\u24f5-\u24fd\u24ff\u2776-\u277e\u2780-\u2788\u278a-\u2792\u{10a40}-\u{10a43}\u{10e60}-\u{10e68}\u{11052}-\u{1105a}\u{1f100}-\u{1f10a}]/u;
+
+    const METHODS = {
+      count: [
+        ['len', 'Встроенная функция: число кодовых точек', 'len("а😀")', '2'],
+        ['count', 'Число неперекрывающихся вхождений', '"ababa".count("aba")', '1']
+      ],
+      find: [
+        ['find', 'Первый индекс или −1', '"банан".find("а")', '1'],
+        ['rfind', 'Последний индекс или −1', '"банан".rfind("а")', '3'],
+        ['index', 'Первый индекс; если совпадения нет, ValueError', '"код".index("о")', '1'],
+        ['rindex', 'Последний индекс; если совпадения нет, ValueError', '"aaa".rindex("a")', '2']
+      ],
+      case: [
+        ['lower', 'Нижний регистр', '"ЕГЭ".lower()', '"егэ"'],
+        ['upper', 'Верхний регистр', '"егэ".upper()', '"ЕГЭ"'],
+        ['capitalize', 'Заглавный первый символ, остальные строчные', '"пРИВЕТ".capitalize()', '"Привет"'],
+        ['title', 'Заглавная буква в начале каждой последовательности букв с регистром', '"ёж и кот".title()', '"Ёж И Кот"'],
+        ['swapcase', 'Противоположный регистр', '"Код".swapcase()', '"кОД"'],
+        ['casefold', 'Унификация регистра для сравнения', '"Straße".casefold()', '"strasse"']
+      ],
+      strip: [
+        ['strip', 'Удаляет с обоих краёв пробельные символы или символы из заданного набора', '"***код**".strip("*")', '"код"'],
+        ['lstrip', 'Очистка только слева', '"  код  ".lstrip()', '"код  "'],
+        ['rstrip', 'Очистка только справа', '"  код  ".rstrip()', '"  код"']
+      ],
+      replace: [
+        ['replace', 'Заменяет подстроки слева направо; можно ограничить число замен', '"1111".replace("11", "2", 1)', '"211"'],
+        ['maketrans', 'Создаёт таблицу замен по кодовым точкам', 'str.maketrans("ab", "xy")', '{97: 120, 98: 121}'],
+        ['translate', 'Применяет таблицу к каждому символу; None удаляет символ', '"a-b".translate(str.maketrans({"a": "X", "-": None}))', '"Xb"']
+      ],
+      affix: [
+        ['startswith', 'Проверяет префикс или варианты из кортежа', '"user.py".startswith("user")', 'True'],
+        ['endswith', 'Проверяет суффикс или варианты из кортежа', '"user.py".endswith((".py", ".txt"))', 'True'],
+        ['removeprefix', 'Удаляет один точный префикс, если он есть (Python 3.9+)', '"ababx".removeprefix("ab")', '"abx"'],
+        ['removesuffix', 'Удаляет один точный суффикс, если он есть (Python 3.9+)', '"a.txt.txt".removesuffix(".txt")', '"a.txt"']
+      ],
+      ischeck: [
+        ['isalpha', 'Непустая строка из букв Unicode', '"漢字".isalpha()', 'True'],
+        ['isalnum', 'Непустая строка из букв или числовых символов', '"A½".isalnum()', 'True'],
+        ['isdecimal', 'Непустая строка из десятичных цифр Unicode', '"٣".isdecimal()', 'True'],
+        ['isdigit', 'Непустая строка из цифр, в том числе надстрочных', '"²".isdigit()', 'True'],
+        ['isnumeric', 'Непустая строка из числовых символов', '"½".isnumeric()', 'True'],
+        ['isspace', 'Непустая строка из пробельных символов', '" \\t".isspace()', 'True'],
+        ['isascii', 'Только ASCII; пустая строка тоже подходит', '"".isascii()', 'True'],
+        ['isprintable', 'Нет непечатаемых символов; пустая строка подходит', '"a\\n".isprintable()', 'False'],
+        ['isidentifier', 'Синтаксис идентификатора; ключевые слова проверяются отдельно', '"class".isidentifier()', 'True'],
+        ['islower', 'Есть символы с регистром, и все они строчные', '"код7".islower()', 'True'],
+        ['isupper', 'Есть символы с регистром, и все они заглавные', '"КОД7".isupper()', 'True'],
+        ['istitle', 'Проверяет заглавный регистр в начале каждой последовательности символов с регистром', '"Код И Данные".istitle()', 'True']
+      ],
+      splitjoin: [
+        ['split', 'Возвращает список, при ограничении делит слева', '"a,,b".split(",")', '["a", "", "b"]'],
+        ['rsplit', 'При ограничении делит справа', '"a:b:c".rsplit(":", 1)', '["a:b", "c"]'],
+        ['splitlines', 'Делит по границам строк; keepends=True сохраняет их', '"a\\r\\nb\\n".splitlines(True)', '["a\\r\\n", "b\\n"]'],
+        ['partition', 'Кортеж из трёх частей по первому разделителю', '"a=b=c".partition("=")', '("a", "=", "b=c")'],
+        ['rpartition', 'Кортеж из трёх частей по последнему разделителю', '"a=b=c".rpartition("=")', '("a=b", "=", "c")'],
+        ['join', 'Склеивает элементы итерируемого объекта; все элементы должны быть строками', '"-".join(["1", "2"])', '"1-2"']
+      ],
+      formatting: [
+        ['format', 'Подставляет аргументы в поля формата', '"{:04d}".format(42)', '"0042"'],
+        ['format_map', 'Берёт значения полей из отображения', '"Привет, {name}!".format_map({"name": "Леся"})', '"Привет, Леся!"'],
+        ['center', 'Выравнивание по центру с заполнением', '"x".center(5, "-")', '"--x--"'],
+        ['ljust', 'Выравнивание по левому краю', '"x".ljust(3, ".")', '"x.."'],
+        ['rjust', 'Выравнивание по правому краю', '"x".rjust(3, ".")', '"..x"'],
+        ['zfill', 'Добавляет нули слева, после знака + или -, если он есть', '"-7".zfill(4)', '"-007"'],
+        ['expandtabs', 'Заменяет табуляции пробелами до следующей позиции табуляции', '"a\\tb".expandtabs(4)', '"a   b"']
+      ],
+      encoding: [
+        ['encode', 'Кодирует строку в bytes; по умолчанию UTF-8', '"я".encode("utf-8")', "b'\\xd1\\x8f'"]
+      ]
+    };
+
+    const S = [
+      {
+        t: 'Как работают методы строк',
+        navLabel: 'Основы',
+        lvl: 'база',
+        like: 'Фотокопия документа с правками: оригинал остаётся нетронутым в папке, а в руки вы получаете новый лист.',
+        lead: 'Строка в Python <span class="key-acc">неизменяема</span>: метод не меняет её на месте. Результат зависит от метода: это может быть строка, число, логическое значение, список, кортеж или байты.',
+        about: [
+          '<b>Синтаксис вызова.</b> Метод вызывается через точку от строки: <code>s.upper()</code>. В отличие от встроенных функций <code>len(s)</code> или <code>print(s)</code>, метод «привязан» к самому строковому объекту.',
+          'Чтобы сохранить результат, его нужно <span class="key-acc">присвоить переменной</span> (<code>s = s.upper()</code>) или сразу передать в <code>print()</code> / условие.'
+        ],
+        create: 's = "python"\ns.upper()          # результат потерян!\nres = s.upper()    # res = "PYTHON", s = "python"',
+        cls: 'brick',
+        code: 's = "python"\ns.upper()\nres = s.upper()\ns = s.upper()',
+        steps: [
+          [0, 'p/0 y/1 t/2 h/3 o/4 n/5', 'Создали строку s из 6 символов.'],
+          [1, 'p/0 y/1 t/2 h/3 o/4 n/5', 's.upper() создал "PYTHON", но мы никуда его не сохранили — s не изменилась.'],
+          [2, 's>python;res>PYTHON*', 'Сохранили результат в новую переменную res; исходная s осталась прежней.'],
+          [3, 'P* Y* T* H* O* N*', 'Перезаписали имя s новой строкой "PYTHON".']
+        ],
+        trap: 'Самая частая ошибка новичков: написать <code>s.replace("a", "b")</code> отдельной строкой без <code>s = ...</code> и удивляться, почему строка не поменялась.',
+        widget: 'immut'
+      },
+      {
+        t: 'len() и count() — длина и подсчёт',
+        navLabel: 'Длина и подсчёт',
+        lvl: 'подсчёт',
+        like: 'Линейка и маркер: линейка измеряет общую длину ленты, а маркер обводит все нужные фрагменты без наложений.',
+        lead: 'Функция <span class="key-acc">len(s)</span> считает кодовые точки Unicode, включая пробелы, а метод <span class="key-acc">s.count(sub)</span> считает неперекрывающиеся вхождения подстроки.',
+        about: [
+          '<b>Границы поиска.</b> У <code>count(sub, start, end)</code> есть необязательные границы: поиск идёт с индекса <code>start</code> до <code>end</code> (не включая <code>end</code>). Без границ пустая подстрока встречается <code>len(s) + 1</code> раз. Один видимый знак может состоять из нескольких кодовых точек.',
+          '<b>Важно для ЕГЭ (задание 24):</b> <code>"aaaa".count("aa")</code> вернёт <span class="key-acc">2</span>, а не 3, потому что Python не засчитывает перекрывающиеся фрагменты.'
+        ],
+        create: 's = "ababa"\nlen(s)             # 5\ns.count("aba")     # 1 (не 2!)',
+        cls: 'brick',
+        code: 's = "ababa"\nn = len(s)\nc1 = s.count("a")\nc2 = s.count("aba")',
+        steps: [
+          [0, 'a/0 b/1 a/2 b/3 a/4', 'Строка "ababa" состоит из 5 символов с индексами от 0 до 4.'],
+          [1, 'a/0* b/1* a/2* b/3* a/4*;len>5*', 'len(s) пересчитала все 5 ячеек, включая повторяющиеся буквы.'],
+          [2, 'a/0* b/1 a/2* b/3 a/4*;count>3*', 's.count("a") нашла три отдельных символа "a" на позициях 0, 2, 4.'],
+          [3, 'a/0* b/1* a/2* b/3 a/4;count>1*', 's.count("aba") нашла только один фрагмент [0:3] — второй "aba" пересекается и не считается.']
+        ],
+        trap: 'Если в задаче ЕГЭ нужно посчитать <b>перекрывающиеся</b> подстроки (например, сколько раз <code>"aba"</code> встречается в <code>"ababa"</code> с наложением), <code>count()</code> не подойдёт — нужен перебор индексов в цикле.',
+        widget: 'count'
+      },
+      {
+        t: 'find(), rfind(), index() — поиск позиции',
+        navLabel: 'Поиск позиции',
+        lvl: 'поиск',
+        like: 'Сканер штрихкодов: find() идёт от начала ленты к концу, а rfind() — от конца к началу.',
+        lead: 'Метод <span class="key-acc">find(sub)</span> возвращает индекс первого вхождения подстроки или <span class="key-acc">-1</span>, если её нет. <span class="key-acc">rfind(sub)</span> ищет с правого края.',
+        about: [
+          'Оба метода принимают необязательные границы <code>start</code> и <code>end</code>. Индекс всегда отсчитывается от начала всей строки, даже при поиске справа.',
+          'Методы <code>index(sub)</code> и <code>rindex(sub)</code> ищут первое и последнее вхождение соответственно. При отсутствии подстроки они возбуждают <code>ValueError</code> вместо возврата <code>-1</code>.'
+        ],
+        create: 's = "информатика"\ns.find("о")        # 3\ns.rfind("о")       # 3\ns.find("я")        # -1',
+        cls: 'locker',
+        code: 's = "барабан"\np1 = s.find("а")\np2 = s.rfind("а")\np3 = s.find("я")',
+        steps: [
+          [0, 'б/0 а/1 р/2 а/3 б/4 а/5 н/6', 'Строка "барабан" (длина 7, индексы 0..6).'],
+          [1, 'б/0 а/1* р/2 а/3 б/4 а/5 н/6;p1>1*', 'find("а") пошёл слева направо и остановился на первом совпадении — индекс 1.'],
+          [2, 'б/0 а/1 р/2 а/3 б/4 а/5* н/6;p2>5*', 'rfind("а") пошёл справа налево и нашёл последнюю "а" на индексе 5.'],
+          [3, 'б/0! а/1! р/2! а/3! б/4! а/5! н/6!;p3>-1*', 'Буквы "я" в строке нет — find() безопасно вернул -1.']
+        ],
+        trap: 'Не проверяйте наличие подстроки через <code>if s.find("a"):</code>: индекс <code>0</code> считается ложным, а <code>-1</code> — истинным. Пишите <code>if "a" in s:</code> или <code>if s.find("a") != -1:</code>.',
+        widget: 'find'
+      },
+      {
+        t: 'Управление регистром',
+        navLabel: 'Регистр',
+        lvl: 'регистр',
+        like: 'Клавиша Caps Lock: переводит буквы в нужный регистр, не трогая цифры и знаки препинания.',
+        lead: '<code>lower()</code> переводит буквы в нижний регистр, <code>upper()</code> — в верхний. Для сравнения без учёта регистра сравнивайте результаты <code>casefold()</code> обеих строк.',
+        about: [
+          '<code>capitalize()</code> переводит первый символ в заглавную форму Unicode (titlecase) и понижает регистр остальных. <code>title()</code> начинает новую последовательность букв после символа без регистра: <code>"don\'t".title()</code> даёт <code>"Don\'T"</code>. <code>swapcase()</code> меняет регистр на противоположный; два вызова подряд не всегда возвращают исходную строку.',
+          'Цифры, пробелы и знаки препинания при смене регистра остаются без изменений.'
+        ],
+        create: 's = "ПрИвЕт, 2026!"\ns.lower()          # "привет, 2026!"\ns.upper()          # "ПРИВЕТ, 2026!"\ns.capitalize()     # "Привет, 2026!"',
+        cls: 'brick',
+        code: 'ans = "Да"\nlow = ans.lower()\nup = ans.upper()\ncap = "кот и пёс".title()',
+        steps: [
+          [0, 'Д/0 а/1', 'Пользователь ввёл "Да" с заглавной первой буквой.'],
+          [1, 'д/0* а/1*', 'ans.lower() привёл все буквы к нижнему регистру — удобно проверять ans.lower() == "да".'],
+          [2, 'Д/0* А/1*', 'ans.upper() перевёл все буквы в верхний регистр — "ДА".'],
+          [3, 'К* о т ␣ И* ␣ П* ё с', 'title() сделал заглавной первую букву каждого слова.']
+        ],
+        trap: 'В задачах с пользовательским вводом всегда нормализуйте строку перед проверкой: <code>cmd = input().strip().lower()</code>, иначе ответ <code>"ДА"</code> не совпадёт с <code>"да"</code>.',
+        widget: 'case'
+      },
+      {
+        t: 'Очистка краёв: strip, lstrip, rstrip',
+        navLabel: 'Очистка краёв',
+        lvl: 'очистка',
+        like: 'Ножницы для бахромы: срезают лишние символы только слева и справа, но никогда не лезут в середину.',
+        lead: 'Метод <span class="key-acc">strip()</span> удаляет пробелы, табуляции и переносы строк (<code>\\n</code>) по краям строки. <span class="key-acc">lstrip()</span> чистит только слева, <span class="key-acc">rstrip()</span> — только справа.',
+        about: [
+          '<b>Свой набор символов.</b> Если передать строку в скобках, например <code>s.strip(".,!?")</code>, метод удалит с краёв <span class="key-acc">любые символы из этого набора</span> в любом порядке, пока не упрётся в символ не из набора.',
+          'Внутри строки пробелы и знаки при этом не удаляются.'
+        ],
+        create: 'raw = "  код 42\\n"\nraw.strip()           # "код 42"\n"***WOW**".strip("*") # "WOW"',
+        cls: 'brick',
+        code: 's = "  a  b  "\na = s.lstrip()\nb = s.rstrip()\nc = s.strip()',
+        steps: [
+          [0, '␣/0 ␣/1 a/2 ␣/3 ␣/4 b/5 ␣/6 ␣/7', 'По краям по два пробела, и ещё два пробела в середине.'],
+          [1, 'a/0 ␣/1 ␣/2 b/3 ␣/4 ␣/5', 'lstrip() срезал пробелы только с левого края ("a  b  ").'],
+          [2, '␣/0 ␣/1 a/2 ␣/3 ␣/4 b/5', 'rstrip() срезал пробелы только с правого края ("  a  b").'],
+          [3, 'a/0* ␣/1 ␣/2 b/3*', 'strip() убрал пробелы с обоих краёв, а пробелы между a и b сохранил ("a  b").']
+        ],
+        trap: 'Аргумент <code>strip("ab")</code> — это не подстрока <code>"ab"</code> целиком, а <span class="key-acc">множество символов</span> <code>{\'a\', \'b\'}</code>: метод срежет с краёв все <code>a</code> и <code>b</code> в любом порядке!',
+        widget: 'strip'
+      },
+      {
+        t: 'Замена и удаление: replace()',
+        navLabel: 'Замена и удаление',
+        lvl: 'замена',
+        like: 'Автозамена в текстовом редакторе: находит все указанные фрагменты и подставляет вместо них новые.',
+        lead: 'Метод <span class="key-acc">s.replace(old, new)</span> заменяет все вхождения <code>old</code> на <code>new</code>. Необязательный третий аргумент <span class="key-acc">count</span> ограничивает число первых замен.',
+        about: [
+          '<b>Удаление подстроки.</b> Чтобы удалить все вхождения символа или слова из строки, замените их на пустую строку: <code>s.replace(" ", "")</code>.',
+          'Как и в <code>count()</code>, поиск идёт слева направо без перекрытий. Если <code>old</code> — пустая строка, вставка происходит перед первым символом, между символами и после последнего (с учётом <code>count</code>).'
+        ],
+        create: 's = "10-20-30"\ns.replace("-", ":")      # "10:20:30"\ns.replace("-", ":", 1)   # "10:20-30"\ns.replace("-", "")       # "102030"',
+        cls: 'brick',
+        code: 's = "кот и кот"\na = s.replace("кот", "пёс")\nb = s.replace("кот", "пёс", 1)\nc = s.replace(" ", "")',
+        steps: [
+          [0, 'к о т ␣ и ␣ к о т', 'Исходная строка содержит слово "кот" дважды.'],
+          [1, 'п* ё* с* ␣ и ␣ п* ё* с*', 'Без третьего аргумента replace() заменил оба вхождения.'],
+          [2, 'п* ё* с* ␣ и ␣ к о т', 'С параметром count=1 заменилось только первое вхождение слева.'],
+          [3, 'к о т и к о т', 'Замена пробела на пустую строку "" склеила слова без пробелов.']
+        ],
+        trap: 'В задачах ЕГЭ на преобразование цепочек символов (задание 12) обязательно указывайте третий аргумент <code>s.replace("111", "2", 1)</code>, если по условию заменяется <b>только первое</b> слева вхождение!',
+        widget: 'replace'
+      },
+      {
+        t: 'Проверка краёв: startswith() и endswith()',
+        navLabel: 'Начало и конец',
+        lvl: 'проверки',
+        like: 'Проверка ярлыка на файле: начинается ли адрес с https:// и заканчивается ли имя файла на .py.',
+        lead: 'Методы <span class="key-acc">startswith(prefix)</span> и <span class="key-acc">endswith(suffix)</span> возвращают <code>True</code> или <code>False</code>.',
+        about: [
+          'Они безопаснее и читаемее срезов: не нужно вручную высчитывать длину префикса или суффикса.',
+          '<b>Несколько вариантов сразу.</b> В оба метода можно передать <span class="key-acc">кортеж</span> строк: <code>file.endswith((".png", ".jpg"))</code> вернёт <code>True</code>, если подходит хотя бы один вариант.'
+        ],
+        create: 'f = "report_2026.pdf"\nf.startswith("report")     # True\nf.endswith((".doc", ".pdf")) # True',
+        cls: 'brick',
+        code: 'fn = "task_24.py"\nprint(fn.startswith("task"))\nprint(fn.endswith(".py"))\nprint(fn.endswith((".txt", ".py")))',
+        steps: [
+          [0, 't a s k _ 2 4 . p y', 'Проверяем имя файла "task_24.py".'],
+          [1, 't* a* s* k* _ 2 4 . p y;ответ>True*', 'Начало строки совпадает с "task" — True.'],
+          [2, 't a s k _ 2 4 .* p* y*;ответ>True*', 'Конец строки совпадает с ".py" — True.'],
+          [3, 't a s k _ 2 4 .* p* y*;ответ>True*', 'Кортеж (".txt", ".py") проверяет оба расширения — одно подошло, значит True.']
+        ],
+        trap: 'Если передаёте несколько вариантов, это должен быть именно <span class="key-acc">кортеж</span> в круглых скобках <code>(".txt", ".py")</code>, а не список <code>[".txt", ".py"]</code> (список вызовет <code>TypeError</code>).',
+        widget: 'affix'
+      },
+      {
+        t: 'Проверка символов: isdigit, isalpha, isalnum',
+        navLabel: 'Проверка символов',
+        lvl: 'проверки',
+        like: 'Контроль на входе: пропускает строку только если каждый её символ подходит под правило.',
+        lead: 'Методы проверяют свойства символов Unicode. Правила зависят от метода: например, <code>isascii()</code> и <code>isprintable()</code> возвращают <code>True</code> даже для пустой строки.',
+        about: [
+          '<code>isdecimal()</code> принимает десятичные цифры Unicode, <code>isdigit()</code> — ещё и некоторые другие цифры, например <code>"²"</code>, а <code>isnumeric()</code> — также числовые знаки вроде <code>"½"</code>.',
+          '<code>isalpha()</code> работает с буквами разных письменностей; <code>isalnum()</code> допускает и числовые символы. <code>isspace()</code> принимает пробельные символы Unicode. Все перечисленные здесь проверки возвращают <code>False</code> для пустой строки.'
+        ],
+        create: '"2026".isdigit()    # True\n"-5".isdigit()      # False (есть минус)\n"3.14".isdigit()    # False (есть точка)\n"ЕГЭ24".isalnum()   # True',
+        cls: 'brick',
+        code: 'print("2026".isdigit())\nprint("-15".isdigit())\nprint("Код7".isalnum())\nprint("".isalpha())',
+        steps: [
+          [0, '2* 0* 2* 6*;ответ>True*', 'Каждый символ в "2026" — цифра от 0 до 9, строка не пустая -> True.'],
+          [1, '-! 1 5;ответ>False*', 'Символ "-" не является цифрой, поэтому "-15".isdigit() даёт False.'],
+          [2, 'К* о* д* 7*;ответ>True*', 'В "Код7" только буквы и цифры -> isalnum() возвращает True.'],
+          [3, 'пустая_строка!;ответ>False*', 'Пустая строка "" не содержит ни одного символа -> False.']
+        ],
+        trap: '<code>isdigit()</code> не проверяет, примет ли строку <code>int()</code>: <code>"²".isdigit()</code> истинно, а <code>int("²")</code> возбуждает <code>ValueError</code>. Если задача — преобразовать ввод в целое, вызовите <code>int(s)</code> и обработайте <code>ValueError</code>.',
+        widget: 'ischeck'
+      },
+      {
+        t: 'Разбиение и склейка: split() и join()',
+        navLabel: 'Разбиение и склейка',
+        lvl: 'списки',
+        like: 'Конструктор: split() разбирает целую фразу на отдельные детали (список), а join() собирает детали обратно на клей-разделитель.',
+        lead: 'Метод <span class="key-acc">s.split(sep)</span> разрезает строку в список <code>list</code>, а <span class="key-acc">sep.join(items)</span> склеивает список строк обратно в одну строку.',
+        about: [
+          '<b>Два режима split():</b><br>1. <code>s.split()</code> <span class="key-acc">без аргументов</span> режет по любым подряд идущим пробелам, табам и переносам, игнорируя пустые края.<br>2. <code>s.split(",")</code> с явным разделителем режет строго по каждому вхождению, сохраняя пустые элементы между соседними разделителями.',
+          'У <code>join()</code> разделитель пишется <span class="key-acc">слева от точки</span>: <code>"-".join(["2026", "12", "12"])</code>.'
+        ],
+        create: '"a  b\\nc".split()         # ["a", "b", "c"]\n"a,,b".split(",")         # ["a", "", "b"]\n"-".join(["10", "20"])   # "10-20"',
+        cls: 'shelf',
+        code: 'line = "10 20   30"\nparts = line.split()\nres = "-".join(parts)',
+        steps: [
+          [0, '10 20   30', 'Исходная строка с числами, разделёнными разным числом пробелов.'],
+          [1, '10/0* 20/1* 30/2*', 'split() без аргументов схлопнул лишние пробелы и вернул список из 3 строк.'],
+          [2, '10-20-30*', '"-".join(parts) соединил элементы списка через дефис в одну строку.']
+        ],
+        trap: 'Метод <code>join()</code> работает <span class="key-acc">только со строками</span>. Если в списке лежат числа <code>[10, 20]</code>, сначала переведите их в строки: <code>" ".join(map(str, nums))</code>.',
+        widget: 'splitjoin'
+      },
+      {
+        t: 'Форматирование и выравнивание',
+        navLabel: 'Форматирование',
+        lvl: 'вывод',
+        like: 'Шаблон вывода: у числа или слова своё поле, а ширину и заполнение задают правила шаблона.',
+        lead: '<code>format()</code> и <code>format_map()</code> заполняют поля в фигурных скобках. Методы выравнивания дополняют строку до заданной ширины.',
+        about: [
+          'В <code>"{:04d}"</code> число <code>4</code> задаёт минимальную ширину, <code>0</code> — заполнение нулями, <code>d</code> — десятичное целое.',
+          '<code>center()</code>, <code>ljust()</code>, <code>rjust()</code> и <code>zfill()</code> не обрезают строку, если она уже не короче указанной ширины.'
+        ],
+        create: '"{:04d}".format(42)       # "0042"\n"код".rjust(5, ".")      # "..код"\n"-7".zfill(4)            # "-007"',
+        cls: 'brick',
+        code: 'n = 42\ntext = "{:04d}".format(n)\nresult = text.center(8, ".")',
+        steps: [
+          [0, '42', 'Исходное значение — целое число 42.'],
+          [1, '0* 0* 4 2', 'Формат преобразовал число в строку шириной четыре символа.'],
+          [2, '.* .* 0 0 4 2 .* .*', 'Выравнивание добавило по две точки с каждой стороны.']
+        ],
+        trap: 'Ширина — не ограничение длины. <code>"12345".zfill(3)</code> вернёт <code>"12345"</code>.',
+        methods: 'formatting'
+      },
+      {
+        t: 'Кодирование текста',
+        navLabel: 'Кодирование',
+        lvl: 'байты',
+        like: 'Один текст можно записать разными последовательностями байтов. Правила этой записи задаёт кодировка.',
+        lead: '<code>str.encode()</code> преобразует текст в байты. Обратное действие — метод <code>decode()</code> у объекта <code>bytes</code>.',
+        about: [
+          'По умолчанию используется <code>UTF-8</code>. Один символ может занимать несколько байтов.',
+          'Если выбранная кодировка не умеет представить символ (например, ASCII не умеет кодировать «я»), при стандартном режиме ошибок возникнет <code>UnicodeEncodeError</code>.'
+        ],
+        create: 'data = "я".encode("utf-8")  # b\'\\xd1\\x8f\'\ndata.decode("utf-8")        # "я"',
+        cls: 'brick',
+        code: 's = "я"\ndata = s.encode("utf-8")\ntext = data.decode("utf-8")',
+        steps: [
+          [0, 'я', 'Строка из одной кодовой точки Unicode.'],
+          [1, 'D1* 8F*', 'UTF-8 записывает «я» двумя байтами: D1 и 8F в шестнадцатеричной записи.'],
+          [2, 'я*', 'Декодирование с той же кодировкой восстанавливает строку.']
+        ],
+        trap: '<code>str(data)</code> создаёт строковое представление байтов. Чтобы получить исходный текст, используйте <code>data.decode(...)</code>.',
+        methods: 'encoding'
+      },
+      {
+        t: 'Цепочки методов',
+        navLabel: 'Цепочки действий',
+        lvl: 'практика',
+        like: 'Конвейер на заводе: деталь проходит станцию очистки, затем покраски, затем замены и выходит готовой.',
+        lead: 'Если метод вернул строку, к результату можно сразу применить следующий строковый метод. Каждый вызов работает с результатом предыдущего.',
+        about: [
+          '<b>Типовой конвейер очистки ввода:</b> <code>s.strip().lower().replace("ё", "е")</code> — убрали пробелы по краям, привели к нижнему регистру, унифицировали букву «ё».',
+          '<b>Важно следить за типом!</b> Если в середине цепочки стоит метод, возвращающий не <code>str</code> (например, <code>split()</code> вернёт <code>list</code>, а <code>count()</code> — <code>int</code>), дальше строковые методы вызывать уже нельзя.'
+        ],
+        create: 'raw = "  Ёлка, Сосна, Ёж  "\nwords = raw.strip().lower().replace("ё", "е").split(", ")',
+        cls: 'shelf',
+        code: 's = "  Ёлка, Ёж  "\ns1 = s.strip()\ns2 = s1.lower()\ns3 = s2.replace("ё", "е")\nres = s3.split(", ")',
+        steps: [
+          [0, '  Ёлка, Ёж  ', 'Исходная грязная строка с пробелами и заглавными буквами.'],
+          [1, 'Ёлка, Ёж*', 'Шаг 1: .strip() убрал пробелы по краям (тип всё ещё str).'],
+          [2, 'ёлка, ёж*', 'Шаг 2: .lower() перевёл все буквы в строчные (тип str).'],
+          [3, 'елка, еж*', 'Шаг 3: .replace("ё", "е") заменил "ё" на "е" (тип str).'],
+          [4, 'елка/0* еж/1*', 'Шаг 4: .split(", ") разрезал строку в список list — на этом строковые методы заканчиваются.']
+        ],
+        trap: 'Не ставьте <code>.split()</code> в начало цепочки до <code>.lower()</code> или <code>.replace()</code>: у списка <code>list</code> нет методов <code>lower()</code> и <code>replace()</code> — будет <code>AttributeError</code>.',
+        widget: 'chain'
+      },
+      {
+        t: 'Шпаргалка для ОГЭ и ЕГЭ + проверка',
+        navLabel: 'Шпаргалка и проверка',
+        lvl: 'итог',
+        lead: 'Сводная таблица публичных методов str и короткая проверка на закрепление.',
+        cheat: true
+      }
+    ];
+
+    let cur = 0;
+    const seen = new Set([0]);
+    const stepIdx = S.map(() => 0);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function parseTokens(str) {
+      if (str.includes(';') && str.includes('>')) {
+        return str.split(';').map(part => {
+          if (!part.includes('>')) return parseTokens(part);
+          const [k, rawV] = part.split('>');
+          let cls = '';
+          let v = rawV;
+          if (v.endsWith('*')) { cls = 'ok'; v = v.slice(0, -1); }
+          else if (v.endsWith('!')) { cls = 'bad'; v = v.slice(0, -1); }
+          return `<span class="it ${cls}">${esc(v)}<small>${esc(k)}</small></span>`;
+        }).join('');
+      }
+      return str.split(' ').filter(Boolean).map(tok => {
+        let cls = '';
+        let t = tok;
+        if (t.endsWith('*')) { cls = 'ok'; t = t.slice(0, -1); }
+        else if (t.endsWith('!')) { cls = 'bad'; t = t.slice(0, -1); }
+        const [val, sub] = t.split('/');
+        return `<span class="it ${cls}">${esc(val)}${sub !== undefined ? `<small>${esc(sub)}</small>` : ''}</span>`;
+      }).join('');
+    }
+
+    function renderNav() {
+      const nav = $('#nav');
+      nav.innerHTML = `
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="navList" aria-label="Содержание">
+          <span class="label">Содержание</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-list" id="navList">
+          ${S.map((s, i) => `
+            <button type="button" data-i="${i}">
+              <b aria-hidden="true">${i + 1}</b>
+              <span>${esc(s.navLabel)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const toggle = $('#navToggle');
+      toggle.onclick = () => {
+        const navCollapsed = nav.classList.toggle('collapsed');
+        $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+        toggle.setAttribute('aria-expanded', String(!navCollapsed));
+      };
+      $$('#nav .nav-list > button').forEach(b => {
+        b.onclick = () => go(+b.dataset.i);
+      });
+    }
+
+    function renderWidget(type) {
+      if (type === 'immut') {
+        return `
+          <div class="lab" id="lab-immut">
+            <div class="lab-head"><span>Интерактив: неизменяемость строки</span><span class="lab-tag">попробуй кликнуть</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="none">Исходная s = "Python"</button>
+              <button type="button" class="btn sm sec" data-op="upper">s.upper()</button>
+              <button type="button" class="btn sm sec" data-op="replace">s.replace("P", "J")</button>
+              <button type="button" class="btn sm sec" data-op="assign">s = s.upper()</button>
+            </div>
+            <div class="lab-cells" id="immut-cells"></div>
+            <div class="lab-res" id="immut-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'count') {
+        return `
+          <div class="lab" id="lab-count">
+            <div class="lab-head"><span>Интерактив: подсветка count() и измерение len()</span><span class="lab-tag">живой поиск</span></div>
+            <div class="lab-row">
+              <label>Строка s: <input id="cnt-str" value="ababa_aba" maxlength="18" style="width:160px"></label>
+              <label>Подстрока sub: <input id="cnt-sub" value="aba" maxlength="8" style="width:95px"></label>
+              <label><input type="checkbox" id="cnt-slice" style="min-height:auto"> срез [0:5]</label>
+            </div>
+            <div class="lab-cells" id="cnt-cells"></div>
+            <div class="lab-res" id="cnt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'find') {
+        return `
+          <div class="lab" id="lab-find">
+            <div class="lab-head"><span>Интерактив: направление поиска find() vs rfind()</span><span class="lab-tag">сравни индексы</span></div>
+            <div class="lab-row">
+              <label>Строка: <input id="fnd-str" value="информатика" maxlength="16" style="width:150px"></label>
+              <label>Ищем: <input id="fnd-sub" value="а" maxlength="6" style="width:75px"></label>
+              <button type="button" class="btn sm sec on" data-dir="find">find() →</button>
+              <button type="button" class="btn sm sec" data-dir="rfind">← rfind()</button>
+            </div>
+            <div class="lab-cells" id="fnd-cells"></div>
+            <div class="lab-res" id="fnd-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'case') {
+        return `
+          <div class="lab" id="lab-case">
+            <div class="lab-head"><span>Интерактив: переключение регистра</span><span class="lab-tag">русский и базовая латиница</span></div>
+            <div class="lab-row">
+              <label>Текст: <input id="cs-str" value="информатика ЕГЭ-2026" maxlength="22" style="width:200px"></label>
+              <button type="button" class="btn sm sec on" data-m="lower">.lower()</button>
+              <button type="button" class="btn sm sec" data-m="upper">.upper()</button>
+              <button type="button" class="btn sm sec" data-m="capitalize">.capitalize()</button>
+              <button type="button" class="btn sm sec" data-m="title">.title()</button>
+              <button type="button" class="btn sm sec" data-m="swapcase">.swapcase()</button>
+            </div>
+            <div class="lab-cells" id="cs-cells"></div>
+            <div class="lab-res" id="cs-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'strip') {
+        return `
+          <div class="lab" id="lab-strip">
+            <div class="lab-head"><span>Интерактив: что отрезает strip()</span><span class="lab-tag">визуальный срез</span></div>
+            <div class="lab-row">
+              <label>Набор символов: <input id="stp-chars" value=" .*" maxlength="6" style="width:80px" title="По умолчанию пробелы"></label>
+              <button type="button" class="btn sm sec" data-m="none">Исходная</button>
+              <button type="button" class="btn sm sec" data-m="lstrip">.lstrip()</button>
+              <button type="button" class="btn sm sec" data-m="rstrip">.rstrip()</button>
+              <button type="button" class="btn sm sec on" data-m="strip">.strip()</button>
+            </div>
+            <div class="lab-cells" id="stp-cells"></div>
+            <div class="lab-res" id="stp-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'replace') {
+        return `
+          <div class="lab" id="lab-replace">
+            <div class="lab-head"><span>Интерактив: replace(old, new, count)</span><span class="lab-tag">ЕГЭ №12</span></div>
+            <div class="lab-row">
+              <label>s: <input id="rep-str" value="11100111" maxlength="14" style="width:130px"></label>
+              <label>old: <input id="rep-old" value="111" maxlength="5" style="width:65px"></label>
+              <label>new: <input id="rep-new" value="2" maxlength="5" style="width:65px"></label>
+              <button type="button" class="btn sm sec on" data-cnt="-1">Все вхождения</button>
+              <button type="button" class="btn sm sec" data-cnt="1">count = 1 (первое)</button>
+              <button type="button" class="btn sm sec" data-cnt="del">Удалить (new = "")</button>
+            </div>
+            <div class="lab-cells" id="rep-cells"></div>
+            <div class="lab-res" id="rep-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'affix') {
+        return `
+          <div class="lab" id="lab-affix">
+            <div class="lab-head"><span>Интерактив: проверка префикса и суффикса</span><span class="lab-tag">startswith / endswith</span></div>
+            <div class="lab-row">
+              <label>Строка: <input id="afx-str" value="https://tolk.ru/ege.py" maxlength="24" style="width:210px"></label>
+              <button type="button" class="btn sm sec on" data-q="start:https://">startswith("https://")</button>
+              <button type="button" class="btn sm sec" data-q="end:.py">endswith(".py")</button>
+              <button type="button" class="btn sm sec" data-q="end:.png,.py">endswith((".png", ".py"))</button>
+              <button type="button" class="btn sm sec" data-q="start:http://">startswith("http://")</button>
+            </div>
+            <div class="lab-cells" id="afx-cells"></div>
+            <div class="lab-res" id="afx-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'ischeck') {
+        return `
+          <div class="lab" id="lab-ischeck">
+            <div class="lab-head"><span>Интерактив: сканер символов</span><span class="lab-tag">проверь любую строку</span></div>
+            <div class="lab-row">
+              <label>Введите строку: <input id="isc-str" value="2026" maxlength="14" style="width:140px"></label>
+              <button type="button" class="btn sm sec" data-preset="2026">"2026"</button>
+              <button type="button" class="btn sm sec" data-preset="-42">"-42"</button>
+              <button type="button" class="btn sm sec" data-preset="ЕГЭ24">"ЕГЭ24"</button>
+              <button type="button" class="btn sm sec" data-preset="   ">"   "</button>
+              <button type="button" class="btn sm sec" data-preset="">""</button>
+            </div>
+            <div class="lab-cells" id="isc-cells"></div>
+            <div class="lab-res" id="isc-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'splitjoin') {
+        return `
+          <div class="lab" id="lab-splitjoin">
+            <div class="lab-head"><span>Интерактив: строка ↔ список</span><span class="lab-tag">split & join</span></div>
+            <div class="lab-row">
+              <label>Строка: <input id="sj-str" value="Москва,  Казань,  Сочи" maxlength="28" style="width:210px"></label>
+              <label>split:
+                <select id="sj-sep">
+                  <option value="auto">без аргумента ()</option>
+                  <option value=", " selected>разделитель ", "</option>
+                  <option value=",">разделитель ","</option>
+                </select>
+              </label>
+              <label>join через: <input id="sj-join" value=" | " maxlength="5" style="width:70px"></label>
+            </div>
+            <div class="lab-cells shelf-mode" id="sj-cells"></div>
+            <div class="lab-res" id="sj-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'chain') {
+        return `
+          <div class="lab" id="lab-chain">
+            <div class="lab-head"><span>Интерактив: конвейер методов (нажми на этап)</span><span class="lab-tag">слева направо</span></div>
+            <div class="chain-flow" id="chn-flow"></div>
+            <div class="lab-cells" id="chn-cells"></div>
+            <div class="lab-res" id="chn-res"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function bindWidget(type) {
+      if (type === 'immut') {
+        const box = $('#lab-immut');
+        if (!box) return;
+        const orig = 'Python';
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          let sVal = orig, retVal = orig, info = 'Исходная строка s хранит "Python".';
+          if (op === 'upper') {
+            retVal = orig.toUpperCase();
+            info = 's.upper() вернул "PYTHON", но сама переменная s не изменилась!';
+          } else if (op === 'replace') {
+            retVal = orig.replace('P', 'J');
+            info = 's.replace("P", "J") создал новую строку "Jython", а s осталась "Python".';
+          } else if (op === 'assign') {
+            sVal = orig.toUpperCase();
+            retVal = sVal;
+            info = 'После присваивания s = s.upper() переменная s теперь указывает на "PYTHON".';
+          }
+          $('#immut-cells').innerHTML = [...sVal].map((ch, i) => `<span class="it ${op === 'assign' ? 'ok' : ''}">${esc(ch)}<small>s[${i}]</small></span>`).join('');
+          $('#immut-res').innerHTML = `<span class="badge">s = "${esc(sVal)}"</span> <span class="badge ${op !== 'none' ? 'or' : ''}">возврат: "${esc(retVal)}"</span> <span>${info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('none');
+      }
+
+      if (type === 'count') {
+        const inpS = $('#cnt-str'), inpSub = $('#cnt-sub'), chk = $('#cnt-slice');
+        if (!inpS) return;
+        const draw = () => {
+          const s = inpS.value;
+          const sub = inpSub.value;
+          const useSlice = chk.checked;
+          const chars = [...s];
+          const end = useSlice ? Math.min(5, chars.length) : chars.length;
+          const marks = new Array(chars.length).fill(false);
+          let cnt = sub ? 0 : end + 1;
+          if (sub) {
+            const range = chars.slice(0, end).join('');
+            const length = [...sub].length;
+            let found = range.indexOf(sub);
+            while (found !== -1) {
+              const index = [...range.slice(0, found)].length;
+              marks.fill(true, index, index + length);
+              cnt++;
+              found = range.indexOf(sub, found + sub.length);
+            }
+          }
+          $('#cnt-cells').innerHTML = chars.map((ch, i) => {
+            const outOfRange = useSlice && i >= end;
+            const cls = outOfRange ? 'dim' : (marks[i] ? 'ok' : '');
+            return `<span class="it ${cls}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('') || '<span style="color:var(--sub)">пустая строка</span>';
+          const call = useSlice ? `s.count(${quote(sub)}, 0, 5)` : `s.count(${quote(sub)})`;
+          $('#cnt-res').innerHTML = `<span class="badge">len(s) = ${chars.length}</span> <span class="badge ok">${call} = ${cnt}</span>`;
+        };
+        inpS.oninput = draw;
+        inpSub.oninput = draw;
+        chk.onchange = draw;
+        draw();
+      }
+
+      if (type === 'find') {
+        const box = $('#lab-find');
+        if (!box) return;
+        let dir = 'find';
+        const draw = () => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.dir === dir));
+          const s = $('#fnd-str').value;
+          const sub = $('#fnd-sub').value;
+          const offset = dir === 'find' ? s.indexOf(sub) : s.lastIndexOf(sub);
+          const idx = offset === -1 ? -1 : [...s.slice(0, offset)].length;
+          const length = [...sub].length;
+          $('#fnd-cells').innerHTML = [...s].map((ch, i) => {
+            const hit = length > 0 && idx !== -1 && i >= idx && i < idx + length;
+            const scanned = idx !== -1 && ((dir === 'find' && i < idx) || (dir === 'rfind' && i >= idx + length));
+            const cls = hit ? 'ok' : (idx === -1 ? 'bad' : (scanned ? 'dim' : ''));
+            return `<span class="it ${cls}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('');
+          $('#fnd-res').innerHTML = `<span class="badge ${idx === -1 ? 'or' : 'ok'}">s.${dir}(${quote(sub)}) → ${idx}</span> <span>${idx === -1 ? 'Подстрока не найдена (вернули -1)' : `Найдено на индексе ${idx}`}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { dir = b.dataset.dir; draw(); });
+        $('#fnd-str').oninput = draw;
+        $('#fnd-sub').oninput = draw;
+        draw();
+      }
+
+      if (type === 'case') {
+        const box = $('#lab-case');
+        if (!box) return;
+        let mode = 'lower';
+        const letters = /[A-Za-zА-Яа-яЁё]/u;
+        const swap = str => [...str].map(c => c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()).join('');
+        const draw = () => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+          const s = $('#cs-str').value;
+          const chars = [...s];
+          if (chars.some(ch => /\p{Cased}/u.test(ch) && !letters.test(ch))) {
+            $('#cs-cells').replaceChildren();
+            $('#cs-res').textContent = 'В этой песочнице используются русские буквы и базовая латиница A–Z. Примеры для других букв приведены в таблице.';
+            return;
+          }
+          let res = s;
+          if (mode === 'lower') res = s.toLowerCase();
+          if (mode === 'upper') res = s.toUpperCase();
+          if (mode === 'capitalize') res = (chars[0]?.toUpperCase() ?? '') + chars.slice(1).join('').toLowerCase();
+          if (mode === 'title') res = chars.map((ch, i) => i > 0 && letters.test(chars[i - 1]) ? ch.toLowerCase() : ch.toUpperCase()).join('');
+          if (mode === 'swapcase') res = swap(s);
+          $('#cs-cells').innerHTML = [...res].map((ch, i) => {
+            const changed = chars[i] !== ch;
+            return `<span class="it ${changed ? 'hot' : ''}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('');
+          $('#cs-res').innerHTML = `<span class="badge ok">s.${mode}() → ${quote(res)}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+        $('#cs-str').oninput = draw;
+        draw();
+      }
+
+      if (type === 'strip') {
+        const box = $('#lab-strip');
+        if (!box) return;
+        const sample = '..**Привет  **..';
+        let mode = 'strip';
+        const draw = () => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+          const chars = $('#stp-chars').value;
+          const set = new Set([...chars]);
+          let l = 0, r = sample.length - 1;
+          if (mode === 'lstrip' || mode === 'strip') {
+            while (l <= r && set.has(sample[l])) l++;
+          }
+          if (mode === 'rstrip' || mode === 'strip') {
+            while (r >= l && set.has(sample[r])) r--;
+          }
+          const out = mode === 'none' ? sample : sample.slice(l, r + 1);
+          $('#stp-cells').innerHTML = [...sample].map((ch, i) => {
+            const isCut = mode !== 'none' && (i < l || i > r);
+            return `<span class="it ${isCut ? 'cut' : 'ok'}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('');
+          const arg = quote(chars);
+          $('#stp-res').innerHTML = `<span class="badge ok">${mode === 'none' ? 'Исходная строка' : `s.${mode}(${arg})`} → "${esc(out)}"</span> <span>Длина: ${out.length} (было ${sample.length})</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { mode = b.dataset.m; draw(); });
+        $('#stp-chars').oninput = draw;
+        draw();
+      }
+
+      if (type === 'replace') {
+        const box = $('#lab-replace');
+        if (!box) return;
+        let cntMode = '-1';
+        const draw = () => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.cnt === cntMode));
+          const s = $('#rep-str').value;
+          const oldS = $('#rep-old').value;
+          const newS = cntMode === 'del' ? '' : $('#rep-new').value;
+          const firstOnly = cntMode === '1';
+          const call = `s.replace(${quote(oldS)}, ${quote(newS)}${firstOnly ? ', 1' : ''})`;
+          let res;
+          if (firstOnly) {
+            res = s.replace(oldS, () => newS);
+          } else if (oldS) {
+            res = s.split(oldS).join(newS);
+          } else {
+            res = newS + [...s].map(ch => ch + newS).join('');
+          }
+          $('#rep-cells').innerHTML = [...res].map((ch, i) => `<span class="it ok">${esc(visChar(ch))}<small>${i}</small></span>`).join('') || '<span style="color:var(--sub)">пустая строка ""</span>';
+          $('#rep-res').innerHTML = `<span class="badge ok">${call} → ${quote(res)}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { cntMode = b.dataset.cnt; draw(); });
+        $('#rep-str').oninput = draw;
+        $('#rep-old').oninput = draw;
+        $('#rep-new').oninput = draw;
+        draw();
+      }
+
+      if (type === 'affix') {
+        const box = $('#lab-affix');
+        if (!box) return;
+        let q = 'start:https://';
+        const draw = () => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.q === q));
+          const s = $('#afx-str').value;
+          const chars = [...s];
+          const separator = q.indexOf(':');
+          const kind = q.slice(0, separator);
+          const rawArg = q.slice(separator + 1);
+          const opts = rawArg.split(',');
+          let ok = false, matchLen = 0;
+          for (const opt of opts) {
+            if (kind === 'start' && s.startsWith(opt)) { ok = true; matchLen = opt.length; break; }
+            if (kind === 'end' && s.endsWith(opt)) { ok = true; matchLen = opt.length; break; }
+          }
+          $('#afx-cells').innerHTML = chars.map((ch, i) => {
+            const hl = ok && ((kind === 'start' && i < matchLen) || (kind === 'end' && i >= chars.length - matchLen));
+            return `<span class="it ${hl ? 'ok' : ''}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('');
+          const argLabel = opts.length > 1 ? `(${opts.map(x => `"${x}"`).join(', ')})` : `"${opts[0]}"`;
+          const fnName = kind === 'start' ? 'startswith' : 'endswith';
+          $('#afx-res').innerHTML = `<span class="badge ${ok ? 'ok' : 'or'}">s.${fnName}(${esc(argLabel)}) → ${ok ? 'True' : 'False'}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { q = b.dataset.q; draw(); });
+        $('#afx-str').oninput = draw;
+        draw();
+      }
+
+      if (type === 'ischeck') {
+        const box = $('#lab-ischeck');
+        if (!box) return;
+        const draw = () => {
+          const s = $('#isc-str').value;
+          const chars = [...s];
+          const isDig = chars.length > 0 && chars.every(ch => /\p{Nd}/u.test(ch) || extraDigit.test(ch));
+          const isAlp = chars.length > 0 && chars.every(ch => /\p{L}/u.test(ch));
+          const isAln = chars.length > 0 && chars.every(ch => /[\p{L}\p{N}]/u.test(ch));
+          const isSpc = chars.length > 0 && chars.every(ch => pythonSpace.test(ch));
+          $('#isc-cells').innerHTML = [...s].map((ch, i) => {
+            const ok = /[\p{L}\p{N}]/u.test(ch);
+            return `<span class="it ${ok ? 'ok' : 'bad'}">${esc(visChar(ch))}<small>${i}</small></span>`;
+          }).join('') || '<span class="it bad">пустая строка ""</span>';
+          $('#isc-res').innerHTML = `
+            <span class="badge ${isDig ? 'ok' : ''}">isdigit: ${isDig ? 'True' : 'False'}</span>
+            <span class="badge ${isAlp ? 'ok' : ''}">isalpha: ${isAlp ? 'True' : 'False'}</span>
+            <span class="badge ${isAln ? 'ok' : ''}">isalnum: ${isAln ? 'True' : 'False'}</span>
+            <span class="badge ${isSpc ? 'ok' : ''}">isspace: ${isSpc ? 'True' : 'False'}</span>
+          `;
+        };
+        $$('button', box).forEach(b => b.onclick = () => { $('#isc-str').value = b.dataset.preset; draw(); });
+        $('#isc-str').oninput = draw;
+        draw();
+      }
+
+      if (type === 'splitjoin') {
+        const inpS = $('#sj-str'), sel = $('#sj-sep'), inpJ = $('#sj-join');
+        if (!inpS) return;
+        const draw = () => {
+          const s = inpS.value;
+          const mode = sel.value;
+          const jSep = inpJ.value;
+          const arr = mode === 'auto' ? s.split(pythonSpace).filter(Boolean) : s.split(mode);
+          $('#sj-cells').innerHTML = arr.map((item, i) => `<span class="it ok">"${esc(item)}"<small>list[${i}]</small></span>`).join('') || '<span style="color:var(--sub)">пустой список []</span>';
+          const joined = arr.join(jSep);
+          $('#sj-res').innerHTML = `<span class="badge">len(parts) = ${arr.length}</span> <span class="badge ok">"${esc(jSep)}".join(parts) → "${esc(joined)}"</span>`;
+        };
+        inpS.oninput = draw;
+        sel.onchange = draw;
+        inpJ.oninput = draw;
+        draw();
+      }
+
+      if (type === 'chain') {
+        const flow = $('#chn-flow');
+        if (!flow) return;
+        const stages = [
+          { label: 'Старт', code: 's', type: 'str', val: '  Ёлка, Ёж  ', desc: 'Исходная строка с пробелами и буквой «ё».' },
+          { label: 'Шаг 1', code: '.strip()', type: 'str', val: 'Ёлка, Ёж', desc: 'Убрали лишние пробелы по краям.' },
+          { label: 'Шаг 2', code: '.lower()', type: 'str', val: 'ёлка, ёж', desc: 'Перевели все буквы в нижний регистр.' },
+          { label: 'Шаг 3', code: '.replace("ё","е")', type: 'str', val: 'елка, еж', desc: 'Заменили «ё» на «е» во всей строке.' },
+          { label: 'Шаг 4', code: '.split(", ")', type: 'list', val: ['елка', 'еж'], desc: 'Разрезали строку в список из 2 слов. Дальше вызывать строковые методы нельзя!' }
+        ];
+        let active = 0;
+        const draw = () => {
+          flow.innerHTML = stages.map((st, i) => `
+            ${i > 0 ? '<span class="chain-arr">→</span>' : ''}
+            <button type="button" class="chain-node ${i === active ? 'on' : ''}" data-idx="${i}" aria-pressed="${i === active}">
+              <small>${st.label} · ${st.type}</small>
+              ${esc(st.code)}
+            </button>
+          `).join('');
+          $$('.chain-node', flow).forEach(n => n.onclick = () => {
+            active = Number(n.dataset.idx);
+            draw();
+            $$('.chain-node', flow)[active].focus();
+          });
+          const st = stages[active];
+          const cells = $('#chn-cells');
+          if (st.type === 'list') {
+            cells.className = 'lab-cells shelf-mode';
+            cells.innerHTML = st.val.map((w, i) => `<span class="it ok">"${esc(w)}"<small>list[${i}]</small></span>`).join('');
+          } else {
+            cells.className = 'lab-cells';
+            cells.innerHTML = [...st.val].map((ch, i) => `<span class="it ${active > 0 ? 'hot' : ''}">${esc(visChar(ch))}<small>${i}</small></span>`).join('');
+          }
+          $('#chn-res').innerHTML = `<span class="badge ${st.type === 'list' ? 'or' : 'ok'}">тип: ${st.type}</span> <span>${st.desc}</span>`;
+        };
+        draw();
+      }
+    }
+
+    const QUIZ = [
+      {
+        q: 'Чему равно значение выражения <code>"ababa".count("aba")</code>?',
+        opts: ['1', '2', '3', '-1'],
+        ans: 0,
+        why: 'count() считает только неперекрывающиеся вхождения слева направо: "aba" на позициях [0:3], а на оставшемся хвосте "ba" подстроки уже нет.'
+      },
+      {
+        q: 'Что выведет <code>"информатика".find("я")</code>?',
+        opts: ['False', 'None', '-1', 'Ошибка ValueError'],
+        ans: 2,
+        why: 'Метод find() при отсутствии подстроки возвращает -1 (ошибку ValueError выбрасывает index()).'
+      },
+      {
+        q: 'Что останется в <code>s</code> после выполнения кода?<br><code>s = "python"</code><br><code>s.upper()</code>',
+        opts: ['"PYTHON"', '"python"', '"Python"', 'None'],
+        ans: 1,
+        why: 'Строки неизменяемы: s.upper() создаёт новую строку, но без присваивания s = s.upper() исходная переменная не меняется.'
+      },
+      {
+        q: 'Что вернёт выражение <code>"10,20,30".split(",")</code>?',
+        opts: ['[10, 20, 30]', '["10", "20", "30"]', '("10", "20", "30")', '"10 20 30"'],
+        ans: 1,
+        why: 'split() всегда возвращает список строк (list of str), даже если внутри записаны цифры.'
+      }
+    ];
+    let qIdx = 0, qPicked = null;
+
+    function renderMethods(rows) {
+      return `
+        <h2 id="methods-title">Методы и примеры</h2>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="methods-title">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Метод / функция</th>
+                <th scope="col">Что делает</th>
+                <th scope="col">Пример → результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([method, description, example, result]) => `<tr>
+                <td><code>${esc(method)}()</code></td>
+                <td>${esc(description)}</td>
+                <td><code>${esc(example)}</code> → <code>${esc(result)}</code></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderCheat() {
+      const q = QUIZ[qIdx];
+      return `
+        ${renderMethods(Object.values(METHODS).flat())}
+        <div class="quiz-box">
+          <div class="lab-head"><span>Быстрая проверка (${qIdx + 1} из ${QUIZ.length})</span><span class="lab-tag">формат ОГЭ / ЕГЭ</span></div>
+          <div class="quiz-q" tabindex="-1">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, i) => {
+              let cls = 'btn sec';
+              if (qPicked !== null) {
+                if (i === q.ans) cls = 'btn p';
+                else if (i === qPicked) cls = 'btn';
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${opt}</button>`;
+            }).join('')}
+          </div>
+          <div id="quiz-feedback" role="status" tabindex="-1">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно!</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Начать проверку заново ↺' : 'Следующий вопрос →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCard() {
+      const s = S[cur];
+      $('#bar').style.width = `${Math.round(((cur + 1) / S.length) * 100)}%`;
+      const rows = METHODS[s.methods || s.widget];
+
+      if (s.cheat) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}<span class="grade">${s.lvl}</span></h1>
+            <p class="lead">${s.lead}</p>
+            ${renderCheat()}
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
+          </div>
+        `;
+        $$('.quiz-opts button').forEach(b => b.onclick = () => {
+          qPicked = Number(b.dataset.opt);
+          renderCard();
+          $('#quiz-feedback').focus();
+        });
+        $('#qNext').onclick = () => {
+          qIdx = (qIdx + 1) % QUIZ.length;
+          qPicked = null;
+          renderCard();
+          $('.quiz-q').focus();
+        };
+        $('#restartBtn').onclick = () => go(0);
+      } else {
+        const lines = s.code.split('\n');
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}<span class="grade">${s.lvl}</span></h1>
+            <p class="lead">${s.lead}</p>
+            <div class="like"><b>Аналогия.</b> ${s.like}</div>
+            ${s.about.map(p => `<p>${p}</p>`).join('')}
+            <h2>Синтаксис и примеры</h2>
+            <pre tabindex="0" aria-label="Синтаксис и примеры"><code>${s.create.split('\n').map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+            <h2>Пошаговый разбор</h2>
+            <div class="step-layout">
+              <div>
+                <div class="stage ${s.cls}">
+                  <div class="line" id="stepCells"></div>
+                </div>
+                <p class="say" id="stepSay" role="status"></p>
+              </div>
+              <div>
+                <div class="ctrl">
+                  <button type="button" class="btn sec" id="stepPrev">‹ Шаг назад</button>
+                  <button type="button" class="btn p" id="stepNext">Шаг вперёд ›</button>
+                </div>
+                <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${lines.map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+              </div>
+            </div>
+            ${renderWidget(s.widget)}
+            ${rows ? renderMethods(rows) : ''}
+            <div class="tip"><b>Частая ошибка.</b> ${s.trap}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn" ${cur === 0 ? 'disabled' : ''}>← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const prev = $('#stepPrev');
+        const next = $('#stepNext');
+        function showStep() {
+          const index = stepIdx[cur];
+          const [line, cells, explanation] = s.steps[index];
+          $('#stepCells').innerHTML = parseTokens(cells);
+          $('#stepSay').textContent = `Шаг ${index + 1} из ${s.steps.length}: ${explanation}`;
+          $$('#codeLines span').forEach((element, i) => element.classList.toggle('cur', i === line));
+          prev.disabled = index === 0;
+          next.disabled = index === s.steps.length - 1;
+        }
+        prev.onclick = () => {
+          stepIdx[cur]--;
+          showStep();
+          if (prev.disabled) next.focus();
+        };
+        next.onclick = () => {
+          stepIdx[cur]++;
+          showStep();
+          if (next.disabled) prev.focus();
+        };
+        showStep();
+        $('#nextBtn').onclick = () => go(cur + 1);
+        bindWidget(s.widget);
+      }
+
+      const prevBtn = $('#prevBtn');
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      const full = $('#fullBtn');
+      full.hidden = !document.fullscreenEnabled;
+      syncFullscreenButton();
+      full.onclick = () => {
+        const tm = $('#tm');
+        if (!document.fullscreenElement) tm.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+    }
+
+    function syncFullscreenButton() {
+      const full = $('#fullBtn');
+      const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      full.textContent = document.fullscreenElement ? '×' : '⛶';
+      full.setAttribute('aria-label', label);
+      full.title = label;
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function go(i, initial = false) {
+      if (i < 0 || i >= S.length) return;
+      cur = i;
+      seen.add(i);
+      $$('#navList button').forEach((button, index) => {
+        button.classList.toggle('on', index === cur);
+        button.classList.toggle('seen', index !== cur && seen.has(index));
+        if (index === cur) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      renderCard();
+      if (!initial) {
+        const heading = $('#card h1');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    renderNav();
+    go(0, true);
+  </script>
+</body>
+
+</html>
