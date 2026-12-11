@@ -797,6 +797,21 @@
       "homeOrder": 36
     },
     {
+      "id": "lever",
+      "title": "Рычаг и блоки",
+      "coverNote": "Эксперименты",
+      "description": "Уравновесьте рычаг, измерьте момент силы и постройте график. Сравните выигрыш в силе и КПД блоков; есть тренировка, шпаргалка и калькуляторы.",
+      "subjectId": "physics",
+      "sectionId": "physics",
+      "formatId": "practicum",
+      "keywords": ["рычаг", "плечо силы", "момент силы", "равновесие", "динамометр", "блок", "полиспаст", "КПД", "физика"],
+      "url": "shelves/physics/practicum/lever.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 5,
+      "homeOrder": 37
+    },
+    {
       "id": "history-zauchka",
       "title": "Заучка.\nДаты",
       "coverFormatNote": "ЕГЭ",
