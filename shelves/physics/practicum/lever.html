@@ -33,12 +33,12 @@
 <script src="/assets/js/site-chrome.js" defer></script>
 <style>
 :root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
---or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#12675D;--state:#805700;--prog:#6A4FD1;--ok:#A14214;--bad:#A6263D;
+--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
 --body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
 --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
+body.material-page{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
 .tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
 .tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
@@ -52,7 +52,7 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 #nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
 #nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
 #nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
-#nav .nav-list>button.on b{background:var(--oi);border-color:var(--oi);color:#fff}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
 .main{min-width:0}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
@@ -67,13 +67,13 @@ p{margin:0 0 12px}
 .fs{flex:0 0 auto}
 .btn{font:700 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
-.btn.p{background:var(--oi);color:#fff}.btn.p:hover{background:var(--or2);color:var(--ink)}.btn:disabled{opacity:.35;pointer-events:none}
-.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.tw:focus-visible{outline:3px solid var(--oi);outline-offset:3px}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.tw:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
 .tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:#FBE0D3}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
-.pill.t{background:var(--tape)}.pill.h{background:var(--oi)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
 code,.fm{font:700 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
 .pw canvas{max-width:540px}
@@ -83,13 +83,13 @@ canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
 .tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);overflow-wrap:anywhere}
 .tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
-.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--oi)}
+.tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
 .row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:700 var(--fs-hint) var(--mono)}
 .row input{accent-color:var(--or);width:100%;min-height:44px}.row output{text-align:right}
 .msg{margin:6px 0;font-weight:700;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .chip{font:700 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
-.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--oi);color:#fff}
+.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or);color:#fff}
 .tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
 table{border-collapse:collapse;width:100%;font:700 var(--fs-code) var(--mono)}
 th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
@@ -148,7 +148,7 @@ function num(value){
  const text=String(value).trim().replace(',','.');
  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) ? Number(text) : NaN;
 }
-const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',VIO='#6A4FD1',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Zen Maru Gothic",system-ui,sans-serif';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let draw=null,frame=0,lastFrame=0,uid=0;
 function requestDraw(){
@@ -187,7 +187,7 @@ function chart(cv,o){const c=cv.getContext('2d'),W=640,H=420,m={l:64,r:16,t:20,b
  c.fillStyle=INK;c.font='700 14px '+FONT;c.fillText(o.xl,W-100,H-8);c.fillText(o.yl,m.l+8,m.t+10);
  c.save();c.beginPath();c.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);c.clip();c.lineWidth=2.5;c.strokeStyle=INK;
  if(o.line){c.beginPath();c.moveTo(X(0),Y(o.line.b));c.lineTo(X(o.xm),Y(o.line.k*o.xm+o.line.b));c.stroke()}
- c.fillStyle=OR;c.strokeStyle=VIO;
+ c.fillStyle=OR;c.strokeStyle=TEAL;
  for(const q of o.pts){
   c.beginPath();
   if(q.oblique){c.rect(X(q.x)-5,Y(q.y)-5,10,10);c.stroke()}
@@ -201,11 +201,11 @@ const txt=(c,t,x,y,col,al)=>{c.font='700 14px '+FONT;c.fillStyle=col||INK;c.text
 /* рычаг-линейка: ось в точке (cx,cy), угол ang>0 — левая сторона вниз, 1 см = 8 px */
 const PXC=8;
 function beam(c,cx,cy,ang,half){const p=d=>[cx+d*PXC*Math.cos(ang),cy-d*PXC*Math.sin(ang)],nx=Math.sin(ang),ny=Math.cos(ang);
- c.lineJoin='round';c.fillStyle='#EEE9DA';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx-26,cy+70);c.lineTo(cx+26,cy+70);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(cx-64,cy+70);c.lineTo(cx+64,cy+70);c.stroke();
- const a=p(-half),b=p(half);c.fillStyle='#E6C65A';c.beginPath();c.moveTo(a[0]-nx*8,a[1]-ny*8);c.lineTo(b[0]-nx*8,b[1]-ny*8);c.lineTo(b[0]+nx*8,b[1]+ny*8);c.lineTo(a[0]+nx*8,a[1]+ny*8);c.closePath();c.fill();c.stroke();
+ c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx-26,cy+70);c.lineTo(cx+26,cy+70);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(cx-64,cy+70);c.lineTo(cx+64,cy+70);c.stroke();
+ const a=p(-half),b=p(half);c.beginPath();c.moveTo(a[0]-nx*8,a[1]-ny*8);c.lineTo(b[0]-nx*8,b[1]-ny*8);c.lineTo(b[0]+nx*8,b[1]+ny*8);c.lineTo(a[0]+nx*8,a[1]+ny*8);c.closePath();c.fill();c.stroke();
  c.lineWidth=1.5;c.fillStyle=INK;c.font='12px '+FONT;for(let d=-30;d<=30;d+=5){const q=p(d);c.beginPath();c.moveTo(q[0]+nx*8,q[1]+ny*8);c.lineTo(q[0]+nx*(d%10?13:18),q[1]+ny*(d%10?13:18));c.stroke();if(d&&d%10==0){c.textAlign='center';c.fillText(Math.abs(d),q[0]-nx*24,q[1]-ny*24+4)}}c.textAlign='left';
  c.fillStyle=INK;c.beginPath();c.arc(cx,cy,6,0,7);c.fill();return p}
-function hang(c,pt,m,col,lab){const s=36+m/25,x=pt[0],y=pt[1];c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+44);c.stroke();c.fillStyle=col;c.fillRect(x-s/2,y+44,s,s);c.strokeStyle=INK;c.lineWidth=2.5;c.strokeRect(x-s/2,y+44,s,s);c.font='700 12px '+FONT;txt(c,lab||m+' г',x,y+44+s/2+4,INK)}
+function hang(c,pt,m,lab){const s=36+m/25,x=pt[0],y=pt[1];c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+44);c.stroke();c.fillStyle='#fff';c.fillRect(x-s/2,y+44,s,s);c.lineWidth=2.5;c.strokeRect(x-s/2,y+44,s,s);txt(c,lab||m+' г',x,y+44+s/2+4,INK)}
 /* 1. части рычага */
 const PCH=[['ful','Опора','Ось, вокруг которой может поворачиваться рычаг. Реакция опоры не создаёт момента относительно этой оси.'],['a1','Плечо l₁','Кратчайшее расстояние от опоры до линии действия силы F₁.'],['a2','Плечо l₂','Кратчайшее расстояние от опоры до линии действия силы F₂.'],['f1','Сила F₁','Покоящийся груз тянет рычаг вниз с силой, равной его весу. Эта сила стремится повернуть рычаг против часовой стрелки.'],['f2','Сила F₂','Сила приложена к рычагу справа и стремится повернуть его по часовой стрелке.']];
 function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите на название, чтобы увидеть часть на рисунке.';
@@ -213,11 +213,11 @@ function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите
  const cv=$('canvas',host),tp=$('.tip',host);
  host.onclick=e=>{const k=e.target.dataset.k;if(!k)return;hl=hl==k?null:k;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==hl)));tp.textContent=hl?PCH.find(p=>p[0]==hl)[2]:D0};
  loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineJoin='round';const y=210,fx=230;
-  c.fillStyle='#EEE9DA';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(fx,y);c.lineTo(fx-30,y+80);c.lineTo(fx+30,y+80);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(fx-70,y+80);c.lineTo(fx+70,y+80);c.stroke();
-  c.fillStyle='#E6C65A';c.fillRect(60,y-8,520,16);c.strokeRect(60,y-8,520,16);
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(fx,y);c.lineTo(fx-30,y+80);c.lineTo(fx+30,y+80);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(fx-70,y+80);c.lineTo(fx+70,y+80);c.stroke();
+  c.fillRect(60,y-8,520,16);c.strokeRect(60,y-8,520,16);
   if(hl=='ful'){c.strokeStyle=OR;c.lineWidth=4;c.beginPath();c.arc(fx,y,22,0,7);c.stroke();txt(c,'опора',fx,y-34,OR)}
   c.fillStyle=INK;c.beginPath();c.arc(fx,y,6,0,7);c.fill();
-  c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(100,y+8);c.lineTo(100,y+60);c.stroke();c.fillStyle='#C77B4A';c.fillRect(70,y+60,60,60);c.lineWidth=3;c.strokeRect(70,y+60,60,60);
+  c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(100,y+8);c.lineTo(100,y+60);c.stroke();c.fillStyle='#fff';c.fillRect(70,y+60,60,60);c.lineWidth=3;c.strokeRect(70,y+60,60,60);
   arrow(c,100,y+8,0,46,hl=='f1'?OR:MUT,null,hl=='f1'?6:4);txt(c,'F₁',118,y+38,hl=='f1'?OR:MUT,'left');arrow(c,520,y-8,0,72,hl=='f2'?OR:MUT,null,hl=='f2'?6:4);txt(c,'F₂',538,y+45,hl=='f2'?OR:MUT,'left');
   const dim=(x1,x2,yy,lab,on)=>{c.strokeStyle=on?OR:MUT;c.lineWidth=on?4:2;c.beginPath();c.moveTo(x1,yy);c.lineTo(x2,yy);c.moveTo(x1,yy-8);c.lineTo(x1,yy+8);c.moveTo(x2,yy-8);c.lineTo(x2,yy+8);c.stroke();txt(c,lab,(x1+x2)/2,yy-12,on?OR:MUT)};
   dim(100,fx,y-45,'l₁',hl=='a1');dim(fx,520,y-45,'l₂',hl=='a2');
@@ -227,7 +227,7 @@ function Arm(host){host=wrapIn(host,'pw');const id='a'+(++uid),s={ph:60},FF=2,L=
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Сила, приложенная к рычагу под углом, и её плечо"></canvas>${tiles('Расстояние до точки приложения','Плечо силы l = L · sin φ','Момент F · l')}${rowsHtml(id,[{k:'ph'}].map(x=>({k:'ph',l:'Угол φ между силой и рычагом'})))}<div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'ph',l:'',min:10,max:90,step:5,v:60,u:'°'}],s);
  loop(()=>{const r=s.ph*PI/180,c=cv.getContext('2d');c.clearRect(0,0,640,420);const O=[150,190],A=[510,190],dx=Math.cos(r),dy=Math.sin(r);
-  c.fillStyle='#EEE9DA';c.strokeStyle=INK;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(O[0]-24,O[1]+66);c.lineTo(O[0]+24,O[1]+66);c.closePath();c.fill();c.stroke();c.fillStyle='#E6C65A';c.fillRect(70,182,520,16);c.strokeRect(70,182,520,16);c.fillStyle=INK;c.beginPath();c.arc(O[0],O[1],6,0,7);c.fill();
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(O[0]-24,O[1]+66);c.lineTo(O[0]+24,O[1]+66);c.closePath();c.fill();c.stroke();c.fillRect(70,182,520,16);c.strokeRect(70,182,520,16);c.fillStyle=INK;c.beginPath();c.arc(O[0],O[1],6,0,7);c.fill();
   const t=((O[0]-A[0])*dx+(O[1]-A[1])*dy),P=[A[0]+dx*t,A[1]+dy*t];
   c.setLineDash([6,5]);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(P[0]-dx*24,P[1]-dy*24);c.lineTo(A[0]+dx*120,A[1]+dy*120);c.stroke();
   c.setLineDash([]);c.strokeStyle=OR;c.lineWidth=3;c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(P[0],P[1]);c.stroke();
@@ -246,7 +246,7 @@ function Bal(host){host=wrapIn(host,'pw');const id='b'+(++uid),s={m1:300,d1:20,m
   tl[0].textContent=f(M1,1)+' Н·см';tl[1].textContent=f(M2,1)+' Н·см';tl[2].textContent=eq?'нет':M1>M2?'левая':'правая';
   const F1=s.m1/1000*G,F2=s.m2/1000*G,r=Math.max(F1,F2)/Math.min(F1,F2);
   const m=eq?`F₁l₁ = ${f(F1,2)} · ${s.d1} = ${f(M1,1)} Н·см, F₂l₂ = ${f(F2,2)} · ${s.d2} = ${f(M2,1)} Н·см: моменты равны, рычаг в равновесии. Отношение сил обратно отношению плеч: F₁/F₂ = l₂/l₁ = ${f(s.d2/s.d1,2)}. ${r>1.001?'Меньшая сила на длинном плече уравновешивает большую: выигрыш в силе в '+f(r,2)+' раза.':''}`:`Момент слева ${f(M1,1)} Н·см, справа ${f(M2,1)} Н·см: ${M1>M2?'перевешивает левая':'перевешивает правая'} сторона. Подберите массу или плечо так, чтобы моменты стали равны.`;if(msg.textContent!==m)msg.textContent=m;
-  const c=cv.getContext('2d');c.clearRect(0,0,640,420);const p=beam(c,320,150,ang,36);hang(c,p(-s.d1),s.m1,OR,0);hang(c,p(s.d2),s.m2,TEAL,0);
+  const c=cv.getContext('2d');c.clearRect(0,0,640,420);const p=beam(c,320,150,ang,36);hang(c,p(-s.d1),s.m1);hang(c,p(s.d2),s.m2);
   return ang!==target;
  })}
 /* 4. опыт: динамометр на рычаге */
@@ -268,7 +268,7 @@ function Exp(host){host=wrapIn(host,'pw');const id='e'+(++uid),s={d2:20,ph:90};
   table();
   msg.textContent=`Записано: d₂ = ${d} см, φ = ${angle}°, F = ${f(F,2)} Н, F · l₂ ≈ ${f(F*armLength(d,angle),1)} Н·см. `+(angle<90?'При наклонной тяге плечо l₂ короче расстояния d₂.':'При перпендикулярной тяге плечо l₂ равно d₂.');
  };
- loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);const p=beam(c,320,150,0,36);hang(c,p(-D1),306,OR,'3,0 Н');
+ loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);const p=beam(c,320,150,0,36);hang(c,p(-D1),306,'3,0 Н');
   const a=p(s.d2),r=s.ph*PI/180,l=armLength(s.d2,s.ph),F=referenceMoment/l;
   const len=Math.min(28+F*12,(615-a[0])/Math.max(.01,Math.cos(r)));
   arrow(c,a[0],a[1],Math.cos(r)*len,Math.sin(r)*len,TEAL,'F');
@@ -328,16 +328,16 @@ function drawBlk(c,{n,h,F,P}){
   x:first+(i+.5)*spacing,
   fixed:(i%2===0)!==anchorAtTop
  }));
- c.lineJoin='round';c.fillStyle='#B8BEC6';c.strokeStyle=INK;c.lineWidth=3;
+ c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;
  c.fillRect(first-22,26,tail-first+44,12);c.strokeRect(first-22,26,tail-first+44,12);
  if(n>1){
-  c.fillStyle='#EEE9DA';c.fillRect(first-10,bottom-4,(n-1)*spacing+20,30);
+  c.fillRect(first-10,bottom-4,(n-1)*spacing+20,30);
   c.strokeRect(first-10,bottom-4,(n-1)*spacing+20,30);
  }
  for(const {x,fixed} of turns){
   const y=fixed?top:bottom;
   if(fixed){c.beginPath();c.moveTo(x,38);c.lineTo(x,y);c.stroke()}
-  c.fillStyle='#EEE9DA';c.beginPath();c.arc(x,y,spacing/2-2,0,2*PI);c.fill();c.stroke();
+  c.beginPath();c.arc(x,y,spacing/2-2,0,2*PI);c.fill();c.stroke();
  }
  // При чётном n верёвка закреплена сверху, при нечётном — на подвижной части.
  c.lineWidth=2;c.strokeStyle=INK;c.beginPath();
@@ -350,7 +350,7 @@ function drawBlk(c,{n,h,F,P}){
  c.lineTo(tail,end);c.stroke();
  const loadTop=bottom+(n>1?47:24);
  c.beginPath();c.moveTo(center,bottom+(n>1?26:0));c.lineTo(center,loadTop);c.stroke();
- c.fillStyle='#C77B4A';c.fillRect(center-32,loadTop,64,54);c.strokeRect(center-32,loadTop,64,54);
+ c.fillRect(center-32,loadTop,64,54);c.strokeRect(center-32,loadTop,64,54);
  txt(c,'груз',center,loadTop+31,INK);txt(c,`P = ${f(P,1)} Н`,center,loadTop+76,INK);
  arrow(c,tail,end,0,Math.max(18,Math.min(65,F*8)),OR,'F');
 }
@@ -380,10 +380,10 @@ function Lev2(host){host=wrapIn(host,'pw');const id='l'+(++uid),s={P:3,a:.5,W:1}
   tl[0].textContent=f(Ap,2)+' Дж';tl[1].textContent=f(Az,2)+' Дж';tl[2].textContent=f(eta*100,0)+' %';
   const m=`При медленном подъёме вертикальная сила F уравновешивает моменты груза и однородного рычага: F · L = P · a + W · L / 2, откуда F = ${f(F,2)} Н. Если груз поднимется на 5 см, точка приложения силы поднимется на ${f(h1*L/s.a*100,1)} см. Полезная работа Aп = ${f(Ap,2)} Дж, затраченная Aз = ${f(Az,2)} Дж, КПД = ${f(eta*100,0)} %. Трение в оси не учитываем.`;if(msg.textContent!==m)msg.textContent=m;
   const c=cv.getContext('2d');c.clearRect(0,0,640,420);const ox=70,oy=230,k=500,ang=.12,ca=Math.cos(ang),sa=Math.sin(ang),px=d=>[ox+d*k*ca,oy-d*k*sa];
-  c.lineJoin='round';c.fillStyle='#EEE9DA';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox-24,oy+80);c.lineTo(ox+24,oy+80);c.closePath();c.fill();c.stroke();
-  const a=px(0),b=px(1),nx=sa*8,ny=ca*8;c.fillStyle='#E6C65A';c.beginPath();c.moveTo(a[0]-nx,a[1]-ny);c.lineTo(b[0]-nx,b[1]-ny);c.lineTo(b[0]+nx,b[1]+ny);c.lineTo(a[0]+nx,a[1]+ny);c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(ox,oy,6,0,7);c.fill();
-  const pl=px(s.a);c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(pl[0],pl[1]+8);c.lineTo(pl[0],pl[1]+60);c.stroke();c.fillStyle='#C77B4A';c.fillRect(pl[0]-22,pl[1]+60,44,44);c.lineWidth=3;c.strokeRect(pl[0]-22,pl[1]+60,44,44);arrow(c,pl[0],pl[1]+104,0,Math.min(70,s.P*14),MUT,'P');
-  const pm=px(.5);arrow(c,pm[0],pm[1]+8,0,Math.max(0,Math.min(60,s.W*20)),VIO,s.W?'W':'');arrow(c,b[0],b[1]+90,0,-80,OR,'F')})}
+  c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox-24,oy+80);c.lineTo(ox+24,oy+80);c.closePath();c.fill();c.stroke();
+  const a=px(0),b=px(1),nx=sa*8,ny=ca*8;c.beginPath();c.moveTo(a[0]-nx,a[1]-ny);c.lineTo(b[0]-nx,b[1]-ny);c.lineTo(b[0]+nx,b[1]+ny);c.lineTo(a[0]+nx,a[1]+ny);c.closePath();c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(ox,oy,6,0,7);c.fill();
+  const pl=px(s.a);c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(pl[0],pl[1]+8);c.lineTo(pl[0],pl[1]+60);c.stroke();c.fillStyle='#fff';c.fillRect(pl[0]-22,pl[1]+60,44,44);c.lineWidth=3;c.strokeRect(pl[0]-22,pl[1]+60,44,44);arrow(c,pl[0],pl[1]+104,0,Math.min(70,s.P*14),MUT,'P');
+  const pm=px(.5);arrow(c,pm[0],pm[1]+8,0,Math.max(0,Math.min(60,s.W*20)),TEAL,s.W?'W':'');arrow(c,b[0],b[1]+90,0,-80,OR,'F')})}
 /* 8. КПД блока */
 function Eff(host){host=wrapIn(host,'pw');const id='f'+(++uid),s={n:4,P:20,Gb:2,fr:10};let h=0,dir=0;
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Полиспаст с грузом"></canvas>${tiles('Полезная работа A п','Затраченная работа A з','КПД η',0)}${rowsHtml(id,['n','P','Gb','fr'].map(k=>({k,l:{n:'Число нитей n',P:'Вес груза P',Gb:'Вес подвижного блока',fr:'Трение (добавка к силе)'}[k]})))}<div class="btns"><button class="btn p" id="up" type="button">Поднять груз на 20 см</button><button class="btn" id="dn" type="button">Опустить</button></div><div class="msg" role="status"></div>`;
