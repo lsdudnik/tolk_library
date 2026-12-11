@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F5F5F5">
+  <title>Страница не найдена · ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/404.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css">
+  <link rel="stylesheet" href="/assets/css/page-header.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/page-header.js" data-site-chrome-page defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    .notfound-page {
+      background: #F5F5F5;
+      background-image:
+        linear-gradient(rgba(216, 214, 201, .55) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216, 214, 201, .55) 1px, transparent 1px);
+      background-size: 40px 40px;
+      color: #303236;
+      font: 500 18px/1.6 'Zen Maru Gothic', sans-serif;
+    }
+
+    .notfound-main {
+      flex: 1 0 auto;
+      display: grid;
+      place-items: center;
+      padding: clamp(28px, 5vw, 72px) clamp(20px, 4vw, 48px);
+    }
+
+    .notfound-grid {
+      width: min(1040px, 100%);
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 44px;
+      align-items: end;
+    }
+
+    .notfound-card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 44px 48px;
+      border-left: 7px solid #E85416;
+      animation: notfound-rise .55s cubic-bezier(.22, .61, .36, 1) both;
+    }
+
+    .notfound-code {
+      margin: 0;
+      color: #E85416;
+      font: 700 22px 'Anonymous Pro', monospace;
+    }
+
+    .notfound-card h1 {
+      margin: 12px 0 18px;
+      font: 600 clamp(28px, 4.6vw, 48px)/1.2 'Unbounded', sans-serif;
+    }
+
+    .notfound-card p {
+      margin: 0 0 14px;
+      color: #52555A;
+    }
+
+    .notfound-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 36px;
+    }
+
+    .notfound-link {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid #D8D6C9;
+      color: #303236;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .notfound-link:hover {
+      transform: translateY(-1px);
+      border-color: #F68352;
+    }
+
+    .notfound-link--main {
+      background: #E85416;
+      border-color: #E85416;
+      color: #fff;
+    }
+
+    .notfound-link--main:hover {
+      background: #F68352;
+      border-color: #F68352;
+      color: #303236;
+    }
+
+    .notfound-page a:focus-visible {
+      outline: 3px solid #F68352;
+      outline-offset: 3px;
+    }
+
+    .notfound-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font: 600 15px/1.4 'Unbounded', sans-serif;
+    }
+
+    .notfound-brand img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+    }
+
+    .notfound-shelf {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 340px;
+      padding: 0 14px;
+      border-bottom: 10px solid #6F7378;
+      border-radius: 5px;
+      animation: notfound-rise .55s .08s cubic-bezier(.22, .61, .36, 1) both;
+    }
+
+    .notfound-shelf i {
+      flex: 1;
+      border-radius: 14px 14px 4px 4px;
+      background: #303236;
+      height: 86%;
+      transform-origin: bottom;
+      animation: notfound-bar .6s cubic-bezier(.22, .61, .36, 1) both;
+    }
+
+    .notfound-shelf i:nth-child(2) {
+      background: #E85416;
+      height: 76%;
+      animation-delay: .08s;
+    }
+
+    .notfound-shelf i:nth-child(3) {
+      background: transparent;
+      border: 3px dashed #6F7378;
+      border-bottom: 0;
+      height: 92%;
+      animation-delay: .16s;
+    }
+
+    .notfound-shelf i:nth-child(4) {
+      background: #D8D6C9;
+      height: 100%;
+      animation-delay: .24s;
+    }
+
+    @keyframes notfound-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes notfound-bar {
+      from { opacity: .4; transform: scaleY(.2); }
+      to { opacity: 1; transform: scaleY(1); }
+    }
+
+    @media (max-width: 760px) {
+      .notfound-grid { grid-template-columns: 1fr; gap: 28px; }
+      .notfound-card { padding: 28px 24px; }
+      .notfound-shelf { height: 140px; order: -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .notfound-card,
+      .notfound-shelf,
+      .notfound-shelf i { animation: none; }
+      .notfound-link { transition: none; }
+    }
+  </style>
+</head>
+<body class="notfound-page">
+  <main class="notfound-main">
+    <div class="notfound-grid">
+      <div class="notfound-card">
+        <p class="notfound-code">ОШИБКА 404</p>
+        <h1>Такой страницы на полках нет</h1>
+        <p>Извините, пожалуйста: возможно, материал переехал или в адресе есть опечатка.</p>
+        <p>Загляните на главную — там собраны все полки.</p>
+        <nav class="notfound-links" aria-label="Куда перейти">
+          <a class="notfound-link notfound-link--main" href="/">На главную</a>
+          <a class="notfound-link" href="/about.html">О методичке</a>
+        </nav>
+        <div class="notfound-brand">
+          <img src="/assets/images/icon_tolk.png" alt="" width="56" height="56">
+          <span>ТОЛКОВАЯ<br>МЕТОДИЧКА</span>
+        </div>
+      </div>
+      <div class="notfound-shelf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </main>
+</body>
+</html>
