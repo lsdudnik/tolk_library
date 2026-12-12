@@ -64,7 +64,10 @@
       return { material, subject, format, title, metadata, description: searchWords(material.description) };
     });
     const total = document.querySelector("[data-library-search-count]");
-    if (total) total.textContent = ` (${materials.length} ${getMaterialForm(materials.length)})`;
+    if (total) {
+      const count = `${materials.length} ${getMaterialForm(materials.length)}`;
+      total.textContent = fullPage ? `Сейчас в библиотеке ${count}.` : ` (${count})`;
+    }
 
     const fillFilter = (select, options) => {
       for (const [id, name] of options.sort(([, a], [, b]) => a.localeCompare(b, "ru"))) {
