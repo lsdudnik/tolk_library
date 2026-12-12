@@ -47,11 +47,12 @@
       --bd: rgba(48, 50, 54, .18);
       --or: #E85416;
       --or2: #F68352;
-      --oi: #A14214;
+      --interface-focus: #4B607F;
+      --result-accent: #4B607F;
       --tape: #52555A;
       --body: 'Zen Maru Gothic', sans-serif;
       --mono: 'Anonymous Pro', monospace;
-      --head: 'Unbounded', sans-serif;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
       --fs-title: 28px;
       --fs-body: 16px;
       --fs-hint: 14px;
@@ -246,9 +247,9 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
       padding: 0;
       display: grid;
       place-items: center;
@@ -259,6 +260,10 @@
       font: 700 18px/1 var(--mono);
       cursor: pointer;
       transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
     }
 
     .icon-full:hover {
@@ -290,17 +295,6 @@
       margin: 18px 0 8px;
       font: 700 var(--fs-body)/1.55 var(--head);
       color: var(--ink)
-    }
-
-    .grade {
-      display: inline-block;
-      margin-left: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #DFDDD3;
-      color: var(--ink2);
-      font: 700 var(--fs-meta) var(--mono);
-      vertical-align: middle
     }
 
     .lead {
@@ -537,7 +531,7 @@
     }
 
     .it.ok {
-      background: var(--oi);
+      background: var(--result-accent);
       color: #fff;
       transform: translateY(-2px)
     }
@@ -602,7 +596,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       background: #E2DFD5;
-      color: var(--oi)
+      color: var(--ink)
     }
 
     .lab-row {
@@ -669,11 +663,11 @@
     }
 
     .lab-res .badge.ok {
-      background: var(--oi)
+      background: var(--result-accent)
     }
 
     .lab-res .badge.or {
-      background: var(--oi)
+      background: var(--result-accent)
     }
 
     .chain-flow {
@@ -982,7 +976,6 @@
       {
         t: 'Как работают методы строк',
         navLabel: 'Основы',
-        lvl: 'база',
         like: 'Фотокопия документа с правками: оригинал остаётся нетронутым в папке, а в руки вы получаете новый лист.',
         lead: 'Строка в Python <span class="key-acc">неизменяема</span>: метод не меняет её на месте. Результат зависит от метода: это может быть строка, число, логическое значение, список, кортеж или байты.',
         about: [
@@ -1004,7 +997,6 @@
       {
         t: 'len() и count() — длина и подсчёт',
         navLabel: 'Длина и подсчёт',
-        lvl: 'подсчёт',
         like: 'Линейка и маркер: линейка измеряет общую длину ленты, а маркер обводит все нужные фрагменты без наложений.',
         lead: 'Функция <span class="key-acc">len(s)</span> считает кодовые точки Unicode, включая пробелы, а метод <span class="key-acc">s.count(sub)</span> считает неперекрывающиеся вхождения подстроки.',
         about: [
@@ -1026,7 +1018,6 @@
       {
         t: 'find(), rfind(), index() — поиск позиции',
         navLabel: 'Поиск позиции',
-        lvl: 'поиск',
         like: 'Сканер штрихкодов: find() идёт от начала ленты к концу, а rfind() — от конца к началу.',
         lead: 'Метод <span class="key-acc">find(sub)</span> возвращает индекс первого вхождения подстроки или <span class="key-acc">-1</span>, если её нет. <span class="key-acc">rfind(sub)</span> ищет с правого края.',
         about: [
@@ -1048,7 +1039,6 @@
       {
         t: 'Управление регистром',
         navLabel: 'Регистр',
-        lvl: 'регистр',
         like: 'Клавиша Caps Lock: переводит буквы в нужный регистр, не трогая цифры и знаки препинания.',
         lead: '<code>lower()</code> переводит буквы в нижний регистр, <code>upper()</code> — в верхний. Для сравнения без учёта регистра сравнивайте результаты <code>casefold()</code> обеих строк.',
         about: [
@@ -1070,7 +1060,6 @@
       {
         t: 'Очистка краёв: strip, lstrip, rstrip',
         navLabel: 'Очистка краёв',
-        lvl: 'очистка',
         like: 'Ножницы для бахромы: срезают лишние символы только слева и справа, но никогда не лезут в середину.',
         lead: 'Метод <span class="key-acc">strip()</span> удаляет пробелы, табуляции и переносы строк (<code>\\n</code>) по краям строки. <span class="key-acc">lstrip()</span> чистит только слева, <span class="key-acc">rstrip()</span> — только справа.',
         about: [
@@ -1092,7 +1081,6 @@
       {
         t: 'Замена и удаление: replace()',
         navLabel: 'Замена и удаление',
-        lvl: 'замена',
         like: 'Автозамена в текстовом редакторе: находит все указанные фрагменты и подставляет вместо них новые.',
         lead: 'Метод <span class="key-acc">s.replace(old, new)</span> заменяет все вхождения <code>old</code> на <code>new</code>. Необязательный третий аргумент <span class="key-acc">count</span> ограничивает число первых замен.',
         about: [
@@ -1114,7 +1102,6 @@
       {
         t: 'Проверка краёв: startswith() и endswith()',
         navLabel: 'Начало и конец',
-        lvl: 'проверки',
         like: 'Проверка ярлыка на файле: начинается ли адрес с https:// и заканчивается ли имя файла на .py.',
         lead: 'Методы <span class="key-acc">startswith(prefix)</span> и <span class="key-acc">endswith(suffix)</span> возвращают <code>True</code> или <code>False</code>.',
         about: [
@@ -1136,7 +1123,6 @@
       {
         t: 'Проверка символов: isdigit, isalpha, isalnum',
         navLabel: 'Проверка символов',
-        lvl: 'проверки',
         like: 'Контроль на входе: пропускает строку только если каждый её символ подходит под правило.',
         lead: 'Методы проверяют свойства символов Unicode. Правила зависят от метода: например, <code>isascii()</code> и <code>isprintable()</code> возвращают <code>True</code> даже для пустой строки.',
         about: [
@@ -1158,7 +1144,6 @@
       {
         t: 'Разбиение и склейка: split() и join()',
         navLabel: 'Разбиение и склейка',
-        lvl: 'списки',
         like: 'Конструктор: split() разбирает целую фразу на отдельные детали (список), а join() собирает детали обратно на клей-разделитель.',
         lead: 'Метод <span class="key-acc">s.split(sep)</span> разрезает строку в список <code>list</code>, а <span class="key-acc">sep.join(items)</span> склеивает список строк обратно в одну строку.',
         about: [
@@ -1179,7 +1164,6 @@
       {
         t: 'Форматирование и выравнивание',
         navLabel: 'Форматирование',
-        lvl: 'вывод',
         like: 'Шаблон вывода: у числа или слова своё поле, а ширину и заполнение задают правила шаблона.',
         lead: '<code>format()</code> и <code>format_map()</code> заполняют поля в фигурных скобках. Методы выравнивания дополняют строку до заданной ширины.',
         about: [
@@ -1200,7 +1184,6 @@
       {
         t: 'Кодирование текста',
         navLabel: 'Кодирование',
-        lvl: 'байты',
         like: 'Один текст можно записать разными последовательностями байтов. Правила этой записи задаёт кодировка.',
         lead: '<code>str.encode()</code> преобразует текст в байты. Обратное действие — метод <code>decode()</code> у объекта <code>bytes</code>.',
         about: [
@@ -1221,7 +1204,6 @@
       {
         t: 'Цепочки методов',
         navLabel: 'Цепочки действий',
-        lvl: 'практика',
         like: 'Конвейер на заводе: деталь проходит станцию очистки, затем покраски, затем замены и выходит готовой.',
         lead: 'Если метод вернул строку, к результату можно сразу применить следующий строковый метод. Каждый вызов работает с результатом предыдущего.',
         about: [
@@ -1244,7 +1226,6 @@
       {
         t: 'Шпаргалка для ОГЭ и ЕГЭ + проверка',
         navLabel: 'Шпаргалка и проверка',
-        lvl: 'итог',
         lead: 'Сводная таблица публичных методов str и короткая проверка на закрепление.',
         cheat: true
       }
@@ -1845,7 +1826,7 @@
         $('#card').innerHTML = `
           <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
           <div class="body">
-            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}<span class="grade">${s.lvl}</span></h1>
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
             <p class="lead">${s.lead}</p>
             ${renderCheat()}
           </div>
@@ -1871,7 +1852,7 @@
         $('#card').innerHTML = `
           <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
           <div class="body">
-            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}<span class="grade">${s.lvl}</span></h1>
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
             <p class="lead">${s.lead}</p>
             <div class="like"><b>Аналогия.</b> ${s.like}</div>
             ${s.about.map(p => `<p>${p}</p>`).join('')}
@@ -1960,6 +1941,7 @@
         else button.removeAttribute('aria-current');
       });
       renderCard();
+      history.replaceState(null, '', `#s${cur + 1}`);
       if (!initial) {
         const heading = $('#card h1');
         heading.focus({ preventScroll: true });
@@ -1968,7 +1950,9 @@
     }
 
     renderNav();
-    go(0, true);
+    const initialScene = /^#s(\d+)$/.exec(location.hash);
+    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
+    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
   </script>
 </body>
 

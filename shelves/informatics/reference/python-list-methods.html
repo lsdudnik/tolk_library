@@ -1,0 +1,2150 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description"
+    content="Справочник по методам и функциям списков (list) в Python: пошаговые примеры, песочницы и сводная шпаргалка.">
+  <title>Методы и функции списков в Python — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-list-methods.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Методы и функции списков в Python — ТОЛКовая методичка">
+  <meta property="og:description"
+    content="Справочник по методам и функциям списков Python: добавление, удаление, поиск, сортировка, агрегация, перебор, копии и шпаргалка.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-list-methods.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-list-methods.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Методы и функции списков в Python — ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Методы и функции списков в Python — ТОЛКовая методичка">
+  <meta name="twitter:description"
+    content="Справочник по методам и функциям списков Python: добавление, удаление, поиск, сортировка, агрегация, перебор, копии и шпаргалка.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-list-methods.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --interface-focus: #4B607F;
+      --result-accent: #4B607F;
+      --tape: #52555A;
+      --body: 'Zen Maru Gothic', system-ui, -apple-system, sans-serif;
+      --mono: 'Anonymous Pro', ui-monospace, monospace;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: var(--fs-body)/1.55 var(--body)
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 var(--fs-body)/1.55 var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font: 700 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font: 700 var(--fs-meta) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1;
+      container-type: inline-size
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 700 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .card h1 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    .card h1 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight: 700;
+      margin-right: .4em
+    }
+
+    .card h2 {
+      margin: 18px 0 8px;
+      font: 700 var(--fs-body)/1.55 var(--head);
+      color: var(--ink)
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+
+      p,
+      ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 700
+    }
+
+    .btn {
+      font: 700 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn.sm {
+      min-height: 44px;
+      padding: 5px 11px;
+      font-size: var(--fs-hint);
+      margin: 2px 6px 2px 0
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    .chain-node:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font: 700 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font: 700 var(--fs-code) var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 46px;
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      transform: translateY(-2px)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--result-accent);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .it.dim {
+      opacity: .36;
+      transform: scale(.94)
+    }
+
+    .it.cut {
+      background: transparent;
+      color: var(--sub);
+      border: 1.5px dashed var(--sub);
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    .lab {
+      margin-top: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font: 700 var(--fs-hint)/1.4 var(--head);
+      color: var(--ink)
+    }
+
+    .lab-tag {
+      font: 700 var(--fs-meta) var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E2DFD5;
+      color: var(--ink)
+    }
+
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .lab-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      font: 700 var(--fs-hint) var(--body);
+      color: var(--mut)
+    }
+
+    .lab-cells {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      min-height: 62px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px
+    }
+
+    .lab-cells .it {
+      min-width: 38px;
+      padding: 6px 8px
+    }
+
+    .lab-cells.shelf-mode {
+      border: 3px solid var(--mut);
+      gap: 8px;
+      padding: 12px
+    }
+
+    .lab-res {
+      margin-top: 10px;
+      min-height: 44px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center
+    }
+
+    .lab-res .badge {
+      background: var(--mut);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 5px
+    }
+
+    .lab-res .badge,
+    .it,
+    .tw td {
+      max-width: 100%;
+      overflow-wrap: anywhere
+    }
+
+    .lab-res .badge.ok {
+      background: var(--result-accent)
+    }
+
+    .lab-res .badge.or {
+      background: var(--result-accent)
+    }
+
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .chain-node {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 6px;
+      padding: 8px 10px;
+      min-height: 44px;
+      font: 700 var(--fs-code)/1.4 var(--mono);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .chain-node.on {
+      border-color: var(--or);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(232, 84, 22, .15)
+    }
+
+    .chain-node small {
+      display: block;
+      font: 700 var(--fs-meta) var(--body);
+      color: var(--sub)
+    }
+
+    .chain-arr {
+      font: 700 18px var(--mono);
+      color: var(--or)
+    }
+
+    .quiz-box {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px
+    }
+
+    .quiz-q {
+      font: 700 var(--fs-body)/1.5 var(--body);
+      margin-bottom: 10px
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.45 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
+      font-weight: 700;
+      min-height: 64px;
+      color: var(--ink)
+    }
+
+    input,
+    select {
+      min-height: 44px;
+      font: var(--fs-body)/1.55 var(--body);
+      padding: 5px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font: 700 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      #nav .nav-list>button {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 4px 8px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const METHODS = {
+      create: [
+        ['[1, 2, 3]', 'Литерал списка: элементы перечисляются в квадратных скобках', 'a = [10, "кот", True]', 'список из 3 элементов'],
+        ['list(iter)', 'Создаёт список из строки, range() или другого итерируемого объекта', 'list(range(4))', '[0, 1, 2, 3]'],
+        ['[x] * n', 'Повторяет элемент x ровно n раз (для чисел и строк)', '[0] * 4', '[0, 0, 0, 0]'],
+        ['s.split()', 'Разбивает строку на список слов или фрагментов', '"а б в".split()', '["а", "б", "в"]']
+      ],
+      index: [
+        ['a[i]', 'Обращение к элементу по индексу (отсчёт с 0; −1 — последний)', '["А", "Б", "В"][-1]', '"В"'],
+        ['a[i] = x', 'Замена элемента на позиции i на новое значение x', 'a[1] = 99', 'меняет элемент с индексом 1']
+      ],
+      mut: [
+        ['copy()', 'Поверхностная копия списка (эквивалентно a[:])', 'b = a.copy()', 'новый список с теми же элементами']
+      ],
+      add: [
+        ['append(x)', 'Добавляет один элемент x в конец; возвращает None', 'a.append(4)', 'a = [1, 2, 3, 4]'],
+        ['extend(iter)', 'Добавляет все элементы из iter в конец; возвращает None', 'a.extend([4, 5])', 'a = [1, 2, 3, 4, 5]'],
+        ['insert(i, x)', 'Вставляет x перед индексом i; возвращает None', 'a.insert(1, 99)', 'a = [1, 99, 2, 3]']
+      ],
+      del: [
+        ['pop([i])', 'Удаляет и возвращает элемент по индексу i (по умолчанию последний)', 'a.pop(0)', '10 (а список стал короче)'],
+        ['remove(x)', 'Удаляет первое вхождение значения x; иначе ValueError', 'a.remove(10)', 'удалена первая десятка'],
+        ['clear()', 'Удаляет все элементы из списка на месте; возвращает None', 'a.clear()', '[]']
+      ],
+      search: [
+        ['len(a)', 'Встроенная функция: количество элементов в списке', 'len([10, 20, 30])', '3'],
+        ['count(x)', 'Число вхождений элемента x в список', '[1, 2, 1].count(1)', '2'],
+        ['index(x, [s, e])', 'Индекс первого x (в границах s..e); иначе ValueError', '[4, 7, 4].index(4, 1)', '2']
+      ],
+      forloop: [
+        ['for x in a:', 'Проходит по значениям элементов слева направо', 'for x in [10, 20]:', 'x = 10, затем 20'],
+        ['range(len(a))', 'Генерирует индексы 0, 1, ..., len(a) − 1', 'for i in range(len(a)):', 'доступ к a[i] и a[i + 1]']
+      ],
+      comp: [
+        ['[expr for x in a]', 'Собирает новый список, преобразуя каждый элемент', '[x * 2 for x in [1, 2]]', '[2, 4]'],
+        ['[expr for x in a if cond]', 'Добавляет в новый список только элементы, прошедшие условие', '[x for x in [-1, 3] if x > 0]', '[3]']
+      ],
+      sort: [
+        ['sort(key=None, reverse=False)', 'Сортирует список на месте; возвращает None', 'a.sort(reverse=True)', 'a изменён на месте'],
+        ['sorted(a, key=None, reverse=False)', 'Встроенная функция: возвращает новый отсортированный список', 'sorted([3, 1, 2])', '[1, 2, 3]'],
+        ['reverse()', 'Разворачивает порядок элементов на месте; возвращает None', 'a.reverse()', 'a развёрнут'],
+        ['reversed(a)', 'Встроенная функция: возвращает обратный итератор', 'list(reversed([1, 2]))', '[2, 1]']
+      ],
+      agg: [
+        ['sum(a, start=0)', 'Сумма чисел в списке (можно задать начальное значение)', 'sum([10, 20, 30])', '60'],
+        ['min(a, key=...)', 'Минимальный элемент списка (пустой список → ValueError)', 'min([5, -9, 2], key=abs)', '2'],
+        ['max(a, key=...)', 'Максимальный элемент списка', 'max(["я", "дом", "кот"], key=len)', '"дом"'],
+        ['any(a)', 'True, если хотя бы один элемент истинен (не пустой / не 0)', 'any([0, 0, 5])', 'True'],
+        ['all(a)', 'True, если все элементы истинны (для [] тоже True)', 'all([1, 2, 0])', 'False']
+      ],
+      iter: [
+        ['enumerate(a, start=0)', 'Итератор пар (индекс, элемент)', 'list(enumerate(["а", "б"], 1))', '[(1, "а"), (2, "б")]'],
+        ['zip(a, b, ...)', 'Итератор кортежей, объединяющий списки до самого короткого', 'list(zip([1, 2], ["а", "б"]))', '[(1, "а"), (2, "б")]'],
+        ['map(func, a)', 'Применяет функцию func к каждому элементу', 'list(map(int, ["1", "2"]))', '[1, 2]'],
+        ['filter(func, a)', 'Оставляет элементы, для которых func(x) истинно', 'list(filter(None, [0, 5, ""]))', '[5]']
+      ],
+      slice: [
+        ['a[start:stop:step]', 'Срез: создаёт новый список без изменения исходного', '[10, 20, 30, 40][1:3]', '[20, 30]'],
+        ['a[::-1]', 'Срез с шагом −1: перевёрнутая копия списка', '[1, 2, 3][::-1]', '[3, 2, 1]']
+      ],
+      nested: [
+        ['m[r][c]', 'Доступ к элементу таблицы: сначала строка r, затем столбец c', '[[1, 2], [3, 4]][1][0]', '3'],
+        ['[[0] * n for _ in range(k)]', 'Безопасное создание таблицы из k независимых строк длины n', '[[0] * 2 for _ in range(2)]', '[[0, 0], [0, 0]]']
+      ]
+    };
+
+    const S = [
+      {
+        t: 'Что такое список и как его создать',
+        navLabel: 'Создание списка',
+        like: 'Полка с пронумерованными коробками: в каждой коробке лежит одно значение (число, строка или даже другой список), а вся полка целиком хранится в одной переменной.',
+        lead: '<span class="key-acc">Список (list)</span> хранит упорядоченный набор элементов в квадратных скобках <code>[...]</code>. В одном списке могут лежать любые типы данных.',
+        about: [
+          '<b>Как создать список.</b> Самый частый способ — перечислить элементы в квадратных скобках: <code>nums = [10, 20, 30]</code>. Пустой список записывается как <code>[]</code> или <code>list()</code>.',
+          '<b>Быстрое заполнение и преобразование.</b> <code>[0] * 5</code> создаёт список из пяти нулей, <code>list("кот")</code> разбивает строку на буквы <code>["к", "о", "т"]</code>, а <code>list(range(1, 5))</code> даёт <code>[1, 2, 3, 4]</code>.'
+        ],
+        create: 'empty = []                  # пустой список\nnums = [10, 20, 30]         # 3 числа\nzeros = [0] * 4             # [0, 0, 0, 0]\nchars = list("код")         # ["к", "о", "д"]',
+        cls: 'shelf',
+        code: 'a = []\nb = [10, "кот", True]\nc = [0] * 4\nd = list(range(1, 4))',
+        steps: [
+          [0, 'пустой_список', 'Создали пустой список a = [] длиной 0.'],
+          [1, '10/0 "кот"/1 True/2', 'В списке b три элемента разных типов: int, str и bool.'],
+          [2, '0/0* 0/1* 0/2* 0/3*', '[0] * 4 повторил число 0 четыре раза.'],
+          [3, '1/0* 2/1* 3/2*', 'list(range(1, 4)) превратил диапазон в список чисел от 1 до 3.']
+        ],
+        trap: 'Не называйте переменную именем <code>list</code> (например, <code>list = [1, 2]</code>) — это перекроет встроенную функцию <code>list()</code>, и она перестанет работать.',
+        widget: 'create'
+      },
+      {
+        t: 'Индексы: с начала и с конца',
+        navLabel: 'Индексы',
+        like: 'Нумерация квартир на этаже в программировании начинается с 0. А отрицательные индексы считают двери с правого края коридора: −1 — самая последняя.',
+        lead: 'К любому элементу списка можно обратиться по его номеру — <span class="key-acc">индексу</span> в квадратных скобках: <code>a[0]</code>, <code>a[-1]</code>.',
+        about: [
+          '<b>Две нумерации одновременно.</b> Слева направо индексы идут от <code>0</code> до <code>len(a) - 1</code>. Справа налево — от <code>-1</code> (последний элемент) до <code>-len(a)</code> (первый).',
+          '<b>Замена по индексу.</b> В отличие от строки, элемент списка можно перезаписать напрямую: <code>a[1] = 99</code> заменит второй элемент на <code>99</code>.'
+        ],
+        create: 'a = ["А", "Б", "В", "Г"]\na[0]               # "А" (первый)\na[-1]              # "Г" (последний)\na[1] = "Я"         # ["А", "Я", "В", "Г"]',
+        cls: 'locker',
+        code: 'a = ["А", "Б", "В", "Г"]\nfirst = a[0]\nlast = a[-1]\na[1] = "Я"',
+        steps: [
+          [0, 'А/0 Б/1 В/2 Г/3', 'Список из 4 элементов: индексы 0, 1, 2, 3 (или -4, -3, -2, -1).'],
+          [1, 'А/0* Б/1 В/2 Г/3;first>"А"*', 'a[0] берёт самый первый элемент слева — "А".'],
+          [2, 'А/0 Б/1 В/2 Г/3*;last>"Г"*', 'a[-1] берёт последний элемент справа, даже если мы не знаем длину списка.'],
+          [3, 'А/0 Я/1* В/2 Г/3', 'a[1] = "Я" заменил элемент на индексе 1 прямо внутри списка.']
+        ],
+        trap: 'Если обратиться к несуществующему индексу (например, <code>a[4]</code> в списке из 4 элементов), Python выдаст ошибку <code>IndexError: list index out of range</code>.',
+        widget: 'index'
+      },
+      {
+        t: 'Изменяемость списков и ссылки',
+        navLabel: 'Основы',
+        like: 'Магнитная доска: в отличие от строки (распечатанного листа), элементы на доске можно переставлять, стирать и дописывать прямо на месте.',
+        lead: 'Список в Python (<span class="key-acc">list</span>) <span class="key-acc">изменяем</span>. Большинство его методов меняют сам список и возвращают <code>None</code>, а не новый список.',
+        about: [
+          '<b>Не присваивайте результат изменяющих методов!</b> Запись <code>a = a.append(5)</code> или <code>a = a.sort()</code> сотрёт ваш список и запишет в <code>a</code> значение <code>None</code>.',
+          '<b>Ссылки и копии.</b> Присваивание <code>b = a</code> не создаёт новый список — обе переменные смотрят на один и тот же объект в памяти. Для независимой копии используйте <code>a.copy()</code> или срез <code>a[:]</code>.'
+        ],
+        create: 'a = [10, 20]\na.append(30)       # верно: a = [10, 20, 30]\nb = a.copy()       # независимая копия',
+        cls: 'shelf',
+        code: 'a = [10, 20]\na.append(30)\nb = a\nb[0] = 99',
+        steps: [
+          [0, '10/0 20/1', 'Создали список a из двух чисел.'],
+          [1, '10/0 20/1 30/2*', 'a.append(30) изменил сам список a на месте (и вернул None).'],
+          [2, 'a>[10,20,30];b>[10,20,30]', 'b = a скопировало только ссылку: оба имени указывают на один список.'],
+          [3, '99/0! 20/1 30/2', 'Изменение b[0] = 99 изменило и a[0], потому что список один и тот же!']
+        ],
+        trap: 'Самая частая ошибка: написать <code>a = a.sort()</code> или <code>a = a.append(x)</code>. Вызывайте метод отдельной строкой без присваивания: <code>a.sort()</code>.',
+        widget: 'mut'
+      },
+      {
+        t: 'Добавление: append, extend, insert',
+        navLabel: 'Добавление',
+        like: 'Поезд: append цепляет один вагон в конец, extend прицепляет целый состав по одному вагону, а insert вклинивает вагон в середину.',
+        lead: 'Метод <span class="key-acc">append(x)</span> добавляет один элемент в конец, <span class="key-acc">extend(iter)</span> — все элементы из последовательности, а <span class="key-acc">insert(i, x)</span> — на конкретную позицию.',
+        about: [
+          '<b>Главное отличие append от extend:</b> если передать список <code>[4, 5]</code> в <code>append</code>, внутри окажется вложенный список <code>[1, 2, [4, 5]]</code>. А <code>extend([4, 5])</code> добавит <code>4</code> и <code>5</code> по отдельности.',
+          '<b>insert(i, x)</b> сдвигает все элементы начиная с индекса <code>i</code> вправо. Если <code>i</code> больше длины списка, элемент просто добавится в конец.'
+        ],
+        create: 'a = [1, 2]\na.append(3)        # [1, 2, 3]\na.extend([4, 5])   # [1, 2, 3, 4, 5]\na.insert(1, 99)    # [1, 99, 2, 3, 4, 5]',
+        cls: 'shelf',
+        code: 'a = [10, 20]\na.append(30)\na.extend([40, 50])\na.insert(1, 15)',
+        steps: [
+          [0, '10/0 20/1', 'Исходный список a.'],
+          [1, '10/0 20/1 30/2*', 'append(30) добавил один элемент в конец.'],
+          [2, '10/0 20/1 30/2 40/3* 50/4*', 'extend([40, 50]) распаковал список и добавил оба числа.'],
+          [3, '10/0 15/1* 20/2 30/3 40/4 50/5', 'insert(1, 15) поставил 15 на индекс 1, сдвинув остальные элементы вправо.']
+        ],
+        trap: 'Вызов <code>a.extend("123")</code> добавит в список три отдельные строки <code>"1", "2", "3"</code>, потому что строка — итерируемый объект.',
+        widget: 'add'
+      },
+      {
+        t: 'Удаление: pop, remove, clear, del',
+        navLabel: 'Удаление',
+        like: 'pop() — достать деталь по номеру полки и забрать в руки, remove() — найти по названию и выбросить первую попавшуюся, clear() — освободить весь шкаф.',
+        lead: '<span class="key-acc">pop(i)</span> удаляет по <span class="key-acc">индексу</span> и возвращает элемент, а <span class="key-acc">remove(x)</span> удаляет по <span class="key-acc">значению</span> (первое вхождение).',
+        about: [
+          '<b>pop() без аргумента</b> удаляет и возвращает последний элемент за <span class="key-acc">O(1)</span>. Если список пуст — будет <code>IndexError</code>.',
+          '<b>remove(x)</b> ищет значение слева направо и удаляет только первое совпадение. Если элемента нет — возникает <code>ValueError</code>. Оператор <code>del a[i]</code> или <code>del a[l:r]</code> удаляет по индексу/срезу без возврата значения.'
+        ],
+        create: 'a = [10, 20, 10, 30]\nx = a.pop()        # x = 30, a = [10, 20, 10]\na.remove(10)       # a = [20, 10]\na.clear()          # a = []',
+        cls: 'locker',
+        code: 'a = [10, 20, 10, 30]\nx = a.pop()\na.remove(10)\na.clear()',
+        steps: [
+          [0, '10/0 20/1 10/2 30/3', 'Список из 4 элементов; число 10 встречается дважды.'],
+          [1, '10/0 20/1 10/2;x>30*', 'pop() удалил последний элемент (30) и вернул его в переменную x.'],
+          [2, '20/0 10/1', 'remove(10) удалил только первую десятку (на индексе 0); вторая осталась.'],
+          [3, 'пустой_список!', 'clear() полностью очистил список: len(a) == 0.']
+        ],
+        trap: 'Не удаляйте элементы из списка через <code>remove()</code> или <code>pop()</code> прямо внутри цикла <code>for x in a:</code> — индексы сдвинутся, и часть элементов пропустится. Лучше создать новый список генератором.',
+        widget: 'del'
+      },
+      {
+        t: 'Поиск и подсчёт: len, in, count, index',
+        navLabel: 'Поиск и подсчёт',
+        like: 'Инвентаризация на складе: len() считает все коробки, in проверяет наличие, count() считает дубликаты, а index() находит номер первой полки.',
+        lead: 'Функция <span class="key-acc">len(a)</span> возвращает длину списка. Методы <span class="key-acc">count(x)</span> и <span class="key-acc">index(x)</span> считают совпадения и ищут позицию.',
+        about: [
+          '<b>Важное отличие от строк:</b> у списка <span class="key-acc">нет метода find()</span>! Метод <code>index(x, start, end)</code> при отсутствии элемента выбрасывает <code>ValueError</code>.',
+          'Поэтому перед вызовом <code>a.index(x)</code> безопаснее проверить наличие элемента оператором <code>if x in a:</code>.'
+        ],
+        create: 'a = [4, 7, 4, 9]\nlen(a)             # 4\na.count(4)         # 2\na.index(4, 1)      # 2 (ищем начиная с индекса 1)',
+        cls: 'locker',
+        code: 'a = [4, 7, 4, 9]\nn = len(a)\nc = a.count(4)\np = a.index(4, 1)',
+        steps: [
+          [0, '4/0 7/1 4/2 9/3', 'Список a из 4 элементов (индексы от 0 до 3).'],
+          [1, '4/0* 7/1* 4/2* 9/3*;len>4*', 'len(a) возвращает количество элементов — 4.'],
+          [2, '4/0* 7/1 4/2* 9/3;count>2*', 'a.count(4) нашёл два элемента, равных 4 (на индексах 0 и 2).'],
+          [3, '4/0 7/1 4/2* 9/3;index>2*', 'a.index(4, 1) начал поиск с индекса 1 и нашёл 4 на позиции 2.']
+        ],
+        trap: 'Вызов <code>a.index(100)</code> без проверки <code>if 100 in a:</code> уронит программу с ошибкой <code>ValueError</code>. И не забывайте: у списков нет <code>.find()</code>.',
+        widget: 'search'
+      },
+      {
+        t: 'Перебор списка в цикле for',
+        navLabel: 'Цикл for',
+        like: 'Обход полок: можно просто смотреть на каждую вещь (for x in a), а можно идти с блокнотом номеров (for i in range(len(a))), чтобы сравнивать соседей или менять элементы.',
+        lead: 'Обойти список можно <span class="key-acc">по значениям</span> (<code>for x in a:</code>) или <span class="key-acc">по индексам</span> (<code>for i in range(len(a)):</code>).',
+        about: [
+          '<b>Когда хватает <code>for x in a:</code>.</b> Если нужно просто прочитать элементы, посчитать сумму или найти подходящие числа — берите цикл по значениям, он короче и понятнее.',
+          '<b>Когда нужен <code>range(len(a))</code>.</b> Если нужно <span class="key-acc">изменить</span> элементы самого списка (<code>a[i] *= 2</code>) или сравнить <span class="key-acc">соседние элементы</span> (<code>a[i]</code> и <code>a[i + 1]</code>) — перебирайте индексы.'
+        ],
+        create: 'for x in a:\n    print(x)              # только чтение\n\nfor i in range(len(a)):\n    a[i] = a[i] * 2       # изменение самого списка',
+        cls: 'locker',
+        code: 'a = [2, 5, 8]\ns = 0\nfor x in a:\n    s += x\nfor i in range(len(a)):\n    a[i] *= 2',
+        steps: [
+          [0, '2/0 5/1 8/2', 'Исходный список a из трёх чисел.'],
+          [3, '2/0* 5/1* 8/2*;s>15*', 'Цикл for x in a по очереди кладёт в x значения 2, 5, 8 (сам список не меняется).'],
+          [4, '2/0 5/1 8/2', 'Цикл for i in range(len(a)) перебирает индексы: 0, 1, 2.'],
+          [5, '4/0* 10/1* 16/2*', 'Через a[i] *= 2 каждый элемент списка перезаписан удвоенным значением.']
+        ],
+        trap: 'Попытка изменить переменную цикла <code>x = x * 2</code> внутри <code>for x in a:</code> <span class="key-acc">не меняет</span> сам список <code>a</code> — меняется только временная переменная <code>x</code>!',
+        widget: 'forloop'
+      },
+      {
+        t: 'Сортировка и разворот',
+        navLabel: 'Сортировка',
+        like: 'sort() переставляет книги прямо на вашей полке, а sorted() ставит на стол новую стопку в нужном порядке, не трогая полку.',
+        lead: 'Метод <span class="key-acc">a.sort()</span> и функция <span class="key-acc">sorted(a)</span> упорядочивают элементы. Для обратного порядка есть <span class="key-acc">a.reverse()</span> и <span class="key-acc">reversed(a)</span>.',
+        about: [
+          '<b>Свои правила через key=.</b> Оба инструмента принимают <code>reverse=True</code> (по убыванию) и <code>key=функция</code> (например, <code>key=len</code> для сортировки строк по длине или <code>key=abs</code> по модулю).',
+          '<b>Что выбрать?</b> Если исходный порядок элементов ещё пригодится — используйте <code>sorted(a)</code>. Если нет — <code>a.sort()</code> экономит память. Функция <code>reversed(a)</code> возвращает итератор, для списка нужно <code>list(reversed(a))</code>.'
+        ],
+        create: 'a = [30, 5, 12]\nb = sorted(a)          # b = [5, 12, 30], a не изменился\na.sort(reverse=True)   # a = [30, 12, 5]\na.reverse()            # a = [5, 12, 30]',
+        cls: 'shelf',
+        code: 'a = [30, 5, 12]\nb = sorted(a)\na.sort(reverse=True)\na.reverse()',
+        steps: [
+          [0, '30/0 5/1 12/2', 'Исходный неотсортированный список a.'],
+          [1, '5/0* 12/1* 30/2*;a>[30,5,12]', 'sorted(a) вернул новый список b, а исходный a остался прежним.'],
+          [2, '30/0* 12/1* 5/2*', 'a.sort(reverse=True) отсортировал сам список a по убыванию.'],
+          [3, '5/0* 12/1* 30/2*', 'a.reverse() развернул список a на месте в обратном порядке.']
+        ],
+        trap: 'Для сортировки элементы должны быть сравнимы между собой: <code>[1, "a"].sort()</code> вызовет <code>TypeError</code>.',
+        widget: 'sort'
+      },
+      {
+        t: 'Генераторы списков (list comprehension)',
+        navLabel: 'Генераторы',
+        like: 'Конвейер фильтрации и упаковки: на вход подаётся поток элементов, неподходящие отсеиваются условием if, а остальные сразу превращаются в готовый новый список.',
+        lead: '<span class="key-acc">Генератор списка</span> <code>[что_делаем for x in откуда if условие]</code> позволяет создать новый список в одну строку вместо длинного цикла с <code>append()</code>.',
+        about: [
+          '<b>Из чего состоит запись.</b> Сначала пишется выражение (что кладём в новый список), затем <code>for x in ...</code> (откуда берём элементы), и в конце — необязательный фильтр <code>if ...</code>.',
+          '<b>Чтение чисел из файла:</b> <code>nums = [int(s) for s in open("file.txt")]</code> — одна строчка считывает все числа из файла прямо в список.'
+        ],
+        create: 'squares = [x ** 2 for x in range(1, 5)]   # [1, 4, 9, 16]\npos = [x for x in [-2, 5, -1, 8] if x > 0] # [5, 8]\nnums = [int(s) for s in "10 20 30".split()] # [10, 20, 30]',
+        cls: 'shelf',
+        code: 'a = [-3, 2, -1, 5]\nb = [x * 10 for x in a if x > 0]',
+        steps: [
+          [0, '-3/0 2/1 -1/2 5/3', 'Исходный список a с отрицательными и положительными числами.'],
+          [1, '-3/0! 2/1* -1/2! 5/3*', 'Условие if x > 0 пропускает только 2 и 5 (отрицательные отбрасываются).'],
+          [1, '20/0* 50/1*', 'Выражение x * 10 умножает прошедшие числа и собирает новый список [20, 50].']
+        ],
+        trap: 'Не путайте положение <code>if</code>: фильтр <code>if x > 0</code> пишется <span class="key-acc">справа</span> после <code>for</code>, а тернарный выбор <code>a if усл else b</code> — <span class="key-acc">слева</span> до <code>for</code>.',
+        widget: 'comp'
+      },
+      {
+        t: 'Агрегация и проверка: sum, min, max, any, all',
+        navLabel: 'Вычисления',
+        like: 'Приборная панель: мгновенно показывает общую сумму, минимум, максимум и срабатывание условий по всему списку.',
+        lead: 'Встроенные функции <span class="key-acc">sum()</span>, <span class="key-acc">min()</span>, <span class="key-acc">max()</span>, <span class="key-acc">any()</span> и <span class="key-acc">all()</span> решают множество типовых задач со списками в одну строку.',
+        about: [
+          '<b>min и max с ключом:</b> <code>max(words, key=len)</code> найдёт самое длинное слово. У пустого списка <code>min([])</code> и <code>max([])</code> вызывают <code>ValueError</code> (можно передать запасное значение <code>default=0</code>).',
+          '<b>any() и all():</b> удобно сочетать с генератором внутри: <code>any(x % 2 == 0 for x in a)</code> проверяет, есть ли хотя бы одно чётное число; <code>all(x > 0 for x in a)</code> — все ли положительны.'
+        ],
+        create: 'a = [12, 5, 18, 3]\nsum(a)                   # 38\nmin(a), max(a)           # (3, 18)\nall(x > 0 for x in a)    # True',
+        cls: 'brick',
+        code: 'a = [12, 5, 18, 3]\ns = sum(a)\nlo = min(a)\nhi = max(a)',
+        steps: [
+          [0, '12/0 5/1 18/2 3/3', 'Список из четырёх целых чисел.'],
+          [1, '12* 5* 18* 3*;sum>38*', 'sum(a) сложил все элементы списка и получил 38.'],
+          [2, '12 5 18 3*;min>3*', 'min(a) нашёл наименьший элемент — 3.'],
+          [3, '12 5 18* 3;max>18*', 'max(a) нашёл наибольший элемент — 18.']
+        ],
+        trap: 'Не используйте <code>sum()</code> для склейки строк: <code>sum(["а", "б"])</code> вызовет <code>TypeError</code>. Для строк применяйте <code>"".join(a)</code>.',
+        widget: 'agg'
+      },
+      {
+        t: 'Перебор и пары: enumerate, zip, map, filter',
+        navLabel: 'Перебор и пары',
+        like: 'Конвейер пар и фильтров: enumerate нумерует коробки, zip соединяет два потока в пары, map перекрашивает каждую деталь, а filter отсеивает лишнее.',
+        lead: 'Функции <span class="key-acc">enumerate()</span>, <span class="key-acc">zip()</span>, <span class="key-acc">map()</span> и <span class="key-acc">filter()</span> возвращают <span class="key-acc">итераторы</span> — для получения списка оберните их в <code>list(...)</code>.',
+        about: [
+          '<b>Что такое итератор?</b> Это специальный «ленивый» объект, который не хранит готовый список в памяти, а выдаёт элементы по одному по мере перебора — в цикле <code>for</code> или при вызове <code>list(...)</code>.',
+          '<b>enumerate(a, start=0)</b> избавляет от <code>range(len(a))</code>, сразу выдавая пару <code>(индекс, значение)</code>.',
+          '<b>zip(a, b)</b> соединяет элементы двух списков попарно и останавливается, как только закончится более короткий список. <b>map(int, line.split())</b> — классический способ считать строку чисел.'
+        ],
+        create: 'names = ["Аня", "Боря"]\nscores = [85, 92]\nlist(enumerate(names, 1))   # [(1, "Аня"), (2, "Боря")]\nlist(zip(names, scores))    # [("Аня", 85), ("Боря", 92)]',
+        cls: 'shelf',
+        code: 'a = ["Аня", "Боря"]\nb = [85, 92]\ne = list(enumerate(a, 1))\nz = list(zip(a, b))',
+        steps: [
+          [0, 'Аня/0 Боря/1', 'Первый список — имена (длина 2).'],
+          [1, '85/0 92/1', 'Второй список — баллы (длина 2).'],
+          [2, '(1,Аня)* (2,Боря)*', 'enumerate(a, 1) пронумеровал элементы, начиная с 1.'],
+          [3, '(Аня,85)* (Боря,92)*', 'zip(a, b) склеил оба списка в пары кортежей.']
+        ],
+        trap: 'Итератор, который возвращают <code>map</code>, <code>filter</code>, <code>zip</code> и <code>enumerate</code>, <span class="key-acc">одноразовый</span>: после одного прохода в цикле или <code>list(...)</code> он пустеет.',
+        widget: 'iter'
+      },
+      {
+        t: 'Срезы и копирование списков',
+        navLabel: 'Срезы и копии',
+        like: 'Срез — это ксерокопия нужных страниц книги: вы получаете отдельный листок с выбранным фрагментом, а сама книга остаётся нетронутой.',
+        lead: 'Срез <span class="key-acc">a[start:stop:step]</span> всегда создаёт <span class="key-acc">новый список</span>. Правая граница <code>stop</code> в срез не включается.',
+        about: [
+          '<b>Полезные срезы:</b> <code>a[:]</code> — копия всего списка; <code>a[::-1]</code> — перевёрнутая копия; <code>a[-3:]</code> — последние 3 элемента; <code>a[::2]</code> — каждый второй элемент.',
+          '<b>Отрицательные индексы и шаг.</b> Если шаг отрицательный (<code>step = -1</code>), срез идёт справа налево.'
+        ],
+        create: 'a = [10, 20, 30, 40, 50]\na[1:4]             # [20, 30, 40]\na[::-1]            # [50, 40, 30, 20, 10]\nb = a[:]           # независимая копия',
+        cls: 'brick',
+        code: 'a = [10, 20, 30, 40, 50]\nb = a[1:4]\nc = a[::2]\nd = a[::-1]',
+        steps: [
+          [0, '10/0 20/1 30/2 40/3 50/4', 'Исходный список a из 5 элементов (индексы 0..4).'],
+          [1, '10/0 20/1* 30/2* 40/3* 50/4', 'a[1:4] берёт элементы с индексами 1, 2, 3 (индекс 4 не входит).'],
+          [2, '10/0* 20/1 30/2* 40/3 50/4*', 'a[::2] проходит весь список с шагом 2 → [10, 30, 50].'],
+          [3, '50/0* 40/1* 30/2* 20/3* 10/4*', 'a[::-1] идёт с шагом -1 и возвращает перевёрнутую копию.']
+        ],
+        trap: 'Если написать <code>a[4:1]</code> без отрицательного шага, срез вернёт пустой список <code>[]</code>, а не ошибку.',
+        widget: 'slice'
+      },
+      {
+        t: 'Вложенные списки и таблицы',
+        navLabel: 'Вложенные списки',
+        like: 'Многоэтажный дом: сначала вы выбираете этаж (первый индекс — номер строки), а затем квартиру на этом этаже (второй индекс — номер столбца).',
+        lead: 'Список может содержать другие списки — так в Python хранят таблицы и матрицы: доступ идёт через два индекса <code>m[строка][столбец]</code>.',
+        about: [
+          '<b>Чтение элемента:</b> <code>m[0]</code> — вся первая строка целиком, а <code>m[0][2]</code> — третий элемент в первой строке.',
+          '<b>Главная ловушка:</b> запись <code>m = [[0] * 3] * 3</code> создаёт 3 ссылки на <span class="key-acc">один и тот же</span> внутренний список! Правильно создавать таблицу генератором: <code>[[0] * 3 for _ in range(3)]</code>.'
+        ],
+        create: 'm = [[1, 2], [3, 4]]\nm[1][0]                         # 3 (строка 1, столбец 0)\ngrid = [[0] * 3 for _ in range(3)] # 3 независимые строки',
+        cls: 'shelf',
+        code: 'm = [[1, 2], [3, 4]]\nrow = m[1]\nval = m[1][0]\nm[0][1] = 9',
+        steps: [
+          [0, '[1,2]/стр 0 [3,4]/стр 1', 'Внешний список m содержит два вложенных списка-строки.'],
+          [1, '[1,2]/стр 0 [3,4]/стр 1*;row>[3, 4]*', 'm[1] выбирает вторую строку целиком — список [3, 4].'],
+          [2, '3/0* 4/1;val>3*', 'm[1][0] берёт элемент с индексом 0 из строки 1 — число 3.'],
+          [3, '[1,9]/стр 0* [3,4]/стр 1', 'm[0][1] = 9 изменил только ячейку в первой строке и втором столбце.']
+        ],
+        trap: 'Если создать матрицу через <code>m = [[0] * 3] * 3</code>, то изменение <code>m[0][0] = 1</code> поменяет первый столбец сразу во всех трёх строках!',
+        widget: 'nested'
+      },
+      {
+        t: 'Проверь себя',
+        navLabel: 'Проверь себя',
+        lead: 'Короткая проверка знаний по методам и функциям списков.',
+        quiz: true
+      },
+      {
+        t: 'Шпаргалка',
+        navLabel: 'Шпаргалка',
+        lead: 'Сводная таблица всех методов list и встроенных функций.',
+        cheat: true
+      }
+    ];
+
+    let cur = 0;
+    const seen = new Set([0]);
+    const stepIdx = S.map(() => 0);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function parseTokens(str) {
+      if (str.includes(';') && str.includes('>')) {
+        return str.split(';').map(part => {
+          if (!part.includes('>')) return parseTokens(part);
+          const [k, rawV] = part.split('>');
+          let cls = '';
+          let v = rawV;
+          if (v.endsWith('*')) { cls = 'ok'; v = v.slice(0, -1); }
+          else if (v.endsWith('!')) { cls = 'bad'; v = v.slice(0, -1); }
+          return `<span class="it ${cls}">${esc(v)}<small>${esc(k)}</small></span>`;
+        }).join('');
+      }
+      return str.split(' ').filter(Boolean).map(tok => {
+        let cls = '';
+        let t = tok;
+        if (t.endsWith('*')) { cls = 'ok'; t = t.slice(0, -1); }
+        else if (t.endsWith('!')) { cls = 'bad'; t = t.slice(0, -1); }
+        const [val, sub] = t.split('/');
+        return `<span class="it ${cls}">${esc(val)}${sub !== undefined ? `<small>${esc(sub)}</small>` : ''}</span>`;
+      }).join('');
+    }
+
+    function renderNav() {
+      const nav = $('#nav');
+      nav.innerHTML = `
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="navList" aria-label="Содержание">
+          <span class="label">Содержание</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-list" id="navList">
+          ${S.map((s, i) => `
+            <button type="button" data-i="${i}">
+              <b aria-hidden="true">${i + 1}</b>
+              <span>${esc(s.navLabel)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const toggle = $('#navToggle');
+      toggle.onclick = () => {
+        const navCollapsed = nav.classList.toggle('collapsed');
+        $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+        toggle.setAttribute('aria-expanded', String(!navCollapsed));
+      };
+      $$('#nav .nav-list > button').forEach(b => {
+        b.onclick = () => go(+b.dataset.i);
+      });
+    }
+
+    function renderWidget(type) {
+      if (type === 'create') {
+        return `
+          <div class="lab" id="lab-create">
+            <div class="lab-head"><span>Способы создать список</span><span class="lab-tag">конструктор</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="lit">[10, 20, 30]</button>
+              <button type="button" class="btn sm sec" data-op="empty">[]</button>
+              <button type="button" class="btn sm sec" data-op="mul">[0] * 5</button>
+              <button type="button" class="btn sm sec" data-op="str">list("кот")</button>
+              <button type="button" class="btn sm sec" data-op="rng">list(range(1, 5))</button>
+              <button type="button" class="btn sm sec" data-op="split">"10 20 30".split()</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="crt-cells"></div>
+            <div class="lab-res" id="crt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'index') {
+        return `
+          <div class="lab" id="lab-index">
+            <div class="lab-head"><span>Доступ по индексу</span><span class="lab-tag">a = ["А", "Б", "В", "Г", "Д"]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-i="0">a[0]</button>
+              <button type="button" class="btn sm sec" data-i="2">a[2]</button>
+              <button type="button" class="btn sm sec" data-i="-1">a[-1]</button>
+              <button type="button" class="btn sm sec" data-i="-2">a[-2]</button>
+              <button type="button" class="btn sm sec" data-i="5">a[5]</button>
+            </div>
+            <div class="lab-cells" id="idx-cells"></div>
+            <div class="lab-res" id="idx-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'mut') {
+        return `
+          <div class="lab" id="lab-mut">
+            <div class="lab-head"><span>Изменяемость и ссылки</span><span class="lab-tag">a = [10, 20]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="none">Исходный a</button>
+              <button type="button" class="btn sm sec" data-op="append">a.append(30)</button>
+              <button type="button" class="btn sm sec" data-op="trap">a = a.append(30)</button>
+              <button type="button" class="btn sm sec" data-op="alias">b = a; b.append(30)</button>
+              <button type="button" class="btn sm sec" data-op="copy">b = a.copy(); b.append(30)</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="mut-cells"></div>
+            <div class="lab-res" id="mut-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'add') {
+        return `
+          <div class="lab" id="lab-add">
+            <div class="lab-head"><span>append vs extend vs insert</span><span class="lab-tag">на базе [1, 2]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="append">a.append([3, 4])</button>
+              <button type="button" class="btn sm sec" data-op="extend">a.extend([3, 4])</button>
+              <button type="button" class="btn sm sec" data-op="insert">a.insert(1, 99)</button>
+              <button type="button" class="btn sm sec" data-op="extstr">a.extend("34")</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="add-cells"></div>
+            <div class="lab-res" id="add-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'del') {
+        return `
+          <div class="lab" id="lab-del">
+            <div class="lab-head"><span>Удаление элементов</span><span class="lab-tag">интерактив</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec" data-op="pop">a.pop()</button>
+              <button type="button" class="btn sm sec" data-op="pop0">a.pop(0)</button>
+              <button type="button" class="btn sm sec" data-op="rem10">a.remove(10)</button>
+              <button type="button" class="btn sm sec" data-op="clear">a.clear()</button>
+              <button type="button" class="btn sm sec" data-op="reset">Сброс ↺</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="del-cells"></div>
+            <div class="lab-res" id="del-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'search') {
+        return `
+          <div class="lab" id="lab-search">
+            <div class="lab-head"><span>Поиск и подсчёт в списке</span><span class="lab-tag">живой поиск</span></div>
+            <div class="lab-row">
+              <label>Список (через запятую): <input id="src-list" value="4, 7, 4, 9, 4" maxlength="24" style="width:170px"></label>
+              <label>Ищем x: <input id="src-val" value="4" maxlength="8" style="width:75px"></label>
+            </div>
+            <div class="lab-cells shelf-mode" id="src-cells"></div>
+            <div class="lab-res" id="src-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'forloop') {
+        return `
+          <div class="lab" id="lab-forloop">
+            <div class="lab-head"><span>Два способа перебора в цикле for</span><span class="lab-tag">a = [3, 6, 9, 12]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="val">for x in a: (чтение)</button>
+              <button type="button" class="btn sm sec" data-op="idx">for i in range(len(a)): (изменение)</button>
+              <button type="button" class="btn sm sec" data-op="pair">пары соседей a[i], a[i+1]</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="for-cells"></div>
+            <div class="lab-res" id="for-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'sort') {
+        return `
+          <div class="lab" id="lab-sort">
+            <div class="lab-head"><span>sort() vs sorted() и reverse()</span><span class="lab-tag">a = [30, 5, 12, 8]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="none">Исходный a</button>
+              <button type="button" class="btn sm sec" data-op="sorted">b = sorted(a)</button>
+              <button type="button" class="btn sm sec" data-op="sort">a.sort()</button>
+              <button type="button" class="btn sm sec" data-op="sortdesc">a.sort(reverse=True)</button>
+              <button type="button" class="btn sm sec" data-op="rev">a.reverse()</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="srt-cells"></div>
+            <div class="lab-res" id="srt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'comp') {
+        return `
+          <div class="lab" id="lab-comp">
+            <div class="lab-head"><span>Конструктор генераторов</span><span class="lab-tag">a = [-2, 3, -1, 5]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="mul">[x * 2 for x in a]</button>
+              <button type="button" class="btn sm sec" data-op="pos">[x for x in a if x &gt; 0]</button>
+              <button type="button" class="btn sm sec" data-op="sq">[x ** 2 for x in a if x &gt; 0]</button>
+              <button type="button" class="btn sm sec" data-op="rng">[x * 10 for x in range(1, 5)]</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="cmpg-cells"></div>
+            <div class="lab-res" id="cmpg-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'agg') {
+        return `
+          <div class="lab" id="lab-agg">
+            <div class="lab-head"><span>sum, min, max, any, all</span><span class="lab-tag">калькулятор списка</span></div>
+            <div class="lab-row">
+              <label>Числа (через запятую): <input id="agg-str" value="12, 5, 18, 3" maxlength="28" style="width:200px"></label>
+            </div>
+            <div class="lab-cells shelf-mode" id="agg-cells"></div>
+            <div class="lab-res" id="agg-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'iter') {
+        return `
+          <div class="lab" id="lab-iter">
+            <div class="lab-head"><span>Итераторы: enumerate, zip, map, filter</span><span class="lab-tag">выбор функции</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="enum">enumerate(["Аня", "Боря"], 1)</button>
+              <button type="button" class="btn sm sec" data-op="zip">zip(["Аня", "Боря"], [85, 92, 70])</button>
+              <button type="button" class="btn sm sec" data-op="map">map(int, ["10", "20", "30"])</button>
+              <button type="button" class="btn sm sec" data-op="filter">filter(None, [0, 5, "", 8])</button>
+            </div>
+            <div class="lab-cells shelf-mode" id="itr-cells"></div>
+            <div class="lab-res" id="itr-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'slice') {
+        return `
+          <div class="lab" id="lab-slice">
+            <div class="lab-head"><span>Срезы списка a = [10, 20, 30, 40, 50]</span><span class="lab-tag">новый список</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-s="1:4">a[1:4]</button>
+              <button type="button" class="btn sm sec" data-s=":3">a[:3]</button>
+              <button type="button" class="btn sm sec" data-s="-2:">a[-2:]</button>
+              <button type="button" class="btn sm sec" data-s="::2">a[::2]</button>
+              <button type="button" class="btn sm sec" data-s="::-1">a[::-1]</button>
+            </div>
+            <div class="lab-cells" id="slc-cells"></div>
+            <div class="lab-res" id="slc-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'nested') {
+        return `
+          <div class="lab" id="lab-nested">
+            <div class="lab-head"><span>Ловушка матрицы: [[0]*3]*3 vs генератор</span><span class="lab-tag"></span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="bad">m = [[0]*3]*3; m[0][0] = 1</button>
+              <button type="button" class="btn sm sec" data-op="good">m = [[0]*3 for _ in range(3)]; m[0][0] = 1</button>
+            </div>
+            <div class="lab-cells" id="nst-cells" style="flex-direction:column;gap:6px"></div>
+            <div class="lab-res" id="nst-res"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function bindWidget(type) {
+      if (type === 'create') {
+        const box = $('#lab-create');
+        if (!box) return;
+        const cases = {
+          lit: { items: ['10', '20', '30'], info: 'Перечисление элементов в квадратных скобках.' },
+          empty: { items: [], info: 'Пустой список — заготовка, в которую потом добавляют через append().' },
+          mul: { items: ['0', '0', '0', '0', '0'], info: 'Быстрое создание списка из 5 одинаковых чисел.' },
+          str: { items: ['"к"', '"о"', '"т"'], info: 'list("кот") разбирает строку на список отдельных символов.' },
+          rng: { items: ['1', '2', '3', '4'], info: 'list(range(1, 5)) создаёт числа от 1 до 4 (правая граница 5 не входит).' },
+          split: { items: ['"10"', '"20"', '"30"'], info: 'split() разрезает строку по пробелам и возвращает список строк.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#crt-cells').innerHTML = c.items.map((v, i) => `<span class="it ok">${esc(v)}<small>a[${i}]</small></span>`).join('') || '<span class="it dim">[] (пусто)</span>';
+          $('#crt-res').innerHTML = `<span class="badge ok">len = ${c.items.length}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('lit');
+      }
+
+      if (type === 'index') {
+        const box = $('#lab-index');
+        if (!box) return;
+        const arr = ['А', 'Б', 'В', 'Г', 'Д'];
+        const draw = raw => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.i === raw));
+          const idx = Number(raw);
+          const pos = idx < 0 ? arr.length + idx : idx;
+          const valid = pos >= 0 && pos < arr.length;
+          $('#idx-cells').innerHTML = arr.map((v, i) => {
+            const cls = valid && i === pos ? 'ok' : (!valid ? 'bad' : '');
+            return `<span class="it ${cls}">${esc(v)}<small>${i} / ${i - arr.length}</small></span>`;
+          }).join('');
+          $('#idx-res').innerHTML = valid
+            ? `<span class="badge ok">a[${idx}] → "${arr[pos]}"</span> <span>Позиция ${pos} (отрицательный индекс ${pos - arr.length}).</span>`
+            : `<span class="badge or">IndexError</span> <span>Индекса ${idx} нет: допустимы от 0 до ${arr.length - 1} (или от -${arr.length} до -1).</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.i));
+        draw('0');
+      }
+
+      if (type === 'mut') {
+        const box = $('#lab-mut');
+        if (!box) return;
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          let a = [10, 20], b = null, ret = '—', info = 'Исходный список a = [10, 20].';
+          let bad = false;
+          if (op === 'append') {
+            a = [10, 20, 30];
+            ret = 'None';
+            info = 'a.append(30) изменил список a на месте; сам метод вернул None.';
+          } else if (op === 'trap') {
+            a = null;
+            ret = 'None';
+            bad = true;
+            info = 'Ловушка! a = a.append(30) перезаписал переменную a значением None.';
+          } else if (op === 'alias') {
+            a = [10, 20, 30];
+            b = [10, 20, 30];
+            ret = 'None';
+            info = 'b = a создало вторую ссылку на тот же список: изменились и b, и a!';
+          } else if (op === 'copy') {
+            a = [10, 20];
+            b = [10, 20, 30];
+            ret = 'None';
+            info = 'a.copy() создал независимую копию: b изменился, а исходный a остался [10, 20].';
+          }
+          $('#mut-cells').innerHTML = a === null
+            ? '<span class="it bad">None<small>a</small></span>'
+            : a.map((v, i) => `<span class="it ${op === 'append' && i === 2 ? 'ok' : ''}">${v}<small>a[${i}]</small></span>`).join('');
+          const bPart = b ? ` <span class="badge ${op === 'copy' ? 'ok' : 'or'}">b = [${b.join(', ')}]</span>` : '';
+          $('#mut-res').innerHTML = `<span class="badge ${bad ? 'or' : ''}">a = ${a === null ? 'None' : `[${a.join(', ')}]`}</span>${bPart}<span class="badge">возврат: ${ret}</span> <span>${info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('none');
+      }
+
+      if (type === 'add') {
+        const box = $('#lab-add');
+        if (!box) return;
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          let items = [], info = '';
+          if (op === 'append') {
+            items = [['1', false], ['2', false], ['[3, 4]', true]];
+            info = 'append([3, 4]) добавил весь список как ОДИН вложенный элемент (len = 3).';
+          } else if (op === 'extend') {
+            items = [['1', false], ['2', false], ['3', true], ['4', true]];
+            info = 'extend([3, 4]) распаковал список и добавил каждый элемент (len = 4).';
+          } else if (op === 'insert') {
+            items = [['1', false], ['99', true], ['2', false]];
+            info = 'insert(1, 99) поставил 99 на позицию 1 и сдвинул 2 вправо.';
+          } else if (op === 'extstr') {
+            items = [['1', false], ['2', false], ['"3"', true], ['"4"', true]];
+            info = 'Строка "34" — итерируемый объект, поэтому extend("34") добавил символы по одному.';
+          }
+          $('#add-cells').innerHTML = items.map(([v, hi], i) => `<span class="it ${hi ? 'ok' : ''}">${esc(v)}<small>a[${i}]</small></span>`).join('');
+          $('#add-res').innerHTML = `<span class="badge ok">len(a) = ${items.length}</span> <span>${info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('append');
+      }
+
+      if (type === 'del') {
+        const box = $('#lab-del');
+        if (!box) return;
+        let arr = [10, 20, 10, 30];
+        let msg = 'Исходный список a = [10, 20, 10, 30].';
+        let badge = 'готов';
+        const draw = () => {
+          $('#del-cells').innerHTML = arr.map((v, i) => `<span class="it">${v}<small>a[${i}]</small></span>`).join('') || '<span class="it dim">[] (пустой список)</span>';
+          $('#del-res').innerHTML = `<span class="badge ok">${esc(badge)}</span> <span>${esc(msg)}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => {
+          const op = b.dataset.op;
+          if (op === 'reset') {
+            arr = [10, 20, 10, 30];
+            badge = 'сброс';
+            msg = 'Вернули исходный список [10, 20, 10, 30].';
+          } else if (op === 'pop') {
+            if (!arr.length) { badge = 'IndexError'; msg = 'Нельзя вызвать pop() на пустом списке!'; }
+            else { const x = arr.pop(); badge = `вернул ${x}`; msg = `pop() удалил последний элемент (${x}).`; }
+          } else if (op === 'pop0') {
+            if (!arr.length) { badge = 'IndexError'; msg = 'Нельзя вызвать pop(0) на пустом списке!'; }
+            else { const x = arr.shift(); badge = `вернул ${x}`; msg = `pop(0) удалил первый элемент (${x}) и сдвинул остальные.`; }
+          } else if (op === 'rem10') {
+            const idx = arr.indexOf(10);
+            if (idx === -1) { badge = 'ValueError'; msg = 'Числа 10 в списке больше нет — remove(10) выдаст ValueError!'; }
+            else { arr.splice(idx, 1); badge = 'возврат: None'; msg = `remove(10) удалил первое вхождение 10 (с индекса ${idx}).`; }
+          } else if (op === 'clear') {
+            arr = [];
+            badge = 'возврат: None';
+            msg = 'clear() очистил весь список.';
+          }
+          draw();
+        });
+        draw();
+      }
+
+      if (type === 'search') {
+        const inpL = $('#src-list'), inpV = $('#src-val');
+        if (!inpL) return;
+        const draw = () => {
+          const items = inpL.value.split(',').map(x => x.trim()).filter(Boolean);
+          const target = inpV.value.trim();
+          const count = items.filter(x => x === target).length;
+          const firstIdx = items.indexOf(target);
+          $('#src-cells').innerHTML = items.map((v, i) => {
+            const cls = v === target ? (i === firstIdx ? 'ok' : 'hot') : '';
+            return `<span class="it ${cls}">${esc(v)}<small>a[${i}]</small></span>`;
+          }).join('') || '<span class="it dim">[]</span>';
+          const idxText = firstIdx === -1 ? 'ValueError (нет в списке)' : firstIdx;
+          $('#src-res').innerHTML = `
+            <span class="badge">len(a) = ${items.length}</span>
+            <span class="badge ${count ? 'ok' : ''}">x in a: ${count > 0 ? 'True' : 'False'}</span>
+            <span class="badge">count: ${count}</span>
+            <span class="badge ${firstIdx === -1 ? 'or' : 'ok'}">index: ${idxText}</span>
+          `;
+        };
+        inpL.oninput = draw;
+        inpV.oninput = draw;
+        draw();
+      }
+
+      if (type === 'forloop') {
+        const box = $('#lab-forloop');
+        if (!box) return;
+        const cases = {
+          val: { cells: [['3', 'x=3', ''], ['6', 'x=6', ''], ['9', 'x=9', ''], ['12', 'x=12', '']], badge: 'только чтение', info: 'Переменная x по очереди принимает значения. Изменение x не меняет сам список a.' },
+          idx: { cells: [['6', 'a[0]*2', 'ok'], ['12', 'a[1]*2', 'ok'], ['18', 'a[2]*2', 'ok'], ['24', 'a[3]*2', 'ok']], badge: 'изменение списка', info: 'Через индекс i можно перезаписать каждый элемент: a[i] *= 2.' },
+          pair: { cells: [['(3, 6)', 'i=0', 'hot'], ['(6, 9)', 'i=1', 'hot'], ['(9, 12)', 'i=2', 'hot']], badge: 'range(len(a) - 1)', info: 'Чтобы не выйти за границу списка на a[i+1], цикл идёт до len(a) - 1.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#for-cells').innerHTML = c.cells.map(([v, s, cls]) => `<span class="it ${cls}">${esc(v)}<small>${esc(s)}</small></span>`).join('');
+          $('#for-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('val');
+      }
+
+      if (type === 'sort') {
+        const box = $('#lab-sort');
+        if (!box) return;
+        const orig = [30, 5, 12, 8];
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          let a = [...orig], ret = '—', info = 'Исходный список a.';
+          if (op === 'sorted') {
+            ret = `[${[...orig].sort((x, y) => x - y).join(', ')}]`;
+            info = 'sorted(a) вернул новый список, а исходный a не изменился!';
+          } else if (op === 'sort') {
+            a.sort((x, y) => x - y);
+            ret = 'None';
+            info = 'a.sort() упорядочил сам список a по возрастанию.';
+          } else if (op === 'sortdesc') {
+            a.sort((x, y) => y - x);
+            ret = 'None';
+            info = 'a.sort(reverse=True) упорядочил сам список a по убыванию.';
+          } else if (op === 'rev') {
+            a.reverse();
+            ret = 'None';
+            info = 'a.reverse() развернул элементы в обратном порядке без сортировки.';
+          }
+          $('#srt-cells').innerHTML = a.map((v, i) => `<span class="it ${op !== 'none' && op !== 'sorted' ? 'ok' : ''}">${v}<small>a[${i}]</small></span>`).join('');
+          $('#srt-res').innerHTML = `<span class="badge">a = [${a.join(', ')}]</span> <span class="badge ok">возврат: ${ret}</span> <span>${info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('none');
+      }
+
+      if (type === 'comp') {
+        const box = $('#lab-comp');
+        if (!box) return;
+        const cases = {
+          mul: { items: ['-4', '6', '-2', '10'], info: 'Умножил каждый элемент из a = [-2, 3, -1, 5] на 2.' },
+          pos: { items: ['3', '5'], info: 'Условие if x > 0 отфильтровало -2 и -1.' },
+          sq: { items: ['9', '25'], info: 'Сначала отобрались положительные (3 и 5), затем возвелись в квадрат.' },
+          rng: { items: ['10', '20', '30', '40'], info: 'range(1, 5) дал числа 1, 2, 3, 4; каждое умножилось на 10.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#cmpg-cells').innerHTML = c.items.map((v, i) => `<span class="it ok">${v}<small>new[${i}]</small></span>`).join('');
+          $('#cmpg-res').innerHTML = `<span class="badge ok">len = ${c.items.length}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('mul');
+      }
+
+      if (type === 'agg') {
+        const inp = $('#agg-str');
+        if (!inp) return;
+        const draw = () => {
+          const nums = inp.value.split(',').map(x => Number(x.trim())).filter(n => !Number.isNaN(n) && inp.value.trim() !== '');
+          if (!nums.length) {
+            $('#agg-cells').innerHTML = '<span class="it bad">пустой список []</span>';
+            $('#agg-res').innerHTML = '<span class="badge or">min([]) / max([]) → ValueError</span> <span class="badge">sum([]) = 0</span>';
+            return;
+          }
+          const lo = Math.min(...nums), hi = Math.max(...nums), total = nums.reduce((s, n) => s + n, 0);
+          const hasPos = nums.some(n => n > 0), allPos = nums.every(n => n > 0);
+          $('#agg-cells').innerHTML = nums.map((n, i) => {
+            const tag = n === lo ? 'min' : (n === hi ? 'max' : `a[${i}]`);
+            const cls = n === lo || n === hi ? 'ok' : '';
+            return `<span class="it ${cls}">${n}<small>${tag}</small></span>`;
+          }).join('');
+          $('#agg-res').innerHTML = `
+            <span class="badge ok">sum = ${total}</span>
+            <span class="badge">min = ${lo}</span>
+            <span class="badge">max = ${hi}</span>
+            <span class="badge">any(&gt;0) = ${hasPos ? 'True' : 'False'}</span>
+            <span class="badge">all(&gt;0) = ${allPos ? 'True' : 'False'}</span>
+          `;
+        };
+        inp.oninput = draw;
+        draw();
+      }
+
+      if (type === 'iter') {
+        const box = $('#lab-iter');
+        if (!box) return;
+        const cases = {
+          enum: { items: ['(1, "Аня")', '(2, "Боря")'], info: 'enumerate(a, 1) выдаёт пары (индекс, элемент) начиная с 1.' },
+          zip: { items: ['("Аня", 85)', '("Боря", 92)'], info: 'zip остановился на длине 2 — лишний элемент 70 из второго списка отброшен.' },
+          map: { items: ['10', '20', '30'], info: 'map(int, ...) превратил каждую строку в целое число int.' },
+          filter: { items: ['5', '8'], info: 'filter(None, ...) оставил только истинные элементы (отбросил 0 и "").' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#itr-cells').innerHTML = c.items.map((v, i) => `<span class="it ok">${esc(v)}<small>list[${i}]</small></span>`).join('');
+          $('#itr-res').innerHTML = `<span class="badge ok">len = ${c.items.length}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('enum');
+      }
+
+      if (type === 'slice') {
+        const box = $('#lab-slice');
+        if (!box) return;
+        const a = [10, 20, 30, 40, 50];
+        const mapSlice = {
+          '1:4': [1, 2, 3],
+          ':3': [0, 1, 2],
+          '-2:': [3, 4],
+          '::2': [0, 2, 4],
+          '::-1': [4, 3, 2, 1, 0]
+        };
+        const draw = s => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.s === s));
+          const idxs = mapSlice[s];
+          const set = new Set(idxs);
+          $('#slc-cells').innerHTML = a.map((v, i) => `<span class="it ${set.has(i) ? 'ok' : 'dim'}">${v}<small>a[${i}]</small></span>`).join('');
+          const res = idxs.map(i => a[i]);
+          $('#slc-res').innerHTML = `<span class="badge ok">a[${s}] → [${res.join(', ')}]</span> <span>Создан новый список, исходный a не изменён.</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.s));
+        draw('1:4');
+      }
+
+      if (type === 'nested') {
+        const box = $('#lab-nested');
+        if (!box) return;
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const isBad = op === 'bad';
+          const rows = isBad ? [[1, 0, 0], [1, 0, 0], [1, 0, 0]] : [[1, 0, 0], [0, 0, 0], [0, 0, 0]];
+          $('#nst-cells').innerHTML = rows.map((r, ri) => `
+            <div class="line" style="min-height:auto">
+              <b>m[${ri}]</b>
+              ${r.map((val, ci) => `<span class="it ${val === 1 ? (isBad ? 'bad' : 'ok') : ''}">${val}<small>[${ri}][${ci}]</small></span>`).join('')}
+            </div>
+          `).join('');
+          $('#nst-res').innerHTML = isBad
+            ? `<span class="badge or">Ошибка ссылки!</span> <span>Все 3 строки ссылаются на один список — изменился весь первый столбец.</span>`
+            : `<span class="badge ok">Правильно!</span> <span>Генератор создал 3 независимые строки: изменилась только ячейка m[0][0].</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('bad');
+      }
+    }
+
+    const QUIZ = [
+      {
+        q: 'Что вернёт выражение <code>["а", "б", "в", "г"][-2]</code>?',
+        opts: ['"б"', '"в"', '"г"', 'Ошибка IndexError'],
+        ans: 1,
+        why: 'Отрицательные индексы считают с конца: -1 — это "г", а -2 — это "в".'
+      },
+      {
+        q: 'Что выведет код?<br><code>a = [3, 1, 2]</code><br><code>print(a.append(4))</code>',
+        opts: ['[3, 1, 2, 4]', '4', 'None', 'Ошибка TypeError'],
+        ans: 2,
+        why: 'Метод append() изменяет список на месте и всегда возвращает None.'
+      },
+      {
+        q: 'Чему будет равен <code>a</code> после выполнения?<br><code>a = [1, 2]</code><br><code>a.append([3, 4])</code>',
+        opts: ['[1, 2, 3, 4]', '[1, 2, [3, 4]]', '[[1, 2], 3, 4]', 'Ошибка TypeError'],
+        ans: 1,
+        why: 'append() добавляет аргумент как один элемент, поэтому [3, 4] становится вложенным списком. Для распаковки нужен extend().'
+      },
+      {
+        q: 'Что выведет код?<br><code>a = [1, 2, 3]</code><br><code>b = a</code><br><code>b[0] = 99</code><br><code>print(a)</code>',
+        opts: ['[1, 2, 3]', '[99, 2, 3]', '[99]', 'Ошибка'],
+        ans: 1,
+        why: 'Присваивание b = a не копирует список — обе переменные ссылаются на один и тот же объект в памяти.'
+      },
+      {
+        q: 'Какой результат даст <code>[10, 20, 10].remove(10)</code>?',
+        opts: ['Удалятся обе десятки: [20]', 'Удалится первая десятка: [20, 10]', 'Удалится последняя десятка: [10, 20]', 'Вернёт 10'],
+        ans: 1,
+        why: 'remove(x) удаляет только первое вхождение значения слева направо и возвращает None.'
+      },
+      {
+        q: 'Чем <code>sorted(a)</code> отличается от <code>a.sort()</code>?',
+        opts: [
+          'sorted(a) возвращает новый список, не меняя a',
+          'a.sort() работает только со строками',
+          'sorted(a) сортирует только по убыванию',
+          'Ничем не отличаются'
+        ],
+        ans: 0,
+        why: 'a.sort() меняет сам список a на месте (возвращая None), а sorted(a) создаёт и возвращает новый отсортированный список.'
+      }
+    ];
+    let qIdx = 0, qPicked = null, qScore = 0, qDone = false, qHistory = [];
+
+    function renderMethods(rows, title = 'Методы и функции', id = 'methods-title') {
+      return `
+        <h2 id="${id}">${esc(title)}</h2>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="${id}">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Метод / функция</th>
+                <th scope="col">Что делает</th>
+                <th scope="col">Пример → результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([method, description, example, result]) => `<tr>
+                <td><code>${esc(method)}</code></td>
+                <td>${esc(description)}</td>
+                <td><code>${esc(example)}</code> → <code>${esc(result)}</code></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (qDone) {
+        const pct = Math.round((qScore / QUIZ.length) * 100);
+        const verdict = qScore === QUIZ.length
+          ? 'Отличный результат! Все ответы верные.'
+          : qScore >= Math.ceil(QUIZ.length * 0.7)
+            ? 'Хороший результат! Осталось подтянуть пару тонкостей.'
+            : 'Стоит ещё раз пролистать сложные темы и попробовать снова.';
+        return `
+          <div class="quiz-box">
+            <div class="lab-head"><span>Результаты проверки</span><span class="lab-tag">${qScore} из ${QUIZ.length} (${pct}%)</span></div>
+            <div class="tip" style="margin:10px 0">${verdict}</div>
+            <div class="lab-cells" style="flex-direction:column;align-items:stretch;gap:6px;padding:12px">
+              ${qHistory.map((ok, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;background:var(--sheet);border:1px solid var(--bd)">
+                  <span><b>Вопрос ${i + 1}:</b> ${QUIZ[i].q.replace(/<br>/g, ' ')}</span>
+                  <span class="it ${ok ? 'ok' : 'bad'}" style="min-width:auto;padding:3px 9px">${ok ? 'Верно' : 'Ошибка'}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn sm p" id="qRestart">Пройти проверку заново ↺</button>
+            </div>
+          </div>
+        `;
+      }
+      const q = QUIZ[qIdx];
+      return `
+        <div class="quiz-box">
+          <div class="lab-head"><span>Вопрос ${qIdx + 1} из ${QUIZ.length}</span><span class="lab-tag">самопроверка</span></div>
+          <div class="quiz-q" tabindex="-1">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, i) => {
+        let cls = 'btn sec';
+        if (qPicked !== null) {
+          if (i === q.ans) cls = 'btn p';
+          else if (i === qPicked) cls = 'btn';
+        }
+        return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${esc(opt)}</button>`;
+      }).join('')}
+          </div>
+          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно!</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Показать результаты →' : 'Следующий вопрос →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheat() {
+      return S.map(scene => {
+        const key = scene.methods || scene.widget;
+        return METHODS[key] ? renderMethods(METHODS[key], scene.navLabel, `cheat-${key}`) : '';
+      }).join('');
+    }
+
+    function renderCard() {
+      const s = S[cur];
+      $('#bar').style.width = `${Math.round(((cur + 1) / S.length) * 100)}%`;
+      const rows = METHODS[s.methods || s.widget];
+
+      if (s.quiz) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div id="quiz-root">${renderQuiz()}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const bindQuiz = () => {
+          $$('.quiz-opts button').forEach(b => b.onclick = () => {
+            qPicked = Number(b.dataset.opt);
+            const ok = qPicked === QUIZ[qIdx].ans;
+            if (ok) qScore++;
+            qHistory[qIdx] = ok;
+            $('#quiz-root').innerHTML = renderQuiz();
+            bindQuiz();
+            $('#quiz-feedback').focus();
+          });
+          const qNext = $('#qNext');
+          if (qNext) {
+            qNext.onclick = () => {
+              if (qIdx === QUIZ.length - 1) {
+                qDone = true;
+              } else {
+                qIdx++;
+                qPicked = null;
+              }
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              const target = qDone ? $('.quiz-box .lab-head') : $('.quiz-q');
+              target?.focus?.();
+            };
+          }
+          const qRestart = $('#qRestart');
+          if (qRestart) {
+            qRestart.onclick = () => {
+              qIdx = 0;
+              qPicked = null;
+              qScore = 0;
+              qDone = false;
+              qHistory = [];
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              $('.quiz-q').focus();
+            };
+          }
+        };
+        bindQuiz();
+        $('#nextBtn').onclick = () => go(cur + 1);
+      } else if (s.cheat) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            ${renderCheat()}
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
+          </div>
+        `;
+        $('#restartBtn').onclick = () => go(0);
+      } else {
+        const lines = s.code.split('\n');
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div class="like"><b>Аналогия.</b> ${s.like}</div>
+            ${s.about.map(p => `<p>${p}</p>`).join('')}
+            <h2>Синтаксис и примеры</h2>
+            <pre tabindex="0" aria-label="Синтаксис и примеры"><code>${s.create.split('\n').map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+            <h2>Пошаговый разбор</h2>
+            <div class="step-layout">
+              <div>
+                <div class="stage ${s.cls}">
+                  <div class="line" id="stepCells"></div>
+                </div>
+                <p class="say" id="stepSay" role="status"></p>
+              </div>
+              <div>
+                <div class="ctrl">
+                  <button type="button" class="btn sec" id="stepPrev">‹ Шаг назад</button>
+                  <button type="button" class="btn p" id="stepNext">Шаг вперёд ›</button>
+                </div>
+                <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${lines.map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+              </div>
+            </div>
+            ${renderWidget(s.widget)}
+            ${rows ? renderMethods(rows) : ''}
+            <div class="tip"><b>Частая ошибка.</b> ${s.trap}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn" ${cur === 0 ? 'disabled' : ''}>← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const prev = $('#stepPrev');
+        const next = $('#stepNext');
+        function showStep() {
+          const index = stepIdx[cur];
+          const [line, cells, explanation] = s.steps[index];
+          $('#stepCells').innerHTML = parseTokens(cells);
+          $('#stepSay').textContent = `Шаг ${index + 1} из ${s.steps.length}: ${explanation}`;
+          $$('#codeLines span').forEach((element, i) => element.classList.toggle('cur', i === line));
+          prev.disabled = index === 0;
+          next.disabled = index === s.steps.length - 1;
+        }
+        prev.onclick = () => {
+          stepIdx[cur]--;
+          showStep();
+          if (prev.disabled) next.focus();
+        };
+        next.onclick = () => {
+          stepIdx[cur]++;
+          showStep();
+          if (next.disabled) prev.focus();
+        };
+        showStep();
+        $('#nextBtn').onclick = () => go(cur + 1);
+        bindWidget(s.widget);
+      }
+
+      const prevBtn = $('#prevBtn');
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      const full = $('#fullBtn');
+      full.hidden = !document.fullscreenEnabled;
+      syncFullscreenButton();
+      full.onclick = () => {
+        const tm = $('#tm');
+        if (!document.fullscreenElement) tm.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+    }
+
+    function syncFullscreenButton() {
+      const full = $('#fullBtn');
+      const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      full.textContent = document.fullscreenElement ? '×' : '⛶';
+      full.setAttribute('aria-label', label);
+      full.title = label;
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function go(i, initial = false) {
+      if (i < 0 || i >= S.length) return;
+      cur = i;
+      seen.add(i);
+      $$('#navList button').forEach((button, index) => {
+        button.classList.toggle('on', index === cur);
+        button.classList.toggle('seen', index !== cur && seen.has(index));
+        if (index === cur) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      renderCard();
+      history.replaceState(null, '', `#s${cur + 1}`);
+      if (!initial) {
+        const heading = $('#card h1');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    renderNav();
+    const initialScene = /^#s(\d+)$/.exec(location.hash);
+    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
+    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
+  </script>
+</body>
+
+</html>

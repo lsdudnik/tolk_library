@@ -1,0 +1,1886 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description"
+    content="Справочник по методам и операциям со множествами (set) в Python: пошаговые примеры, песочницы, самопроверка и сводная шпаргалка.">
+  <title>Множества (set) в Python — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-set-methods.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Множества (set) в Python — ТОЛКовая методичка">
+  <meta property="og:description"
+    content="Справочник по множествам set в Python: создание, уникальность, добавление, удаление, объединение, пересечение, разность, генераторы и шпаргалка.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-set-methods.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-set-methods.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Множества (set) в Python — ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Множества (set) в Python — ТОЛКовая методичка">
+  <meta name="twitter:description"
+    content="Справочник по множествам set в Python: создание, уникальность, добавление, удаление, операции, генераторы и шпаргалка.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-set-methods.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --interface-focus: #4B607F;
+      --result-accent: #4B607F;
+      --tape: #52555A;
+      --body: 'Zen Maru Gothic', system-ui, -apple-system, sans-serif;
+      --mono: 'Anonymous Pro', ui-monospace, monospace;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: var(--fs-body)/1.55 var(--body)
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 var(--fs-body)/1.55 var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font: 700 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font: 700 var(--fs-meta) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1;
+      container-type: inline-size
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 700 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .card h1 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    .card h1 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight: 700;
+      margin-right: .4em
+    }
+
+    .card h2 {
+      margin: 18px 0 8px;
+      font: 700 var(--fs-body)/1.55 var(--head);
+      color: var(--ink)
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+      p, ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 700
+    }
+
+    .btn {
+      font: 700 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn.sm {
+      min-height: 44px;
+      padding: 5px 11px;
+      font-size: var(--fs-hint);
+      margin: 2px 6px 2px 0
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    .chain-node:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font: 700 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font: 700 var(--fs-code) var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 46px;
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      transform: translateY(-2px)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--result-accent);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .it.dim {
+      opacity: .36;
+      transform: scale(.94)
+    }
+
+    .it.cut {
+      background: transparent;
+      color: var(--sub);
+      border: 1.5px dashed var(--sub);
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 18px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .glass .it {
+      border-radius: 999px;
+      padding: 8px 14px
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    .lab {
+      margin-top: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font: 700 var(--fs-hint)/1.4 var(--head);
+      color: var(--ink)
+    }
+
+    .lab-tag {
+      font: 700 var(--fs-meta) var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E2DFD5;
+      color: var(--ink)
+    }
+
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .lab-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      font: 700 var(--fs-hint) var(--body);
+      color: var(--mut)
+    }
+
+    .lab-cells {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      min-height: 62px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px
+    }
+
+    .lab-cells .it {
+      min-width: 38px;
+      padding: 6px 10px
+    }
+
+    .lab-cells.bag-mode {
+      border: 3px double var(--mut);
+      border-radius: 16px;
+      gap: 8px;
+      padding: 12px
+    }
+
+    .lab-cells.bag-mode .it {
+      border-radius: 999px;
+      padding: 6px 14px
+    }
+
+    .lab-res {
+      margin-top: 10px;
+      min-height: 44px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center
+    }
+
+    .lab-res .badge {
+      background: var(--mut);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 5px
+    }
+
+    .lab-res .badge, .it, .tw td {
+      max-width: 100%;
+      overflow-wrap: anywhere
+    }
+
+    .lab-res .badge.ok {
+      background: var(--result-accent)
+    }
+
+    .lab-res .badge.or {
+      background: var(--result-accent)
+    }
+
+    .quiz-box {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px
+    }
+
+    .quiz-q {
+      font: 700 var(--fs-body)/1.5 var(--body);
+      margin-bottom: 10px
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.45 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
+      font-weight: 700;
+      min-height: 64px;
+      color: var(--ink)
+    }
+
+    input, select {
+      min-height: 44px;
+      font: var(--fs-body)/1.55 var(--body);
+      padding: 5px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font: 700 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      #nav .nav-list>button {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 4px 8px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const METHODS = {
+      create: [
+        ['{1, 2, 3}', 'Литерал множества: фигурные скобки с элементами (дубли удаляются)', '{1, 2, 2, 3}', '{1, 2, 3}'],
+        ['set()', 'Создаёт пустое множество (не путать с {}, которое создаёт dict!)', 'set()', 'set()'],
+        ['set(iter)', 'Создаёт множество из строки, списка или range()', 'set("банан")', '{"б", "а", "н"}']
+      ],
+      lookup: [
+        ['x in s', 'Мгновенная проверка, есть ли элемент x во множестве', '3 in {1, 2, 3}', 'True'],
+        ['x not in s', 'Проверка отсутствия элемента x во множестве', '5 not in {1, 2, 3}', 'True'],
+        ['len(s)', 'Количество уникальных элементов во множестве', 'len({1, 2, 2, 3})', '3']
+      ],
+      hashable: [
+        ['int, str, tuple', 'Неизменяемые типы — можно хранить во множестве', '{42, "а", (1, 2)}', 'работает'],
+        ['list, dict, set', 'Изменяемые типы — нельзя класть внутрь set (TypeError)', '{[1, 2]}', 'TypeError: unhashable'],
+        ['frozenset(iter)', 'Неизменяемое множество — можно вложить в другой set', '{frozenset({1, 2})}', 'работает']
+      ],
+      add: [
+        ['add(x)', 'Добавляет один элемент x; если он уже есть, ничего не делает', 's.add(4)', 'добавит 4, вернёт None'],
+        ['update(iter)', 'Добавляет все элементы из списка, строки или другого множества', 's.update([4, 5])', 'добавит 4 и 5, вернёт None'],
+        ['copy()', 'Создаёт независимую поверхностную копию множества', 'b = s.copy()', 'новый объект set']
+      ],
+      del: [
+        ['discard(x)', 'Удаляет x, если он есть; если его нет — ошибки НЕ будет', 's.discard(99)', 'тихо ничего не делает'],
+        ['remove(x)', 'Удаляет x; если элемента нет — вызывает KeyError', 's.remove(99)', 'KeyError'],
+        ['pop()', 'Удаляет и возвращает случайный (произвольный) элемент', 's.pop()', 'удалённый элемент'],
+        ['clear()', 'Полностью очищает множество на месте', 's.clear()', 'set()']
+      ],
+      union: [
+        ['A | B', 'Объединение: элементы из A или из B (новый set)', '{1, 2} | {2, 3}', '{1, 2, 3}'],
+        ['A.union(B, ...)', 'То же, но принимает любые итерируемые объекты (и списки)', '{1, 2}.union([2, 3])', '{1, 2, 3}'],
+        ['A |= B', 'Обновляет само множество A, добавляя элементы из B', 'a |= b', 'изменяет a на месте']
+      ],
+      inter: [
+        ['A & B', 'Пересечение: только общие элементы для A и B', '{1, 2, 3} & {2, 3, 4}', '{2, 3}'],
+        ['A.intersection(B)', 'То же, принимает любые итерируемые объекты', '{1, 2}.intersection([2, 3])', '{2}'],
+        ['A &= B', 'Оставляет в A только общие с B элементы (in-place)', 'a &= b', 'изменяет a на месте']
+      ],
+      diff: [
+        ['A - B', 'Разность: элементы, которые есть в A, но нет в B', '{1, 2, 3} - {2, 4}', '{1, 3}'],
+        ['A.difference(B)', 'То же, принимает любые итерируемые объекты', '{1, 2, 3}.difference([2])', '{1, 3}'],
+        ['A -= B', 'Удаляет из A все элементы, которые есть в B (in-place)', 'a -= b', 'изменяет a на месте']
+      ],
+      symdiff: [
+        ['A ^ B', 'Симметрическая разность: элементы ровно в одном из множеств', '{1, 2, 3} ^ {2, 3, 4}', '{1, 4}'],
+        ['A.symmetric_difference(B)', 'То же, принимает любые итерируемые объекты', '{1, 2}.symmetric_difference([2, 3])', '{1, 3}'],
+        ['A ^= B', 'Обновляет A симметрической разностью с B (in-place)', 'a ^= b', 'изменяет a на месте']
+      ],
+      rel: [
+        ['A <= B / A.issubset(B)', 'True, если каждый элемент A есть в B (подмножество)', '{1, 2} <= {1, 2, 3}', 'True'],
+        ['A < B', 'Строгое подмножество: A <= B и при этом A != B', '{1, 2} < {1, 2}', 'False'],
+        ['A >= B / A.issuperset(B)', 'True, если A содержит все элементы B (надмножество)', '{1, 2, 3} >= {1, 2}', 'True'],
+        ['A.isdisjoint(B)', 'True, если у A и B нет ни одного общего элемента', '{1, 2}.isdisjoint({3, 4})', 'True']
+      ],
+      comp: [
+        ['{expr for x in a}', 'Генератор множества: собирает уникальные результаты в set', '{x % 3 for x in [1, 4, 2]}', '{1, 2}'],
+        ['sorted(s)', 'Возвращает отсортированный список (list) элементов множества', 'sorted({3, 1, 2})', '[1, 2, 3]']
+      ]
+    };
+
+    const S = [
+      {
+        t: 'Что такое множество и как его создать',
+        navLabel: 'Создание множества',
+        like: 'Мешок с уникальными фишками: сколько бы раз вы ни бросили туда одинаковую фишку, внутри останется только одна такая, и лежат они вперемешку.',
+        lead: '<span class="key-acc">Множество (set)</span> хранит <span class="key-acc">неупорядоченный</span> набор <span class="key-acc">уникальных</span> элементов. Дубликаты удаляются автоматически.',
+        about: [
+          '<b>Как создать множество.</b> Перечислите элементы в фигурных скобках: <code>s = {1, 2, 3}</code>, или передайте любую последовательность в <code>set(...)</code> — например, <code>set("молоко")</code> оставит только уникальные буквы.',
+          '<b>Главная ловушка для новичков:</b> пустые скобки <code>{}</code> создают <span class="key-acc">пустой словарь (dict)</span>, а не множество! Пустое множество создаётся только так: <code>set()</code>.'
+        ],
+        create: 's = set()                  # пустое множество (НЕ {}!)\nnums = {1, 2, 2, 3, 1}     # {1, 2, 3}\nletters = set("молоко")    # {"м", "о", "л", "к"}',
+        cls: 'glass',
+        code: 'a = {}\nb = set()\nc = {10, 20, 10, 30}\nd = set("абра")',
+        steps: [
+          [0, 'dict!|bad', '{} создаёт пустой словарь dict, а не множество!'],
+          [1, 'пустое_множество|ok', 'set() — единственный способ создать пустое множество.'],
+          [2, '10* 20* 30*', '{10, 20, 10, 30} автоматически удалил лишнюю десятку.'],
+          [3, '"а"* "б"* "р"*', 'set("абра") разобрал строку на буквы и оставил 3 уникальные.']
+        ],
+        trap: 'Никогда не пишите <code>s = {}</code> для пустого множества: при попытке вызвать <code>s.add(1)</code> программа упадёт с <code>AttributeError</code>, потому что у словаря <code>dict</code> нет метода <code>add</code>.',
+        widget: 'create'
+      },
+      {
+        t: 'Поиск через in и отсутствие индексов',
+        navLabel: 'Поиск и индексы',
+        like: 'В мешке с фишками нет «первого» или «третьего» места, зато вы мгновенно на ощупь проверяете, есть ли нужная фишка внутри.',
+        lead: 'Во множестве <span class="key-acc">нет индексов</span> и <span class="key-acc">срезов</span>: нельзя написать <code>s[0]</code>. Зато проверка <code>x in s</code> работает мгновенно.',
+        about: [
+          '<b>Почему <code>in</code> быстрее списка.</b> В списке Python проверяет элементы по очереди. Во множестве элемент находится напрямую по хэшу за <span class="key-acc">O(1)</span> — даже если в нём миллион чисел.',
+          '<b>Как убрать дубликаты из списка.</b> Классический приём: <code>unique = list(set(a))</code> (если порядок не важен).'
+        ],
+        create: 's = {10, 20, 30}\n20 in s            # True (мгновенно!)\nlen(s)             # 3\ns[0]               # TypeError: нет индексов',
+        cls: 'glass',
+        code: 's = {10, 20, 30}\nhas_20 = 20 in s\nn = len(s)\nx = s[0]',
+        steps: [
+          [0, '10 20 30', 'Множество s из трёх уникальных чисел.'],
+          [1, '10 20* 30;20 in s>True*', '20 in s сразу нашёл элемент и вернул True.'],
+          [2, '10* 20* 30*;len>3*', 'len(s) возвращает количество элементов — 3.'],
+          [3, 'TypeError!|bad', 's[0] вызывает TypeError: множество не поддерживает индексацию.']
+        ],
+        trap: 'Если вам нужно убрать дубликаты из списка и при этом <span class="key-acc">сохранить исходный порядок</span>, <code>list(set(a))</code> может перемешать элементы — в таком случае используйте <code>dict.fromkeys(a)</code>.',
+        widget: 'lookup'
+      },
+      {
+        t: 'Какие элементы можно хранить в set',
+        navLabel: 'Типы элементов',
+        like: 'Сейф с фиксированными ячейками: туда можно класть только то, что не меняет свою форму (числа, строки, кортежи), иначе ячейка сломается.',
+        lead: 'Элементами множества могут быть только <span class="key-acc">неизменяемые</span> (хэшируемые) объекты: числа, строки, кортежи, <code>bool</code>, <code>None</code>.',
+        about: [
+          '<b>Что нельзя положить в множество:</b> списки (<code>list</code>), словари (<code>dict</code>) и обычные множества (<code>set</code>). Попытка вызовет <code>TypeError: unhashable type</code>.',
+          '<b>Исключение — <code>frozenset</code>.</b> Это неизменяемая версия множества: его можно положить внутрь другого <code>set</code>.'
+        ],
+        create: 'ok = {42, "кот", (1, 2), True}\nbad = {[1, 2]}                 # TypeError!\nnested = {frozenset({1, 2})}   # можно!',
+        cls: 'locker',
+        code: 's = {42, "кот"}\ns.add((1, 2))\ns.add(frozenset({3, 4}))\ns.add([5, 6])',
+        steps: [
+          [0, '42 "кот"', 'Число и строка неизменяемы — отлично хранятся в set.'],
+          [1, '42 "кот" (1,2)*', 'Кортеж (1, 2) тоже неизменяемый — успешно добавлен.'],
+          [2, '42 "кот" (1,2) frozenset*', 'frozenset нельзя менять, поэтому его можно вложить в set.'],
+          [3, 'TypeError!|bad', 'Список [5, 6] изменяемый — Python запрещает класть его в set.']
+        ],
+        trap: 'Даже кортеж <code>(1, [2, 3])</code> нельзя положить во множество, потому что внутри него лежит изменяемый список.',
+        widget: 'hashable'
+      },
+      {
+        t: 'Добавление: add() и update()',
+        navLabel: 'Добавление',
+        like: 'add() кладёт в мешок одну монету, а update() высыпает туда целую горсть монет из другого кошелька (повторы отскакивают).',
+        lead: 'Метод <span class="key-acc">s.add(x)</span> добавляет один элемент, а <span class="key-acc">s.update(iter)</span> добавляет все элементы из переданной коллекции.',
+        about: [
+          '<b>Оба метода работают на месте</b> и возвращают <code>None</code> (как <code>append</code> и <code>extend</code> у списков).',
+          '<b>Если элемент уже есть:</b> <code>s.add(x)</code> не выдаёт ошибку и просто ничего не меняет — дубликаты не появляются.'
+        ],
+        create: 's = {1, 2}\ns.add(3)           # {1, 2, 3}\ns.add(2)           # {1, 2, 3} (без изменений)\ns.update([3, 4])   # {1, 2, 3, 4}',
+        cls: 'glass',
+        code: 's = {1, 2}\ns.add(3)\ns.add(2)\ns.update([4, 5])',
+        steps: [
+          [0, '1 2', 'Исходное множество s.'],
+          [1, '1 2 3*', 'add(3) добавил новый элемент 3.'],
+          [2, '1 2 3', 'Число 2 уже есть во множестве — add(2) ничего не изменил.'],
+          [3, '1 2 3 4* 5*', 'update([4, 5]) распаковал список и добавил оба элемента.']
+        ],
+        trap: 'Не перепутайте: <code>s.update("кот")</code> добавит три отдельные буквы <code>"к", "о", "т"</code>, а <code>s.add("кот")</code> — одно целое слово <code>"кот"</code>.',
+        widget: 'add'
+      },
+      {
+        t: 'Удаление: remove, discard, pop, clear',
+        navLabel: 'Удаление',
+        like: 'remove() требует, чтобы деталь точно была на месте (иначе скандал), а discard() спокойно проверяет и уходит, если её уже нет.',
+        lead: 'Для удаления элемента по значению есть два метода: <span class="key-acc">remove(x)</span> (строгий, с ошибкой) и <span class="key-acc">discard(x)</span> (безопасный).',
+        about: [
+          '<b>remove(x) vs discard(x).</b> Если элемента <code>x</code> нет во множестве, <code>remove(x)</code> выбросит <code>KeyError</code>, а <code>discard(x)</code> просто ничего не сделает.',
+          '<b>pop() и clear().</b> <code>s.pop()</code> удаляет и возвращает <span class="key-acc">произвольный</span> элемент (на пустом множестве — <code>KeyError</code>). <code>s.clear()</code> удаляет все элементы.'
+        ],
+        create: 's = {10, 20, 30}\ns.discard(99)      # ошибки нет, s не изменился\ns.remove(20)       # {10, 30}\ns.remove(99)       # KeyError!',
+        cls: 'glass',
+        code: 's = {10, 20, 30}\ns.discard(99)\ns.remove(20)\ns.clear()',
+        steps: [
+          [0, '10 20 30', 'Исходное множество s из трёх чисел.'],
+          [1, '10 20 30', 'discard(99) не нашёл 99 и спокойно завершил работу без ошибки.'],
+          [2, '10 30', 'remove(20) удалил существующее число 20.'],
+          [3, 'set()|dim', 'clear() полностью очистил множество.']
+        ],
+        trap: 'В отличие от списка, у <code>set.pop()</code> <span class="key-acc">нет аргумента-индекса</span>: нельзя написать <code>s.pop(0)</code> — вы не управляете тем, какой элемент будет удалён.',
+        widget: 'del'
+      },
+      {
+        t: 'Объединение множеств: union() и |',
+        navLabel: 'Объединение (|)',
+        like: 'Две команды собираются в одном зале: все участники попадают в общий список, а те, кто состоял в обеих командах, считаются один раз.',
+        lead: '<span class="key-acc">Объединение</span> <code>A | B</code> (или <code>A.union(B)</code>) собирает элементы, которые есть <span class="key-acc">хотя бы в одном</span> из множеств.',
+        about: [
+          '<b>Оператор <code>|</code> против <code>union()</code>.</b> Оператор <code>|</code> работает только между множествами (<code>set | set</code>). Метод <code>A.union(B)</code> примет справа и список, и строку.',
+          '<b>Новый объект.</b> Оба варианта создают новое множество. Чтобы изменить <code>A</code> на месте, пишите <code>A |= B</code> или <code>A.update(B)</code>.'
+        ],
+        create: 'a = {1, 2, 3}\nb = {3, 4, 5}\na | b              # {1, 2, 3, 4, 5}\na.union([4, 6])    # {1, 2, 3, 4, 6}',
+        cls: 'glass',
+        code: 'a = {1, 2, 3}\nb = {3, 4, 5}\nc = a | b',
+        steps: [
+          [0, '1 2 3', 'Множество a.'],
+          [1, '3 4 5', 'Множество b (число 3 есть и в a, и в b).'],
+          [2, '1* 2* 3* 4* 5*', 'a | b объединил все элементы без повторов: {1, 2, 3, 4, 5}.']
+        ],
+        trap: 'Оператор <code>+</code> для множеств <span class="key-acc">не работает</span>! Запись <code>{1, 2} + {3}</code> вызовет <code>TypeError</code> — для объединения используйте <code>|</code>.',
+        widget: 'union'
+      },
+      {
+        t: 'Пересечение множеств: intersection() и &',
+        navLabel: 'Пересечение (&)',
+        like: 'Поиск общих друзей: в итоговый список попадают только те, кто есть и у вас, и у вашего друга.',
+        lead: '<span class="key-acc">Пересечение</span> <code>A & B</code> (или <code>A.intersection(B)</code>) оставляет только <span class="key-acc">общие</span> элементы, входящие в оба множества.',
+        about: [
+          '<b>Если общих элементов нет,</b> пересечение вернёт пустое множество <code>set()</code>.',
+          '<b>Изменение на месте:</b> <code>A &= B</code> (или <code>A.intersection_update(B)</code>) оставляет в <code>A</code> только те элементы, которые есть и в <code>B</code>.'
+        ],
+        create: 'a = {1, 2, 3, 4}\nb = {3, 4, 5}\na & b              # {3, 4}\na & {10, 20}       # set()',
+        cls: 'glass',
+        code: 'a = {1, 2, 3, 4}\nb = {3, 4, 5}\nc = a & b',
+        steps: [
+          [0, '1 2 3 4', 'Множество a.'],
+          [1, '3 4 5', 'Множество b.'],
+          [2, '3* 4*', 'Только 3 и 4 встречаются сразу в обоих множествах.']
+        ],
+        trap: 'Не путайте логическое <code>and</code> и побитовое/множественное <code>&</code>: выражение <code>{1, 2} and {2, 3}</code> вернёт просто второй операнд <code>{2, 3}</code>, а не пересечение!',
+        widget: 'inter'
+      },
+      {
+        t: 'Разность множеств: difference() и -',
+        navLabel: 'Разность (-)',
+        like: 'Список покупок: из всего, что нужно купить (A), вычёркиваем то, что уже есть дома (B) — остаётся только недостающее (A − B).',
+        lead: '<span class="key-acc">Разность</span> <code>A - B</code> (или <code>A.difference(B)</code>) оставляет элементы, которые есть в <code>A</code>, но <span class="key-acc">отсутствуют в <code>B</code></span>.',
+        about: [
+          '<b>Порядок важен!</b> <code>A - B</code> и <code>B - A</code> — это разные множества (как обычное вычитание чисел).',
+          '<b>Удобно для поиска пропусков:</b> если в <code>all_ids</code> все номера, а в <code>done_ids</code> выполненные, то <code>all_ids - done_ids</code> сразу покажет, что осталось.'
+        ],
+        create: 'a = {1, 2, 3, 4}\nb = {3, 4, 5}\na - b              # {1, 2}\nb - a              # {5}',
+        cls: 'glass',
+        code: 'a = {1, 2, 3, 4}\nb = {3, 4, 5}\nc = a - b\nd = b - a',
+        steps: [
+          [0, '1 2 3 4', 'Множество a.'],
+          [1, '3 4 5', 'Множество b.'],
+          [2, '1* 2*', 'a - b убрал 3 и 4 (которые есть в b) — остались {1, 2}.'],
+          [3, '5*', 'b - a убрал 3 и 4 из b — остался только {5}.']
+        ],
+        trap: 'Элементы из <code>B</code>, которых не было в <code>A</code> (как число <code>5</code> в <code>a - b</code>), просто игнорируются и никакой ошибки не вызывают.',
+        widget: 'diff'
+      },
+      {
+        t: 'Симметрическая разность: ^',
+        navLabel: 'Симм. разность (^)',
+        like: '«Или у тебя, или у меня, но не у обоих сразу»: всё уникальное для каждой из сторон, без общей середины.',
+        lead: '<span class="key-acc">Симметрическая разность</span> <code>A ^ B</code> возвращает элементы, которые есть <span class="key-acc">ровно в одном</span> из множеств (всё, кроме пересечения).',
+        about: [
+          '<b>Формула:</b> <code>A ^ B</code> всегда равно <code>(A | B) - (A & B)</code> или <code>(A - B) | (B - A)</code>.',
+          '<b>Когда полезно:</b> сравнить два состояния или два списка и мгновенно увидеть все отличия с обеих сторон.'
+        ],
+        create: 'a = {1, 2, 3}\nb = {2, 3, 4}\na ^ b              # {1, 4}\na.symmetric_difference(b)  # {1, 4}',
+        cls: 'glass',
+        code: 'a = {1, 2, 3}\nb = {2, 3, 4}\nc = a ^ b',
+        steps: [
+          [0, '1 2 3', 'Множество a.'],
+          [1, '2 3 4', 'Множество b (общие — 2 и 3).'],
+          [2, '1* 4*', 'Общие 2 и 3 исключены, остались только уникальные {1, 4}.']
+        ],
+        trap: 'Оператор <code>^</code> в Python — это <span class="key-acc">не возведение в степень</span> (для степени используется <code>**</code>). Для множеств <code>^</code> всегда означает симметрическую разность.',
+        widget: 'symdiff'
+      },
+      {
+        t: 'Сравнение множеств: <=, <, >=, isdisjoint',
+        navLabel: 'Сравнение',
+        like: 'Проверка вложенности коробок: помещается ли вся малая коробка (A) внутрь большой (B), или у них вообще нет ничего общего.',
+        lead: 'Множества можно сравнивать: входит ли одно целиком в другое (<span class="key-acc">подмножество &lt;=</span>) или нет ли у них общих элементов (<span class="key-acc">isdisjoint</span>).',
+        about: [
+          '<b><code>A <= B</code> (<code>A.issubset(B)</code>):</b> <code>True</code>, если каждый элемент <code>A</code> есть в <code>B</code>. <code>A < B</code> требует ещё, чтобы в <code>B</code> был хотя бы один лишний элемент.',
+          '<b><code>A >= B</code> (<code>A.issuperset(B)</code>):</b> обратная проверка (<code>A</code> включает <code>B</code>). <b><code>A.isdisjoint(B)</code>:</b> <code>True</code>, если пересечение <code>A & B</code> пустое.'
+        ],
+        create: '{1, 2} <= {1, 2, 3}       # True (подмножество)\n{1, 2} < {1, 2}           # False (равны)\n{1, 2}.isdisjoint({3, 4}) # True (нет общих)',
+        cls: 'glass',
+        code: 'a = {1, 2}\nb = {1, 2, 3}\nprint(a <= b)\nprint(a.isdisjoint({3, 4}))',
+        steps: [
+          [0, '1 2', 'Малое множество a.'],
+          [1, '1 2 3', 'Большое множество b.'],
+          [2, '1* 2* 3;ответ>True*', 'Все элементы a (1 и 2) есть в b → a <= b даёт True.'],
+          [3, '1 2;3 4;ответ>True*', 'У {1, 2} и {3, 4} нет общих элементов → isdisjoint возвращает True.']
+        ],
+        trap: 'Операторы <code><=</code> и <code>>=</code> сравнивают именно <span class="key-acc">вложенность</span>, а не количество элементов: <code>{1, 9} <= {1, 2, 3}</code> вернёт <code>False</code>.',
+        widget: 'rel'
+      },
+      {
+        t: 'Перебор, генераторы множеств и frozenset',
+        navLabel: 'Циклы и генераторы',
+        like: 'Генератор множества работает как генератор списка, только вместо полки складывает результаты в мешок и сразу выбрасывает повторы.',
+        lead: 'Элементы множества можно перебирать в <code>for</code> и собирать одной строкой через <span class="key-acc">генератор множества</span> <code>{... for x in ...}</code>.',
+        about: [
+          '<b>Перебор в порядке возрастания:</b> цикл <code>for x in s:</code> обходит множество в произвольном порядке. Если нужен порядок, пишите <code>for x in sorted(s):</code>.',
+          '<b>Генератор и <code>frozenset</code>:</b> запись <code>{x % 3 for x in range(10)}</code> даёт <code>{0, 1, 2}</code>. А <code>frozenset(s)</code> создаёт неизменяемое множество, которое можно использовать как ключ словаря.'
+        ],
+        create: 'mods = {x % 3 for x in range(10)}     # {0, 1, 2}\nfor x in sorted(mods):\n    print(x)\nfs = frozenset({1, 2})               # неизменяемое',
+        cls: 'shelf',
+        code: 'a = [-2, 1, 2, -2, 3]\ns = {abs(x) for x in a}\nres = sorted(s)',
+        steps: [
+          [0, '-2/0 1/1 2/2 -2/3 3/4', 'Исходный список a с дубликатами и отрицательными числами.'],
+          [1, '1* 2* 3*', '{abs(x) for x in a} взял модули и автоматически убрал повторную 2.'],
+          [2, '1/0* 2/1* 3/2*', 'sorted(s) превратил множество в отсортированный список [1, 2, 3].']
+        ],
+        trap: 'Не путайте генератор множества <code>{x for x in a}</code> с генератором словаря <code>{k: v for k, v in a}</code> — в словаре обязательно есть двоеточие.',
+        widget: 'comp'
+      },
+      {
+        t: 'Проверь себя',
+        navLabel: 'Проверь себя',
+        lead: 'Короткая проверка знаний по множествам (set) в Python.',
+        quiz: true
+      },
+      {
+        t: 'Шпаргалка',
+        navLabel: 'Шпаргалка',
+        lead: 'Сводная таблица всех методов и операторов множества set.',
+        cheat: true
+      }
+    ];
+
+    let cur = 0;
+    const seen = new Set([0]);
+    const stepIdx = S.map(() => 0);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function parseTokens(str) {
+      if (str.includes(';') && str.includes('>')) {
+        return str.split(';').map(part => {
+          if (!part.includes('>')) return parseTokens(part);
+          const [k, rawV] = part.split('>');
+          let cls = '';
+          let v = rawV;
+          if (v.endsWith('*')) { cls = 'ok'; v = v.slice(0, -1); }
+          else if (v.endsWith('!')) { cls = 'bad'; v = v.slice(0, -1); }
+          return `<span class="it ${cls}">${esc(v)}<small>${esc(k)}</small></span>`;
+        }).join('');
+      }
+      return str.split(' ').filter(Boolean).map(tok => {
+        let cls = '';
+        let t = tok;
+        if (t.includes('|')) {
+          const parts = t.split('|');
+          t = parts[0];
+          cls = parts[1];
+        } else if (t.endsWith('*')) {
+          cls = 'ok'; t = t.slice(0, -1);
+        } else if (t.endsWith('!')) {
+          cls = 'bad'; t = t.slice(0, -1);
+        }
+        const [val, sub] = t.split('/');
+        return `<span class="it ${cls}">${esc(val)}${sub !== undefined ? `<small>${esc(sub)}</small>` : ''}</span>`;
+      }).join('');
+    }
+
+    function renderNav() {
+      const nav = $('#nav');
+      nav.innerHTML = `
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="navList" aria-label="Содержание">
+          <span class="label">Содержание</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-list" id="navList">
+          ${S.map((s, i) => `
+            <button type="button" data-i="${i}">
+              <b aria-hidden="true">${i + 1}</b>
+              <span>${esc(s.navLabel)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const toggle = $('#navToggle');
+      toggle.onclick = () => {
+        const navCollapsed = nav.classList.toggle('collapsed');
+        $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+        toggle.setAttribute('aria-expanded', String(!navCollapsed));
+      };
+      $$('#nav .nav-list > button').forEach(b => {
+        b.onclick = () => go(+b.dataset.i);
+      });
+    }
+
+    function renderWidget(type) {
+      if (type === 'create') {
+        return `
+          <div class="lab" id="lab-create">
+            <div class="lab-head"><span>Создание множества</span><span class="lab-tag">конструктор</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="uniq">{1, 2, 2, 3, 1}</button>
+              <button type="button" class="btn sm sec" data-op="empty">set()</button>
+              <button type="button" class="btn sm sec" data-op="dict">{}</button>
+              <button type="button" class="btn sm sec" data-op="str">set("банан")</button>
+              <button type="button" class="btn sm sec" data-op="rng">set(range(1, 5))</button>
+            </div>
+            <div class="lab-cells bag-mode" id="crt-cells"></div>
+            <div class="lab-res" id="crt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'lookup') {
+        return `
+          <div class="lab" id="lab-lookup">
+            <div class="lab-head"><span>Проверка наличия в множестве</span><span class="lab-tag">живой поиск</span></div>
+            <div class="lab-row">
+              <label>Элементы (через запятую): <input id="lkp-set" value="10, 20, 30, 20" maxlength="24" style="width:170px"></label>
+              <label>Проверить x: <input id="lkp-val" value="20" maxlength="8" style="width:75px"></label>
+            </div>
+            <div class="lab-cells bag-mode" id="lkp-cells"></div>
+            <div class="lab-res" id="lkp-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'hashable') {
+        return `
+          <div class="lab" id="lab-hashable">
+            <div class="lab-head"><span>Можно ли положить в set?</span><span class="lab-tag">хэшируемость</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="int">42</button>
+              <button type="button" class="btn sm sec" data-op="str">"кот"</button>
+              <button type="button" class="btn sm sec" data-op="tuple">(1, 2)</button>
+              <button type="button" class="btn sm sec" data-op="list">[1, 2]</button>
+              <button type="button" class="btn sm sec" data-op="set">{1, 2}</button>
+              <button type="button" class="btn sm sec" data-op="frozen">frozenset({1, 2})</button>
+            </div>
+            <div class="lab-cells bag-mode" id="hsh-cells"></div>
+            <div class="lab-res" id="hsh-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'add') {
+        return `
+          <div class="lab" id="lab-add">
+            <div class="lab-head"><span>add() и update()</span><span class="lab-tag">на базе {1, 2}</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="add3">s.add(3)</button>
+              <button type="button" class="btn sm sec" data-op="add2">s.add(2)</button>
+              <button type="button" class="btn sm sec" data-op="upd">s.update([3, 4, 2])</button>
+              <button type="button" class="btn sm sec" data-op="updstr">s.update("аб")</button>
+            </div>
+            <div class="lab-cells bag-mode" id="add-cells"></div>
+            <div class="lab-res" id="add-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'del') {
+        return `
+          <div class="lab" id="lab-del">
+            <div class="lab-head"><span>Удаление элементов</span><span class="lab-tag">интерактив</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec" data-op="disc20">s.discard(20)</button>
+              <button type="button" class="btn sm sec" data-op="disc99">s.discard(99)</button>
+              <button type="button" class="btn sm sec" data-op="rem99">s.remove(99)</button>
+              <button type="button" class="btn sm sec" data-op="pop">s.pop()</button>
+              <button type="button" class="btn sm sec" data-op="clear">s.clear()</button>
+              <button type="button" class="btn sm sec" data-op="reset">Сброс ↺</button>
+            </div>
+            <div class="lab-cells bag-mode" id="del-cells"></div>
+            <div class="lab-res" id="del-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'union' || type === 'inter' || type === 'diff' || type === 'symdiff') {
+        const titles = {
+          union: ['Объединение A | B', 'A ∪ B'],
+          inter: ['Пересечение A & B', 'A ∩ B'],
+          diff: ['Разность A - B и B - A', 'A \\ B'],
+          symdiff: ['Симметрическая разность A ^ B', 'A △ B']
+        };
+        const [title, tag] = titles[type];
+        return `
+          <div class="lab" id="lab-${type}">
+            <div class="lab-head"><span>${title}</span><span class="lab-tag">${tag}</span></div>
+            <div class="lab-row">
+              <label>A: <input id="op-a" value="1, 2, 3, 4" maxlength="20" style="width:140px"></label>
+              <label>B: <input id="op-b" value="3, 4, 5" maxlength="20" style="width:140px"></label>
+              ${type === 'diff' ? `<button type="button" class="btn sm sec on" data-dir="ab">A - B</button><button type="button" class="btn sm sec" data-dir="ba">B - A</button>` : ''}
+            </div>
+            <div class="lab-cells bag-mode" id="op-cells"></div>
+            <div class="lab-res" id="op-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'rel') {
+        return `
+          <div class="lab" id="lab-rel">
+            <div class="lab-head"><span>Сравнение двух множеств</span><span class="lab-tag">подмножества</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-p="sub">A={1, 2}, B={1, 2, 3}</button>
+              <button type="button" class="btn sm sec" data-p="eq">A={1, 2}, B={2, 1}</button>
+              <button type="button" class="btn sm sec" data-p="dis">A={1, 2}, B={3, 4}</button>
+              <button type="button" class="btn sm sec" data-p="mix">A={1, 2}, B={2, 3}</button>
+            </div>
+            <div class="lab-cells bag-mode" id="rel-cells"></div>
+            <div class="lab-res" id="rel-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'comp') {
+        return `
+          <div class="lab" id="lab-comp">
+            <div class="lab-head"><span>Генераторы множеств и sorted()</span><span class="lab-tag">a = [-2, 1, 2, -2, 3]</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="abs">{abs(x) for x in a}</button>
+              <button type="button" class="btn sm sec" data-op="pos">{x for x in a if x &gt; 0}</button>
+              <button type="button" class="btn sm sec" data-op="mod">{x % 3 for x in range(10)}</button>
+              <button type="button" class="btn sm sec" data-op="srt">sorted({3, 1, 2})</button>
+            </div>
+            <div class="lab-cells bag-mode" id="cmp-cells"></div>
+            <div class="lab-res" id="cmp-res"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function bindWidget(type) {
+      if (type === 'create') {
+        const box = $('#lab-create');
+        if (!box) return;
+        const cases = {
+          uniq: { items: ['1', '2', '3'], badge: 'type: set', bad: false, info: 'Повторяющиеся 1 и 2 автоматически удалились.' },
+          empty: { items: [], badge: 'type: set', bad: false, info: 'Пустое множество длиной 0.' },
+          dict: { items: ['{} — это dict!'], badge: 'type: dict (ловушка)', bad: true, info: 'Фигурные скобки без элементов создают словарь dict, а не множество!' },
+          str: { items: ['"б"', '"а"', '"н"'], badge: 'len = 3', bad: false, info: 'Из слова "банан" остались только 3 уникальные буквы.' },
+          rng: { items: ['1', '2', '3', '4'], badge: 'len = 4', bad: false, info: 'Множество из чисел от 1 до 4.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#crt-cells').innerHTML = c.items.map(v => `<span class="it ${c.bad ? 'bad' : 'ok'}">${esc(v)}</span>`).join('') || '<span class="it dim">set() (пусто)</span>';
+          $('#crt-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('uniq');
+      }
+
+      if (type === 'lookup') {
+        const inpS = $('#lkp-set'), inpV = $('#lkp-val');
+        if (!inpS) return;
+        const draw = () => {
+          const raw = inpS.value.split(',').map(x => x.trim()).filter(Boolean);
+          const uniq = [...new Set(raw)];
+          const target = inpV.value.trim();
+          const has = uniq.includes(target);
+          $('#lkp-cells').innerHTML = uniq.map(v => `<span class="it ${v === target ? 'ok' : ''}">${esc(v)}</span>`).join('') || '<span class="it dim">set()</span>';
+          $('#lkp-res').innerHTML = `
+            <span class="badge">len(s) = ${uniq.length} (было ${raw.length})</span>
+            <span class="badge ${has ? 'ok' : 'or'}">x in s: ${has ? 'True' : 'False'}</span>
+            <span>Индексов нет: s[0] → TypeError.</span>
+          `;
+        };
+        inpS.oninput = draw;
+        inpV.oninput = draw;
+        draw();
+      }
+
+      if (type === 'hashable') {
+        const box = $('#lab-hashable');
+        if (!box) return;
+        const cases = {
+          int: { ok: true, label: '42', info: 'Целое число (int) неизменяемо — можно хранить в set.' },
+          str: { ok: true, label: '"кот"', info: 'Строка (str) неизменяема — можно хранить в set.' },
+          tuple: { ok: true, label: '(1, 2)', info: 'Кортеж из чисел неизменяем — можно хранить в set.' },
+          list: { ok: false, label: '[1, 2]', info: 'TypeError: unhashable type: "list" — список изменяемый!' },
+          set: { ok: false, label: '{1, 2}', info: 'TypeError: unhashable type: "set" — обычное множество изменяемое!' },
+          frozen: { ok: true, label: 'frozenset({1, 2})', info: 'frozenset неизменяем — его можно вложить в другой set.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#hsh-cells').innerHTML = `<span class="it ${c.ok ? 'ok' : 'bad'}">${esc(c.label)}</span>`;
+          $('#hsh-res').innerHTML = `<span class="badge ${c.ok ? 'ok' : 'or'}">${c.ok ? 'Допустимо' : 'Ошибка TypeError'}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('int');
+      }
+
+      if (type === 'add') {
+        const box = $('#lab-add');
+        if (!box) return;
+        const cases = {
+          add3: { items: [['1', false], ['2', false], ['3', true]], info: 'add(3) добавил новое число 3.' },
+          add2: { items: [['1', false], ['2', false]], info: 'Число 2 уже было во множестве — дубликат не появился.' },
+          upd: { items: [['1', false], ['2', false], ['3', true], ['4', true]], info: 'update([3, 4, 2]) добавил 3 и 4, а повторную 2 проигнорировал.' },
+          updstr: { items: [['1', false], ['2', false], ['"а"', true], ['"б"', true]], info: 'update("аб") распаковал строку по символам.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#add-cells').innerHTML = c.items.map(([v, hi]) => `<span class="it ${hi ? 'ok' : ''}">${esc(v)}</span>`).join('');
+          $('#add-res').innerHTML = `<span class="badge ok">len = ${c.items.length}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('add3');
+      }
+
+      if (type === 'del') {
+        const box = $('#lab-del');
+        if (!box) return;
+        let items = [10, 20, 30];
+        let badge = 'готов';
+        let msg = 'Исходное множество {10, 20, 30}.';
+        const draw = () => {
+          $('#del-cells').innerHTML = items.map(v => `<span class="it">${v}</span>`).join('') || '<span class="it dim">set() (пусто)</span>';
+          $('#del-res').innerHTML = `<span class="badge ${badge.includes('Error') ? 'or' : 'ok'}">${esc(badge)}</span> <span>${esc(msg)}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => {
+          const op = b.dataset.op;
+          if (op === 'reset') {
+            items = [10, 20, 30]; badge = 'сброс'; msg = 'Вернули {10, 20, 30}.';
+          } else if (op === 'disc20') {
+            const had = items.includes(20);
+            items = items.filter(x => x !== 20);
+            badge = 'возврат: None';
+            msg = had ? 'discard(20) удалил 20.' : '20 уже нет — discard(20) спокойно промолчал.';
+          } else if (op === 'disc99') {
+            badge = 'возврат: None';
+            msg = '99 нет во множестве, но discard(99) не вызывает ошибку!';
+          } else if (op === 'rem99') {
+            badge = 'KeyError!';
+            msg = 'remove(99) выбросил KeyError: элемента 99 нет во множестве.';
+          } else if (op === 'pop') {
+            if (!items.length) { badge = 'KeyError!'; msg = 'Нельзя вызвать pop() на пустом множестве!'; }
+            else { const x = items.shift(); badge = `вернул ${x}`; msg = `pop() удалил и вернул произвольный элемент (${x}).`; }
+          } else if (op === 'clear') {
+            items = []; badge = 'возврат: None'; msg = 'clear() очистил всё множество.';
+          }
+          draw();
+        });
+        draw();
+      }
+
+      if (type === 'union' || type === 'inter' || type === 'diff' || type === 'symdiff') {
+        const inpA = $('#op-a'), inpB = $('#op-b');
+        if (!inpA) return;
+        let dir = 'ab';
+        const draw = () => {
+          if (type === 'diff') {
+            $$('#lab-diff button').forEach(b => b.classList.toggle('on', b.dataset.dir === dir));
+          }
+          const a = [...new Set(inpA.value.split(',').map(x => x.trim()).filter(Boolean))];
+          const b = [...new Set(inpB.value.split(',').map(x => x.trim()).filter(Boolean))];
+          const setA = new Set(a), setB = new Set(b);
+          let res = [], expr = '';
+          if (type === 'union') {
+            res = [...new Set([...a, ...b])];
+            expr = 'A | B';
+          } else if (type === 'inter') {
+            res = a.filter(x => setB.has(x));
+            expr = 'A & B';
+          } else if (type === 'diff') {
+            res = dir === 'ab' ? a.filter(x => !setB.has(x)) : b.filter(x => !setA.has(x));
+            expr = dir === 'ab' ? 'A - B' : 'B - A';
+          } else if (type === 'symdiff') {
+            res = [...a.filter(x => !setB.has(x)), ...b.filter(x => !setA.has(x))];
+            expr = 'A ^ B';
+          }
+          $('#op-cells').innerHTML = res.map(v => `<span class="it ok">${esc(v)}</span>`).join('') || '<span class="it dim">set() (пустое множество)</span>';
+          $('#op-res').innerHTML = `<span class="badge ok">${expr} → ${res.length ? `{${res.map(esc).join(', ')}}` : 'set()'}</span> <span>Элементов: ${res.length}</span>`;
+        };
+        if (type === 'diff') {
+          $$('#lab-diff button').forEach(b => b.onclick = () => { dir = b.dataset.dir; draw(); });
+        }
+        inpA.oninput = draw;
+        inpB.oninput = draw;
+        draw();
+      }
+
+      if (type === 'rel') {
+        const box = $('#lab-rel');
+        if (!box) return;
+        const pairs = {
+          sub: { a: [1, 2], b: [1, 2, 3] },
+          eq: { a: [1, 2], b: [2, 1] },
+          dis: { a: [1, 2], b: [3, 4] },
+          mix: { a: [1, 2], b: [2, 3] }
+        };
+        const draw = p => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.p === p));
+          const { a, b } = pairs[p];
+          const setA = new Set(a), setB = new Set(b);
+          const isSub = a.every(x => setB.has(x));
+          const isSup = b.every(x => setA.has(x));
+          const isEq = isSub && isSup;
+          const isStrictSub = isSub && !isEq;
+          const isDis = a.every(x => !setB.has(x));
+          $('#rel-cells').innerHTML = `
+            <span class="it">A: {${a.join(', ')}}</span>
+            <span class="it">B: {${b.join(', ')}}</span>
+          `;
+          $('#rel-res').innerHTML = `
+            <span class="badge ${isSub ? 'ok' : ''}">A &lt;= B: ${isSub ? 'True' : 'False'}</span>
+            <span class="badge ${isStrictSub ? 'ok' : ''}">A &lt; B: ${isStrictSub ? 'True' : 'False'}</span>
+            <span class="badge ${isEq ? 'ok' : ''}">A == B: ${isEq ? 'True' : 'False'}</span>
+            <span class="badge ${isDis ? 'ok' : ''}">isdisjoint: ${isDis ? 'True' : 'False'}</span>
+          `;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.p));
+        draw('sub');
+      }
+
+      if (type === 'comp') {
+        const box = $('#lab-comp');
+        if (!box) return;
+        const cases = {
+          abs: { items: ['1', '2', '3'], badge: 'set', info: 'Модули элементов [-2, 1, 2, -2, 3]: повторная 2 удалилась.' },
+          pos: { items: ['1', '2', '3'], badge: 'set', info: 'Фильтр if x > 0 оставил только положительные уникальные числа.' },
+          mod: { items: ['0', '1', '2'], badge: 'set', info: 'Все возможные остатки от деления на 3.' },
+          srt: { items: ['1', '2', '3'], badge: 'list (не set!)', info: 'sorted() всегда возвращает обычный список list в порядке возрастания.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#cmp-cells').innerHTML = c.items.map(v => `<span class="it ok">${v}</span>`).join('');
+          $('#cmp-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('abs');
+      }
+    }
+
+    const QUIZ = [
+      {
+        q: 'Какой тип данных создаст выражение <code>x = {}</code>?',
+        opts: ['Пустое множество (set)', 'Пустой словарь (dict)', 'Пустой список (list)', 'Ошибку SyntaxError'],
+        ans: 1,
+        why: 'Пустые фигурные скобки {} в Python всегда создают словарь dict. Для пустого множества нужно писать set().'
+      },
+      {
+        q: 'Чему равно <code>len(set("молоко"))</code>?',
+        opts: ['6', '5', '4', '3'],
+        ans: 2,
+        why: 'Во множестве остаются только уникальные буквы: {"м", "о", "л", "к"} — всего 4.'
+      },
+      {
+        q: 'Чем <code>s.discard(5)</code> отличается от <code>s.remove(5)</code>, если числа 5 нет во множестве?',
+        opts: [
+          'discard(5) ничего не делает, а remove(5) вызывает KeyError',
+          'remove(5) ничего не делает, а discard(5) вызывает KeyError',
+          'Оба вызывают ошибку',
+          'discard(5) добавляет 5 во множество'
+        ],
+        ans: 0,
+        why: 'discard() безопасно игнорирует отсутствие элемента, а remove() при его отсутствии выбрасывает KeyError.'
+      },
+      {
+        q: 'Что вернёт выражение <code>{1, 2, 3} - {2, 4}</code>?',
+        opts: ['{1, 3, 4}', '{1, 3}', '{2}', 'Ошибку TypeError'],
+        ans: 1,
+        why: 'Разность A - B оставляет элементы из A, которых нет в B. Число 4 игнорируется, 2 удаляется, остаётся {1, 3}.'
+      },
+      {
+        q: 'Что вернёт выражение <code>{1, 2, 3} ^ {2, 3, 4}</code>?',
+        opts: ['{2, 3}', '{1, 4}', '{1, 2, 3, 4}', 'Ошибку TypeError'],
+        ans: 1,
+        why: 'Оператор ^ (симметрическая разность) оставляет элементы, которые есть ровно в одном из множеств: 1 и 4.'
+      },
+      {
+        q: 'Какой элемент <b>нельзя</b> добавить во множество <code>set</code>?',
+        opts: ['Кортеж (1, 2)', 'Строку "abc"', 'Список [1, 2]', 'frozenset({1, 2})'],
+        ans: 2,
+        why: 'Список — изменяемый (нехэшируемый) тип, поэтому Python запрещает класть его внутрь множества (TypeError).'
+      }
+    ];
+    let qIdx = 0, qPicked = null, qScore = 0, qDone = false, qHistory = [];
+
+    function renderMethods(rows, title = 'Методы и операции', id = 'methods-title') {
+      return `
+        <h2 id="${id}">${esc(title)}</h2>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="${id}">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Метод / оператор</th>
+                <th scope="col">Что делает</th>
+                <th scope="col">Пример → результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([method, description, example, result]) => `<tr>
+                <td><code>${esc(method)}</code></td>
+                <td>${esc(description)}</td>
+                <td><code>${esc(example)}</code> → <code>${esc(result)}</code></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (qDone) {
+        const pct = Math.round((qScore / QUIZ.length) * 100);
+        const verdict = qScore === QUIZ.length
+          ? 'Отличный результат! Все ответы верные.'
+          : qScore >= Math.ceil(QUIZ.length * 0.7)
+            ? 'Хороший результат! Осталось подтянуть пару тонкостей.'
+            : 'Стоит ещё раз пролистать сложные темы и попробовать снова.';
+        return `
+          <div class="quiz-box">
+            <div class="lab-head"><span>Результаты проверки</span><span class="lab-tag">${qScore} из ${QUIZ.length} (${pct}%)</span></div>
+            <div class="tip" style="margin:10px 0">${verdict}</div>
+            <div class="lab-cells" style="flex-direction:column;align-items:stretch;gap:6px;padding:12px">
+              ${qHistory.map((ok, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;background:var(--sheet);border:1px solid var(--bd)">
+                  <span><b>Вопрос ${i + 1}:</b> ${QUIZ[i].q.replace(/<br>/g, ' ')}</span>
+                  <span class="it ${ok ? 'ok' : 'bad'}" style="min-width:auto;padding:3px 9px">${ok ? 'Верно' : 'Ошибка'}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn sm p" id="qRestart">Пройти проверку заново ↺</button>
+            </div>
+          </div>
+        `;
+      }
+      const q = QUIZ[qIdx];
+      return `
+        <div class="quiz-box">
+          <div class="lab-head"><span>Вопрос ${qIdx + 1} из ${QUIZ.length}</span><span class="lab-tag">самопроверка</span></div>
+          <div class="quiz-q" tabindex="-1">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, i) => {
+              let cls = 'btn sec';
+              if (qPicked !== null) {
+                if (i === q.ans) cls = 'btn p';
+                else if (i === qPicked) cls = 'btn';
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${esc(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно!</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Показать результаты →' : 'Следующий вопрос →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheat() {
+      return S.map(scene => {
+        const key = scene.methods || scene.widget;
+        return METHODS[key] ? renderMethods(METHODS[key], scene.navLabel, `cheat-${key}`) : '';
+      }).join('');
+    }
+
+    function renderCard() {
+      const s = S[cur];
+      $('#bar').style.width = `${Math.round(((cur + 1) / S.length) * 100)}%`;
+      const rows = METHODS[s.methods || s.widget];
+
+      if (s.quiz) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div id="quiz-root">${renderQuiz()}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const bindQuiz = () => {
+          $$('.quiz-opts button').forEach(b => b.onclick = () => {
+            qPicked = Number(b.dataset.opt);
+            const ok = qPicked === QUIZ[qIdx].ans;
+            if (ok) qScore++;
+            qHistory[qIdx] = ok;
+            $('#quiz-root').innerHTML = renderQuiz();
+            bindQuiz();
+            $('#quiz-feedback').focus();
+          });
+          const qNext = $('#qNext');
+          if (qNext) {
+            qNext.onclick = () => {
+              if (qIdx === QUIZ.length - 1) {
+                qDone = true;
+              } else {
+                qIdx++;
+                qPicked = null;
+              }
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              const target = qDone ? $('.quiz-box .lab-head') : $('.quiz-q');
+              target?.focus?.();
+            };
+          }
+          const qRestart = $('#qRestart');
+          if (qRestart) {
+            qRestart.onclick = () => {
+              qIdx = 0;
+              qPicked = null;
+              qScore = 0;
+              qDone = false;
+              qHistory = [];
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              $('.quiz-q').focus();
+            };
+          }
+        };
+        bindQuiz();
+        $('#nextBtn').onclick = () => go(cur + 1);
+      } else if (s.cheat) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            ${renderCheat()}
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
+          </div>
+        `;
+        $('#restartBtn').onclick = () => go(0);
+      } else {
+        const lines = s.code.split('\n');
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div class="like"><b>Аналогия.</b> ${s.like}</div>
+            ${s.about.map(p => `<p>${p}</p>`).join('')}
+            <h2>Синтаксис и примеры</h2>
+            <pre tabindex="0" aria-label="Синтаксис и примеры"><code>${s.create.split('\n').map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+            <h2>Пошаговый разбор</h2>
+            <div class="step-layout">
+              <div>
+                <div class="stage ${s.cls}">
+                  <div class="line" id="stepCells"></div>
+                </div>
+                <p class="say" id="stepSay" role="status"></p>
+              </div>
+              <div>
+                <div class="ctrl">
+                  <button type="button" class="btn sec" id="stepPrev">‹ Шаг назад</button>
+                  <button type="button" class="btn p" id="stepNext">Шаг вперёд ›</button>
+                </div>
+                <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${lines.map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+              </div>
+            </div>
+            ${renderWidget(s.widget)}
+            ${rows ? renderMethods(rows) : ''}
+            <div class="tip"><b>Частая ошибка.</b> ${s.trap}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn" ${cur === 0 ? 'disabled' : ''}>← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const prev = $('#stepPrev');
+        const next = $('#stepNext');
+        function showStep() {
+          const index = stepIdx[cur];
+          const [line, cells, explanation] = s.steps[index];
+          $('#stepCells').innerHTML = parseTokens(cells);
+          $('#stepSay').textContent = `Шаг ${index + 1} из ${s.steps.length}: ${explanation}`;
+          $$('#codeLines span').forEach((element, i) => element.classList.toggle('cur', i === line));
+          prev.disabled = index === 0;
+          next.disabled = index === s.steps.length - 1;
+        }
+        prev.onclick = () => {
+          stepIdx[cur]--;
+          showStep();
+          if (prev.disabled) next.focus();
+        };
+        next.onclick = () => {
+          stepIdx[cur]++;
+          showStep();
+          if (next.disabled) prev.focus();
+        };
+        showStep();
+        $('#nextBtn').onclick = () => go(cur + 1);
+        bindWidget(s.widget);
+      }
+
+      const prevBtn = $('#prevBtn');
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      const full = $('#fullBtn');
+      full.hidden = !document.fullscreenEnabled;
+      syncFullscreenButton();
+      full.onclick = () => {
+        const tm = $('#tm');
+        if (!document.fullscreenElement) tm.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+    }
+
+    function syncFullscreenButton() {
+      const full = $('#fullBtn');
+      const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      full.textContent = document.fullscreenElement ? '×' : '⛶';
+      full.setAttribute('aria-label', label);
+      full.title = label;
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function go(i, initial = false) {
+      if (i < 0 || i >= S.length) return;
+      cur = i;
+      seen.add(i);
+      $$('#navList button').forEach((button, index) => {
+        button.classList.toggle('on', index === cur);
+        button.classList.toggle('seen', index !== cur && seen.has(index));
+        if (index === cur) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      renderCard();
+      history.replaceState(null, '', `#s${cur + 1}`);
+      if (!initial) {
+        const heading = $('#card h1');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    renderNav();
+    const initialScene = /^#s(\d+)$/.exec(location.hash);
+    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
+    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
+  </script>
+</body>
+
+</html>

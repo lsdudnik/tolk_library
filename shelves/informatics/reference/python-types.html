@@ -47,12 +47,12 @@
       --bd: rgba(48, 50, 54, .18);
       --or: #E85416;
       --or2: #F68352;
-      --oi: #A14214;
+      --interface-focus: #4B607F;
       --tape: #52555A;
       --ok: #1E8E5A;
       --body: 'Zen Maru Gothic', sans-serif;
       --mono: 'Anonymous Pro', monospace;
-      --head: 'Unbounded', sans-serif;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
       --fs-title: 28px;
       --fs-body: 16px;
       --fs-hint: 14px;
@@ -247,9 +247,9 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
       padding: 0;
       display: grid;
       place-items: center;
@@ -260,6 +260,10 @@
       font: 700 18px/1 var(--mono);
       cursor: pointer;
       transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
     }
 
     .icon-full:hover {
@@ -291,17 +295,6 @@
       margin: 18px 0 8px;
       font: 700 var(--fs-body)/1.55 var(--head);
       color: var(--ink)
-    }
-
-    .grade {
-      display: inline-block;
-      margin-left: 10px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #DFDDD3;
-      color: var(--ink2);
-      font: 700 var(--fs-meta) var(--mono);
-      vertical-align: middle
     }
 
     .lead {
@@ -744,7 +737,6 @@
       {
         t: 'Что такое тип',
         navLabel: 'Что такое <strong>тип</strong>',
-        lvl: 'база',
         like: 'Склад с коробками: на каждой имя и пометка, что внутри лежит.',
         lead: 'У каждого значения в программе есть <span class="key-acc">тип</span> — он определяет, какие операции с этим значением допустимы.',
         about: [
@@ -765,7 +757,6 @@
       {
         t: 'int — целое число',
         navLabel: '<strong>int</strong> — целое число',
-        lvl: 'числа',
         like: 'Счётчик монет: монету пополам не разрезать.',
         lead: 'Тип <span class="key-acc">int</span> хранит целые числа без дробной части — положительные, нулевые и отрицательные.',
         about: [
@@ -786,7 +777,6 @@
       {
         t: 'float — дробное число',
         navLabel: '<strong>float</strong> — дробное число',
-        lvl: 'числа',
         like: 'Линейка с делениями: не каждая длина попадает точно на штрих.',
         lead: 'Тип <span class="key-acc">float</span> представляет числа с дробной частью. В коде дробным разделителем служит <span class="key-acc">точка</span>.',
         about: [
@@ -808,7 +798,6 @@
       {
         t: 'bool — логический тип',
         navLabel: '<strong>bool</strong> — логический тип',
-        lvl: 'логика',
         like: 'Переключатель состояния: либо включён, либо выключен.',
         lead: 'Тип <span class="key-acc">bool</span> имеет ровно два значения: <span class="key-acc">True</span> и <span class="key-acc">False</span>.',
         about: [
@@ -830,7 +819,6 @@
       {
         t: 'None — отсутствие значения',
         navLabel: '<strong>None</strong> — отсутствие значения',
-        lvl: 'база',
         like: 'Пустой слот в инвентаре: слот есть, но предмет в него ещё не положили.',
         lead: 'Объект <span class="key-acc">None</span> (тип <code>NoneType</code>) обозначает отсутствие значения.',
         about: [
@@ -851,7 +839,6 @@
       {
         t: 'str — строка',
         navLabel: '<strong>str</strong> — строка',
-        lvl: 'последовательности',
         like: 'Цепочка символов: знаки идут строго по порядку и не меняются на месте.',
         lead: 'Тип <span class="key-acc">str</span> хранит текст в одинарных или двойных кавычках. Строки <span class="key-acc">неизменяемы</span>.',
         about: [
@@ -873,7 +860,6 @@
       {
         t: 'Индексы и срезы',
         navLabel: '<strong>Индексы</strong> и срезы',
-        lvl: 'последовательности',
         like: 'Нумерация позиций с шагом от начала: первый символ стоит на нулевом шаге.',
         lead: '<span class="key-acc">Индекс</span> указывает позицию элемента в квадратных скобках; срез <code>[start:stop]</code> выделяет фрагмент.',
         about: [
@@ -895,7 +881,6 @@
       {
         t: 'list — список',
         navLabel: '<strong>list</strong> — список',
-        lvl: 'коллекции',
         like: 'Упорядоченный набор элементов, который можно пополнять и менять на месте.',
         lead: 'Тип <span class="key-acc">list</span> хранит упорядоченную последовательность элементов в квадратных скобках и <span class="key-acc">допускает изменения</span>.',
         about: [
@@ -918,7 +903,6 @@
       {
         t: 'tuple — кортеж',
         navLabel: '<strong>tuple</strong> — кортеж',
-        lvl: 'коллекции',
         like: 'Неизменяемая связка значений: элементы на своих местах, менять их нельзя.',
         lead: 'Тип <span class="key-acc">tuple</span> — <span class="key-acc">неизменяемая</span> упорядоченная коллекция, обычно записываемая в круглых скобках.',
         about: [
@@ -939,7 +923,6 @@
       {
         t: 'range — диапазон',
         navLabel: '<strong>range</strong> — диапазон',
-        lvl: 'коллекции',
         like: 'Генератор последовательности по правилу: знает старт, границу и шаг, но не хранит все числа сразу.',
         lead: 'Тип <span class="key-acc">range</span> задаёт арифметическую прогрессию целых чисел: <code>range(start, stop, step)</code>.',
         about: [
@@ -960,7 +943,6 @@
       {
         t: 'set — множество',
         navLabel: '<strong>set</strong> — множество',
-        lvl: 'коллекции',
         like: 'Набор уникальных меток: дубликаты не накапливаются, а проверка наличия работает быстро.',
         lead: 'Тип <span class="key-acc">set</span> хранит неупорядоченную коллекцию <span class="key-acc">уникальных</span> элементов в фигурных скобках.',
         about: [
@@ -983,7 +965,6 @@
       {
         t: 'dict — словарь',
         navLabel: '<strong>dict</strong> — словарь',
-        lvl: 'коллекции',
         like: 'Справочник пар «ключ — значение»: доступ идёт по ключу, а не по порядковому номеру.',
         lead: 'Тип <span class="key-acc">dict</span> хранит пары <span class="key-acc">ключ: значение</span> в фигурных скобках.',
         about: [
@@ -1006,7 +987,6 @@
       {
         t: 'Ссылки и копии',
         navLabel: '<strong>Ссылки</strong> и копии',
-        lvl: 'практика',
         like: 'Два ярлыка на одном объекте: переименование ссылки не создаёт второй объект.',
         lead: 'Переменная в Python хранит <span class="key-acc">ссылку</span> на объект. Присваивание <code>b = a</code> создаёт ещё одну ссылку на тот же объект.',
         about: [
@@ -1028,7 +1008,6 @@
       {
         t: 'Преобразование типов',
         navLabel: '<strong>Преобразование</strong> типов',
-        lvl: 'практика',
         like: 'Приведение данных к нужному виду: например, перевод строки из ввода в число.',
         lead: 'Функции <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code>, <code>list()</code>, <code>tuple()</code>, <code>set()</code> создают <span class="key-acc">новое значение</span> целевого типа.',
         about: [
@@ -1050,7 +1029,6 @@
       {
         t: 'Выбор типа под задачу',
         navLabel: '<strong>Выбор типа</strong> под задачу',
-        lvl: 'итог',
         like: 'Подбор структуры данных под задачу: не каждый контейнер одинаково удобен.',
         lead: 'Выбор типа зависит от того, <span class="key-acc">изменяются ли данные</span>, важен ли порядок, нужен ли поиск по ключу и допустимы ли дубликаты.',
         about: [
@@ -1071,7 +1049,6 @@
       {
         t: 'Шпаргалка',
         navLabel: '<strong>Шпаргалка</strong>',
-        lvl: 'сводка',
         like: 'Краткий лист быстрого доступа: пример создания, изменяемость и главное правило каждого типа.',
         lead: 'Сводная таблица типов данных Python для быстрой проверки при написании и разборе кода.',
         cheatTable: [
@@ -1170,7 +1147,7 @@
       btn.type = 'button';
       btn.setAttribute('aria-label', item.t);
       btn.innerHTML = `<b>${idx + 1}</b><span>${item.navLabel}</span>`;
-      btn.onclick = () => go(idx);
+      btn.onclick = () => go(idx, true);
       navListEl.append(btn);
     });
 
@@ -1316,9 +1293,9 @@
       cardEl.style.animation = '';
 
       cardEl.innerHTML = `
-        <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран">⛶</button>
+        <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран"${document.fullscreenEnabled ? '' : ' hidden'}>⛶</button>
         <div class="body">
-          <h1 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)} <span class="grade">${esc(item.lvl)}</span></h1>
+          <h1 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)}</h1>
           <p class="lead">${item.lead}</p>
           <div class="like"><b>Аналогия.</b> ${item.like}</div>
           ${aboutHtml}
@@ -1371,7 +1348,11 @@
       });
 
       history.replaceState(null, '', `#s${cur + 1}`);
-      if (focusTopic) $('h1', cardEl).focus();
+      if (focusTopic) {
+        const heading = $('h1', cardEl);
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
     }
 
     function codeLinesHtml(codeStr) {

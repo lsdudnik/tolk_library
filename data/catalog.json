@@ -403,6 +403,32 @@
       "order": 12
     },
     {
+      "id": "python-list-methods",
+      "title": "Методы и функции списков в Python",
+      "description": "Методы списков Python: добавление, удаление, поиск, сортировка и копирование. Есть пошаговые примеры, песочницы и шпаргалка.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "reference",
+      "keywords": ["python", "списки", "list", "методы списков", "сортировка"],
+      "url": "shelves/informatics/reference/python-list-methods.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 13
+    },
+    {
+      "id": "python-set-methods",
+      "title": "Множества (set) в Python",
+      "description": "Множества в Python: создание, уникальность элементов, объединение, пересечение и разность. Есть пошаговые примеры, песочницы, самопроверка и шпаргалка.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "reference",
+      "keywords": ["python", "множества", "set", "объединение", "пересечение", "разность"],
+      "url": "shelves/informatics/reference/python-set-methods.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 14
+    },
+    {
       "id": "logic-digger",
       "title": "Логический спуск",
       "description": "13 заданий по системам счисления и логике: перевод чисел, диапазоны, логические условия и финальная таблица истинности. Получайте подсказки, сохраняйте прогресс и собирайте награды за правильные ответы.",
