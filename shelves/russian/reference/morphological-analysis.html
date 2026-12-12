@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description" content="Интерактивный справочник: порядок морфологического разбора для всех частей речи, подсказки и образцы.">
+  <title>Морфологический разбор слова — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/russian/reference/morphological-analysis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Морфологический разбор слова — ТОЛКовая методичка">
+  <meta property="og:description" content="Интерактивный справочник: порядок морфологического разбора для всех частей речи, подсказки и образцы.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/russian/reference/morphological-analysis.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/morphological-analysis.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Морфологический разбор слова — ТОЛКовая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Морфологический разбор слова — ТОЛКовая методичка">
+  <meta name="twitter:description" content="Интерактивный справочник: порядок морфологического разбора для всех частей речи, подсказки и образцы.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/morphological-analysis.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+/* Shared tokens used by material pages and site chrome. */
+:root {
+  --interface-text-small: .875rem;
+  --interface-target-size: 44px;
+  --interface-focus: #A14214;
+}
+
+:root {
+  --material-paper-warm: #D8D6C9;
+  --material-paper: #F5F5F5;
+  --material-ink: #303236;
+  --material-ink-soft: #52555A;
+  --material-accent: #E85416;
+  --material-action: var(--interface-focus);
+  --material-body-font: 'Zen Maru Gothic', system-ui, sans-serif;
+  --material-heading-font: 'Unbounded', system-ui, sans-serif;
+  --material-mono-font: 'Anonymous Pro', monospace;
+  --material-title: clamp(2rem, 5vw, 3rem);
+  --material-section: clamp(1.375rem, 3vw, 1.875rem);
+  --material-panel: clamp(1.125rem, 2vw, 1.25rem);
+  --material-lead: 1.125rem;
+  --material-text: 1rem;
+  --material-caption: .75rem;
+  --material-value: 1.375rem;
+  --material-gutter: clamp(.75rem, 3vw, 2rem);
+}
+
+.material-page,
+.material-page *,
+.material-page *::before,
+.material-page *::after {
+  box-sizing: border-box;
+}
+
+.material-page {
+  margin: 0;
+  background: var(--material-paper-warm);
+  color: var(--material-ink);
+  font: var(--material-text)/1.55 var(--material-body-font);
+}
+
+.material {
+  width: min(60rem, calc(100% - 2 * var(--material-gutter)));
+  margin: clamp(1rem, 5vw, 4rem) auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid rgba(48, 50, 54, .16);
+  border-radius: .5rem;
+  background: var(--material-paper);
+  overflow-wrap: anywhere;
+}
+
+.material--wide {
+  width: min(90rem, calc(100% - 2 * var(--material-gutter)));
+}
+
+@media (max-height: 800px) {
+  .material-page { --material-title: var(--compact-title); }
+
+  .material {
+    margin-block: 1rem;
+    padding-block: clamp(1rem, 3vh, 1.5rem);
+  }
+}
+
+.material-title {
+  margin: 0 0 .75rem;
+  font: 500 var(--material-title)/1.15 var(--material-heading-font);
+  letter-spacing: -.035em;
+}
+
+.material-lead {
+  margin: 0 0 1.5rem;
+  color: var(--material-ink-soft);
+  font-size: var(--material-lead);
+}
+
+.material-prose { max-width: 65ch; }
+
+.material a { color: var(--material-action); }
+
+.material :is(img, svg, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+.material :is(button, input, select, textarea) { font: inherit; }
+
+.material :is(button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"])) {
+  min-width: var(--interface-target-size);
+  min-height: var(--interface-target-size);
+  max-width: 100%;
+}
+
+.material :focus-visible {
+  outline: 3px solid var(--interface-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material,
+  .material *,
+  .material *::before,
+  .material *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+:root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:32px}
+.pos,.traps{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.group{margin:1rem 0 .25rem;font-size:var(--fs-hint);color:#52555A}
+button.chip{min-height:44px;padding:.4rem .9rem;border:1px solid #52555A;border-radius:2rem;background:transparent;color:#303236;font:500 var(--fs-body) var(--material-body-font);cursor:pointer}
+button.chip[aria-pressed=true]{background:#303236;color:#F5F5F5}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--interface-focus);outline-offset:2px}
+.material-title{font-size:clamp(1.35rem,7vw,var(--material-title))}
+h2{font:500 var(--fs-title)/1.16 var(--material-heading-font);margin:2rem 0 .5rem;letter-spacing:-.03em}
+#card{scroll-margin-top:16px}
+.sample{font-size:var(--fs-body);border-left:4px solid #E85416;padding:.5rem 1rem;background:#D8D6C9}
+.sample mark{background:#303236;color:#F5F5F5;padding:0 .25em;border-radius:.2em}
+details{border-bottom:1px solid rgba(48,50,54,.2)}
+summary{min-height:44px;padding:.6rem 0;cursor:pointer;font-weight:700}
+details p{margin:0 0 .75rem}
+.how{font-size:var(--fs-hint);color:#52555A}
+
+.material-lead.material-prose{max-width:none}
+[data-embed-workspace]:fullscreen{overflow:auto;background:var(--material-paper);padding:clamp(1rem,4vw,2.5rem)}
+#pos,#bar{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center}
+#pos .fullscreen{width:44px;padding:0;font-size:1.375rem}
+#bar{margin-top:1.5rem}
+button:disabled{opacity:.35;cursor:default}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr));gap:.6rem}
+.tile,.flip{min-height:64px;padding:.8rem 1rem;text-align:left;border:0;border-left:6px solid #E85416;border-radius:.5rem;background:#D8D6C9;color:#303236;font:700 var(--fs-body) var(--material-body-font);cursor:pointer;transition:transform .2s,background .2s}
+.tile:hover,.flip:hover{transform:translateY(-3px);background:#303236;color:#F5F5F5}
+.flip{display:block;width:100%;margin:.5rem 0}
+.flip span{display:block;margin-top:.5rem;font-weight:400}
+.sample{line-height:3;font-size:clamp(1.125rem,3vw,var(--fs-title))}
+.w{font:inherit;color:inherit;background:none;border:0;padding:0 .1em;min-height:44px;position:relative;cursor:pointer}
+.w::after{content:"";position:absolute;left:0;bottom:0;height:8px;width:0;background-repeat:repeat-x;transition:width .5s ease}
+.w.on::after{width:100%}.rn.on{opacity:.55}
+.rs::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4H16' fill='none' stroke='%23E85416' stroke-width='2' /%3E%3C/svg%3E")}.rp::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 2H16M0 6H16' fill='none' stroke='%23E85416' stroke-width='2' /%3E%3C/svg%3E")}.rd::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M2 4H12' fill='none' stroke='%23E85416' stroke-width='2' /%3E%3C/svg%3E")}.ro::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4Q4 0 8 4T16 4' fill='none' stroke='%23E85416' stroke-width='2' /%3E%3C/svg%3E")}.rc::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 4H8M11 4H13' fill='none' stroke='%23E85416' stroke-width='2' /%3E%3C/svg%3E")}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{margin:.5rem 0;border:1px solid rgba(48,50,54,.25);border-radius:.5rem;overflow:hidden}
+.head{width:100%;min-height:52px;padding:.6rem 1rem;text-align:left;border:0;background:none;font:700 var(--fs-body) var(--material-body-font);color:#303236;cursor:pointer;counter-increment:s}
+.head::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:.75rem;border-radius:50%;background:#D8D6C9}
+.open{border-color:#E85416!important}.open .head::before{background:#E85416;color:#F5F5F5}
+.steps div{padding:0 1rem;animation:in .35s ease}
+progress{width:100%;height:8px;accent-color:#E85416}
+.chip.main{background:#303236;color:#F5F5F5}
+.scene{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.6rem}
+.answers .tile{opacity:1;text-align:center;color:#303236}
+.answers .tile:hover:enabled{color:#F5F5F5}
+.answers .tile:disabled{transform:none;background:#D8D6C9}
+.answers .yes,.answers .yes:disabled{background:#303236;color:#F5F5F5}
+.answers .no{border-left-style:dashed;text-decoration:line-through}
+.verdict{font-weight:700;min-height:3em}
+textarea,input,select{display:block;width:100%;min-height:44px;margin:.35rem 0 .75rem;padding:.5rem .75rem;border:1px solid #52555A;border-radius:.5rem;background:#F5F5F5;color:#303236;font:400 var(--fs-body) var(--material-body-font)}
+label{display:block;font-weight:700}label .how{display:block;font-weight:400}
+.w.cur{background:#F5F5F5;border-radius:.25rem}.rn{opacity:.55}
+  </style>
+</head>
+<body class="material-page">
+  <main class="material">
+    <h1 class="material-title">Морфологический разбор слова</h1>
+    <p class="material-lead material-prose">Справочник по морфологическому разбору слов (разбору под цифрой 3). Выберите часть речи в содержании, чтобы посмотреть порядок разбора, подсказки по определению признаков слова и образец записи в тетради. В разделе «Своё предложение» можно оформить разбор слова из своего примера.</p>
+    <div data-embed-workspace>
+      <nav id="pos" aria-label="Навигация по справочнику"></nav>
+      <section id="card"></section>
+      <nav id="bar" aria-label="Переход по сценам"></nav>
+    </div>
+    <script>
+'use strict';
+// [название, группа, вопрос, предложение, слово, начальная форма, постоянные, как, непостоянные, как, роль, как]
+const POS = [
+['Существительное','Самостоятельные','Кто? Что?','Ребята гуляли в парке.','парке','парк (что?)','нарицательное, неодушевлённое, мужской род, 2-е склонение','Нарицательное или собственное; «кого?» или «что?» в винительном множественного; род; склонение по начальной форме.','предложный падеж, единственное число','Задайте вопрос от связанного слова: гуляли (в чём?) в парке.','обстоятельство места (где?)','Подлежащее, дополнение, обстоятельство и др.'],
+['Прилагательное','Самостоятельные','Какой? Чей?','Мы увидели высокую гору.','высокую','высокий','качественное','Качественное (есть степени сравнения, краткая форма), относительное или притяжательное.','полная форма, положительная степень, женский род, единственное число, винительный падеж','Род, число и падеж такие же, как у существительного «гору».','определение','Чаще определение или часть сказуемого.'],
+['Числительное','Самостоятельные','Сколько? Который?','В классе пять окон.','пять','пять','количественное, простое, целое','Количественное или порядковое; простое, сложное или составное; для количественных – целое, дробное, собирательное.','именительный падеж','У порядковых укажите также род и число.','часть подлежащего «пять окон»','Количественное вместе с существительным обычно образует один член предложения.'],
+['Местоимение','Самостоятельные','Кто? Какой? Сколько?','Вечером я позвонил ей.','ей','она','личное, 3-е лицо','Определите разряд; у личных – лицо.','дательный падеж, единственное число, женский род','Указывайте те формы, которые есть у этого местоимения.','дополнение','Задайте вопрос: позвонил (кому?) ей.'],
+['Глагол','Самостоятельные','Что делать? Что сделать?','Утром брат прочитал письмо.','прочитал','прочитать','совершенный вид, переходный, невозвратный, 1-е спряжение','Вид по вопросу; переходность по винительному без предлога; возвратность по -ся; спряжение по окончаниям или инфинитиву.','изъявительное наклонение, прошедшее время, единственное число, мужской род','В прошедшем времени есть род, в настоящем и будущем – лицо.','сказуемое','Инфинитив может быть разными членами предложения.'],
+['Причастие','Особые формы','Какой? Что делающий?','Мы шли по дороге, засыпанной листьями.','засыпанной','засыпанный (от «засыпать»)','страдательное, прошедшее время, совершенный вид, невозвратное','Действительное или страдательное, время, вид, возвратность.','полная форма, женский род, единственное число, дательный падеж','Согласуется с существительным «дороге».','весь оборот «засыпанной листьями» — определение к слову «дороге»','Волнистой линией подчеркните весь оборот, включая зависимое слово «листьями».'],
+['Деепричастие','Особые формы','Что делая? Что сделав?','Вернувшись домой, он позвонил другу.','Вернувшись','вернуться (глагол, от которого образовано)','совершенный вид, непереходное, возвратное, неизменяемое','Вид, переходность, возвратность.','нет: деепричастие не изменяется','Окончания у деепричастия нет.','обстоятельство в составе деепричастного оборота','Обозначает добавочное действие.'],
+['Наречие','Самостоятельные','Как? Где? Когда?','Дети громко смеялись.','громко','громко','образа действия, неизменяемое','Определите разряд по значению и вопросу. Если школьная схема требует указать степень сравнения, у «громко» она положительная (сравните: «громче»).','нет: наречие не изменяется','Наречие не склоняется и не спрягается.','обстоятельство образа действия','Смеялись (как?) громко.'],
+['Категория состояния','Самостоятельные','Каково?','На улице холодно.','холодно','холодно','обозначает состояние среды, неизменяемое','Определите, какое состояние обозначает слово. Если школьная схема требует указать степень сравнения, у «холодно» она положительная (сравните: «холоднее»).','нет: слово не изменяется','У слова нет форм рода, числа или падежа.','сказуемое в безличном предложении','Подлежащего нет и подставить его нельзя.'],
+['Предлог','Служебные','Вопроса нет','Книга лежит на столе.','на','на','непроизводный, простой, неизменяемый','Производный или нет; простой или составной.','связывает слова «лежит» и «столе», употреблён с предложным падежом','Покажите, какие слова связывает.','не является членом предложения','Подчёркивают вместе с существительным, но сам членом не является.'],
+['Союз','Служебные','Вопроса нет','Пошёл дождь, и мы вернулись.','и','и','сочинительный, соединительный, простой, непроизводный, неизменяемый','Сочинительный или подчинительный; разряд по значению.','связывает части сложносочинённого предложения','Однородные члены или части сложного предложения.','не является членом предложения','Служит для связи.'],
+['Частица','Служебные','Вопроса нет','Даже он удивился.','Даже','даже','смысловая (усилительная), непроизводная, неизменяемая','Формообразующая (бы, пусть, давай) или смысловая.','выделяет слово «он»','Укажите, какой оттенок вносит.','не является членом предложения','Исключение: «не» подчёркивают вместе со словом, к которому относится.'],
+['Междометие','Особая часть речи','Вопроса нет','Ах, дождь пошёл!','Ах','ах','непроизводное, неизменяемое, выражает чувство (удивление)','Что выражает: чувство, побуждение, этикет.','нет','Междометие не изменяется.','не является членом предложения','Отделяется запятой или восклицательным знаком.']
+];
+// [начало, слово, конец, варианты, номер верного, объяснение]
+const TRAPS = [
+['','Стекло',' разбилось.',['Существительное','Глагол'],0,'Что разбилось? Стекло – предмет.'],
+['Молоко ','стекло',' на пол.',['Существительное','Глагол'],1,'Молоко что сделало? Стекло, то есть стекало.'],
+['','В течении',' реки есть пороги.',['Производный предлог','Предлог и существительное'],1,'В чём? В течении: это движение воды. Пишем -и.'],
+['','В течение',' часа шёл дождь.',['Производный предлог','Предлог и существительное'],0,'Значение времени, это предлог. Пишем -е.'],
+['Мы ','тоже',' пойдём.',['Союз','Местоимение с частицей'],0,'«Тоже» можно заменить на «и»: и мы пойдём.'],
+['Он сказал ','то же',' самое.',['Союз','Местоимение с частицей'],1,'Это местоимение «то» и частица «же». Пишем раздельно.']
+];
+// группы слов и их роль: s подлежащее, p сказуемое, d дополнение, o определение, c обстоятельство
+const PARSE = ['Ребята:s|гуляли:p|в парке:c|.','Мы:s|увидели:p|высокую:o|гору:d|.','В классе:c|пять окон:s|.','Вечером:c|я:s|позвонил:p|ей:d|.','Утром:c|брат:s|прочитал:p|письмо:d|.','Мы:s|шли:p|по дороге:c|,|засыпанной листьями:o|.','Вернувшись домой:c|,|он:s|позвонил:p|другу:d|.','Дети:s|громко:c|смеялись:p|.','На улице:c|холодно:p|.','Книга:s|лежит:p|на столе:c|.','Пошёл:p|дождь:s|,|и:-|мы:s|вернулись:p|.','Даже:-|он:s|удивился:p|.','Ах:-|,|дождь:s|пошёл:p|!'];
+const ROLES = {s:'подлежащее – одна черта',p:'сказуемое – две черты',d:'дополнение – пунктир',o:'определение – волнистая линия',c:'обстоятельство – точка-тире','-':'не член предложения – не подчёркиваем'};
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const btn = (text, fn, cls = 'chip') => { const b = el('button', text, cls); b.type = 'button'; b.onclick = () => fn(b); return b; };
+const stage = document.getElementById('card'), pos = document.getElementById('pos'), bar = document.getElementById('bar');
+const titles = ['Содержание', 'Как подчёркивать', ...POS.map(p => p[0]), 'Слова-ловушки', 'Своё предложение'];
+const sampleQuestions = ['в чём?', 'какую?', 'сколько?', 'кому?', 'что сделал?', 'какой?', 'что сделав?', 'как?', 'каково?'];
+let now = 0;
+
+function sentenceView(parse, target, status) {
+  const box = el('p', '', 'sample');
+  parse.split('|').forEach(part => {
+    const [text, r] = part.split(':');
+    if (!r) { box.append(text); return; }
+    if (box.textContent) box.append(' ');
+    const w = btn('', b => { b.classList.add('on'); status.textContent = `«${text}»: ${ROLES[r]}.`; }, 'w r' + (r === '-' ? 'n' : r));
+    const at = target ? text.split(' ').indexOf(target) : -1;
+    text.split(' ').forEach((t, i) => { if (i) w.append(' '); w.append(i === at ? el('mark', t) : t); });
+    box.append(w);
+  });
+  return box;
+}
+
+function contents() {
+  const groups = [['Начните здесь', [1]], ...[...new Set(POS.map(p => p[1]))].map(g => [g, POS.map((p, i) => p[1] === g ? i + 2 : 0).filter(Boolean)]), ['Практика', [titles.length - 2, titles.length - 1]]];
+  return groups.flatMap(([name, ids]) => { const box = el('div', '', 'toc'); ids.forEach(i => box.append(btn(titles[i], () => go(i), 'tile'))); return [el('p', name, 'group'), box]; });
+}
+
+function legend() {
+  const status = el('p', 'Нажмите на каждое слово – под ним появится линия.', 'how'); status.setAttribute('role', 'status');
+  return [el('p', 'В синтаксическом разборе у каждого члена предложения своя линия.'), sentenceView('Весёлые:o|дети:s|быстро:c|строят:p|крепость:d|.', '', status), status];
+}
+
+function part(i) {
+  const [name, , q, , word, start, perm, permHow, vary, varyHow, role, roleHow] = POS[i];
+  const aux = ['Предлог','Союз','Частица','Междометие'].includes(name);
+  const rows = [
+    [aux ? 'Часть речи' : 'Часть речи и начальная форма', aux ? name : `${name}. Начальная форма – ${start}`, aux ? 'К служебным словам и междометиям вопрос не задают.' : `задайте вопрос. ${q}`],
+    [aux ? 'Морфологические признаки' : 'Постоянные признаки', perm, permHow],
+    [aux ? 'Что делает в предложении' : 'Непостоянные признаки', vary, varyHow],
+    ['Роль в предложении', role, roleHow]
+  ];
+  const status = el('p', 'Нажимайте на слова: появятся школьные подчёркивания.', 'how'); status.setAttribute('role', 'status');
+  const sample = sentenceView(PARSE[i], word, status);
+  const steps = el('ol', '', 'steps');
+  let open = 0;
+  const cards = rows.map(([t, a, how], n) => {
+    const li = el('li'), b = btn(t, () => reveal(n), 'head'), body = el('div');
+    b.setAttribute('aria-expanded', 'false'); body.hidden = true;
+    body.append(el('p', a), el('p', `Как определить: ${how}`, 'how'));
+    li.append(b, body); steps.append(li); return { li, b, body };
+  });
+  const notebook = el('section');
+  notebook.hidden = true;
+  const question = aux ? '' : ` (${sampleQuestions[i]})`;
+  const lines = el('ol');
+  lines.append(
+    el('li', `${word}${question} — ${name.toLowerCase()}${aux ? '.' : `; начальная форма — ${start}.`}`),
+    el('li', `${aux ? 'Морфологические признаки' : 'Постоянные признаки'}: ${perm}.`),
+    el('li', `${aux ? 'Употребление в предложении' : 'Непостоянные признаки'}: ${vary}.`),
+    el('li', `Роль в предложении: ${role}.`)
+  );
+  notebook.append(el('h3', 'Образец записи в тетради'), lines);
+  function reveal(n) {
+    const card = cards[n];
+    card.body.hidden = false;
+    card.li.classList.add('open');
+    card.b.setAttribute('aria-expanded', 'true');
+    open = cards.filter(card => !card.body.hidden).length;
+    meter.value = open;
+    notebook.hidden = open < cards.length;
+  }
+  const meter = el('progress'); meter.max = 4; meter.value = 0; meter.setAttribute('aria-label', 'Открыто шагов разбора');
+  const tools = el('div', '', 'pos');
+  tools.append(
+    btn('Следующий шаг', () => { const n = cards.findIndex(c => c.body.hidden); if (n >= 0) reveal(n); }, 'chip main'),
+    btn('Подчеркнуть всё', () => sample.querySelectorAll('.w').forEach(w => w.classList.add('on'))),
+    btn('Сначала', () => render()));
+  return [sample, status, meter, steps, tools, notebook];
+}
+
+let quiz = 0, score = 0, picked = null;
+function traps() {
+  if (quiz === TRAPS.length) return [el('p', `Готово! Верных ответов: ${score} из ${TRAPS.length}.`, 'sample'), btn('Пройти ещё раз', () => { quiz = score = 0; picked = null; render(); }, 'chip main')];
+  const [before, word, after, options, right, why] = TRAPS[quiz];
+  const line = el('p', before, 'sample'); line.append(el('mark', word), after);
+  const status = el('p', '', 'verdict'); status.setAttribute('role', 'status');
+  const box = el('div', '', 'answers');
+  const onward = btn(quiz === TRAPS.length - 1 ? 'Показать результат' : 'Следующее слово →', () => { quiz++; picked = null; render(); }, 'chip main');
+  function mark(n) {
+    [...box.children].forEach((b, i) => { b.disabled = true; if (i === right) { b.classList.add('yes'); b.textContent = `✓ ${options[i]}`; } else if (i === n) { b.classList.add('no'); b.textContent = `✗ ${options[i]}`; } });
+    status.textContent = `${n === right ? 'Верно.' : 'Не совсем.'} ${why}`; onward.hidden = false;
+  }
+  options.forEach((o, n) => box.append(btn(o, () => { picked = n; if (n === right) score++; mark(n); }, 'tile')));
+  onward.hidden = true;
+  if (picked !== null) mark(picked);
+  return [el('p', `Задание ${quiz + 1} из ${TRAPS.length}. Какая часть речи выделена? Нажмите на ответ.`), line, box, status, onward];
+}
+
+let text = '', words = [], cur = -1;
+const MEMBERS = [['s','Подлежащее'],['p','Сказуемое'],['d','Дополнение'],['o','Определение'],['c','Обстоятельство'],['n','Не член']];
+function own() {
+  const label = el('label', 'Ваше предложение'); label.htmlFor = 'own';
+  const area = el('textarea'); area.id = 'own'; area.rows = 2; area.value = text; area.placeholder = 'Например: Тёплый ветер тихо качает ветки.';
+  const line = el('p', '', 'sample'), panel = el('div'), status = el('p', '', 'how'); status.setAttribute('role', 'status');
+  function draw() {
+    line.hidden = !words.length; line.replaceChildren();
+    words.forEach((w, i) => { if (i) line.append(' '); const b = btn(w.w, () => { cur = i; draw(); }, 'w' + (w.r ? ` on r${w.r}` : '') + (i === cur ? ' cur' : '')); b.setAttribute('aria-pressed', i === cur); line.append(b, w.tail); });
+    panel.replaceChildren();
+    const w = words[cur]; if (!w) return;
+    const members = el('div', '', 'pos');
+    MEMBERS.forEach(([r, name]) => { const b = btn(name, () => { w.r = r; draw(); }); b.setAttribute('aria-pressed', w.r === r); members.append(b); });
+    const select = el('select'); select.setAttribute('aria-label', 'Часть речи'); select.append(new Option('Выберите часть речи', ''));
+    POS.forEach((p, i) => select.append(new Option(p[0], i))); select.value = w.pos;
+    select.onchange = () => { w.pos = select.value; w.f = []; draw(); };
+    panel.append(el('p', `Слово «${w.w}». Какой это член предложения?`), members, select);
+    if (w.pos === '') return;
+    const p = POS[w.pos];
+    const fields = [['Начальная форма', 'Какая форма слова стоит в словаре?'], ['Постоянные признаки', p[7]], ['Непостоянные признаки', p[9]]];
+    if (p[2] !== 'Вопроса нет') fields.unshift(['Вопрос к слову', `Возможные вопросы: ${p[2]}`]);
+    fields.forEach(([name, hint], n) => { const l = el('label', name), input = el('input'); input.value = w.f[n] || ''; input.oninput = () => w.f[n] = input.value; l.append(input, el('span', hint, 'how')); panel.append(l); });
+    panel.append(btn('Скопировать разбор', async () => {
+      const role = MEMBERS.find(m => m[0] === w.r);
+      const out = `${w.w} – ${p[0].toLowerCase()}\n${fields.map(([name], n) => `${name}: ${w.f[n] || '…'}`).join('\n')}\nРоль в предложении: ${role ? role[1].toLowerCase() : '…'}`;
+      try { await navigator.clipboard.writeText(out); status.textContent = 'Разбор скопирован.'; } catch { status.textContent = out; }
+    }, 'chip main'), status);
+  }
+  const start = btn('Разобрать', () => { text = area.value.trim(); words = [...text.matchAll(/([\p{L}\d]+(?:-[\p{L}\d]+)*)([^\p{L}\d\s]*)/gu)].map(m => ({ w: m[1], tail: m[2], r: '', pos: '', f: [] })); cur = words.length ? 0 : -1; draw(); if (!words.length) area.focus(); }, 'chip main');
+  draw();
+  return [el('p', 'Введите предложение, нажмите на слово и отметьте, что это. Линия появится сама, а к части речи откроются подсказки. Признаки определяете вы: программа их не угадывает.'), label, area, start, line, panel];
+}
+
+function render() {
+  const h = el('h2', titles[now]); h.tabIndex = -1;
+  const body = now === 0 ? contents() : now === 1 ? legend() : now === titles.length - 2 ? traps() : now === titles.length - 1 ? own() : part(now - 2);
+  const scene = el('div', '', 'scene'); scene.append(h, ...body); stage.replaceChildren(scene);
+  count.textContent = now ? `${now} из ${titles.length - 1}` : '';
+  prev.disabled = !now; next.hidden = now === titles.length - 1;
+}
+function go(i) { now = Math.max(0, Math.min(titles.length - 1, i)); render(); stage.querySelector('h2').focus({ preventScroll: true }); stage.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+
+const prev = btn('← Назад', () => go(now - 1)), next = btn('Дальше →', () => go(now + 1)), count = el('span', '', 'how');
+pos.append(btn('☰ Содержание', () => go(0)));
+if (document.fullscreenEnabled) {
+  const workspace = pos.parentElement;
+  const fullscreen = btn('⛶', () => document.fullscreenElement ? document.exitFullscreen() : workspace.requestFullscreen(), 'chip fullscreen');
+  const updateFullscreenLabel = () => {
+    const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+    fullscreen.setAttribute('aria-label', label);
+    fullscreen.title = label;
+  };
+  updateFullscreenLabel();
+  document.addEventListener('fullscreenchange', updateFullscreenLabel);
+  pos.append(fullscreen);
+}
+bar.append(prev, count, next);
+document.addEventListener('keydown', e => { if (e.target.closest('input, textarea, select')) return; if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(now + 1); if (e.key === 'ArrowLeft') go(now - 1); });
+render();
+</script>
+  </main>
+</body>
+</html>

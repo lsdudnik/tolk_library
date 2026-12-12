@@ -675,6 +675,26 @@
       "homeOrder": 2
     },
     {
+      "id": "morphological-analysis",
+      "title": "Морфологический разбор слова",
+      "description": "Интерактивный справочник: порядок морфологического разбора для всех частей речи, подсказки и образцы.",
+      "subjectId": "russian",
+      "sectionId": "russian",
+      "formatId": "reference",
+      "keywords": [
+        "русский язык",
+        "морфологический разбор",
+        "разбор под цифрой 3",
+        "части речи",
+        "справочник"
+      ],
+      "url": "shelves/russian/reference/morphological-analysis.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 3
+    },
+    {
       "id": "inheritance",
       "title": "Наследование признаков",
       "description": "Разберите решётку Пеннета, доминирование и сцепление с полом: собирайте скрещивания, смотрите генотипы и фенотипы потомства, проверяйте себя по шпаргалке.",
