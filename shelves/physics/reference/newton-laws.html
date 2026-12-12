@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#F5F5F5">
-<meta name="description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<meta name="description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
 <title>Законы Ньютона — ТОЛКовая методичка</title>
 <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ТОЛКовая методичка">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Законы Ньютона — ТОЛКовая методичка">
-<meta property="og:description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<meta property="og:description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
 <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
 <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
 <meta property="og:image:type" content="image/png">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Законы Ньютона — ТОЛКовая методичка">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Законы Ньютона — ТОЛКовая методичка">
-<meta name="twitter:description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<meta name="twitter:description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
 <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -459,16 +459,20 @@
     line-height: 1.55;
   }
 
-  .formula-strip {
+  .formula-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 12px 18px;
+  }
+  .formula-box {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
     background: var(--or-bg);
     border: 1.5px solid rgba(232, 84, 22, 0.3);
     border-radius: 10px;
-    padding: 14px 18px;
+    padding: 12px 16px;
   }
 
   /* Типографические формулы с обыкновенными дробями и векторами */
@@ -483,9 +487,10 @@
     color: var(--ink);
     vertical-align: middle;
   }
-  .formula.big {
-    font-size: clamp(1.125rem, 2.6vw, var(--fs-hero));
-    color: var(--or);
+  .formula-box .formula {
+    font-size: var(--fs-code);
+    line-height: 1.45;
+    color: var(--oi);
     font-weight: 700;
   }
   .formula var {
@@ -547,9 +552,12 @@
   }
 
   .formula-desc {
-    font-size: var(--fs-body);
-    color: var(--ink);
+    flex: 1 1 280px;
+    min-width: 0;
     max-width: 62ch;
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    color: var(--ink);
   }
 
   .info-grid {
@@ -752,33 +760,6 @@
       animation: none !important;
     }
   }
-
-  /* Чистые стили для печати шпаргалки */
-  @media print {
-    body {
-      background: #FFFFFF !important;
-      font-size: 12pt;
-    }
-    #nav, .pbar, .scene-footer, #fullscreenBtn,
-    .cheat-filters, .site-header, .site-footer {
-      display: none !important;
-    }
-    .main {
-      padding: 0 !important;
-      display: block !important;
-    }
-    .card {
-      box-shadow: none !important;
-      border: none !important;
-      max-width: 100% !important;
-      padding: 0 !important;
-    }
-    .law-card, .algo-step, .callout {
-      break-inside: avoid;
-      border: 1px solid #999 !important;
-      opacity: 1 !important;
-    }
-  }
 </style>
 </head>
 <body class="material-page">
@@ -818,14 +799,13 @@
      ХЕЛПЕРЫ ДЛЯ МАТЕМАТИЧЕСКИХ ФОРМУЛ (ОБЫКНОВЕННЫЕ ДРОБИ И ВЕКТОРЫ)
      ========================================================================== */
   const F = html => `<span class="formula">${html}</span>`;
-  const FBig = html => `<span class="formula big">${html}</span>`;
   const Frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
   const Vec = sym => `<span class="vec">${sym}</span>`;
   const V = sym => `<var>${sym}</var>`;
   const Rm = txt => `<span class="rm">${txt}</span>`;
 
   /* ==========================================================================
-     ДАННЫЕ О СЦЕНАХ И ТЕМАТИЧЕСКИХ БЛОКАХ (9 СЦЕН)
+     ДАННЫЕ О СЦЕНАХ И ТЕМАТИЧЕСКИХ БЛОКАХ (10 СЦЕН)
      ========================================================================== */
   const SCENES = [
     {
@@ -885,11 +865,18 @@
       hasLab: true
     },
     {
+      id: 'connected-bodies',
+      group: 'Блок 4 · Связанные тела и итоги',
+      short: 'Связанные тела',
+      title: 'Как законы работают вместе: связанные тела',
+      hasLab: true
+    },
+    {
       id: 'cheatsheet',
       group: 'Блок 4 · Связанные тела и итоги',
-      short: 'Связанные тела и шпаргалка',
-      title: 'Как законы работают вместе и сводная шпаргалка',
-      hasLab: true
+      short: 'Шпаргалка',
+      title: 'Сводная шпаргалка по динамике',
+      hasLab: false
     }
   ];
 
@@ -1018,8 +1005,8 @@
         Причина любого изменения скорости — <b>сила</b> (мера взаимодействия тел), измеряемая в <b>ньютонах (Н)</b>.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${Vec(V('F'))}<sub>1</sub> + ${Vec(V('F'))}<sub>2</sub> + …`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${Vec(V('F'))}<sub>1</sub> + ${Vec(V('F'))}<sub>2</sub> + …`)}</div>
         <div class="formula-desc">
           <b>Равнодействующая сила</b> — это векторная сумма всех сил, приложенных к телу.
           Одна эта сила заменяет действие всех остальных сразу.
@@ -1302,8 +1289,8 @@
         или действие этих тел скомпенсировано.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 &nbsp;⇒&nbsp; ${Vec(V('a'))} = 0, &nbsp; ${Vec(V('v'))} = ${Rm('const')}`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 &nbsp;⇒&nbsp; ${Vec(V('a'))} = 0, &nbsp; ${Vec(V('v'))} = ${Rm('const')}`)}</div>
         <div class="formula-desc">
           Стремление тела сохранить свою скорость (покой или равномерный ход по прямой) называется <b>инерцией</b>.
         </div>
@@ -1587,8 +1574,8 @@
         Чем больше масса, тем медленнее тело разгоняется и тем длиннее его тормозной путь.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
         <div class="formula-desc">
           При одинаковой силе тяги во сколько раз больше масса тела, во столько же раз меньше его ускорение.
         </div>
@@ -1805,11 +1792,10 @@
         и обратно пропорционально его массе. Ускорение всегда направлено <b>туда же, куда и суммарная сила</b>.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))} &nbsp;&nbsp;или&nbsp;&nbsp; ${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${V('m')}${Vec(V('a'))}`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))} &nbsp;&nbsp;или&nbsp;&nbsp; ${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${V('m')}${Vec(V('a'))}`)}</div>
         <div class="formula-desc">
-          Единица силы: ${F(`1 ${Rm('Н')} = 1 ${Rm('кг')} · ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}.
-          Это сила, которая телу массой 1 кг за каждую секунду добавляет скорость 1 ${F(Frac(Rm('м'), Rm('с')))}.
+          Один ньютон — это сила, которая телу массой 1 кг за каждую секунду добавляет скорость 1 м/с.
         </div>
       </div>
 
@@ -2076,8 +2062,8 @@
         то второе тело <b>в тот же миг</b> действует на первое с силой, <b>равной по модулю и противоположной по направлению</b>.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub> &nbsp;&nbsp;(|${Vec(V('F'))}<sub>12</sub>| = |${Vec(V('F'))}<sub>21</sub>|)`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub> &nbsp;&nbsp;(|${Vec(V('F'))}<sub>12</sub>| = |${Vec(V('F'))}<sub>21</sub>|)`)}</div>
         <div class="formula-desc">
           Обе силы имеют <b>одну физическую природу</b>, лежат на одной прямой и приложены к <b>двум разным телам</b>.
         </div>
@@ -2533,10 +2519,10 @@
         Включайте силы на схеме, меняйте угол горки и проверьте, куда направлен каждый вектор.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${V('N')} = ${V('m')}${V('g')}cos α &nbsp;&nbsp;|&nbsp;&nbsp; ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${V('N')} = ${V('m')}${V('g')}cos α &nbsp;&nbsp;|&nbsp;&nbsp; ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
         <div class="formula-desc">
-          Сила тяжести ${F(`${V('m')}${Vec(V('g'))}`)} всегда смотрит <b>строго вниз к центру Земли</b>, а реакция опоры ${F(Vec(V('N')))} — под 90° к поверхности.
+          Сила тяжести всегда смотрит <b>строго вниз к центру Земли</b>, а реакция опоры — под 90° к поверхности.
         </div>
       </div>
 
@@ -2712,10 +2698,11 @@
         не меняются, но показания весов — то есть ваш <b>вес ${F(V('P'))}</b> — зависят от ускорения кабины.
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')}) &nbsp;&nbsp;|&nbsp;&nbsp; ${V('k')} = ${Frac(V('P'), `${V('m')}${V('g')}`)} = ${Frac(`${V('g')} ± ${V('a')}`, V('g'))}`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')}) &nbsp;&nbsp;|&nbsp;&nbsp; ${V('k')} = ${Frac(V('P'), `${V('m')}${V('g')}`)} = ${Frac(`${V('g')} ± ${V('a')}`, V('g'))}`)}</div>
         <div class="formula-desc">
-          В расчётах ниже принято ${F(`${V('g')} = 10 ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}. Коэффициент ${F(V('k'))} показывает перегрузку: сколько «своих весов» испытывает тело.
+          В расчётах ниже ускорение свободного падения принято равным 10 м/с².
+          Коэффициент показывает перегрузку: сколько «своих весов» испытывает тело.
         </div>
       </div>
 
@@ -2928,19 +2915,19 @@
   }
 
   /* ==========================================================================
-     СЦЕНА 9: СВЯЗАННЫЕ ТЕЛА И СВОДНАЯ ШПАРГАЛКА
+     СЦЕНА 9: СВЯЗАННЫЕ ТЕЛА
      ========================================================================== */
   function renderScene9(container) {
     container.innerHTML = `
       <p class="lead">
         В реальных задачах все три закона Ньютона работают одновременно. Посмотрите на пример буксировки
-        двух связанных тележек (как локомотив тянет вагон), а ниже сохраните или распечатайте полную шпаргалку.
+        двух связанных тележек (как локомотив тянет вагон).
       </p>
 
-      <div class="formula-strip">
-        <div>${FBig(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
+      <div class="formula-row">
+        <div class="formula-box">${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
         <div class="formula-desc">
-          Оба тела движутся с <b>одинаковым ускорением ${F(V('a'))}</b>. Силы натяжения троса ${F(`${Vec(V('T'))}<sub>1</sub>`)} и ${F(`${Vec(V('T'))}<sub>2</sub>`)} равны по 3-му закону Ньютона.
+          Оба тела движутся с <b>одинаковым ускорением</b>. Силы натяжения троса равны по 3-му закону Ньютона.
         </div>
       </div>
 
@@ -2980,17 +2967,137 @@
         </div>
       </div>
 
+    `;
+
+    const state = {
+      F: 60,
+      m1: 10,
+      m2: 20,
+      x: 0,
+      v: 0
+    };
+
+    const canvas = $('#c9');
+
+    function updateCalc() {
+      const a = state.F / (state.m1 + state.m2);
+      const T = state.m1 * a;
+      $('#s9AccOut').textContent = `${a.toFixed(2)} м/с²`;
+      $('#s9TOut').textContent = `${T.toFixed(1)} Н (одинаково с обоих концов)`;
+    }
+
+    $('#s9F').addEventListener('input', e => {
+      state.F = Number(e.target.value);
+      $('#s9FVal').textContent = `${state.F} Н`;
+      updateCalc();
+    });
+
+    $('#s9M1').addEventListener('input', e => {
+      state.m1 = Number(e.target.value);
+      $('#s9M1Val').textContent = `${state.m1} кг`;
+      updateCalc();
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const a = state.F / (state.m1 + state.m2);
+      const T = state.m1 * a;
+      state.v = (state.v + a * dt) % 14;
+      state.x = (state.x + state.v * dt) % 12;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const groundY = viewH * 0.72;
+      ctx.fillStyle = '#E0F2FE';
+      ctx.fillRect(0, groundY, viewW, viewH - groundY);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(viewW, groundY);
+      ctx.stroke();
+
+      const span = Math.max(80, viewW - 310);
+      const x1 = 44 + (state.x / 12) * span;
+      const w1 = 62;
+      const h1 = 40;
+      const ropeLen = 58;
+      const x2 = x1 + w1 + ropeLen;
+      const w2 = 76;
+      const h2 = 46;
+
+      // Трос между тележками
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x1 + w1, groundY - 20);
+      ctx.lineTo(x2, groundY - 20);
+      ctx.stroke();
+
+      // Прицеп m1
+      roundRectPath(ctx, x1, groundY - h1, w1, h1, 7);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`m₁=${state.m1}кг`, x1 + w1 / 2, groundY - h1 / 2);
+
+      // Тягач m2
+      roundRectPath(ctx, x2, groundY - h2, w2, h2, 7);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`m₂=20кг`, x2 + w2 / 2, groundY - h2 / 2);
+
+      // Силы натяжения троса (3-й закон Ньютона)
+      drawArrow(ctx, x1 + w1, groundY - 30, x1 + w1 + 36, groundY - 30, '#16803C', `T=${T.toFixed(0)}Н`, { x: -4, y: -13 }, 2.8);
+      drawArrow(ctx, x2, groundY - 12, x2 - 36, groundY - 12, '#6D28D9', `T=${T.toFixed(0)}Н`, { x: 4, y: 15 }, 2.8);
+
+      // Главная сила тяги
+      drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + 54 + state.F * 0.4, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 10: СВОДНАЯ ШПАРГАЛКА
+     ========================================================================== */
+  function renderScene10(container) {
+    container.innerHTML = `
+      <p class="lead">
+        Всё главное о динамике на одной странице: три закона, основные силы и порядок решения задачи.
+      </p>
+
       <div class="cheat-filters">
-        <div class="btn-row" id="s9FilterBtns">
+        <div class="btn-row" id="s10FilterBtns">
           <button type="button" class="chip-btn active" data-law="all">Показать всю шпаргалку</button>
           <button type="button" class="chip-btn" data-law="1">1-й закон (инерция)</button>
           <button type="button" class="chip-btn" data-law="2">2-й закон (F = ma)</button>
           <button type="button" class="chip-btn" data-law="3">3-й закон (действие)</button>
         </div>
-        <button type="button" class="chip-btn primary" id="s9PrintBtn">Распечатать / сохранить PDF</button>
       </div>
 
-      <div class="law-cards" id="s9LawCards">
+      <div class="law-cards" id="s10LawCards">
         <section class="law-card" data-law-card="1">
           <span class="law-badge">Первый закон Ньютона</span>
           <div class="law-formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 ⇒ ${Vec(V('v'))} = ${Rm('const')}`)}</div>
@@ -3104,43 +3211,14 @@
       </div>
     `;
 
-    const state = {
-      F: 60,
-      m1: 10,
-      m2: 20,
-      x: 0,
-      v: 0
-    };
-
-    const canvas = $('#c9');
-
-    function updateCalc() {
-      const a = state.F / (state.m1 + state.m2);
-      const T = state.m1 * a;
-      $('#s9AccOut').textContent = `${a.toFixed(2)} м/с²`;
-      $('#s9TOut').textContent = `${T.toFixed(1)} Н (одинаково с обоих концов)`;
-    }
-
-    $('#s9F').addEventListener('input', e => {
-      state.F = Number(e.target.value);
-      $('#s9FVal').textContent = `${state.F} Н`;
-      updateCalc();
-    });
-
-    $('#s9M1').addEventListener('input', e => {
-      state.m1 = Number(e.target.value);
-      $('#s9M1Val').textContent = `${state.m1} кг`;
-      updateCalc();
-    });
-
-    $('#s9FilterBtns').addEventListener('click', e => {
+    $('#s10FilterBtns').addEventListener('click', e => {
       const btn = e.target.closest('[data-law]');
       if (!btn) return;
-      $('#s9FilterBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      $('#s10FilterBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
       setSelected(btn, true);
 
       const law = btn.dataset.law;
-      $('#s9LawCards').querySelectorAll('[data-law-card]').forEach(card => {
+      $('#s10LawCards').querySelectorAll('[data-law-card]').forEach(card => {
         if (law === 'all') {
           card.classList.remove('dimmed', 'highlighted');
         } else {
@@ -3150,90 +3228,6 @@
         }
       });
     });
-
-    $('#s9PrintBtn').addEventListener('click', () => {
-      window.print();
-    });
-
-    let viewW = 600, viewH = 260;
-    let lastT = performance.now();
-    const cleanResize = setupCanvas(canvas, (w, h) => {
-      viewW = w;
-      viewH = h;
-    });
-
-    function tick(now) {
-      const dt = Math.min((now - lastT) / 1000, 0.05);
-      lastT = now;
-
-      const a = state.F / (state.m1 + state.m2);
-      const T = state.m1 * a;
-      state.v = (state.v + a * dt) % 14;
-      state.x = (state.x + state.v * dt) % 12;
-
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, viewW, viewH);
-      drawGridBg(ctx, viewW, viewH);
-
-      const groundY = viewH * 0.72;
-      ctx.fillStyle = '#E0F2FE';
-      ctx.fillRect(0, groundY, viewW, viewH - groundY);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY);
-      ctx.lineTo(viewW, groundY);
-      ctx.stroke();
-
-      const span = Math.max(80, viewW - 310);
-      const x1 = 44 + (state.x / 12) * span;
-      const w1 = 62;
-      const h1 = 40;
-      const ropeLen = 58;
-      const x2 = x1 + w1 + ropeLen;
-      const w2 = 76;
-      const h2 = 46;
-
-      // Трос между тележками
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(x1 + w1, groundY - 20);
-      ctx.lineTo(x2, groundY - 20);
-      ctx.stroke();
-
-      // Прицеп m1
-      roundRectPath(ctx, x1, groundY - h1, w1, h1, 7);
-      ctx.fillStyle = '#2563EB';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 12px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`m₁=${state.m1}кг`, x1 + w1 / 2, groundY - h1 / 2);
-
-      // Тягач m2
-      roundRectPath(ctx, x2, groundY - h2, w2, h2, 7);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(`m₂=20кг`, x2 + w2 / 2, groundY - h2 / 2);
-
-      // Силы натяжения троса (3-й закон Ньютона)
-      drawArrow(ctx, x1 + w1, groundY - 30, x1 + w1 + 36, groundY - 30, '#16803C', `T=${T.toFixed(0)}Н`, { x: -4, y: -13 }, 2.8);
-      drawArrow(ctx, x2, groundY - 12, x2 - 36, groundY - 12, '#6D28D9', `T=${T.toFixed(0)}Н`, { x: 4, y: 15 }, 2.8);
-
-      // Главная сила тяги
-      drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + 54 + state.F * 0.4, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
-
-      rafId = requestAnimationFrame(tick);
-    }
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(rafId);
-      cleanResize();
-    };
   }
 
   const RENDERERS = [
@@ -3245,7 +3239,8 @@
     renderScene6,
     renderScene7,
     renderScene8,
-    renderScene9
+    renderScene9,
+    renderScene10
   ];
 
   /* ==========================================================================
@@ -3364,7 +3359,7 @@
 
   buildNav();
   try { setNavCollapsed(localStorage.getItem(NAV_KEY) === '1'); } catch {}
-  const section = Number(/^#s([1-9])$/.exec(location.hash)?.[1] || 1);
+  const section = Number(/^#s([1-9][0-9]?)$/.exec(location.hash)?.[1] || 1);
   goToScene(section - 1);
 })();
 </script>
