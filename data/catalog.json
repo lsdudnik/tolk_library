@@ -72,7 +72,10 @@
       "order": 3,
       "homeAnchor": "physics",
       "eyebrow": "Движение · энергия · явления",
-      "emptyMessage": "Скоро здесь появятся материалы по физике."
+      "emptyMessage": "Скоро здесь появятся материалы по физике.",
+      "catalogUrl": "shelves/physics/index.html",
+      "catalogFormatOrder": ["reference", "practicum"],
+      "catalogDescription": "Интерактивные материалы по физике: механика, электричество и задачи с моделями."
     },
     {
       "id": "russian",
@@ -928,9 +931,10 @@
       "formatId": "reference",
       "keywords": ["законы Ньютона", "динамика", "равнодействующая сил", "инерция", "сила трения", "вес тела"],
       "url": "shelves/physics/reference/newton-laws.html",
-      "status": "draft",
-      "showOnHome": false,
-      "order": 1
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 31
     },
     {
       "id": "history-zauchka",

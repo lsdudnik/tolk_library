@@ -112,7 +112,9 @@
             : isBiologyPage
               ? `${rootIndexPath}#biology`
               : isPhysicsPage
-                ? `${rootIndexPath}#physics`
+                ? (cameFromHome
+                  ? `${rootIndexPath}#physics`
+                  : new URL('shelves/physics/index.html', siteRoot).pathname)
                 : isHistoryPage
                   ? `${rootIndexPath}#history`
                   : rootIndexPath;
@@ -129,7 +131,7 @@
             : isBiologyPage
               ? 'К биологии'
               : isPhysicsPage
-                ? 'К физике'
+                ? (cameFromHome ? 'К физике' : 'На полку')
                 : isHistoryPage
                   ? 'К истории'
                   : 'На главную';
