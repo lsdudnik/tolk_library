@@ -66,313 +66,207 @@
     --font-body: var(--material-body-font);
     --font-mono: var(--material-mono-font);
     --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
-    --sidebar-w: 320px;
   }
 
   * { box-sizing: border-box; }
 
-  .material { font-size: var(--fs-body); }
+  .material {
+    --reference-card: #ECEAE2;
+    width: min(90rem, calc(100% - 4rem));
+    margin: .5rem auto 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-body);
+  }
   .material-title { font-size: clamp(1.5rem, 4vw, var(--fs-title)); }
   .material-lead { font-size: var(--fs-body); }
 
-  /* Верхняя полоска прогресса */
-  .progress-track {
-    height: 4px;
-    background: rgba(48, 50, 54, 0.1);
-  }
-  .progress-fill {
-    height: 100%;
-    width: 12.5%;
-    background: linear-gradient(90deg, var(--or), var(--or-soft));
-    transition: width 0.28s ease;
+  .tm {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    transition: grid-template-columns .25s, gap .25s
   }
 
-  /* Общая раскладка */
-  .shell {
-    display: flex;
+  .tm.nav-collapsed {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px
   }
 
-  /* Боковое меню навигации */
-  .sidebar {
-    width: var(--sidebar-w);
-    flex-shrink: 0;
-    background: var(--tape);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 23px,
-      rgba(48, 50, 54, 0.045) 24px
-    );
-    border-right: 1px solid var(--line-strong);
-    display: flex;
-    flex-direction: column;
+  .tm:fullscreen {
+    width: 100%;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--material-paper-warm);
+    overflow: auto
+  }
+
+  #nav {
     position: sticky;
-    top: 4.25rem;
-    height: calc(100dvh - 4.25rem);
-    overflow-y: auto;
-    z-index: 40;
-    transition: width 0.24s ease, transform 0.24s ease;
-  }
-
-  .shell.nav-collapsed .sidebar {
-    width: 68px;
-  }
-
-  .sb-head {
-    padding: 18px 16px 14px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .brand-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--ink);
-    color: var(--paper);
-    font: 700 var(--fs-body)/1 var(--font-head);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 2px 2px 0 var(--or);
-  }
-  .brand-text {
-    min-width: 0;
-  }
-  .brand-kicker {
-    font: 700 var(--fs-meta)/1.2 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--or);
-  }
-  .brand-title {
-    font: 600 var(--fs-hint)/1.25 var(--font-head);
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .shell.nav-collapsed .brand-text,
-  .shell.nav-collapsed .nav-group-label,
-  .shell.nav-collapsed .nav-item-title,
-  .shell.nav-collapsed .sb-foot {
-    display: none;
-  }
-  .shell.nav-collapsed .sb-head {
-    justify-content: center;
-    padding: 14px 8px;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background-color 0.14s, color 0.14s, transform 0.08s;
-  }
-  .icon-btn:hover {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .icon-btn:active {
-    transform: translateY(1px);
-  }
-
-  .nav-list {
-    padding: 12px 10px 20px;
+    top: 12px;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    flex: 1;
+    padding: 4px;
   }
 
-  .nav-group-label {
-    font: 700 var(--fs-meta)/1.3 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--mut);
-    padding: 12px 10px 4px;
-  }
-  .nav-group-label:first-child {
-    padding-top: 4px;
-  }
-
-  .nav-item {
+  .nav-toggle {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    text-align: left;
-    padding: 9px 10px;
-    border-radius: 9px;
-    border: 1px solid transparent;
-    background: transparent;
-    cursor: pointer;
-    transition: background-color 0.14s, border-color 0.14s;
-  }
-  .nav-item:hover {
-    background: rgba(255, 255, 255, 0.55);
-  }
-  .nav-item.active {
-    background: var(--paper);
-    border-color: var(--line-strong);
-    box-shadow: 2px 2px 0 rgba(48, 50, 54, 0.14);
-  }
-  .nav-num {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    background: rgba(48, 50, 54, 0.09);
-    font: 700 var(--fs-meta)/1 var(--font-mono);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--ink);
-  }
-  .nav-item.active .nav-num {
-    background: var(--or);
-    color: #FFFFFF;
-  }
-  .nav-item-title {
-    font: 500 var(--fs-hint)/1.3 var(--font-body);
-    color: var(--ink);
-  }
-  .nav-item.active .nav-item-title {
-    font-weight: 700;
-  }
-  .shell.nav-collapsed .nav-item {
-    justify-content: center;
-    padding: 9px 4px;
-  }
-
-  .sb-foot {
-    padding: 12px 14px 16px;
-    border-top: 1px solid var(--line);
-    font-size: var(--fs-meta);
-    color: var(--mut);
-    line-height: 1.4;
-  }
-
-  /* Мобильная шапка */
-  .workspace-toolbar {
-    display: flex;
-    position: sticky;
-    top: 0;
-    z-index: 35;
-    background: var(--tape);
-    border-bottom: 1px solid var(--line-strong);
-    padding: 10px 14px;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--reference-card);
+    color: var(--ink);
+    font: 700 var(--fs-hint) var(--font-body);
+    text-align: left;
+    cursor: pointer
   }
-  #fullscreenStatus:empty { display: none; }
-  #mobileMenuBtn, #mobileCloseBtn { display: none; }
-  #fullscreenBtn { margin-inline-start: auto; font-size: 1.25rem; }
-  #fullscreenBtn[hidden] { display: none; }
-  #appWorkspace:fullscreen {
-    overflow: auto;
-    padding: 0 clamp(1rem, 3vw, 2rem) 1rem;
-    background: var(--material-paper);
-  }
-  #appWorkspace:fullscreen .shell,
-  #appWorkspace:fullscreen .workspace-toolbar,
-  #appWorkspace:fullscreen .progress-track {
-    max-width: 90rem;
-    margin-inline: auto;
-  }
-  .mobile-title {
-    font: 600 var(--fs-hint)/1.25 var(--font-head);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(48, 50, 54, 0.42);
-    z-index: 38;
-  }
-  .backdrop.open { display: block; }
 
-  /* Основная рабочая область */
-  .main {
-    flex: 1;
-    min-width: 0;
-    padding: clamp(16px, 2.6vw, 34px);
+  .nav-toggle:focus-visible {
+    outline: 3px solid var(--interface-focus);
+    outline-offset: 3px
+  }
+
+  .nav-toggle span {
+    color: var(--or);
+    font: 700 var(--fs-body) var(--font-mono)
+  }
+
+  .nav-toggle .label {
+    color: inherit;
+    font: inherit
+  }
+
+  .nav-collapsed .nav-toggle {
+    justify-content: center;
+    padding: 10px 4px
+  }
+
+  .nav-collapsed .nav-toggle .label {
+    display: none
+  }
+
+  .nav-list {
     display: flex;
     flex-direction: column;
+    gap: 4px;
+    padding: 4px;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+  }
+
+  #nav.collapsed .nav-list {
+    display: none
+  }
+
+  #nav .nav-list>button {
+    display: flex;
+    gap: 10px;
     align-items: center;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: none;
+    font: 500 var(--fs-hint) var(--font-body);
+    color: var(--mut);
+    cursor: pointer;
+    transition: .2s
+  }
+
+  #nav .nav-list>button b {
+    flex: 0 0 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--material-paper);
+    border: 1px solid var(--line-strong);
+    font: 700 var(--fs-hint) var(--font-mono);
+    color: var(--ink)
+  }
+
+  #nav .nav-list>button:hover {
+    background: rgba(236, 234, 226, .85)
+  }
+
+  #nav .nav-list>button.seen b {
+    background: #E3E0D5;
+    border-color: var(--mut)
+  }
+
+  #nav .nav-list>button.on {
+    background: var(--reference-card);
+    border-color: var(--line-strong);
+    color: var(--ink);
+    font-weight: 700
+  }
+
+  #nav .nav-list>button.on b {
+    background: var(--or);
+    border-color: var(--or);
+    color: #fff
+  }
+
+  .main {
+    min-width: 0
+  }
+
+  .pbar {
+    height: 6px;
+    border-radius: 6px;
+    background: rgba(48, 50, 54, .14);
+    overflow: hidden;
+    margin-bottom: 12px
+  }
+
+  .pbar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--mut), var(--or));
+    transition: width .5s
   }
 
   .card {
-    width: 100%;
-    max-width: 1120px;
-    background: var(--paper);
+    min-height: calc(100svh - 190px);
+    background: var(--reference-card);
     border: 1px solid var(--line-strong);
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    padding: clamp(18px, 2.8vw, 34px);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+    padding: clamp(16px, 3vw, 36px);
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 1rem
   }
 
-  .scene-meta {
+  .top {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 14px;
-  }
-  .scene-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font: 700 var(--fs-meta)/1.2 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--or);
-    background: var(--or-bg);
-    border: 1px solid rgba(232, 84, 22, 0.25);
-    padding: 5px 10px;
-    border-radius: 6px;
-  }
-  .scene-step-counter {
-    font: 700 var(--fs-hint)/1.2 var(--font-mono);
-    color: var(--mut);
+    gap: 12px;
+    align-items: flex-start
   }
 
   .scene-title {
     margin: 0;
-    font: 600 clamp(1.25rem, 3vw, var(--fs-title))/1.16 var(--font-head);
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    font: 500 clamp(1.25rem, 3.2vw, var(--fs-title))/1.16 var(--font-head);
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+    color: var(--ink)
   }
+
+  .scene-title em {
+    font-style: normal;
+    color: var(--or);
+    margin-right: .35em
+  }
+
+  .scene-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 
   .lead {
     margin: 0;
@@ -808,93 +702,40 @@
     display: block;
   }
 
-  /* Нижняя навигация между сценами */
-  .scene-footer {
-    width: 100%;
-    max-width: 1120px;
-    margin-top: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .nav-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 9px;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    color: var(--ink);
-    font: 700 var(--fs-hint)/1.2 var(--font-body);
+  .reference-nav-btn {
+    padding: .5rem 1rem;
+    border: 2px solid var(--or);
+    border-radius: 6px;
+    background: var(--material-paper);
+    color: var(--or);
+    font-weight: 700;
     cursor: pointer;
-    box-shadow: 2px 2px 0 rgba(48, 50, 54, 0.14);
-    transition: transform 0.08s, background-color 0.14s, color 0.14s;
   }
-  .nav-arrow:hover:not(:disabled) {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .nav-arrow.next:not(:disabled) {
+  .reference-nav-btn:hover:not(:disabled) { background: #FBE0D3; }
+  .reference-nav-btn.next:not(:disabled) {
     background: var(--or);
-    color: #FFFFFF;
-    border-color: var(--or);
+    color: #fff;
   }
-  .nav-arrow.next:hover:not(:disabled) {
-    background: #D1460C;
-    border-color: #D1460C;
-  }
-  .nav-arrow:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    box-shadow: none;
+  .reference-nav-btn.next:hover:not(:disabled) { background: #823510; }
+  .reference-nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+  #fullscreenBtn { flex: 0 0 auto; padding: .25rem; font-size: 1.25rem; }
+  #fullscreenStatus:empty { display: none; }
+  .scene-footer { display: flex; justify-content: space-between; gap: .5rem; margin-top: auto; }
+
+  @media (max-width: 1100px) {
+    .tm, .tm.nav-collapsed { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    #nav { position: static; flex-direction: row; align-items: flex-start; overflow: visible; }
+    .nav-toggle { width: auto; flex: 0 0 auto; gap: .5rem; }
+    .nav-list { flex-direction: row; min-width: 0; max-height: none; overflow-x: auto; }
+    .nav-list > button span { display: none; }
+    #nav .nav-list > button { justify-content: center; padding: .25rem; }
   }
 
-  /* Адаптив для планшетов и смартфонов */
-  @media (max-width: 900px) {
-    #mobileMenuBtn, #mobileCloseBtn { display: inline-flex; }
-    .sidebar {
-      position: fixed;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      transform: translateX(-100%);
-      width: min(18.5rem, 100%);
-      height: 100dvh;
-      visibility: hidden;
-      box-shadow: 8px 0 28px rgba(0, 0, 0, 0.2);
-    }
-    .sidebar.mobile-open {
-      transform: translateX(0);
-      visibility: visible;
-    }
-    .shell.nav-collapsed .sidebar { width: min(18.5rem, 100%); }
-    .shell.nav-collapsed .brand-text,
-    .shell.nav-collapsed .nav-group-label,
-    .shell.nav-collapsed .nav-item-title,
-    .shell.nav-collapsed .sb-foot {
-      display: block;
-    }
-    .shell.nav-collapsed .sb-head {
-      flex-direction: row;
-      justify-content: space-between;
-      padding: 16px;
-    }
-    .shell.nav-collapsed .nav-item {
-      justify-content: flex-start;
-      padding: 9px 10px;
-    }
-    #desktopCollapseBtn { display: none; }
-  }
-
-  @media (max-width: 560px) {
-    .material { padding-inline: .5rem; }
-    .main { padding: .5rem 0; }
-    .card { padding: .75rem; border-radius: 10px; }
+  @media (max-width: 680px) {
+    .material { width: calc(100% - 2rem); }
+    .card { padding: .75rem; }
     .canvas-wrap { height: 230px; }
-    .nav-arrow { padding: .5rem; }
-    .scene-footer { gap: .25rem; }
+    .reference-nav-btn { padding-inline: .5rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -910,8 +751,8 @@
       background: #FFFFFF !important;
       font-size: 12pt;
     }
-    .sidebar, .workspace-toolbar, .progress-track, .scene-footer,
-    .cheat-filters, .backdrop, .site-header, .site-footer {
+    #nav, .pbar, .scene-footer, #fullscreenBtn,
+    .cheat-filters, .site-header, .site-footer {
       display: none !important;
     }
     .main {
@@ -937,63 +778,29 @@
   <h1 class="material-title">Законы Ньютона</h1>
   <p class="material-lead material-prose">Выберите тему в оглавлении или пройдите девять разделов по порядку: от равнодействующей сил до сводной шпаргалки.</p>
 
-<div id="appWorkspace" data-embed-workspace>
-<div class="progress-track" aria-hidden="true">
-  <div class="progress-fill" id="progressFill"></div>
-</div>
-
-<div class="workspace-toolbar">
-  <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Открыть оглавление" title="Оглавление" aria-controls="sidebar" aria-expanded="false">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-  <div class="mobile-title" id="mobileSceneTitle">1. Силы и равнодействующая</div>
-  <span class="scene-step-counter" id="mobileCounter">1 / 9</span>
-  <button type="button" class="icon-btn" id="fullscreenBtn" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
-  <span id="fullscreenStatus" role="status"></span>
-</div>
-
-<div class="backdrop" id="backdrop"></div>
-
-<div class="shell" id="appShell">
-  <!-- Боковая панель навигации -->
-  <aside class="sidebar" id="sidebar" aria-label="Разделы справочника">
-    <div class="sb-head">
-      <div class="brand">
-        <div class="brand-badge" aria-hidden="true">F</div>
-        <div class="brand-text">
-          <div class="brand-kicker">ТОЛКовая методичка</div>
-          <div class="brand-title">Законы Ньютона</div>
+  <div class="tm" id="appWorkspace" data-embed-workspace>
+    <nav id="nav" aria-label="Содержание">
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="navList" aria-expanded="true">
+        <span class="label">Содержание</span><span id="navArrow" aria-hidden="true">‹</span>
+      </button>
+      <div class="nav-list" id="navList"></div>
+    </nav>
+    <div class="main">
+      <div class="pbar" aria-hidden="true"><i id="progressFill"></i></div>
+      <article class="card">
+        <div class="top">
+          <h2 class="scene-title" id="sceneTitle" tabindex="-1"></h2>
+          <button type="button" class="reference-nav-btn" id="fullscreenBtn" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
         </div>
-      </div>
-      <button type="button" class="icon-btn" id="desktopCollapseBtn" aria-label="Свернуть оглавление" title="Свернуть или развернуть оглавление" aria-controls="navList" aria-expanded="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Закрыть оглавление">×</button>
+        <span id="fullscreenStatus" role="status"></span>
+        <div class="scene-body" id="sceneContainer"></div>
+        <footer class="scene-footer">
+          <button type="button" class="reference-nav-btn" id="prevBtn"><span aria-hidden="true">←</span> Назад</button>
+          <button type="button" class="reference-nav-btn next" id="nextBtn">Дальше <span aria-hidden="true">→</span></button>
+        </footer>
+      </article>
     </div>
-
-    <nav class="nav-list" id="navList"></nav>
-
-    <div class="sb-foot">
-      Подсказка: перелистывать сцены можно стрелками <b>←</b> и <b>→</b> на клавиатуре.
-    </div>
-  </aside>
-
-  <!-- Основная рабочая область -->
-  <div class="main">
-    <article class="card" id="sceneContainer"></article>
-
-    <footer class="scene-footer">
-      <button type="button" class="nav-arrow prev" id="prevBtn">
-        <span aria-hidden="true">←</span> Назад
-      </button>
-      <span class="scene-step-counter" id="bottomCounter">Сцена 1 из 9</span>
-      <button type="button" class="nav-arrow next" id="nextBtn">
-        Дальше <span aria-hidden="true">→</span>
-      </button>
-    </footer>
   </div>
-</div>
-</div>
 </main>
 
 <script>
@@ -1086,7 +893,12 @@
   const $ = sel => document.querySelector(sel);
   const workspace = $('#appWorkspace');
   const fullscreenBtn = $('#fullscreenBtn');
-  const mobileLayout = matchMedia('(max-width: 900px)');
+  const nav = $('#nav');
+  const navList = $('#navList');
+  const navToggle = $('#navToggle');
+  const sceneTitle = $('#sceneTitle');
+  const seen = new Set();
+  const NAV_KEY = 'tolk_newton_nav_collapsed';
 
   function setSelected(button, selected) {
     button.classList.toggle('active', selected);
@@ -1193,11 +1005,6 @@
      ========================================================================== */
   function renderScene1(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 1 · Основы динамики</span>
-        <span class="scene-step-counter">1 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Что такое сила и как работает равнодействующая</h2>
       <p class="lead">
         В кинематике мы описывали, <b>как</b> движется тело (скорость, путь, ускорение), но не спрашивали «почему».
         <b>Динамика</b> отвечает на главный вопрос: <b>почему тело разгоняется, тормозит или поворачивает</b>.
@@ -1482,11 +1289,6 @@
      ========================================================================== */
   function renderScene2(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 2 · Первый закон Ньютона</span>
-        <span class="scene-step-counter">2 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Первый закон Ньютона: инерция и системы отсчёта</h2>
       <p class="lead">
         Существуют такие системы отсчёта (их называют <b>инерциальными</b>), относительно которых тело сохраняет
         состояние покоя или равномерного прямолинейного движения, если на него не действуют другие тела
@@ -1772,11 +1574,6 @@
      ========================================================================== */
   function renderScene3(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 2 · Второй закон Ньютона (подготовка)</span>
-        <span class="scene-step-counter">3 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Масса и инертность: тележка в магазине и грузовик</h2>
       <p class="lead">
         Все тела сопротивляются попытке изменить их скорость. Это свойство называется <b>инертностью</b>,
         а физическая величина, измеряющая инертность, — это <b>масса (${F(V('m'))})</b>.
@@ -1996,11 +1793,6 @@
      ========================================================================== */
   function renderScene4(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 2 · Второй закон Ньютона</span>
-        <span class="scene-step-counter">4 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Второй закон Ньютона: главная формула движения</h2>
       <p class="lead">
         В инерциальной системе отсчёта ускорение тела прямо пропорционально <b>равнодействующей</b> всех приложенных к нему сил
         и обратно пропорционально его массе. Ускорение всегда направлено <b>туда же, куда и суммарная сила</b>.
@@ -2272,11 +2064,6 @@
      ========================================================================== */
   function renderScene5(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 2 · Третий закон Ньютона</span>
-        <span class="scene-step-counter">5 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Третий закон Ньютона: действие равно противодействию</h2>
       <p class="lead">
         В природе силы всегда рождаются парами: если первое тело действует на второе с некоторой силой,
         то второе тело <b>в тот же миг</b> действует на первое с силой, <b>равной по модулю и противоположной по направлению</b>.
@@ -2550,11 +2337,6 @@
      ========================================================================== */
   function renderScene6(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 3 · Силы в природе</span>
-        <span class="scene-step-counter">6 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Три главные силы в природе: тяжести, упругости и трения</h2>
       <p class="lead">
         В большинстве школьных задач по динамике встречаются три силы: <b>тяжести</b> (гравитация),
         <b>упругости</b> (пружины, нити, реакция опоры) и <b>трения</b> (покоя и скольжения).
@@ -2739,11 +2521,6 @@
      ========================================================================== */
   function renderScene7(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 3 · Чертежи и проекции</span>
-        <span class="scene-step-counter">7 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Конструктор сил на наклонной плоскости</h2>
       <p class="lead">
         Самая частая ошибка на контрольных — нарисовать силу тяжести перпендикулярно горке.
         Включайте силы на схеме, меняйте угол горки и проверьте, куда направлен каждый вектор.
@@ -2923,11 +2700,6 @@
      ========================================================================== */
   function renderScene8(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 3 · Вес и невесомость</span>
-        <span class="scene-step-counter">8 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Лифт и невесомость: как меняется вес тела</h2>
       <p class="lead">
         Встаньте на напольные весы в лифте. Ваша <b>масса ${F(V('m'))}</b> и <b>сила тяжести ${F(`${V('m')}${V('g')}`)}</b>
         не меняются, но показания весов — то есть ваш <b>вес ${F(V('P'))}</b> — зависят от ускорения кабины.
@@ -3153,11 +2925,6 @@
      ========================================================================== */
   function renderScene9(container) {
     container.innerHTML = `
-      <div class="scene-meta">
-        <span class="scene-tag">Блок 4 · Итоги и шпаргалка</span>
-        <span class="scene-step-counter">9 / 9</span>
-      </div>
-      <h2 class="scene-title" tabindex="-1">Как законы работают вместе и сводная шпаргалка</h2>
       <p class="lead">
         В реальных задачах все три закона Ньютона работают одновременно. Посмотрите на пример буксировки
         двух связанных тележек (как локомотив тянет вагон), а ниже сохраните или распечатайте полную шпаргалку.
@@ -3478,29 +3245,14 @@
      НАВИГАЦИЯ, СБОРКА МЕНЮ И ПЕРЕКЛЮЧЕНИЕ СЦЕН
      ========================================================================== */
   function buildNav() {
-    const nav = $('#navList');
-    let lastGroup = '';
-    let html = '';
-
-    SCENES.forEach((sc, idx) => {
-      if (sc.group !== lastGroup) {
-        lastGroup = sc.group;
-        html += `<div class="nav-group-label">${sc.group}</div>`;
-      }
-      html += `
-        <button type="button" class="nav-item" data-idx="${idx}" aria-label="${idx + 1}. ${sc.short}">
-          <span class="nav-num">${idx + 1}</span>
-          <span class="nav-item-title">${sc.short}</span>
-        </button>`;
-    });
-
-    nav.innerHTML = html;
-
-    nav.addEventListener('click', e => {
-      const btn = e.target.closest('[data-idx]');
-      if (!btn) return;
-      closeMobileMenu();
-      goToScene(Number(btn.dataset.idx), true);
+    SCENES.forEach((scene, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.innerHTML = `<b aria-hidden="true">${index + 1}</b><span>${scene.short}</span>`;
+      button.setAttribute('aria-label', `${index + 1}. ${scene.short}`);
+      button.title = scene.short;
+      button.addEventListener('click', () => goToScene(index, true));
+      navList.append(button);
     });
   }
 
@@ -3521,64 +3273,57 @@
     container.querySelectorAll('.chip-btn[data-p], .chip-btn[data-mu], .chip-btn[data-mode], .chip-btn[data-m2], .chip-btn[data-f], .chip-btn[data-sc], .chip-btn[data-m], .chip-btn[data-law]')
       .forEach(btn => setSelected(btn, btn.classList.contains('active')));
 
-    const total = SCENES.length;
     const step = currentIdx + 1;
-
-    $('#progressFill').style.width = `${(step / total) * 100}%`;
-    $('#mobileSceneTitle').textContent = `${step}. ${SCENES[currentIdx].short}`;
-    $('#mobileCounter').textContent = `${step} / ${total}`;
-    $('#bottomCounter').textContent = `Сцена ${step} из ${total}`;
-
+    const number = String(step).padStart(2, '0');
+    sceneTitle.innerHTML = `<em>${number}</em>${SCENES[currentIdx].title}`;
+    container.closest('.card').id = `s${step}`;
+    $('#progressFill').style.width = `${(step / SCENES.length) * 100}%`;
     $('#prevBtn').disabled = currentIdx === 0;
-    $('#nextBtn').disabled = currentIdx === total - 1;
+    $('#nextBtn').disabled = currentIdx === SCENES.length - 1;
 
-    document.querySelectorAll('#navList .nav-item').forEach(btn => {
-      const current = Number(btn.dataset.idx) === currentIdx;
-      btn.classList.toggle('active', current);
-      if (current) btn.setAttribute('aria-current', 'step');
-      else btn.removeAttribute('aria-current');
+    seen.add(currentIdx);
+    [...navList.children].forEach((button, index) => {
+      const current = index === currentIdx;
+      button.classList.toggle('on', current);
+      button.classList.toggle('seen', !current && seen.has(index));
+      if (current) button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
     });
 
     if (navigate) {
+      history.replaceState(null, '', `#s${step}`);
       if (document.fullscreenElement === workspace) workspace.scrollTop = 0;
       else workspace.scrollIntoView({ block: 'start' });
-      container.querySelector('.scene-title').focus({ preventScroll: true });
+      sceneTitle.focus({ preventScroll: true });
     }
+    revealCurrentSection();
   }
 
-  function openMobileMenu() {
-    $('#sidebar').classList.add('mobile-open');
-    $('#backdrop').classList.add('open');
-    $('#mobileMenuBtn').setAttribute('aria-expanded', 'true');
-    $('#mobileCloseBtn').focus();
+  function revealCurrentSection() {
+    if (navList.scrollWidth <= navList.clientWidth && navList.scrollHeight <= navList.clientHeight) return;
+    const current = navList.querySelector('[aria-current]')?.getBoundingClientRect();
+    if (!current) return;
+    const bounds = navList.getBoundingClientRect();
+    navList.scrollBy({
+      left: Math.min(0, current.left - bounds.left) + Math.max(0, current.right - bounds.right),
+      top: Math.min(0, current.top - bounds.top) + Math.max(0, current.bottom - bounds.bottom)
+    });
   }
 
-  function closeMobileMenu() {
-    if (!$('#sidebar').classList.contains('mobile-open')) return;
-    const wasFocused = $('#sidebar').contains(document.activeElement);
-    $('#sidebar').classList.remove('mobile-open');
-    $('#backdrop').classList.remove('open');
-    $('#mobileMenuBtn').setAttribute('aria-expanded', 'false');
-    if (wasFocused && mobileLayout.matches) $('#mobileMenuBtn').focus();
+  function setNavCollapsed(collapsed) {
+    nav.classList.toggle('collapsed', collapsed);
+    workspace.classList.toggle('nav-collapsed', collapsed);
+    navToggle.setAttribute('aria-expanded', String(!collapsed));
+    navToggle.setAttribute('aria-label', collapsed ? 'Развернуть содержание' : 'Свернуть содержание');
+    $('#navArrow').textContent = collapsed ? '›' : '‹';
+    if (!collapsed) revealCurrentSection();
   }
 
-  $('#desktopCollapseBtn').addEventListener('click', () => {
-    const shell = $('#appShell');
-    const collapsed = shell.classList.toggle('nav-collapsed');
-    $('#desktopCollapseBtn').setAttribute('aria-expanded', String(!collapsed));
-    $('#desktopCollapseBtn').setAttribute('aria-label', collapsed ? 'Развернуть оглавление' : 'Свернуть оглавление');
-    $('#desktopCollapseBtn').innerHTML = collapsed
-      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
-      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+  navToggle.addEventListener('click', () => {
+    const collapsed = !nav.classList.contains('collapsed');
+    setNavCollapsed(collapsed);
+    try { localStorage.setItem(NAV_KEY, collapsed ? '1' : '0'); } catch {}
   });
-
-  $('#mobileMenuBtn').addEventListener('click', () => {
-    if ($('#sidebar').classList.contains('mobile-open')) closeMobileMenu();
-    else openMobileMenu();
-  });
-  $('#mobileCloseBtn').addEventListener('click', closeMobileMenu);
-  $('#backdrop').addEventListener('click', closeMobileMenu);
-  mobileLayout.addEventListener('change', closeMobileMenu);
 
   $('#prevBtn').addEventListener('click', () => goToScene(currentIdx - 1, true));
   $('#nextBtn').addEventListener('click', () => goToScene(currentIdx + 1, true));
@@ -3603,10 +3348,6 @@
   });
 
   workspace.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeMobileMenu();
-      return;
-    }
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey
       || e.target.closest('input, textarea, select, [contenteditable], .table-wrap')) return;
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -3615,7 +3356,9 @@
   });
 
   buildNav();
-  goToScene(0);
+  try { setNavCollapsed(localStorage.getItem(NAV_KEY) === '1'); } catch {}
+  const section = Number(/^#s([1-9])$/.exec(location.hash)?.[1] || 1);
+  goToScene(section - 1);
 })();
 </script>
 </body>
