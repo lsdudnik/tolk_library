@@ -510,6 +510,21 @@
       "homeOrder": 9
     },
     {
+      "id": "prepositions",
+      "title": "Английские предлоги",
+      "description": "Справочник по английским предлогам места, времени и движения: правила, примеры, устойчивые сочетания и задания для самопроверки.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "reference",
+      "keywords": ["английский", "предлоги", "грамматика", "prepositions"],
+      "url": "shelves/foreign-languages/reference/prepositions.html",
+      "status": "published",
+      "showOnHome": true,
+      "language": "английский",
+      "order": 4,
+      "homeOrder": 10
+    },
+    {
       "id": "fractions",
       "title": "Обыкновенные дроби",
       "description": "Соберите дробь на полоске, сравните равные записи и сократите её. Сложите дроби с общим и разными знаменателями, затем решите задачи, пока не наберёте 10 верных ответов.",
