@@ -32,6 +32,93 @@
     return words.includes("python") ? words.filter((word) => word !== "на" && word !== "в") : words;
   };
 
+  function mountSearchFilter(select) {
+    const label = select.parentElement;
+    const wrapper = document.createElement("div");
+    wrapper.className = "library-search-filter";
+    const name = document.createElement("span");
+    name.id = `${select.id}-label`;
+    name.textContent = label.firstChild.textContent.trim();
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.id = `${select.id}-trigger`;
+    trigger.className = "library-search-filter-trigger";
+    trigger.setAttribute("aria-labelledby", `${name.id} ${trigger.id}`);
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    const list = document.createElement("div");
+    list.id = `${select.id}-options`;
+    list.className = "library-search-filter-options";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-labelledby", name.id);
+    list.hidden = true;
+    trigger.setAttribute("aria-controls", list.id);
+    select.hidden = true;
+    label.replaceWith(wrapper);
+    wrapper.append(name, select, trigger, list);
+
+    const options = Array.from(select.options, (option) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.tabIndex = -1;
+      button.textContent = option.label;
+      button.setAttribute("role", "option");
+      button.addEventListener("click", () => {
+        select.value = option.value;
+        sync();
+        close(true);
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      list.append(button);
+      return button;
+    });
+
+    function sync() {
+      trigger.textContent = select.selectedOptions[0].label;
+      options.forEach((button, index) => button.setAttribute("aria-selected", String(index === select.selectedIndex)));
+    }
+
+    function close(restoreFocus = false) {
+      list.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+
+    function open() {
+      list.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      options[select.selectedIndex].focus({ preventScroll: true });
+      options[select.selectedIndex].scrollIntoView({ block: "nearest" });
+    }
+
+    trigger.addEventListener("click", () => list.hidden ? open() : close());
+    wrapper.addEventListener("keydown", (event) => {
+      const { key } = event;
+      if (key === "Escape" && !list.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        close(true);
+      } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) {
+        event.preventDefault();
+        if (list.hidden) {
+          open();
+          return;
+        }
+        const index = options.indexOf(document.activeElement);
+        const next = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[key];
+        options[Math.max(0, Math.min(next, options.length - 1))].focus();
+      }
+    });
+    wrapper.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !wrapper.contains(event.relatedTarget)) close();
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!wrapper.contains(event.target)) close();
+    });
+    sync();
+    return sync;
+  }
+
   function initLibrarySearch(catalog) {
     const search = document.querySelector("[data-library-search]");
     if (!search) return;
@@ -89,8 +176,13 @@
       input.value = params.get("q") || "";
       subjectFilter.value = params.get("subject") || "";
       formatFilter.value = params.get("format") || "";
+      for (const select of [subjectFilter, formatFilter]) {
+        if (select.selectedIndex < 0) select.selectedIndex = 0;
+      }
       document.querySelector("[data-search-load]").hidden = true;
     }
+    const syncSubject = mountSearchFilter(subjectFilter);
+    const syncFormat = mountSearchFilter(formatFilter);
 
     function resultsUrl() {
       const url = new URL("search.html", siteRoot);
@@ -160,6 +252,8 @@
       clear.hidden = !input.value;
       if (!active) {
         subjectFilter.value = formatFilter.value = "";
+        syncSubject();
+        syncFormat();
         results.replaceChildren();
         status.textContent = fullPage ? "Введите название, тему или номер задания." : "";
         if (allResults) allResults.hidden = true;
