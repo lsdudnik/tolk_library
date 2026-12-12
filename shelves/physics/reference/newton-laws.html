@@ -42,13 +42,14 @@
     --fs-code: 14px;
     --fs-meta: 12px;
     --fs-hero: 36px;
-    --paper: #FFFFFF;
+    --paper: #F5F5F5;
     --tape: #D8D6C9;
     --tape-dark: #C2BFB0;
     --ink: #303236;
     --mut: #52555A;
     --soft: #757980;
-    --or: #A14214;
+    --or: #E85416;
+    --oi: #A14214;
     --or-soft: #F68352;
     --or-bg: #FFF1EB;
     --blue: #2563EB;
@@ -65,7 +66,7 @@
     --font-head: var(--material-heading-font);
     --font-body: var(--material-body-font);
     --font-mono: var(--material-mono-font);
-    --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    --font-math: var(--font-mono);
   }
 
   * { box-sizing: border-box; }
@@ -79,8 +80,15 @@
     background: transparent;
     font-size: var(--fs-body);
   }
-  .material-title { font-size: clamp(1.5rem, 4vw, var(--fs-title)); }
-  .material-lead { font-size: var(--fs-body); }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   .tm {
     width: 100%;
@@ -277,7 +285,7 @@
 
   /* Блок интерактивной сцены */
   .lab-box {
-    background: #FAFAFA;
+    background: #E2DFD5;
     border: 1.5px solid var(--line-strong);
     border-radius: 12px;
     padding: clamp(12px, 1.8vw, 18px);
@@ -312,7 +320,7 @@
     position: relative;
     width: 100%;
     height: clamp(240px, 34vw, 340px);
-    background: #FFFFFF;
+    background: var(--paper);
     border: 1px solid var(--line-strong);
     border-radius: 10px;
     overflow: hidden;
@@ -344,12 +352,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: var(--fs-hint);
+    font-size: var(--fs-body);
     font-weight: 700;
   }
   .ctrl-val {
     font: 700 var(--fs-hint)/1.2 var(--font-mono);
-    color: var(--or);
+    color: var(--oi);
     background: var(--or-bg);
     padding: 2px 8px;
     border-radius: 5px;
@@ -375,7 +383,7 @@
     border: 1px solid var(--line-strong);
     background: var(--paper);
     color: var(--ink);
-    font: 700 var(--fs-hint)/1.25 var(--font-body);
+    font: 700 var(--fs-body)/1.25 var(--font-body);
     cursor: pointer;
     transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.08s;
   }
@@ -441,7 +449,7 @@
     padding: 14px 18px;
   }
   .callout-title {
-    font: 700 var(--fs-hint)/1.3 var(--font-head);
+    font: 700 var(--fs-body)/1.3 var(--font-head);
     margin: 0 0 6px;
     color: var(--ink);
   }
@@ -470,7 +478,7 @@
     flex-wrap: wrap;
     gap: 0.28em;
     font-family: var(--font-math);
-    font-size: 1.12em;
+    font-size: 1em;
     line-height: 1.25;
     color: var(--ink);
     vertical-align: middle;
@@ -539,7 +547,7 @@
   }
 
   .formula-desc {
-    font-size: var(--fs-hint);
+    font-size: var(--fs-body);
     color: var(--ink);
     max-width: 62ch;
   }
@@ -550,7 +558,7 @@
     gap: 12px;
   }
   .info-card {
-    background: #FAFAFA;
+    background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 14px 16px;
@@ -565,7 +573,7 @@
   }
   .info-card p {
     margin: 0;
-    font-size: var(--fs-hint);
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--mut);
   }
@@ -583,7 +591,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 14px;
-    background: #FAFAFA;
+    background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 10px;
   }
@@ -629,7 +637,7 @@
   .law-list {
     margin: 0;
     padding-left: 18px;
-    font-size: var(--fs-hint);
+    font-size: var(--fs-body);
     line-height: 1.5;
     color: var(--ink);
   }
@@ -676,7 +684,7 @@
     gap: 10px;
   }
   .algo-step {
-    background: #FAFAFA;
+    background: var(--paper);
     border: 1px solid var(--line-strong);
     border-radius: 9px;
     padding: 12px;
@@ -692,7 +700,7 @@
   }
   .algo-step b {
     display: block;
-    font-size: var(--fs-hint);
+    font-size: var(--fs-body);
     margin-bottom: 4px;
   }
   .algo-step span {
@@ -775,8 +783,7 @@
 </head>
 <body class="material-page">
 <main class="material material--wide">
-  <h1 class="material-title">Законы Ньютона</h1>
-  <p class="material-lead material-prose">Выберите тему в оглавлении или пройдите девять разделов по порядку: от равнодействующей сил до сводной шпаргалки.</p>
+  <h1 class="sr-only">Законы Ньютона</h1>
 
   <div class="tm" id="appWorkspace" data-embed-workspace>
     <nav id="nav" aria-label="Содержание">
