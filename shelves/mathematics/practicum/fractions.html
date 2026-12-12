@@ -235,7 +235,7 @@ i(n){const M=['Сокращение','Сложение (знаменатели �
   if(good){ok++;sr++;msg(ok>=10?'🏆 Десять верных ответов! Вы отлично владеете дробями.':'✅ Верно! Нажмите «Новая задача».','ok')}else{sr=0;msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.','bad')}
   updScore();if(good)$('#nx2',n).focus()};
  $('#chk',n).onclick=()=>T.ty==3?msg('Выберите знак: <, = или >.','bad'):chk();
- $('#hn',n).onclick=()=>{$('#hb',n).innerHTML=`<div class="q">💡 ${T.hint}</div>`};
+ $('#hn',n).onclick=()=>{const box=$('#hb',n);box.innerHTML=box.firstChild?'':`<div class="q">💡 ${T.hint}</div>`};
  $('#nx2',n).onclick=gen;
  $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus()};
  bindChips(n,'ch',x=>{mode=x;gen()});
