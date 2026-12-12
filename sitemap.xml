@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tolk.ldudnik.ru/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/privacy.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/about.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/history/trainer/zauchka/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/physics/</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/physics/practicum/lever.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/physics/practicum/friction.html</loc>
@@ -54,11 +54,19 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/reference/verbos-espanoles.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/reference/prepositions.html</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/reference/preposiciones.html</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/widget/que-hora-es-ahora.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/trainer/zauchka/</loc>
@@ -78,7 +86,7 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/review/logic-expressions-graphs.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/review/server-log-trainer.html</loc>
@@ -110,19 +118,19 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/reference/python-types.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/reference/python-str-methods.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/reference/python-list-methods.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/informatics/reference/python-set-methods.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/mathematics/reference/graphs_of_functions.html</loc>
@@ -134,7 +142,7 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/mathematics/practicum/percent.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/mathematics/practicum/proportions.html</loc>
@@ -145,8 +153,12 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://tolk.ldudnik.ru/shelves/russian/reference/morphological-analysis.html</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://tolk.ldudnik.ru/shelves/russian/trainer/paronyms-trainer-ege.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/russian/trainer/stress-trainer-ege.html</loc>
@@ -154,66 +166,66 @@
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_biology.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_chemistry.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_chinese.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_english.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_french.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_geography.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_german.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_history.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_literature.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_math_base.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_math_prof.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_physics.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_russian.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_social.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/score-scales/scoring_scale_spanish.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
 </urlset>

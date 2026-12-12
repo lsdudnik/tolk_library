@@ -8,9 +8,9 @@
   header.className = "page-header";
   header.innerHTML = `
     <div class="page-header-inner">
-      <a class="brand" href="${home ? "#top" : "/"}" aria-label="ТОЛКовая методичка — на главную">
+      <a class="brand" href="${home ? "#top" : "/"}" aria-label="Толковая методичка — на главную">
         <img class="brand-mark" src="/assets/images/favicon.svg" width="43" height="43" alt="" aria-hidden="true">
-        <span class="brand-name">ТОЛКовая<br>методичка</span>
+        <span class="brand-name">Толковая<br>методичка</span>
       </a>
       <button class="page-header-toggle" type="button" aria-label="Основная навигация" aria-expanded="false" aria-controls="page-header-nav">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

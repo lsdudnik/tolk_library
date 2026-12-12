@@ -139,9 +139,9 @@
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">
       <button class="site-copy-link" type="button">Скопировать ссылку</button>
-      <a class="site-brand" href="${rootIndexPath}" aria-label="ТОЛКовая методичка — на главную">
+      <a class="site-brand" href="${rootIndexPath}" aria-label="Толковая методичка — на главную">
         <img class="site-brand-mark" src="${new URL('assets/images/favicon.svg', siteRoot).pathname}" width="43" height="43" alt="" aria-hidden="true">
-        <span class="site-brand-name">ТОЛКовая<br>методичка</span>
+        <span class="site-brand-name">Толковая<br>методичка</span>
       </a>
     </div>`;
 

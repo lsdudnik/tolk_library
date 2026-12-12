@@ -536,7 +536,7 @@
     const section = catalog.sections.find((entry) => entry.id === sectionId);
     if (!section) return;
 
-    document.title = `${section.name} — ТОЛКовая методичка`;
+    document.title = `${section.name} — Толковая методичка`;
     host.setAttribute("aria-label", `Каталог материалов по разделу «${section.name}»`);
 
     const materials = activeMaterials(catalog, sectionId).sort((a, b) => a.order - b.order);
