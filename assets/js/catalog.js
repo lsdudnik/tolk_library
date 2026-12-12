@@ -66,7 +66,7 @@
     const total = document.querySelector("[data-library-search-count]");
     if (total) {
       const count = `${materials.length} ${getMaterialForm(materials.length)}`;
-      total.textContent = fullPage ? `Сейчас в библиотеке ${count}.` : ` (${count})`;
+      total.textContent = fullPage ? `Сейчас в библиотеке ${count}.` : ` сейчас в библиотеке ${count}`;
     }
 
     const fillFilter = (select, options) => {

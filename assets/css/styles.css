@@ -101,6 +101,13 @@ h1 span { color: var(--orange); }
 .library-search [hidden] { display: none; }
 .library-search-form, .library-search-status, .library-search-meta { color: var(--ink-soft); font: var(--text-small)/1.4 var(--mono); }
 .library-search-form > label { display: block; }
+.library-search-form [data-library-search-count],
+.library-search-page .catalog-intro [data-library-search-count] {
+  color: var(--orange-ink);
+  font-family: var(--heading);
+  font-weight: 500;
+}
+.library-search-form [data-library-search-count] { margin-inline-start: .5em; }
 .library-search-query, .library-search-filters { display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: baseline; }
 .library-search-query { max-width: 38rem; border-bottom: 1px solid #30323640; }
 .library-search-query:focus-within { border-bottom-color: var(--orange-ink); }
