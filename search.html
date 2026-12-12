@@ -6,6 +6,15 @@
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#f5f5f5">
   <meta name="description" content="Поиск учебных материалов ТОЛКовой методички по названию, теме, предмету и формату.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:title" content="Поиск по библиотеке — ТОЛКовая методичка">
+  <meta property="og:description" content="Поиск учебных материалов ТОЛКовой методички по названию, теме, предмету и формату.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/search.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og-default.png">
   <title>Поиск по библиотеке — ТОЛКовая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/search.html">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -25,9 +34,14 @@
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
-  <main class="library-search-page">
-    <a href="/#shelves">← К полкам</a>
-    <h1>Поиск по библиотеке</h1>
+  <main class="library-search-page" id="top">
+    <section class="catalog-intro" aria-labelledby="page-title">
+      <p class="eyebrow">Библиотека полезного</p>
+      <div class="catalog-title-row">
+        <h1 id="page-title">Поиск по библиотеке</h1>
+        <a class="catalog-library-link" href="/#shelves"><span aria-hidden="true">←</span> В библиотеку</a>
+      </div>
+    </section>
     <p data-search-load role="alert" hidden></p>
     <div class="library-search" data-library-search data-library-search-page hidden role="search" aria-label="Поиск по библиотеке">
       <form class="library-search-form" action="/search.html">
