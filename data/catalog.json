@@ -208,6 +208,7 @@
     {
       "id": "server-log",
       "title": "Журнал сервера",
+      "coverNote": "ЕГЭ · 26",
       "description": "Интерактивный разбор задания 26 из демоверсии ЕГЭ‑2027 на данных типового примера.",
       "subjectId": "informatics",
       "sectionId": "informatics",
@@ -229,6 +230,7 @@
     {
       "id": "logic-expressions-graphs",
       "title": "Логические выражения. Графики",
+      "coverNote": "ЕГЭ · 15",
       "description": "Задание 15 из ЕГЭ, которое не получится решить кодом: графическое и аналитическое решения.",
       "subjectId": "informatics",
       "sectionId": "informatics",
