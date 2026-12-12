@@ -25,17 +25,20 @@
 
   function initLibrarySearch(catalog) {
     const search = document.querySelector("[data-library-search]");
-    const shelves = document.querySelector("[data-catalog-home]");
-    if (!search || !shelves) return;
+    if (!search) return;
 
     const form = search.querySelector("form");
     const input = search.querySelector("input");
     const clear = search.querySelector('[type="reset"]');
+    const panel = search.querySelector(".library-search-panel");
+    const toggle = search.querySelector("[data-search-toggle-results]");
     const filters = search.querySelector(".library-search-filters");
     const subjectFilter = search.querySelector("#library-subject");
     const formatFilter = search.querySelector("#library-format");
     const status = search.querySelector("[role='status']");
     const results = search.querySelector("ul");
+    const previewCount = 2;
+    let expanded = false;
     const names = (entries) => new Map(entries.map(({ id, name }) => [id, name]));
     const subjects = names(catalog.subjects);
     const exams = names(catalog.exams);
@@ -110,14 +113,14 @@
     function render() {
       const terms = searchWords(input.value);
       const active = terms.length > 0;
-      shelves.hidden = active;
-      filters.hidden = !active;
+      panel.hidden = !active;
       clear.hidden = !input.value;
-      results.hidden = !active;
       if (!active) {
+        expanded = false;
         subjectFilter.value = formatFilter.value = "";
         results.replaceChildren();
         status.textContent = "";
+        panel.classList.remove("is-expanded");
         return;
       }
 
@@ -127,7 +130,13 @@
         .map((entry) => ({ entry, score: rank(entry, terms) }))
         .filter(({ score }) => score > 0)
         .sort((a, b) => b.score - a.score || a.entry.material.title.localeCompare(b.entry.material.title, "ru"));
-      results.replaceChildren(...hits.map(({ entry }) => createResult(entry)));
+      if (hits.length <= previewCount) expanded = false;
+      panel.classList.toggle("is-expanded", expanded);
+      toggle.hidden = hits.length <= previewCount;
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.textContent = expanded ? "Свернуть результаты" : "Показать все";
+      const visibleHits = expanded ? hits : hits.slice(0, previewCount);
+      results.replaceChildren(...visibleHits.map(({ entry }) => createResult(entry)));
       status.textContent = hits.length ? `Найдено: ${hits.length} ${getMaterialForm(hits.length)}.`
         : "Ничего не найдено. Попробуйте другой запрос или измените фильтры.";
     }
@@ -139,8 +148,33 @@
       render();
       input.focus();
     });
-    input.addEventListener("input", render);
+    input.addEventListener("input", () => {
+      expanded = false;
+      render();
+    });
+    for (const event of ["focus", "click"]) {
+      input.addEventListener(event, () => {
+        if (panel.hidden) render();
+      });
+    }
+    toggle.addEventListener("click", () => {
+      expanded = !expanded;
+      render();
+    });
     filters.addEventListener("change", render);
+    const dismissPreview = (target) => {
+      if (!expanded && !search.contains(target)) panel.hidden = true;
+    };
+    document.addEventListener("pointerdown", (event) => dismissPreview(event.target));
+    search.addEventListener("focusout", (event) => dismissPreview(event.relatedTarget));
+    search.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || panel.hidden) return;
+      event.preventDefault();
+      input.focus({ preventScroll: true });
+      expanded = false;
+      panel.classList.remove("is-expanded");
+      panel.hidden = true;
+    });
     search.hidden = false;
     render();
   }
