@@ -591,18 +591,7 @@
     margin-top: 2px;
   }
 
-  /* Стили для шпаргалки (сцена 8) */
-  .cheat-filters {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
+  /* Стили для шпаргалки (сцена 10) */
   .law-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
@@ -616,14 +605,6 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    transition: opacity 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-  }
-  .law-card.dimmed {
-    opacity: 0.32;
-  }
-  .law-card.highlighted {
-    border-color: var(--or);
-    box-shadow: 0 0 0 3px rgba(232, 84, 22, 0.16);
   }
   .law-badge {
     display: inline-block;
@@ -700,7 +681,7 @@
   .algo-step-num {
     font: 700 var(--fs-meta)/1 var(--font-mono);
     color: #FFFFFF;
-    background: var(--or);
+    background: var(--oi);
     display: inline-block;
     padding: 3px 8px;
     border-radius: 5px;
@@ -711,7 +692,7 @@
     font-size: var(--fs-body);
     margin-bottom: 4px;
   }
-  .algo-step span {
+  .algo-step > span:last-child {
     font-size: var(--fs-hint);
     color: var(--mut);
     line-height: 1.4;
@@ -3088,19 +3069,6 @@
      ========================================================================== */
   function renderScene10(container) {
     container.innerHTML = `
-      <p class="lead">
-        Всё главное о динамике на одной странице: три закона, основные силы и порядок решения задачи.
-      </p>
-
-      <div class="cheat-filters">
-        <div class="btn-row" id="s10FilterBtns">
-          <button type="button" class="chip-btn active" data-law="all">Показать всю шпаргалку</button>
-          <button type="button" class="chip-btn" data-law="1">1-й закон (инерция)</button>
-          <button type="button" class="chip-btn" data-law="2">2-й закон (F = ma)</button>
-          <button type="button" class="chip-btn" data-law="3">3-й закон (действие)</button>
-        </div>
-      </div>
-
       <div class="law-cards" id="s10LawCards">
         <section class="law-card" data-law-card="1">
           <span class="law-badge">Первый закон Ньютона</span>
@@ -3214,24 +3182,6 @@
         </div>
       </div>
     `;
-
-    $('#s10FilterBtns').addEventListener('click', e => {
-      const btn = e.target.closest('[data-law]');
-      if (!btn) return;
-      $('#s10FilterBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
-      setSelected(btn, true);
-
-      const law = btn.dataset.law;
-      $('#s10LawCards').querySelectorAll('[data-law-card]').forEach(card => {
-        if (law === 'all') {
-          card.classList.remove('dimmed', 'highlighted');
-        } else {
-          const match = card.dataset.lawCard === law;
-          card.classList.toggle('highlighted', match);
-          card.classList.toggle('dimmed', !match);
-        }
-      });
-    });
   }
 
   const RENDERERS = [
@@ -3285,7 +3235,7 @@
     container.closest('.card').id = `s${step}`;
     $('#progressFill').style.width = `${(step / SCENES.length) * 100}%`;
     $('#prevBtn').disabled = currentIdx === 0;
-    $('#nextBtn').disabled = currentIdx === SCENES.length - 1;
+    $('#nextBtn').hidden = currentIdx === SCENES.length - 1;
 
     seen.add(currentIdx);
     [...navList.children].forEach((button, index) => {
