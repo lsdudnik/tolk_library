@@ -920,6 +920,19 @@
       "homeOrder": 37
     },
     {
+      "id": "newton-laws",
+      "title": "Законы Ньютона",
+      "description": "Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.",
+      "subjectId": "physics",
+      "sectionId": "physics",
+      "formatId": "reference",
+      "keywords": ["законы Ньютона", "динамика", "равнодействующая сил", "инерция", "сила трения", "вес тела"],
+      "url": "shelves/physics/reference/newton-laws.html",
+      "status": "draft",
+      "showOnHome": false,
+      "order": 1
+    },
+    {
       "id": "history-zauchka",
       "title": "Заучка.\nДаты",
       "coverFormatNote": "ЕГЭ",

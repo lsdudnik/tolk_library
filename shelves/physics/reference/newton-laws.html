@@ -1,0 +1,3622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F5F5F5">
+<meta name="description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<title>Законы Ньютона — ТОЛКовая методичка</title>
+<link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Законы Ньютона — ТОЛКовая методичка">
+<meta property="og:description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
+<meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Законы Ньютона — ТОЛКовая методичка">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Законы Ньютона — ТОЛКовая методичка">
+<meta name="twitter:description" content="Девять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
+<meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<link rel="stylesheet" href="/assets/css/material.css">
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<style>
+  :root {
+    --fs-title: 28px;
+    --fs-body: 16px;
+    --fs-hint: 14px;
+    --fs-code: 14px;
+    --fs-meta: 12px;
+    --fs-hero: 36px;
+    --paper: #FFFFFF;
+    --tape: #D8D6C9;
+    --tape-dark: #C2BFB0;
+    --ink: #303236;
+    --mut: #52555A;
+    --soft: #757980;
+    --or: #A14214;
+    --or-soft: #F68352;
+    --or-bg: #FFF1EB;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --green: #16803C;
+    --green-bg: #ECFDF3;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --purple: #6D28D9;
+    --purple-bg: #F5F3FF;
+    --line: rgba(48, 50, 54, 0.14);
+    --line-strong: rgba(48, 50, 54, 0.28);
+    --shadow: 0 8px 24px rgba(48, 50, 54, 0.06);
+    --font-head: var(--material-heading-font);
+    --font-body: var(--material-body-font);
+    --font-mono: var(--material-mono-font);
+    --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+    --sidebar-w: 320px;
+  }
+
+  * { box-sizing: border-box; }
+
+  .material { font-size: var(--fs-body); }
+  .material-title { font-size: clamp(1.5rem, 4vw, var(--fs-title)); }
+  .material-lead { font-size: var(--fs-body); }
+
+  /* Верхняя полоска прогресса */
+  .progress-track {
+    height: 4px;
+    background: rgba(48, 50, 54, 0.1);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 12.5%;
+    background: linear-gradient(90deg, var(--or), var(--or-soft));
+    transition: width 0.28s ease;
+  }
+
+  /* Общая раскладка */
+  .shell {
+    display: flex;
+  }
+
+  /* Боковое меню навигации */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--tape);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 23px,
+      rgba(48, 50, 54, 0.045) 24px
+    );
+    border-right: 1px solid var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 4.25rem;
+    height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    z-index: 40;
+    transition: width 0.24s ease, transform 0.24s ease;
+  }
+
+  .shell.nav-collapsed .sidebar {
+    width: 68px;
+  }
+
+  .sb-head {
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 var(--fs-body)/1 var(--font-head);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 2px 2px 0 var(--or);
+  }
+  .brand-text {
+    min-width: 0;
+  }
+  .brand-kicker {
+    font: 700 var(--fs-meta)/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--or);
+  }
+  .brand-title {
+    font: 600 var(--fs-hint)/1.25 var(--font-head);
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shell.nav-collapsed .brand-text,
+  .shell.nav-collapsed .nav-group-label,
+  .shell.nav-collapsed .nav-item-title,
+  .shell.nav-collapsed .sb-foot {
+    display: none;
+  }
+  .shell.nav-collapsed .sb-head {
+    justify-content: center;
+    padding: 14px 8px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.14s, color 0.14s, transform 0.08s;
+  }
+  .icon-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .icon-btn:active {
+    transform: translateY(1px);
+  }
+
+  .nav-list {
+    padding: 12px 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  .nav-group-label {
+    font: 700 var(--fs-meta)/1.3 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--mut);
+    padding: 12px 10px 4px;
+  }
+  .nav-group-label:first-child {
+    padding-top: 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    padding: 9px 10px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.14s, border-color 0.14s;
+  }
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .nav-item.active {
+    background: var(--paper);
+    border-color: var(--line-strong);
+    box-shadow: 2px 2px 0 rgba(48, 50, 54, 0.14);
+  }
+  .nav-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(48, 50, 54, 0.09);
+    font: 700 var(--fs-meta)/1 var(--font-mono);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--ink);
+  }
+  .nav-item.active .nav-num {
+    background: var(--or);
+    color: #FFFFFF;
+  }
+  .nav-item-title {
+    font: 500 var(--fs-hint)/1.3 var(--font-body);
+    color: var(--ink);
+  }
+  .nav-item.active .nav-item-title {
+    font-weight: 700;
+  }
+  .shell.nav-collapsed .nav-item {
+    justify-content: center;
+    padding: 9px 4px;
+  }
+
+  .sb-foot {
+    padding: 12px 14px 16px;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-meta);
+    color: var(--mut);
+    line-height: 1.4;
+  }
+
+  /* Мобильная шапка */
+  .workspace-toolbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    background: var(--tape);
+    border-bottom: 1px solid var(--line-strong);
+    padding: 10px 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #fullscreenStatus:empty { display: none; }
+  #mobileMenuBtn, #mobileCloseBtn { display: none; }
+  #fullscreenBtn { margin-inline-start: auto; font-size: 1.25rem; }
+  #fullscreenBtn[hidden] { display: none; }
+  #appWorkspace:fullscreen {
+    overflow: auto;
+    padding: 0 clamp(1rem, 3vw, 2rem) 1rem;
+    background: var(--material-paper);
+  }
+  #appWorkspace:fullscreen .shell,
+  #appWorkspace:fullscreen .workspace-toolbar,
+  #appWorkspace:fullscreen .progress-track {
+    max-width: 90rem;
+    margin-inline: auto;
+  }
+  .mobile-title {
+    font: 600 var(--fs-hint)/1.25 var(--font-head);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(48, 50, 54, 0.42);
+    z-index: 38;
+  }
+  .backdrop.open { display: block; }
+
+  /* Основная рабочая область */
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: clamp(16px, 2.6vw, 34px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 1120px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: clamp(18px, 2.8vw, 34px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .scene-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+  .scene-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 var(--fs-meta)/1.2 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--or);
+    background: var(--or-bg);
+    border: 1px solid rgba(232, 84, 22, 0.25);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .scene-step-counter {
+    font: 700 var(--fs-hint)/1.2 var(--font-mono);
+    color: var(--mut);
+  }
+
+  .scene-title {
+    margin: 0;
+    font: 600 clamp(1.25rem, 3vw, var(--fs-title))/1.16 var(--font-head);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* Блок интерактивной сцены */
+  .lab-box {
+    background: #FAFAFA;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: clamp(12px, 1.8vw, 18px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lab-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lab-caption {
+    font: 700 var(--fs-hint)/1.3 var(--font-mono);
+    color: var(--mut);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lab-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--or);
+    display: inline-block;
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(240px, 34vw, 340px);
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Панель управления внутри лаборатории */
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+
+  .ctrl-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--fs-hint);
+    font-weight: 700;
+  }
+  .ctrl-val {
+    font: 700 var(--fs-hint)/1.2 var(--font-mono);
+    color: var(--or);
+    background: var(--or-bg);
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--or);
+    cursor: pointer;
+    height: 24px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .chip-btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: 700 var(--fs-hint)/1.25 var(--font-body);
+    cursor: pointer;
+    transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.08s;
+  }
+  .chip-btn:hover {
+    border-color: var(--ink);
+    background: #EFECE4;
+  }
+  .chip-btn:active {
+    transform: translateY(1px);
+  }
+  .chip-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .chip-btn.primary {
+    background: var(--or);
+    color: #FFFFFF;
+    border-color: var(--or);
+  }
+  .chip-btn.primary:hover {
+    background: #D1460C;
+    border-color: #D1460C;
+  }
+
+  /* Телеметрия / живые показатели */
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 10px;
+  }
+  .stat-pill {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .stat-label {
+    font: 600 var(--fs-meta)/1.2 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--mut);
+    margin-bottom: 3px;
+  }
+  .stat-num {
+    font: 700 var(--fs-body)/1.25 var(--font-mono);
+    color: var(--ink);
+  }
+  .stat-num.accent { color: var(--or); }
+  .stat-num.blue { color: var(--blue); }
+  .stat-num.green { color: var(--green); }
+
+  /* Информационные карточки и выноски */
+  .callout {
+    background: var(--tape);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 23px,
+      rgba(48, 50, 54, 0.045) 24px
+    );
+    border-left: 4px solid var(--or);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .callout-title {
+    font: 700 var(--fs-hint)/1.3 var(--font-head);
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .callout p {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 1.55;
+  }
+
+  .formula-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: var(--or-bg);
+    border: 1.5px solid rgba(232, 84, 22, 0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  /* Типографические формулы с обыкновенными дробями и векторами */
+  .formula {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.28em;
+    font-family: var(--font-math);
+    font-size: 1.12em;
+    line-height: 1.25;
+    color: var(--ink);
+    vertical-align: middle;
+  }
+  .formula.big {
+    font-size: clamp(1.125rem, 2.6vw, var(--fs-hero));
+    color: var(--or);
+    font-weight: 700;
+  }
+  .formula var {
+    font-style: italic;
+    font-weight: 600;
+  }
+  .formula .rm {
+    font-style: normal;
+    font-weight: 500;
+  }
+  .formula sub, .formula sup {
+    font-size: 0.68em;
+    line-height: 0;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 0.16em;
+    text-align: center;
+  }
+  .frac > .num {
+    display: block;
+    padding: 0 0.26em 0.12em;
+    border-bottom: 1.8px solid currentColor;
+    line-height: 1.1;
+  }
+  .frac > .den {
+    display: block;
+    padding: 0.14em 0.26em 0;
+    line-height: 1.1;
+  }
+  .vec {
+    position: relative;
+    display: inline-block;
+    padding-top: 0.22em;
+  }
+  .vec::before {
+    content: "";
+    position: absolute;
+    top: 0.06em;
+    left: 0.05em;
+    right: 0.05em;
+    height: 1.5px;
+    background: currentColor;
+  }
+  .vec::after {
+    content: "";
+    position: absolute;
+    top: calc(0.06em - 2.2px);
+    right: 0.03em;
+    width: 4.5px;
+    height: 4.5px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .formula-desc {
+    font-size: var(--fs-hint);
+    color: var(--ink);
+    max-width: 62ch;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .info-card {
+    background: #FAFAFA;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .info-card h3 {
+    margin: 0;
+    font: 700 var(--fs-body)/1.3 var(--font-head);
+    color: var(--ink);
+  }
+  .info-card p {
+    margin: 0;
+    font-size: var(--fs-hint);
+    line-height: 1.5;
+    color: var(--mut);
+  }
+  .info-card .mini-formula {
+    font: 700 var(--fs-hint)/1.3 var(--font-mono);
+    color: var(--or);
+    margin-top: 2px;
+  }
+
+  /* Стили для шпаргалки (сцена 8) */
+  .cheat-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #FAFAFA;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .law-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 14px;
+  }
+  .law-card {
+    background: var(--paper);
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .law-card.dimmed {
+    opacity: 0.32;
+  }
+  .law-card.highlighted {
+    border-color: var(--or);
+    box-shadow: 0 0 0 3px rgba(232, 84, 22, 0.16);
+  }
+  .law-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font: 700 var(--fs-meta)/1.2 var(--font-mono);
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .law-formula-box {
+    font-size: var(--fs-body);
+    color: var(--or);
+    background: var(--or-bg);
+    padding: 10px 14px;
+    border-radius: 7px;
+  }
+  .law-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: var(--fs-hint);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .law-list li { margin-bottom: 5px; }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+  }
+  table.cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-hint);
+    background: var(--paper);
+  }
+  .cheat-table th, .cheat-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cheat-table th {
+    background: var(--tape);
+    font: 700 var(--fs-meta)/1.3 var(--font-mono);
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .cheat-table tr:last-child td { border-bottom: none; }
+  .cheat-table code {
+    font: 700 var(--fs-hint)/1.3 var(--font-mono);
+    color: var(--or);
+  }
+  .cheat-table .formula {
+    color: var(--or);
+    font-size: var(--fs-body);
+    white-space: nowrap;
+  }
+
+  .algo-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 10px;
+  }
+  .algo-step {
+    background: #FAFAFA;
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+    padding: 12px;
+  }
+  .algo-step-num {
+    font: 700 var(--fs-meta)/1 var(--font-mono);
+    color: #FFFFFF;
+    background: var(--or);
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .algo-step b {
+    display: block;
+    font-size: var(--fs-hint);
+    margin-bottom: 4px;
+  }
+  .algo-step span {
+    font-size: var(--fs-hint);
+    color: var(--mut);
+    line-height: 1.4;
+    display: block;
+  }
+
+  /* Нижняя навигация между сценами */
+  .scene-footer {
+    width: 100%;
+    max-width: 1120px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nav-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font: 700 var(--fs-hint)/1.2 var(--font-body);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(48, 50, 54, 0.14);
+    transition: transform 0.08s, background-color 0.14s, color 0.14s;
+  }
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .nav-arrow.next:not(:disabled) {
+    background: var(--or);
+    color: #FFFFFF;
+    border-color: var(--or);
+  }
+  .nav-arrow.next:hover:not(:disabled) {
+    background: #D1460C;
+    border-color: #D1460C;
+  }
+  .nav-arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Адаптив для планшетов и смартфонов */
+  @media (max-width: 900px) {
+    #mobileMenuBtn, #mobileCloseBtn { display: inline-flex; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+      width: min(18.5rem, 100%);
+      height: 100dvh;
+      visibility: hidden;
+      box-shadow: 8px 0 28px rgba(0, 0, 0, 0.2);
+    }
+    .sidebar.mobile-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+    .shell.nav-collapsed .sidebar { width: min(18.5rem, 100%); }
+    .shell.nav-collapsed .brand-text,
+    .shell.nav-collapsed .nav-group-label,
+    .shell.nav-collapsed .nav-item-title,
+    .shell.nav-collapsed .sb-foot {
+      display: block;
+    }
+    .shell.nav-collapsed .sb-head {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .shell.nav-collapsed .nav-item {
+      justify-content: flex-start;
+      padding: 9px 10px;
+    }
+    #desktopCollapseBtn { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .material { padding-inline: .5rem; }
+    .main { padding: .5rem 0; }
+    .card { padding: .75rem; border-radius: 10px; }
+    .canvas-wrap { height: 230px; }
+    .nav-arrow { padding: .5rem; }
+    .scene-footer { gap: .25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* Чистые стили для печати шпаргалки */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      font-size: 12pt;
+    }
+    .sidebar, .workspace-toolbar, .progress-track, .scene-footer,
+    .cheat-filters, .backdrop, .site-header, .site-footer {
+      display: none !important;
+    }
+    .main {
+      padding: 0 !important;
+      display: block !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: none !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+    }
+    .law-card, .algo-step, .callout {
+      break-inside: avoid;
+      border: 1px solid #999 !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+</head>
+<body class="material-page">
+<main class="material material--wide">
+  <h1 class="material-title">Законы Ньютона</h1>
+  <p class="material-lead material-prose">Выберите тему в оглавлении или пройдите девять разделов по порядку: от равнодействующей сил до сводной шпаргалки.</p>
+
+<div id="appWorkspace" data-embed-workspace>
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="workspace-toolbar">
+  <button type="button" class="icon-btn" id="mobileMenuBtn" aria-label="Открыть оглавление" title="Оглавление" aria-controls="sidebar" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="mobile-title" id="mobileSceneTitle">1. Силы и равнодействующая</div>
+  <span class="scene-step-counter" id="mobileCounter">1 / 9</span>
+  <button type="button" class="icon-btn" id="fullscreenBtn" aria-label="На весь экран" title="На весь экран" hidden>⛶</button>
+  <span id="fullscreenStatus" role="status"></span>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="shell" id="appShell">
+  <!-- Боковая панель навигации -->
+  <aside class="sidebar" id="sidebar" aria-label="Разделы справочника">
+    <div class="sb-head">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">F</div>
+        <div class="brand-text">
+          <div class="brand-kicker">ТОЛКовая методичка</div>
+          <div class="brand-title">Законы Ньютона</div>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="desktopCollapseBtn" aria-label="Свернуть оглавление" title="Свернуть или развернуть оглавление" aria-controls="navList" aria-expanded="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="mobileCloseBtn" aria-label="Закрыть оглавление">×</button>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+
+    <div class="sb-foot">
+      Подсказка: перелистывать сцены можно стрелками <b>←</b> и <b>→</b> на клавиатуре.
+    </div>
+  </aside>
+
+  <!-- Основная рабочая область -->
+  <div class="main">
+    <article class="card" id="sceneContainer"></article>
+
+    <footer class="scene-footer">
+      <button type="button" class="nav-arrow prev" id="prevBtn">
+        <span aria-hidden="true">←</span> Назад
+      </button>
+      <span class="scene-step-counter" id="bottomCounter">Сцена 1 из 9</span>
+      <button type="button" class="nav-arrow next" id="nextBtn">
+        Дальше <span aria-hidden="true">→</span>
+      </button>
+    </footer>
+  </div>
+</div>
+</div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==========================================================================
+     ХЕЛПЕРЫ ДЛЯ МАТЕМАТИЧЕСКИХ ФОРМУЛ (ОБЫКНОВЕННЫЕ ДРОБИ И ВЕКТОРЫ)
+     ========================================================================== */
+  const F = html => `<span class="formula">${html}</span>`;
+  const FBig = html => `<span class="formula big">${html}</span>`;
+  const Frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  const Vec = sym => `<span class="vec">${sym}</span>`;
+  const V = sym => `<var>${sym}</var>`;
+  const Rm = txt => `<span class="rm">${txt}</span>`;
+
+  /* ==========================================================================
+     ДАННЫЕ О СЦЕНАХ И ТЕМАТИЧЕСКИХ БЛОКАХ (9 СЦЕН)
+     ========================================================================== */
+  const SCENES = [
+    {
+      id: 'intro-forces',
+      group: 'Блок 1 · Основы динамики',
+      short: 'Силы и равнодействующая',
+      title: 'Что такое сила и как работает равнодействующая',
+      hasLab: true
+    },
+    {
+      id: 'newton-1',
+      group: 'Блок 2 · Три закона Ньютона',
+      short: 'Первый закон: инерция',
+      title: 'Первый закон Ньютона: инерция и системы отсчёта',
+      hasLab: true
+    },
+    {
+      id: 'mass-inertia',
+      group: 'Блок 2 · Три закона Ньютона',
+      short: 'Масса и инертность',
+      title: 'Масса и инертность: тележка в магазине и грузовик',
+      hasLab: true
+    },
+    {
+      id: 'newton-2',
+      group: 'Блок 2 · Три закона Ньютона',
+      short: 'Второй закон: F = ma',
+      title: 'Второй закон Ньютона: главная формула движения',
+      hasLab: true
+    },
+    {
+      id: 'newton-3',
+      group: 'Блок 2 · Три закона Ньютона',
+      short: 'Третий закон: действие',
+      title: 'Третий закон Ньютона: действие равно противодействию',
+      hasLab: true
+    },
+    {
+      id: 'forces-nature',
+      group: 'Блок 3 · Силы в природе и задачах',
+      short: 'Силы в природе и трение',
+      title: 'Три главные силы в природе: тяжести, упругости и трения',
+      hasLab: true
+    },
+    {
+      id: 'forces-kit',
+      group: 'Блок 3 · Силы в природе и задачах',
+      short: 'Конструктор сил на горке',
+      title: 'Конструктор сил на наклонной плоскости',
+      hasLab: true
+    },
+    {
+      id: 'elevator-weight',
+      group: 'Блок 3 · Силы в природе и задачах',
+      short: 'Лифт, вес и невесомость',
+      title: 'Лифт и невесомость: как меняется вес тела',
+      hasLab: true
+    },
+    {
+      id: 'cheatsheet',
+      group: 'Блок 4 · Связанные тела и итоги',
+      short: 'Связанные тела и шпаргалка',
+      title: 'Как законы работают вместе и сводная шпаргалка',
+      hasLab: true
+    }
+  ];
+
+  let currentIdx = 0;
+  let rafId = null;
+  let activeCleanup = null;
+
+  const $ = sel => document.querySelector(sel);
+  const workspace = $('#appWorkspace');
+  const fullscreenBtn = $('#fullscreenBtn');
+  const mobileLayout = matchMedia('(max-width: 900px)');
+
+  function setSelected(button, selected) {
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+
+  /* ==========================================================================
+     ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ CANVAS И ВЕКТОРОВ
+     ========================================================================== */
+  function setupCanvas(canvas, drawFn) {
+    const wrap = canvas.parentElement;
+    function resize() {
+      const rect = wrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(10, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(10, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext('2d');
+      const scale = Math.min(1, rect.width / 400) || 1;
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+      drawFn(rect.width / scale, rect.height / scale);
+    }
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, label, labelOffset = { x: 0, y: -12 }, width = 3.5) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 3) return;
+
+    const angle = Math.atan2(dy, dx);
+    const head = Math.min(13, Math.max(8, len * 0.25));
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2 - Math.cos(angle) * (head * 0.6), y2 - Math.sin(angle) * (head * 0.6));
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.font = '700 13px "Anonymous Pro", monospace';
+      const tx = (x1 + x2) / 2 + (labelOffset.x || 0);
+      const ty = (y1 + y2) / 2 + (labelOffset.y || -12);
+      const metrics = ctx.measureText(label);
+      const padX = 5;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fillRect(tx - metrics.width / 2 - padX, ty - 11, metrics.width + padX * 2, 16);
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, tx, ty - 2);
+    }
+    ctx.restore();
+  }
+
+  function drawGridBg(ctx, w, h) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(48, 50, 54, 0.05)';
+    ctx.lineWidth = 1;
+    const step = 28;
+    for (let x = step; x < w; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = step; y < h; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /* ==========================================================================
+     СЦЕНА 1: ЧТО ИЗУЧАЕТ ДИНАМИКА И ПРИ ЧЁМ ТУТ СИЛЫ
+     ========================================================================== */
+  function renderScene1(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 1 · Основы динамики</span>
+        <span class="scene-step-counter">1 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Что такое сила и как работает равнодействующая</h2>
+      <p class="lead">
+        В кинематике мы описывали, <b>как</b> движется тело (скорость, путь, ускорение), но не спрашивали «почему».
+        <b>Динамика</b> отвечает на главный вопрос: <b>почему тело разгоняется, тормозит или поворачивает</b>.
+        Причина любого изменения скорости — <b>сила</b> (мера взаимодействия тел), измеряемая в <b>ньютонах (Н)</b>.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${Vec(V('F'))}<sub>1</sub> + ${Vec(V('F'))}<sub>2</sub> + …`)}</div>
+        <div class="formula-desc">
+          <b>Равнодействующая сила</b> — это векторная сумма всех сил, приложенных к телу.
+          Одна эта сила заменяет действие всех остальных сразу.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox1">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Эксперимент: перетягивание груза и реальные ситуации</div>
+        </div>
+
+        <div class="btn-row" id="s1Presets">
+          <button type="button" class="chip-btn active" data-p="tug">Перетягивание каната</button>
+          <button type="button" class="chip-btn" data-p="cart">Тележка в супермаркете</button>
+          <button type="button" class="chip-btn" data-p="dogs">Две собаки на поводке</button>
+          <button type="button" class="chip-btn" data-p="ice">Шайба на идеальном льду</button>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c1"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Сила влево (${F(`${V('F')}<sub>${Rm('влево')}</sub>`)})</span>
+              <span class="ctrl-val" id="s1LeftVal">20 Н</span>
+            </div>
+            <input type="range" id="s1Left" min="0" max="60" step="5" value="20" aria-label="Сила влево в ньютонах">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Сила вправо (${F(`${V('F')}<sub>${Rm('вправо')}</sub>`)})</span>
+              <span class="ctrl-val" id="s1RightVal">45 Н</span>
+            </div>
+            <input type="range" id="s1Right" min="0" max="60" step="5" value="45" aria-label="Сила вправо в ньютонах">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row"><span>Покрытие поверхности</span></div>
+            <div class="btn-row" id="s1SurfaceBtns">
+              <button type="button" class="chip-btn" data-mu="0">Идеальный лёд (μ = 0)</button>
+              <button type="button" class="chip-btn active" data-mu="0.12">Гладкий пол</button>
+              <button type="button" class="chip-btn" data-mu="0.45">Шершавый асфальт</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="s1EqualBtn">Уравновесить силы (30 Н = 30 Н)</button>
+          <button type="button" class="chip-btn" id="s1ResetBtn">Остановить и вернуть в центр</button>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Равнодействующая ${F(`${V('F')}<sub>${Rm('равн')}</sub>`)}</div>
+            <div class="stat-num accent" id="s1NetOut">+19.0 Н (вправо)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Сила трения ${F(`${V('F')}<sub>${Rm('тр')}</sub>`)}</div>
+            <div class="stat-num" id="s1FricOut">6.0 Н</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Скорость тела ${F(V('v'))}</div>
+            <div class="stat-num blue" id="s1VelOut">0.0 м/с</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Пример 1: Перетягивание каната</h3>
+          <p>Две команды тянут в противоположные стороны. Если левая тянет с силой 500 Н, а правая — 550 Н, равнодействующая равна 50 Н вправо — туда и сдвинется лента.</p>
+        </div>
+        <div class="info-card">
+          <h3>Пример 2: Тележка в магазине</h3>
+          <p>Вы толкаете тележку вперёд (40 Н), а колёса и пол сопротивляются (15 Н). Разгон создаёт только разница: ${F(`${V('F')}<sub>${Rm('равн')}</sub> = 40 − 15 = 25 ${Rm('Н')}`)}.</p>
+        </div>
+        <div class="info-card">
+          <h3>Пример 3: Остановка шайбы</h3>
+          <p>На идеальном льду (${F(`${Rm('μ')} = 0`)}) нажмите «Уравновесить силы» во время движения: сумма сил станет нулём, и шайба продолжит скользить равномерно!</p>
+        </div>
+      </div>
+    `;
+
+    const state = {
+      fLeft: 20,
+      fRight: 45,
+      mu: 0.12,
+      x: 0,
+      v: 0,
+      mass: 5,
+      g: 10 // в симуляторе принято g = 10 м/с²
+    };
+
+    const canvas = $('#c1');
+
+    function syncControls(l, r, mu) {
+      state.fLeft = l;
+      state.fRight = r;
+      state.mu = mu;
+      $('#s1Left').value = l;
+      $('#s1Right').value = r;
+      $('#s1LeftVal').textContent = l + ' Н';
+      $('#s1RightVal').textContent = r + ' Н';
+      $('#s1SurfaceBtns').querySelectorAll('.chip-btn').forEach(b => {
+        setSelected(b, Number(b.dataset.mu) === mu);
+      });
+    }
+
+    $('#s1Presets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-p]');
+      if (!btn) return;
+      $('#s1Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      const p = btn.dataset.p;
+      state.x = 0;
+      state.v = 0;
+      if (p === 'tug') syncControls(20, 45, 0.12);
+      else if (p === 'cart') syncControls(0, 35, 0.12);
+      else if (p === 'dogs') syncControls(35, 35, 0.45);
+      else if (p === 'ice') {
+        syncControls(0, 25, 0);
+        state.v = 4.0;
+      }
+    });
+
+    $('#s1Left').addEventListener('input', e => {
+      state.fLeft = Number(e.target.value);
+      $('#s1LeftVal').textContent = state.fLeft + ' Н';
+    });
+    $('#s1Right').addEventListener('input', e => {
+      state.fRight = Number(e.target.value);
+      $('#s1RightVal').textContent = state.fRight + ' Н';
+    });
+
+    $('#s1SurfaceBtns').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mu]');
+      if (!btn) return;
+      $('#s1SurfaceBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      state.mu = Number(btn.dataset.mu);
+    });
+
+    $('#s1EqualBtn').addEventListener('click', () => {
+      syncControls(30, 30, state.mu);
+    });
+
+    $('#s1ResetBtn').addEventListener('click', () => {
+      state.x = 0;
+      state.v = 0;
+    });
+
+    let lastT = performance.now();
+    let viewW = 600, viewH = 260;
+
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const fApplied = state.fRight - state.fLeft;
+      const maxFriction = state.mu * state.mass * state.g;
+      let fFric = 0;
+      let fNet = 0;
+
+      if (Math.abs(state.v) < 0.03 && Math.abs(fApplied) <= maxFriction) {
+        state.v = 0;
+        fFric = -fApplied;
+        fNet = 0;
+      } else {
+        const dir = Math.abs(state.v) >= 0.03 ? Math.sign(state.v) : Math.sign(fApplied);
+        fFric = -dir * maxFriction;
+        fNet = fApplied + fFric;
+        const prevSign = Math.sign(state.v);
+        state.v += (fNet / state.mass) * dt;
+        if (prevSign !== 0 && Math.sign(state.v) !== prevSign && Math.abs(fApplied) <= maxFriction) {
+          state.v = 0;
+        }
+      }
+
+      state.v = Math.max(-16, Math.min(16, state.v));
+      state.x += state.v * dt;
+
+      const halfMeters = (viewW / 2 - 60) / 36;
+      if (halfMeters > 1) {
+        if (state.x > halfMeters) state.x = -halfMeters;
+        if (state.x < -halfMeters) state.x = halfMeters;
+      }
+
+      const netRound = Math.round(fNet * 10) / 10;
+      const dirWord = netRound > 0.1 ? ' (вправо)' : netRound < -0.1 ? ' (влево)' : ' (баланс)';
+      $('#s1NetOut').textContent = (netRound > 0 ? '+' : '') + netRound.toFixed(1) + ' Н' + dirWord;
+      $('#s1FricOut').textContent = (Math.round(Math.abs(fFric) * 10) / 10).toFixed(1) + ' Н';
+      $('#s1VelOut').textContent = state.v.toFixed(1) + ' м/с';
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const groundY = viewH * 0.72;
+      ctx.fillStyle = state.mu === 0 ? '#E0F2FE' : state.mu < 0.2 ? '#EFF6FF' : '#E5E7EB';
+      ctx.fillRect(0, groundY, viewW, viewH - groundY);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(viewW, groundY);
+      ctx.stroke();
+
+      if (state.mu > 0.2) {
+        ctx.fillStyle = '#9CA3AF';
+        for (let gx = 12; gx < viewW; gx += 18) {
+          ctx.fillRect(gx, groundY + 6, 4, 3);
+          ctx.fillRect(gx + 8, groundY + 14, 4, 3);
+        }
+      }
+
+      const cx = viewW / 2 + state.x * 36;
+      const boxW = 84;
+      const boxH = 44;
+      const bx = cx - boxW / 2;
+      const by = groundY - boxH;
+
+      roundRectPath(ctx, bx, by, boxW, boxH, 8);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.strokeStyle = '#E85416';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 13px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('5 кг', cx, by + boxH / 2);
+
+      const midY = by + boxH / 2;
+      if (state.fRight > 0) {
+        drawArrow(ctx, bx + boxW, midY, bx + boxW + state.fRight * 1.85, midY, '#E85416', `F_вправо = ${state.fRight} Н`, { x: 0, y: -15 });
+      }
+      if (state.fLeft > 0) {
+        drawArrow(ctx, bx, midY, bx - state.fLeft * 1.85, midY, '#6D28D9', `F_влево = ${state.fLeft} Н`, { x: 0, y: -15 });
+      }
+      if (Math.abs(fFric) > 0.4) {
+        drawArrow(ctx, cx, groundY - 3, cx + fFric * 1.85, groundY - 3, '#B45309', `F_тр = ${Math.abs(fFric).toFixed(1)} Н`, { x: 0, y: 14 }, 2.5);
+      }
+
+      if (Math.abs(netRound) > 0.4) {
+        drawArrow(ctx, cx, by - 34, cx + netRound * 1.85, by - 34, '#16803C', `F_равн = ${netRound > 0 ? '+' : ''}${netRound} Н`, { x: 0, y: -13 }, 4);
+      } else {
+        ctx.fillStyle = '#16803C';
+        ctx.font = '700 13px "Anonymous Pro", monospace';
+        ctx.fillText('F_равн = 0 (силы уравновешены)', cx, by - 36);
+      }
+
+      if (Math.abs(state.v) > 0.15) {
+        drawArrow(ctx, cx, by - 66, cx + state.v * 7, by - 66, '#2563EB', `v = ${state.v.toFixed(1)} м/с`, { x: 0, y: -12 }, 2.5);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 2: ПЕРВЫЙ ЗАКОН НЬЮТОНА — ИНЕРЦИЯ И ЖИЗНЕННЫЕ ПРИМЕРЫ
+     ========================================================================== */
+  function renderScene2(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 2 · Первый закон Ньютона</span>
+        <span class="scene-step-counter">2 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Первый закон Ньютона: инерция и системы отсчёта</h2>
+      <p class="lead">
+        Существуют такие системы отсчёта (их называют <b>инерциальными</b>), относительно которых тело сохраняет
+        состояние покоя или равномерного прямолинейного движения, если на него не действуют другие тела
+        или действие этих тел скомпенсировано.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 &nbsp;⇒&nbsp; ${Vec(V('a'))} = 0, &nbsp; ${Vec(V('v'))} = ${Rm('const')}`)}</div>
+        <div class="formula-desc">
+          Стремление тела сохранить свою скорость (покой или равномерный ход по прямой) называется <b>инерцией</b>.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox2">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Эксперимент: стаканчик и пассажир в автобусе</div>
+        </div>
+
+        <div class="btn-row" id="s2ModeBtns">
+          <button type="button" class="chip-btn active" data-mode="stop">Стоит на остановке (0 км/ч)</button>
+          <button type="button" class="chip-btn" data-mode="cruise">Едет равномерно (60 км/ч)</button>
+          <button type="button" class="chip-btn primary" data-mode="brake">Резко тормозит!</button>
+          <button type="button" class="chip-btn" data-mode="accel">Резко разгоняется!</button>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c2"></canvas></div>
+
+        <div class="callout" id="s2Explain">
+          <h3 class="callout-title">Автобус стоит на остановке (v = 0)</h3>
+          <p>
+            И автобус, и пассажир, и стаканчик на столике покоятся относительно дороги. Сила тяжести уравновешена силой реакции опоры —
+            равнодействующая равна нулю, никто никуда не смещается.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Ремень безопасности в машине</h3>
+          <p>При резком торможении машина останавливается за долю секунды, а человек по инерции продолжает лететь вперёд с прежней скоростью. Ремень создаёт силу, которая безопасно гасит эту скорость.</p>
+        </div>
+        <div class="info-card">
+          <h3>Выбивание ковра и встряхивание градусника</h3>
+          <p>Когда вы бьёте выбивалкой по ковру, ткань резко уходит в сторону, а пылинки по инерции остаются на месте и оказываются в воздухе. Так же ртуть (или спирт) в термометре при резкой остановке руки продолжает двигаться вниз по капилляру.</p>
+        </div>
+        <div class="info-card">
+          <h3>Взгляд «с земли» и «из автобуса»</h3>
+          <p>Относительно земли (<b>ИСО</b>) пассажира никто не толкает вперёд при торможении — он просто продолжает двигаться с прежней скоростью, пока салон замедляется. Внутри тормозящего автобуса (<b>неинерциальная СО</b>) кажется, будто появилась «фиктивная» сила инерции.</p>
+        </div>
+      </div>
+    `;
+
+    const EXPLAINS = {
+      stop: {
+        title: 'Автобус стоит на остановке (v = 0)',
+        text: 'Скорость автобуса и стаканчика относительно дороги равна нулю. Равнодействующая сил равна нулю — тело остаётся в покое.'
+      },
+      cruise: {
+        title: 'Автобус едет равномерно по прямой (v = 60 км/ч = const)',
+        text: 'Посмотрите на стаканчик: автобус мчится вперёд, а стаканчик стоит на столике так же спокойно, как на остановке! Пока скорость не меняется ни по величине, ни по направлению, система остаётся инерциальной.'
+      },
+      brake: {
+        title: 'Резкое торможение: автобус замедляется, а стаканчик — нет!',
+        text: 'Тормоза замедлили автобус, но на гладкий стаканчик почти не действуют силы торможения. Относительно земли он просто продолжает двигаться вперёд по инерции с прежними 60 км/ч, пока не упрётся в бортик столика.'
+      },
+      accel: {
+        title: 'Резкий разгон: автобус рванул вперёд, а стаканчик «отстал»',
+        text: 'Двигатель разогнал автобус вперёд, а стаканчик по инерции сохраняет прежнюю меньшую скорость. Относительно салона он смещается назад, а пассажира вжимает в спинку кресла.'
+      }
+    };
+
+    const state = {
+      mode: 'stop',
+      busSpeed: 0,
+      roadOffset: 0,
+      cupOffset: 0,
+      passengerLean: 0,
+      timer: 0
+    };
+
+    const canvas = $('#c2');
+
+    $('#s2ModeBtns').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mode]');
+      if (!btn) return;
+      $('#s2ModeBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      state.mode = btn.dataset.mode;
+      state.timer = 0;
+
+      if (state.mode === 'brake') {
+        state.busSpeed = 60;
+        state.cupOffset = -10;
+      } else if (state.mode === 'accel') {
+        state.busSpeed = 10;
+        state.cupOffset = 10;
+      }
+
+      const info = EXPLAINS[state.mode];
+      $('#s2Explain').innerHTML = `<h3 class="callout-title">${info.title}</h3><p>${info.text}</p>`;
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      state.timer += dt;
+
+      let targetCup = 0;
+      let targetLean = 0;
+
+      if (state.mode === 'stop') {
+        state.busSpeed += (0 - state.busSpeed) * 5 * dt;
+        targetCup = 0;
+        targetLean = 0;
+      } else if (state.mode === 'cruise') {
+        state.busSpeed += (60 - state.busSpeed) * 5 * dt;
+        targetCup = 0;
+        targetLean = 0;
+      } else if (state.mode === 'brake') {
+        state.busSpeed = Math.max(0, state.busSpeed - 28 * dt);
+        if (state.busSpeed > 2) {
+          targetCup = 42;
+          targetLean = 16;
+        } else {
+          targetCup = 42;
+          targetLean = 3;
+        }
+      } else if (state.mode === 'accel') {
+        state.busSpeed = Math.min(75, state.busSpeed + 28 * dt);
+        if (state.busSpeed < 72) {
+          targetCup = -42;
+          targetLean = -14;
+        } else {
+          targetCup = -42;
+          targetLean = -2;
+        }
+      }
+
+      state.cupOffset += (targetCup - state.cupOffset) * 5.5 * dt;
+      state.passengerLean += (targetLean - state.passengerLean) * 6 * dt;
+      state.roadOffset = (state.roadOffset + state.busSpeed * 4.5 * dt) % 80;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      const roadY = viewH - 36;
+      ctx.strokeStyle = 'rgba(48, 50, 54, 0.18)';
+      ctx.lineWidth = 2;
+      for (let tx = -state.roadOffset * 1.5; tx < viewW + 80; tx += 120) {
+        ctx.beginPath();
+        ctx.moveTo(tx, roadY);
+        ctx.lineTo(tx, roadY - 75);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(tx, roadY - 82, 14, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(22, 128, 60, 0.14)';
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#303236';
+      ctx.fillRect(0, roadY, viewW, 36);
+      ctx.fillStyle = '#F5F5F5';
+      for (let rx = -state.roadOffset; rx < viewW; rx += 80) {
+        ctx.fillRect(rx, roadY + 15, 42, 5);
+      }
+
+      const busW = Math.min(430, viewW - 44);
+      const busH = Math.min(165, viewH - 68);
+      const busX = (viewW - busW) / 2;
+      const busY = roadY - busH - 12;
+
+      roundRectPath(ctx, busX, busY, busW, busH, 16);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#E85416';
+      ctx.fillRect(busX + 4, busY + busH - 26, busW - 8, 12);
+
+      ctx.fillStyle = '#E0F2FE';
+      const winY = busY + 16;
+      const winH = busH * 0.44;
+      roundRectPath(ctx, busX + 22, winY, busW * 0.44, winH, 8);
+      ctx.fill();
+      roundRectPath(ctx, busX + busW * 0.52, winY, busW * 0.40, winH, 8);
+      ctx.fill();
+
+      [busX + busW * 0.22, busX + busW * 0.78].forEach(wx => {
+        ctx.beginPath();
+        ctx.arc(wx, roadY - 12, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#303236';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(wx, roadY - 12, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#D8D6C9';
+        ctx.fill();
+      });
+
+      const tableX = busX + busW * 0.56;
+      const tableW = 114;
+      const tableY = busY + busH - 54;
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(tableX, tableY);
+      ctx.lineTo(tableX + tableW, tableY);
+      ctx.moveTo(tableX + tableW / 2, tableY);
+      ctx.lineTo(tableX + tableW / 2, busY + busH - 26);
+      ctx.stroke();
+
+      const cupX = tableX + tableW / 2 + state.cupOffset;
+      const cupY = tableY - 22;
+      ctx.fillStyle = '#E85416';
+      ctx.beginPath();
+      ctx.moveTo(cupX - 9, cupY);
+      ctx.lineTo(cupX + 9, cupY);
+      ctx.lineTo(cupX + 7, tableY);
+      ctx.lineTo(cupX - 7, tableY);
+      ctx.closePath();
+      ctx.fill();
+
+      const seatX = busX + busW * 0.25;
+      const seatY = busY + busH - 28;
+      ctx.strokeStyle = '#52555A';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(seatX - 18, seatY - 46);
+      ctx.lineTo(seatX - 18, seatY);
+      ctx.lineTo(seatX + 14, seatY);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(seatX - 4, seatY - 14);
+      ctx.rotate((state.passengerLean * Math.PI) / 180);
+      ctx.strokeStyle = '#2563EB';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -34);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -45, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#303236';
+      ctx.font = '700 13px "Anonymous Pro", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Скорость автобуса: ${Math.round(state.busSpeed)} км/ч`, 14, 22);
+
+      if (state.mode === 'brake' && state.busSpeed > 2) {
+        drawArrow(ctx, busX + busW - 20, busY - 14, busX + busW - 95, busY - 14, '#B42318', 'торможение', { x: 0, y: -11 }, 3);
+        drawArrow(ctx, cupX, cupY - 10, cupX + 46, cupY - 10, '#16803C', 'инерция v', { x: 0, y: -11 }, 2.5);
+      } else if (state.mode === 'accel' && state.busSpeed < 72) {
+        drawArrow(ctx, busX + 20, busY - 14, busX + 95, busY - 14, '#16803C', 'разгон автобуса', { x: 0, y: -11 }, 3);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 3: МАССА И ИНЕРТНОСТЬ
+     ========================================================================== */
+  function renderScene3(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 2 · Второй закон Ньютона (подготовка)</span>
+        <span class="scene-step-counter">3 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Масса и инертность: тележка в магазине и грузовик</h2>
+      <p class="lead">
+        Все тела сопротивляются попытке изменить их скорость. Это свойство называется <b>инертностью</b>,
+        а физическая величина, измеряющая инертность, — это <b>масса (${F(V('m'))})</b>.
+        Чем больше масса, тем медленнее тело разгоняется и тем длиннее его тормозной путь.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
+        <div class="formula-desc">
+          При одинаковой силе тяги во сколько раз больше масса тела, во столько же раз меньше его ускорение.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox3">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Эксперимент: толкаем лёгкую тележку и тяжёлый груз одинаковой силой F = 100 Н</div>
+        </div>
+
+        <div class="btn-row" id="s3Presets">
+          <button type="button" class="chip-btn active" data-m2="100">Тележка (20 кг) vs Вагон (100 кг)</button>
+          <button type="button" class="chip-btn" data-m2="40">Пустая тележка vs Полная с покупками (40 кг)</button>
+          <button type="button" class="chip-btn" data-m2="160">Легковушка vs Грузовик (в 8 раз тяжелее)</button>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c3"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Масса нижнего тела (${F(`${V('m')}<sub>2</sub>`)})</span>
+              <span class="ctrl-val" id="s3MassVal">100 кг (в 5 раз тяжелее)</span>
+            </div>
+            <input type="range" id="s3Mass" min="40" max="200" step="20" value="100" aria-label="Масса второго тела">
+          </div>
+          <div class="ctrl-card" style="justify-content:center">
+            <div class="btn-row">
+              <button type="button" class="chip-btn primary" id="s3PushBtn">Толкнуть силой 100 Н</button>
+              <button type="button" class="chip-btn" id="s3BrakeBtn">Затормозить силой 100 Н</button>
+              <button type="button" class="chip-btn" id="s3ResetBtn">На старт</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Верхнее тело (${F(`${V('m')}<sub>1</sub> = 20 ${Rm('кг')}`)})</div>
+            <div class="stat-num accent" id="s3V1">v = 0.0 м/с · a = 5.0 м/с²</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Нижнее тело (${F(`${V('m')}<sub>2</sub>`)})</div>
+            <div class="stat-num blue" id="s3V2">v = 0.0 м/с · a = 1.0 м/с²</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Тележка в супермаркете</h3>
+          <p>Пустую тележку легко развернуть на повороте одной рукой. Когда в ней лежат пакеты с молоком, крупами и фруктами, на том же повороте её заносит — масса выросла, инертность стала больше.</p>
+        </div>
+        <div class="info-card">
+          <h3>Почему нельзя перебегать перед грузовиком</h3>
+          <p>Масса гружёной фуры в 20–30 раз больше массы легкового автомобиля. Даже при исправных тормозах её ускорение торможения во много раз меньше, а тормозной путь — намного длиннее.</p>
+        </div>
+        <div class="info-card">
+          <h3>Не путайте массу и вес!</h3>
+          <p><b>Масса (${F(V('m'))})</b> измеряется в килограммах (кг) и не меняется ни на Луне, ни на орбите. <b>Вес (${F(V('P'))})</b> — это сила в ньютонах (Н), с которой тело давит на опору.</p>
+        </div>
+      </div>
+    `;
+
+    const state = {
+      m1: 20,
+      m2: 100,
+      x1: 0,
+      x2: 0,
+      v1: 0,
+      v2: 0,
+      forceMode: 0
+    };
+
+    const canvas = $('#c3');
+
+    function setM2(val) {
+      state.m2 = val;
+      $('#s3Mass').value = val;
+      const ratio = (state.m2 / state.m1).toFixed(1).replace('.0', '');
+      $('#s3MassVal').textContent = `${state.m2} кг (в ${ratio} раза тяжелее)`;
+    }
+
+    $('#s3Presets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-m2]');
+      if (!btn) return;
+      $('#s3Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      setM2(Number(btn.dataset.m2));
+    });
+
+    $('#s3Mass').addEventListener('input', e => {
+      setM2(Number(e.target.value));
+    });
+
+    $('#s3PushBtn').addEventListener('click', () => {
+      state.forceMode = 1;
+    });
+
+    $('#s3BrakeBtn').addEventListener('click', () => {
+      state.forceMode = -1;
+    });
+
+    $('#s3ResetBtn').addEventListener('click', () => {
+      state.x1 = 0;
+      state.x2 = 0;
+      state.v1 = 0;
+      state.v2 = 0;
+      state.forceMode = 0;
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const Fval = 100;
+      let a1 = 0, a2 = 0;
+
+      if (state.forceMode === 1) {
+        a1 = Fval / state.m1;
+        a2 = Fval / state.m2;
+        state.v1 = Math.min(18, state.v1 + a1 * dt);
+        state.v2 = Math.min(18, state.v2 + a2 * dt);
+      } else if (state.forceMode === -1) {
+        if (state.v1 > 0.05) {
+          a1 = -Fval / state.m1;
+          state.v1 = Math.max(0, state.v1 + a1 * dt);
+        } else {
+          state.v1 = 0;
+        }
+        if (state.v2 > 0.05) {
+          a2 = -Fval / state.m2;
+          state.v2 = Math.max(0, state.v2 + a2 * dt);
+        } else {
+          state.v2 = 0;
+        }
+        if (state.v1 === 0 && state.v2 === 0) state.forceMode = 0;
+      }
+
+      state.x1 += state.v1 * dt;
+      state.x2 += state.v2 * dt;
+
+      const trackMeters = Math.max(4, (viewW - 160) / 36);
+      if (state.x1 > trackMeters) state.x1 = 0;
+      if (state.x2 > trackMeters) state.x2 = 0;
+
+      $('#s3V1').textContent = `v = ${state.v1.toFixed(1)} м/с · a = ${(Fval / state.m1).toFixed(1)} м/с²`;
+      $('#s3V2').textContent = `v = ${state.v2.toFixed(1)} м/с · a = ${(Fval / state.m2).toFixed(2)} м/с²`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const y1 = viewH * 0.38;
+      const y2 = viewH * 0.80;
+
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      [y1, y2].forEach(y => {
+        ctx.beginPath();
+        ctx.moveTo(20, y);
+        ctx.lineTo(viewW - 20, y);
+        ctx.stroke();
+      });
+
+      const px1 = 60 + state.x1 * 36;
+      roundRectPath(ctx, px1, y1 - 36, 68, 30, 6);
+      ctx.fillStyle = '#E85416';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('20 кг', px1 + 34, y1 - 21);
+
+      const px2 = 60 + state.x2 * 36;
+      const w2 = 74 + (state.m2 - 40) * 0.25;
+      roundRectPath(ctx, px2, y2 - 44, w2, 38, 7);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`${state.m2} кг`, px2 + w2 / 2, y2 - 25);
+
+      if (state.forceMode === 1) {
+        drawArrow(ctx, px1 + 68, y1 - 21, px1 + 128, y1 - 21, '#303236', 'F = 100 Н', { x: 0, y: -12 }, 3);
+        drawArrow(ctx, px2 + w2, y2 - 25, px2 + w2 + 60, y2 - 25, '#303236', 'F = 100 Н', { x: 0, y: -12 }, 3);
+      } else if (state.forceMode === -1) {
+        if (state.v1 > 0) drawArrow(ctx, px1, y1 - 21, px1 - 45, y1 - 21, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
+        if (state.v2 > 0) drawArrow(ctx, px2, y2 - 25, px2 - 45, y2 - 25, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 4: ВТОРОЙ ЗАКОН НЬЮТОНА (F = ma + ГРАФИК v(t))
+     ========================================================================== */
+  function renderScene4(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 2 · Второй закон Ньютона</span>
+        <span class="scene-step-counter">4 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Второй закон Ньютона: главная формула движения</h2>
+      <p class="lead">
+        В инерциальной системе отсчёта ускорение тела прямо пропорционально <b>равнодействующей</b> всех приложенных к нему сил
+        и обратно пропорционально его массе. Ускорение всегда направлено <b>туда же, куда и суммарная сила</b>.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))} &nbsp;&nbsp;или&nbsp;&nbsp; ${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${V('m')}${Vec(V('a'))}`)}</div>
+        <div class="formula-desc">
+          Единица силы: ${F(`1 ${Rm('Н')} = 1 ${Rm('кг')} · ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}.
+          Это сила, которая телу массой 1 кг за каждую секунду добавляет скорость 1 ${F(Frac(Rm('м'), Rm('с')))}.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox4">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Лаборатория второго закона: разгон тела и график скорости v(t)</div>
+        </div>
+
+        <div class="btn-row" id="s4Presets">
+          <button type="button" class="chip-btn active" data-f="20" data-m="10">Обычный разгон (20 Н, 10 кг)</button>
+          <button type="button" class="chip-btn" data-f="50" data-m="4">Спринтер / лёгкий мяч (50 Н, 4 кг)</button>
+          <button type="button" class="chip-btn" data-f="20" data-m="20">Тяжёлый груз (20 Н, 20 кг)</button>
+          <button type="button" class="chip-btn" data-f="0" data-m="10">Сила убрана (0 Н — инерция)</button>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c4"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Равнодействующая сила ${F(`${V('F')}<sub>${Rm('равн')}</sub>`)}</span>
+              <span class="ctrl-val" id="s4FVal">20 Н</span>
+            </div>
+            <input type="range" id="s4F" min="0" max="60" step="5" value="20" aria-label="Сила F в ньютонах">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Масса тела ${F(V('m'))}</span>
+              <span class="ctrl-val" id="s4MVal">10 кг</span>
+            </div>
+            <input type="range" id="s4M" min="2" max="20" step="2" value="10" aria-label="Масса m в килограммах">
+          </div>
+          <div class="ctrl-card" style="justify-content:center">
+            <div class="btn-row">
+              <button type="button" class="chip-btn primary" id="s4RunBtn">Запустить</button>
+              <button type="button" class="chip-btn" id="s4ResetBtn">Сброс</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Ускорение ${F(`${V('a')} = ${Frac(`${V('F')}<sub>${Rm('равн')}</sub>`, V('m'))}`)}</div>
+            <div class="stat-num accent" id="s4AccOut">2.00 м/с²</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Текущая скорость ${F(V('v'))}</div>
+            <div class="stat-num blue" id="s4VelOut">0.0 м/с</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Пройденный путь ${F(V('S'))}</div>
+            <div class="stat-num green" id="s4DistOut">0.0 м</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Время опыта ${F(V('t'))}</div>
+            <div class="stat-num" id="s4TimeOut">0.0 с</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Пример 1: Разгон на велосипеде</h3>
+          <p>Когда вы сильнее давите на педали (растёт ${F(`${V('F')}<sub>${Rm('равн')}</sub>`)}), велосипед быстрее набирает скорость. Если посадить на багажник пассажира (вырастет ${F(V('m'))}), разгон станет заметно медленнее.</p>
+        </div>
+        <div class="info-card">
+          <h3>Пример 2: Удар по футбольному и баскетбольному мячу</h3>
+          <p>При одинаковом по силе ударе лёгкий футбольный мяч улетает с гораздо большим ускорением, чем тяжёлый набивной мяч.</p>
+        </div>
+        <div class="info-card">
+          <h3>Связь с первым законом Ньютона</h3>
+          <p>Подставьте ${F(`${V('F')}<sub>${Rm('равн')}</sub> = 0`)} прямо во время движения: ускорение станет ${F(`${V('a')} = ${Frac('0', V('m'))} = 0`)}, а график скорости станет горизонтальной прямой.</p>
+        </div>
+      </div>
+    `;
+
+    const state = {
+      F: 20,
+      m: 10,
+      running: false,
+      t: 0,
+      v: 0,
+      s: 0,
+      history: [{ t: 0, v: 0 }]
+    };
+
+    const canvas = $('#c4');
+
+    function setParams(fVal, mVal) {
+      state.F = fVal;
+      state.m = mVal;
+      $('#s4F').value = fVal;
+      $('#s4M').value = mVal;
+      $('#s4FVal').textContent = `${fVal} Н`;
+      $('#s4MVal').textContent = `${mVal} кг`;
+      $('#s4AccOut').textContent = `${(fVal / mVal).toFixed(2)} м/с²`;
+    }
+
+    $('#s4Presets').addEventListener('click', e => {
+      const btn = e.target.closest('[data-f]');
+      if (!btn) return;
+      $('#s4Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      setParams(Number(btn.dataset.f), Number(btn.dataset.m));
+    });
+
+    $('#s4F').addEventListener('input', e => {
+      setParams(Number(e.target.value), state.m);
+    });
+
+    $('#s4M').addEventListener('input', e => {
+      setParams(state.F, Number(e.target.value));
+    });
+
+    $('#s4RunBtn').addEventListener('click', () => {
+      state.running = !state.running;
+      $('#s4RunBtn').textContent = state.running ? 'Пауза' : 'Продолжить';
+    });
+
+    $('#s4ResetBtn').addEventListener('click', () => {
+      state.running = false;
+      state.t = 0;
+      state.v = 0;
+      state.s = 0;
+      state.history = [{ t: 0, v: 0 }];
+      $('#s4RunBtn').textContent = 'Запустить';
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const a = state.F / state.m;
+
+      if (state.running && state.t < 10) {
+        state.t = Math.min(10, state.t + dt);
+        state.v += a * dt;
+        state.s += state.v * dt;
+        const lastPt = state.history[state.history.length - 1];
+        if (state.t - lastPt.t >= 0.08) {
+          state.history.push({ t: state.t, v: state.v });
+        }
+        if (state.t >= 10) {
+          state.running = false;
+          $('#s4RunBtn').textContent = 'Запустить заново';
+          state.t = 0;
+          state.v = 0;
+          state.s = 0;
+          state.history = [{ t: 0, v: 0 }];
+        }
+      }
+
+      $('#s4AccOut').textContent = `${a.toFixed(2)} м/с²`;
+      $('#s4VelOut').textContent = `${state.v.toFixed(1)} м/с`;
+      $('#s4DistOut').textContent = `${state.s.toFixed(1)} м`;
+      $('#s4TimeOut').textContent = `${state.t.toFixed(1)} с`;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const splitX = viewW * 0.56;
+      const trackY = viewH * 0.72;
+
+      ctx.strokeStyle = 'rgba(48, 50, 54, 0.16)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(splitX, 14);
+      ctx.lineTo(splitX, viewH - 14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(18, trackY);
+      ctx.lineTo(splitX - 18, trackY);
+      ctx.stroke();
+
+      const trackSpan = Math.max(80, splitX - 120);
+      const bx = 34 + ((state.s % 25) / 25) * trackSpan;
+      const boxSize = 34 + state.m * 1.1;
+
+      roundRectPath(ctx, bx, trackY - boxSize, boxSize, boxSize, 7);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${state.m}кг`, bx + boxSize / 2, trackY - boxSize / 2);
+
+      if (state.F > 0) {
+        drawArrow(ctx, bx + boxSize, trackY - boxSize / 2, bx + boxSize + state.F * 1.4, trackY - boxSize / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -12 }, 3.5);
+      }
+      if (a > 0.05) {
+        drawArrow(ctx, bx + boxSize / 2, trackY - boxSize - 18, bx + boxSize / 2 + a * 8, trackY - boxSize - 18, '#16803C', `a=${a.toFixed(1)}`, { x: 0, y: -11 }, 2.5);
+      }
+
+      const gx0 = splitX + 38;
+      const gx1 = viewW - 22;
+      const gy0 = viewH - 34;
+      const gy1 = 30;
+      const gw = gx1 - gx0;
+      const gh = gy0 - gy1;
+
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(gx0, gy1);
+      ctx.lineTo(gx0, gy0);
+      ctx.lineTo(gx1, gy0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#52555A';
+      ctx.font = '700 11px "Anonymous Pro", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('График v(t)', gx0, 18);
+      ctx.fillText('t, с (0..10)', gx1 - 66, gy0 + 18);
+      ctx.save();
+      ctx.translate(gx0 - 22, (gy0 + gy1) / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.fillText('v, м/с', 0, 0);
+      ctx.restore();
+
+      const maxV = 40;
+      if (state.history.length > 1) {
+        ctx.strokeStyle = '#2563EB';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        state.history.forEach((pt, idx) => {
+          const px = gx0 + (pt.t / 10) * gw;
+          const py = gy0 - Math.min(1, pt.v / maxV) * gh;
+          if (idx === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 5: ТРЕТИЙ ЗАКОН НЬЮТОНА
+     ========================================================================== */
+  function renderScene5(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 2 · Третий закон Ньютона</span>
+        <span class="scene-step-counter">5 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Третий закон Ньютона: действие равно противодействию</h2>
+      <p class="lead">
+        В природе силы всегда рождаются парами: если первое тело действует на второе с некоторой силой,
+        то второе тело <b>в тот же миг</b> действует на первое с силой, <b>равной по модулю и противоположной по направлению</b>.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub> &nbsp;&nbsp;(|${Vec(V('F'))}<sub>12</sub>| = |${Vec(V('F'))}<sub>21</sub>|)`)}</div>
+        <div class="formula-desc">
+          Обе силы имеют <b>одну физическую природу</b>, лежат на одной прямой и приложены к <b>двум разным телам</b>.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox5">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Выберите жизненную ситуацию и запустите взаимодействие</div>
+        </div>
+
+        <div class="btn-row" id="s5SceneBtns">
+          <button type="button" class="chip-btn active" data-sc="skaters">Два фигуриста на льду</button>
+          <button type="button" class="chip-btn" data-sc="boat">Прыжок с лодки на берег</button>
+          <button type="button" class="chip-btn" data-sc="rocket">Ракета / воздушный шарик</button>
+          <button type="button" class="chip-btn" data-sc="recoil">Отдача при выстреле</button>
+          <button type="button" class="chip-btn" data-sc="book">Книга на столе (ловушка!)</button>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c5"></canvas></div>
+
+        <div class="btn-row">
+          <button type="button" class="chip-btn primary" id="s5ActionBtn">Запустить взаимодействие!</button>
+          <button type="button" class="chip-btn" id="s5ResetBtn">Вернуть в исходное</button>
+        </div>
+
+        <div class="callout" id="s5Explain">
+          <h3 class="callout-title">Два фигуриста на льду (45 кг и 90 кг)</h3>
+          <p>
+            Когда лёгкий фигурист отталкивается от тяжёлого, силы взаимодействия <b>абсолютно равны</b> (по 180 Н).
+            Но по второму закону Ньютона (${F(`${V('a')} = ${Frac(V('F'), V('m'))}`)}) лёгкий фигурист получает вдвое большее ускорение и откатывается дальше!
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="border-left-color:#2563EB">
+        <h3 class="callout-title">Главная ловушка в задачах: сила тяжести и реакция опоры — это НЕ третий закон!</h3>
+        <p>
+          Когда книга лежит на столе, на <b>саму книгу</b> действуют две силы: Земля тянет книгу вниз (${F(`${V('m')}${Vec(V('g'))}`)}),
+          а стол толкает книгу вверх (${F(Vec(V('N')))}). Они обе приложены <b>к одному телу (к книге)</b>, имеют разную природу
+          (гравитационную и упругую) и просто уравновешивают друг друга по второму закону Ньютона.<br>
+          А вот <b>вес книги ${F(Vec(V('P')))}</b> (книга давит на стол) и <b>реакция опоры ${F(Vec(V('N')))}</b> (стол давит на книгу) —
+          это настоящая пара по третьему закону Ньютона!
+        </p>
+      </div>
+    `;
+
+    const INFO = {
+      skaters: {
+        title: 'Два фигуриста на льду (45 кг и 90 кг)',
+        text: 'Силы толчка равны по величине (F₁₂ = F₂₁ = 180 Н) и противоположны. Так как масса левого фигуриста вдвое меньше, его ускорение вдвое больше.'
+      },
+      boat: {
+        title: 'Прыжок с лёгкой лодки к берегу',
+        text: 'Вы отталкиваетесь ногами от лодки вперёд — значит, в тот же миг толкаете лодку назад такой же силой. Лодка лёгкая, поэтому она отплывает назад, и можно не допрыгнуть до берега.'
+      },
+      rocket: {
+        title: 'Ракета в космосе или надутый шарик',
+        text: 'Ракета с огромной силой выбрасывает раскалённые газы вниз, а вылетающие газы с точно такой же силой толкают ракету вверх. Отталкиваться от воздуха ракете не нужно!'
+      },
+      recoil: {
+        title: 'Отдача ружья или пушки при выстреле',
+        text: 'Пороховые газы толкают пулю вперёд, а ружьё — назад с одинаковой силой. Так как ружьё в сотни раз тяжелее пули, скорость отдачи во столько же раз меньше скорости пули.'
+      },
+      book: {
+        title: 'Книга на столе: разделяем пары сил',
+        text: 'Пара по 3-му закону Ньютона: стол давит на книгу вверх (N) и книга давит на стол вниз (вес P). Они приложены к РАЗНЫМ телам и поэтому не складываются.'
+      }
+    };
+
+    const state = {
+      sc: 'skaters',
+      active: false,
+      t: 0
+    };
+
+    const canvas = $('#c5');
+
+    $('#s5SceneBtns').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sc]');
+      if (!btn) return;
+      $('#s5SceneBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      state.sc = btn.dataset.sc;
+      state.active = false;
+      state.t = 0;
+      const d = INFO[state.sc];
+      $('#s5Explain').innerHTML = `<h3 class="callout-title">${d.title}</h3><p>${d.text}</p>`;
+    });
+
+    $('#s5ActionBtn').addEventListener('click', () => {
+      state.t = 0;
+      state.active = true;
+    });
+
+    $('#s5ResetBtn').addEventListener('click', () => {
+      state.active = false;
+      state.t = 0;
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      if (state.active) {
+        state.t = Math.min(3.5, state.t + dt);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const cx = viewW / 2;
+      const groundY = viewH * 0.76;
+
+      if (state.sc === 'skaters') {
+        ctx.fillStyle = '#E0F2FE';
+        ctx.fillRect(0, groundY, viewW, viewH - groundY);
+        ctx.strokeStyle = '#303236';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(viewW, groundY);
+        ctx.stroke();
+
+        const shift1 = state.t * 48;
+        const shift2 = state.t * 24;
+        const x1 = cx - 44 - shift1;
+        const x2 = cx + 10 + shift2;
+
+        roundRectPath(ctx, x1, groundY - 56, 36, 50, 8);
+        ctx.fillStyle = '#E85416';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 11px "Anonymous Pro", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('45кг', x1 + 18, groundY - 30);
+
+        roundRectPath(ctx, x2, groundY - 68, 52, 62, 9);
+        ctx.fillStyle = '#2563EB';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText('90кг', x2 + 26, groundY - 36);
+
+        if (state.active && state.t < 1.3) {
+          drawArrow(ctx, x1 + 18, groundY - 72, x1 - 52, groundY - 72, '#E85416', 'F₂₁ = 180 Н', { x: -10, y: -13 }, 3.5);
+          drawArrow(ctx, x2 + 26, groundY - 84, x2 + 96, groundY - 84, '#2563EB', 'F₁₂ = 180 Н', { x: 10, y: -13 }, 3.5);
+        }
+      } else if (state.sc === 'boat') {
+        ctx.fillStyle = '#BAE6FD';
+        ctx.fillRect(0, groundY, cx + 60, viewH - groundY);
+        ctx.fillStyle = '#D8D6C9';
+        ctx.fillRect(cx + 60, groundY - 12, viewW - (cx + 60), viewH - groundY + 12);
+
+        const boatShift = state.t * 34;
+        const personShift = state.t * 44;
+        const bx = cx - 65 - boatShift;
+        const px = cx + 10 + personShift;
+
+        ctx.fillStyle = '#92400E';
+        ctx.beginPath();
+        ctx.moveTo(bx, groundY - 10);
+        ctx.lineTo(bx + 100, groundY - 10);
+        ctx.lineTo(bx + 86, groundY + 8);
+        ctx.lineTo(bx + 14, groundY + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        const jumpY = state.active && state.t < 1.2 ? -Math.sin((state.t / 1.2) * Math.PI) * 26 : 0;
+        roundRectPath(ctx, px, groundY - 52 + jumpY, 24, 40, 6);
+        ctx.fillStyle = '#E85416';
+        ctx.fill();
+
+        if (state.active && state.t < 1.3) {
+          drawArrow(ctx, bx + 50, groundY - 32, bx - 25, groundY - 32, '#2563EB', 'F на лодку', { x: 0, y: -12 }, 3.5);
+          drawArrow(ctx, px + 12, groundY - 62 + jumpY, px + 87, groundY - 62 + jumpY, '#E85416', 'F на человека', { x: 0, y: -12 }, 3.5);
+        }
+      } else if (state.sc === 'rocket') {
+        const lift = state.t * 38;
+        const ry = Math.max(44, viewH * 0.62 - lift);
+
+        ctx.fillStyle = '#303236';
+        roundRectPath(ctx, cx - 22, ry - 40, 44, 72, 14);
+        ctx.fill();
+        ctx.fillStyle = '#E85416';
+        ctx.beginPath();
+        ctx.moveTo(cx, ry - 62);
+        ctx.lineTo(cx + 22, ry - 38);
+        ctx.lineTo(cx - 22, ry - 38);
+        ctx.closePath();
+        ctx.fill();
+
+        if (state.active) {
+          ctx.fillStyle = '#F68352';
+          ctx.beginPath();
+          ctx.moveTo(cx - 12, ry + 32);
+          ctx.lineTo(cx + 12, ry + 32);
+          ctx.lineTo(cx, ry + 66 + Math.sin(state.t * 25) * 6);
+          ctx.closePath();
+          ctx.fill();
+
+          drawArrow(ctx, cx + 32, ry, cx + 32, ry - 68, '#16803C', 'F газов → ракету', { x: 74, y: 0 }, 3.5);
+          drawArrow(ctx, cx - 32, ry + 26, cx - 32, ry + 94, '#E85416', 'F ракеты → газы', { x: -74, y: 0 }, 3.5);
+        }
+      } else if (state.sc === 'recoil') {
+        const midY = viewH * 0.54;
+        const gunBack = state.t * 14;
+        const bulletFwd = state.t * 140;
+        const gx = cx - 75 - gunBack;
+        const bx = cx + 15 + bulletFwd;
+
+        // Ствол
+        roundRectPath(ctx, gx, midY - 12, 85, 24, 5);
+        ctx.fillStyle = '#303236';
+        ctx.fill();
+
+        // Снаряд
+        if (bx < viewW - 20) {
+          roundRectPath(ctx, bx, midY - 6, 18, 12, 4);
+          ctx.fillStyle = '#E85416';
+          ctx.fill();
+        }
+
+        if (state.active && state.t < 1.3) {
+          drawArrow(ctx, gx + 42, midY - 26, gx - 32, midY - 26, '#2563EB', 'F отдачи (на ствол)', { x: -16, y: -13 }, 3.5);
+          drawArrow(ctx, Math.min(viewW - 90, bx + 9), midY + 26, Math.min(viewW - 16, bx + 83), midY + 26, '#E85416', 'F газов (на снаряд)', { x: 10, y: 14 }, 3.5);
+        }
+      } else {
+        ctx.fillStyle = '#D8D6C9';
+        ctx.fillRect(cx - 130, groundY, 260, 16);
+        ctx.fillRect(cx - 110, groundY + 16, 16, 40);
+        ctx.fillRect(cx + 94, groundY + 16, 16, 40);
+
+        roundRectPath(ctx, cx - 55, groundY - 24, 110, 24, 5);
+        ctx.fillStyle = '#E85416';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 12px "Anonymous Pro", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('Книга', cx, groundY - 12);
+
+        drawArrow(ctx, cx - 22, groundY - 24, cx - 22, groundY - 94, '#16803C', 'N (стол → книгу)', { x: -66, y: -6 }, 3.5);
+        drawArrow(ctx, cx + 22, groundY + 4, cx + 22, groundY + 74, '#2563EB', 'P (книга → стол)', { x: 66, y: 8 }, 3.5);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 6: ТРИ ГЛАВНЫЕ СИЛЫ В ПРИРОДЕ (ТЯЖЕСТИ, УПРУГОСТИ, ТРЕНИЯ)
+     ========================================================================== */
+  function renderScene6(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 3 · Силы в природе</span>
+        <span class="scene-step-counter">6 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Три главные силы в природе: тяжести, упругости и трения</h2>
+      <p class="lead">
+        В большинстве школьных задач по динамике встречаются три силы: <b>тяжести</b> (гравитация),
+        <b>упругости</b> (пружины, нити, реакция опоры) и <b>трения</b> (покоя и скольжения).
+        Попробуйте сдвинуть тяжёлый ящик с места и посмотрите, как ведёт себя трение покоя и скольжения.
+      </p>
+
+      <div class="lab-box" id="labBox6A">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Эксперимент: сдвигаем ящик на разных поверхностях (m = 10 кг, g = 10 м/с²)</div>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c6a"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Сила тяги человека (${F(`${V('F')}<sub>${Rm('тяги')}</sub>`)})</span>
+              <span class="ctrl-val" id="s6aPullVal">25 Н</span>
+            </div>
+            <input type="range" id="s6aPull" min="0" max="80" step="5" value="25" aria-label="Сила тяги">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row"><span>Покрытие пола</span></div>
+            <div class="btn-row" id="s6aMuBtns">
+              <button type="button" class="chip-btn" data-mu="0.1">Лёд (μ = 0,1)</button>
+              <button type="button" class="chip-btn active" data-mu="0.4">Деревянный пол (μ = 0,4)</button>
+              <button type="button" class="chip-btn" data-mu="0.6">Резиновый коврик (μ = 0,6)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Макс. трение ${F(`${V('F')}<sub>${Rm('тр.max')}</sub> = ${Rm('μ')}${V('N')}`)}</div>
+            <div class="stat-num" id="s6aMaxFric">40 Н</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Реальное трение ${F(`${V('F')}<sub>${Rm('тр')}</sub>`)}</div>
+            <div class="stat-num accent" id="s6aRealFric">25 Н (трение покоя)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Ускорение ящика ${F(V('a'))}</div>
+            <div class="stat-num green" id="s6aAcc">0.0 м/с² (стоит на месте)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Сила тяжести и всемирного тяготения</h3>
+          <p>Все тела притягиваются друг к другу. Вблизи Земли сила тяжести равна ${F(`${V('F')}<sub>${Rm('тяж')}</sub> = ${V('m')}${V('g')}`)}, где ${F(`${V('g')} ≈ 9,8 ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}.</p>
+          <div class="mini-formula">${F(`${V('F')} = ${V('G')}${Frac(`${V('m')}<sub>1</sub>${V('m')}<sub>2</sub>`, `${V('r')}<sup>2</sup>`)}`)}</div>
+        </div>
+        <div class="info-card">
+          <h3>Сила упругости (Закон Гука)</h3>
+          <p>Возникает при растяжении или сжатии пружины, жгута или прогибе стола под книгой. Направлена против деформации.</p>
+          <div class="mini-formula">${F(`${V('F')}<sub>${Rm('упр')}</sub> = ${V('k')}|Δ${V('x')}|`)}</div>
+        </div>
+        <div class="info-card">
+          <h3>Секрет трения покоя</h3>
+          <p>Пока ящик не сдвинулся, трение покоя <b>ровно равно</b> вашей силе тяги (тянете 10 Н — трение 10 Н; тянете 25 Н — трение 25 Н), но не может превысить порог ${F(`${Rm('μ')}${V('N')}`)}.</p>
+          <div class="mini-formula">${F(`${V('F')}<sub>${Rm('тр.ск')}</sub> = ${Rm('μ')}${V('N')}`)}</div>
+        </div>
+      </div>
+    `;
+
+    const state = {
+      pull: 25,
+      mu: 0.4,
+      x: 0,
+      v: 0
+    };
+
+    const canvas = $('#c6a');
+
+    $('#s6aPull').addEventListener('input', e => {
+      state.pull = Number(e.target.value);
+      $('#s6aPullVal').textContent = `${state.pull} Н`;
+    });
+
+    $('#s6aMuBtns').addEventListener('click', e => {
+      const btn = e.target.closest('[data-mu]');
+      if (!btn) return;
+      $('#s6aMuBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      state.mu = Number(btn.dataset.mu);
+      state.v = 0;
+      state.x = 0;
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const N = 100; // m = 10 кг, g = 10 м/с²
+      const maxFric = state.mu * N;
+      let realFric = 0;
+      let acc = 0;
+      let moving = false;
+
+      if (state.v <= 0.02 && state.pull <= maxFric) {
+        state.v = 0;
+        realFric = state.pull;
+        acc = 0;
+      } else {
+        moving = true;
+        realFric = maxFric;
+        acc = (state.pull - realFric) / 10;
+        state.v = Math.max(0, Math.min(14, state.v + acc * dt));
+        if (state.v === 0 && state.pull <= maxFric) moving = false;
+      }
+
+      state.x += state.v * dt;
+      const span = Math.max(3, (viewW - 180) / 40);
+      if (state.x > span) state.x = 0;
+
+      $('#s6aMaxFric').textContent = `${maxFric.toFixed(0)} Н`;
+      $('#s6aRealFric').textContent = `${realFric.toFixed(0)} Н (${moving ? 'трение скольжения' : 'трение покоя'})`;
+      $('#s6aAcc').textContent = moving
+        ? `${acc.toFixed(2)} м/с² (едет: v = ${state.v.toFixed(1)} м/с)`
+        : '0.0 м/с² (стоит на месте)';
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const floorY = viewH * 0.72;
+      ctx.fillStyle = state.mu <= 0.15 ? '#E0F2FE' : state.mu <= 0.45 ? '#FEF3C7' : '#E5E7EB';
+      ctx.fillRect(0, floorY, viewW, viewH - floorY);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(viewW, floorY);
+      ctx.stroke();
+
+      const bx = 70 + state.x * 40;
+      const bw = 96;
+      const bh = 54;
+      const by = floorY - bh;
+
+      roundRectPath(ctx, bx, by, bw, bh, 8);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 13px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('10 кг', bx + bw / 2, by + bh / 2);
+
+      // Тяга вправо
+      if (state.pull > 0) {
+        drawArrow(ctx, bx + bw, by + bh / 2, bx + bw + state.pull * 1.6, by + bh / 2, '#E85416', `F_тяги = ${state.pull} Н`, { x: 0, y: -14 }, 3.5);
+      }
+      // Трение влево
+      if (realFric > 0) {
+        drawArrow(ctx, bx + bw / 2, floorY - 3, bx + bw / 2 - realFric * 1.6, floorY - 3, '#B45309', `F_тр = ${realFric.toFixed(0)} Н`, { x: -12, y: 15 }, 3.5);
+      }
+      // Тяжесть и опора
+      drawArrow(ctx, bx + bw / 2 - 14, by + bh, bx + bw / 2 - 14, by + bh + 44, '#2563EB', 'mg = 100 Н', { x: -46, y: 8 }, 2.5);
+      drawArrow(ctx, bx + bw / 2 + 14, by, bx + bw / 2 + 14, by - 44, '#16803C', 'N = 100 Н', { x: 46, y: -8 }, 2.5);
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 7: КОНСТРУКТОР СИЛ НА НАКЛОННОЙ ПЛОСКОСТИ
+     ========================================================================== */
+  function renderScene7(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 3 · Чертежи и проекции</span>
+        <span class="scene-step-counter">7 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Конструктор сил на наклонной плоскости</h2>
+      <p class="lead">
+        Самая частая ошибка на контрольных — нарисовать силу тяжести перпендикулярно горке.
+        Включайте силы на схеме, меняйте угол горки и проверьте, куда направлен каждый вектор.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${V('N')} = ${V('m')}${V('g')}cos α &nbsp;&nbsp;|&nbsp;&nbsp; ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
+        <div class="formula-desc">
+          Сила тяжести ${F(`${V('m')}${Vec(V('g'))}`)} всегда смотрит <b>строго вниз к центру Земли</b>, а реакция опоры ${F(Vec(V('N')))} — под 90° к поверхности.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox7">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Конструктор: санки / брусок на горке (включайте силы кнопками)</div>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c7"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Угол наклона горки (α)</span>
+              <span class="ctrl-val" id="s7AngleVal">20°</span>
+            </div>
+            <input type="range" id="s7Angle" min="0" max="40" step="5" value="20" aria-label="Угол наклона плоскости">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row"><span>Показать силы на чертеже</span></div>
+            <div class="btn-row" id="s7Toggles">
+              <button type="button" class="chip-btn active" data-f="mg">Тяжести ${F(`${V('m')}${Vec(V('g'))}`)}</button>
+              <button type="button" class="chip-btn active" data-f="N">Реакция опоры ${F(Vec(V('N')))}</button>
+              <button type="button" class="chip-btn active" data-f="fric">Трения ${F(`${Vec(V('F'))}<sub>${Rm('тр')}</sub>`)}</button>
+              <button type="button" class="chip-btn" data-f="pull">Тяги ${F(`${Vec(V('F'))}<sub>${Rm('тяги')}</sub>`)}</button>
+              <button type="button" class="chip-btn" data-f="spring">Пружины ${F(`${Vec(V('F'))}<sub>${Rm('упр')}</sub>`)}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3 class="callout-title">Пример из жизни: санки на ледяной горке</h3>
+        <p>
+          Когда вы сидите на санках на склоне, Земля тянет вас вниз (${F(`${V('m')}${Vec(V('g'))}`)}), а склон подпирает вас наискосок вверх (${F(Vec(V('N')))}).
+          Именно потому, что эти две силы не лежат на одной прямой, возникает скатывающая составляющая ${F(`${V('m')}${V('g')}sin α`)}, которая разгоняет санки вниз по склону!
+        </p>
+      </div>
+    `;
+
+    const state = {
+      angle: 20,
+      mg: true,
+      N: true,
+      fric: true,
+      pull: false,
+      spring: false
+    };
+
+    const canvas = $('#c7');
+
+    let viewW = 600, viewH = 260;
+
+    function draw() {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const rad = (state.angle * Math.PI) / 180;
+      const cx = viewW * 0.48;
+      const cy = viewH * 0.56;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-rad);
+
+      const planeLen = Math.min(460, viewW - 80);
+      ctx.fillStyle = '#E5E2D9';
+      ctx.fillRect(-planeLen / 2, 0, planeLen, 16);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(-planeLen / 2, 0);
+      ctx.lineTo(planeLen / 2, 0);
+      ctx.stroke();
+
+      if (state.spring) {
+        ctx.strokeStyle = '#6D28D9';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const sx0 = -planeLen / 2 + 12;
+        const sx1 = -42;
+        ctx.moveTo(sx0, -22);
+        const coils = 8;
+        for (let i = 1; i <= coils; i++) {
+          const px = sx0 + ((sx1 - sx0) * i) / (coils + 1);
+          const py = -22 + (i % 2 === 0 ? 8 : -8);
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(sx1, -22);
+        ctx.stroke();
+        ctx.fillStyle = '#303236';
+        ctx.fillRect(sx0 - 6, -42, 6, 42);
+      }
+
+      const bw = 84;
+      const bh = 44;
+      roundRectPath(ctx, -bw / 2, -bh, bw, bh, 7);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 13px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('m', 0, -bh / 2);
+
+      if (state.N) {
+        const nLen = 78 * Math.cos(rad);
+        drawArrow(ctx, 0, -bh, 0, -bh - nLen, '#16803C', 'N (90° к опоре)', { x: 0, y: -12 }, 3.5);
+      }
+
+      if (state.fric) {
+        const dir = state.pull ? -1 : (state.angle > 0 ? 1 : -1);
+        const startX = dir > 0 ? bw / 2 : -bw / 2;
+        drawArrow(ctx, startX, -6, startX + dir * 64, -6, '#B45309', 'F_тр', { x: 0, y: 14 }, 3);
+      }
+
+      if (state.pull) {
+        drawArrow(ctx, bw / 2, -bh / 2, bw / 2 + 78, -bh / 2, '#E85416', 'F_тяги', { x: 0, y: -13 }, 3.5);
+      }
+
+      if (state.spring) {
+        drawArrow(ctx, -bw / 2, -bh / 2, -bw / 2 - 66, -bh / 2, '#6D28D9', 'F_упр = kΔx', { x: -12, y: -13 }, 3.5);
+      }
+
+      ctx.restore();
+
+      if (state.mg) {
+        const bx = cx - Math.sin(rad) * 22;
+        const by = cy - Math.cos(rad) * 22;
+        drawArrow(ctx, bx, by, bx, by + 84, '#2563EB', 'mg (строго вниз!)', { x: 64, y: 14 }, 3.5);
+      }
+
+      ctx.fillStyle = '#52555A';
+      ctx.font = '700 12px "Anonymous Pro", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Угол плоскости α = ${state.angle}°`, 14, 22);
+    }
+
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+      draw();
+    });
+
+    $('#s7Angle').addEventListener('input', e => {
+      state.angle = Number(e.target.value);
+      $('#s7AngleVal').textContent = `${state.angle}°`;
+      draw();
+    });
+
+    $('#s7Toggles').addEventListener('click', e => {
+      const btn = e.target.closest('[data-f]');
+      if (!btn) return;
+      const key = btn.dataset.f;
+      state[key] = !state[key];
+      setSelected(btn, state[key]);
+      draw();
+    });
+
+    return () => {
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 8: ЛИФТ, ВЕС ТЕЛА И НЕВЕСОМОСТЬ
+     ========================================================================== */
+  function renderScene8(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 3 · Вес и невесомость</span>
+        <span class="scene-step-counter">8 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Лифт и невесомость: как меняется вес тела</h2>
+      <p class="lead">
+        Встаньте на напольные весы в лифте. Ваша <b>масса ${F(V('m'))}</b> и <b>сила тяжести ${F(`${V('m')}${V('g')}`)}</b>
+        не меняются, но показания весов — то есть ваш <b>вес ${F(V('P'))}</b> — зависят от ускорения кабины.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')}) &nbsp;&nbsp;|&nbsp;&nbsp; ${V('k')} = ${Frac(V('P'), `${V('m')}${V('g')}`)} = ${Frac(`${V('g')} ± ${V('a')}`, V('g'))}`)}</div>
+        <div class="formula-desc">
+          В расчётах ниже принято ${F(`${V('g')} = 10 ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}. Коэффициент ${F(V('k'))} показывает перегрузку: сколько «своих весов» испытывает тело.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox8">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Эксперимент: школьник (m = 50 кг) на весах в лифте</div>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c8"></canvas></div>
+
+        <div class="btn-row" id="s8Modes">
+          <button type="button" class="chip-btn active" data-m="rest">Покой или ровный ход (a = 0)</button>
+          <button type="button" class="chip-btn" data-m="up">Старт вверх / торможение вниз (a↑ = 3 м/с²)</button>
+          <button type="button" class="chip-btn" data-m="down">Старт вниз / торможение вверх (a↓ = 3 м/с²)</button>
+          <button type="button" class="chip-btn primary" data-m="freefall">Свободное падение (a↓ = g)</button>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Сила тяжести ${F(`${V('m')}${V('g')}`)}</div>
+            <div class="stat-num blue">500 Н (неизменна!)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Вес ${F(V('P'))} (показания весов)</div>
+            <div class="stat-num accent" id="s8WeightOut">500 Н (весы: 50 кг)</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Состояние и перегрузка</div>
+            <div class="stat-num green" id="s8StateOut">Нормальный вес (k = 1,0)</div>
+          </div>
+        </div>
+
+        <div class="callout" id="s8Explain">
+          <h3 class="callout-title">Лифт стоит или едет равномерно (a = 0)</h3>
+          <p>
+            Пол лифта подпирает вас с силой ${F(`${V('N')} = ${V('m')}${V('g')} = 500 ${Rm('Н')}`)}.
+            По третьему закону Ньютона ваш вес ${F(`${V('P')} = ${V('N')} = 500 ${Rm('Н')}`)}. Весы показывают обычные 50 кг.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Пример 1: Американские горки и батут</h3>
+          <p>В самой нижней точке горки или при отталкивании от батута ускорение направлено вверх — возникает перегрузка (${F(`${V('P')} > ${V('m')}${V('g')}`)}). В верхней точке горки или в полёте над батутом вы находитесь в невесомости (${F(`${V('P')} = 0`)}).</p>
+        </div>
+        <div class="info-card">
+          <h3>Пример 2: Космонавты на орбите</h3>
+          <p>На высоте МКС (около 400 км) сила тяжести Земли всё ещё составляет почти 90% от земной! Космонавты парят в невесомости не потому, что там «нет гравитации», а потому, что станция и космонавты непрерывно свободно падают вокруг Земли с ускорением ${F(V('g'))}.</p>
+        </div>
+      </div>
+    `;
+
+    const MODES = {
+      rest: {
+        a: 0,
+        weight: '500 Н (весы: 50 кг)',
+        state: 'Нормальный вес (k = 1,0)',
+        title: 'Лифт стоит или едет равномерно (a = 0)',
+        text: 'Ускорения нет, значит силы уравновешены: N = mg = 500 Н. Весы показывают обычные 50 кг.'
+      },
+      up: {
+        a: 3,
+        weight: '650 Н (весы: 65 кг)',
+        state: 'Перегрузка (k = 1,3)',
+        title: 'Ускорение направлено вверх (разгон вверх или торможение при спуске)',
+        text: 'Чтобы ускорить вас вверх, пол лифта давит сильнее силы тяжести: P = m(g + a) = 50 · (10 + 3) = 650 Н. Вы чувствуете тяжесть в ногах.'
+      },
+      down: {
+        a: -3,
+        weight: '350 Н (весы: 35 кг)',
+        state: 'Уменьшение веса (k = 0,7)',
+        title: 'Ускорение направлено вниз (разгон вниз или торможение перед верхним этажом)',
+        text: 'Опора «уходит» вниз с ускорением, поэтому давит слабее: P = m(g − a) = 50 · (10 − 3) = 350 Н. В животе появляется ощущение лёгкости.'
+      },
+      freefall: {
+        a: -10,
+        weight: '0 Н (весы: 0 кг)',
+        state: 'Невесомость (k = 0)',
+        title: 'Свободное падение кабины (a = g = 10 м/с² вниз)',
+        text: 'И кабина, и весы, и человек падают с одинаковым ускорением g. Вы не давите на весы (N = 0, P = 0) — это невесомость. При этом сила тяжести mg = 500 Н продолжает действовать!'
+      }
+    };
+
+    const state = {
+      mode: 'rest',
+      phase: 0
+    };
+
+    const canvas = $('#c8');
+
+    $('#s8Modes').addEventListener('click', e => {
+      const btn = e.target.closest('[data-m]');
+      if (!btn) return;
+      $('#s8Modes').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+      state.mode = btn.dataset.m;
+      state.phase = 0;
+
+      const d = MODES[state.mode];
+      $('#s8WeightOut').textContent = d.weight;
+      $('#s8StateOut').textContent = d.state;
+      $('#s8Explain').innerHTML = `<h3 class="callout-title">${d.title}</h3><p>${d.text}</p>`;
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      state.phase += dt;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const cx = viewW * 0.44;
+      const cabW = 156;
+      const cabH = Math.min(184, viewH - 46);
+
+      let offsetY = 0;
+      if (state.mode === 'up') offsetY = -Math.sin(state.phase * 2.5) * 14;
+      else if (state.mode === 'down') offsetY = Math.sin(state.phase * 2.5) * 14;
+      else if (state.mode === 'freefall') offsetY = Math.sin(state.phase * 5) * 18;
+
+      const cabX = cx - cabW / 2;
+      const cabY = (viewH - cabH) / 2 + offsetY;
+
+      ctx.strokeStyle = 'rgba(48, 50, 54, 0.2)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cabX - 10, 8, cabW + 20, viewH - 16);
+
+      if (state.mode !== 'freefall') {
+        ctx.strokeStyle = '#303236';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx, 0);
+        ctx.lineTo(cx, cabY);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = '#B42318';
+        ctx.font = '700 12px "Anonymous Pro", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('Трос не натянут (a = g)', cx, Math.max(16, cabY - 8));
+      }
+
+      roundRectPath(ctx, cabX, cabY, cabW, cabH, 10);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const scaleY = cabY + cabH - 18;
+      ctx.fillStyle = '#D8D6C9';
+      ctx.fillRect(cx - 32, scaleY, 64, 12);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(cx - 32, scaleY, 64, 12);
+
+      const floatGap = state.mode === 'freefall' ? 8 + Math.sin(state.phase * 4) * 3 : 0;
+      const footY = scaleY - floatGap;
+
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx - 8, footY);
+      ctx.lineTo(cx - 4, footY - 34);
+      ctx.lineTo(cx + 4, footY - 34);
+      ctx.lineTo(cx + 8, footY);
+      ctx.stroke();
+
+      roundRectPath(ctx, cx - 13, footY - 72, 26, 40, 7);
+      ctx.fillStyle = '#E85416';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, footY - 84, 10, 0, Math.PI * 2);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+
+      const info = MODES[state.mode];
+      const N = 50 * (10 + info.a);
+      drawArrow(ctx, cx - 22, footY - 52, cx - 22, footY - 52 + 65, '#2563EB', 'mg = 500 Н', { x: -58, y: 10 }, 3);
+
+      if (N > 0) {
+        const nLen = (N / 500) * 65;
+        drawArrow(ctx, cx + 22, footY - 40, cx + 22, footY - 40 - nLen, '#16803C', `N = ${N} Н`, { x: 52, y: -6 }, 3);
+      }
+
+      if (info.a > 0) {
+        drawArrow(ctx, cabX + cabW + 36, viewH * 0.65, cabX + cabW + 36, viewH * 0.35, '#E85416', 'a вверх', { x: 38, y: 0 }, 3.5);
+      } else if (info.a < 0) {
+        drawArrow(ctx, cabX + cabW + 36, viewH * 0.35, cabX + cabW + 36, viewH * 0.65, '#E85416', 'a вниз', { x: 38, y: 0 }, 3.5);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  /* ==========================================================================
+     СЦЕНА 9: СВЯЗАННЫЕ ТЕЛА И СВОДНАЯ ШПАРГАЛКА
+     ========================================================================== */
+  function renderScene9(container) {
+    container.innerHTML = `
+      <div class="scene-meta">
+        <span class="scene-tag">Блок 4 · Итоги и шпаргалка</span>
+        <span class="scene-step-counter">9 / 9</span>
+      </div>
+      <h2 class="scene-title" tabindex="-1">Как законы работают вместе и сводная шпаргалка</h2>
+      <p class="lead">
+        В реальных задачах все три закона Ньютона работают одновременно. Посмотрите на пример буксировки
+        двух связанных тележек (как локомотив тянет вагон), а ниже сохраните или распечатайте полную шпаргалку.
+      </p>
+
+      <div class="formula-strip">
+        <div>${FBig(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
+        <div class="formula-desc">
+          Оба тела движутся с <b>одинаковым ускорением ${F(V('a'))}</b>. Силы натяжения троса ${F(`${Vec(V('T'))}<sub>1</sub>`)} и ${F(`${Vec(V('T'))}<sub>2</sub>`)} равны по 3-му закону Ньютона.
+        </div>
+      </div>
+
+      <div class="lab-box" id="labBox9">
+        <div class="lab-head">
+          <div class="lab-caption"><span class="lab-dot"></span> Интерактив: буксировка двух связанных грузов по гладкому льду</div>
+        </div>
+
+        <div class="canvas-wrap"><canvas id="c9"></canvas></div>
+
+        <div class="controls-grid">
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Сила тяги локомотива ${F(V('F'))}</span>
+              <span class="ctrl-val" id="s9FVal">60 Н</span>
+            </div>
+            <input type="range" id="s9F" min="10" max="100" step="10" value="60" aria-label="Сила тяги">
+          </div>
+          <div class="ctrl-card">
+            <div class="ctrl-row">
+              <span>Масса прицепа ${F(`${V('m')}<sub>1</sub>`)} (тягач ${F(`${V('m')}<sub>2</sub> = 20 ${Rm('кг')}`)})</span>
+              <span class="ctrl-val" id="s9M1Val">10 кг</span>
+            </div>
+            <input type="range" id="s9M1" min="5" max="40" step="5" value="10" aria-label="Масса прицепа">
+          </div>
+        </div>
+
+        <div class="telemetry">
+          <div class="stat-pill">
+            <div class="stat-label">Общее ускорение ${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
+            <div class="stat-num accent" id="s9AccOut">2.00 м/с²</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-label">Натяжение троса ${F(`${V('T')} = ${V('m')}<sub>1</sub>${V('a')}`)}</div>
+            <div class="stat-num blue" id="s9TOut">20.0 Н (одинаково с обоих концов)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cheat-filters">
+        <div class="btn-row" id="s9FilterBtns">
+          <button type="button" class="chip-btn active" data-law="all">Показать всю шпаргалку</button>
+          <button type="button" class="chip-btn" data-law="1">1-й закон (инерция)</button>
+          <button type="button" class="chip-btn" data-law="2">2-й закон (F = ma)</button>
+          <button type="button" class="chip-btn" data-law="3">3-й закон (действие)</button>
+        </div>
+        <button type="button" class="chip-btn primary" id="s9PrintBtn">Распечатать / сохранить PDF</button>
+      </div>
+
+      <div class="law-cards" id="s9LawCards">
+        <section class="law-card" data-law-card="1">
+          <span class="law-badge">Первый закон Ньютона</span>
+          <div class="law-formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 ⇒ ${Vec(V('v'))} = ${Rm('const')}`)}</div>
+          <ul class="law-list">
+            <li><b>Суть:</b> в ИСО тело сохраняет покой или равномерное прямолинейное движение, если сумма всех сил равна нулю.</li>
+            <li><b>Пример из жизни:</b> пассажир при резком торможении автобуса продолжает лететь вперёд с прежней скоростью.</li>
+            <li><b>Ловушка:</b> для равномерного движения по прямой не нужна «подталкивающая» сила — нужна только компенсация трения.</li>
+          </ul>
+        </section>
+
+        <section class="law-card" data-law-card="2">
+          <span class="law-badge">Второй закон Ньютона</span>
+          <div class="law-formula-box">${F(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))}`)}</div>
+          <ul class="law-list">
+            <li><b>Суть:</b> ускорение прямо пропорционально равнодействующей силе и обратно пропорционально массе тела.</li>
+            <li><b>Пример из жизни:</b> пустую тележку в магазине разогнать и остановить намного легче, чем гружёную.</li>
+            <li><b>Ловушка:</b> подставляйте в формулу именно <b>сумму всех сил</b>, а не одну отдельную силу.</li>
+          </ul>
+        </section>
+
+        <section class="law-card" data-law-card="3">
+          <span class="law-badge">Третий закон Ньютона</span>
+          <div class="law-formula-box">${F(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub>`)}</div>
+          <ul class="law-list">
+            <li><b>Суть:</b> силы взаимодействия двух тел равны по модулю, противоположны по направлению и имеют одну природу.</li>
+            <li><b>Пример из жизни:</b> при прыжке с лодки на берег вы толкаете лодку назад с той же силой, с какой она толкает вас вперёд.</li>
+            <li><b>Ловушка:</b> эти силы приложены к <b>разным телам</b>, поэтому они НЕ уравновешивают друг друга!</li>
+          </ul>
+        </section>
+      </div>
+
+      <h3 class="callout-title" style="margin-top:6px">Таблица основных сил в механике</h3>
+      <div class="table-wrap" role="region" aria-label="Таблица основных сил в механике" tabindex="0">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th>Сила</th>
+              <th>Формула</th>
+              <th>Куда направлена</th>
+              <th>На что обратить внимание</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Сила тяжести</b></td>
+              <td>${F(`${V('F')}<sub>${Rm('тяж')}</sub> = ${V('m')}${V('g')}`)}</td>
+              <td>Строго вертикально вниз (к центру Земли)</td>
+              <td>На горке всё равно смотрит строго вниз, а не под 90° к склону.</td>
+            </tr>
+            <tr>
+              <td><b>Реакция опоры ${F(V('N'))}</b></td>
+              <td>Из проекций на ось ${F(V('Oy'))}</td>
+              <td>Перпендикулярно опоре (от неё)</td>
+              <td>На ровном полу ${F(`${V('N')} = ${V('m')}${V('g')}`)}, на горке с углом α: ${F(`${V('N')} = ${V('m')}${V('g')}cos α`)}.</td>
+            </tr>
+            <tr>
+              <td><b>Трение скольжения</b></td>
+              <td>${F(`${V('F')}<sub>${Rm('тр')}</sub> = ${Rm('μ')}${V('N')}`)}</td>
+              <td>Вдоль поверхности против движения</td>
+              <td>Трение покоя равно сдвигающей силе, пока не достигнет максимума ${F(`${Rm('μ')}${V('N')}`)}.</td>
+            </tr>
+            <tr>
+              <td><b>Сила упругости</b></td>
+              <td>${F(`${V('F')}<sub>${Rm('упр')}</sub> = ${V('k')}|Δ${V('x')}|`)}</td>
+              <td>Против деформации пружины или нити</td>
+              <td>${F(`Δ${V('x')}`)} — удлинение в метрах, а не полная длина пружины.</td>
+            </tr>
+            <tr>
+              <td><b>Вес тела ${F(V('P'))}</b></td>
+              <td>${F(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')})`)}</td>
+              <td>Приложен к опоре или подвесу</td>
+              <td>При ускорении вверх — перегрузка (${F(`+ ${V('a')}`)}), при ускорении вниз — уменьшение (${F(`− ${V('a')}`)}).</td>
+            </tr>
+            <tr>
+              <td><b>Всемирное тяготение</b></td>
+              <td>${F(`${V('F')} = ${V('G')}${Frac(`${V('m')}<sub>1</sub>${V('m')}<sub>2</sub>`, `${V('r')}<sup>2</sup>`)}`)}</td>
+              <td>Вдоль прямой между центрами тел</td>
+              <td>${F(V('r'))} — расстояние между центрами масс тел, ${F(`${V('G')} ≈ 6,67·10<sup>−11</sup> ${Frac(`${Rm('Н')}·${Rm('м')}<sup>2</sup>`, `${Rm('кг')}<sup>2</sup>`)}`)}.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="callout-title" style="margin-top:6px">Как решить любую задачу по динамике за 5 шагов</h3>
+      <div class="algo-steps">
+        <div class="algo-step">
+          <span class="algo-step-num">Шаг 1</span>
+          <b>Выберите тело</b>
+          <span>Решите, движение какого тела вы рассматриваете (если тел несколько — распишите каждое отдельно).</span>
+        </div>
+        <div class="algo-step">
+          <span class="algo-step-num">Шаг 2</span>
+          <b>Расставьте все силы</b>
+          <span>Покажите на рисунке все силы, действующие на это тело: тяжести, опоры, трения, тяги, натяжения.</span>
+        </div>
+        <div class="algo-step">
+          <span class="algo-step-num">Шаг 3</span>
+          <b>Выберите оси Ox и Oy</b>
+          <span>Ось <b>Ox</b> удобно направить вдоль ускорения тела, а <b>Oy</b> — перпендикулярно ей.</span>
+        </div>
+        <div class="algo-step">
+          <span class="algo-step-num">Шаг 4</span>
+          <b>Запишите проекции</b>
+          <span>По каждой оси: ${F(`${V('m')}${V('a')}<sub>${V('x')}</sub> = ∑${V('F')}<sub>${V('x')}</sub>`)}. Силы по оси — с «+», против — с «−».</span>
+        </div>
+        <div class="algo-step">
+          <span class="algo-step-num">Шаг 5</span>
+          <b>Решите и проверьте</b>
+          <span>Выразите искомую величину, подставьте числа в СИ (кг, м, с, Н) и проверьте разумность ответа.</span>
+        </div>
+      </div>
+    `;
+
+    const state = {
+      F: 60,
+      m1: 10,
+      m2: 20,
+      x: 0,
+      v: 0
+    };
+
+    const canvas = $('#c9');
+
+    function updateCalc() {
+      const a = state.F / (state.m1 + state.m2);
+      const T = state.m1 * a;
+      $('#s9AccOut').textContent = `${a.toFixed(2)} м/с²`;
+      $('#s9TOut').textContent = `${T.toFixed(1)} Н (одинаково с обоих концов)`;
+    }
+
+    $('#s9F').addEventListener('input', e => {
+      state.F = Number(e.target.value);
+      $('#s9FVal').textContent = `${state.F} Н`;
+      updateCalc();
+    });
+
+    $('#s9M1').addEventListener('input', e => {
+      state.m1 = Number(e.target.value);
+      $('#s9M1Val').textContent = `${state.m1} кг`;
+      updateCalc();
+    });
+
+    $('#s9FilterBtns').addEventListener('click', e => {
+      const btn = e.target.closest('[data-law]');
+      if (!btn) return;
+      $('#s9FilterBtns').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
+      setSelected(btn, true);
+
+      const law = btn.dataset.law;
+      $('#s9LawCards').querySelectorAll('[data-law-card]').forEach(card => {
+        if (law === 'all') {
+          card.classList.remove('dimmed', 'highlighted');
+        } else {
+          const match = card.dataset.lawCard === law;
+          card.classList.toggle('highlighted', match);
+          card.classList.toggle('dimmed', !match);
+        }
+      });
+    });
+
+    $('#s9PrintBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    let viewW = 600, viewH = 260;
+    let lastT = performance.now();
+    const cleanResize = setupCanvas(canvas, (w, h) => {
+      viewW = w;
+      viewH = h;
+    });
+
+    function tick(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+
+      const a = state.F / (state.m1 + state.m2);
+      const T = state.m1 * a;
+      state.v = (state.v + a * dt) % 14;
+      state.x = (state.x + state.v * dt) % 12;
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, viewW, viewH);
+      drawGridBg(ctx, viewW, viewH);
+
+      const groundY = viewH * 0.72;
+      ctx.fillStyle = '#E0F2FE';
+      ctx.fillRect(0, groundY, viewW, viewH - groundY);
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(viewW, groundY);
+      ctx.stroke();
+
+      const span = Math.max(80, viewW - 310);
+      const x1 = 44 + (state.x / 12) * span;
+      const w1 = 62;
+      const h1 = 40;
+      const ropeLen = 58;
+      const x2 = x1 + w1 + ropeLen;
+      const w2 = 76;
+      const h2 = 46;
+
+      // Трос между тележками
+      ctx.strokeStyle = '#303236';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x1 + w1, groundY - 20);
+      ctx.lineTo(x2, groundY - 20);
+      ctx.stroke();
+
+      // Прицеп m1
+      roundRectPath(ctx, x1, groundY - h1, w1, h1, 7);
+      ctx.fillStyle = '#2563EB';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 12px "Anonymous Pro", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`m₁=${state.m1}кг`, x1 + w1 / 2, groundY - h1 / 2);
+
+      // Тягач m2
+      roundRectPath(ctx, x2, groundY - h2, w2, h2, 7);
+      ctx.fillStyle = '#303236';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(`m₂=20кг`, x2 + w2 / 2, groundY - h2 / 2);
+
+      // Силы натяжения троса (3-й закон Ньютона)
+      drawArrow(ctx, x1 + w1, groundY - 30, x1 + w1 + 36, groundY - 30, '#16803C', `T=${T.toFixed(0)}Н`, { x: -4, y: -13 }, 2.8);
+      drawArrow(ctx, x2, groundY - 12, x2 - 36, groundY - 12, '#6D28D9', `T=${T.toFixed(0)}Н`, { x: 4, y: 15 }, 2.8);
+
+      // Главная сила тяги
+      drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + 54 + state.F * 0.4, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      cleanResize();
+    };
+  }
+
+  const RENDERERS = [
+    renderScene1,
+    renderScene2,
+    renderScene3,
+    renderScene4,
+    renderScene5,
+    renderScene6,
+    renderScene7,
+    renderScene8,
+    renderScene9
+  ];
+
+  /* ==========================================================================
+     НАВИГАЦИЯ, СБОРКА МЕНЮ И ПЕРЕКЛЮЧЕНИЕ СЦЕН
+     ========================================================================== */
+  function buildNav() {
+    const nav = $('#navList');
+    let lastGroup = '';
+    let html = '';
+
+    SCENES.forEach((sc, idx) => {
+      if (sc.group !== lastGroup) {
+        lastGroup = sc.group;
+        html += `<div class="nav-group-label">${sc.group}</div>`;
+      }
+      html += `
+        <button type="button" class="nav-item" data-idx="${idx}" aria-label="${idx + 1}. ${sc.short}">
+          <span class="nav-num">${idx + 1}</span>
+          <span class="nav-item-title">${sc.short}</span>
+        </button>`;
+    });
+
+    nav.innerHTML = html;
+
+    nav.addEventListener('click', e => {
+      const btn = e.target.closest('[data-idx]');
+      if (!btn) return;
+      closeMobileMenu();
+      goToScene(Number(btn.dataset.idx), true);
+    });
+  }
+
+  function goToScene(idx, navigate = false) {
+    if (idx < 0 || idx >= SCENES.length || (navigate && idx === currentIdx)) return;
+    if (activeCleanup) {
+      try { activeCleanup(); } catch (e) {}
+      activeCleanup = null;
+    }
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    currentIdx = idx;
+    const container = $('#sceneContainer');
+    activeCleanup = RENDERERS[currentIdx](container) || null;
+    container.querySelectorAll('.chip-btn[data-p], .chip-btn[data-mu], .chip-btn[data-mode], .chip-btn[data-m2], .chip-btn[data-f], .chip-btn[data-sc], .chip-btn[data-m], .chip-btn[data-law]')
+      .forEach(btn => setSelected(btn, btn.classList.contains('active')));
+
+    const total = SCENES.length;
+    const step = currentIdx + 1;
+
+    $('#progressFill').style.width = `${(step / total) * 100}%`;
+    $('#mobileSceneTitle').textContent = `${step}. ${SCENES[currentIdx].short}`;
+    $('#mobileCounter').textContent = `${step} / ${total}`;
+    $('#bottomCounter').textContent = `Сцена ${step} из ${total}`;
+
+    $('#prevBtn').disabled = currentIdx === 0;
+    $('#nextBtn').disabled = currentIdx === total - 1;
+
+    document.querySelectorAll('#navList .nav-item').forEach(btn => {
+      const current = Number(btn.dataset.idx) === currentIdx;
+      btn.classList.toggle('active', current);
+      if (current) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+    });
+
+    if (navigate) {
+      if (document.fullscreenElement === workspace) workspace.scrollTop = 0;
+      else workspace.scrollIntoView({ block: 'start' });
+      container.querySelector('.scene-title').focus({ preventScroll: true });
+    }
+  }
+
+  function openMobileMenu() {
+    $('#sidebar').classList.add('mobile-open');
+    $('#backdrop').classList.add('open');
+    $('#mobileMenuBtn').setAttribute('aria-expanded', 'true');
+    $('#mobileCloseBtn').focus();
+  }
+
+  function closeMobileMenu() {
+    if (!$('#sidebar').classList.contains('mobile-open')) return;
+    const wasFocused = $('#sidebar').contains(document.activeElement);
+    $('#sidebar').classList.remove('mobile-open');
+    $('#backdrop').classList.remove('open');
+    $('#mobileMenuBtn').setAttribute('aria-expanded', 'false');
+    if (wasFocused && mobileLayout.matches) $('#mobileMenuBtn').focus();
+  }
+
+  $('#desktopCollapseBtn').addEventListener('click', () => {
+    const shell = $('#appShell');
+    const collapsed = shell.classList.toggle('nav-collapsed');
+    $('#desktopCollapseBtn').setAttribute('aria-expanded', String(!collapsed));
+    $('#desktopCollapseBtn').setAttribute('aria-label', collapsed ? 'Развернуть оглавление' : 'Свернуть оглавление');
+    $('#desktopCollapseBtn').innerHTML = collapsed
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+  });
+
+  $('#mobileMenuBtn').addEventListener('click', () => {
+    if ($('#sidebar').classList.contains('mobile-open')) closeMobileMenu();
+    else openMobileMenu();
+  });
+  $('#mobileCloseBtn').addEventListener('click', closeMobileMenu);
+  $('#backdrop').addEventListener('click', closeMobileMenu);
+  mobileLayout.addEventListener('change', closeMobileMenu);
+
+  $('#prevBtn').addEventListener('click', () => goToScene(currentIdx - 1, true));
+  $('#nextBtn').addEventListener('click', () => goToScene(currentIdx + 1, true));
+
+  fullscreenBtn.hidden = window.top !== window.self || !document.fullscreenEnabled || !workspace.requestFullscreen;
+  fullscreenBtn.addEventListener('click', async () => {
+    $('#fullscreenStatus').textContent = '';
+    try {
+      if (document.fullscreenElement === workspace) await document.exitFullscreen();
+      else await workspace.requestFullscreen();
+    } catch {
+      $('#fullscreenStatus').textContent = 'Полноэкранный режим недоступен.';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const active = document.fullscreenElement === workspace;
+    const label = active ? 'Выйти из полноэкранного режима' : 'На весь экран';
+    fullscreenBtn.textContent = active ? '×' : '⛶';
+    fullscreenBtn.setAttribute('aria-label', label);
+    fullscreenBtn.title = label;
+    fullscreenBtn.focus({ preventScroll: true });
+  });
+
+  workspace.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey
+      || e.target.closest('input, textarea, select, [contenteditable], .table-wrap')) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    goToScene(currentIdx + (e.key === 'ArrowRight' ? 1 : -1), true);
+  });
+
+  buildNav();
+  goToScene(0);
+})();
+</script>
+</body>
+</html>
