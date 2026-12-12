@@ -65,8 +65,16 @@
     });
     const total = document.querySelector("[data-library-search-count]");
     if (total) {
-      const count = `${materials.length} ${getMaterialForm(materials.length)}`;
-      total.textContent = fullPage ? `Сейчас в библиотеке ${count}.` : ` сейчас в библиотеке ${count}`;
+      const count = materials.length;
+      const noun = getMaterialForm(count);
+      if (fullPage) {
+        const number = document.createElement("span");
+        number.className = "library-search-count-number";
+        number.textContent = count;
+        total.replaceChildren("Сейчас в библиотеке ", number, ` ${noun}.`);
+      } else {
+        total.textContent = ` (${count} ${noun})`;
+      }
     }
 
     const fillFilter = (select, options) => {
