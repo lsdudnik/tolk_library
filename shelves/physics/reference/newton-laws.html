@@ -136,6 +136,11 @@
     cursor: pointer
   }
 
+  /* material.css resets button fonts with higher specificity than a single class */
+  #nav .nav-toggle {
+    font: 700 var(--fs-hint) var(--font-body);
+  }
+
   .nav-toggle:focus-visible {
     outline: 3px solid var(--interface-focus);
     outline-offset: 3px
