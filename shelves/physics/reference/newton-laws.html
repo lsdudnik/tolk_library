@@ -1189,7 +1189,6 @@
         }
       }
 
-      state.v = Math.max(-16, Math.min(16, state.v));
       state.x += state.v * dt;
 
       const halfMeters = (viewW / 2 - 60) / 36;
@@ -1265,7 +1264,8 @@
       }
 
       if (Math.abs(state.v) > 0.15) {
-        drawArrow(ctx, cx, by - 66, cx + state.v * 7, by - 66, '#2563EB', `v = ${state.v.toFixed(1)} м/с`, { x: 0, y: -12 }, 2.5);
+        const vArrow = Math.sign(state.v) * Math.min(Math.abs(state.v) * 7, 112);
+        drawArrow(ctx, cx, by - 66, cx + vArrow, by - 66, '#2563EB', `v = ${state.v.toFixed(1)} м/с`, { x: 0, y: -12 }, 2.5);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -1372,14 +1372,13 @@
       setSelected(btn, true);
       state.mode = btn.dataset.mode;
       state.timer = 0;
+      state.cupOffset = 0;
+      state.passengerLean = 0;
 
-      if (state.mode === 'brake') {
-        state.busSpeed = 60;
-        state.cupOffset = -10;
-      } else if (state.mode === 'accel') {
-        state.busSpeed = 10;
-        state.cupOffset = 10;
-      }
+      if (state.mode === 'stop') state.busSpeed = 0;
+      else if (state.mode === 'cruise') state.busSpeed = 60;
+      else if (state.mode === 'brake') state.busSpeed = 60;
+      else if (state.mode === 'accel') state.busSpeed = 10;
 
       const info = EXPLAINS[state.mode];
       $('#s2Explain').innerHTML = `<h3 class="callout-title">${info.title}</h3><p>${info.text}</p>`;
@@ -1413,18 +1412,12 @@
         if (state.busSpeed > 2) {
           targetCup = 42;
           targetLean = 16;
-        } else {
-          targetCup = 42;
-          targetLean = 3;
         }
       } else if (state.mode === 'accel') {
         state.busSpeed = Math.min(75, state.busSpeed + 28 * dt);
         if (state.busSpeed < 72) {
           targetCup = -42;
           targetLean = -14;
-        } else {
-          targetCup = -42;
-          targetLean = -2;
         }
       }
 
@@ -1614,11 +1607,11 @@
         <div class="telemetry">
           <div class="stat-pill">
             <div class="stat-label">Верхнее тело (${F(`${V('m')}<sub>1</sub> = 20 ${Rm('кг')}`)})</div>
-            <div class="stat-num accent" id="s3V1">v = 0.0 м/с · a = 5.0 м/с²</div>
+            <div class="stat-num accent" id="s3V1">v = 0.0 м/с · a = 0.0 м/с²</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Нижнее тело (${F(`${V('m')}<sub>2</sub>`)})</div>
-            <div class="stat-num blue" id="s3V2">v = 0.0 м/с · a = 1.0 м/с²</div>
+            <div class="stat-num blue" id="s3V2">v = 0.0 м/с · a = 0.00 м/с²</div>
           </div>
         </div>
       </div>
@@ -1703,8 +1696,8 @@
       if (state.forceMode === 1) {
         a1 = Fval / state.m1;
         a2 = Fval / state.m2;
-        state.v1 = Math.min(18, state.v1 + a1 * dt);
-        state.v2 = Math.min(18, state.v2 + a2 * dt);
+        state.v1 += a1 * dt;
+        state.v2 += a2 * dt;
       } else if (state.forceMode === -1) {
         if (state.v1 > 0.05) {
           a1 = -Fval / state.m1;
@@ -1728,8 +1721,8 @@
       if (state.x1 > trackMeters) state.x1 = 0;
       if (state.x2 > trackMeters) state.x2 = 0;
 
-      $('#s3V1').textContent = `v = ${state.v1.toFixed(1)} м/с · a = ${(Fval / state.m1).toFixed(1)} м/с²`;
-      $('#s3V2').textContent = `v = ${state.v2.toFixed(1)} м/с · a = ${(Fval / state.m2).toFixed(2)} м/с²`;
+      $('#s3V1').textContent = `v = ${state.v1.toFixed(1)} м/с · a = ${a1.toFixed(1)} м/с²`;
+      $('#s3V2').textContent = `v = ${state.v2.toFixed(1)} м/с · a = ${a2.toFixed(2)} м/с²`;
 
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
@@ -1911,6 +1904,12 @@
     });
 
     $('#s4RunBtn').addEventListener('click', () => {
+      if (state.t >= 10) {
+        state.t = 0;
+        state.v = 0;
+        state.s = 0;
+        state.history = [{ t: 0, v: 0 }];
+      }
       state.running = !state.running;
       $('#s4RunBtn').textContent = state.running ? 'Пауза' : 'Продолжить';
     });
@@ -1938,9 +1937,11 @@
       const a = state.F / state.m;
 
       if (state.running && state.t < 10) {
-        state.t = Math.min(10, state.t + dt);
-        state.v += a * dt;
-        state.s += state.v * dt;
+        const step = Math.min(dt, 10 - state.t);
+        const v0 = state.v;
+        state.t += step;
+        state.v += a * step;
+        state.s += (v0 + state.v) / 2 * step;
         const lastPt = state.history[state.history.length - 1];
         if (state.t - lastPt.t >= 0.08) {
           state.history.push({ t: state.t, v: state.v });
@@ -1948,10 +1949,6 @@
         if (state.t >= 10) {
           state.running = false;
           $('#s4RunBtn').textContent = 'Запустить заново';
-          state.t = 0;
-          state.v = 0;
-          state.s = 0;
-          state.history = [{ t: 0, v: 0 }];
         }
       }
 
@@ -1998,7 +1995,8 @@
         drawArrow(ctx, bx + boxSize, trackY - boxSize / 2, bx + boxSize + state.F * 1.4, trackY - boxSize / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -12 }, 3.5);
       }
       if (a > 0.05) {
-        drawArrow(ctx, bx + boxSize / 2, trackY - boxSize - 18, bx + boxSize / 2 + a * 8, trackY - boxSize - 18, '#16803C', `a=${a.toFixed(1)}`, { x: 0, y: -11 }, 2.5);
+        const aLen = Math.min(140, a * 8);
+        drawArrow(ctx, bx + boxSize / 2, trackY - boxSize - 18, bx + boxSize / 2 + aLen, trackY - boxSize - 18, '#16803C', `a=${a.toFixed(1)}`, { x: 0, y: -11 }, 2.5);
       }
 
       const gx0 = splitX + 38;
@@ -2028,7 +2026,15 @@
       ctx.fillText('v, м/с', 0, 0);
       ctx.restore();
 
-      const maxV = 40;
+      const historyMax = state.history.reduce((m, pt) => Math.max(m, pt.v), 0);
+      const maxV = Math.max(10, Math.ceil(Math.max(historyMax, a * 10) / 10) * 10);
+
+      ctx.fillStyle = '#52555A';
+      ctx.font = '700 11px "Anonymous Pro", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(maxV), gx0 - 8, gy1 + 4);
+      ctx.textAlign = 'left';
+
       if (state.history.length > 1) {
         ctx.strokeStyle = '#2563EB';
         ctx.lineWidth = 3;
@@ -2195,8 +2201,15 @@
         ctx.lineTo(viewW, groundY);
         ctx.stroke();
 
-        const shift1 = state.t * 48;
-        const shift2 = state.t * 24;
+        const pushTime = 1.3;
+        const travel = (acc, t) => {
+          const tp = Math.min(t, pushTime);
+          const sPush = 0.5 * acc * tp * tp;
+          if (t <= pushTime) return sPush;
+          return sPush + acc * pushTime * (t - pushTime);
+        };
+        const shift1 = travel(180 / 45, state.t) * 12;
+        const shift2 = travel(180 / 90, state.t) * 12;
         const x1 = cx - 44 - shift1;
         const x2 = cx + 10 + shift2;
 
@@ -2224,8 +2237,8 @@
         ctx.fillStyle = '#D8D6C9';
         ctx.fillRect(cx + 60, groundY - 12, viewW - (cx + 60), viewH - groundY + 12);
 
-        const boatShift = state.t * 34;
-        const personShift = state.t * 44;
+        const boatShift = state.t * 60;
+        const personShift = state.t * 30;
         const bx = cx - 65 - boatShift;
         const px = cx + 10 + personShift;
 
@@ -2276,7 +2289,7 @@
         }
       } else if (state.sc === 'recoil') {
         const midY = viewH * 0.54;
-        const gunBack = state.t * 14;
+        const gunBack = state.t * 1.4;
         const bulletFwd = state.t * 140;
         const gx = cx - 75 - gunBack;
         const bx = cx + 15 + bulletFwd;
@@ -2445,7 +2458,7 @@
         moving = true;
         realFric = maxFric;
         acc = (state.pull - realFric) / 10;
-        state.v = Math.max(0, Math.min(14, state.v + acc * dt));
+        state.v = Math.max(0, state.v + acc * dt);
         if (state.v === 0 && state.pull <= maxFric) moving = false;
       }
 
@@ -2635,9 +2648,12 @@
       }
 
       if (state.fric) {
-        const dir = state.pull ? -1 : (state.angle > 0 ? 1 : -1);
-        const startX = dir > 0 ? bw / 2 : -bw / 2;
-        drawArrow(ctx, startX, -6, startX + dir * 64, -6, '#B45309', 'F_тр', { x: 0, y: 14 }, 3);
+        const dir = state.pull ? -1 : 1;
+        const len = state.pull ? 64 : 64 * Math.sin(rad);
+        if (len > 2) {
+          const startX = dir > 0 ? bw / 2 : -bw / 2;
+          drawArrow(ctx, startX, -6, startX + dir * len, -6, '#B45309', 'F_тр', { x: 0, y: 14 }, 3);
+        }
       }
 
       if (state.pull) {
@@ -2788,8 +2804,7 @@
     };
 
     const state = {
-      mode: 'rest',
-      phase: 0
+      mode: 'rest'
     };
 
     const canvas = $('#c8');
@@ -2800,7 +2815,6 @@
       $('#s8Modes').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
       setSelected(btn, true);
       state.mode = btn.dataset.m;
-      state.phase = 0;
 
       const d = MODES[state.mode];
       $('#s8WeightOut').textContent = d.weight;
@@ -2809,17 +2823,12 @@
     });
 
     let viewW = 600, viewH = 260;
-    let lastT = performance.now();
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
     });
 
-    function tick(now) {
-      const dt = Math.min((now - lastT) / 1000, 0.05);
-      lastT = now;
-      state.phase += dt;
-
+    function tick() {
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
       drawGridBg(ctx, viewW, viewH);
@@ -2828,13 +2837,8 @@
       const cabW = 156;
       const cabH = Math.min(184, viewH - 46);
 
-      let offsetY = 0;
-      if (state.mode === 'up') offsetY = -Math.sin(state.phase * 2.5) * 14;
-      else if (state.mode === 'down') offsetY = Math.sin(state.phase * 2.5) * 14;
-      else if (state.mode === 'freefall') offsetY = Math.sin(state.phase * 5) * 18;
-
       const cabX = cx - cabW / 2;
-      const cabY = (viewH - cabH) / 2 + offsetY;
+      const cabY = (viewH - cabH) / 2;
 
       ctx.strokeStyle = 'rgba(48, 50, 54, 0.2)';
       ctx.lineWidth = 2;
@@ -2868,7 +2872,7 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(cx - 32, scaleY, 64, 12);
 
-      const floatGap = state.mode === 'freefall' ? 8 + Math.sin(state.phase * 4) * 3 : 0;
+      const floatGap = state.mode === 'freefall' ? 8 : 0;
       const footY = scaleY - floatGap;
 
       ctx.strokeStyle = '#303236';
@@ -2927,7 +2931,7 @@
       <div class="formula-row">
         <div class="formula-box">${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
         <div class="formula-desc">
-          Оба тела движутся с <b>одинаковым ускорением</b>. Силы натяжения троса равны по 3-му закону Ньютона.
+          Оба тела движутся с <b>одинаковым ускорением</b>. В невесомом тросе натяжение одинаково с обоих концов.
         </div>
       </div>
 
@@ -3011,7 +3015,7 @@
 
       const a = state.F / (state.m1 + state.m2);
       const T = state.m1 * a;
-      state.v = (state.v + a * dt) % 14;
+      state.v += a * dt;
       state.x = (state.x + state.v * dt) % 12;
 
       const ctx = canvas.getContext('2d');
