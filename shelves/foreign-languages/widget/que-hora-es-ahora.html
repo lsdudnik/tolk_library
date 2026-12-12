@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <title>¿Qué hora es ahora?</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/foreign-languages/widget/que-hora-es-ahora.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:site_name" content="Толковая методичка">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="¿Qué hora es ahora?">
   <meta property="og:description" content="Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.">
@@ -17,7 +17,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="¿Qué hora es ahora? — ТОЛКовая методичка">
+  <meta property="og:image:alt" content="¿Qué hora es ahora? — Толковая методичка">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="¿Qué hora es ahora?">
   <meta name="twitter:description" content="Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.">
@@ -136,13 +136,13 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://tolk.ldudnik.ru/#website",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   },
   "provider": {
     "@type": "Organization",
     "@id": "https://tolk.ldudnik.ru/#organization",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   }
 }
@@ -151,19 +151,19 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
 <body>
 <noscript>
 <section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
-<p><strong>¿Qué hora es ahora?</strong></p>
+<p><strong lang="es">¿Qué hora es ahora?</strong></p>
 <p>Настройте часы и послушайте, как назвать это время по-испански — днём и ночью.</p>
 <p><a href="/#shelves">Вся библиотека</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
 <main class="clock-page">
   <header class="clock-heading">
-    <p class="eyebrow">Español · práctica</p>
-    <h1>¿Qué hora es ahora?</h1>
+    <p class="eyebrow" lang="es">Español · práctica</p>
+    <h1 lang="es">¿Qué hora es ahora?</h1>
   </header>
 <div class="wrap" data-embed-workspace>
   <div class="clock-face">
-  <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Reloj analógico">
+  <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Reloj analógico" lang="es">
     <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="6"/>
     <circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>
     <g id="ticks"></g>
@@ -183,14 +183,14 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
     <button type="button" class="btn answer-toggle" id="answer-toggle" aria-controls="answer-cards" aria-expanded="false">Показать ответ</button>
     <div class="cards" id="answer-cards" hidden>
       <div class="card day">
-        <div class="top"><span>☀️ De día</span><span class="dig" id="d1"></span></div>
-        <div class="es" id="s1"></div>
-        <button class="btn" data-say="s1" aria-label="Escuchar">🔊 Escuchar</button>
+        <div class="top"><span lang="es">☀️ De día</span><span class="dig" id="d1"></span></div>
+        <div class="es" id="s1" lang="es"></div>
+        <button class="btn" data-say="s1" aria-label="Escuchar" lang="es">🔊 Escuchar</button>
       </div>
       <div class="card night">
-        <div class="top"><span>🌙 De noche</span><span class="dig" id="d2"></span></div>
-        <div class="es" id="s2"></div>
-        <button class="btn" data-say="s2" aria-label="Escuchar">🔊 Escuchar</button>
+        <div class="top"><span lang="es">🌙 De noche</span><span class="dig" id="d2"></span></div>
+        <div class="es" id="s2" lang="es"></div>
+        <button class="btn" data-say="s2" aria-label="Escuchar" lang="es">🔊 Escuchar</button>
       </div>
     </div>
   </div>

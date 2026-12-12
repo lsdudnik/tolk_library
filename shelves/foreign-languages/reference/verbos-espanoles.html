@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <title>Verbos españoles · Presente y construcciones</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/foreign-languages/reference/verbos-espanoles.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:site_name" content="Толковая методичка">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Verbos españoles · Presente y construcciones">
   <meta property="og:description" content="Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).">
@@ -17,7 +17,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Verbos españoles — ТОЛКовая методичка">
+  <meta property="og:image:alt" content="Verbos españoles — Толковая методичка">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Verbos españoles · Presente y construcciones">
   <meta name="twitter:description" content="Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).">
@@ -544,13 +544,13 @@ input:focus-visible,select:focus-visible,
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://tolk.ldudnik.ru/#website",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   },
   "provider": {
     "@type": "Organization",
     "@id": "https://tolk.ldudnik.ru/#organization",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   }
 }
@@ -559,14 +559,14 @@ input:focus-visible,select:focus-visible,
 <body>
 <noscript>
 <section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
-<p><strong>Verbos españoles</strong></p>
+<p><strong lang="es">Verbos españoles</strong></p>
 <p>Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).</p>
 <p><a href="/#shelves">Вся библиотека</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
 
 <header class="dict-header">
-  <h1>Verbos españoles · Presente</h1>
+  <h1 lang="es">Verbos españoles · Presente</h1>
   <div class="controls" data-embed-workspace>
     <div class="legend">
       <span><i class="dot dot-stem"></i>чередование (e→ie, o→ue, e→i)</span>
@@ -1238,7 +1238,7 @@ function createBubble(item) {
   head.className = "b-head";
   head.innerHTML = `
     <div>
-      <div class="b-title">${item.inf}</div>
+      <div class="b-title" lang="es">${item.inf}</div>
       <div class="b-gloss">${item.gloss}</div>
     </div>
     <div class="tag-wrap">
@@ -1266,7 +1266,7 @@ function createBubble(item) {
       li.title = "Нажмите, чтобы прослушать выражение";
       li.innerHTML = `
         <div class="ph-top">
-          <span class="ph-es">${ph.es}</span>
+          <span class="ph-es" lang="es">${ph.es}</span>
           <span aria-hidden="true">🔈</span>
         </div>
         <div class="ph-ru">${ph.ru}</div>
@@ -1288,7 +1288,7 @@ function createBubble(item) {
       const li = document.createElement("li");
       li.className = "form-row";
       li.title = "Нажмите, чтобы прослушать форму";
-      li.innerHTML = `<div class="form-left"><span class="pron">${pron}</span> <span class="v-txt ${cls}">${form}</span></div><span aria-hidden="true">🔈</span>`;
+      li.innerHTML = `<div class="form-left"><span class="pron">${pron}</span> <span class="v-txt ${cls}" lang="es">${form}</span></div><span aria-hidden="true">🔈</span>`;
       li.addEventListener("click", (e) => {
         e.stopPropagation();
         speak(form);
@@ -1301,7 +1301,7 @@ function createBubble(item) {
   if (item.example) {
     const ex = document.createElement("div");
     ex.className = "ex";
-    ex.innerHTML = `${item.example}<span>${item.exTrans || ""}</span>`;
+    ex.innerHTML = `<i lang="es">${item.example}</i><span>${item.exTrans || ""}</span>`;
     ex.style.cursor = "pointer";
     ex.title = "Нажмите, чтобы прослушать пример";
     ex.addEventListener("click", (e) => {

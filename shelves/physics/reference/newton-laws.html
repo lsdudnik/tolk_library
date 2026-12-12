@@ -6,21 +6,21 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#F5F5F5">
 <meta name="description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
-<title>Законы Ньютона — ТОЛКовая методичка</title>
+<title>Законы Ньютона — Толковая методичка</title>
 <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="ТОЛКовая методичка">
+<meta property="og:site_name" content="Толковая методичка">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Законы Ньютона — ТОЛКовая методичка">
+<meta property="og:title" content="Законы Ньютона — Толковая методичка">
 <meta property="og:description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
 <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/physics/reference/newton-laws.html">
 <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Законы Ньютона — ТОЛКовая методичка">
+<meta property="og:image:alt" content="Законы Ньютона — Толковая методичка">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Законы Ньютона — ТОЛКовая методичка">
+<meta name="twitter:title" content="Законы Ньютона — Толковая методичка">
 <meta name="twitter:description" content="Десять разделов по динамике: законы Ньютона, силы и вес тела, интерактивные модели и шпаргалка.">
 <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/newton-laws.png">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -1613,7 +1613,7 @@
         </div>
         <div class="info-card">
           <h3>Не путайте массу и вес!</h3>
-          <p><b>Масса (${F(V('m'))})</b> измеряется в килограммах (кг) и не меняется ни на Луне, ни на орбите. <b>Вес (${F(V('P'))})</b> — это сила в ньютонах (Н), с которой тело давит на опору.</p>
+          <p><b>Масса (${F(V('m'))})</b> измеряется в килограммах (кг) и не меняется ни на Луне, ни на орбите. <b>Вес (${F(V('P'))})</b> — это сила в ньютонах (Н), с которой тело давит на опору или растягивает подвес.</p>
         </div>
       </div>
     `;
@@ -2095,7 +2095,7 @@
         <p>
           Когда книга лежит на столе, на <b>саму книгу</b> действуют две силы: Земля тянет книгу вниз (${F(`${V('m')}${Vec(V('g'))}`)}),
           а стол толкает книгу вверх (${F(Vec(V('N')))}). Они обе приложены <b>к одному телу (к книге)</b>, имеют разную природу
-          (гравитационную и упругую) и просто уравновешивают друг друга по второму закону Ньютона.<br>
+          (гравитационную и упругую) и просто уравновешивают друг друга: книга покоится, значит, их сумма равна нулю.<br>
           А вот <b>вес книги ${F(Vec(V('P')))}</b> (книга давит на стол) и <b>реакция опоры ${F(Vec(V('N')))}</b> (стол давит на книгу) —
           это настоящая пара по третьему закону Ньютона!
         </p>
@@ -2378,7 +2378,7 @@
 
       <div class="info-grid">
         <div class="info-card">
-          <h3>Сила тяжести и всемирного тяготения</h3>
+          <h3>Сила тяжести и всемирное тяготение</h3>
           <p>Все тела притягиваются друг к другу. Вблизи Земли сила тяжести равна ${F(`${V('F')}<sub>${Rm('тяж')}</sub> = ${V('m')}${V('g')}`)}, где ${F(`${V('g')} ≈ 9,8 ${Frac(Rm('м'), `${Rm('с')}<sup>2</sup>`)}`)}.</p>
           <div class="mini-formula">${F(`${V('F')} = ${V('G')}${Frac(`${V('m')}<sub>1</sub>${V('m')}<sub>2</sub>`, `${V('r')}<sup>2</sup>`)}`)}</div>
         </div>
@@ -2390,7 +2390,7 @@
         <div class="info-card">
           <h3>Секрет трения покоя</h3>
           <p>Пока ящик не сдвинулся, трение покоя <b>ровно равно</b> вашей силе тяги (тянете 10 Н — трение 10 Н; тянете 25 Н — трение 25 Н), но не может превысить порог ${F(`${Rm('μ')}${V('N')}`)}.</p>
-          <div class="mini-formula">${F(`${V('F')}<sub>${Rm('тр.ск')}</sub> = ${Rm('μ')}${V('N')}`)}</div>
+          <div class="mini-formula">${F(`${V('F')}<sub>${Rm('тр.покоя')}</sub> ≤ ${Rm('μ')}${V('N')}`)}</div>
         </div>
       </div>
     `;
@@ -2749,7 +2749,7 @@
       <div class="info-grid">
         <div class="info-card">
           <h3>Пример 1: Американские горки и батут</h3>
-          <p>В самой нижней точке горки или при отталкивании от батута ускорение направлено вверх — возникает перегрузка (${F(`${V('P')} > ${V('m')}${V('g')}`)}). В верхней точке горки или в полёте над батутом вы находитесь в невесомости (${F(`${V('P')} = 0`)}).</p>
+          <p>В самой нижней точке горки или при отталкивании от батута ускорение направлено вверх — возникает перегрузка (${F(`${V('P')} > ${V('m')}${V('g')}`)}). На гребне горки вес становится меньше обычного, а в свободном полёте над батутом вы находитесь в невесомости (${F(`${V('P')} = 0`)}).</p>
         </div>
         <div class="info-card">
           <h3>Пример 2: Космонавты на орбите</h3>

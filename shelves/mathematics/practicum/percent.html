@@ -7,21 +7,21 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="description" content="Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.">
   <meta name="theme-color" content="#D8D6C9">
-  <title>Проценты — ТОЛКовая методичка</title>
+  <title>Проценты — Толковая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/mathematics/practicum/percent.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="ТОЛКовая методичка">
+  <meta property="og:site_name" content="Толковая методичка">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Проценты — ТОЛКовая методичка">
+  <meta property="og:title" content="Проценты — Толковая методичка">
   <meta property="og:description" content="Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.">
   <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/mathematics/practicum/percent.html">
   <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/percent.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Проценты — ТОЛКовая методичка">
+  <meta property="og:image:alt" content="Проценты — Толковая методичка">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Проценты — ТОЛКовая методичка">
+  <meta name="twitter:title" content="Проценты — Толковая методичка">
   <meta name="twitter:description" content="Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.">
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/percent.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
@@ -747,13 +747,13 @@
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://tolk.ldudnik.ru/#website",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   },
   "provider": {
     "@type": "Organization",
     "@id": "https://tolk.ldudnik.ru/#organization",
-    "name": "ТОЛКовая методичка",
+    "name": "Толковая методичка",
     "url": "https://tolk.ldudnik.ru/"
   }
 }
@@ -789,7 +789,7 @@
 /* 1 */{
         t: 'Что такое процент', h: `<p class="lead"><b>Процент (%)</b> — это сотая доля целого. Всё целое всегда принимают за <b>100%</b>.</p>
 <div class="ctrl">
-  <label>Процентов: <input type="range" id="sl" min="0" max="100" value="25"> <b id="pv">25%</b></label>
+  <label>Процентов: <input type="range" id="sl" min="0" max="100" value="25"> <b id="pctVal">25%</b></label>
   <button class="btn" id="clr">Очистить</button>
   <button class="btn" id="full">100%</button>
 </div>
@@ -805,7 +805,7 @@
           const drawGrid = () => { const g = $('#g', n); g.innerHTML = ''; for (let k = 0; k < 100; k++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cell100' + (k < p ? ' on' : ''); b.setAttribute('aria-label', `Клетка ${k + 1}`); b.onclick = () => { p = (k < p) ? k : k + 1; sync() }; g.appendChild(b) } };
           const sync = () => {
             const dec = fmt(p / 100); const gDiv = gcd(p, 100);
-            $('#sl', n).value = p; $('#pv', n).textContent = p + '%';
+            $('#sl', n).value = p; $('#pctVal', n).textContent = p + '%';
             $$('.cell100', n).forEach((c, idx) => c.classList.toggle('on', idx < p));
             $('#eq', n).innerHTML = `<span>${p}%</span><span class="op">=</span>${fr(p, 100)}<span class="op">=</span><span>${dec}</span>` + (gDiv > 1 && p > 0 && p < 100 ? `<span class="op">=</span>${fr(p / gDiv, 100 / gDiv)}` : '');
             $('#exp', n).innerHTML = `Закрашено <b>${p}</b> из <b>100</b> равных долей целого.` + (p === 100 ? ' 🎉 Это целое (1).' : p === 0 ? ' Ничего не закрашено (0).' : '')
