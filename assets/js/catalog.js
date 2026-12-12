@@ -20,6 +20,131 @@
 
   const materialLink = (material) => new URL(material.url, siteRoot).href;
 
+  const searchWords = (value) => (value || "").toLowerCase().replaceAll("ё", "е")
+    .match(/[\p{L}\p{N}]+/gu) || [];
+
+  function initLibrarySearch(catalog) {
+    const search = document.querySelector("[data-library-search]");
+    const shelves = document.querySelector("[data-catalog-home]");
+    if (!search || !shelves) return;
+
+    const form = search.querySelector("form");
+    const input = search.querySelector("input");
+    const clear = search.querySelector('[type="reset"]');
+    const filters = search.querySelector(".library-search-filters");
+    const subjectFilter = search.querySelector("#library-subject");
+    const formatFilter = search.querySelector("#library-format");
+    const status = search.querySelector("[role='status']");
+    const results = search.querySelector("ul");
+    const names = (entries) => new Map(entries.map(({ id, name }) => [id, name]));
+    const subjects = names(catalog.subjects);
+    const exams = names(catalog.exams);
+    const formats = new Map(catalog.formats.map((format) => [format.id, format]));
+    const materials = activeMaterials(catalog).map((material) => {
+      const subject = subjects.get(material.subjectId);
+      const format = formats.get(material.formatId);
+      const title = searchWords(material.title);
+      const metadata = searchWords([
+        ...(material.keywords || []), subject, format.name, material.language,
+        material.coverNote, exams.get(material.examId),
+      ].join(" "));
+      return { material, subject, format, title, metadata, description: searchWords(material.description) };
+    });
+
+    const fillFilter = (select, options) => {
+      for (const [id, name] of options.sort(([, a], [, b]) => a.localeCompare(b, "ru"))) {
+        select.add(new Option(name, id));
+      }
+    };
+    fillFilter(subjectFilter, [...new Map(materials.map(({ material, subject }) => [material.subjectId, subject]))]);
+    fillFilter(formatFilter, [...new Map(materials.map(({ format }) => [format.id, format.name]))]);
+
+    const matches = (words, term) => words.some((word) => word === term
+      || (term.length >= 3 && /^\p{L}+$/u.test(term) && word.startsWith(term)));
+    const rank = (entry, terms) => {
+      let score = 0;
+      for (const term of terms) {
+        if (matches(entry.title, term)) score += 10;
+        else if (matches(entry.metadata, term)) score += 5;
+        else if (matches(entry.description, term)) score += 1;
+        else return 0;
+      }
+      return score;
+    };
+
+    function createResult({ material, subject, format }) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "library-search-result";
+      link.href = materialLink(material);
+      const label = document.createElement("span");
+      label.className = "library-search-label";
+      const svgNS = "http://www.w3.org/2000/svg";
+      const icon = document.createElementNS(svgNS, "svg");
+      icon.setAttribute("class", `library-search-icon ${format.cardClass}`);
+      icon.setAttribute("aria-hidden", "true");
+      icon.setAttribute("focusable", "false");
+      const use = document.createElementNS(svgNS, "use");
+      use.setAttribute("href", "#format-book-icon");
+      icon.append(use);
+      const title = document.createElement("span");
+      title.className = "library-search-title";
+      title.id = `search-title-${material.id}`;
+      title.textContent = material.title;
+      const meta = document.createElement("span");
+      meta.className = "library-search-meta";
+      meta.id = `search-meta-${material.id}`;
+      meta.textContent = [subject, format.name, material.coverNote || material.language].filter(Boolean).join(" · ");
+      const description = document.createElement("span");
+      description.className = "library-search-description";
+      description.id = `search-description-${material.id}`;
+      description.textContent = material.description;
+      link.setAttribute("aria-labelledby", `${title.id} ${meta.id}`);
+      link.setAttribute("aria-describedby", description.id);
+      label.append(icon, title, meta);
+      link.append(label, description);
+      item.append(link);
+      return item;
+    }
+
+    function render() {
+      const terms = searchWords(input.value);
+      const active = terms.length > 0;
+      shelves.hidden = active;
+      filters.hidden = !active;
+      clear.hidden = !input.value;
+      results.hidden = !active;
+      if (!active) {
+        subjectFilter.value = formatFilter.value = "";
+        results.replaceChildren();
+        status.textContent = "";
+        return;
+      }
+
+      const hits = materials
+        .filter(({ material }) => (!subjectFilter.value || material.subjectId === subjectFilter.value)
+          && (!formatFilter.value || material.formatId === formatFilter.value))
+        .map((entry) => ({ entry, score: rank(entry, terms) }))
+        .filter(({ score }) => score > 0)
+        .sort((a, b) => b.score - a.score || a.entry.material.title.localeCompare(b.entry.material.title, "ru"));
+      results.replaceChildren(...hits.map(({ entry }) => createResult(entry)));
+      status.textContent = hits.length ? `Найдено: ${hits.length} ${getMaterialForm(hits.length)}.`
+        : "Ничего не найдено. Попробуйте другой запрос или измените фильтры.";
+    }
+
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("reset", (event) => {
+      event.preventDefault();
+      input.value = "";
+      render();
+      input.focus();
+    });
+    input.addEventListener("input", render);
+    filters.addEventListener("change", render);
+    search.hidden = false;
+    render();
+  }
+
   function createBookCard(material, catalog, index) {
     const format = catalog.formats.find((entry) => entry.id === material.formatId);
     if (!format) return document.createComment(`Unknown format: ${material.formatId}`);
@@ -291,6 +416,7 @@
     .then((catalog) => {
       window.TOLK_CATALOG_DATA = catalog;
       renderHome(catalog);
+      initLibrarySearch(catalog);
       document.querySelectorAll("[data-catalog-section]").forEach((host) => renderSectionCatalog(catalog, host));
       renderFormatLegend(catalog);
       if (window.location.hash) {

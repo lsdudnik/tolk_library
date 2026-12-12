@@ -185,6 +185,21 @@
         <p class="eyebrow shelves-eyebrow">Содержание библиотеки</p>
         <span class="shelf-count" data-section-count></span>
       </div>
+      <div class="library-search" data-library-search hidden role="search" aria-label="Поиск по библиотеке">
+        <form class="library-search-form">
+          <label for="library-query">Поиск по библиотеке</label>
+          <div class="library-search-query">
+            <input id="library-query" type="search" placeholder="Например, Python или ЕГЭ 26">
+            <button type="reset" hidden>Очистить</button>
+          </div>
+          <div class="library-search-filters" hidden>
+            <label>Предмет <select id="library-subject"><option value="">Все предметы</option></select></label>
+            <label>Формат <select id="library-format"><option value="">Все форматы</option></select></label>
+          </div>
+        </form>
+        <p class="library-search-status" role="status"></p>
+        <ul class="library-search-results" aria-label="Результаты поиска" hidden></ul>
+      </div>
       <div data-catalog-home></div>
 <noscript>
 <section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
