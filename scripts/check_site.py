@@ -5,6 +5,10 @@ from __future__ import annotations
 
 import json
 import re
+import struct
+import subprocess
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -13,6 +17,11 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {".git", ".github"}
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
+SITE_ORIGIN = "https://tolk.ldudnik.ru/"
+SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+SITEMAP_PATH = ROOT / "sitemap.xml"
+VERIFICATION_PAGE = "yandex_837d3a0fd6101d19.html"
+LASTMOD_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 class PageParser(HTMLParser):
@@ -21,8 +30,10 @@ class PageParser(HTMLParser):
         self.links: list[str] = []
         self.icon_hrefs: list[str] = []
         self.ids: set[str] = set()
+        self.id_list: list[str] = []
         self.html_lang = ""
         self.meta_names: set[str] = set()
+        self.meta_content: dict[str, str] = {}
         self.has_site_header = False
         self.has_site_footer = False
         self.has_apple_touch_icon = False
@@ -76,13 +87,16 @@ class PageParser(HTMLParser):
                 self.meta_names.add("charset")
             name = values.get("name") or values.get("property")
             if name:
-                self.meta_names.add(name.lower())
+                key = name.lower()
+                self.meta_names.add(key)
+                self.meta_content[key] = values.get("content") or ""
         if tag == "header" and ("site-header" in classes or values.get("id") == "site-header"):
             self.has_site_header = True
         if tag == "footer" and ("site-footer" in classes or values.get("id") == "site-footer"):
             self.has_site_footer = True
         if values.get("id"):
             self.ids.add(values["id"] or "")
+            self.id_list.append(values["id"] or "")
         if tag == "a" and values.get("href"):
             self.links.append(values["href"] or "")
         if tag in {"script", "img", "iframe", "source", "audio", "video", "link"}:
@@ -136,8 +150,6 @@ def check_shelf_pages(parsed_pages: dict[Path, PageParser], errors: list[str]) -
             continue
         label = relative.as_posix()
 
-        if not parser.html_lang:
-            errors.append(f"{label}: <html> needs a lang attribute")
         for meta_name in ("charset", "viewport"):
             if meta_name not in parser.meta_names:
                 errors.append(f"{label}: missing meta {meta_name}")
@@ -276,6 +288,233 @@ def check_material_typography(parsed_pages: dict[Path, PageParser], errors: list
             errors.append(f"{label}: --fs-hero must be 36px or 32px (found {hero_match.group(1)})")
         if "--fs-ui" in content:
             errors.append(f"{label}: use --fs-hint (14px) and --fs-meta (12px) instead of legacy --fs-ui")
+
+
+def check_page_structure(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page, parser in parsed_pages.items():
+        relative = page.relative_to(ROOT)
+        if relative.as_posix() == VERIFICATION_PAGE:
+            continue
+        label = relative.as_posix()
+        if not parser.html_lang:
+            errors.append(f"{label}: <html> needs a lang attribute")
+        seen: set[str] = set()
+        duplicates: set[str] = set()
+        for item_id in parser.id_list:
+            if item_id in seen:
+                duplicates.add(item_id)
+            seen.add(item_id)
+        if duplicates:
+            errors.append(f"{label}: duplicate id attributes: {', '.join(sorted(duplicates))}")
+
+
+def read_sitemap(errors: list[str]) -> list[tuple[str, str]]:
+    if not SITEMAP_PATH.is_file():
+        errors.append("sitemap.xml: file is missing")
+        return []
+    try:
+        root = ET.parse(SITEMAP_PATH).getroot()
+    except (OSError, ET.ParseError) as error:
+        errors.append(f"sitemap.xml: cannot read valid XML ({error})")
+        return []
+    entries: list[tuple[str, str]] = []
+    for url in root.findall("s:url", SITEMAP_NS):
+        loc = (url.findtext("s:loc", default="", namespaces=SITEMAP_NS) or "").strip()
+        lastmod = (url.findtext("s:lastmod", default="", namespaces=SITEMAP_NS) or "").strip()
+        entries.append((loc, lastmod))
+    if root.tag != f"{{{SITEMAP_NS['s']}}}urlset" or not entries:
+        errors.append("sitemap.xml: expected a non-empty sitemap urlset")
+    return entries
+
+
+def sitemap_target(loc: str) -> tuple[Path | None, str]:
+    if not loc.startswith(SITE_ORIGIN):
+        return None, ""
+    relative = loc[len(SITE_ORIGIN):]
+    parsed = urlsplit(relative)
+    if parsed.query or parsed.fragment:
+        return None, ""
+    path = unquote(parsed.path)
+    if not path or path.endswith("/"):
+        path += "index.html"
+    target = (ROOT / path).resolve()
+    try:
+        target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None, path
+    return target, path
+
+
+def check_sitemap(
+    entries: list[tuple[str, str]],
+    parsed_pages: dict[Path, PageParser],
+    catalog: dict,
+    errors: list[str],
+) -> None:
+    if not entries:
+        return
+    seen: set[str] = set()
+    sitemap_paths: set[str] = set()
+    today = datetime.now(timezone(timedelta(hours=7))).date()
+    for loc, lastmod in entries:
+        if not loc:
+            errors.append("sitemap.xml: <url> is missing <loc>")
+            continue
+        if loc in seen:
+            errors.append(f"sitemap.xml: duplicate URL {loc}")
+            continue
+        seen.add(loc)
+        if not loc.startswith(SITE_ORIGIN):
+            errors.append(f"sitemap.xml: {loc} must start with {SITE_ORIGIN}")
+            continue
+        target, path = sitemap_target(loc)
+        if target is None:
+            errors.append(f"sitemap.xml: {loc} must not contain a query or fragment")
+            continue
+        if not target.is_file():
+            errors.append(f"sitemap.xml: {loc} points to missing local file {path}")
+        elif target not in parsed_pages or parsed_pages[target].canonical_href != loc:
+            errors.append(f"sitemap.xml: {loc} must be a canonical HTML page")
+        sitemap_paths.add(path)
+        if not lastmod:
+            errors.append(f"sitemap.xml: {loc} is missing lastmod")
+            continue
+        if not LASTMOD_PATTERN.match(lastmod):
+            errors.append(f"sitemap.xml: {loc} has invalid lastmod {lastmod!r}")
+            continue
+        try:
+            changed = date.fromisoformat(lastmod)
+        except ValueError:
+            errors.append(f"sitemap.xml: {loc} has invalid lastmod {lastmod!r}")
+            continue
+        if changed > today:
+            errors.append(f"sitemap.xml: {loc} has future lastmod {lastmod}")
+        page = parsed_pages.get(target)
+        if page is not None and "noindex" in page.meta_content.get("robots", "").lower():
+            errors.append(f"sitemap.xml: {loc} is marked noindex")
+
+    materials = catalog.get("materials", []) if isinstance(catalog, dict) else []
+    if not isinstance(materials, list):
+        return
+    for item in materials:
+        if not isinstance(item, dict) or item.get("status") != "published":
+            continue
+        url = item.get("url")
+        if not isinstance(url, str):
+            continue
+        path = url.lstrip("/")
+        if path.endswith("/"):
+            path += "index.html"
+        if path not in sitemap_paths:
+            errors.append(f"sitemap.xml: missing published material {url}")
+
+
+def check_catalog_descriptions(
+    parsed_pages: dict[Path, PageParser],
+    catalog: dict,
+    errors: list[str],
+) -> None:
+    if not isinstance(catalog, dict):
+        return
+    materials = catalog.get("materials", [])
+    if not isinstance(materials, list):
+        return
+    for item in materials:
+        if not isinstance(item, dict):
+            continue
+        url = item.get("url")
+        if not isinstance(url, str):
+            continue
+        target, _ = resolve_target(ROOT / "index.html", url)
+        if target is None or target not in parsed_pages:
+            continue
+        if not isinstance(item.get("description"), str):
+            continue
+        expected = item["description"].strip()
+        actual = parsed_pages[target].meta_content.get("description", "").strip()
+        if actual != expected:
+            errors.append(f"{url}: meta description must match data/catalog.json")
+
+
+def local_asset_target(raw: str) -> Path | None:
+    parsed = urlsplit(raw)
+    if parsed.scheme or parsed.netloc:
+        if f"{parsed.scheme}://{parsed.netloc}/" != SITE_ORIGIN:
+            return None
+        path = parsed.path
+    else:
+        path = parsed.path
+    if not path.startswith("/"):
+        return None
+    target = (ROOT / unquote(path).lstrip("/")).resolve()
+    try:
+        target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None
+    return target
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    try:
+        with path.open("rb") as file:
+            header = file.read(24)
+    except OSError:
+        return None
+    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+        return None
+    return struct.unpack(">II", header[16:24])
+
+
+def check_og_images(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
+    for page, parser in parsed_pages.items():
+        relative = page.relative_to(ROOT)
+        if relative.parts[0] == "docs":
+            continue
+        label = relative.as_posix()
+        og_image = parser.meta_content.get("og:image", "").strip()
+        if "og:image" not in parser.meta_content:
+            continue
+        if not og_image:
+            errors.append(f"{label}: empty og:image")
+        for key in ("og:image:width", "og:image:height", "og:image:alt"):
+            if not parser.meta_content.get(key, "").strip():
+                errors.append(f"{label}: missing meta {key}")
+        width = parser.meta_content.get("og:image:width", "").strip()
+        height = parser.meta_content.get("og:image:height", "").strip()
+        if width and width != "1200":
+            errors.append(f"{label}: og:image:width must be 1200 (found {width})")
+        if height and height != "630":
+            errors.append(f"{label}: og:image:height must be 630 (found {height})")
+        twitter_image = parser.meta_content.get("twitter:image", "").strip()
+        if not twitter_image:
+            errors.append(f"{label}: missing meta twitter:image")
+        for key, raw in (("og:image", og_image), ("twitter:image", twitter_image)):
+            if not raw:
+                continue
+            target = local_asset_target(raw)
+            if target is None or not raw.startswith(SITE_ORIGIN):
+                errors.append(f"{label}: {key} must use an absolute site URL")
+                continue
+            if not target.is_file():
+                errors.append(f"{label}: {key} points to missing file {raw}")
+                continue
+            if target.suffix.lower() == ".png":
+                size = png_size(target)
+                if size != (1200, 630):
+                    errors.append(f"{label}: {key} must be a 1200×630 PNG (found {size})")
+
+
+def check_metadata_files(errors: list[str]) -> None:
+    if not (ROOT / ".git").exists():
+        return
+    # Finder can recreate ignored files at any time. Only flag tracked files.
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "-z", ":(glob)**/.DS_Store", ":(glob)**/Thumbs.db"],
+        cwd=ROOT, text=True,
+    )
+    for path in tracked.split("\0"):
+        if path:
+            errors.append(f"{path}: remove metadata file from Git")
 
 
 def main() -> int:
@@ -421,6 +660,12 @@ def main() -> int:
                 if shared_shelf and not item["url"].startswith(f"shelves/{shared_shelf}/"):
                     errors.append(f"data/catalog.json: {item_id} must live in shelves/{shared_shelf}/")
 
+    check_page_structure(parsed_pages, errors)
+    check_sitemap(read_sitemap(errors), parsed_pages, catalog, errors)
+    check_catalog_descriptions(parsed_pages, catalog, errors)
+    check_og_images(parsed_pages, errors)
+    check_metadata_files(errors)
+
     check_shelf_pages(parsed_pages, errors)
     check_bookmark_icons(parsed_pages, errors)
     check_site_chrome(parsed_pages, errors)
@@ -435,7 +680,8 @@ def main() -> int:
             print(f"- {error}")
         return 1
 
-    print(f"Checked {len(parsed_pages)} HTML pages, critical preloads, woff2 fonts, bookmark icons, shared chrome, local CSS files, catalog records, subject-format folders, and material typography scale.")
+    print(f"Checked {len(parsed_pages)} HTML pages, static IDs, links, assets, shared chrome, "
+          "catalog descriptions, sitemap, OG images, tracked metadata, folders and typography.")
     return 0
 
 
