@@ -506,12 +506,12 @@
       "status": "published",
       "showOnHome": true,
       "language": "испанский",
-      "order": 3,
-      "homeOrder": 9
+      "order": 5,
+      "homeOrder": 11
     },
     {
       "id": "prepositions",
-      "title": "Английские предлоги",
+      "title": "English Prepositions",
       "description": "Справочник по английским предлогам места, времени и движения: правила, примеры, устойчивые сочетания и задания для самопроверки.",
       "subjectId": "foreign-languages",
       "sectionId": "languages",
@@ -521,6 +521,21 @@
       "status": "published",
       "showOnHome": true,
       "language": "английский",
+      "order": 3,
+      "homeOrder": 9
+    },
+    {
+      "id": "preposiciones",
+      "title": "Preposiciones en español",
+      "description": "Справочник по испанским предлогам места, времени и движения: разница между por и para, устойчивые сочетания и задания для самопроверки.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "reference",
+      "keywords": ["испанский", "предлоги", "грамматика", "preposiciones", "por", "para"],
+      "url": "shelves/foreign-languages/reference/preposiciones.html",
+      "status": "published",
+      "showOnHome": true,
+      "language": "испанский",
       "order": 4,
       "homeOrder": 10
     },
