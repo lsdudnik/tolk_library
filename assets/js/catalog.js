@@ -20,8 +20,14 @@
 
   const materialLink = (material) => new URL(material.url, siteRoot).href;
 
-  const searchWords = (value) => (value || "").toLowerCase().replaceAll("ё", "е")
-    .match(/[\p{L}\p{N}]+/gu) || [];
+  const pythonAlias = /^(?:python3|п(?:и|ай)тон(?:а|у|ом|е)?)$/u;
+  const searchWords = (value) => ((value || "").toLowerCase().replaceAll("ё", "е")
+    .match(/[\p{L}\p{N}]+/gu) || [])
+    .map((word) => pythonAlias.test(word) ? "python" : word);
+  const queryTerms = (value) => {
+    const words = searchWords(value);
+    return words.includes("python") ? words.filter((word) => word !== "на" && word !== "в") : words;
+  };
 
   function initLibrarySearch(catalog) {
     const search = document.querySelector("[data-library-search]");
@@ -126,7 +132,7 @@
     }
 
     function render() {
-      const terms = searchWords(input.value);
+      const terms = queryTerms(input.value);
       const active = terms.length > 0;
       panel.hidden = !fullPage && !active;
       filters.hidden = !active;
@@ -160,7 +166,7 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (!fullPage && searchWords(input.value).length) location.assign(resultsUrl());
+      if (!fullPage && queryTerms(input.value).length) location.assign(resultsUrl());
     });
     form.addEventListener("reset", (event) => {
       event.preventDefault();
