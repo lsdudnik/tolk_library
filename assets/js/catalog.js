@@ -59,6 +59,8 @@
       ].join(" "));
       return { material, subject, format, title, metadata, description: searchWords(material.description) };
     });
+    const total = document.querySelector("[data-library-search-count]");
+    if (total) total.textContent = ` (${materials.length} ${getMaterialForm(materials.length)})`;
 
     const fillFilter = (select, options) => {
       for (const [id, name] of options.sort(([, a], [, b]) => a.localeCompare(b, "ru"))) {
