@@ -21,7 +21,10 @@
   const materialLink = (material) => new URL(material.url, siteRoot).href;
 
   const pythonAlias = /^(?:python3|п(?:и|ай)тон(?:а|у|ом|е)?)$/u;
-  const searchWords = (value) => ((value || "").toLowerCase().replaceAll("ё", "е")
+  const searchWords = (value) => ((value || "").toLowerCase()
+    .normalize("NFD").replace(/(\p{Script=Latin})\p{M}+/gu, "$1").normalize("NFC")
+    .replaceAll("ё", "е")
+    .replace(/(егэ|огэ)(?=\d)/gu, "$1 ")
     .match(/[\p{L}\p{N}]+/gu) || [])
     .map((word) => pythonAlias.test(word) ? "python" : word);
   const queryTerms = (value) => {
@@ -56,6 +59,7 @@
       const metadata = searchWords([
         ...(material.keywords || []), subject, format.name, material.language,
         material.coverNote, exams.get(material.examId),
+        material.formatId === "score-scale" ? "конвертер баллов перевести баллы" : "",
       ].join(" "));
       return { material, subject, format, title, metadata, description: searchWords(material.description) };
     });
@@ -85,14 +89,18 @@
       return url;
     }
 
-    const matches = (words, term) => words.some((word) => word === term
-      || (term.length >= 3 && /^\p{L}+$/u.test(term) && word.startsWith(term)));
+    const hasPrefix = (words, term) => words.some((word) => word.startsWith(term)
+      || (word === "python" && term.length >= 2
+        && ["питон", "пайтон", "python3"].some((alias) => alias.startsWith(term))));
     const rank = (entry, terms) => {
       let score = 0;
       for (const term of terms) {
-        if (matches(entry.title, term)) score += 10;
-        else if (matches(entry.metadata, term)) score += 5;
-        else if (matches(entry.description, term)) score += 1;
+        if (entry.title.includes(term)) score += 12;
+        else if (hasPrefix(entry.title, term)) score += 10;
+        else if (entry.metadata.includes(term)) score += 8;
+        else if (hasPrefix(entry.metadata, term)) score += 5;
+        else if (entry.description.includes(term)) score += 3;
+        else if (term.length >= 3 && /^\p{L}+$/u.test(term) && hasPrefix(entry.description, term)) score += 1;
         else return 0;
       }
       return score;
