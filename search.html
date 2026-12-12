@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="Поиск учебных материалов ТОЛКовой методички по названию, теме, предмету и формату.">
+  <title>Поиск по библиотеке — ТОЛКовая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/search.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="fetch" href="/data/catalog.json" type="application/json" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=home-like-narrow">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/page-header.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/page-header.js" data-site-chrome-page defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <script src="/assets/js/catalog.js" defer></script>
+</head>
+<body>
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
+  <main class="library-search-page">
+    <a href="/#shelves">← К полкам</a>
+    <h1>Поиск по библиотеке</h1>
+    <p data-search-load role="alert" hidden></p>
+    <div class="library-search" data-library-search data-library-search-page hidden role="search" aria-label="Поиск по библиотеке">
+      <form class="library-search-form" action="/search.html">
+        <label for="library-query">Запрос</label>
+        <div class="library-search-query">
+          <input id="library-query" name="q" type="search" aria-controls="library-search-panel" placeholder="Например, Python или ЕГЭ 26">
+          <button type="reset" hidden>Очистить</button>
+        </div>
+        <div id="library-search-panel" class="library-search-panel">
+          <div class="library-search-filters">
+            <label>Предмет <select id="library-subject" name="subject"><option value="">Все предметы</option></select></label>
+            <label>Формат <select id="library-format" name="format"><option value="">Все форматы</option></select></label>
+          </div>
+          <div class="library-search-summary">
+            <p class="library-search-status" role="status"></p>
+          </div>
+          <ul id="library-search-results" class="library-search-results" aria-label="Результаты поиска"></ul>
+        </div>
+      </form>
+    </div>
+    <noscript><p>Для поиска нужен JavaScript. Все материалы доступны <a href="/#shelves">на полках</a>.</p></noscript>
+  </main>
+</body>
+</html>

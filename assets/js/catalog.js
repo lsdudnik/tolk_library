@@ -31,14 +31,14 @@
     const input = search.querySelector("input");
     const clear = search.querySelector('[type="reset"]');
     const panel = search.querySelector(".library-search-panel");
-    const toggle = search.querySelector("[data-search-toggle-results]");
+    const allResults = search.querySelector("[data-search-all-results]");
+    const fullPage = search.hasAttribute("data-library-search-page");
     const filters = search.querySelector(".library-search-filters");
     const subjectFilter = search.querySelector("#library-subject");
     const formatFilter = search.querySelector("#library-format");
     const status = search.querySelector("[role='status']");
     const results = search.querySelector("ul");
-    const previewCount = 2;
-    let expanded = false;
+    const previewCount = 5;
     const names = (entries) => new Map(entries.map(({ id, name }) => [id, name]));
     const subjects = names(catalog.subjects);
     const exams = names(catalog.exams);
@@ -61,6 +61,21 @@
     };
     fillFilter(subjectFilter, [...new Map(materials.map(({ material, subject }) => [material.subjectId, subject]))]);
     fillFilter(formatFilter, [...new Map(materials.map(({ format }) => [format.id, format.name]))]);
+    if (fullPage) {
+      const params = new URLSearchParams(location.search);
+      input.value = params.get("q") || "";
+      subjectFilter.value = params.get("subject") || "";
+      formatFilter.value = params.get("format") || "";
+      document.querySelector("[data-search-load]").hidden = true;
+    }
+
+    function resultsUrl() {
+      const url = new URL("search.html", siteRoot);
+      for (const [name, value] of new FormData(form)) {
+        if (value.trim()) url.searchParams.set(name, value.trim());
+      }
+      return url;
+    }
 
     const matches = (words, term) => words.some((word) => word === term
       || (term.length >= 3 && /^\p{L}+$/u.test(term) && word.startsWith(term)));
@@ -113,13 +128,15 @@
     function render() {
       const terms = searchWords(input.value);
       const active = terms.length > 0;
-      panel.hidden = !active;
+      panel.hidden = !fullPage && !active;
+      filters.hidden = !active;
       clear.hidden = !input.value;
       if (!active) {
-        expanded = false;
         subjectFilter.value = formatFilter.value = "";
         results.replaceChildren();
-        status.textContent = "";
+        status.textContent = fullPage ? "Введите название, тему или номер задания." : "";
+        if (allResults) allResults.hidden = true;
+        if (fullPage) history.replaceState(null, "", resultsUrl());
         return;
       }
 
@@ -129,53 +146,48 @@
         .map((entry) => ({ entry, score: rank(entry, terms) }))
         .filter(({ score }) => score > 0)
         .sort((a, b) => b.score - a.score || a.entry.material.title.localeCompare(b.entry.material.title, "ru"));
-      if (hits.length <= previewCount) expanded = false;
-      toggle.hidden = hits.length <= previewCount;
-      toggle.setAttribute("aria-expanded", String(expanded));
-      toggle.textContent = expanded ? "Свернуть результаты" : "Показать все";
-      const visibleHits = expanded ? hits : hits.slice(0, previewCount);
+      if (allResults) {
+        allResults.hidden = hits.length === 0;
+        allResults.href = resultsUrl();
+      }
+      if (fullPage) history.replaceState(null, "", resultsUrl());
+      const visibleHits = fullPage ? hits : hits.slice(0, previewCount);
       results.replaceChildren(...visibleHits.map(({ entry }) => createResult(entry)));
       results.scrollTop = 0;
       status.textContent = hits.length ? `Найдено: ${hits.length} ${getMaterialForm(hits.length)}.`
         : "Ничего не найдено. Попробуйте другой запрос или измените фильтры.";
     }
 
-    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!fullPage && searchWords(input.value).length) location.assign(resultsUrl());
+    });
     form.addEventListener("reset", (event) => {
       event.preventDefault();
       input.value = "";
       render();
       input.focus();
     });
-    input.addEventListener("input", () => {
-      expanded = false;
-      render();
-    });
-    for (const event of ["focus", "click"]) {
-      input.addEventListener(event, () => {
-        if (panel.hidden) render();
+    input.addEventListener("input", render);
+    if (!fullPage) {
+      for (const event of ["focus", "click"]) {
+        input.addEventListener(event, () => {
+          if (panel.hidden) render();
+        });
+      }
+      const dismissPreview = (target) => {
+        if (target && !search.contains(target)) panel.hidden = true;
+      };
+      document.addEventListener("pointerdown", (event) => dismissPreview(event.target));
+      search.addEventListener("focusout", (event) => dismissPreview(event.relatedTarget));
+      search.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || panel.hidden) return;
+        event.preventDefault();
+        input.focus({ preventScroll: true });
+        panel.hidden = true;
       });
     }
-    toggle.addEventListener("click", () => {
-      expanded = !expanded;
-      render();
-    });
     filters.addEventListener("change", render);
-    const dismissPreview = (target) => {
-      if (target && !search.contains(target)) {
-        expanded = false;
-        panel.hidden = true;
-      }
-    };
-    document.addEventListener("pointerdown", (event) => dismissPreview(event.target));
-    search.addEventListener("focusout", (event) => dismissPreview(event.relatedTarget));
-    search.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || panel.hidden) return;
-      event.preventDefault();
-      input.focus({ preventScroll: true });
-      expanded = false;
-      panel.hidden = true;
-    });
     search.hidden = false;
     render();
   }
@@ -464,6 +476,11 @@
     })
     .catch((error) => {
       console.error("Unable to load the site catalog.", error);
+      const searchStatus = document.querySelector("[data-search-load]");
+      if (searchStatus) {
+        searchStatus.hidden = false;
+        searchStatus.textContent = "Не удалось загрузить каталог. Обновите страницу.";
+      }
       document.querySelectorAll("[data-catalog-home], [data-catalog-section]").forEach((host) => {
         const message = document.createElement("p");
         message.className = "shelf-empty";
