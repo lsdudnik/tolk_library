@@ -120,7 +120,6 @@
         subjectFilter.value = formatFilter.value = "";
         results.replaceChildren();
         status.textContent = "";
-        panel.classList.remove("is-expanded");
         return;
       }
 
@@ -131,12 +130,12 @@
         .filter(({ score }) => score > 0)
         .sort((a, b) => b.score - a.score || a.entry.material.title.localeCompare(b.entry.material.title, "ru"));
       if (hits.length <= previewCount) expanded = false;
-      panel.classList.toggle("is-expanded", expanded);
       toggle.hidden = hits.length <= previewCount;
       toggle.setAttribute("aria-expanded", String(expanded));
       toggle.textContent = expanded ? "Свернуть результаты" : "Показать все";
       const visibleHits = expanded ? hits : hits.slice(0, previewCount);
       results.replaceChildren(...visibleHits.map(({ entry }) => createResult(entry)));
+      results.scrollTop = 0;
       status.textContent = hits.length ? `Найдено: ${hits.length} ${getMaterialForm(hits.length)}.`
         : "Ничего не найдено. Попробуйте другой запрос или измените фильтры.";
     }
@@ -163,7 +162,10 @@
     });
     filters.addEventListener("change", render);
     const dismissPreview = (target) => {
-      if (!expanded && !search.contains(target)) panel.hidden = true;
+      if (target && !search.contains(target)) {
+        expanded = false;
+        panel.hidden = true;
+      }
     };
     document.addEventListener("pointerdown", (event) => dismissPreview(event.target));
     search.addEventListener("focusout", (event) => dismissPreview(event.relatedTarget));
@@ -172,7 +174,6 @@
       event.preventDefault();
       input.focus({ preventScroll: true });
       expanded = false;
-      panel.classList.remove("is-expanded");
       panel.hidden = true;
     });
     search.hidden = false;
