@@ -910,10 +910,10 @@
     const dx = x2 - x1;
     const dy = y2 - y1;
     const len = Math.hypot(dx, dy);
-    if (len < 3) return;
+    if (len < 0.01) return;
 
     const angle = Math.atan2(dy, dx);
-    const head = Math.min(13, Math.max(8, len * 0.25));
+    const head = Math.min(len, 13, Math.max(5, len * 0.25));
 
     ctx.save();
     ctx.strokeStyle = color;
@@ -937,7 +937,7 @@
     if (label) {
       ctx.font = '700 13px "Anonymous Pro", monospace';
       const tx = (x1 + x2) / 2 + (labelOffset.x || 0);
-      const ty = (y1 + y2) / 2 + (labelOffset.y || -12);
+      const ty = (y1 + y2) / 2 + (labelOffset.y ?? -12);
       const metrics = ctx.measureText(label);
       const padX = 5;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
@@ -1012,6 +1012,7 @@
         </div>
 
         <div class="canvas-wrap"><canvas id="c1"></canvas></div>
+        <p>В опытах с трением для простоты коэффициенты трения покоя и скольжения считаем одинаковыми. На коротких дорожках тело появляется с другого края, сохраняя скорость: это продолжение пути.</p>
 
         <div class="controls-grid">
           <div class="ctrl-card">
@@ -1160,12 +1161,12 @@
       let fFric = 0;
       let fNet = 0;
 
-      if (Math.abs(state.v) < 0.03 && Math.abs(fApplied) <= maxFriction) {
+      if (state.v === 0 && Math.abs(fApplied) <= maxFriction) {
         state.v = 0;
         fFric = -fApplied;
         fNet = 0;
       } else {
-        const dir = Math.abs(state.v) >= 0.03 ? Math.sign(state.v) : Math.sign(fApplied);
+        const dir = Math.sign(state.v || fApplied);
         fFric = -dir * maxFriction;
         fNet = fApplied + fFric;
         const prevSign = Math.sign(state.v);
@@ -1177,11 +1178,8 @@
 
       state.x += state.v * dt;
 
-      const halfMeters = (viewW / 2 - 60) / 36;
-      if (halfMeters > 1) {
-        if (state.x > halfMeters) state.x = -halfMeters;
-        if (state.x < -halfMeters) state.x = halfMeters;
-      }
+      const halfMeters = (viewW / 2 - 158) / 36;
+      if (Math.abs(state.x) > halfMeters) state.x -= 2 * halfMeters * Math.round(state.x / (2 * halfMeters));
 
       const netRound = Math.round(fNet * 10) / 10;
       const dirWord = netRound > 0.1 ? ' (вправо)' : netRound < -0.1 ? ' (влево)' : ' (баланс)';
@@ -1332,11 +1330,11 @@
       },
       brake: {
         title: 'Резкое торможение: автобус замедляется, а стаканчик — нет!',
-        text: 'Тормоза замедлили автобус, но на гладкий стаканчик почти не действуют силы торможения. Относительно земли он просто продолжает двигаться вперёд по инерции с прежними 60 км/ч, пока не упрётся в бортик столика.'
+        text: 'На гладком столике стаканчик сохраняет скорость 60 км/ч относительно дороги до встречи с передним бортиком. Бортик тормозит стаканчик, и дальше он движется вместе с автобусом.'
       },
       accel: {
         title: 'Резкий разгон: автобус рванул вперёд, а стаканчик «отстал»',
-        text: 'Двигатель разогнал автобус вперёд, а стаканчик по инерции сохраняет прежнюю меньшую скорость. Относительно салона он смещается назад, а пассажира вжимает в спинку кресла.'
+        text: 'Стаканчик сохраняет прежнюю скорость и смещается назад относительно салона, пока задний бортик не начнёт разгонять его вместе с автобусом. Пассажира вжимает в спинку кресла.'
       }
     };
 
@@ -1382,32 +1380,29 @@
       lastT = now;
       state.timer += dt;
 
-      let targetCup = 0;
+      const cupLimit = Math.min(48, (viewW - 44) * 0.2 - 9);
       let targetLean = 0;
 
       if (state.mode === 'stop') {
         state.busSpeed += (0 - state.busSpeed) * 5 * dt;
-        targetCup = 0;
         targetLean = 0;
       } else if (state.mode === 'cruise') {
         state.busSpeed += (60 - state.busSpeed) * 5 * dt;
-        targetCup = 0;
         targetLean = 0;
       } else if (state.mode === 'brake') {
         state.busSpeed = Math.max(0, state.busSpeed - 28 * dt);
         if (state.busSpeed > 2) {
-          targetCup = 42;
           targetLean = 16;
         }
       } else if (state.mode === 'accel') {
         state.busSpeed = Math.min(75, state.busSpeed + 28 * dt);
         if (state.busSpeed < 72) {
-          targetCup = -42;
           targetLean = -14;
         }
       }
 
-      state.cupOffset += (targetCup - state.cupOffset) * 5.5 * dt;
+      const relativeDir = state.mode === 'brake' ? 1 : state.mode === 'accel' ? -1 : 0;
+      state.cupOffset = relativeDir * Math.min(cupLimit, 0.5 * 28 * 4.5 * state.timer ** 2);
       state.passengerLean += (targetLean - state.passengerLean) * 6 * dt;
       state.roadOffset = (state.roadOffset + state.busSpeed * 4.5 * dt) % 80;
 
@@ -1473,13 +1468,16 @@
       });
 
       const tableX = busX + busW * 0.56;
-      const tableW = 114;
+      const tableW = 2 * (cupLimit + 9);
       const tableY = busY + busH - 54;
       ctx.strokeStyle = '#303236';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(tableX, tableY);
+      ctx.lineTo(tableX, tableY - 10);
+      ctx.moveTo(tableX, tableY);
       ctx.lineTo(tableX + tableW, tableY);
+      ctx.lineTo(tableX + tableW, tableY - 10);
       ctx.moveTo(tableX + tableW / 2, tableY);
       ctx.lineTo(tableX + tableW / 2, busY + busH - 26);
       ctx.stroke();
@@ -1527,7 +1525,7 @@
 
       if (state.mode === 'brake' && state.busSpeed > 2) {
         drawArrow(ctx, busX + busW - 20, busY - 14, busX + busW - 95, busY - 14, '#B42318', 'торможение', { x: 0, y: -11 }, 3);
-        drawArrow(ctx, cupX, cupY - 10, cupX + 46, cupY - 10, '#16803C', 'инерция v', { x: 0, y: -11 }, 2.5);
+        if (state.cupOffset < cupLimit) drawArrow(ctx, cupX, cupY - 10, cupX + 46, cupY - 10, '#16803C', 'v относительно салона', { x: -52, y: -11 }, 2.5);
       } else if (state.mode === 'accel' && state.busSpeed < 72) {
         drawArrow(ctx, busX + 20, busY - 14, busX + 95, busY - 14, '#16803C', 'разгон автобуса', { x: 0, y: -11 }, 3);
       }
@@ -1550,13 +1548,13 @@
       <p class="lead">
         Все тела сопротивляются попытке изменить их скорость. Это свойство называется <b>инертностью</b>,
         а физическая величина, измеряющая инертность, — это <b>масса (${F(V('m'))})</b>.
-        Чем больше масса, тем медленнее тело разгоняется и тем длиннее его тормозной путь.
+        При одинаковой равнодействующей чем больше масса, тем меньше ускорение. Смена массы начинает новый опыт с нулевой скорости.
       </p>
 
       <div class="formula-row">
         <div class="formula-box">${F(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
         <div class="formula-desc">
-          При одинаковой силе тяги во сколько раз больше масса тела, во столько же раз меньше его ускорение.
+          При одинаковых ненулевых равнодействующих сравниваем модули ускорений.
         </div>
       </div>
 
@@ -1609,7 +1607,7 @@
         </div>
         <div class="info-card">
           <h3>Почему нельзя перебегать перед грузовиком</h3>
-          <p>Масса гружёной фуры в 20–30 раз больше массы легкового автомобиля. Даже при исправных тормозах её ускорение торможения во много раз меньше, а тормозной путь — намного длиннее.</p>
+          <p>При одинаковой начальной скорости и одинаковой постоянной тормозящей силе более тяжёлое тело проходит до остановки больший путь. Но если на ровной дороге торможение ограничено сцеплением шин, то F = μmg и замедление равно μg. В этой модели масса сокращается. На практике важны также состояние дороги, шин, тормозов и время реакции водителя.</p>
         </div>
         <div class="info-card">
           <h3>Не путайте массу и вес!</h3>
@@ -1631,6 +1629,7 @@
     const canvas = $('#c3');
 
     function setM2(val) {
+      if (val !== state.m2) $('#s3ResetBtn').click();
       state.m2 = val;
       $('#s3Mass').value = val;
       const ratio = (state.m2 / state.m1).toFixed(1).replace('.0', '');
@@ -1703,9 +1702,9 @@
       state.x1 += state.v1 * dt;
       state.x2 += state.v2 * dt;
 
-      const trackMeters = Math.max(4, (viewW - 160) / 36);
-      if (state.x1 > trackMeters) state.x1 = 0;
-      if (state.x2 > trackMeters) state.x2 = 0;
+      const trackMeters = (viewW - 250) / 36;
+      state.x1 %= trackMeters;
+      state.x2 %= trackMeters;
 
       $('#s3V1').textContent = `v = ${state.v1.toFixed(1)} м/с · a = ${a1.toFixed(1)} м/с²`;
       $('#s3V2').textContent = `v = ${state.v2.toFixed(1)} м/с · a = ${a2.toFixed(2)} м/с²`;
@@ -1747,8 +1746,8 @@
         drawArrow(ctx, px1 + 68, y1 - 21, px1 + 128, y1 - 21, '#303236', 'F = 100 Н', { x: 0, y: -12 }, 3);
         drawArrow(ctx, px2 + w2, y2 - 25, px2 + w2 + 60, y2 - 25, '#303236', 'F = 100 Н', { x: 0, y: -12 }, 3);
       } else if (state.forceMode === -1) {
-        if (state.v1 > 0) drawArrow(ctx, px1, y1 - 21, px1 - 45, y1 - 21, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
-        if (state.v2 > 0) drawArrow(ctx, px2, y2 - 25, px2 - 45, y2 - 25, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
+        if (state.v1 > 0) drawArrow(ctx, px1, y1 - 21, px1 - 60, y1 - 21, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
+        if (state.v2 > 0) drawArrow(ctx, px2, y2 - 25, px2 - 60, y2 - 25, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
       }
 
       rafId = requestAnimationFrame(tick);
@@ -1787,10 +1786,11 @@
           <button type="button" class="chip-btn active" data-f="20" data-m="10">Обычный разгон (20 Н, 10 кг)</button>
           <button type="button" class="chip-btn" data-f="50" data-m="4">Спринтер / лёгкий мяч (50 Н, 4 кг)</button>
           <button type="button" class="chip-btn" data-f="20" data-m="20">Тяжёлый груз (20 Н, 20 кг)</button>
-          <button type="button" class="chip-btn" data-f="0" data-m="10">Сила убрана (0 Н — инерция)</button>
+          <button type="button" class="chip-btn" data-f="0">Сила убрана (0 Н — инерция)</button>
         </div>
 
         <div class="canvas-wrap"><canvas id="c4"></canvas></div>
+        <p>Силу можно менять на ходу. Смена массы начинает новый опыт. Каждый проход по дорожке соответствует 25 м.</p>
 
         <div class="controls-grid">
           <div class="ctrl-card">
@@ -1841,8 +1841,8 @@
           <p>Когда вы сильнее давите на педали (растёт ${F(`${V('F')}<sub>${Rm('равн')}</sub>`)}), велосипед быстрее набирает скорость. Если посадить на багажник пассажира (вырастет ${F(V('m'))}), разгон станет заметно медленнее.</p>
         </div>
         <div class="info-card">
-          <h3>Пример 2: Удар по футбольному и баскетбольному мячу</h3>
-          <p>При одинаковом по силе ударе лёгкий футбольный мяч улетает с гораздо большим ускорением, чем тяжёлый набивной мяч.</p>
+          <h3>Пример 2: Удар по футбольному и набивному мячу</h3>
+          <p>Во время удара при одинаковой равнодействующей ускорение лёгкого футбольного мяча больше, чем тяжёлого набивного.</p>
         </div>
         <div class="info-card">
           <h3>Связь с первым законом Ньютона</h3>
@@ -1864,6 +1864,7 @@
     const canvas = $('#c4');
 
     function setParams(fVal, mVal) {
+      if (mVal !== state.m) $('#s4ResetBtn').click();
       state.F = fVal;
       state.m = mVal;
       $('#s4F').value = fVal;
@@ -1878,7 +1879,7 @@
       if (!btn) return;
       $('#s4Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
       setSelected(btn, true);
-      setParams(Number(btn.dataset.f), Number(btn.dataset.m));
+      setParams(Number(btn.dataset.f), Number(btn.dataset.m ?? state.m));
     });
 
     $('#s4F').addEventListener('input', e => {
@@ -1929,7 +1930,7 @@
         state.v += a * step;
         state.s += (v0 + state.v) / 2 * step;
         const lastPt = state.history[state.history.length - 1];
-        if (state.t - lastPt.t >= 0.08) {
+        if (state.t - lastPt.t >= 0.08 || state.t >= 10) {
           state.history.push({ t: state.t, v: state.v });
         }
         if (state.t >= 10) {
@@ -1965,7 +1966,7 @@
       ctx.lineTo(splitX - 18, trackY);
       ctx.stroke();
 
-      const trackSpan = Math.max(80, splitX - 120);
+      const trackSpan = splitX - 182;
       const bx = 34 + ((state.s % 25) / 25) * trackSpan;
       const boxSize = 34 + state.m * 1.1;
 
@@ -1981,7 +1982,7 @@
         drawArrow(ctx, bx + boxSize, trackY - boxSize / 2, bx + boxSize + state.F * 1.4, trackY - boxSize / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -12 }, 3.5);
       }
       if (a > 0.05) {
-        const aLen = Math.min(140, a * 8);
+        const aLen = a * 3.5;
         drawArrow(ctx, bx + boxSize / 2, trackY - boxSize - 18, bx + boxSize / 2 + aLen, trackY - boxSize - 18, '#16803C', `a=${a.toFixed(1)}`, { x: 0, y: -11 }, 2.5);
       }
 
@@ -2109,11 +2110,11 @@
       },
       boat: {
         title: 'Прыжок с лёгкой лодки к берегу',
-        text: 'Вы отталкиваетесь ногами от лодки вперёд — значит, в тот же миг толкаете лодку назад такой же силой. Лодка лёгкая, поэтому она отплывает назад, и можно не допрыгнуть до берега.'
+        text: 'Стрелки показывают горизонтальные составляющие сил во время толчка. После отрыва контакт прекращается: лодка движется по инерции, а человек летит по параболе до берега. Сопротивлением воды и воздуха пренебрегаем.'
       },
       rocket: {
         title: 'Ракета в космосе или надутый шарик',
-        text: 'Ракета с огромной силой выбрасывает раскалённые газы вниз, а вылетающие газы с точно такой же силой толкают ракету вверх. Отталкиваться от воздуха ракете не нужно!'
+        text: 'Ракета выбрасывает газы вниз, а газы с такой же по модулю силой толкают ракету вверх. Вдали от планет при постоянной тяге и малом расходе топлива за время опыта ускорение почти постоянно. Ракета продолжает разгоняться за границей кадра.'
       },
       recoil: {
         title: 'Отдача ружья или пушки при выстреле',
@@ -2167,7 +2168,7 @@
       lastT = now;
 
       if (state.active) {
-        state.t = Math.min(3.5, state.t + dt);
+        state.t += dt;
       }
 
       const ctx = canvas.getContext('2d');
@@ -2187,7 +2188,7 @@
         ctx.lineTo(viewW, groundY);
         ctx.stroke();
 
-        const pushTime = 1.3;
+        const pushTime = 0.5;
         const travel = (acc, t) => {
           const tp = Math.min(t, pushTime);
           const sPush = 0.5 * acc * tp * tp;
@@ -2213,7 +2214,12 @@
         ctx.fillStyle = '#FFFFFF';
         ctx.fillText('90кг', x2 + 26, groundY - 36);
 
-        if (state.active && state.t < 1.3) {
+        if (state.active && state.t < pushTime) {
+          const contact = (x1 + 36 + x2) / 2;
+          ctx.fillStyle = '#E85416';
+          ctx.fillRect(x1 + 36, groundY - 42, contact - x1 - 36, 6);
+          ctx.fillStyle = '#2563EB';
+          ctx.fillRect(contact, groundY - 42, x2 - contact, 6);
           drawArrow(ctx, x1 + 18, groundY - 72, x1 - 52, groundY - 72, '#E85416', 'F₂₁ = 180 Н', { x: -10, y: -13 }, 3.5);
           drawArrow(ctx, x2 + 26, groundY - 84, x2 + 96, groundY - 84, '#2563EB', 'F₁₂ = 180 Н', { x: 10, y: -13 }, 3.5);
         }
@@ -2223,10 +2229,14 @@
         ctx.fillStyle = '#D8D6C9';
         ctx.fillRect(cx + 60, groundY - 12, viewW - (cx + 60), viewH - groundY + 12);
 
-        const boatShift = state.t * 60;
-        const personShift = state.t * 30;
+        const pushTime = 0.3;
+        const push = Math.min(state.t, pushTime);
+        const flight = Math.max(0, state.t - pushTime);
+        const impulseTravel = push ** 2 / (2 * pushTime);
+        const boatShift = 80 * (impulseTravel + flight);
+        const personShift = 40 * (impulseTravel + Math.min(flight, 1.2));
         const bx = cx - 65 - boatShift;
-        const px = cx + 10 + personShift;
+        const px = cx + 3 + personShift;
 
         ctx.fillStyle = '#92400E';
         ctx.beginPath();
@@ -2237,18 +2247,19 @@
         ctx.closePath();
         ctx.fill();
 
-        const jumpY = state.active && state.t < 1.2 ? -Math.sin((state.t / 1.2) * Math.PI) * 26 : 0;
-        roundRectPath(ctx, px, groundY - 52 + jumpY, 24, 40, 6);
+        const u = Math.min(1, flight / 1.2);
+        const jumpY = -104 * u * (1 - u) - 2 * u;
+        roundRectPath(ctx, px, groundY - 50 + jumpY, 24, 40, 6);
         ctx.fillStyle = '#E85416';
         ctx.fill();
 
-        if (state.active && state.t < 1.3) {
+        if (state.active && state.t < pushTime) {
           drawArrow(ctx, bx + 50, groundY - 32, bx - 25, groundY - 32, '#2563EB', 'F на лодку', { x: 0, y: -12 }, 3.5);
           drawArrow(ctx, px + 12, groundY - 62 + jumpY, px + 87, groundY - 62 + jumpY, '#E85416', 'F на человека', { x: 0, y: -12 }, 3.5);
         }
       } else if (state.sc === 'rocket') {
-        const lift = state.t * 38;
-        const ry = Math.max(44, viewH * 0.62 - lift);
+        const lift = 18 * state.t ** 2;
+        const ry = Math.min(viewH * 0.62, viewH - 96) - lift;
 
         ctx.fillStyle = '#303236';
         roundRectPath(ctx, cx - 22, ry - 40, 44, 72, 14);
@@ -2261,7 +2272,12 @@
         ctx.closePath();
         ctx.fill();
 
-        if (state.active) {
+        if (ry + 94 < 0) {
+          ctx.fillStyle = '#303236';
+          ctx.font = '700 13px "Anonymous Pro", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('Ракета продолжает разгон за пределами кадра', cx, viewH / 2);
+        } else if (state.active) {
           ctx.fillStyle = '#F68352';
           ctx.beginPath();
           ctx.moveTo(cx - 12, ry + 32);
@@ -2332,7 +2348,7 @@
       <p class="lead">
         В большинстве школьных задач по динамике встречаются три силы: <b>тяжести</b> (гравитация),
         <b>упругости</b> (пружины, нити, реакция опоры) и <b>трения</b> (покоя и скольжения).
-        Попробуйте сдвинуть тяжёлый ящик с места и посмотрите, как ведёт себя трение покоя и скольжения.
+        Попробуйте сдвинуть ящик. Для каждого покрытия в этом опыте коэффициенты трения покоя и скольжения одинаковы. Смена покрытия начинает опыт заново.
       </p>
 
       <div class="lab-box" id="labBox6A">
@@ -2436,7 +2452,7 @@
       let acc = 0;
       let moving = false;
 
-      if (state.v <= 0.02 && state.pull <= maxFric) {
+      if (state.v === 0 && state.pull <= maxFric) {
         state.v = 0;
         realFric = state.pull;
         acc = 0;
@@ -2449,8 +2465,8 @@
       }
 
       state.x += state.v * dt;
-      const span = Math.max(3, (viewW - 180) / 40);
-      if (state.x > span) state.x = 0;
+      const span = (viewW - 266) / 40;
+      state.x %= span;
 
       $('#s6aMaxFric').textContent = `${maxFric.toFixed(0)} Н`;
       $('#s6aRealFric').textContent = `${realFric.toFixed(0)} Н (${moving ? 'трение скольжения' : 'трение покоя'})`;
@@ -2486,17 +2502,18 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('10 кг', bx + bw / 2, by + bh / 2);
 
+      const scale = Math.min(0.9, (viewH - floorY + bh / 2 - 4) / 100);
       // Тяга вправо
       if (state.pull > 0) {
-        drawArrow(ctx, bx + bw, by + bh / 2, bx + bw + state.pull * 1.6, by + bh / 2, '#E85416', `F_тяги = ${state.pull} Н`, { x: 0, y: -14 }, 3.5);
+        drawArrow(ctx, bx + bw, by + bh / 2, bx + bw + state.pull * scale, by + bh / 2, '#E85416', `F_тяги = ${state.pull} Н`, { x: 0, y: -14 }, 3.5);
       }
       // Трение влево
       if (realFric > 0) {
-        drawArrow(ctx, bx + bw / 2, floorY - 3, bx + bw / 2 - realFric * 1.6, floorY - 3, '#B45309', `F_тр = ${realFric.toFixed(0)} Н`, { x: -12, y: 15 }, 3.5);
+        drawArrow(ctx, bx + bw / 2, floorY - 3, bx + bw / 2 - realFric * scale, floorY - 3, '#B45309', `F_тр = ${realFric.toFixed(0)} Н`, { x: -12, y: 15 }, 3.5);
       }
       // Тяжесть и опора
-      drawArrow(ctx, bx + bw / 2 - 14, by + bh, bx + bw / 2 - 14, by + bh + 44, '#2563EB', 'mg = 100 Н', { x: -46, y: 8 }, 2.5);
-      drawArrow(ctx, bx + bw / 2 + 14, by, bx + bw / 2 + 14, by - 44, '#16803C', 'N = 100 Н', { x: 46, y: -8 }, 2.5);
+      drawArrow(ctx, bx + bw / 2 - 14, by + bh / 2, bx + bw / 2 - 14, by + bh / 2 + 100 * scale, '#2563EB', 'mg = 100 Н', { x: 50, y: 20 }, 2.5);
+      drawArrow(ctx, bx + bw / 2 + 14, floorY, bx + bw / 2 + 14, floorY - 100 * scale, '#16803C', 'N = 100 Н', { x: 46, y: -32 }, 2.5);
 
       rafId = requestAnimationFrame(tick);
     }
@@ -2521,7 +2538,7 @@
       <div class="formula-row">
         <div class="formula-box">${F(`${V('N')} = ${V('m')}${V('g')}cos α &nbsp;&nbsp;|&nbsp;&nbsp; ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
         <div class="formula-desc">
-          Сила тяжести всегда смотрит <b>строго вниз к центру Земли</b>, а реакция опоры — под 90° к поверхности.
+          Сила тяжести направлена <b>вертикально вниз</b>, реакция опоры — под 90° к поверхности. Ось x направлена вниз по склону.
         </div>
       </div>
 
@@ -2531,6 +2548,8 @@
         </div>
 
         <div class="canvas-wrap"><canvas id="c7"></canvas></div>
+        <p>Брусок отпускают из покоя. Тяга направлена вверх по склону (0,8mg), растянутая пружина тянет вниз (0,5mg). При включённом трении μ = 0,4. Кнопки mg и N только скрывают стрелки.</p>
+        <p id="s7Result" aria-live="polite"></p>
 
         <div class="controls-grid">
           <div class="ctrl-card">
@@ -2541,7 +2560,7 @@
             <input type="range" id="s7Angle" min="0" max="40" step="5" value="20" aria-label="Угол наклона плоскости">
           </div>
           <div class="ctrl-card">
-            <div class="ctrl-row"><span>Показать силы на чертеже</span></div>
+            <div class="ctrl-row"><span>Силы и их отображение</span></div>
             <div class="btn-row" id="s7Toggles">
               <button type="button" class="chip-btn active" data-f="mg">Тяжести ${F(`${V('m')}${Vec(V('g'))}`)}</button>
               <button type="button" class="chip-btn active" data-f="N">Реакция опоры ${F(Vec(V('N')))}</button>
@@ -2557,7 +2576,7 @@
         <h3 class="callout-title">Пример из жизни: санки на ледяной горке</h3>
         <p>
           Когда вы сидите на санках на склоне, Земля тянет вас вниз (${F(`${V('m')}${Vec(V('g'))}`)}), а склон подпирает вас наискосок вверх (${F(Vec(V('N')))}).
-          Именно потому, что эти две силы не лежат на одной прямой, возникает скатывающая составляющая ${F(`${V('m')}${V('g')}sin α`)}, которая разгоняет санки вниз по склону!
+          Составляющая силы тяжести вдоль склона равна ${F(`${V('m')}${V('g')}sin α`)}. Если её уравновешивает трение покоя, санки останутся на месте. Если она больше максимального трения покоя, санки начнут скользить вниз.
         </p>
       </div>
     `;
@@ -2628,26 +2647,33 @@
       ctx.textBaseline = 'middle';
       ctx.fillText('m', 0, -bh / 2);
 
+      const unit = Math.min(84, planeLen / 2 - 20);
+      const drive = (state.pull ? 0.8 : 0) - (state.spring ? 0.5 : 0) - Math.sin(rad);
+      const limit = state.fric ? 0.4 * Math.cos(rad) : 0;
+      const friction = -Math.sign(drive) * Math.min(Math.abs(drive), limit);
+      const net = drive + friction;
+      $('#s7Result').textContent = (net === 0 ? 'Брусок остаётся в покое.' : `Брусок начнёт скользить ${net > 0 ? 'вверх' : 'вниз'} по склону.`)
+        + (friction ? ` Трение ${net === 0 ? 'покоя' : 'скольжения'} направлено ${friction > 0 ? 'вверх' : 'вниз'} по склону.` : ' Сила трения равна нулю.');
       if (state.N) {
-        const nLen = 78 * Math.cos(rad);
-        drawArrow(ctx, 0, -bh, 0, -bh - nLen, '#16803C', 'N (90° к опоре)', { x: 0, y: -12 }, 3.5);
+        const nLen = unit * Math.cos(rad);
+        drawArrow(ctx, 0, -bh / 2, 0, -bh / 2 - nLen, '#16803C', 'N (90° к опоре)', { x: 0, y: -12 }, 3.5);
       }
 
       if (state.fric) {
-        const dir = state.pull ? -1 : 1;
-        const len = state.pull ? 64 : 64 * Math.sin(rad);
-        if (len > 2) {
+        const dir = Math.sign(friction);
+        const len = unit * Math.abs(friction);
+        if (len > 0) {
           const startX = dir > 0 ? bw / 2 : -bw / 2;
           drawArrow(ctx, startX, -6, startX + dir * len, -6, '#B45309', 'F_тр', { x: 0, y: 14 }, 3);
         }
       }
 
       if (state.pull) {
-        drawArrow(ctx, bw / 2, -bh / 2, bw / 2 + 78, -bh / 2, '#E85416', 'F_тяги', { x: 0, y: -13 }, 3.5);
+        drawArrow(ctx, bw / 2, -bh / 2, bw / 2 + unit * 0.8, -bh / 2, '#E85416', 'F_тяги', { x: 0, y: -13 }, 3.5);
       }
 
       if (state.spring) {
-        drawArrow(ctx, -bw / 2, -bh / 2, -bw / 2 - 66, -bh / 2, '#6D28D9', 'F_упр = kΔx', { x: -12, y: -13 }, 3.5);
+        drawArrow(ctx, -bw / 2, -bh / 2, -bw / 2 - unit * 0.5, -bh / 2, '#6D28D9', 'F_упр = kΔx', { x: -12, y: -13 }, 3.5);
       }
 
       ctx.restore();
@@ -2655,7 +2681,7 @@
       if (state.mg) {
         const bx = cx - Math.sin(rad) * 22;
         const by = cy - Math.cos(rad) * 22;
-        drawArrow(ctx, bx, by, bx, by + 84, '#2563EB', 'mg (строго вниз!)', { x: 64, y: 14 }, 3.5);
+        drawArrow(ctx, bx, by, bx, by + unit, '#2563EB', 'mg (строго вниз!)', { x: 64, y: 14 }, 3.5);
       }
 
       ctx.fillStyle = '#52555A';
@@ -2858,8 +2884,7 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(cx - 32, scaleY, 64, 12);
 
-      const floatGap = state.mode === 'freefall' ? 8 : 0;
-      const footY = scaleY - floatGap;
+      const footY = scaleY;
 
       ctx.strokeStyle = '#303236';
       ctx.lineWidth = 4;
@@ -2917,7 +2942,7 @@
       <div class="formula-row">
         <div class="formula-box">${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
         <div class="formula-desc">
-          Оба тела движутся с <b>одинаковым ускорением</b>. В невесомом тросе натяжение одинаково с обоих концов.
+          Натянутый нерастяжимый трос обеспечивает <b>одинаковое ускорение</b> тел. Трос невесомый, поэтому натяжение одинаково на обоих концах. Смена массы начинает новый опыт. Каждый проход по экрану соответствует 12 м.
         </div>
       </div>
 
@@ -2983,6 +3008,7 @@
     });
 
     $('#s9M1').addEventListener('input', e => {
+      state.x = state.v = 0;
       state.m1 = Number(e.target.value);
       $('#s9M1Val').textContent = `${state.m1} кг`;
       updateCalc();
@@ -3018,7 +3044,7 @@
       ctx.lineTo(viewW, groundY);
       ctx.stroke();
 
-      const span = Math.max(80, viewW - 310);
+      const span = viewW - 350;
       const x1 = 44 + (state.x / 12) * span;
       const w1 = 62;
       const h1 = 40;
@@ -3052,12 +3078,13 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText(`m₂=20кг`, x2 + w2 / 2, groundY - h2 / 2);
 
-      // Силы натяжения троса (3-й закон Ньютона)
-      drawArrow(ctx, x1 + w1, groundY - 30, x1 + w1 + 36, groundY - 30, '#16803C', `T=${T.toFixed(0)}Н`, { x: -4, y: -13 }, 2.8);
-      drawArrow(ctx, x2, groundY - 12, x2 - 36, groundY - 12, '#6D28D9', `T=${T.toFixed(0)}Н`, { x: 4, y: 15 }, 2.8);
+      // Обе силы приложены тросом к грузам; масштаб для всех сил общий.
+      const scale = 0.85;
+      drawArrow(ctx, x1 + w1, groundY - 30, x1 + w1 + T * scale, groundY - 30, '#16803C', `T=${T.toFixed(1)}Н`, { x: 0, y: -24 }, 2.8);
+      drawArrow(ctx, x2, groundY - 12, x2 - T * scale, groundY - 12, '#6D28D9', `T=${T.toFixed(1)}Н`, { x: 0, y: 26 }, 2.8);
 
       // Главная сила тяги
-      drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + 54 + state.F * 0.4, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
+      drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + state.F * scale, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
 
       rafId = requestAnimationFrame(tick);
     }
