@@ -32,7 +32,7 @@
 <script src="/assets/js/site-chrome.js" defer></script>
 <style>
 :root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
---or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;
+--or:#E85416;--or2:#F68352;--oi:#A14214;--or-strong:#C9470E;--or-strong-h:#B83C0C;--tape:#1E8E7E;--state:#B57C00;--prog:#6A4FD1;--ok:#177A4C;--bad:#C93C50;
 --body:'Zen Maru Gothic',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
 --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 *{box-sizing:border-box}
@@ -51,7 +51,7 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 #nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
 #nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
 #nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
-#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
+#nav .nav-list>button.on b{background:var(--or-strong);border-color:var(--or-strong);color:#fff}
 .main{min-width:0}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
@@ -69,13 +69,13 @@ h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .fs{flex:0 0 auto}
 .btn{font:700 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
-.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}.btn:disabled{opacity:.35;pointer-events:none}
+.btn.p{background:var(--or-strong);color:#fff}.btn.p:hover{background:var(--or-strong-h)}.btn:disabled{opacity:.35;pointer-events:none}
 .btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
 .tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:#FBE0D3}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:700;color:#fff;white-space:nowrap}
-.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or-strong)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
 code,.fm{font:700 var(--fs-code)/1.45 var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
 .pw canvas{max-width:540px}
@@ -84,7 +84,7 @@ canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
 .tile small{display:block;font:700 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
+.tile b{display:block;font:700 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono);overflow-wrap:anywhere}.tile b.sm{font-size:clamp(14px,3.8vw,var(--fs-title))}
 .tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
 .row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:700 var(--fs-hint) var(--mono)}
 .row input{accent-color:var(--or);width:100%;min-height:44px}.row output{text-align:right}
@@ -93,7 +93,7 @@ canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var
 .log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .chip{font:700 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
-.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or);color:#fff}
+.chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--or-strong);color:#fff}
 .tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
 table{border-collapse:collapse;width:100%;font:700 var(--fs-code)/1.45 var(--mono)}
 th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
@@ -108,12 +108,13 @@ details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px
 summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
 details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
 .calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
-select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+select,input[type=number],input[type=text]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+@media(max-width:360px){.dash{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 details td:first-child,details th:first-child{text-align:left}
 </style>
@@ -169,9 +170,11 @@ const formula=(...parts)=>`<math>${parts.map(part=>Array.isArray(part)?`<mfrac>$
 const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
 const PI=Math.PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.')),rnd=(a,b)=>a+Math.random()*(b-a);
 const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',WATER='#BFE3F2',FONT='"Zen Maru Gothic",system-ui,sans-serif';
+const canvasFont=(cv,weight)=>{const w=(cv&&cv.clientWidth)||640,k=Math.max(1,Math.min(2,640/w));return (weight?weight+' ':'')+Math.round(14*k)+'px '+FONT};
 let STOPS=[];const killAll=()=>{STOPS.forEach(x=>x());STOPS=[]};let uid=0;
 const loop=fn=>{let raf,last=performance.now();const t=now=>{const dt=Math.min((now-last)/1000,.05);last=now;fn(dt);raf=requestAnimationFrame(t)};STOPS.push(()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(t)};
-const ease=(a,b,dt,k=6)=>a+(b-a)*Math.min(1,dt*k);
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=(a,b,dt,k=6)=>REDUCED?b:a+(b-a)*Math.min(1,dt*k);
 const MAT=[{id:'al',n:'алюминий',d:2.7,c:'#B8BEC6'},{id:'st',n:'сталь',d:7.8,c:'#6B7078'},{id:'cu',n:'медь',d:8.9,c:'#C77B4A'},{id:'pb',n:'свинец',d:11.3,c:'#4A4F5A'}];
 const MYST=MAT.slice().sort(()=>Math.random()-.5).map((m,i)=>({n:'АБВГ'[i],mat:m,V:+rnd(18,26).toFixed(1)}));
 const nearest=r=>MAT.slice().sort((a,b)=>Math.abs(a.d-r)-Math.abs(b.d-r))[0];
@@ -179,24 +182,24 @@ const ro=Math.round;
 /* график */
 function fitL(r){const n=r.length;if(n<3)return null;let sx=0,sy=0,sxx=0,sxy=0;r.forEach(p=>{sx+=p.x;sy+=p.y;sxx+=p.x*p.x;sxy+=p.x*p.y});const d=n*sxx-sx*sx;if(d<1e-6)return null;const k=(n*sxy-sx*sy)/d;return{k,b:(sy-k*sx)/n}}
 function chart(cv,o){const c=cv.getContext('2d'),W=640,H=420,m={l:64,r:16,t:20,b:46},X=v=>m.l+v/o.xm*(W-m.l-m.r),Y=v=>H-m.b-v/o.ym*(H-m.t-m.b);
- c.clearRect(0,0,W,H);c.font='14px '+FONT;c.lineWidth=1;c.strokeStyle=GRID;c.fillStyle=MUT;
+ c.clearRect(0,0,W,H);c.font=canvasFont(cv);c.lineWidth=1;c.strokeStyle=GRID;c.fillStyle=MUT;
  for(let v=0;v<=o.xm+1e-6;v+=o.xt){c.beginPath();c.moveTo(X(v),Y(0));c.lineTo(X(v),Y(o.ym));c.stroke();c.fillText(f(v,0),X(v)-8,H-m.b+20)}
  for(let v=0;v<=o.ym+1e-6;v+=o.yt){c.beginPath();c.moveTo(X(0),Y(v));c.lineTo(X(o.xm),Y(v));c.stroke();c.fillText(f(v,0),6,Y(v)+5)}
- c.fillStyle=INK;c.font='700 14px '+FONT;c.fillText(o.xl,W-90,H-8);c.fillText(o.yl,m.l+8,m.t+10);
+ c.fillStyle=INK;c.font=canvasFont(cv,'700');c.fillText(o.xl,W-90,H-8);c.fillText(o.yl,m.l+8,m.t+10);
  c.save();c.beginPath();c.rect(m.l,m.t,W-m.l-m.r,H-m.t-m.b);c.clip();c.lineWidth=2.5;c.strokeStyle=INK;
  if(o.line){c.beginPath();c.moveTo(X(0),Y(o.line.b));c.lineTo(X(o.xm),Y(o.line.k*o.xm+o.line.b));c.stroke()}
  c.fillStyle=OR;(o.pts||[]).forEach(q=>{c.beginPath();c.arc(X(q.x),Y(q.y),6,0,7);c.fill()});c.restore()}
 /* мензурка, вид сбоку: шкала на передней стенке, глаз слева */
 const GX={xf:264,xb:336,top:30,bot:390},shiftPx=th=>36*Math.tan(th*PI/180);
-function beaker(c,o){const ppm=(GX.bot-GX.top)/o.max,Y=v=>GX.bot-v*ppm,xc=(GX.xf+GX.xb)/2;c.font='14px '+FONT;
+function beaker(c,o){const ppm=(GX.bot-GX.top)/o.max,Y=v=>GX.bot-v*ppm,xc=(GX.xf+GX.xb)/2;c.font=canvasFont(c.canvas);
  if(o.lev>0){c.fillStyle=WATER;c.beginPath();c.moveTo(GX.xf,Y(o.lev)-4);c.quadraticCurveTo(xc,Y(o.lev)+5,GX.xb,Y(o.lev)-4);c.lineTo(GX.xb,GX.bot);c.lineTo(GX.xf,GX.bot);c.closePath();c.fill()}
  if(o.body){const b=o.body;c.strokeStyle=INK;c.lineWidth=1.5;c.beginPath();c.moveTo(xc,0);c.lineTo(xc,b.y);c.stroke();c.fillStyle=b.c;c.fillRect(xc-20,b.y,40,b.h);c.strokeRect(xc-20,b.y,40,b.h);
   if(b.bub){c.fillStyle='rgba(255,255,255,.9)';c.strokeStyle=MUT;c.lineWidth=1;[[-16,6],[-6,12],[8,5],[15,14],[0,b.h-8],[-14,b.h-14],[13,b.h-6]].forEach(([dx,dy])=>{c.beginPath();c.arc(xc+dx,b.y+dy,3.5,0,7);c.fill();c.stroke()})}}
  c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(GX.xf,GX.top);c.lineTo(GX.xf,GX.bot);c.lineTo(GX.xb,GX.bot);c.lineTo(GX.xb,GX.top);c.stroke();
  c.lineWidth=1.5;c.fillStyle=INK;for(let v=0;v<=o.max+1e-6;v+=o.minor){const mj=Math.abs(v/o.major-ro(v/o.major))<1e-6;c.beginPath();c.moveTo(GX.xf-(mj?16:9),Y(v));c.lineTo(GX.xf,Y(v));c.stroke();if(mj){c.textAlign='right';c.fillText(v,GX.xf-20,Y(v)+5)}}
  c.textAlign='left';c.fillText('мл',GX.xf-48,GX.top-10);
- if(o.eye!=null){const ye=Y(o.lev)-240*Math.tan(o.eye*PI/180),ya=ye+(Y(o.lev)-ye)*(GX.xf-60)/(xc-60);c.strokeStyle=MUT;c.lineWidth=1.5;c.setLineDash([6,5]);c.beginPath();c.moveTo(60,ye);c.lineTo(xc,Y(o.lev));c.stroke();c.setLineDash([]);
-  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.ellipse(60,ye,18,11,0,0,7);c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(66,ye,5,0,7);c.fill();c.fillStyle=OR;c.beginPath();c.arc(GX.xf,ya,6,0,7);c.fill();c.fillText('глаз',40,ye-20)}
+ if(o.eye!=null){const ye=Y(o.lev)-240*Math.tan(o.eye*PI/180),ey=Math.max(26,Math.min(394,ye)),ya=ye+(Y(o.lev)-ye)*(GX.xf-60)/(xc-60);c.strokeStyle=MUT;c.lineWidth=1.5;c.setLineDash([6,5]);c.beginPath();c.moveTo(60,ye);c.lineTo(xc,Y(o.lev));c.stroke();c.setLineDash([]);
+  c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.ellipse(60,ey,18,11,0,0,7);c.fill();c.stroke();c.fillStyle=INK;c.beginPath();c.arc(66,ey,5,0,7);c.fill();c.fillStyle=OR;c.beginPath();c.arc(GX.xf,ya,6,0,7);c.fill();c.fillText('глаз',40,ey<60?ey+30:ey-20)}
  return{ppm,Y}}
 const row=(id,l)=>`<div class="row"><label for="${id}">${l}</label><input type="range" id="${id}"><output for="${id}"></output></div>`;
 const setR=(el,min,max,step,val)=>{el.min=min;el.max=max;el.step=step;el.value=val};
@@ -207,7 +210,7 @@ function Den(host){host=wrapIn(host,'pw');let mi=3,V=50;const id='d'+(++uid);
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],inp=$('input',host),msg=$('.msg',host);
  const upd=()=>{const m=M1[mi],mass=m.d*V;inp.nextElementSibling.textContent=V+' см³';tl[0].textContent=V+' см³';tl[1].textContent=f(mass,1)+' г';tl[2].textContent=f(m.d,1)+' г/см³';msg.innerHTML=`${formula('ρ =',['m','V'],'=',[f(mass,1),V],`= ${f(m.d,1)} г/см³ = ${f(m.d*1000,0)} кг/м³`)}. ${m.d>1?'Кубик тяжелее водяного такого же объёма в '+f(m.d,1)+' раза.':m.d<1?'Кубик легче воды такого же объёма: он плавает.':'Это сама вода.'}`};
  host.oninput=e=>{if(e.target==inp){V=+inp.value;upd()}};host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){mi=+i;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==mi)));upd()}};
- loop(()=>{const c=cv.getContext('2d'),m=M1[mi],s=Math.cbrt(V)*50,y0=330;c.clearRect(0,0,640,420);c.font='700 14px '+FONT;c.lineWidth=3;c.strokeStyle=INK;
+ loop(()=>{const c=cv.getContext('2d'),m=M1[mi],s=Math.cbrt(V)*50,y0=330;c.clearRect(0,0,640,420);c.font=canvasFont(cv,'700');c.lineWidth=3;c.strokeStyle=INK;
   [[110,m,m.d],[390,M1[0],1]].forEach(([x,mm,d],i)=>{c.fillStyle=mm.c;c.fillRect(x,y0-s,s,s);c.strokeRect(x,y0-s,s,s);c.fillStyle=INK;c.fillText(mm.n+' · '+f(d*V,1)+' г',x,y0+26)});
   c.beginPath();c.moveTo(60,y0);c.lineTo(600,y0);c.stroke()});upd()}
 /* 2. взвешивание на рычажных весах */
@@ -229,43 +232,47 @@ function Bal(host){host=wrapIn(host,'pw');let mb,on=WT.map(()=>0),ang=0;const nb
   const tip=px+80*Math.sin(Math.max(-1,Math.min(1,ang*4)));c.lineWidth=3;c.beginPath();c.moveTo(px,py);c.lineTo(tip,py+80);c.stroke();c.lineWidth=1.5;c.beginPath();c.moveTo(px-50,py+86);c.lineTo(px+50,py+86);c.stroke();for(let k=-5;k<=5;k++){c.beginPath();c.moveTo(px+k*10,py+86);c.lineTo(px+k*10,py+(k?92:98));c.stroke()}})}
 /* 3. отсчёт по мензурке */
 const CF=[{max:100,major:10,minor:2},{max:250,major:50,minor:5}];
-function Men(host){host=wrapIn(host,'pw');let cfg=0,V0,th=0;const id='n'+(++uid),nv=()=>{V0=cfg?ro(rnd(25,215)):ro(rnd(15,90))};nv();
- host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка с водой и глаз наблюдателя"></canvas><div class="chips"><button class="chip" type="button" data-c="0" aria-pressed="true">Мензурка 1: цена деления 2 мл</button><button class="chip" type="button" data-c="1" aria-pressed="false">Мензурка 2: цена деления 5 мл</button></div>${row(id,'Положение глаза')}<div class="calc"><label>Ваше показание, мл<input type="number" step="any" id="${id}a" inputmode="decimal"></label><button class="btn p" id="ck" type="button">Проверить</button><button class="btn" id="nw" type="button">Другой уровень</button></div><div class="msg" role="status"></div>`;
+function Men(host){host=wrapIn(host,'pw');let cfg=0,V0,th=0;const id='n'+(++uid),nv=()=>{V0=cfg?ro(rnd(25,215)/5)*5:ro(rnd(15,90)/2)*2};nv();
+  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка с водой и глаз наблюдателя"></canvas><div class="chips"><button class="chip" type="button" data-c="0" aria-pressed="true">Мензурка 1: цена деления 2 мл</button><button class="chip" type="button" data-c="1" aria-pressed="false">Мензурка 2: цена деления 5 мл</button></div>${row(id,'Положение глаза')}<div class="calc"><label>Ваше показание, мл<input type="text" id="${id}a" inputmode="decimal" autocomplete="off"></label><button class="btn p" id="ck" type="button">Проверить</button><button class="btn" id="nw" type="button">Другой уровень</button></div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),eye=$('#'+id,host),msg=$('.msg',host);setR(eye,-15,15,1,0);
  const lbl=()=>{th=+eye.value;eye.nextElementSibling.textContent=th==0?'на уровне':(th>0?'сверху ':'снизу ')+Math.abs(th)+'°'};lbl();
  host.oninput=e=>{if(e.target==eye){lbl();msg.textContent=''}};
  host.onclick=e=>{const c=e.target.dataset.c;if(c!=null){cfg=+c;nv();host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c==cfg)));msg.textContent=''}
   if(e.target.id=='nw'){nv();msg.textContent='';$('#'+id+'a',host).value=''}
-  if(e.target.id=='ck'){const v=num($('#'+id+'a',host).value),g=CF[cfg].minor;if(isNaN(v)){msg.innerHTML='<span class="bad">Введите число.</span>';return}const ppm=(GX.bot-GX.top)/CF[cfg].max,sh=shiftPx(th)/ppm,ok=Math.abs(v-V0)<=g/2+1e-9;
-   msg.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+`Уровень воды V = ${V0} мл. Цена деления ${g} мл, отсчёт считают с точностью до половины деления: ±${f(g/2,1)} мл.`+(th?` Из-за положения глаза оранжевая метка сдвинута на ${f(Math.abs(sh),1)} мл ${sh>0?'вверх':'вниз'}.`:'')}};
+  if(e.target.id=='ck'){const v=num($('#'+id+'a',host).value),g=CF[cfg].minor;if(isNaN(v)){msg.innerHTML='<span class="bad">Введите число.</span>';return}
+   const ppm=(GX.bot-GX.top)/CF[cfg].max,sh=shiftPx(th)/ppm,app=V0+sh,okTrue=Math.abs(v-V0)<=g/2+1e-9,okApp=Math.abs(v-app)<=g/2+1e-9,dir=sh>0?'вверх':'вниз',base=`Уровень воды V = ${V0} мл. Цена деления ${g} мл, отсчёт считают с точностью до половины деления: ±${f(g/2,1)} мл.`;
+   if(okTrue)msg.innerHTML=`<span class="ok">✓ Верно.</span> ${base}`+(th?` При таком положении глаза прибор показал бы ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir}.`:'');
+   else if(okApp)msg.innerHTML=`<span class="ok">✓ Верно: это видимое показание.</span> При таком положении глаза прибор показывает ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir} от истинного уровня. ${base}`;
+   else msg.innerHTML=`<span class="bad">⚠ Не совсем.</span> ${base}`+(th?` Оранжевая метка при таком глазе показывает ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir} от истинного уровня.`:'')}};
  loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,Object.assign({lev:V0,eye:th},CF[cfg]))})}
 /* 4. объём погружением */
 function Dip(host){host=wrapIn(host,'pw');const B=[{n:'Тело 1',V:12.4},{n:'Тело 2',V:23.4},{n:'Тело 3',V:37.2}];let bi=1,inn=0,lev=50,by=60;
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка и тело на нити"></canvas><div class="dash"><div class="tile ts"><small>Вода V₁</small><b>50 мл</b></div><div class="tile ty"><small>С телом V₂</small><b></b></div><div class="tile tn"><small>Тело V = V₂ − V₁</small><b></b></div></div><div class="chips">${B.map((b,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==bi}">${b.n}</button>`).join('')}</div><div class="btns"><button class="btn p" id="dp" type="button">Опустить тело</button></div><div class="msg" role="status"></div>`;
- const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),h=()=>26+B[bi].V*1.2;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),h=()=>26+B[bi].V*1.2,ppm=(GX.bot-GX.top)/100;
  host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){bi=+i;inn=0;dp.textContent='Опустить тело';host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==bi)))}if(e.target==dp){inn=!inn;dp.textContent=inn?'Достать тело':'Опустить тело'}};
- let key='';loop(dt=>{const tg=inn?50+B[bi].V:50,ppm=(GX.bot-GX.top)/100;lev=ease(lev,tg,dt,3);by=ease(by,inn?GX.bot-h():60,dt,3);const set=Math.abs(lev-tg)<.05,v2=ro(lev);
+ let key='';loop(dt=>{const hh=h();by=ease(by,inn?GX.bot-hh-10:60,dt,3);const surfY=GX.bot-lev*ppm,sub=inn?Math.max(0,Math.min(hh,by+hh-surfY)):0,tg=50+B[bi].V*sub/hh;lev=ease(lev,tg,dt,3);const set=Math.abs(lev-tg)<.5&&sub>=hh-.5,v2=ro(lev);
   tl[1].textContent=inn?v2+' мл':'—';tl[2].textContent=inn&&set?(v2-50)+' мл':'—';const t=inn&&set?`V = V₂ − V₁ = ${v2} − 50 = ${v2-50} мл = ${v2-50} см³ (1 мл = 1 см³). Уровень читают с точностью до половины деления, то есть ±1 мл, поэтому объём тела определён с неточностью до ±2 мл.`:inn?'':'Сначала запишите уровень воды V₁ = 50 мл, затем опустите тело на нити.';if(t!==key){key=t;msg.textContent=t}
-  const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,body:{y:by,h:h(),c:'#C77B4A'}})});}
+   const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,body:{y:by,h:hh,c:'#C77B4A'}})});}
 /* 5–7. опыт: найти плотность тела */
 function Lab(host,o){host=wrapIn(host,'pw');const id='l'+(++uid),BD=o.mode=='myst'?MYST.map(b=>({n:'Тело '+b.n,mat:b.mat,V:b.V})):o.mode=='known'?MAT.map(m=>({n:m.n[0].toUpperCase()+m.n.slice(1),mat:m,V:22})):[{n:'Маленькое тело',mat:MAT[1],V:6},{n:'Большое тело',mat:MAT[1],V:40}];
- let bi=o.mode=='known'?2:0,m=null,inn=0,v1=null,bub=0,bv=3,lev=50,by=60,th1=0,th2=0;const sh=t=>10*Math.tan(t*PI/180),rd=Math.round,B=()=>BD[bi],hh=()=>26+B().V*1.2;
+ let bi=o.mode=='known'?2:0,m=null,inn=0,v1=null,bub=0,bv=3,lev=50,by=60,th1=0,th2=0;const sh=t=>10*Math.tan(t*PI/180),rd=Math.round,B=()=>BD[bi],hh=()=>26+B().V*1.2,ppm=(GX.bot-GX.top)/100;
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Мензурка с водой и тело на нити"></canvas><div class="dash"><div class="tile ts"><small>Масса m</small><b>—</b></div><div class="tile ty"><small>Объём V</small><b>—</b></div><div class="tile tn"><small>Плотность ρ</small><b>—</b></div></div><div class="chips">${BD.map((b,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==bi}">${b.n}</button>`).join('')}</div>${o.eye?row(id+'1','Глаз при отсчёте V₁')+row(id+'2','Глаз при отсчёте V₂'):''}<div class="btns"><button class="btn" id="wg" type="button">Взвесить</button><button class="btn p" id="dp" type="button">Опустить в воду</button>${o.bub?'<button class="btn" id="sk" type="button" disabled>Стряхнуть пузырьки</button>':''}</div><div class="msg" role="status"></div>`;
- const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),sk=$('#sk',host);
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host),dp=$('#dp',host),wg=$('#wg',host),sk=$('#sk',host);
  const lb=(el,set)=>{setR(el,-15,15,1,0);const u=()=>{const t=+el.value;set(t);el.nextElementSibling.textContent=t==0?'на уровне':(t>0?'сверху ':'снизу ')+Math.abs(t)+'°'};el.oninput=u;u()};
  if(o.eye){lb($('#'+id+'1',host),t=>th1=t);lb($('#'+id+'2',host),t=>th2=t)}
- const rs=()=>{m=null;inn=0;v1=null;bub=0;dp.textContent='Опустить в воду';if(sk)sk.disabled=true};
+ const rs=()=>{m=null;inn=0;v1=null;bub=0;dp.textContent='Опустить в воду';wg.disabled=false;if(sk)sk.disabled=true};
  host.onclick=e=>{const t=e.target,i=t.dataset.i;if(i!=null){bi=+i;rs();host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==bi)))}
-  if(t.id=='wg')m=rd((B().mat.d*B().V+rnd(-.2,.2))*2)/2;
-  if(t==dp){inn=!inn;dp.textContent=inn?'Достать тело':'Опустить в воду';if(inn){v1=rd(50+sh(th1));bub=o.bub?1:0;bv=rnd(2,4);if(sk)sk.disabled=!bub}else{v1=null;bub=0;if(sk)sk.disabled=true}}
+   if(t.id=='wg'&&m==null&&!inn)m=rd((B().mat.d*B().V+rnd(-.2,.2))*10)/10;
+  if(t==dp){inn=!inn;dp.textContent=inn?'Достать тело':'Опустить в воду';wg.disabled=inn;if(inn){v1=rd(50+sh(th1));bub=o.bub?1:0;bv=rnd(2,4);if(sk)sk.disabled=!bub}else{v1=null;bub=0;if(sk)sk.disabled=true}}
   if(t==sk){bub=0;sk.disabled=true}};
- let key='';loop(dt=>{const V=B().V,tg=inn?50+V+(bub?bv:0):50;lev=ease(lev,tg,dt,3);by=ease(by,inn?GX.bot-hh():60,dt,3);const set=Math.abs(lev-tg)<.05,v2=inn?rd(lev+sh(th2)):null,Vm=inn&&set?v2-v1:null,rho=m!=null&&Vm>0?m/Vm:null;
+ let key='';loop(dt=>{const V=B().V,h=hh();by=ease(by,inn?GX.bot-h-10:60,dt,3);const surfY=GX.bot-lev*ppm,sub=inn?Math.max(0,Math.min(h,by+h-surfY)):0,tg=50+(V+(bub?bv:0))*sub/h;lev=ease(lev,tg,dt,3);const set=Math.abs(lev-tg)<.5&&sub>=h-.5,v2=inn?rd(lev+sh(th2)):null,Vm=inn&&set?v2-v1:null,rho=m!=null&&Vm>0?m/Vm:null;
   tl[0].textContent=m!=null?f(m,1)+' г':'—';tl[1].textContent=Vm!=null?Vm+' см³':'—';tl[2].textContent=rho!=null?f(rho,2)+' г/см³':'—';
   let t='Взвесьте тело и опустите его в воду: объём найдёте по подъёму уровня.';
-  if(Vm!=null&&m!=null){if(Vm<=0)t='Объём получился не больше нуля: проверьте отсчёты.';else{const mt=B().mat;t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. ${formula('ρ =',['m','V'],'=',[f(m,1),Vm],`= ${f(rho,2)} г/см³ = ${f(rho*1000,0)} кг/м³`)}. `+(o.mode=='myst'?`Ближе всего в таблице: ${nearest(rho).n} (${f(nearest(rho).d,1)} г/см³).`:`Таблица для вещества «${mt.n}»: ${f(mt.d,1)} г/см³. Отличие ${f(Math.abs(rho-mt.d)/mt.d*100,1)} %.`)}}
-  else if(Vm!=null)t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. Теперь взвесьте тело.`;
+   if(Vm!=null&&m!=null){if(Vm<=0)t='Объём получился не больше нуля: проверьте отсчёты.';else{const mt=B().mat;t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. ${formula('ρ =',['m','V'],'=',[f(m,1),Vm],`= ${f(rho,2)} г/см³ = ${f(rho*1000,0)} кг/м³`)}. `+(o.mode=='myst'?`<details><summary>Сверить с таблицей</summary>Ближе всего: ${nearest(rho).n} (${f(nearest(rho).d,1)} г/см³).</details>`:`Таблица для вещества «${mt.n}»: ${f(mt.d,1)} г/см³. Отличие ${f(Math.abs(rho-mt.d)/mt.d*100,1)} %.`)}}
+   else if(Vm!=null)t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. Теперь достаньте тело из воды и взвесьте его.`;
+   else if(m!=null)t=inn?'Дождитесь, пока уровень остановится: объём считается по V₂.':`Масса m = ${f(m,1)} г. Теперь опустите тело в воду.`;
    if(t!==key){key=t;msg.innerHTML=t}
-  const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,eye:o.eye?(inn?th2:th1):null,body:{y:by,h:hh(),c:B().mat.c,bub:inn&&bub&&Math.abs(by-(GX.bot-hh()))<30}})})}
+   const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,{max:100,major:10,minor:2,lev,eye:o.eye?(inn?th2:th1):null,body:{y:by,h,c:B().mat.c,bub:inn&&bub&&Math.abs(by-(GX.bot-h-10))<30}})})}
 /* 8. график m(V) */
 function Gr(host){host=wrapIn(host,'cw');let mi=0,p=[];host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График зависимости массы от объёма"></canvas><div class="chips">${MAT.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==0}">${m.n[0].toUpperCase()+m.n.slice(1)}</button>`).join('')}</div><div class="btns"><button class="btn p" id="g1" type="button">Взять тело</button><button class="btn" id="g6" type="button">Взять 6 тел</button><button class="btn" id="gc" type="button">Очистить</button></div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),msg=$('.msg',host),one=()=>{const m=MAT[mi],V=rnd(5,40);p.push({x:V+rnd(-.7,.7),y:m.d*V+rnd(-.25,.25)})},ym=()=>Math.ceil(MAT[mi].d*45/50)*50;
@@ -284,14 +291,14 @@ const TK=[
 {q:'Вы смотрите на уровень воды сверху (глаз выше уровня жидкости). Показание мензурки получится…',opts:['завышенным','заниженным','точным'],ok:0,ex:'При взгляде сверху вы видите совмещение с более высокой меткой: показание завышено. Глаз нужно держать на уровне нижней точки мениска.'}];
 function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
  const rend=()=>{if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
-  const t=TK[k];box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p>${t.opts?`<div class="btns">${t.opts.map((x,i)=>`<button class="btn" data-o="${i}" type="button">${x}</button>`).join('')}</div>`:`<div class="calc"><label>Ответ, ${t.u}<input type="number" step="any" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
+   const t=TK[k];box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p>${t.opts?`<div class="btns">${t.opts.map((x,i)=>`<button class="btn" data-o="${i}" type="button">${x}</button>`).join('')}</div>`:`<div class="calc"><label>Ответ, ${t.u}<input type="text" id="ans" inputmode="decimal" autocomplete="off"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
   const fb=$('#fb',box),nx=$('#nx',box),done=ok=>{mark[k]=ok?'ok':'no';if(ok)score++;fb.innerHTML=(ok?'<span class="ok">✓ Верно.</span> ':'<span class="bad">⚠ Не совсем.</span> ')+t.ex;box.querySelectorAll('.btn[data-o],#chk').forEach(b=>b.disabled=true);nx.disabled=false;nx.focus()};
   if(t.opts)box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>done(+b.dataset.o==t.ok));
   else $('#chk',box).onclick=()=>{const v=num($('#ans',box).value);if(isNaN(v)){fb.innerHTML='<span class="bad">Введите число.</span>';return}done(Math.abs(v-t.a)<=t.tol)};
   nx.onclick=()=>{k++;rend()}};rend()}
 /* калькуляторы */
-function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Плотность, масса, объём</h3><div class="calc"><label>Найти<select id="wh"><option value="r">ρ</option><option value="m">m</option><option value="v">V</option></select></label><label>m, г<input type="number" step="any" id="cm" value="270"></label><label>V, см³<input type="number" step="any" id="cv" value="100"></label><label>ρ, г/см³<input type="number" step="any" id="cr" value="2.7"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="rm"></div>
-<h3 style="margin-top:16px">Цена деления</h3><div class="calc"><label>Меньшая отметка, мл<input type="number" step="any" id="a1" value="100"></label><label>Большая отметка, мл<input type="number" step="any" id="a2" value="150"></label><label>Делений между ними<input type="number" step="1" id="a3" value="10"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
+function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Плотность, масса, объём</h3><div class="calc"><label>Найти<select id="wh"><option value="r">ρ</option><option value="m">m</option><option value="v">V</option></select></label><label>m, г<input type="text" id="cm" value="270" inputmode="decimal"></label><label>V, см³<input type="text" id="cv" value="100" inputmode="decimal"></label><label>ρ, г/см³<input type="text" id="cr" value="2,7" inputmode="decimal"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="rm"></div>
+<h3 style="margin-top:16px">Цена деления</h3><div class="calc"><label>Меньшая отметка, мл<input type="text" id="a1" value="100" inputmode="decimal"></label><label>Большая отметка, мл<input type="text" id="a2" value="150" inputmode="decimal"></label><label>Делений между ними<input type="text" id="a3" value="10" inputmode="numeric"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
  const wh=$('#wh',w),sync=()=>[['r','cr'],['m','cm'],['v','cv']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k);wh.onchange=sync;sync();
  $('#cb',w).onclick=()=>{const m=num($('#cm',w).value),V=num($('#cv',w).value),r=num($('#cr',w).value),o=$('#rm',w),bad=x=>!(x>0);
   if(wh.value=='r'){if(bad(m)||bad(V))return o.textContent='Введите положительные m и V.';o.innerHTML=formula('ρ =',['m','V'],'=',[f(m),f(V)],`= ${f(m/V,2)} г/см³ = ${f(m/V*1000,0)} кг/м³`)}
@@ -334,7 +341,7 @@ function go(k){k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{hi
  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx0',n).onclick=()=>go(k+1);
  const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
  s.i(n);table();n.scrollIntoView({block:'nearest'});$('#nav-list .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
 let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
 </script>
 </body>
