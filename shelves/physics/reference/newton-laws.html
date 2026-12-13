@@ -1040,6 +1040,7 @@
         </div>
 
         <div class="btn-row">
+          <button type="button" class="chip-btn primary" id="s1RunBtn">Запустить</button>
           <button type="button" class="chip-btn" id="s1EqualBtn">Уравновесить силы (30 Н = 30 Н)</button>
           <button type="button" class="chip-btn" id="s1ResetBtn">Остановить и вернуть в центр</button>
         </div>
@@ -1087,6 +1088,28 @@
     };
 
     const canvas = $('#c1');
+    const runBtn = $('#s1RunBtn');
+    let running = false;
+    let lastT = 0;
+
+    function resetMotion() {
+      running = false;
+      cancelAnimationFrame(rafId);
+      state.x = 0;
+      state.v = 0;
+      runBtn.textContent = 'Запустить';
+    }
+
+    runBtn.addEventListener('click', () => {
+      running = !running;
+      runBtn.textContent = running ? 'Пауза' : 'Продолжить';
+      if (running) {
+        lastT = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(rafId);
+      }
+    });
 
     function syncControls(l, r, mu) {
       state.fLeft = l;
@@ -1107,8 +1130,7 @@
       $('#s1Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
       setSelected(btn, true);
       const p = btn.dataset.p;
-      state.x = 0;
-      state.v = 0;
+      resetMotion();
       if (p === 'tug') syncControls(20, 45, 0.12);
       else if (p === 'cart') syncControls(0, 35, 0.12);
       else if (p === 'dogs') syncControls(35, 35, 0.45);
@@ -1139,21 +1161,23 @@
       syncControls(30, 30, state.mu);
     });
 
-    $('#s1ResetBtn').addEventListener('click', () => {
-      state.x = 0;
-      state.v = 0;
-    });
+    $('#s1ResetBtn').addEventListener('click', resetMotion);
 
-    let lastT = performance.now();
     let viewW = 600, viewH = 260;
+    function redrawStopped() {
+      if (!running) tick(performance.now());
+    }
+    $('#labBox1').addEventListener('input', redrawStopped);
+    $('#labBox1').addEventListener('click', redrawStopped);
 
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      redrawStopped();
     });
 
     function tick(now) {
-      const dt = Math.min((now - lastT) / 1000, 0.05);
+      const dt = running ? Math.max(0, Math.min((now - lastT) / 1000, 0.05)) : 0;
       lastT = now;
 
       const fApplied = state.fRight - state.fLeft;
@@ -1252,10 +1276,9 @@
         drawArrow(ctx, cx, by - 66, cx + vArrow, by - 66, '#2563EB', `v = ${state.v.toFixed(1)} м/с`, { x: 0, y: -12 }, 2.5);
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (running) rafId = requestAnimationFrame(tick);
     }
 
-    rafId = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(rafId);
       cleanResize();
