@@ -105,12 +105,12 @@ details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px
 summary{cursor:pointer;font-weight:700;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
 details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
 .calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:700 var(--fs-hint) var(--mono)}
-select,input[type=number]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+select,input[type=number],input[inputmode=decimal]{font:700 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:700 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--or)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
-@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}.top{flex-wrap:wrap}.fs{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="/assets/js/metrika.js" defer></script>
@@ -172,19 +172,19 @@ let uid=0;
 const LB={l:['Длина l','м',.2,1.5,.05,2],a:['Угол α','°',5,80,1,0],m:['Масса m','г',50,500,10,0]};
 /* маятник: один или два груза, секундомер на 10 колебаний */
 function P(host,o){
- const N=o.bobs.length,B=o.bobs.map(b=>Object.assign({m:200,a:15,l:1,th:0,w:0,pw:0,n:0,t:0,done:0,T:null,tm:0},b)),s={run:0,me:0,fast:!!o.fast,hl:null,last:null},id='p'+(++uid);
+ const N=o.bobs.length,B=o.bobs.map(b=>Object.assign({m:200,a:15,l:1,th:0,w:0,pw:0,n:0,t:0,done:0,T:null,tm:0,lab:''},b)),s={run:0,me:0,fast:!!o.fast,hl:null,last:null},id='p'+(++uid);
  const pixelsPerMeter=N>1?150:195,pivotY=36,bobRadius=b=>7+b.m/40;
  const root=E('div','pw');
  root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Маятник: ${N>1?'два груза':'груз на нити'}"></canvas>
 <div class="dash"><div class="tile ts"><small>Секундомер</small><b>0,00 с</b></div><div class="tile ty"><small>Колебаний</small><b>0</b></div><div class="tile tn"><small>Период T</small><b>—</b></div></div>
 ${o.chips?'<div class="chips"></div><div class="tip"></div>':''}
-${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>1?' — '+B[i].n:''}</label><input type="range" id="${id}${i}${k}" data-i="${i}" data-k="${k}" min="${LB[k][2]}" max="${LB[k][3]}" step="${LB[k][4]}" value="${B[i][k]}"><output for="${id}${i}${k}"></output></div>`).join('')}
+${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>1?' — '+B[i].lab:''}</label><input type="range" id="${id}${i}${k}" data-i="${i}" data-k="${k}" min="${LB[k][2]}" max="${LB[k][3]}" step="${LB[k][4]}" value="${B[i][k]}"><output for="${id}${i}${k}"></output></div>`).join('')}
 <div class="btns"><button class="btn p" data-r="go" type="button">Отпустить</button><button class="btn" data-r="rs" type="button">↺ Сначала</button>${o.meas?'<button class="btn" data-r="ms" type="button">Измерить 10 колебаний</button>':''}${o.rec?'<button class="btn" data-r="rc" type="button" disabled>Записать в таблицу</button>':''}</div>
 <label class="chk"><input type="checkbox" ${s.fast?'checked':''}> ускорить показ ×5</label><div class="msg" role="status"></div><ul class="log"></ul>`;
  host.appendChild(root);
  const cv=$('canvas',root),go=$('[data-r=go]',root),rc=$('[data-r=rc]',root),msg=$('.msg',root),log=$('.log',root),tl=[...root.querySelectorAll('.tile b')];
  if(N>1)tl[2].classList.add('sm');
- const R=()=>{B.forEach(b=>{b.th=b.a*PI/180;b.w=b.pw=0;b.n=b.t=b.done=0;b.T=null});s.run=s.me=0;go.textContent='Отпустить';msg.textContent=''};
+ const R=()=>{B.forEach(b=>{b.th=b.a*PI/180;b.w=b.pw=0;b.n=b.t=b.done=0;b.T=null});s.run=s.me=0;s.last=null;if(rc)rc.disabled=true;go.textContent='Отпустить';msg.textContent=''};
  const upd=()=>{
   root.querySelectorAll('input[type=range]').forEach(i=>{const k=i.dataset.k;i.nextElementSibling.textContent=f(+i.value,LB[k][5])+(k=='a'?'°':' '+LB[k][1])});
   const height=Math.ceil(pivotY+Math.max(106,...B.map(b=>b.l*pixelsPerMeter+bobRadius(b)+8))+12);
@@ -192,12 +192,12 @@ ${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>
  };
  if(o.chips){const cw=$('.chips',root),tp=$('.tip',root);tp.textContent='Нажмите на название части, чтобы увидеть её на рисунке. Размер шарика на рисунке условный: в модели груз — точка.';
   o.chips.forEach(([k,n,t])=>{const c=E('button','chip',n);c.type='button';c.setAttribute('aria-pressed','false');c.onclick=()=>{s.hl=s.hl==k?null:k;cw.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c&&!!s.hl)));tp.textContent=s.hl?t:'Нажмите на название части, чтобы увидеть её на рисунке.'};cw.appendChild(c)})}
- function fin(){s.run=s.me=0;go.textContent='Отпустить';B.forEach((b,i)=>{b.tm=b.t+(Math.random()-.5)*.1;b.T=b.tm/10;const par=o.sl.filter(x=>x[0]==i).map(([_,k])=>LB[k][0].split(' ')[1]+' = '+f(b[k],LB[k][5])+(k=='a'?'°':' '+LB[k][1])).join(', ')||'l = '+f(b.l)+' м';log.prepend(E('li','',(N>1?b.n+': ':'')+par+' → T = '+f(b.T)+' с'))});
+ function fin(){s.run=s.me=0;go.textContent='Отпустить';B.forEach((b,i)=>{b.tm=b.t+(Math.random()-.5)*.1;b.T=b.tm/10;const par=o.sl.filter(x=>x[0]==i).map(([_,k])=>LB[k][0].split(' ')[1]+' = '+f(b[k],LB[k][5])+(k=='a'?'°':' '+LB[k][1])).join(', ')||'l = '+f(b.l)+' м';log.prepend(E('li','',(N>1?b.lab+': ':'')+par+' → T = '+f(b.T)+' с'))});
   while(log.children.length>6)log.lastChild.remove();
   msg.innerHTML=N>1?(o.cmp?o.cmp(B):''):`10 колебаний: t = ${f(B[0].tm)} с, T = t / 10 = ${f(B[0].T)} с`;s.last={l:B[0].l,T:B[0].T};if(rc)rc.disabled=false}
  root.oninput=e=>{const k=e.target.dataset.k;if(k){B[+e.target.dataset.i][k]=+e.target.value;upd();R()}};
  root.onchange=e=>{if(e.target.type=='checkbox')s.fast=e.target.checked};
- root.onclick=e=>{const r=e.target.dataset.r;if(r=='go'){s.run=!s.run;go.textContent=s.run?'Пауза':'Отпустить'}
+ root.onclick=e=>{const r=e.target.dataset.r;if(r=='go'){if(!s.run&&!s.me&&B.some(b=>b.done))B.forEach(b=>{b.n=b.t=b.done=0;b.T=null;b.tm=0});s.run=!s.run;go.textContent=s.run?'Пауза':'Отпустить'}
   if(r=='rs')R();if(r=='ms'){R();s.run=s.me=1;go.textContent='Пауза'}
   if(r=='rc'&&s.last){pts.push(s.last);s.last=null;rc.disabled=true;msg.textContent='Измерение записано в таблицу. Сделайте ещё одно с другой длиной.';table()}};
  const step=h=>B.forEach(b=>{b.pw=b.w;b.w-=G/b.l*Math.sin(b.th)*h;b.th+=b.w*h;if(s.me&&!b.done){b.t+=h;if(b.pw*b.w<0&&++b.n>=20)b.done=1}});
@@ -212,11 +212,11 @@ ${o.sl.map(([i,k])=>`<div class="row"><label for="${id}${i}${k}">${LB[k][0]}${N>
    if(hl=='pivot'){c.lineWidth=4;c.strokeStyle=OR;c.beginPath();c.arc(x0,y0,16,0,7);c.stroke()}
    if(hl=='angle'){c.lineWidth=3;c.strokeStyle=OR;const q=PI/2-b.th;c.beginPath();c.arc(x0,y0,70,Math.min(q,PI/2),Math.max(q,PI/2));c.stroke();c.fillStyle=OR;c.fillText('α = '+Math.round(Math.abs(b.th)*180/PI)+'°',x0+(b.th<0?-110:20),y0+95)}
    if(hl=='eq'||hl=='rod'||hl=='bob'||hl=='pivot'){c.fillStyle=INK;const T={eq:['положение равновесия',x0+8,y0+Lp+r+4],rod:['нить',(x0+bx)/2+10,(y0+by)/2],bob:['груз',bx+r+8,by],pivot:['точка подвеса',x0+60,y0-12]}[hl];c.fillText(T[0],T[1],T[2])}
-   if(N>1){c.fillStyle=INK;c.fillText(b.n,x0-5,y0-22)}})}
+   if(N>1){c.fillStyle=INK;c.fillText(b.lab,x0-5,y0-22)}})}
  let raf,last=performance.now();
  const tick=t=>{const dt=Math.min((t-last)/1000,.05);last=t;
   if(s.run){const sim=dt*(s.fast?5:1),n=Math.max(1,Math.ceil(sim/.002)),h=sim/n;for(let i=0;i<n&&s.run;i++){step(h);if(s.me&&B.every(b=>b.done))fin()}}
-  const b0=B[0];tl[0].textContent=f(b0.done&&b0.T!=null?b0.tm:b0.t)+' с';tl[1].textContent=b0.done?10:Math.floor(b0.n/2);tl[2].textContent=B.every(b=>b.T!=null)?(N>1?B.map(b=>b.n+' '+f(b.T)).join(' · '):f(b0.T)+' с'):'—';
+  const b0=B[0];tl[0].textContent=f(b0.done&&b0.T!=null?b0.tm:b0.t)+' с';tl[1].textContent=b0.done?10:Math.floor(b0.n/2);tl[2].textContent=B.every(b=>b.T!=null)?(N>1?B.map(b=>b.lab+' '+f(b.T)).join(' · '):f(b0.T)+' с'):'—';
   draw();raf=requestAnimationFrame(tick)};
  STOPS.push(()=>cancelAnimationFrame(raf));upd();R();raf=requestAnimationFrame(tick);return{B}}
 /* таблица измерений */
@@ -259,9 +259,8 @@ const TK=[
 function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
  const rend=()=>{killAll();if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
   const t=TK[k];
-  box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p><div id="gw"></div>${t.sim?'<div id="sw"></div><div class="btns"><button class="btn p" id="chk" type="button">Проверить длину</button></div>':`<div class="calc"><label>Ответ, ${t.u}<input type="number" step="any" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
-  let sim;if(t.graph)drawChart($('#gw',box).appendChild(E('canvas')),[.25,.5,.75,1,1.25].map(l=>({l,T:Math.sqrt(4*l)})),'T2');
-  const cn=$('#gw',box).firstChild;if(cn){cn.width=640;cn.height=420}
+  box.innerHTML=`<div class="steps" aria-label="Прогресс">${TK.map((_,i)=>`<span class="${mark[i]||(i==k?'on':'')}">${i+1}</span>`).join('')}</div><p class="lead">${k+1}. ${t.q}</p><div id="gw" class="cw"></div>${t.sim?'<div id="sw"></div><div class="btns"><button class="btn p" id="chk" type="button">Проверить длину</button></div>':`<div class="calc"><label>Ответ, ${t.u}<input type="text" id="ans" inputmode="decimal"></label><button class="btn p" id="chk" type="button">Проверить</button></div>`}<div class="msg" role="status" id="fb"></div><div class="btns"><button class="btn" id="nx" type="button" disabled>Дальше →</button></div>`;
+  let sim;if(t.graph){const cn=$('#gw',box).appendChild(E('canvas'));cn.width=640;cn.height=420;cn.setAttribute('role','img');cn.setAttribute('aria-label','График зависимости квадрата периода от длины');drawChart(cn,[.25,.5,.75,1,1.25].map(l=>({l,T:Math.sqrt(4*l)})),'T2')}
   if(t.sim)sim=P($('#sw',box),{bobs:[{l:.5,a:5}],sl:[[0,'l']],meas:1,fast:1});
   const fb=$('#fb',box),nx=$('#nx',box);
   $('#chk',box).onclick=()=>{let ok,got;if(t.sim){got=sim.B[0].l;ok=Math.abs(T0(got,5)-2)<=.04}else{got=num($('#ans',box).value);if(isNaN(got)){fb.innerHTML='<span class="bad">Введите число.</span>';return}ok=Math.abs(got-t.a)<=t.tol}
@@ -269,7 +268,7 @@ function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
   nx.onclick=()=>{k++;rend()}};
  rend()}
 /* калькулятор формулы */
-function calc(d){const w=$('#cc',d);w.innerHTML=`<div class="calc"><label>Найти<select id="wh"><option value="g">g</option><option value="T">T</option><option value="l">l</option></select></label><label>l, м<input type="number" step="any" id="cl" value="1"></label><label>T, с<input type="number" step="any" id="ct" value="2"></label><label>g, м/с²<input type="number" step="any" id="cg" value="9.81"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="cm"></div>`;
+function calc(d){const w=$('#cc',d);w.innerHTML=`<div class="calc"><label>Найти<select id="wh"><option value="g">g</option><option value="T">T</option><option value="l">l</option></select></label><label>l, м<input type="text" inputmode="decimal" id="cl" value="1"></label><label>T, с<input type="text" inputmode="decimal" id="ct" value="2"></label><label>g, м/с²<input type="text" inputmode="decimal" id="cg" value="9.81"></label><button class="btn p" id="cb" type="button">Посчитать</button></div><div class="msg" role="status" id="cm"></div>`;
  const wh=$('#wh',w),sync=()=>{[['g','cg'],['T','ct'],['l','cl']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k)};wh.onchange=sync;sync();
  $('#cb',w).onclick=()=>{const l=num($('#cl',w).value),T=num($('#ct',w).value),g=num($('#cg',w).value),m=$('#cm',w),bad=v=>!(v>0);
   if(wh.value=='g'){if(bad(l)||bad(T))return m.textContent='Введите положительные l и T.';m.innerHTML=`g = 4π²·l / T² = ${f(K)} · ${f(l)} / ${f(T*T)} = <span class="ok">${f(K*l/T/T)} м/с²</span>`}
@@ -283,10 +282,10 @@ const S=[
 <div class="tip"><b>Что делать:</b><ol><li>Нажмите «Измерить 10 колебаний» и дождитесь остановки секундомера.</li><li>Разделите время на 10 и сравните с T на экране.</li><li>Измените длину и повторите.</li></ol><span class="fm">T = t / N</span> — период равен времени N колебаний, делённому на N. «Ускорить показ» ускоряет только движение на экране: секундомер показывает обычные секунды.</div><div id="m"></div>`,i(d){P($('#m',d),{bobs:[{l:1,a:15}],sl:[[0,'l'],[0,'a']],meas:1,fast:1})}},
 {t:'Опыт 1: масса',h:`<p class="lead">Гипотеза: тяжёлый груз качается медленнее. Проверим на двух маятниках одинаковой длины и с одним углом: отличается только масса. Правило честного опыта — менять <b>одну</b> величину.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Оставьте массу А 100 г, а для Б поставьте 500 г.</li><li>Нажмите «Отпустить» и посмотрите, расходятся ли маятники.</li><li>Нажмите «Измерить 10 колебаний» и сравните периоды.</li></ol></div>
-<div id="m"></div><div class="tip key"><b>Вывод:</b> период не зависит от массы. Чем тяжелее груз, тем сильнее его притягивает Земля, но тем труднее его разогнать. Оба эффекта растут пропорционально массе и компенсируют друг друга.</div>`,i(d){P($('#m',d),{bobs:[{n:'А',l:1,a:15,m:100},{n:'Б',l:1,a:15,m:500}],sl:[[0,'m'],[1,'m']],meas:1,fast:1,cmp:B=>{const x=Math.abs(B[0].T-B[1].T);return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${x<.015?'Разница меньше погрешности секундомера: периоды совпадают.':'Разница '+f(x,3)+' с — это погрешность измерения, а не влияние массы. Повторите измерение.'}`}})}},
+<div id="m"></div><div class="tip key"><b>Вывод:</b> период не зависит от массы. Чем тяжелее груз, тем сильнее его притягивает Земля, но тем труднее его разогнать. Оба эффекта растут пропорционально массе и компенсируют друг друга.</div>`,i(d){P($('#m',d),{bobs:[{lab:'А',l:1,a:15,m:100},{lab:'Б',l:1,a:15,m:500}],sl:[[0,'m'],[1,'m']],meas:1,fast:1,cmp:B=>{const x=Math.abs(B[0].T-B[1].T);return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${x<.015?'Разница меньше погрешности секундомера: периоды совпадают.':'Разница '+f(x,3)+' с — это погрешность измерения, а не влияние массы. Повторите измерение.'}`}})}},
 {t:'Опыт 2: угол',h:`<p class="lead">Теперь меняем размах колебаний — начальный угол α. Маятник А всегда отклонён на 5°, у Б угол можно менять. Длина у обоих 1 м.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Поставьте для Б угол 70° и нажмите «Отпустить»: маятники быстро расходятся.</li><li>Измерьте периоды при 15°, 40° и 70°.</li></ol></div>
-<div id="m"></div><div class="tip key"><b>Вывод:</b> при малых углах (до 10–15°) период почти не зависит от угла: при 15° он больше всего на 0,4 %. При больших углах он растёт: при 60° — на 7 %. Поэтому в опытах берут малые углы.</div>`,i(d){P($('#m',d),{bobs:[{n:'А',l:1,a:5},{n:'Б',l:1,a:40}],sl:[[1,'a']],meas:1,fast:1,cmp:B=>{const x=(B[1].T/B[0].T-1)*100;return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${Math.abs(x)<.6?'Разница меньше погрешности секундомера.':'Маятник Б '+(x>0?'медленнее':'быстрее')+' А на '+f(Math.abs(x),1)+' %.'}`}})}},
+<div id="m"></div><div class="tip key"><b>Вывод:</b> при малых углах (до 10–15°) период почти не зависит от угла: при 15° он больше всего на 0,4 %. При больших углах он растёт: при 60° — на 7,3 %. Поэтому в опытах берут малые углы.</div>`,i(d){P($('#m',d),{bobs:[{lab:'А',l:1,a:5},{lab:'Б',l:1,a:40}],sl:[[1,'a']],meas:1,fast:1,cmp:B=>{const x=(B[1].T/B[0].T-1)*100;return `Периоды: А — ${f(B[0].T)} с, Б — ${f(B[1].T)} с. ${Math.abs(x)<.6?'Разница меньше погрешности секундомера.':'Маятник Б '+(x>0?'медленнее':'быстрее')+' А на '+f(Math.abs(x),1)+' %.'}`}})}},
 {t:'Опыт 3: длина',h:`<p class="lead">Главная зависимость. Соберите таблицу: несколько длин и период для каждой. Угол держим малым — 10°, масса 200 г.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Установите длину и нажмите «Измерить 10 колебаний».</li><li>Нажмите «Записать в таблицу».</li><li>Повторите для 5–7 длин от 0,2 до 1,5 м.</li><li>Не хотите ждать — нажмите «Заполнить автоматически».</li></ol></div>
 <div id="m"></div>${BAR}<div class="tw data"></div><div class="tip key"><b>Вывод:</b> чем длиннее нить, тем больше период. Пропорциональна ли эта зависимость, покажет график.</div>`,i(d){P($('#m',d),{bobs:[{l:1,a:10}],sl:[[0,'l']],meas:1,rec:1,fast:1})}},
@@ -295,7 +294,7 @@ const S=[
 {t:'Выпрямляем график',h:`<p class="lead">Кривую трудно обрабатывать. Возведём формулу в квадрат: <span class="fm">T² = (4π²/g)·l</span>. Это уравнение прямой, которая идёт из начала координат. Если откладывать по вертикали T², точки лягут вдоль прямой.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Посмотрите, как точки легли вдоль прямой.</li><li>Если одна точка выбивается, это погрешность измерения. Прямую проводит компьютер (метод наименьших квадратов): она проходит как можно ближе ко всем точкам.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> по наклону прямой легко найти постоянную величину. Здесь наклон равен 4π²/g.</div>`,i(d){C($('#m',d),'T2')}},
 {t:'Находим g',h:`<p class="lead">Наклон прямой <span class="fm">k = T² / l = 4π² / g</span>. Отсюда <span class="fm">g = 4π² / k</span>. Компьютер нашёл наклон по вашим точкам и сразу посчитал g.</p>
-<div class="tip"><b>Что делать:</b><ol><li>Прочитайте результат под графиком.</li><li>Сравните с табличным значением 9,81 м/с².</li><li>Добавьте измерения и посмотрите, как меняется результат.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> ускорение свободного падения измерено без специального прибора — нитью, грузом и секундомером.</div>`,i(d){C($('#m',d),'T2',1)}},
+<div class="tip"><b>Что делать:</b><ol><li>Прочитайте результат под графиком.</li><li>Сравните с табличным значением 9,81 м/с².</li><li>Добавьте измерения и посмотрите, как меняется результат.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> ускорение свободного падения измерено без специального прибора — нитью, грузом, линейкой и секундомером.</div>`,i(d){C($('#m',d),'T2',1)}},
 {t:'Ловушка большого угла',h:`<p class="lead">Формула <span class="fm">T = 2π√(l/g)</span> верна для малых углов. Проведём ту же серию из шести длин при разных α и посмотрим, что получится с g.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Проведите серию при 10°, затем при 30°, 60° и 80°.</li><li>Сравните столбцы с зелёной линией 9,81.</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> чем больше угол, тем меньше получается g. Настоящий период длиннее, чем даёт формула, и в расчёт попадает завышенное T. Берите α не больше 10–15°.</div>`,i(d){series($('#m',d))}},
 {t:'Тренировка',h:`<p class="lead">Восемь задач: считайте, подбирайте и читайте график. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
