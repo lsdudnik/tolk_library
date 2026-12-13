@@ -185,7 +185,7 @@ function Me(host){let pi=0,L,R,best,done;const root=E('div','rec');host.appendCh
    if(R>=p.t.length)return fb('Правый указатель уже в конце строки.','bad');R++;fb('Верно: окно было корректным, расширяем вправо.','ok')}
   else{if(valid())return fb('Рано сжимать: окно корректно. Расширяйте, чтобы найти окно подлиннее.','bad');L++;fb('Верно: окно нарушено, убираем левый символ.','ok')}
   if(valid()&&R-L>best)best=R-L;
-  if(R==p.t.length&&valid()){done=true;fb(`🎉 Готово! Самое длинное подходящее окно — ${best}. Правый указатель сделал ${R} шагов, левый — ${L}.`,'ok')}draw()};
+  if(R==p.t.length&&valid()){done=true;fb(`Максимальная длина подходящего окна — ${best}. Правый указатель сделал ${R} шагов, левый — ${L}.`,'ok')}draw()};
  reset()}
 
 const STEPS=[

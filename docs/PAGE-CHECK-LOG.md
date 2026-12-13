@@ -116,3 +116,16 @@
 | 2026-12-13 | `/shelves/physics/reference/newton-laws.html` | Локально | Скорректированы модели движения, трения и взаимодействия тел, масштабы сил, смена массы и пояснения. Chrome с сокращённым движением: 10 разделов на 1440/1024/768/480/390/320 px, без переполнения и ошибок консоли. Проверены снятие силы, сброс при смене массы, трение на склоне, натяжение троса и клавиатурная навигация. |
 | 2026-12-13 | `/shelves/physics/practicum/lever.html` | Локально | Проверены упоры, нулевой момент, крайние настройки динамометра, КПД и блокировка настроек при подъёме. Chrome: анимации блоков, 10 разделов с сокращённым движением на 1440/1024/768/480/390/320 px, без переполнения и ошибок консоли. Статическая проверка 62 страниц прошла. |
 | 2026-12-14 | `/shelves/physics/reference/newton-laws.html` | Локально | Сцена 1 в Chrome: ожидание запуска, настройка сил, Enter, пауза и продолжение, сброс, смена опыта и возврат в сцену. 1440/1024/768/480/390/320 px без переполнения. Статическая проверка 62 страниц прошла. |
+| 2026-12-14 | Материалы всех предметов, список ниже | Chrome 158, локально | Редактура инструкций, подсказок и обратной связи. Стартовые экраны 52 материалов на 1440/1024/768/480/390/320 px. Повторный последовательный прогон страниц с прерванной загрузкой прошёл без ошибок. 201 раздел в 18 материалах на 1440/320 px без ошибок JS. На 320 px подтверждено прежнее переполнение в «Рекурсии» (8, 9) и «Машине Тьюринга» (9, 10). Проверены 35 подсказок истории, сохранность HTML-идентификаторов и 62 страницы статической проверкой. |
+
+### Редактура от 14 декабря 2026 года
+
+Изменённые файлы относительно `shelves/`:
+
+- Биология: `biology/reference/inheritance.html`.
+- Иностранные языки: `foreign-languages/reference/{preposiciones,prepositions}.html`, `foreign-languages/trainer/zauchka/{index.html,script.js}`.
+- История: `history/trainer/zauchka/{dates.json,index.html,script.js}`.
+- Информатика: `informatics/practicum/{ip-masks,recursion,sliding-window,turing-machine}.html`, `informatics/quest/logic_digger.html`, `informatics/reference/{python-list-methods,python-set-methods,python-str-methods}.html`, `informatics/review/{logic-expressions-graphs,server-log-trainer}.html`.
+- Математика: `mathematics/practicum/{fractions,percent,proportions}.html`, `mathematics/reference/graphs_of_functions.html`, `mathematics/trainer/quadratic.html`.
+- Физика: `physics/practicum/{density,friction,ohm-law,pendulum}.html`, `physics/reference/newton-laws.html`.
+- Русский язык: `russian/reference/morphological-analysis.html`, `russian/trainer/{paronyms-trainer-ege,stress-trainer-ege}.html`.

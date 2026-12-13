@@ -808,7 +808,7 @@
             $('#sl', n).value = p; $('#pctVal', n).textContent = p + '%';
             $$('.cell100', n).forEach((c, idx) => c.classList.toggle('on', idx < p));
             $('#eq', n).innerHTML = `<span>${p}%</span><span class="op">=</span>${fr(p, 100)}<span class="op">=</span><span>${dec}</span>` + (gDiv > 1 && p > 0 && p < 100 ? `<span class="op">=</span>${fr(p / gDiv, 100 / gDiv)}` : '');
-            $('#exp', n).innerHTML = `Закрашено <b>${p}</b> из <b>100</b> равных долей целого.` + (p === 100 ? ' 🎉 Это целое (1).' : p === 0 ? ' Ничего не закрашено (0).' : '')
+            $('#exp', n).innerHTML = `Закрашено <b>${p}</b> из <b>100</b> равных долей целого.` + (p === 100 ? ' Закрашен весь квадрат.' : p === 0 ? ' Ничего не закрашено (0).' : '')
           };
           $('#sl', n).oninput = e => { p = +e.target.value; sync() };
           $('#clr', n).onclick = () => { p = 0; sync() };
@@ -888,7 +888,7 @@
 <div class="meter"><div class="meter-fill alt" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
 <div class="big" id="f"></div>
 <div class="q" id="st"></div>
-<div class="tip">💡 Проверка всегда простая: найдите выбранный процент от полученного целого — должно получиться исходное число части.</div>`,
+<div class="tip">💡 Для проверки найдите указанный процент от полученного числа. Результат должен совпасть с исходной частью.</div>`,
         i(n) {
           const presets = [
             { part: 30, p: 15, lbl: '30 — это 15%' },
@@ -921,7 +921,7 @@
 <div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
 <div class="big" id="f"></div>
 <div class="q" id="st"></div>
-<div class="tip">💡 Если часть больше целого (например, 150 из 100), ответ будет больше 100% — это нормально, величина выросла.</div>`,
+<div class="tip">💡 За 100% принимают число, с которым сравнивают. Например, 150 составляет 150% от 100.</div>`,
         i(n) {
           const presets = [
             { a: 12, b: 60, lbl: '12 из 60' },
@@ -1022,8 +1022,8 @@
             const val = Number(raw);
             if (!Number.isFinite(val)) return msg('Проверьте написание числа.', 'bad');
             tt++; const good = Math.abs(val - T.exp) < 1e-6;
-            if (good) { ok++; sr++; msg(ok >= 10 ? '🏆 Десять верных ответов! Отличная работа с процентами.' : '✅ Верно! Нажмите «Новая задача».', 'ok') }
-            else { sr = 0; msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.', 'bad') }
+            if (good) { ok++; sr++; msg(ok >= 10 ? 'Цель достигнута: 10 верных ответов.' : 'Верно. Чтобы продолжить, нажмите «Новая задача».', 'ok') }
+            else { sr = 0; msg('Ответ неверный. Откройте подсказку и попробуйте ещё раз.', 'bad') }
             updScore(); if (good) $('#nx2', n).focus()
           };
           $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { const box = $('#hb', n); box.innerHTML = box.firstChild ? '' : `<div class="q">💡 ${T.hint}</div>` };

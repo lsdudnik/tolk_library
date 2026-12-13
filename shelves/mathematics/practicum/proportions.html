@@ -879,8 +879,8 @@
             const val = Number(raw);
             if (!Number.isFinite(val)) return msg('Проверьте написание числа.', 'bad');
             tt++; const good = Math.abs(val - T.exp) < 1e-6;
-            if (good) { ok++; sr++; msg(ok >= 10 ? '🏆 Десять верных ответов! Отличная работа с пропорциями.' : '✅ Верно! Нажмите «Новая задача».', 'ok') }
-            else { sr = 0; msg('❌ Пока неверно. Нажмите «Подсказка» и попробуйте ещё раз.', 'bad') }
+            if (good) { ok++; sr++; msg(ok >= 10 ? 'Цель достигнута: 10 верных ответов.' : 'Верно. Чтобы продолжить, нажмите «Новая задача».', 'ok') }
+            else { sr = 0; msg('Ответ неверный. Откройте подсказку и попробуйте ещё раз.', 'bad') }
             updScore(); if (good) $('#nx2', n).focus()
           };
           $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { const box = $('#hb', n); box.innerHTML = box.firstChild ? '' : `<div class="q">💡 ${T.hint}</div>` };

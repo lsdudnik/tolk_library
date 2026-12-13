@@ -241,7 +241,7 @@ const ROLES = {s:'подлежащее – одна черта',p:'сказуе�
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 const btn = (text, fn, cls = 'chip') => { const b = el('button', text, cls); b.type = 'button'; b.onclick = () => fn(b); return b; };
 const stage = document.getElementById('card'), pos = document.getElementById('pos'), bar = document.getElementById('bar');
-const titles = ['Содержание', 'Как подчёркивать', ...POS.map(p => p[0]), 'Слова-ловушки', 'Своё предложение'];
+const titles = ['Содержание', 'Как подчёркивать', ...POS.map(p => p[0]), 'Сложные случаи', 'Своё предложение'];
 const sampleQuestions = ['в чём?', 'какую?', 'сколько?', 'кому?', 'что сделал?', 'какой?', 'что сделав?', 'как?', 'каково?'];
 let now = 0;
 
@@ -319,7 +319,7 @@ function part(i) {
 
 let quiz = 0, score = 0, picked = null;
 function traps() {
-  if (quiz === TRAPS.length) return [el('p', `Готово! Верных ответов: ${score} из ${TRAPS.length}.`, 'sample'), btn('Пройти ещё раз', () => { quiz = score = 0; picked = null; render(); }, 'chip main')];
+  if (quiz === TRAPS.length) return [el('p', `Верных ответов: ${score} из ${TRAPS.length}.`, 'sample'), btn('Пройти ещё раз', () => { quiz = score = 0; picked = null; render(); }, 'chip main')];
   const [before, word, after, options, right, why] = TRAPS[quiz];
   const line = el('p', before, 'sample'); line.append(el('mark', word), after);
   const status = el('p', '', 'verdict'); status.setAttribute('role', 'status');

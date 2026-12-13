@@ -982,7 +982,7 @@
           '<b>Синтаксис вызова.</b> Метод вызывается через точку от строки: <code>s.upper()</code>. В отличие от встроенных функций <code>len(s)</code> или <code>print(s)</code>, метод «привязан» к самому строковому объекту.',
           'Чтобы сохранить результат, его нужно <span class="key-acc">присвоить переменной</span> (<code>s = s.upper()</code>) или сразу передать в <code>print()</code> / условие.'
         ],
-        create: 's = "python"\ns.upper()          # результат потерян!\nres = s.upper()    # res = "PYTHON", s = "python"',
+        create: 's = "python"\ns.upper()          # результат не сохранён\nres = s.upper()    # res = "PYTHON", s = "python"',
         cls: 'brick',
         code: 's = "python"\ns.upper()\nres = s.upper()\ns = s.upper()',
         steps: [
@@ -1075,7 +1075,7 @@
           [2, '␣/0 ␣/1 a/2 ␣/3 ␣/4 b/5', 'rstrip() срезал пробелы только с правого края ("  a  b").'],
           [3, 'a/0* ␣/1 ␣/2 b/3*', 'strip() убрал пробелы с обоих краёв, а пробелы между a и b сохранил ("a  b").']
         ],
-        trap: 'Аргумент <code>strip("ab")</code> — это не подстрока <code>"ab"</code> целиком, а <span class="key-acc">множество символов</span> <code>{\'a\', \'b\'}</code>: метод срежет с краёв все <code>a</code> и <code>b</code> в любом порядке!',
+        trap: 'Аргумент <code>strip("ab")</code> — это не подстрока <code>"ab"</code> целиком, а <span class="key-acc">множество символов</span> <code>{\'a\', \'b\'}</code>: метод срежет с краёв все <code>a</code> и <code>b</code> в любом порядке.',
         widget: 'strip'
       },
       {
@@ -1096,7 +1096,7 @@
           [2, 'п* ё* с* ␣ и ␣ к о т', 'С параметром count=1 заменилось только первое вхождение слева.'],
           [3, 'к о т и к о т', 'Замена пробела на пустую строку "" склеила слова без пробелов.']
         ],
-        trap: 'В задачах ЕГЭ на преобразование цепочек символов (задание 12) обязательно указывайте третий аргумент <code>s.replace("111", "2", 1)</code>, если по условию заменяется <b>только первое</b> слева вхождение!',
+        trap: 'В задачах ЕГЭ на преобразование цепочек символов (задание 12) обязательно указывайте третий аргумент <code>s.replace("111", "2", 1)</code>, если по условию заменяется <b>только первое</b> слева вхождение.',
         widget: 'replace'
       },
       {
@@ -1208,7 +1208,7 @@
         lead: 'Если метод вернул строку, к результату можно сразу применить следующий строковый метод. Каждый вызов работает с результатом предыдущего.',
         about: [
           '<b>Типовой конвейер очистки ввода:</b> <code>s.strip().lower().replace("ё", "е")</code> — убрали пробелы по краям, привели к нижнему регистру, унифицировали букву «ё».',
-          '<b>Важно следить за типом!</b> Если в середине цепочки стоит метод, возвращающий не <code>str</code> (например, <code>split()</code> вернёт <code>list</code>, а <code>count()</code> — <code>int</code>), дальше строковые методы вызывать уже нельзя.'
+          '<b>Тип результата.</b> Если в середине цепочки стоит метод, возвращающий не <code>str</code> (например, <code>split()</code> вернёт <code>list</code>, а <code>count()</code> — <code>int</code>), дальше строковые методы вызывать уже нельзя.'
         ],
         create: 'raw = "  Ёлка, Сосна, Ёж  "\nwords = raw.strip().lower().replace("ё", "е").split(", ")',
         cls: 'shelf',
@@ -1456,7 +1456,7 @@
           let sVal = orig, retVal = orig, info = 'Исходная строка s хранит "Python".';
           if (op === 'upper') {
             retVal = orig.toUpperCase();
-            info = 's.upper() вернул "PYTHON", но сама переменная s не изменилась!';
+            info = 's.upper() вернул "PYTHON", но сама переменная s не изменилась.';
           } else if (op === 'replace') {
             retVal = orig.replace('P', 'J');
             info = 's.replace("P", "J") создал новую строку "Jython", а s осталась "Python".';
@@ -1705,7 +1705,7 @@
           { label: 'Шаг 1', code: '.strip()', type: 'str', val: 'Ёлка, Ёж', desc: 'Убрали лишние пробелы по краям.' },
           { label: 'Шаг 2', code: '.lower()', type: 'str', val: 'ёлка, ёж', desc: 'Перевели все буквы в нижний регистр.' },
           { label: 'Шаг 3', code: '.replace("ё","е")', type: 'str', val: 'елка, еж', desc: 'Заменили «ё» на «е» во всей строке.' },
-          { label: 'Шаг 4', code: '.split(", ")', type: 'list', val: ['елка', 'еж'], desc: 'Разрезали строку в список из 2 слов. Дальше вызывать строковые методы нельзя!' }
+          { label: 'Шаг 4', code: '.split(", ")', type: 'list', val: ['елка', 'еж'], desc: 'Разрезали строку в список из 2 слов. У списка нет строковых методов.' }
         ];
         let active = 0;
         const draw = () => {
@@ -1809,7 +1809,7 @@
               return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${opt}</button>`;
             }).join('')}
           </div>
-          <div id="quiz-feedback" role="status" tabindex="-1">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно!</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div id="quiz-feedback" role="status" tabindex="-1">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно.</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
           <div style="margin-top:10px">
             <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Начать проверку заново ↺' : 'Следующий вопрос →'}</button>
           </div>

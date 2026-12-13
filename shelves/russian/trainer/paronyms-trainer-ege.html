@@ -546,7 +546,7 @@
     <!-- Сцена 0: старт -->
     <section id="scene0" data-embed-workspace>
       <div class="panel">
-        <h2>Как потренируемся?</h2>
+        <h2>Выберите режим тренировки</h2>
         <div class="grp" id="modes" role="group" aria-label="Режим"></div>
         <p class="lbl">Какие слова?</p>
         <div class="grp" id="poss" role="group" aria-label="Часть речи"></div>
@@ -913,7 +913,7 @@
       r.replaceChildren();
 
       let titleText = "Правильный ответ:";
-      if (ok) titleText = "Верно!";
+      if (ok) titleText = "Верно.";
       else if (given) titleText = "Не совсем.";
 
       $("sent").replaceChildren(sentence(q, "fix", q.r));
@@ -954,7 +954,7 @@
       box.replaceChildren();
 
       if (!errors.length) {
-        const m = el("p", "small", "Ошибок нет. Отличная работа!");
+        const m = el("p", "small", "Все ответы верны.");
         m.style.textAlign = "center";
         box.appendChild(m);
       } else {

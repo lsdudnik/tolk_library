@@ -288,7 +288,7 @@ function quiz(card) {
         if (option.textContent === solution(card)) option.classList.add("correct");
         else if (option.textContent === solution(candidate)) option.classList.add("wrong");
       }
-      byId("feedback").textContent = correct ? "Верно!" : "Правильный ответ: " + solution(card);
+      byId("feedback").textContent = correct ? "Верно." : "Правильный ответ: " + solution(card);
       focusAfterChoice(nextButton(1));
     });
   }

@@ -528,7 +528,7 @@ class LogicDiggerGame {
             userAnswer = input.value.trim();
 
             if (!this.validateAnswer(userAnswer, q.type)) {
-                this.showFeedback(false, 'Введите ответ!', 'error');
+                this.showFeedback(false, 'Введите ответ.', 'error');
                 input.classList.add('input-error');
                 return;
             }
@@ -775,7 +775,7 @@ class LogicDiggerGame {
           <h2>Спуск завершён</h2>
           <p class="intro-text">За верные ответы начисляются баллы. В таблице истинности баллы начисляются за каждую верно заполненную ячейку.</p>
           <div class="result-summary"><strong>${this.state.score.toFixed(1)} / ${this.state.maxScore}</strong>баллов · награды: ${displayText}</div>
-          <p>${chestBonus ? 'Бонусный сундук открыт — отличный результат!' : 'Пройдите квест ещё раз, чтобы открыть бонусный сундук: для этого нужно набрать не менее 80% баллов.'}</p>
+          <p>${chestBonus ? 'Бонусный сундук открыт.' : 'Пройдите квест ещё раз, чтобы открыть бонусный сундук: для этого нужно набрать не менее 80% баллов.'}</p>
           <button class="btn" onclick="location.reload()">Пройти ещё раз <span aria-hidden="true">→</span></button>`;
         localStorage.removeItem('logicDiggerState');
     }

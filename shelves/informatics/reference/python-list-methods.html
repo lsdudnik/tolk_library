@@ -1022,7 +1022,7 @@
         like: 'Магнитная доска: в отличие от строки (распечатанного листа), элементы на доске можно переставлять, стирать и дописывать прямо на месте.',
         lead: 'Список в Python (<span class="key-acc">list</span>) <span class="key-acc">изменяем</span>. Большинство его методов меняют сам список и возвращают <code>None</code>, а не новый список.',
         about: [
-          '<b>Не присваивайте результат изменяющих методов!</b> Запись <code>a = a.append(5)</code> или <code>a = a.sort()</code> сотрёт ваш список и запишет в <code>a</code> значение <code>None</code>.',
+          'Методы <code>append()</code> и <code>sort()</code> изменяют список и возвращают <code>None</code>. После <code>a = a.append(5)</code> переменная <code>a</code> будет хранить <code>None</code> вместо ссылки на список.',
           '<b>Ссылки и копии.</b> Присваивание <code>b = a</code> не создаёт новый список — обе переменные смотрят на один и тот же объект в памяти. Для независимой копии используйте <code>a.copy()</code> или срез <code>a[:]</code>.'
         ],
         create: 'a = [10, 20]\na.append(30)       # верно: a = [10, 20, 30]\nb = a.copy()       # независимая копия',
@@ -1032,7 +1032,7 @@
           [0, '10/0 20/1', 'Создали список a из двух чисел.'],
           [1, '10/0 20/1 30/2*', 'a.append(30) изменил сам список a на месте (и вернул None).'],
           [2, 'a>[10,20,30];b>[10,20,30]', 'b = a скопировало только ссылку: оба имени указывают на один список.'],
-          [3, '99/0! 20/1 30/2', 'Изменение b[0] = 99 изменило и a[0], потому что список один и тот же!']
+          [3, '99/0! 20/1 30/2', 'После b[0] = 99 значение a[0] тоже равно 99: обе переменные ссылаются на один список.']
         ],
         trap: 'Самая частая ошибка: написать <code>a = a.sort()</code> или <code>a = a.append(x)</code>. Вызывайте метод отдельной строкой без присваивания: <code>a.sort()</code>.',
         widget: 'mut'
@@ -1097,7 +1097,7 @@
           [2, '4/0* 7/1 4/2* 9/3;count>2*', 'a.count(4) нашёл два элемента, равных 4 (на индексах 0 и 2).'],
           [3, '4/0 7/1 4/2* 9/3;index>2*', 'a.index(4, 1) начал поиск с индекса 1 и нашёл 4 на позиции 2.']
         ],
-        trap: 'Вызов <code>a.index(100)</code> без проверки <code>if 100 in a:</code> уронит программу с ошибкой <code>ValueError</code>. И не забывайте: у списков нет <code>.find()</code>.',
+        trap: 'Вызов <code>a.index(100)</code> без проверки <code>if 100 in a:</code> вызовет исключение <code>ValueError</code>. У списков нет метода <code>.find()</code>.',
         widget: 'search'
       },
       {
@@ -1233,7 +1233,7 @@
         lead: 'Список может содержать другие списки — так в Python хранят таблицы и матрицы: доступ идёт через два индекса <code>m[строка][столбец]</code>.',
         about: [
           '<b>Чтение элемента:</b> <code>m[0]</code> — вся первая строка целиком, а <code>m[0][2]</code> — третий элемент в первой строке.',
-          '<b>Главная ловушка:</b> запись <code>m = [[0] * 3] * 3</code> создаёт 3 ссылки на <span class="key-acc">один и тот же</span> внутренний список! Правильно создавать таблицу генератором: <code>[[0] * 3 for _ in range(3)]</code>.'
+          'Запись <code>m = [[0] * 3] * 3</code> создаёт 3 ссылки на <span class="key-acc">один и тот же</span> внутренний список. Чтобы строки были независимыми, используйте списковое включение: <code>[[0] * 3 for _ in range(3)]</code>.'
         ],
         create: 'm = [[1, 2], [3, 4]]\nm[1][0]                         # 3 (строка 1, столбец 0)\ngrid = [[0] * 3 for _ in range(3)] # 3 независимые строки',
         cls: 'shelf',
@@ -1244,12 +1244,12 @@
           [2, '3/0* 4/1;val>3*', 'm[1][0] берёт элемент с индексом 0 из строки 1 — число 3.'],
           [3, '[1,9]/стр 0* [3,4]/стр 1', 'm[0][1] = 9 изменил только ячейку в первой строке и втором столбце.']
         ],
-        trap: 'Если создать матрицу через <code>m = [[0] * 3] * 3</code>, то изменение <code>m[0][0] = 1</code> поменяет первый столбец сразу во всех трёх строках!',
+        trap: 'Если создать матрицу через <code>m = [[0] * 3] * 3</code>, то изменение <code>m[0][0] = 1</code> изменит первый элемент во всех трёх строках.',
         widget: 'nested'
       },
       {
-        t: 'Проверь себя',
-        navLabel: 'Проверь себя',
+        t: 'Самопроверка',
+        navLabel: 'Самопроверка',
         lead: 'Короткая проверка знаний по методам и функциям списков.',
         quiz: true
       },
@@ -1500,7 +1500,7 @@
       if (type === 'nested') {
         return `
           <div class="lab" id="lab-nested">
-            <div class="lab-head"><span>Ловушка матрицы: [[0]*3]*3 vs генератор</span><span class="lab-tag"></span></div>
+            <div class="lab-head"><span>Матрица: повторение строки и списковое включение</span><span class="lab-tag"></span></div>
             <div class="lab-row">
               <button type="button" class="btn sm sec on" data-op="bad">m = [[0]*3]*3; m[0][0] = 1</button>
               <button type="button" class="btn sm sec" data-op="good">m = [[0]*3 for _ in range(3)]; m[0][0] = 1</button>
@@ -1571,7 +1571,7 @@
             a = null;
             ret = 'None';
             bad = true;
-            info = 'Ловушка! a = a.append(30) перезаписал переменную a значением None.';
+            info = 'Метод append() вернул None. Теперь a содержит None вместо ссылки на список.';
           } else if (op === 'alias') {
             a = [10, 20, 30];
             b = [10, 20, 30];
@@ -1636,10 +1636,10 @@
             badge = 'сброс';
             msg = 'Вернули исходный список [10, 20, 10, 30].';
           } else if (op === 'pop') {
-            if (!arr.length) { badge = 'IndexError'; msg = 'Нельзя вызвать pop() на пустом списке!'; }
+            if (!arr.length) { badge = 'IndexError'; msg = 'Список пуст. Вызов pop() приведёт к ошибке IndexError.'; }
             else { const x = arr.pop(); badge = `вернул ${x}`; msg = `pop() удалил последний элемент (${x}).`; }
           } else if (op === 'pop0') {
-            if (!arr.length) { badge = 'IndexError'; msg = 'Нельзя вызвать pop(0) на пустом списке!'; }
+            if (!arr.length) { badge = 'IndexError'; msg = 'Список пуст. Вызов pop(0) приведёт к ошибке IndexError.'; }
             else { const x = arr.shift(); badge = `вернул ${x}`; msg = `pop(0) удалил первый элемент (${x}) и сдвинул остальные.`; }
           } else if (op === 'rem10') {
             const idx = arr.indexOf(10);
@@ -1707,7 +1707,7 @@
           let a = [...orig], ret = '—', info = 'Исходный список a.';
           if (op === 'sorted') {
             ret = `[${[...orig].sort((x, y) => x - y).join(', ')}]`;
-            info = 'sorted(a) вернул новый список, а исходный a не изменился!';
+            info = 'sorted(a) вернул новый список, а исходный список a не изменился.';
           } else if (op === 'sort') {
             a.sort((x, y) => x - y);
             ret = 'None';
@@ -1832,8 +1832,8 @@
             </div>
           `).join('');
           $('#nst-res').innerHTML = isBad
-            ? `<span class="badge or">Ошибка ссылки!</span> <span>Все 3 строки ссылаются на один список — изменился весь первый столбец.</span>`
-            : `<span class="badge ok">Правильно!</span> <span>Генератор создал 3 независимые строки: изменилась только ячейка m[0][0].</span>`;
+            ? `<span class="badge or">Общая строка</span> <span>Все 3 строки ссылаются на один список — изменился весь первый столбец.</span>`
+            : `<span class="badge ok">Независимые строки</span> <span>Изменилась только ячейка m[0][0].</span>`;
         };
         $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
         draw('bad');
@@ -1913,10 +1913,10 @@
       if (qDone) {
         const pct = Math.round((qScore / QUIZ.length) * 100);
         const verdict = qScore === QUIZ.length
-          ? 'Отличный результат! Все ответы верные.'
+          ? 'Все ответы верны.'
           : qScore >= Math.ceil(QUIZ.length * 0.7)
-            ? 'Хороший результат! Осталось подтянуть пару тонкостей.'
-            : 'Стоит ещё раз пролистать сложные темы и попробовать снова.';
+            ? 'Повторите вопросы, в которых были ошибки.'
+            : 'Вернитесь к примерам и попробуйте ответить ещё раз.';
         return `
           <div class="quiz-box">
             <div class="lab-head"><span>Результаты проверки</span><span class="lab-tag">${qScore} из ${QUIZ.length} (${pct}%)</span></div>
@@ -1950,7 +1950,7 @@
         return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${esc(opt)}</button>`;
       }).join('')}
           </div>
-          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно!</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно.</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
           <div style="margin-top:10px">
             <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Показать результаты →' : 'Следующий вопрос →'}</button>
           </div>

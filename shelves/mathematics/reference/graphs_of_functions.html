@@ -812,7 +812,7 @@
   <div class="side-box">
     <div class="formula-hd" id="fhd">y = 2x <span class="grade">5–6 кл.</span></div>
     <p class="kv">Выбранная точка: <b id="pt">(2; 4)</b></p>
-    <p class="kv" id="chk">Подставим x = 2: 2 · 2 = <b>4</b> — совпало, точка лежит на графике!</p>
+    <p class="kv" id="chk">Подставим x = 2: 2 · 2 = <b>4</b>. Значение совпало с ординатой точки, поэтому точка лежит на графике.</p>
     <div class="q" id="hint">Кликните по сетке, чтобы проверить, лежит ли точка на линии.</div>
   </div>
 </div>
@@ -833,7 +833,7 @@
             $('#fhd', n).innerHTML = `${r.lbl} <span class="grade">5–6 кл.</span>`;
             $('#pt', n).textContent = `(${sel.x}; ${sel.y})`;
             $('#chk', n).innerHTML = `По правилу при x = ${sel.x} должно быть y = <b>${fmt(expected)}</b>. У точки y = <b>${sel.y}</b>.`;
-            $('#hint', n).innerHTML = onLine ? '✅ Точка лежит на графике!' : '↔ Точка вне графика: чтобы попасть на линию, нужен y = ' + fmt(expected) + '.';
+            $('#hint', n).innerHTML = onLine ? 'Точка лежит на графике.' : '↔ Точка вне графика: чтобы попасть на линию, нужен y = ' + fmt(expected) + '.';
             plt.setRenderer(({ traceFn, drawPoint }) => {
               traceFn(r.fn, '#6F7378', false, 3);
               drawPoint(sel.x, sel.y, `(${sel.x}; ${sel.y})`, onLine ? '#1E8E5A' : '#E85416');

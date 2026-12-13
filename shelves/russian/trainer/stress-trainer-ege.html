@@ -454,7 +454,7 @@
     <!-- Сцена 0: старт -->
     <section id="scene0" data-embed-workspace>
       <div class="panel">
-        <h2>Сколько слов потренируем?</h2>
+        <h2>Сколько слов включить в тренировку?</h2>
         <div role="group" aria-label="Размер сессии" id="sizes"></div>
         <p class="small" id="avail"></p>
         <button id="start" class="prim big" type="button">Начать</button>
@@ -841,7 +841,7 @@
       if (!ok) { btn.classList.add("wrong"); errors.push({ w, pick: i }) } else score++;
       $("sc").textContent = "верно: " + score;
       const r = $("res"); r.className = "box res " + (ok ? "ok" : "bad"); r.innerHTML = "";
-      const h = document.createElement("div"); h.textContent = ok ? "Верно!" : "Не совсем. Вы выбрали «" + w.shown[i] + "».";
+      const h = document.createElement("div"); h.textContent = ok ? "Верно." : "Не совсем. Вы выбрали «" + w.shown[i] + "».";
       const f = document.createElement("div"); f.className = "form"; f.textContent = w.form;
       const e = document.createElement("div"); e.textContent = w.why;
       r.append(h, f, e); r.hidden = false;
@@ -854,7 +854,7 @@
       const box = $("errs"); box.innerHTML = "";
       if (!errors.length) {
         const m = document.createElement("p"); m.className = "small"; m.style.textAlign = "center";
-        m.textContent = "Ошибок нет. Отличная работа!"; box.appendChild(m);
+        m.textContent = "Все ответы верны."; box.appendChild(m);
       } else {
         const ul = document.createElement("ul");
         errors.forEach(({ w, pick }) => {

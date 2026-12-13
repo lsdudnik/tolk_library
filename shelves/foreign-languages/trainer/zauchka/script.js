@@ -677,7 +677,7 @@
         btn.classList.add(right ? "correct" : "wrong");
         if (right) {
           correct++;
-          $("#quiz-feedback").textContent = "Верно!";
+          $("#quiz-feedback").textContent = "Верно.";
           $("#quiz-feedback").classList.add("good");
         } else {
           errors.push(current);
@@ -745,11 +745,11 @@
       matchState.remaining.delete(pair);
       [first, btn].forEach(el => { el.classList.add("matched"); el.disabled = true; });
       correct++;
-      $("#match-feedback").textContent = "Есть пара!";
+      $("#match-feedback").textContent = "Пара найдена.";
       $("#match-feedback").className = "feedback good";
       if (!matchState.remaining.size) {
         $("#next-match-btn").hidden = false;
-        $("#match-feedback").textContent = "Все пары найдены!";
+        $("#match-feedback").textContent = "Все пары найдены.";
       }
     } else {
       matchState.mistakes.add(candidates[0]);
@@ -777,10 +777,10 @@
     $("#progress-bar").style.width = "100%";
     $("#score-label").textContent = `Верно: ${correct}`;
     $("#result-score").textContent = `${correct} из ${queue.length}`;
-    $("#result-title").textContent = errors.length ? "Есть что повторить" : "Отличная работа!";
+    $("#result-title").textContent = errors.length ? "Есть что повторить" : "Без ошибок";
     $("#result-copy").textContent = errors.length
-      ? `В список ошибок попало ${errors.length} ${countLabel(errors.length).replace(/^\d+\s/, "")}. Повторите их ещё раз — и закрепим результат.`
-      : "Все элементы пройдены без ошибок. Можно возвращаться к списку или пройти его ещё раз.";
+      ? `В список ошибок попало ${errors.length} ${countLabel(errors.length).replace(/^\d+\s/, "")}. Можно повторить только эти карточки.`
+      : "Можно вернуться к списку или пройти тренировку ещё раз.";
     $("#repeat-errors-btn").hidden = !errors.length;
   }
 
