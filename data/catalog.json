@@ -235,7 +235,7 @@
       "id": "logic-expressions-graphs",
       "title": "Логические выражения. Графики",
       "coverNote": "ЕГЭ · 15",
-      "description": "Задание 15 ЕГЭ. Найдите наименьшее A по графику и с помощью неравенств. Сверьте ответ с расчётом на Python.",
+      "description": "Задание 15 ЕГЭ, которое не решается кодом. Два способа решения: по графику и с помощью неравенств. В конце — проверка ответа на Python.",
       "subjectId": "informatics",
       "sectionId": "informatics",
       "formatId": "review",
