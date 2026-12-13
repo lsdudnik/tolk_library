@@ -129,3 +129,9 @@
 - Математика: `mathematics/practicum/{fractions,percent,proportions}.html`, `mathematics/reference/graphs_of_functions.html`, `mathematics/trainer/quadratic.html`.
 - Физика: `physics/practicum/{density,friction,ohm-law,pendulum}.html`, `physics/reference/newton-laws.html`.
 - Русский язык: `russian/reference/morphological-analysis.html`, `russian/trainer/{paronyms-trainer-ege,stress-trainer-ege}.html`.
+
+### Описания книг от 14 декабря 2026 года
+
+`data/catalog.json` и 36 страниц из поля `url` (все материалы, кроме шкал ЕГЭ): обновлены описания в каталоге и метаданных. Проверено, что из данных каталога изменились только 36 описаний. Правила дополнены в `AGENTS.md` и `docs/MATERIAL-RULES.md`.
+
+Chrome 158, локально: на главной и полках физики и информатики проверены тексты и адреса всех 36 книг при ширине 1440/1024/768/480/390/320 px. Ошибок консоли и горизонтального переполнения нет. На 1440 и 390 px проверены наведение, открытие, Enter, Escape, возврат фокуса и Tab с сокращённым движением. Статическая проверка 62 HTML-страниц прошла.
