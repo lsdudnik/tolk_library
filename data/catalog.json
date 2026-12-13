@@ -391,7 +391,7 @@
     {
       "id": "python-types",
       "title": "Типы данных в Python",
-      "description": "Выберите тип данных и пройдите пример кода по шагам.",
+      "description": "Какие типы данных есть в Python и чем они отличаются? На примерах показано, когда использовать числа, строки, списки, словари и другие типы данных.",
       "subjectId": "informatics",
       "sectionId": "informatics",
       "formatId": "reference",
