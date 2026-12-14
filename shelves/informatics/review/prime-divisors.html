@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="description" content="Задача ЕГЭ про сумму простых делителей: пять решений по шагам, с анимацией и самопроверкой.">
+<meta name="theme-color" content="#D8D6C9">
+<title>Простые делители: пять способов — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/review/prime-divisors.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Простые делители: пять способов — Толковая методичка">
+  <meta property="og:description" content="Задача ЕГЭ про сумму простых делителей: пять решений по шагам, с анимацией и самопроверкой.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/review/prime-divisors.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/prime-divisors.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Простые делители: пять способов — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Простые делители: пять способов — Толковая методичка">
+  <meta name="twitter:description" content="Задача ЕГЭ про сумму простых делителей: пять решений по шагам, с анимацией и самопроверкой.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/prime-divisors.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
+.scene-bar{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 16px 1px}
+.scene-frame{position:relative}
+.scene-frame:has(.fs:not([hidden])){margin-right:clamp(0px,calc(734px - 50vw),22px)}
+.fs{position:absolute;top:0;left:calc(100% + 12px);width:34px;height:34px;min-height:0;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:700 18px/1 var(--mono)}
+@media(max-width:760px){.scene-frame:has(.fs:not([hidden])){margin-right:clamp(0px,calc(354px - 50vw),38px)}}
+.fs:hover{border-color:var(--ink);color:var(--ink)}
+.scene-nav{flex:1;max-width:490px;min-width:0;text-align:center}
+.scene-nav small,.scroll-tip,.copy-status{font-size:var(--fs-hint);color:var(--mut)}
+.scroll-tip{margin:0 0 6px}
+.copy-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy-tools .nav{font-size:var(--fs-hint);padding:8px 12px}
+#site-page-content:fullscreen{background:var(--bg);overflow:auto}
+.dots{display:flex;gap:3px;flex-wrap:nowrap;justify-content:center;width:100%;max-width:490px}
+.dots button{position:relative;flex:1 1 0;min-width:0;max-width:26px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
+.dots button::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:var(--line)}
+.dots button.d::before{background:var(--ink)}.dots button.c::before{background:var(--host)}
+.dots button:hover::before{background:var(--soft)}
+.dots button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:4px}
+main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:visible;align-items:start;min-width:0}
+main>div{min-width:0}
+.left h1{font:500 clamp(26px,3vw,42px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;overflow-wrap:break-word}
+.left .n{font:700 13px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.left p{color:var(--mut);margin:0 0 10px;max-width:40ch;font-size:17px}
+.left .lb{font:700 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--oi);margin:0 0 6px}
+.left hr{border:0;border-top:3px solid var(--ink);margin:18px 0 14px;max-width:40ch}
+.left ol{margin:0;padding-left:22px;max-width:40ch;color:var(--ink);font-size:16px}.left li{margin:0 0 6px}
+.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
+.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);margin-right:auto}
+button{font:inherit;cursor:pointer}
+.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-weight:600}
+.nav.go{border-color:var(--host);color:var(--oi)}
+.nav:hover{border-color:var(--host);color:var(--oi)}
+.nav:disabled{border-color:var(--soft);color:var(--soft);cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.mono,code{font-family:var(--mono)}
+.big{font:700 clamp(18px,2.6vw,26px)/1.4 var(--mono);margin-bottom:10px}
+.pa{background:var(--hostl);padding:0 6px;border-radius:4px}.pb{background:var(--bg);padding:0 6px;border-radius:4px}
+.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:var(--fs-body)}
+.stx{margin:14px 0 4px;font-weight:600}
+.fb{margin-top:10px;font-size:var(--fs-hint)}
+.fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
+.fb.good{background:var(--bg);border-color:var(--ink)}.fb.badm{background:var(--hostl);border-color:var(--host)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.opts button{max-width:100%;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:14px/1.4 var(--mono)}
+.opts button:hover{border-color:var(--ink)}
+.opts button.ok{background:var(--ink);color:var(--card)}.opts button.bad{background:var(--host);color:var(--card);border-color:var(--host)}
+.ask{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ask input,.inp{font:16px var(--mono);padding:9px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 140px;width:100%;max-width:200px}
+.ask button{padding:9px 18px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
+.q{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}.q>b{display:block}
+.row{display:flex;gap:10px;align-items:center;margin:6px 0;font-family:var(--mono);flex-wrap:wrap}
+.row label{display:flex;gap:6px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--host)}
+table.t{border-collapse:collapse;font:14px var(--mono);width:100%}
+table.t td,table.t th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.t th{color:var(--mut);font-family:var(--body)}
+.conclusion h2{font-size:var(--fs-body)}
+@media(min-width:761px){.conclusion .two{grid-template-columns:2fr 3fr}}
+.conclusion pre{width:fit-content;max-width:100%;padding:8px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
+.two h3{margin:0 0 6px;font:700 var(--fs-hint) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
+.two ol{margin:0;padding-left:20px}.two li{margin:0 0 8px}
+.cheat.two{margin:0;gap:14px}
+.cheat>div{min-width:0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+.cheat h3{margin-bottom:12px}
+.cheat dl,.cheat ul{margin:0}
+.cheat ul{padding-left:20px}
+.cheat dd{color:var(--mut);font-size:var(--fs-hint)}
+.cheat li:last-child,.cheat dd:last-child{margin-bottom:0}
+.cheat .example{margin-top:14px;padding:10px 12px;background:var(--card);border-left:4px solid var(--acc2)}
+.cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:14px var(--mono);margin:3px}
+.cl.in{background:var(--ink);color:var(--card)}.cl.pt{border-color:var(--host);box-shadow:0 0 0 3px var(--hostl)}
+pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
+svg{display:block;width:100%;max-width:420px;height:auto}
+svg text{font:10px var(--mono);fill:var(--ink)}
+@media(max-width:760px){main{grid-template-columns:1fr;width:min(600px,calc(100% - 32px))}.two{grid-template-columns:1fr}.trainer-footer{width:min(600px,calc(100% - 32px))}}
+@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;text-align:center}.trainer-footer .nav{flex:1 1 0;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font:500 clamp(20px,2.4vw,var(--fs-title))/1.2 var(--heading);margin:0 0 12px}h3{font:700 var(--fs-body)/1.4 var(--body)}
+.vis section{margin-bottom:22px}dd{margin:0 0 8px}
+.lines{margin:0;display:grid;gap:0}
+.code-note summary{display:flex;align-items:center;gap:.5em;cursor:pointer;list-style:none;font:700 var(--fs-body)/1.4 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.code-note summary::-webkit-details-marker{display:none}
+.code-note summary::after{content:"+"}
+.code-note[open] summary::after{content:"−"}
+.code-note[open] summary{margin-bottom:10px}
+.lines>div{padding:10px 12px;border-left:4px solid var(--acc2);background:var(--bg);border-radius:0 6px 6px 0}
+.lines dt{margin:0 0 4px}
+.lines dt code{font:700 var(--fs-code)/1.4 var(--mono);background:transparent;padding:0}
+.lines dd{margin:0;color:var(--mut);font-size:var(--fs-hint);line-height:1.55}
+.walk{margin:10px 0 18px;display:grid;gap:14px}
+.method-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.method-cards>div{overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.method-cards b,.method-cards small{display:block}
+@media(max-width:600px){.method-cards{grid-template-columns:1fr}}
+@media(min-width:901px){
+ .wrong-example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ .wrong-example pre,.wrong-example p{margin-top:0}
+}
+.steps{border:2px solid var(--ink);border-radius:6px;padding:14px 16px;background:var(--bg);box-shadow:4px 4px 0 var(--line)}
+.steps h3{margin:0 0 6px}
+.steps .lead{margin:0 0 10px;color:var(--mut);font-size:var(--fs-hint)}
+.step-meta{margin:0 0 8px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--oi)}
+.step{min-height:104px}
+.step[hidden]{display:none}
+.step .lines>div{border-left-color:var(--host);background:var(--card)}
+.step .lines dt code{font-size:13px}
+.step-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.step-nav .nav{min-height:44px;padding:8px 14px;font-size:14px}
+.step-nav .step-next:disabled{display:none}
+pre.pin{max-height:58vh;font-size:13px}/* custom: код полных решений компактнее, чтобы строки помещались */
+@media(max-width:760px){pre.pin{max-height:42vh}}
+.dict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+@media(max-width:900px){.dict{grid-template-columns:1fr}}
+.dict>details{align-self:start;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.dict summary{font:700 var(--fs-body)/1.4 var(--mono);padding:12px 14px;cursor:pointer}
+.dict details>div{padding:0 14px 12px;font-size:var(--fs-hint);color:var(--mut)}
+pre{background:var(--ink);color:var(--card);padding:12px 0;border-radius:6px;overflow:auto;font:var(--fs-code)/1.5 var(--mono);margin:10px 0}
+pre span{display:block;padding:0 14px;min-height:1.5em}pre .on{background:var(--acc2);color:var(--ink)}
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.c{min-width:40px;padding:4px 8px;text-align:center;border:2px solid var(--soft);border-radius:6px;font:var(--fs-code) var(--mono);transition:transform .25s,background .25s}
+.c.now{background:var(--acc2);transform:scale(1.12)}.c.yes{background:var(--ink);color:var(--card)}.c.no{text-decoration:line-through;border-style:dashed}
+.say{min-height:5em}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Простые делители: пять способов",
+  "description": "Задача ЕГЭ про сумму простых делителей: пять решений по шагам, с анимацией и самопроверкой.",
+  "url": "https://tolk.ldudnik.ru/shelves/informatics/review/prime-divisors.html",
+  "inLanguage": "ru",
+  "learningResourceType": "Разбор",
+  "keywords": "егэ, задание 25, простые делители, сумма простых делителей, python",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tolk.ldudnik.ru/#website",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://tolk.ldudnik.ru/#organization",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  }
+}
+</script>
+</head>
+<body>
+<noscript>
+<section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
+<p><strong>Простые делители: пять способов</strong> — пять решений задачи про простые делители: по шагам, с анимацией и самопроверкой.</p>
+<p><a href="/shelves/informatics/">Все материалы по информатике</a> · <a href="/">На главную</a></p>
+</section>
+</noscript>
+<h1 class="visually-hidden">Простые делители: пять способов</h1>
+<div class="scene-bar" data-embed-workspace><div class="scene-nav"><div class="dots" id="dots" role="group" aria-label="Переход по сценам" aria-describedby="scene-help"></div><small id="scene-help">Нажмите на полоску, чтобы перейти к сцене</small></div></div>
+<main><div class="left" id="left"></div><div class="scene-frame"><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button><div class="vis" id="vis"></div></div></main>
+<footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script>
+const $=s=>document.querySelector(s);
+const COMMON=`def is_prime(x):              # простое ли число x
+    if x < 2:
+        return False
+    for d in range(2, int(x**0.5) + 1):
+        if x % d == 0:        # нашёлся делитель
+            return False
+    return True
+
+START = 11_780_293_334`;
+const LOOP=`
+n, k = START + 1, 0           # n: число, k: сколько нашли
+while k < 5:
+    m = M(n)
+    if m > 85000 and str(m).count('67') == 1 and is_prime(m):
+        print(n, m)
+        k += 1
+    n += 1`;
+const isP=x=>{if(x<2)return 0;for(let d=2;d*d<=x;d++)if(x%d==0)return 0;return 1};
+const fac=n=>{const r=[];for(let d=2;n>1;)n%d?d++:(r.push(d),n/=d);return r};
+const res=(p,n)=>p.length&&p[0]!=n?`M = ${p[0]} + ${p.at(-1)} = ${p[0]+p.at(-1)}`:'Число простое, других простых делителей нет: M = 0';
+const range=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>a+i);
+// кадр: пояснение, строка кода, ряды ячеек [подпись, [[значение, класс]]]
+const F=(s,L,...rows)=>({s,L,rows});
+const show=(a,cls='yes')=>a.map(v=>[v,cls]);
+function pairs(n){const out=[],got=[],ds=range(2,Math.floor(Math.sqrt(n))),mark={};
+ const limit=ds.at(-1);
+ out.push(F(`Начнём с 2. Где остановиться? ${limit} × ${limit} ≤ ${n}, а ${limit+1} × ${limit+1} > ${n}. Значит, в каждой паре хотя бы одно число не больше ${limit}.`,'for d in range',['На какие числа попробуем разделить '+n,ds.map(d=>[d,''])]));
+ for(const d of ds){const ok=n%d==0;mark[d]=ok?'yes':'no';let s=`${n} : ${d} = ${Math.floor(n/d)} с остатком ${n%d}. Значит, ${d} не делитель. Вычёркиваем его.`;
+  if(ok){const pr=[...new Set([d,n/d])];s=`${n} : ${d} = ${n/d} без остатка. Пара: ${d} × ${n/d}. `+pr.map(x=>`${x} — ${isP(x)?got.includes(x)?'простое, уже в списке':'простое, записываем':'составное, пропускаем'}`).join('; ')+'.';pr.filter(isP).forEach(x=>got.includes(x)||got.push(x))}
+  out.push(F(s,ok?'primes.append':'if n % d == 0',[`Проверили деление на ${d}`,ds.map(x=>[x,mark[x]||''])],['Какие простые делители уже нашли',show([...got])]))}
+ got.sort((a,b)=>a-b);out.push(F((got.length===1?'Простой делитель один. Складываем его с самим собой: ':got.length?'Складываем самый маленький и самый большой простые делители: ':'')+res(got,n),'return min',['Все найденные простые делители',show(got)]));return out}
+function divide(n,skip){const out=[],got=[];let x=n,d=2;
+ const add=(s,L)=>out.push(F(s,L,['Что осталось (x)',[[x,'now']]],['Делитель d',[[d,'']]],['Простые множители',show([...got])]));
+ add(`Начинаем: x = ${n}, первый делитель d = 2.`,'primes, x, d');
+ while(d*d<=x){
+  while(x%d===0){const before=x;got.push(d);x/=d;add(`${before} : ${d} = ${x}. Записываем множитель ${d}. Проверяем, делится ли ${x} на ${d} ещё раз.`,'x //= d')}
+  const prev=d++;add(`${x} не делится на ${prev} без остатка. Увеличиваем d до ${d}. Теперь проверим, нужно ли продолжать поиск.`,'d += 1')
+ }
+ if(x>1){got.push(x);add(`${d} × ${d} > ${x}. Все меньшие множители уже проверены. Осталось простое число ${x}, записываем его.`,'primes.append(x)')}
+ add(res(got,n),'return primes');return out}
+function even(n){if(n%2)return[F(`${n} нечётное. ${isP(n)?'Оно простое, M = 0.':`Его наименьший и наибольший простые делители нечётные, их сумма ${fac(n)[0]+fac(n).at(-1)} чётна и простой быть не может.`} Такое число пропускаем.`,'n += 2',['Число',[[n,'no']]])];
+ const out=[F(`${n} чётное, значит, самый маленький простой делитель уже известен: это 2.`,'m = 2 +',['Число',[[n,'now']]],['Минимум',show([2])])];
+ let x=n/2,d=2;const add=(s,L)=>out.push(F(s,L,['Что осталось после деления (x)',[[x,'now']]],['На что пробуем делить (d)',[[d,'']]]));add(`Осталось найти самый большой. Берём x = ${n} // 2 = ${x}.`,'m = 2 +');
+ while(d*d<=x){if(x%d==0){const before=x;x/=d;add(`${before} : ${d} = ${x}. Убрали множитель ${d}. Продолжаем искать самый большой простой делитель числа ${x}.`,'x //= d')}else{d++;add(`${x} не делится на ${d-1} без остатка. Переходим к ${d}.`,'d += 1')}}
+ add(`Остался самый большой простой делитель: ${x}. M = 2 + ${x} = ${x+2}.`,'return x');return out}
+function rec(n){const out=[],stack=[];
+ const add=(s,L,got=[])=>out.push(F(s,L,['Вызовы функции по порядку',stack.map((v,i)=>[v,i==stack.length-1?'now':''])],['Возвращённый список',show(got)]));
+ (function f(x,d){stack.push(`factors(${x}, ${d})`);add(`Вызвали функцию для x = ${x}, начинаем с d = ${d}.`,'def factors');
+  while(d*d<=x){if(x%d==0){add(`${x} делится на ${d}. Запоминаем ${d} и вызываем ту же функцию для ${x/d}. Этот вызов ждёт ответа.`,'return [d]');const g=[d,...f(x/d,d)];stack.pop();add(`Получили [${g.slice(1).join(", ")}]. Добавляем ${d} в начало списка.`,'return [d]',g);return g}d++}
+  add(`У ${x} нет делителей до корня: оно простое. Возвращаем [${x}].`,'return [x]',[x]);return[x]})(n,2);
+ stack.length=0;add(res(fac(n),n),'return p[0]',fac(n));return out}
+function sieve(n){const out=[],L=Math.max(12,Math.floor(Math.sqrt(n))+1),all=range(2,L),off=new Set(),pr=[];
+ for(const i of all){if(off.has(i))continue;pr.push(i);if(i*i>L)continue;for(let j=i*i;j<=L;j+=i)off.add(j);
+  out.push(F(`${i} не вычеркнуто, значит, простое. Вычёркиваем кратные ${i}, начиная с ${i*i}.`,'sieve[j] = False',['Решето',all.map(v=>[v,v==i?'now':off.has(v)?'no':''])]))}
+ const rest=all.filter(v=>!off.has(v));out.push(F('Всё невычеркнутое и есть простые числа. Список готов, строим его только один раз.','primes.append(i)',['Простые',show(rest)]));
+ let x=n;const got=[];for(const p of rest){if(p*p>x)break;if(x%p!==0){out.push(F(`${x} не делится на ${p} без остатка. Переходим к следующему простому числу.`,'while x % p',['Что осталось',[[x,'now']]],['Простые множители',show([...got])]));continue}
+  while(x%p===0){const before=x;got.push(p);x/=p;out.push(F(`${before} : ${p} = ${x}. Записываем множитель ${p}.`,'found.append(p)',['Что осталось',[[x,'now']]],['Простые множители',show([...got])]))}}
+ if(x>1)got.push(x);out.push(F((x>1?`Остаток ${x} тоже простой. `:'')+res(got,n),'return found[0]',['Найдено',show(got)]));return out}
+const M=[
+['Способ 1. Пары делителей',84,pairs,`<p><b>Делитель</b> числа n — это то, на что n делится без остатка. <b>Простое</b> число делится только на 1 и на себя.</p><p>Если d делит n, то n // d тоже делит n. Поэтому перебираем d до корня из n, а из каждой пары берём только простые числа.</p>`,`def M(n):
+    primes = []
+    for d in range(2, int(n**0.5) + 1):
+        if n % d == 0:        # остаток 0: делится
+            for x in (d, n // d):
+                if is_prime(x):
+                    primes.append(x)
+    return min(primes) + max(primes) if primes else 0`,'Легко понять: повторяет условие почти дословно.','Самый медленный: цикл всегда идёт до корня.','30–60 с'],
+['Способ 2. Разложение',84,divide,`<p>Разбираем число на простые «кирпичики»: 84 = 2 · 2 · 3 · 7. Делим на d, пока делится, потом берём следующее d.</p><p>Составное d, например 4, уже не подойдёт: все двойки мы убрали раньше.</p>`,`def M(n):
+    primes, x, d = [], n, 2
+    while d * d <= x:
+        while x % d == 0:     # делим, пока делится
+            primes.append(d)
+            x //= d
+        d += 1
+    if x > 1:                 # остаток тоже простой
+        primes.append(x)
+    if primes == [n]:         # n простое
+        return 0
+    return primes[0] + primes[-1]`,'Основной приём для задач на делители.','Легко забыть остаток x и случай простого n.','6–12 с'],
+['Способ 3. Только чётные',84,even,`<p>Сначала думаем. У нечётного составного числа наименьший и наибольший простые делители нечётные, а нечётное + нечётное = чётное. Простым такое M не будет. У простого n M = 0.</p><p>Например, у 49: 7 + 7 = 14, а 14 не простое. Поэтому остаются чётные n: минимум равен 2, ищем только максимум.</p>`,`def max_prime(x):
+    d = 2
+    while d * d <= x:
+        if x % d == 0:
+            x //= d
+        else:
+            d += 1
+    return x
+
+n, k = START + 2, 0           # START чётный
+while k < 5:
+    m = 2 + max_prime(n // 2)
+    if m > 85000 and str(m).count('67') == 1 and is_prime(m):
+        print(n, m)
+        k += 1
+    n += 2                    # только чётные`,'Быстро и коротко.','Годится только для этого условия.','2–5 с'],
+['Способ 4. Рекурсия',84,rec,`<p><b>Рекурсия</b>: функция вызывает саму себя для числа поменьше. Нашли делитель d, и осталось разложить n // d. Это та же задача.</p><p>Вызовы складываются в стопку, а потом отвечают в обратном порядке.</p>`,`def factors(x, d=2):
+    while d * d <= x:
+        if x % d == 0:
+            return [d] + factors(x // d, d)
+        d += 1
+    return [x]                # остаток простой
+
+def M(n):
+    p = factors(n)
+    return p[0] + p[-1] if len(p) > 1 else 0`,'Короткая функция, список сразу по возрастанию.','Не вызывайте factors(x, d) вместо factors(x // d, d): на составном числе рекурсия не закончится и даст RecursionError.','6–12 с'],
+['Способ 5. Решето',143,sieve,`<p><b>Решето Эратосфена</b> отсеивает составные числа: берём 2 и вычёркиваем кратные, потом 3, потом 5. Что осталось, то простое.</p><p>Дальше делим n только на простые. В программе граница 110 000: это больше корня из 12 миллиардов.</p>`,`LIMIT = 110_000
+sieve = [True] * LIMIT
+primes = []
+for i in range(2, LIMIT):
+    if sieve[i]:
+        primes.append(i)
+        for j in range(i * i, LIMIT, i):
+            sieve[j] = False  # вычеркнули
+
+def M(n):
+    found, x = [], n
+    for p in primes:
+        if p * p > x:
+            break
+        while x % p == 0:
+            found.append(p)
+            x //= p
+    if x > 1:
+        found.append(x)
+    return found[0] + found[-1] if len(found) > 1 else 0`,'Самый быстрый.','Кода больше. При маленьком LIMIT ответы будут неверными без сообщения об ошибке.','0,7–1,5 с']];
+const code=(c,marks={},cls='',on=null)=>`<pre${cls?` class="${cls}"`:''} tabindex="0" aria-label="Код на Python">${c.split('\n').map((l,i)=>`<span${marks[i]!==undefined?` data-key="${marks[i]}"`:''}${marks[i]===on?' class="on"':''}>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('')}</pre>`;
+const COM=`<section><p>Эти части одинаковы во всех пяти способах. Ниже они разобраны по строкам. В сценах способов эти же строки входят в полное решение, поэтому программу можно скопировать и запустить сразу.</p>${code(COMMON)}<details class="code-note"><summary>Что здесь происходит</summary><dl class="lines"><div><dt><code>is_prime(x)</code></dt><dd>Проверяет, простое ли число. Перебирает делители от 2 до корня из x. Нашёлся делитель — число составное, ответ <code>False</code>. Числа меньше 2 простыми не считаются.</dd></div><div><dt><code>START</code></dt><dd>Число из условия. Знаки <code>_</code> только разделяют разряды и на значение не влияют.</dd></div></dl></details><h3>Общий цикл</h3><p>Перебор чисел тоже одинаковый. В способах 1, 2 и 4 общий цикл не меняется: там достаточно написать функцию, которая считает M. В способе 3 цикл свой, в способе 5 перед <code>M(n)</code> строится решето.</p>${code(LOOP)}<details class="code-note"><summary>Что здесь происходит</summary><dl class="lines"><div><dt><code>n, k = START + 1, 0</code></dt><dd><code>n</code> — очередное число, начинаем со следующего после START. <code>k</code> — сколько подходящих чисел уже нашли.</dd></div><div><dt><code>while k &lt; 5</code></dt><dd>Повторяем, пока не наберём пять чисел.</dd></div><div><dt><code>m = M(n)</code></dt><dd>Считаем M для очередного числа. В способах 1, 2 и 4 эта строка и цикл не меняются: меняется только код, который считает M. В способе 5 перед ней строится решето.</dd></div><div><dt><code>if m &gt; 85000 and str(m).count('67') == 1 and is_prime(m):</code></dt><dd>Три проверки из условия. <code>and</code> идёт слева направо: сначала сравнение с 85 000, потом подсчёт «67», последней — проверка на простоту. Если хотя бы одна проверка ложна, число пропускается.</dd></div><div><dt><code>print(n, m)</code> и <code>k += 1</code></dt><dd>Нашли подходящее число: печатаем пару и увеличиваем счётчик.</dd></div><div><dt><code>n += 1</code></dt><dd>Переходим к следующему числу.</dd></div></dl></details><p>В способе 3 цикл свой: там перебираются только чётные числа.</p></section>`;
+const END=()=>`<section class="conclusion"><h2>Ответ</h2><pre>11780293482 106783
+11780294278 167779
+11780295270 392676511
+11780295282 5499673
+11780296130 2967331</pre><h2>Скорость</h2>
+<div class="two">
+ <div><b>Время поиска пяти ответов</b><ul>${M.map(m=>`<li>${m[0]}: ${m[7]}</li>`).join('')}</ul></div>
+ <div><b>Минимальные требования к станции КЕГЭ</b><ul><li>Процессор: от 4 ядер, от 1,1 ГГц (в отдельных требованиях — от 2 ГГц).</li><li>Оперативная память: от 4 ГБ.</li><li>Свободное место: от 100 ГБ в начале экзаменационного периода и не менее 20% объёма диска во время экзаменов.</li><li>Windows 8.1 или Windows 10 (сборка 1607 и выше), x86 или x64.</li></ul></div>
+</div>
+<p>Время указано приблизительно. В основе оценки параметры устройства с минимальными характеристиками. Точное время зависит от процессора и версии Python.</p></section>`;
+const W={
+d:['Делитель','число, на которое делят без остатка: 3 — делитель 12.'],
+p:['Простое число','больше 1 и делится только на 1 и на себя: 2, 3, 5, 7.'],
+c:['Составное число','есть и другие делители: 12 = 2 · 6.'],
+m:['Множитель','число, которое умножают: в 12 = 2 · 2 · 3 три множителя.'],
+o:['Остаток, %','то, что осталось после деления с остатком: 14 % 4 = 2. Остаток 0 означает «делится».'],
+i:['Деление нацело, //','частное без дробной части: 14 // 4 = 3.'],
+r:['Корень из n, n**0.5','число, которое при умножении на себя даёт n: корень из 81 равен 9.'],
+f:['Функция','часть программы с именем (def). Получает значение и возвращает ответ (return).'],
+l:['Цикл','повторение действий: for перебирает значения по очереди, while работает, пока условие верно.'],
+s:['Список','несколько значений по порядку: [2, 3, 7]. append добавляет в конец, p[0] — первый элемент, p[-1] — последний.'],
+q:['Рекурсия','функция вызывает саму себя. Незаконченные вызовы ждут в стопке.'],
+e:['RecursionError','ошибка Python: слишком много вызовов ждут друг друга.'],
+h:['Решето','список отметок «простое или нет», из которого вычёркивают кратные.'],
+k:['Кратное','число, которое делится на данное: 6, 9 и 12 кратны 3.'],
+a:['Алгоритм','точный порядок шагов для решения задачи.'],
+y:['MemoryError','ошибка Python: программе не хватило памяти.']};
+const wrongExample=(t,c,why)=>`<section><h3>${t}</h3><div class="wrong-example">${code(c)}<div>${why}</div></div></section>`;
+const bad=wrongExample;
+const BAD=()=>`<p>Так задачу пытаются решить чаще всего. Одни программы выдают неверный ответ, другие считают верно, но результата не дождаться.</p>`+
+wrongExample('1. Любые делители вместо простых',`for d in range(2, int(n**0.5) + 1):
+    if n % d == 0:
+        divs += [d, n // d]
+M = min(divs) + max(divs)`,`<p><b>Почему неверно:</b> нужны простые делители. Для 84 получится 2 + 42 = 44, а правильный ответ 2 + 7 = 9. Первым «ответом» программа напечатает пару 11 780 293 338 и 5 890 146 671.</p>`)+
+wrongExample('2. Простые только до корня',`for d in range(2, int(n**0.5) + 1):
+    if n % d == 0 and is_prime(d):
+        primes.append(d)`,`<p><b>Почему неверно:</b> самый большой простой делитель бывает больше корня. У числа 22 = 2 · 11 делитель 11 потеряется. Первая строка ответа совпадёт, а часть следующих чисел пропустится, например 11 780 294 278.</p>`)+
+wrongExample('3. Проверить «67» через in',`if '67' in str(M):`,`<p><b>Почему неверно:</b> пройдёт и число, где «67» встречается дважды, например 6767. Нужно str(M).count('67') == 1.</p>`)+
+`<h2>Верные, но очень долгие</h2>`+
+bad('4. Перебрать все делители до n',`p = [d for d in range(2, n)
+     if n % d == 0 and is_prime(d)]
+M = p[0] + p[-1] if p else 0`,`<p><b>Почему долго:</b> почти 12 миллиардов проверок на одно число, это 10–20 минут. Чисел около 2 800, значит, ждать несколько недель.</p><p><b>Как ускорить:</b> делители ходят парами (способ 1).</p>`)+
+bad('5. Перебрать до n // 2',`p = [d for d in range(2, n // 2 + 1)
+     if n % d == 0 and is_prime(d)]
+M = p[0] + p[-1] if p else 0`,`<p><b>Почему долго:</b> больше половины числа делителем быть не может, поэтому работы вдвое меньше. Но это всё равно 5–10 минут на число и много дней на всю задачу.</p><p><b>Как ускорить:</b> идти только до корня.</p>`)+
+bad('6. Сначала проверять на простоту',`p = [d for d in range(2, n // 2 + 1)
+     if is_prime(d) and n % d == 0]`,`<p><b>Почему долго:</b> оператор and проверяет условия слева направо. Здесь простоту проверяют у миллиардов чисел, даже у тех, что не делят n. Это годы.</p><p><b>Как ускорить:</b> сначала дешёвая проверка n % d == 0.</p>`)+
+bad('7. Проверять простоту M до самого M',`def is_prime(x):
+    for d in range(2, x):
+        if x % d == 0:
+            return False
+    return x > 1`,`<p><b>Почему долго:</b> у простого M цикл проходит все числа. Для 392 676 511 это 10–20 секунд на одну проверку. Ответа дождаться можно, но на экзамене это потеря времени.</p><p><b>Как ускорить:</b> перебирать только до корня из x.</p>`)+
+bad('8. Решето до самого n',`sieve = [True] * n   # n около 12 миллиардов`,`<p><b>Почему не дождаться:</b> нужно около 90 ГБ памяти, и вы получите MemoryError.</p><p><b>Как ускорить:</b> решето только до корня (способ 5).</p>`);
+const CHEAT=`<div class="cheat two">
+ <div><h3>Порядок решения</h3>
+  <ol>
+   <li>Начните с <b>11 780 293 335</b> — первого числа после границы.</li>
+   <li>Разложите n на простые множители. Если n простое, M = 0.</li>
+   <li>Сложите наименьший и наибольший множители. Это M.</li>
+   <li>Проверьте, что M больше 85 000, простое и содержит «67» ровно один раз.</li>
+   <li>Если все условия выполнены, выведите n и M. Перебирайте числа по возрастанию до пятой пары.</li>
+  </ol>
+  <div class="example"><b>Пример</b><br>84 = 2 × 2 × 3 × 7<br>M = 2 + 7 = 9<br>9 меньше 85 000. Пропускаем 84.</div>
+ </div>
+ <div><h3>Ключевые строки Python</h3>
+  <dl>
+   <dt><code>x, d = n, 2</code></dt><dd>Сохраняем n для ответа. Делим копию x, начиная с 2.</dd>
+   <dt><code>while d * d &lt;= x:</code></dt><dd>Проверяем делители до корня из текущего x включительно.</dd>
+   <dt><code>while x % d == 0:</code></dt><dd>Пока x делится на d без остатка, записываем d и выполняем <code>x //= d</code>.</dd>
+   <dt><code>d += 1</code></dt><dd>После внутреннего цикла переходим к следующему делителю.</dd>
+   <dt><code>if x &gt; 1:</code></dt><dd>После внешнего цикла добавляем оставшийся простой множитель.</dd>
+   <dt><code>str(m).count('67') == 1</code></dt><dd>Считаем вхождения «67». У 6767 их два.</dd>
+   <dt><code>is_prime(m)</code></dt><dd>Проверяем простоту суммы последней, после двух быстрых проверок.</dd>
+  </dl>
+ </div>
+ <div><h3>Какой способ выбрать</h3><ul>
+  <li><b>2. Разложение</b> — если нужен короткий универсальный алгоритм поиска множителей.</li>
+  <li><b>3. Только чётные</b> — если можете объяснить, почему нечётные n не подходят.</li>
+  <li><b>5. Решето</b> — если чисел много и список простых удобно построить один раз.</li>
+ </ul></div>
+ <div><h3>Что проверить перед сдачей</h3><ul>
+  <li>Для простого 13 получилось <b>M = 0</b>: само число не учитываем.</li>
+  <li>Для 49 получилось <b>M = 14</b>: единственный простой делитель 7 складываем с самим собой.</li>
+  <li>В ответе ровно пять строк. Слева — n по возрастанию, справа — соответствующее M.</li>
+ </ul></div>
+</div>`;
+
+const q=(v,done,text,ans,why,hint)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<b>${text}</b><div class="ask"><input aria-label="Ваш ответ"><button type="button">Проверить</button></div><div class="fb" role="status"></div>`;v.append(d);
+ const i=d.querySelector('input'),f=d.querySelector('.fb'),go=()=>{const ok=i.value.trim().toLowerCase()===ans;f.className='fb '+(ok?'good':'badm');f.textContent=ok?'Верно. '+why:'Подсказка: '+hint;if(ok)done()};
+ d.querySelector('button').onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}};
+let timer;const stop=()=>{clearInterval(timer);timer=0;const b=$('#play');if(b)b.textContent='Пуск'};
+const quiz=(html,...a)=>(v,done)=>{v.innerHTML=html();q(v,done,...a)};
+function idea(m,i){const [t,ex,run,text]=m;return{t:t+': идея',e:text,a:['Прочитайте пример.','Нажимайте «Шаг →» или включите «Пуск».','Досмотрите анимацию до конца.'],r(v,done){
+ v.innerHTML=easy(...EASY[i],i)+`<label class="row">Ваше число от 4 до 400 <input class="inp" id="n" type="number" min="4" max="400" value="${ex}"></label><p class="fb" id="err" role="alert"></p><div id="rows"></div><p class="say" id="say" role="status"></p><div class="opts"><button type="button" id="prev">← Шаг</button><button type="button" id="step">Шаг →</button><button type="button" id="play">Пуск</button><button type="button" id="end">В конец</button></div>`;
+ let fr,k;
+ const draw=()=>{const f=fr[k];$('#rows').innerHTML=f.rows.map(([h,a])=>`<b>${h}</b><div class="cells">${a.map(([x,cl])=>`<span class="c ${cl}">${x}</span>`).join('')||'пока пусто'}</div>`).join('');$('#say').textContent=`Шаг ${k+1} из ${fr.length}. ${f.s}`;
+  if(k==fr.length-1)done()};
+ const move=d=>{k=Math.min(fr.length-1,Math.max(0,k+d));draw()};
+ const reset=()=>{stop();const n=+$('#n').value,ok=Number.isInteger(n)&&n>=4&&n<=400;$('#err').textContent=ok?'':'Введите целое число от 4 до 400.';if(ok){fr=run(n);k=0;draw()}};
+ $('#n').oninput=reset;$('#prev').onclick=()=>{stop();move(-1)};$('#step').onclick=()=>{stop();move(1)};$('#end').onclick=()=>{stop();move(fr.length)};
+ $('#play').onclick=()=>{if(timer)return stop();if(k==fr.length-1){k=0;draw()}$('#play').textContent='Пауза';timer=setInterval(()=>{move(1);if(k==fr.length-1)stop()},2500)};reset()}}}
+const NOTE=[
+'<p><b>Полное решение:</b> общий код, функция <code>M(n)</code> и цикл. Можно копировать и запускать целиком.</p>',
+'<p><b>Полное решение:</b> общий код, функция <code>M(n)</code> и цикл. Можно копировать и запускать целиком.</p>',
+'<p><b>Полное решение:</b> <code>is_prime</code> и <code>START</code> из общего кода, ниже <code>max_prime</code> и цикл только по чётным числам.</p>',
+'<p><b>Полное решение:</b> общий код, функции <code>factors</code> и <code>M(n)</code>, затем цикл. Можно копировать и запускать целиком.</p>',
+'<p><b>Полное решение:</b> <code>is_prime</code> и <code>START</code> из общего кода, ниже решето, <code>M(n)</code> и цикл. Можно копировать и запускать целиком.</p>'];
+function write(m,i){const [t,,,,c,plus,minus,time]=m;const full=COMMON+'\n\n'+c+(i===2?'':'\n\n'+LOOP);const start=COMMON.split('\n').length+1;const lines=c.split('\n');const marks={};const norm=s=>s.replace(/\s+#.*$/,'').trim();HOW[i].forEach(([s],k)=>{const j=lines.findIndex(l=>norm(l)===norm(s));if(j>=0)marks[start+j]=k});return plain(t+': код',i===2?'Полная программа: общий код, max_prime и цикл по чётным числам.':'Полная программа: общий код, код способа и цикл.',['Прочитайте код сверху вниз.','Нажимайте «Далее» — нужная строка подсветится.','Запустите программу у себя.'],()=>NOTE[i]+`<div class="walk">`+code(full,marks,'pin',0)+byLine(HOW[i])+`</div>`+`<div class="method-cards"><div><b>Плюсы</b>${plus}</div><div><b>Минусы</b>${minus}</div><div><b>Время</b>примерно ${time.replace(' с','<sup>*</sup> с')}<small>* оценка для слабого компьютера на КЕГЭ</small></div></div>`,v=>paintStep(v.querySelector('.steps')))}
+const [WRONG,SLOWBODY]=BAD().split('<h2>Верные, но очень долгие</h2>');
+const SLOW=`<p>Время дано как оценка для среднего ноутбука.</p>${SLOWBODY}`;
+const how=(a,title='Разбор решения')=>`<section><h3>${title}</h3><ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol></section>`;
+const EASY=[
+['Представьте 84 плитки. Из них складывают прямоугольники: 2 ряда по 42, 3 ряда по 28. Стороны прямоугольника и есть делители.',['Выписываем пары: 2·42, 3·28, 4·21, 6·14, 7·12.','Из всех этих чисел простые только 2, 3 и 7.','Самое маленькое — 2, самое большое — 7, M = 9.','Почему хватает корня: следующая пара после 7·12 — это 12·7, те же числа наоборот.']],
+['Число похоже на постройку из конструктора. Мы разбираем её на самые маленькие детали, которые дальше не разобрать: это простые числа.',['84 делится на 2: получаем 42. Деталь 2 откладываем.','42 снова делится на 2: получаем 21. Ещё одна деталь 2.','21 на 2 не делится, пробуем 3: получаем 7.','7 разобрать нельзя. Детали: 2, 2, 3, 7. M = 2 + 7 = 9.']],
+['Это как искать пару ботинок только в обувном шкафу: там, где ответа быть не может, не ищем вовсе.',['Возьмём нечётное 45 = 3·3·5. M = 3 + 5 = 8, чётное.','Так будет всегда: нечётное + нечётное = чётное. Нечётные числа выбрасываем.','У чётного 84 меньший делитель точно 2, искать его не надо.','Берём 84 // 2 = 42, ищем самый большой простой делитель: 7. M = 2 + 7 = 9.']],
+['Матрёшка: открываете одну, внутри такая же, но поменьше. Так до самой маленькой, которая не открывается.',['factors(84) говорит: 2 и то, что даст factors(42).','factors(42) говорит: 2 и то, что даст factors(21).','factors(21) говорит: 3 и то, что даст factors(7).','factors(7) отвечает [7]. Теперь матрёшки закрываются: [3, 7], [2, 3, 7], [2, 2, 3, 7].']],
+['Сито на кухне: мусор отсеивается, нужное остаётся. Здесь отсеиваются составные числа.',['Пишем числа 2…12.','Берём 2, вычёркиваем 4, 6, 8, 10, 12.','Берём 3, вычёркиваем 9 (6 и 12 уже зачёркнуты).','Остались 2, 3, 5, 7, 11. Только на них и пробуем делить 143: подошло 11, частное 13. M = 11 + 13 = 24.']]];
+const HOW=[
+[['def M(n):','Функция получает число n и возвращает M.'],
+ ['primes = []','Пустой список для найденных простых делителей.'],
+ ['for d in range(2, int(n**0.5) + 1):','d пробегает 2, 3, … до целой части корня. +1 нужен, чтобы корень тоже проверился: range не включает правую границу.'],
+ ['if n % d == 0:','% — остаток. 84 % 4 = 0: d делит n. 84 % 5 = 4: не делит.'],
+ ['for x in (d, n // d):','У делителя есть пара. Если 4 делит 84, то 84 // 4 = 21 тоже делит. Проверяем оба числа.'],
+ ['if is_prime(x):','is_prime берём из общего кода. В список попадут только простые.'],
+ ['primes.append(x)','Добавили найденный простой делитель.'],
+ ['return min(primes) + max(primes) if primes else 0','Складываем самый маленький и самый большой. Если список пуст, n простое: возвращаем 0.']],
+[['primes, x, d = [], n, 2','primes — пустой список, x — копия n, которую будем уменьшать, d — первый возможный делитель.'],
+ ['while d * d <= x:','Идём до корня из текущего x. x уменьшается, поэтому и граница становится меньше.'],
+ ['while x % d == 0:','Внутренний while: делим на одно и то же d, пока делится. У 84: 84 → 42 → 21, две двойки.'],
+ ['primes.append(d)','Запомнили простой множитель d.'],
+ ['x //= d','Уменьшили x. Теперь проверяем, делится ли остаток на d ещё раз.'],
+ ['d += 1','d больше не делит x: берём следующее d.'],
+ ['if x > 1:','Если x больше 1, это последний простой множитель. У 84 это 7. Если x равен 1, все множители уже записаны.'],
+ ['if primes == [n]:','В списке только само n: других делителей нет, n простое, M = 0.'],
+ ['return primes[0] + primes[-1]','Список идёт по возрастанию: первый элемент — минимум, последний — максимум.']],
+[['def max_prime(x):','Функция ищет только наибольший простой делитель.'],
+ ['d = 2','Первый возможный делитель.'],
+ ['while d * d <= x:','Проверяем делители до корня из текущего x.'],
+ ['if x % d == 0:','d делит x.'],
+ ['x //= d','Убираем множитель d. Сам d запоминать не нужно: нам нужен только последний.'],
+ ['else:','d не делит x.'],
+ ['d += 1','Пробуем следующее d.'],
+ ['return x','Когда цикл закончился, x — последний простой множитель, он же наибольший.'],
+ ['n, k = START + 2, 0','START чётный, поэтому START + 2 — первое чётное после него. k — счётчик найденных чисел.'],
+ ['while k < 5:','Ищем, пока не наберём пять чисел.'],
+ ['m = 2 + max_prime(n // 2)','У чётного n минимальный простой делитель — 2. Наибольший ищем среди делителей n // 2.'],
+ ["if m > 85000 and str(m).count('67') == 1 and is_prime(m):",'Три проверки из условия. is_prime берём из общего кода.'],
+ ['print(n, m)','Нашли подходящее число: печатаем число и его M.'],
+ ['k += 1','Увеличиваем счётчик найденных.'],
+ ['n += 2','Переходим к следующему чётному. Нечётные пропускаем: у них M чётное и простым быть не может.']],
+[['def factors(x, d=2):','Возвращает список простых множителей x. d — с какого делителя начинать; по умолчанию с 2.'],
+ ['while d * d <= x:','Ищем первый делитель до корня.'],
+ ['if x % d == 0:','Нашли делитель d.'],
+ ['return [d] + factors(x // d, d)','d записываем, а остаток x // d разбираем той же функцией. d передаём снова: он может подойти ещё раз.'],
+ ['d += 1','d не делит: пробуем следующее.'],
+ ['return [x]','Делителей до корня нет: x простое. Возвращаем его.'],
+ ['def M(n):','M(n) для этого способа.'],
+ ['p = factors(n)','Получили список простых множителей по возрастанию.'],
+ ['return p[0] + p[-1] if len(p) > 1 else 0','Первый и последний элементы — минимум и максимум. Если в списке одно число, n простое, M = 0.']],
+[['LIMIT = 110_000','Граница решета. Корень из 12 миллиардов около 109 545, поэтому 110 000 хватает.'],
+ ['sieve = [True] * LIMIT','Сначала все числа считаем простыми.'],
+ ['for i in range(2, LIMIT):','Идём по числам с 2: 0 и 1 простыми не бывают.'],
+ ['if sieve[i]:','Отметка True: i простое.'],
+ ['primes.append(i)','Запоминаем простое число.'],
+ ['for j in range(i * i, LIMIT, i):','Вычёркиваем кратные i, начиная с i². Меньшие кратные уже вычеркнуты раньше.'],
+ ['sieve[j] = False','Отмечаем составное число.'],
+ ['def M(n):','M(n) для этого способа.'],
+ ['found, x = [], n','found — список найденных простых делителей, x — копия n, которую будем уменьшать.'],
+ ['for p in primes:','Делим n только на простые числа.'],
+ ['if p * p > x:','Если p больше корня из x, выходим из цикла. Все меньшие простые множители уже убрали. Значит, x равен 1 или сам является простым числом.'],
+ ['while x % p == 0:','Убираем p столько раз, сколько делится.'],
+ ['if x > 1:','Если осталось число больше 1, добавляем его в список. Например, после деления 143 на 11 остаётся 13.'],
+ ['return found[0] + found[-1] if len(found) > 1 else 0','Складываем первый и последний множители. Если в списке только само число n, оно простое и M = 0.']]];
+
+const guides=[
+ `<h3>Найдите пары делителей по шагам</h3><p>Для начала оставьте 84. Нажмите «Шаг →», чтобы увидеть первую пару делителей.</p><p>Тёмным отмечены числа, на которые выбранное число делится без остатка. Остальные вычёркиваем. Из каждой пары записываем в отдельный список только простые числа.</p>`,
+ `<h3>Разложите число на множители по шагам</h3><p>Оставьте 84 и нажмите «Шаг →». После деления на 2 останется 42, а в списке появится первая двойка. Следите за тем, как уменьшается число и растёт список множителей.</p>`,
+ `<h3>Найдите самый большой простой делитель по шагам</h3><p>Начните с 84. Самый маленький простой делитель уже известен — 2. Нажмите «Шаг →», чтобы разделить 84 на 2. Дальше убирайте маленькие множители, пока не останется самый большой.</p>`,
+ `<h3>Проследите за вызовами функции по шагам</h3><p>Оставьте 84 и нажмите «Шаг →». Вместо 84 функция теперь разбирает 42. В записи factors(42, 2) первое число — что разбираем, второе — с какого делителя начинаем.</p><p>Подсвечен текущий вызов. Когда дойдёте до простого числа, следите за списком: к нему по одному вернутся отложенные множители.</p>`,
+ `<h3>Отберите простые числа по шагам</h3><p>Оставьте 143. В таблице уже вычеркнуты составные числа, кратные 2. Нажмите «Шаг →», чтобы вычеркнуть кратные 3. Затем проверьте, на какие из оставшихся чисел делится 143.</p>`];
+const easy=(t,l,i)=>`<section><h3>Разбор идеи на простом примере</h3><p>${t}</p><h3>Решаем вручную</h3><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>${guides[i]}</section>`;
+const byLine=a=>`<section class="steps" data-i="0"><h3>Разбор кода по шагам</h3><p class="lead">Общий код разобран в сцене «Общий код». Здесь — строки способа. Нажимайте «Далее»: нужная строка подсветится.</p><div class="step-meta" aria-live="polite" aria-atomic="true"><span>Шаг <b class="step-num">1</b> из ${a.length}</span></div>${a.map(([c,t],k)=>`<div class="step" data-key="${k}"${k?' hidden':''}><dl class="lines"><div><dt><code>${c.replace(/</g,'&lt;')}</code></dt><dd>${t}</dd></div></dl></div>`).join('')}<div class="step-nav"><button type="button" class="nav step-prev" disabled>← Назад</button><button type="button" class="nav go step-next">Далее →</button></div></section>`;
+const TASK=`<section><h2>Условие задачи</h2><p>Пусть M — сумма минимального и максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение M считается равным нулю.</p><p>Напишите программу, которая перебирает целые числа, большие 11 780 293 334, в порядке возрастания и ищет среди них такие, для которых M больше 85 000, является простым числом и в своём написании содержит последовательность 67 (идущие подряд друг за другом в указанном порядке цифры 6 и 7) ровно один раз.</p><p>В ответе запишите в первом столбце таблицы первые 5 найденных чисел в порядке возрастания, а во втором столбце — соответствующие им значения M.</p><p>Например, для числа 49 M = 14; для числа 42 M = 9.</p><p>Количество строк в таблице для ответа избыточно.</p></section>`;
+const PARSE=`<section><h2>Разбор условия</h2><ol><li><b>Что считать.</b> Находим простые делители числа, кроме самого числа.</li><li><b>Что такое M.</b> Складываем самый маленький и самый большой простые делители. 42 = 2 · 3 · 7: M = 2 + 7 = 9. 49 = 7 · 7: простой делитель один — 7, он же меньший и больший, M = 14.</li><li><b>Если делителей нет</b> (число простое), M = 0.</li><li><b>Где искать.</b> Числа строго больше 11 780 293 334, по возрастанию.</li><li><b>Три проверки M:</b> больше 85 000, простое, «67» ровно один раз.</li><li><b>Что в ответ.</b> Пять пар «число и M». Лишние строки таблицы остаются пустыми.</li></ol><h3>Пробуем на одном числе</h3><p>Возьмём настоящее число из ответа: 11 780 293 482.</p><ol><li>Оно чётное, значит, меньший простой делитель — 2.</li><li>Больший простой делитель равен 106 781.</li><li>M = 2 + 106 781 = 106 783.</li><li>106 783 больше 85 000? Да.</li><li>Простое? Да.</li><li>«67» есть один раз: 10<b>67</b>83. Число идёт в ответ.</li></ol></section>`;
+const DICT=()=>`<div class="dict">${Object.values(W).map(([a,b])=>`<details><summary>${a}</summary><div>${b}</div></details>`).join('')}</div>`;
+const plain=(t,e,a,html,init)=>({t,e,a,r(v,done){v.innerHTML=html();if(init)init(v);done()}});
+const S=[
+{intro:1,...plain('Простые делители: пять способов','Перед вами условие задачи без подсказок.',['Прочитайте его целиком.','Нажмите «Дальше».'],()=>TASK)},
+{t:'Разбор условия',e:'Разделим задачу на маленькие шаги.',a:['Прочитайте шесть пунктов.','Посчитайте M для числа 30.'],r:quiz(()=>PARSE,'Чему равно M для 30?','7','30 = 2 · 3 · 5, значит, 2 + 5 = 7.','разложите 30 на простые множители: 2 × 3 × 5. Сложите крайние числа.')},
+plain('Словарик','Все термины собраны здесь. Вернуться сюда можно кнопкой «Назад».',['Прочитайте незнакомые слова.'],DICT),
+{t:'Как не надо: неверный ответ',e:'Эти программы работают, но считают не то.',a:['Прочитайте три ошибки.','Ответьте на вопрос внизу.'],r:quiz(()=>WRONG+how(['Сравните каждую ошибку с условием: нужны именно простые делители, самый большой может быть больше корня, а «67» должно встречаться ровно один раз.','Проверяйте программу на маленьком числе: для 42 должно получиться 9, для 22 получается 13.'],'Разбор'),'Какой простой делитель числа 22 потеряется при поиске до корня?','11','Корень из 22 около 4,7.','разделите 22 на 2. Второе число в этой паре больше корня из 22.')},
+{t:'Как не надо: очень долго',e:'Ответ был бы верным, но дождаться его трудно или невозможно.',a:['Сравните решения и строки «Как ускорить».','Ответьте на вопрос внизу.'],r:quiz(()=>SLOW+how(['Делители ходят парами, поэтому достаточно идти до корня.','Дешёвую проверку ставьте раньше дорогой.','Для решета хватает границы около корня из n.'],'Разбор'),'Докуда достаточно перебирать делители? Напишите одним словом: до …','корня','Делители ходят парами.','вспомните границу, после которой пары делителей начинают повторяться в обратном порядке.')},
+{t:'Общий код',e:'is_prime, START и цикл нужны всем способам. В полных решениях ниже они повторяются, чтобы программу можно было запустить сразу.',a:['Прочитайте общий код.','В каждом способе ниже найдите знакомые строки общего кода.','Ответьте на вопрос внизу.'],r:quiz(()=>COM,'Сколько раз «67» входит в число 67167?','2','Такое M не подходит: нужно ровно один раз.','прочитайте 67167 слева направо. Проверьте и начало, и конец записи.')},
+...M.flatMap((m,i)=>[idea(m,i),write(m,i)]),
+{t:'Заключение',e:'Все пять способов дают одну и ту же таблицу.',a:['Сравните время.','Ответьте на вопрос внизу.'],r:quiz(END,'Номер самого быстрого способа?','5','Решето проверяет только простые делители.','сравните время всех пяти способов. У какого из них нижняя граница меньше секунды?')},
+{t:'Шпаргалка',titleOnly:true,r(v,done){v.innerHTML=CHEAT;done()}}];
+let cur=0;const dn=S.map(()=>0),tot=S.length-1;
+const codeSize=new ResizeObserver(entries=>{
+ for(const {target:pre} of entries){
+  pre.previousElementSibling.hidden=pre.scrollWidth<=pre.clientWidth+1;
+ }
+});
+function prepareCode(v){
+ codeSize.disconnect();
+ for(const pre of v.querySelectorAll('pre[aria-label="Код на Python"]')){
+  if(pre.classList.contains('pin')){
+   const tools=document.createElement('div');
+   tools.className='copy-tools';
+   tools.innerHTML='<button type="button" class="nav">Копировать код</button><span class="copy-status" role="status"></span>';
+   pre.before(tools);
+   tools.querySelector('button').onclick=async()=>{
+    const status=tools.querySelector('.copy-status');
+    const source=Array.from(pre.children,line=>line.textContent).join('\n');
+    try{
+     await navigator.clipboard.writeText(source);
+     status.textContent='Код скопирован';
+    }catch{
+     const selection=window.getSelection();
+     selection.selectAllChildren(pre);
+     status.textContent='Код выделен. Скопируйте его вручную.';
+    }
+   };
+  }
+  const tip=document.createElement('div');
+  tip.className='scroll-tip';
+  tip.hidden=true;
+  tip.textContent='↔ Код можно прокручивать по горизонтали';
+  pre.before(tip);
+  codeSize.observe(pre);
+ }
+}
+function go(i){stop();cur=i;const s=S[i];$('#left').innerHTML=s.titleOnly?`<h2>${s.t}</h2>`:`<div class="n">${s.intro?'ЕГЭ · задание 25 · разбор':`Сцена ${i} из ${tot}`}</div><h2>${s.t.replace(/^(Способ \d+)\. /,'$1<br>')}</h2><div class="lb">Объяснение</div>${s.e.startsWith('<')?s.e:`<p>${s.e}</p>`}<hr><div class="lb">Что сделать</div><ol>${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ const v=$('#vis'),nv=v.cloneNode(false);v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});prepareCode(nv);history.replaceState({...history.state,primeScene:i},'');$('main').scrollTop=0;const pc=$('#site-page-content');if(pc)pc.scrollTop=0;window.scrollTo(0,0);upd()}
+const adminMode=['127.0.0.1','localhost'].includes(location.hostname);
+function upd(){const canAdvance=adminMode||dn[cur];$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<button type="button" class="${i===cur?'c':dn[i]?'d':''}" data-scene="${i}" aria-label="Сцена ${i}. ${s.t}" title="Сцена ${i}. ${s.t}"${i===cur?' aria-current="step"':''}></button>`).join('');$('#back').disabled=!cur;$('#next').disabled=!canAdvance||cur===tot;$('#next').hidden=$('#hint').hidden=cur===tot;$('#hint').textContent=cur===tot?'':canAdvance?'Можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
+$('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
+document.addEventListener('click',e=>{const b=e.target.closest('#dots button');if(!b||+b.dataset.scene===cur)return;const kb=e.detail===0;go(+b.dataset.scene);if(kb){const a=$('#dots button.c');if(a)a.focus()}});
+function paintStep(st){const steps=[...st.querySelectorAll('.step')];const i=+st.dataset.i||0;steps.forEach((x,k)=>{x.hidden=k!==i});st.querySelector('.step-num').textContent=i+1;st.querySelector('.step-prev').disabled=i===0;st.querySelector('.step-next').disabled=i===steps.length-1;const pre=st.closest('.walk').querySelector('pre.pin');if(!pre)return;pre.querySelectorAll('span.on').forEach(x=>x.classList.remove('on'));const key=steps[i].dataset.key;pre.querySelectorAll(`span[data-key="${key}"]`).forEach(x=>x.classList.add('on'));const t=pre.querySelector(`span[data-key="${key}"]`);if(!t)return;const pr=pre.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.top<pr.top||tr.bottom>pr.bottom)pre.scrollTop+=(tr.top-pr.top)-pre.clientHeight/2+tr.height/2}
+document.addEventListener('click',e=>{const b=e.target.closest('.step-prev,.step-next');if(!b)return;const st=b.closest('.steps'),steps=[...st.querySelectorAll('.step')];const i=Math.max(0,Math.min(steps.length-1,(+st.dataset.i||0)+(b.classList.contains('step-next')?1:-1)));if(i===(+st.dataset.i||0))return;st.dataset.i=i;paintStep(st)});
+const fs=$('#fs');
+if(document.fullscreenEnabled&&top===self){
+ fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
+ document.addEventListener('fullscreenchange',()=>{
+  const active=!!document.fullscreenElement;
+  fs.textContent=active?'×':'⛶';
+  fs.title=active?'Выйти из полноэкранного режима':'На весь экран';
+  fs.setAttribute('aria-label',fs.title);
+ });
+}else fs.hidden=true;
+const savedScene=history.state?.primeScene;
+go(Number.isInteger(savedScene)&&savedScene>=0&&savedScene<=tot?savedScene:0);
+</script>
+</body>
+</html>

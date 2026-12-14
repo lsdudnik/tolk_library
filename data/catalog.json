@@ -254,6 +254,28 @@
       "order": 9
     },
     {
+      "id": "prime-divisors",
+      "title": "Простые делители: пять способов",
+      "coverNote": "ЕГЭ · 25",
+      "description": "Задача ЕГЭ про сумму простых делителей: пять решений по шагам, с анимацией и самопроверкой.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "review",
+      "keywords": [
+        "егэ",
+        "задание 25",
+        "простые делители",
+        "разложение на множители",
+        "решето Эратосфена",
+        "рекурсия",
+        "python"
+      ],
+      "url": "shelves/informatics/review/prime-divisors.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 15
+    },
+    {
       "id": "divisors",
       "title": "Делители и множители",
       "description": "Введите число от 1 до 100 млн, чтобы увидеть его делители и разложение на простые множители. Помогает разобраться с делимостью.",
