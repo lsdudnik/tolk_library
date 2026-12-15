@@ -1,0 +1,2007 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description"
+    content="Как создать словарь в Python, найти значение по ключу, изменить или удалить пару. На пошаговых примерах можно разобрать сортировку, подсчёт частот и группировку данных. Есть самопроверка и шпаргалка.">
+  <title>Словари (dict) в Python — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-dict-methods.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Словари (dict) в Python — Толковая методичка">
+  <meta property="og:description"
+    content="Справочник по словарям dict в Python: создание, ключи и значения, get(), update(), pop(), views, сортировка, генераторы и шпаргалка.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-dict-methods.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-dict-methods.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Словари (dict) в Python — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Словари (dict) в Python — Толковая методичка">
+  <meta name="twitter:description"
+    content="Справочник по словарям dict в Python: создание, ключи и значения, методы, перебор, генераторы и шпаргалка.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-dict-methods.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --interface-focus: #4B607F;
+      --result-accent: #4B607F;
+      --tape: #52555A;
+      --body: 'Zen Maru Gothic', system-ui, -apple-system, sans-serif;
+      --mono: 'Anonymous Pro', ui-monospace, monospace;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: var(--fs-body)/1.55 var(--body)
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: 700 var(--fs-body)/1.55 var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font: 700 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font: 700 var(--fs-meta) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight: 700;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 700
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1;
+      container-type: inline-size
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 700 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .card h1 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    .card h1 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight: 700;
+      margin-right: .4em
+    }
+
+    .card h2 {
+      margin: 18px 0 8px;
+      font: 700 var(--fs-body)/1.55 var(--head);
+      color: var(--ink)
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+      p, ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 700
+    }
+
+    .btn {
+      font: 700 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn.sm {
+      min-height: 44px;
+      padding: 5px 11px;
+      font-size: var(--fs-hint);
+      margin: 2px 6px 2px 0
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    .chain-node:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font: 700 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font: 700 var(--fs-code) var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 46px;
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      transform: translateY(-2px)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--result-accent);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .it.dim {
+      opacity: .36;
+      transform: scale(.94)
+    }
+
+    .it.cut {
+      background: transparent;
+      color: var(--sub);
+      border: 1.5px dashed var(--sub);
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 18px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .glass .it {
+      border-radius: 999px;
+      padding: 8px 14px
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    .lab {
+      margin-top: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font: 700 var(--fs-hint)/1.4 var(--head);
+      color: var(--ink)
+    }
+
+    .lab-tag {
+      font: 700 var(--fs-meta) var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E2DFD5;
+      color: var(--ink)
+    }
+
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .lab-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      font: 700 var(--fs-hint) var(--body);
+      color: var(--mut)
+    }
+
+    .lab-cells {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      min-height: 62px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px
+    }
+
+    .lab-cells .it {
+      min-width: 38px;
+      padding: 6px 10px
+    }
+
+    .lab-cells.bag-mode {
+      border: 3px double var(--mut);
+      border-radius: 16px;
+      gap: 8px;
+      padding: 12px
+    }
+
+    .lab-cells.bag-mode .it {
+      border-radius: 999px;
+      padding: 6px 14px
+    }
+
+    .lab-res {
+      margin-top: 10px;
+      min-height: 44px;
+      font: 700 var(--fs-code)/1.45 var(--mono);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center
+    }
+
+    .lab-res .badge {
+      background: var(--mut);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 5px
+    }
+
+    .lab-res .badge, .it, .tw td {
+      max-width: 100%;
+      overflow-wrap: anywhere
+    }
+
+    .lab-res .badge.ok {
+      background: var(--result-accent)
+    }
+
+    .lab-res .badge.or {
+      background: var(--result-accent)
+    }
+
+    .quiz-box {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px
+    }
+
+    .quiz-q {
+      font: 700 var(--fs-body)/1.5 var(--body);
+      margin-bottom: 10px
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.45 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
+      font-weight: 700;
+      min-height: 64px;
+      color: var(--ink)
+    }
+
+    input, select {
+      min-height: 44px;
+      font: var(--fs-body)/1.55 var(--body);
+      padding: 5px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font: 700 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      #nav .nav-list>button {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 4px 8px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const METHODS = {
+      create: [
+        ['{"a": 1, "b": 2}', 'Литерал словаря: пары ключ: значение в фигурных скобках', '{"a": 1, "a": 2}', '{"a": 2}'],
+        ['{}', 'Создаёт пустой словарь dict (не множество set!)', '{}', '{}'],
+        ['dict(a=1, b=2)', 'Конструктор из именованных аргументов (ключи — строки)', 'dict(x=10, y=20)', '{"x": 10, "y": 20}'],
+        ['dict.fromkeys(keys, v)', 'Создаёт словарь с одинаковым значением v для всех ключей', 'dict.fromkeys(["а", "б"], 0)', '{"а": 0, "б": 0}'],
+        ['dict(zip(k, v))', 'Собирает словарь из двух списков: ключей и значений', 'dict(zip(["a", "b"], [1, 2]))', '{"a": 1, "b": 2}']
+      ],
+      access: [
+        ['d[key]', 'Возвращает значение по ключу; если ключа нет — KeyError', 'd["Анна"]', '5'],
+        ['d.get(key, default)', 'Безопасное чтение: вернёт default (по умолчанию None), если ключа нет', 'd.get("Олег", 0)', '0'],
+        ['key in d', 'Проверка наличия ключа в среднем за O(1)', '"Анна" in d', 'True'],
+        ['key not in d', 'Проверка отсутствия ключа в словаре', '"Олег" not in d', 'True'],
+        ['len(d)', 'Количество пар «ключ: значение» в словаре', 'len({"a": 1, "b": 2})', '2']
+      ],
+      hashable: [
+        ['int, str, tuple, None', 'Ключ должен быть хешируемым. Для кортежа это означает, что все его элементы хешируемы', '{(1, 2): "точка"}', 'работает'],
+        ['list, dict, set', 'Изменяемые типы — нельзя делать ключами (TypeError)', '{[1, 2]: "ошибка"}', 'TypeError: unhashable'],
+        ['любой тип в значении', 'Значениями словаря могут быть списки, словари и любые объекты', '{"nums": [1, 2]}', 'работает'],
+        ['1 и True (равные ключи)', 'В Python 1 == True и hash(1) == hash(True) — это один ключ', '{1: "a", True: "b"}', '{1: "b"}']
+      ],
+      update: [
+        ['d[key] = val', 'Добавляет новую пару или перезаписывает существующий ключ', 'd["слива"] = 60', 'обновит d на месте'],
+        ['d.update(other)', 'Добавляет пары из другого словаря или списка кортежей', 'd.update({"киви": 90})', 'обновит d на месте'],
+        ['d1 | d2', 'Объединяет два словаря в новый (Python 3.9+); d2 важнее при совпадении', '{"a": 1} | {"a": 2, "b": 3}', '{"a": 2, "b": 3}'],
+        ['d1 |= d2', 'Обновляет d1 парами из d2 на месте (Python 3.9+)', 'd1 |= {"b": 3}', 'изменяет d1'],
+        ['d.setdefault(k, default)', 'Если ключа k нет, записывает d[k] = default. Возвращает d[k]', 'd.setdefault("манго", 100)', '100']
+      ],
+      del: [
+        ['d.pop(key[, default])', 'Удаляет пару и возвращает значение. Если ключа нет, возвращает default или вызывает KeyError, когда default не задан', 'd.pop("b", None)', 'значение или None'],
+        ['d.popitem()', 'Удаляет и возвращает последнюю добавленную пару (ключ, значение)', 'd.popitem()', '("c", 30)'],
+        ['del d[key]', 'Удаляет пару по ключу; если ключа нет — KeyError', 'del d["a"]', 'удалит "a"'],
+        ['d.clear()', 'Удаляет все пары. После вызова d пуст: {}', 'd.clear()', 'None']
+      ],
+      views: [
+        ['d.keys()', 'Динамическое представление всех ключей словаря', 'list(d.keys())', '["a", "b"]'],
+        ['d.values()', 'Динамическое представление всех значений словаря', 'list(d.values())', '[1, 2]'],
+        ['d.items()', 'Динамическое представление пар (ключ, значение)', 'list(d.items())', '[("a", 1), ("b", 2)]'],
+        ['d1.keys() & d2.keys()', 'Операции множеств доступны для keys(), а при хешируемых значениях — и для items()', '{"a":1,"b":2}.keys() & {"b":3}.keys()', '{"b"}']
+      ],
+      loop: [
+        ['for k in d:', 'Перебирает ключи словаря в порядке их добавления', 'for k in d: print(k)', 'ключи по очереди'],
+        ['for v in d.values():', 'Перебирает только значения словаря', 'sum(d.values())', 'сумма значений'],
+        ['for k, v in d.items():', 'Распаковывает каждую пару в переменные k и v', 'for k, v in d.items(): ...', 'ключ и значение'],
+        ['for k in list(d):', 'Безопасный перебор, если внутри цикла нужно удалять ключи', 'for k in list(d): del d[k]', 'без RuntimeError']
+      ],
+      sort: [
+        ['sorted(d)', 'Возвращает отсортированный список ключей', 'sorted({"b": 1, "a": 2})', '["a", "b"]'],
+        ['sorted(d.items())', 'Сортирует пары (ключ, значение) по ключу', 'sorted(d.items())', '[("a", 2), ("b", 1)]'],
+        ['sorted(d.items(), key=...)', 'Сортировка по значению: key=lambda x: x[1]', 'dict(sorted(d.items(), key=lambda x: x[1]))', 'словарь по возрастанию значений']
+      ],
+      comp: [
+        ['{k: v for x in a}', 'Генератор словаря: строит новый словарь в одну строку', '{x: x**2 for x in [1, 2, 3]}', '{1: 1, 2: 4, 3: 9}'],
+        ['{k: v for ... if cond}', 'Генератор с фильтрацией элементов', '{k: v for k, v in d.items() if v > 3}', 'отфильтрованный dict'],
+        ['{v: k for k, v in d.items()}', 'Меняет ключи и значения местами. Значения должны быть хешируемыми', '{v: k for k, v in {"a": 1}.items()}', '{1: "a"}']
+      ],
+      patterns: [
+        ['d[x] = d.get(x, 0) + 1', 'Классический подсчёт частоты элементов без лишних if', 'for c in s: d[c] = d.get(c, 0) + 1', 'словарь частот'],
+        ['d.setdefault(k, []).append(v)', 'Группировка слов по длине', 'groups = {3: ["кот"]}; groups.setdefault(3, []).append("дом")', 'groups = {3: ["кот", "дом"]}'],
+        ['Counter(iter)', 'Готовый счётчик из модуля collections', 'from collections import Counter; Counter("аба")', 'Counter({"а": 2, "б": 1})']
+      ],
+      nested: [
+        ['d.copy()', 'Поверхностная копия: верхний уровень новый, вложенные объекты общие', 'b = d.copy()', 'новый dict'],
+        ['copy.deepcopy(d)', 'Полная независимая копия на любую глубину вложенности', 'b = copy.deepcopy(d)', 'полная копия'],
+        ['d[k1][k2]', 'Обращение к значению во вложенном словаре', 'users["ann"]["age"]', '20']
+      ]
+    };
+
+    const S = [
+      {
+        t: 'Что такое словарь и как его создать',
+        navLabel: 'Создание словаря',
+        like: 'Толковый словарь или телефонная книга: вы не ищете контакт по номеру страницы — вы сразу открываете нужное имя и видите номер телефона.',
+        lead: '<span class="key-acc">Словарь (dict)</span> хранит пары <span class="key-acc">ключ: значение</span>. Ключи внутри словаря уникальны, а порядок их добавления сохраняется (начиная с Python 3.7).',
+        about: [
+          '<b>Как создать словарь.</b> Запишите пары через двоеточие в фигурных скобках: <code>d = {"яблоко": 50, "груша": 70}</code>. Пустые скобки <code>{}</code> создают именно <span class="key-acc">пустой словарь</span>.',
+          '<b>Полезные конструкторы:</b> <code>dict(a=1, b=2)</code> создаёт словарь со строковыми ключами, а <code>dict.fromkeys(["x", "y"], 0)</code> задаёт всем ключам одно стартовое значение.',
+          '<b>Из двух списков:</b> <code>dict(zip(keys, vals))</code> соединяет ключи и значения попарно. По умолчанию <code>zip()</code> останавливается, когда заканчивается более короткий список. Например, <code>dict(zip(["а", "б"], [1]))</code> даст <code>{"а": 1}</code>.'
+        ],
+        create: 'empty = {}                         # пустой словарь (НЕ множество!)\nfruits = {"яблоко": 50, "груша": 70}\nscores = dict(Аня=5, Боря=4)       # {"Аня": 5, "Боря": 4}\nzeros = dict.fromkeys(["a", "b"], 0)',
+        cls: 'glass',
+        code: 'a = {}\nb = {"x": 10, "y": 20}\nc = {"x": 10, "x": 99}\nd = dict.fromkeys(["k1", "k2"], 0)',
+        steps: [
+          [0, '{}|ok', '{} создаёт пустой словарь dict.'],
+          [1, '"x">10*;"y">20*', 'Создан словарь с двумя парами ключ: значение.'],
+          [2, '"x">99*', 'При повторе ключа "x" более позднее значение (99) перезаписывает старое (10).'],
+          [3, '"k1">0*;"k2">0*', 'dict.fromkeys создал словарь с общим стартовым значением 0.']
+        ],
+        trap: 'Не используйте <code>dict.fromkeys(keys, [])</code> с изменяемым значением (например, пустым списком): все ключи получат ссылку на <span class="key-acc">один и тот же</span> список!',
+        widget: 'create'
+      },
+      {
+        t: 'Доступ по ключу, get() и проверка in',
+        navLabel: 'Доступ и get()',
+        like: 'Обратиться по <code>d[key]</code> — это требовать книгу у библиотекаря: если её нет, он поднимет тревогу (<code>KeyError</code>). Метод <code>get()</code> вежливо вернёт запасной вариант.',
+        lead: 'Значение получают по ключу <code>d[key]</code> или через <span class="key-acc">d.get(key, default)</span>. Проверка <code>key in d</code> ищет только среди <span class="key-acc">ключей</span> и в среднем занимает O(1).',
+        about: [
+          '<b><code>d[key]</code> vs <code>d.get(key)</code>.</b> Квадратные скобки выбрасывают ошибку <code>KeyError</code>, если ключа нет. Метод <code>d.get(key, 0)</code> в этом случае вернёт <code>0</code> (или <code>None</code>, если второй аргумент не указан).',
+          '<b>Оператор <code>in</code>:</b> выражение <code>"Анна" in d</code> проверяет наличие ключа, а не значения. Чтобы проверить значение, пишите <code>5 in d.values()</code>.'
+        ],
+        create: 'grades = {"Анна": 5, "Борис": 4}\ngrades["Анна"]          # 5\ngrades.get("Олег", 0)   # 0 (ключа нет, ошибки нет)\n"Борис" in grades       # True',
+        cls: 'glass',
+        code: 'd = {"Анна": 5, "Борис": 4}\na = d["Анна"]\nb = d.get("Олег", 0)\nc = d["Олег"]',
+        steps: [
+          [0, '"Анна">5;"Борис">4', 'Словарь с оценками двух учеников.'],
+          [1, '"Анна">5*;"Борис">4', 'a = 5. Значение по ключу "Анна" записано в переменную a.'],
+          [2, '"Анна">5;"Борис">4', 'b = 0. Ключа "Олег" нет, поэтому get() вернул 0. Словарь не изменился.'],
+          [3, 'KeyError|bad', 'd["Олег"] падает с KeyError: такого ключа в словаре нет.']
+        ],
+        trap: 'Помните, что <code>x in d</code> ищет только по <span class="key-acc">ключам</span>. Если вы ищете значение, <code>5 in d</code> вернёт <code>False</code>, даже если <code>5</code> есть среди оценок.',
+        widget: 'access'
+      },
+      {
+        t: 'Какие типы могут быть ключами и значениями',
+        navLabel: 'Ключи и значения',
+        like: 'По номеру ячейки в камере хранения можно найти вещи, даже если содержимое ячейки изменилось.',
+        lead: 'Ключ должен быть <span class="key-acc">хешируемым</span>. Для поиска Python использует число — хеш ключа. Оно должно оставаться постоянным, а у равных ключей хеши должны совпадать. Значением может быть <span class="key-acc">любой объект</span>.',
+        about: [
+          '<b>Какие ключи подходят:</b> например, числа, строки, <code>True</code>, <code>False</code> и <code>None</code>. Кортеж подходит, только если все его элементы хешируемы: <code>(1, 2)</code> подходит, а <code>(1, [2])</code> — нет.',
+          '<b>Что нельзя делать ключом:</b> списки (<code>list</code>), словари (<code>dict</code>) и множества (<code>set</code>). Попытка приведёт к <code>TypeError: unhashable type</code>.',
+          '<b>Что можно хранить в значениях:</b> абсолютно всё, включая списки, функции и вложенные словари.'
+        ],
+        create: 'ok = {(1, 2): "точка", "имя": [1, 2, 3]}\nweird = {1: "a", True: "b"} # {1: "b"} — 1 == True\n# bad = {[1, 2]: "список"}  # Если убрать первый #, возникнет TypeError',
+        cls: 'locker',
+        code: 'd = {}\nd["имя"] = [10, 20]\nd[(0, 0)] = "старт"\nd[[1, 2]] = "ой"',
+        steps: [
+          [0, 'пусто|dim', 'Пустой словарь.'],
+          [1, '"имя">[10, 20]*', 'Строка "имя" — ключ, а список [10, 20] спокойно лежит в значении.'],
+          [2, '"имя">[10, 20];(0, 0)>"старт"*', 'Оба числа в кортеже (0, 0) хешируемы, поэтому он подходит как ключ.'],
+          [3, 'TypeError|bad', 'Список [1, 2] изменяемый — его нельзя сделать ключом словаря.']
+        ],
+        trap: 'В Python <code>1 == True == 1.0</code> и их хеши совпадают. Поэтому <code>{1: "да", True: "нет"}</code> оставит один ключ <code>1</code> со значением <code>"нет"</code>.',
+        widget: 'hashable'
+      },
+      {
+        t: 'Добавление, изменение и объединение словарей',
+        navLabel: 'Обновление (update, |)',
+        like: 'Дописать новую строку в блокнот или зачеркнуть старую цену и написать сверху новую. Оператор <code>|</code> склеивает два блокнота в один свежий.',
+        lead: 'Присваивание <code>d[k] = v</code> добавляет или перезаписывает одну пару. Метод <span class="key-acc">setdefault()</span> добавляет пару только при отсутствии ключа. Для объединения словарей используют <span class="key-acc">update()</span> и операторы <span class="key-acc">|</span> и <span class="key-acc">|=</span>.',
+        about: [
+          '<b><code>d.update(other)</code> и <code>d1 | d2</code>:</b> добавляют пары из <code>other</code>; при совпадении ключей побеждает правый словарь. Оператор <code>|</code> (с Python 3.9) создаёт <span class="key-acc">новый</span> словарь, не меняя исходные.',
+          '<b><code>d.setdefault(k, default)</code>:</b> записывает <code>default</code>, только если ключа <code>k</code> ещё нет, и всегда возвращает итоговое значение по ключу <code>k</code>.'
+        ],
+        create: 'd = {"а": 1}\nd["б"] = 2                  # {"а": 1, "б": 2}\nd.update({"а": 10, "в": 3}) # {"а": 10, "б": 2, "в": 3}\nc = {"x": 1} | {"x": 2}     # {"x": 2} (Python 3.9+)',
+        cls: 'glass',
+        code: 'd = {"яблоко": 50}\nd["груша"] = 70\nd.update({"яблоко": 55, "киви": 90})\nd.setdefault("яблоко", 0)',
+        steps: [
+          [0, '"яблоко">50', 'Исходный словарь с одной парой.'],
+          [1, '"яблоко">50;"груша">70*', 'Добавили новый ключ "груша" со значением 70.'],
+          [2, '"яблоко">55*;"груша">70;"киви">90*', 'update() обновил цену "яблоко" и добавил "киви".'],
+          [3, '"яблоко">55*;"груша">70;"киви">90', 'setdefault("яблоко", 0) не перезаписал 55, так как ключ уже есть.']
+        ],
+        trap: 'Метод <code>d.update(...)</code> меняет словарь <span class="key-acc">на месте</span> и возвращает <code>None</code>. Не пишите <code>d = d.update(...)</code> — потеряете словарь!',
+        widget: 'update'
+      },
+      {
+        t: 'Удаление элементов: pop, popitem, del, clear',
+        navLabel: 'Удаление',
+        like: '<code>pop(k)</code> — забрать вещь из ячейки; <code>del</code> — выбросить её; <code>popitem()</code> — снять верхний лист со стопки.',
+        lead: 'Удалить пару с возвратом значения можно через <span class="key-acc">pop(key)</span>, без возврата — через <code>del d[key]</code>. Метод <span class="key-acc">popitem()</span> снимает последнюю пару.',
+        about: [
+          '<b>Безопасное удаление:</b> передайте в <code>pop</code> значение по умолчанию — <code>d.pop("x", None)</code>. Тогда при отсутствии ключа программа не упадёт с <code>KeyError</code>.',
+          '<b><code>popitem()</code>:</b> начиная с Python 3.7 удаляет <span class="key-acc">последнюю</span> добавленную пару и возвращает кортеж <code>(key, val)</code>. На пустом словаре вызывает <code>KeyError</code>.',
+          '<b><code>d.clear()</code>:</b> удаляет все пары и возвращает <code>None</code>. Сам словарь остаётся пустым.'
+        ],
+        create: 'd = {"a": 10, "b": 20, "c": 30}\nx = d.pop("b")         # x = 20, остаётся {"a": 10, "c": 30}\ny = d.pop("z", -1)     # y = -1 (ошибки нет)\nlast = d.popitem()     # ("c", 30)',
+        cls: 'glass',
+        code: 'd = {"a": 10, "b": 20, "c": 30}\nv = d.pop("b")\npair = d.popitem()\ndel d["z"]',
+        steps: [
+          [0, '"a">10;"b">20;"c">30', 'Исходный словарь из трёх пар.'],
+          [1, '"a">10;"c">30', 'v = 20. Метод pop("b") удалил пару с ключом "b" и вернул её значение.'],
+          [2, '"a">10', 'pair = ("c", 30). Метод popitem() удалил последнюю пару и вернул её как кортеж.'],
+          [3, 'KeyError|bad', 'del d["z"] вызывает KeyError, потому что ключа "z" нет.']
+        ],
+        trap: 'Вызов <code>d.pop("z")</code> без второго аргумента на отсутствующем ключе вызывает <code>KeyError</code>. Если не уверены, что ключ есть, всегда передавайте запасное значение: <code>d.pop("z", None)</code>.',
+        widget: 'del'
+      },
+      {
+        t: 'Представления: keys(), values(), items()',
+        navLabel: 'keys, values, items',
+        like: 'Окна в стене склада: через них видно текущие ключи, значения или пары. Если на склад завезли новый товар, в окне он появится сразу же.',
+        lead: 'Методы <code>d.keys()</code>, <code>d.values()</code> и <code>d.items()</code> возвращают <span class="key-acc">динамические представления</span> (view-объекты), а не отдельные списки.',
+        about: [
+          '<b>Живая связь со словарём:</b> если после <code>ks = d.keys()</code> добавить в <code>d</code> новый ключ, объект <code>ks</code> обновится автоматически. Если нужен фиксированный снимок — оберните в <code>list(d.keys())</code>.',
+          '<b>Операции множеств:</b> представления <code>keys()</code> и <code>items()</code> (если значения хешируемы) поддерживают <code>&amp;</code>, <code>|</code>, <code>-</code>, <code>^</code>.'
+        ],
+        create: 'd = {"а": 1, "б": 2}\nks = d.keys()          # dict_keys(["а", "б"])\nd["в"] = 3             # ks теперь видит и "в"!\ncommon = d.keys() & {"б", "г"}  # {"б"}',
+        cls: 'glass',
+        code: 'd = {"а": 1, "б": 2}\nks = d.keys()\nvs = d.values()\nd["в"] = 3',
+        steps: [
+          [0, '"а">1;"б">2', 'Исходный словарь d.'],
+          [1, 'ks>dict_keys(["а", "б"])*', 'ks — представление ключей.'],
+          [2, 'vs>dict_values([1, 2])*', 'vs — представление значений.'],
+          [3, 'ks>dict_keys(["а", "б", "в"])*;vs>dict_values([1, 2, 3])*', 'После d["в"] = 3 оба представления обновились автоматически.']
+        ],
+        trap: 'К <code>d.keys()</code> нельзя обращаться по индексу: <code>d.keys()[0]</code> вызовет <code>TypeError</code>. Сначала преобразуйте в список: <code>list(d.keys())[0]</code>.',
+        widget: 'views'
+      },
+      {
+        t: 'Перебор словаря в цикле for',
+        navLabel: 'Цикл for',
+        like: 'Проход вдоль витрины по порядку: можно смотреть только на ценники (ключи), только на товары (значения) или сразу на пару «название + цена».',
+        lead: 'Цикл <code>for k in d:</code> перебирает <span class="key-acc">ключи</span>. Для значений используют <code>d.values()</code>, а для пары сразу — <span class="key-acc">for k, v in d.items():</span>.',
+        about: [
+          '<b>Распаковка <code>items()</code>:</b> запись <code>for k, v in d.items():</code> — самый частый и читаемый способ обойти словарь.',
+          '<b>Изменение словаря во время цикла:</b> добавление или удаление ключей при переборе словаря может привести к <code>RuntimeError</code> или пропуску элементов. Если нужно менять набор ключей, перебирайте их копию: <code>for k in list(d):</code>.'
+        ],
+        create: 'd = {"Аня": 5, "Боря": 3, "Ваня": 4}\nfor k in d:                  # только ключи\n    print(k, d[k])\nfor k, v in d.items():       # ключ и значение сразу\n    print(k, "->", v)',
+        cls: 'shelf',
+        code: 'd = {"Аня": 5, "Боря": 3, "Ваня": 4}\nfor k, v in d.items():\n    if v < 4:\n        print(k)',
+        steps: [
+          [0, '"Аня">5;"Боря">3;"Ваня">4', 'Словарь оценок.'],
+          [1, '"Аня">5*;"Боря">3;"Ваня">4', 'Первая пара: k = "Аня", v = 5.'],
+          [2, '"Аня">5*;"Боря">3;"Ваня">4', '5 < 4 — ложь. Пропускаем print(k).'],
+          [1, '"Аня">5;"Боря">3*;"Ваня">4', 'Вторая пара: k = "Боря", v = 3.'],
+          [2, '"Аня">5;"Боря">3*;"Ваня">4', '3 < 4 — истина. Выполняем тело условия.'],
+          [3, '"Аня">5;"Боря">3*;"Ваня">4', 'На экран выводится имя: Боря.'],
+          [1, '"Аня">5;"Боря">3;"Ваня">4*', 'Третья пара: k = "Ваня", v = 4.'],
+          [2, '"Аня">5;"Боря">3;"Ваня">4*', '4 < 4 — ложь. Больше пар нет. За весь цикл напечатано только одно имя: Боря.']
+        ],
+        trap: 'Не удаляйте ключи прямо в цикле <code>for k in d:</code>. При следующем переходе возможна ошибка <code>RuntimeError: dictionary changed size during iteration</code>. Используйте <code>for k in list(d):</code>.',
+        widget: 'loop'
+      },
+      {
+        t: 'Сортировка словаря по ключам и значениям',
+        navLabel: 'Сортировка',
+        like: 'Разложить карточки из коробки по алфавиту или выстроить участников по набранным баллам от большего к меньшему.',
+        lead: 'У словаря нет метода <code>sort()</code>. Для сортировки используют <span class="key-acc">sorted(d.items(), ...)</span> и при необходимости оборачивают результат обратно в <code>dict(...)</code>.',
+        about: [
+          '<b>По ключам:</b> <code>dict(sorted(d.items()))</code> сортирует пары по первому элементу кортежа (ключу).',
+          '<b>По значениям:</b> передайте функцию-ключ <code>key=lambda x: x[1]</code>. Для убывания добавьте <code>reverse=True</code>.'
+        ],
+        create: 'd = {"Аня": 3, "Ваня": 5, "Боря": 4}\nsorted(d)                                      # ["Аня", "Боря", "Ваня"]\ndict(sorted(d.items()))                        # по ключам\ndict(sorted(d.items(), key=lambda x: x[1], reverse=True)) # по значениям',
+        cls: 'shelf',
+        code: 'd = {"Аня": 3, "Ваня": 5, "Боря": 4}\nby_k = dict(sorted(d.items()))\nby_v = dict(sorted(d.items(), key=lambda x: x[1], reverse=True))',
+        steps: [
+          [0, '"Аня">3;"Ваня">5;"Боря">4', 'Исходный словарь.'],
+          [1, '"Аня">3*;"Боря">4*;"Ваня">5*', 'sorted(d.items()) отсортировал пары по алфавиту ключей.'],
+          [2, '"Ваня">5*;"Боря">4*;"Аня">3*', 'С key=lambda x: x[1] и reverse=True пары выстроились по убыванию оценок.']
+        ],
+        trap: '<code>sorted(d)</code> возвращает <span class="key-acc">список ключей</span>, а не словарь! Чтобы снова получить <code>dict</code>, сортируйте <code>d.items()</code> и передавайте в <code>dict(...)</code>.',
+        widget: 'sort'
+      },
+      {
+        t: 'Генераторы словарей (dict comprehension)',
+        navLabel: 'Генераторы',
+        like: 'Конвейер, который берёт заготовки, сразу наклеивает на каждую ярлык-ключ и упаковывает в новый словарь.',
+        lead: '<span class="key-acc">Генератор словаря</span> <code>{k: v for ...}</code> позволяет в одну строку создать, отфильтровать или перевернуть словарь.',
+        about: [
+          '<b>Синтаксис:</b> <code>{ключ: значение for элемент in источник if условие}</code>. Обязательно наличие двоеточия между ключом и значением.',
+          '<b>Инверсия словаря:</b> запись <code>{v: k for k, v in d.items()}</code> меняет ключи и значения местами. Значения станут ключами, поэтому они должны быть хешируемыми. Например, если среди значений есть список, возникнет <code>TypeError</code>.'
+        ],
+        create: 'sq = {x: x**2 for x in range(1, 5)}          # {1: 1, 2: 4, 3: 9, 4: 16}\nd = {"Аня": 5, "Боря": 3, "Ваня": 4}\ngood = {k: v for k, v in d.items() if v >= 4}\ninv = {v: k for k, v in d.items()}           # меняет местами',
+        cls: 'glass',
+        code: 'nums = [1, 2, 3, 4]\nsq = {x: x * x for x in nums if x % 2 == 0}',
+        steps: [
+          [0, '1/0 2/1 3/2 4/3', 'Исходный список чисел.'],
+          [1, '2>4*;4>16*', 'Фильтр оставил чётные 2 и 4, а выражение x: x * x построило словарь {2: 4, 4: 16}.']
+        ],
+        trap: 'При инверсии <code>{v: k for k, v in d.items()}</code> одинаковые значения <code>v</code> превратятся в один ключ — сохранится только последняя пара.',
+        widget: 'comp'
+      },
+      {
+        t: 'Частые задачи: подсчёт и группировка',
+        navLabel: 'Подсчёт и группы',
+        like: 'Считать голоса, ставя палочки напротив имени каждого кандидата, или раскладывать слова по папкам в зависимости от первой буквы.',
+        lead: 'С помощью словаря можно <span class="key-acc">подсчитать частоты</span> или <span class="key-acc">сгруппировать данные</span> за один проход. В примерах ниже обработка N элементов в среднем занимает O(N).',
+        about: [
+          '<b>Подсчёт частот:</b> <code>counts[x] = counts.get(x, 0) + 1</code>. Если элемент встретился впервые, <code>get</code> вернёт <code>0</code> и запишется <code>1</code>; иначе счётчик увеличится на 1.',
+          '<b>Группировка в списки:</b> в выражении <code>groups.setdefault(key, []).append(val)</code> пустой список создаётся при каждом вызове, но сохраняется в словаре только для нового ключа. Если ключ уже есть, <code>setdefault()</code> возвращает прежний список. Метод <code>append()</code> добавляет в него элемент.'
+        ],
+        create: 'counts = {}\nfor ch in "банан":\n    counts[ch] = counts.get(ch, 0) + 1  # {"б": 1, "а": 2, "н": 2}\n\ngroups = {}\nfor w in ["кот", "кит", "дом"]:\n    groups.setdefault(w[0], []).append(w) # {"к": ["кот", "кит"], "д": ["дом"]}',
+        cls: 'glass',
+        code: 's = "аба"\ncnt = {}\nfor ch in s:\n    cnt[ch] = cnt.get(ch, 0) + 1',
+        steps: [
+          [0, 's>"аба"', 'Записываем строку "аба" в переменную s.'],
+          [1, '{}|dim', 'Создаём пустой словарь cnt.'],
+          [2, '{}|dim', 'Берём первый символ: ch = "а".'],
+          [3, '"а">1*', 'Ключа "а" ещё нет. Записываем 0 + 1 = 1.'],
+          [2, '"а">1', 'Берём второй символ: ch = "б".'],
+          [3, '"а">1;"б">1*', 'Ключа "б" ещё нет. Записываем 0 + 1 = 1.'],
+          [2, '"а">1;"б">1', 'Берём третий символ: снова ch = "а".'],
+          [3, '"а">2*;"б">1', 'Для "а" уже записана единица. Получаем 1 + 1 = 2. Итого: две буквы "а" и одна "б".']
+        ],
+        trap: 'Не пишите <code>cnt[ch] += 1</code> без предварительной проверки или <code>get()</code> — на первом же новом символе программа упадёт с <code>KeyError</code>.',
+        widget: 'patterns'
+      },
+      {
+        t: 'Копирование и вложенные словари',
+        navLabel: 'Копии и вложенность',
+        like: '<code>b = d</code> — это два ключа от одной квартиры. <code>d.copy()</code> — новая квартира, но мебель внутри всё ещё общая с первой. <code>deepcopy</code> копирует всё целиком.',
+        lead: 'Присваивание <code>b = d</code> создаёт <span class="key-acc">ссылку на тот же словарь</span>. Метод <code>d.copy()</code> делает <span class="key-acc">поверхностную копию</span>, а для вложенных структур нужен <code>copy.deepcopy()</code>.',
+        about: [
+          '<b>Вложенные словари:</b> удобно хранить записи вида <code>users = {"ann": {"age": 20, "tags": ["py"]}}</code> и обращаться через <code>users["ann"]["age"]</code>.',
+          '<b>Осторожно с <code>copy()</code>:</b> если внутри словаря лежат списки или другие словари, <code>b = d.copy()</code> скопирует только верхний уровень, а внутренние списки останутся общими.'
+        ],
+        create: 'import copy\nd = {"a": [1, 2]}\nshallow = d.copy()        # список [1, 2] общий!\ndeep = copy.deepcopy(d)   # полностью независимая копия',
+        cls: 'locker',
+        code: 'd = {"a": [1, 2]}\nb = d.copy()\nb["a"].append(3)\nprint(d["a"])',
+        steps: [
+          [0, '"a">[1, 2]', 'Исходный словарь d со списком [1, 2].'],
+          [1, '"a">[1, 2]*', 'b = d.copy() создал новый словарь, но значение "a" ссылается на тот же список!'],
+          [2, '"a">[1, 2, 3]!', 'b["a"].append(3) изменил список в обоих словарях.'],
+          [3, 'вывод>[1, 2, 3]!', 'd["a"] тоже стал [1, 2, 3]. Для полной изоляции нужен copy.deepcopy(d).']
+        ],
+        trap: 'Если вы меняете вложенный список или словарь через <code>b = d.copy()</code>, исходный словарь <code>d</code> тоже изменится. Для вложенных данных используйте <code>copy.deepcopy(d)</code>.',
+        widget: 'nested'
+      },
+      {
+        t: 'Самопроверка',
+        navLabel: 'Самопроверка',
+        lead: 'Короткая проверка знаний по словарям (dict) в Python.',
+        quiz: true
+      },
+      {
+        t: 'Шпаргалка',
+        navLabel: 'Шпаргалка',
+        lead: 'Сводная таблица всех методов и операций словаря dict.',
+        cheat: true
+      }
+    ];
+
+    let cur = 0;
+    const seen = new Set([0]);
+    const stepIdx = S.map(() => 0);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function parseTokens(str) {
+      if (str.includes('>')) {
+        return str.split(';').map(part => {
+          if (!part.includes('>')) return parseTokens(part);
+          const [k, rawV] = part.split('>');
+          let cls = '';
+          let v = rawV;
+          if (v.endsWith('*')) { cls = 'ok'; v = v.slice(0, -1); }
+          else if (v.endsWith('!')) { cls = 'bad'; v = v.slice(0, -1); }
+          return `<span class="it ${cls}">${esc(v)}<small>${esc(k)}</small></span>`;
+        }).join('');
+      }
+      return str.split(' ').filter(Boolean).map(tok => {
+        let cls = '';
+        let t = tok;
+        if (t.includes('|')) {
+          const parts = t.split('|');
+          t = parts[0];
+          cls = parts[1];
+        } else if (t.endsWith('*')) {
+          cls = 'ok'; t = t.slice(0, -1);
+        } else if (t.endsWith('!')) {
+          cls = 'bad'; t = t.slice(0, -1);
+        }
+        const [val, sub] = t.split('/');
+        return `<span class="it ${cls}">${esc(val)}${sub !== undefined ? `<small>${esc(sub)}</small>` : ''}</span>`;
+      }).join('');
+    }
+
+    function renderNav() {
+      const nav = $('#nav');
+      nav.innerHTML = `
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="navList" aria-label="Содержание">
+          <span class="label">Содержание</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-list" id="navList">
+          ${S.map((s, i) => `
+            <button type="button" data-i="${i}">
+              <b aria-hidden="true">${i + 1}</b>
+              <span>${esc(s.navLabel)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const toggle = $('#navToggle');
+      toggle.onclick = () => {
+        const navCollapsed = nav.classList.toggle('collapsed');
+        $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+        toggle.setAttribute('aria-expanded', String(!navCollapsed));
+      };
+      $$('#nav .nav-list > button').forEach(b => {
+        b.onclick = () => go(+b.dataset.i);
+      });
+    }
+
+    function renderWidget(type) {
+      if (type === 'create') {
+        return `
+          <div class="lab" id="lab-create">
+            <div class="lab-head"><span>Способы создания словаря</span><span class="lab-tag">конструктор</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="lit">{"a": 1, "b": 2}</button>
+              <button type="button" class="btn sm sec" data-op="empty">{}</button>
+              <button type="button" class="btn sm sec" data-op="dup">{"a": 1, "a": 9}</button>
+              <button type="button" class="btn sm sec" data-op="fromk">fromkeys(["x", "y"], 0)</button>
+              <button type="button" class="btn sm sec" data-op="zip">dict(zip(...))</button>
+            </div>
+            <div class="lab-cells bag-mode" id="crt-cells"></div>
+            <div class="lab-res" id="crt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'access') {
+        return `
+          <div class="lab" id="lab-access">
+            <div class="lab-head"><span>Сравнение d[key] и d.get(key, 0)</span><span class="lab-tag">живой поиск</span></div>
+            <div class="lab-row">
+              <span style="font-size:14px;color:var(--mut)">Словарь: <code>{"Анна": 5, "Борис": 4, "Вера": 5}</code></span>
+              <label>Ключ: <input id="acc-key" value="Анна" maxlength="16" style="width:120px"></label>
+            </div>
+            <div class="lab-cells bag-mode" id="acc-cells"></div>
+            <div class="lab-res" id="acc-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'hashable') {
+        return `
+          <div class="lab" id="lab-hashable">
+            <div class="lab-head"><span>Можно ли сделать ключом словаря?</span><span class="lab-tag">хэшируемость</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="int">42</button>
+              <button type="button" class="btn sm sec" data-op="str">"имя"</button>
+              <button type="button" class="btn sm sec" data-op="tuple">(1, 2)</button>
+              <button type="button" class="btn sm sec" data-op="list">[1, 2]</button>
+              <button type="button" class="btn sm sec" data-op="set">{1, 2}</button>
+              <button type="button" class="btn sm sec" data-op="none">None</button>
+            </div>
+            <div class="lab-cells bag-mode" id="hsh-cells"></div>
+            <div class="lab-res" id="hsh-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'update') {
+        return `
+          <div class="lab" id="lab-update">
+            <div class="lab-head"><span>Изменение и объединение</span><span class="lab-tag">база: {"яблоко": 50, "груша": 70}</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="add">d["слива"] = 60</button>
+              <button type="button" class="btn sm sec" data-op="ovw">d["яблоко"] = 55</button>
+              <button type="button" class="btn sm sec" data-op="upd">d.update({"груша": 80, "киви": 90})</button>
+              <button type="button" class="btn sm sec" data-op="sd1">d.setdefault("яблоко", 0)</button>
+              <button type="button" class="btn sm sec" data-op="sd2">d.setdefault("манго", 100)</button>
+            </div>
+            <div class="lab-cells bag-mode" id="upd-cells"></div>
+            <div class="lab-res" id="upd-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'del') {
+        return `
+          <div class="lab" id="lab-del">
+            <div class="lab-head"><span>Удаление пар</span><span class="lab-tag">интерактив</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec" data-op="popb">d.pop("b")</button>
+              <button type="button" class="btn sm sec" data-op="popz_def">d.pop("z", -1)</button>
+              <button type="button" class="btn sm sec" data-op="popz">d.pop("z")</button>
+              <button type="button" class="btn sm sec" data-op="popitem">d.popitem()</button>
+              <button type="button" class="btn sm sec" data-op="clear">d.clear()</button>
+              <button type="button" class="btn sm sec" data-op="reset">Сброс ↺</button>
+            </div>
+            <div class="lab-cells bag-mode" id="del-cells"></div>
+            <div class="lab-res" id="del-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'views') {
+        return `
+          <div class="lab" id="lab-views">
+            <div class="lab-head"><span>Представления словаря</span><span class="lab-tag">{"а": 1, "б": 2, "в": 3}</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="keys">d.keys()</button>
+              <button type="button" class="btn sm sec" data-op="vals">d.values()</button>
+              <button type="button" class="btn sm sec" data-op="items">d.items()</button>
+              <button type="button" class="btn sm sec" data-op="add4">+ d["г"] = 4</button>
+            </div>
+            <div class="lab-cells bag-mode" id="vw-cells"></div>
+            <div class="lab-res" id="vw-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'loop') {
+        return `
+          <div class="lab" id="lab-loop">
+            <div class="lab-head"><span>Режимы перебора словаря</span><span class="lab-tag">{"Аня": 5, "Боря": 3, "Ваня": 4}</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="k">for k in d</button>
+              <button type="button" class="btn sm sec" data-op="v">for v in d.values()</button>
+              <button type="button" class="btn sm sec" data-op="kv">for k, v in d.items()</button>
+              <button type="button" class="btn sm sec" data-op="filt">if v >= 4</button>
+            </div>
+            <div class="lab-cells bag-mode" id="lp-cells"></div>
+            <div class="lab-res" id="lp-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'sort') {
+        return `
+          <div class="lab" id="lab-sort">
+            <div class="lab-head"><span>Варианты сортировки</span><span class="lab-tag">{"Аня": 3, "Ваня": 5, "Боря": 4}</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="k">По ключам (A → Я)</button>
+              <button type="button" class="btn sm sec" data-op="va">По значениям (↑)</button>
+              <button type="button" class="btn sm sec" data-op="vd">По значениям (↓)</button>
+            </div>
+            <div class="lab-cells bag-mode" id="srt-cells"></div>
+            <div class="lab-res" id="srt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'comp') {
+        return `
+          <div class="lab" id="lab-comp">
+            <div class="lab-head"><span>Генераторы словарей</span><span class="lab-tag">выражения</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="sq">{x: x**2 for x in [1,2,3,4]}</button>
+              <button type="button" class="btn sm sec" data-op="flt">{k: v for k, v in d.items() if v >= 4}</button>
+              <button type="button" class="btn sm sec" data-op="inv">{v: k for k, v in d.items()}</button>
+            </div>
+            <div class="lab-cells bag-mode" id="cmp-cells"></div>
+            <div class="lab-res" id="cmp-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'patterns') {
+        return `
+          <div class="lab" id="lab-patterns">
+            <div class="lab-head"><span>Живой подсчёт частот символов</span><span class="lab-tag">d[ch] = d.get(ch, 0) + 1</span></div>
+            <div class="lab-row">
+              <label>Строка: <input id="pat-str" value="банан" maxlength="24" style="width:180px"></label>
+            </div>
+            <div class="lab-cells bag-mode" id="pat-cells"></div>
+            <div class="lab-res" id="pat-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'nested') {
+        return `
+          <div class="lab" id="lab-nested">
+            <div class="lab-head"><span>Как ведут себя разные копии?</span><span class="lab-tag">b["a"].append(3)</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="alias">b = d</button>
+              <button type="button" class="btn sm sec" data-op="shallow">b = d.copy()</button>
+              <button type="button" class="btn sm sec" data-op="deep">b = copy.deepcopy(d)</button>
+            </div>
+            <div class="lab-cells bag-mode" id="nst-cells"></div>
+            <div class="lab-res" id="nst-res"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function bindWidget(type) {
+      if (type === 'create') {
+        const box = $('#lab-create');
+        if (!box) return;
+        const cases = {
+          lit: { pairs: [['"a"', '1', true], ['"b"', '2', true]], badge: 'type: dict', bad: false, info: 'Обычный литерал словаря из двух пар.' },
+          empty: { pairs: [], badge: 'type: dict', bad: false, info: '{} создаёт пустой словарь длиной 0 (не set!).' },
+          dup: { pairs: [['"a"', '9', true]], badge: 'len = 1', bad: false, info: 'Ключи уникальны: вторая пара "a": 9 перезаписала "a": 1.' },
+          fromk: { pairs: [['"x"', '0', true], ['"y"', '0', true]], badge: 'len = 2', bad: false, info: 'fromkeys задал всем ключам значение 0.' },
+          zip: { pairs: [['"a"', '1', true], ['"b"', '2', true]], badge: 'zip → dict', bad: false, info: 'zip(["a", "b"], [1, 2]) соединил ключи и значения попарно.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#crt-cells').innerHTML = c.pairs.map(([k, v, ok]) => `<span class="it ${ok ? 'ok' : ''}">${esc(v)}<small>${esc(k)}</small></span>`).join('') || '<span class="it dim">{} (пусто)</span>';
+          $('#crt-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('lit');
+      }
+
+      if (type === 'access') {
+        const inp = $('#acc-key');
+        if (!inp) return;
+        const data = { 'Анна': 5, 'Борис': 4, 'Вера': 5 };
+        const draw = () => {
+          const key = inp.value.trim();
+          const has = Object.prototype.hasOwnProperty.call(data, key);
+          $('#acc-cells').innerHTML = Object.entries(data).map(([k, v]) => `<span class="it ${k === key ? 'ok' : ''}">${v}<small>"${esc(k)}"</small></span>`).join('');
+          $('#acc-res').innerHTML = `
+            <span class="badge ${has ? 'ok' : 'or'}">key in d: ${has ? 'True' : 'False'}</span>
+            <span class="badge ${has ? 'ok' : 'or'}">d[key]: ${has ? data[key] : 'KeyError!'}</span>
+            <span class="badge ok">d.get(key, 0): ${has ? data[key] : 0}</span>
+          `;
+        };
+        inp.oninput = draw;
+        draw();
+      }
+
+      if (type === 'hashable') {
+        const box = $('#lab-hashable');
+        if (!box) return;
+        const cases = {
+          int: { ok: true, label: '42', info: 'Целое число (int) неизменяемо — отличный ключ.' },
+          str: { ok: true, label: '"имя"', info: 'Строка (str) неизменяема — самый частый тип ключа.' },
+          tuple: { ok: true, label: '(1, 2)', info: 'Оба числа хешируемы, поэтому кортеж тоже хешируем. Кортеж со списком внутри не подойдёт.' },
+          list: { ok: false, label: '[1, 2]', info: 'TypeError: unhashable type: "list" — список изменяемый.' },
+          set: { ok: false, label: '{1, 2}', info: 'TypeError: unhashable type: "set" — множество изменяемое.' },
+          none: { ok: true, label: 'None', info: 'None — неизменяемый объект, допустим в качестве ключа.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#hsh-cells').innerHTML = `<span class="it ${c.ok ? 'ok' : 'bad'}">${esc(c.label)}</span>`;
+          $('#hsh-res').innerHTML = `<span class="badge ${c.ok ? 'ok' : 'or'}">${c.ok ? 'Подходит для ключа' : 'Ошибка TypeError'}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('int');
+      }
+
+      if (type === 'update') {
+        const box = $('#lab-update');
+        if (!box) return;
+        const cases = {
+          add: { pairs: [['"яблоко"', '50', false], ['"груша"', '70', false], ['"слива"', '60', true]], info: 'Ключа "слива" не было — добавилась новая пара.' },
+          ovw: { pairs: [['"яблоко"', '55', true], ['"груша"', '70', false]], info: 'Ключ "яблоко" уже был — старое значение 50 перезаписано на 55.' },
+          upd: { pairs: [['"яблоко"', '50', false], ['"груша"', '80', true], ['"киви"', '90', true]], info: 'update() обновил "груша" и добавил "киви".' },
+          sd1: { pairs: [['"яблоко"', '50', true], ['"груша"', '70', false]], info: '"яблоко" уже есть: setdefault вернул 50 и ничего не изменил.' },
+          sd2: { pairs: [['"яблоко"', '50', false], ['"груша"', '70', false], ['"манго"', '100', true]], info: '"манго" не было: setdefault записал 100 и вернул 100.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#upd-cells').innerHTML = c.pairs.map(([k, v, hi]) => `<span class="it ${hi ? 'ok' : ''}">${esc(v)}<small>${esc(k)}</small></span>`).join('');
+          $('#upd-res').innerHTML = `<span class="badge ok">len = ${c.pairs.length}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('add');
+      }
+
+      if (type === 'del') {
+        const box = $('#lab-del');
+        if (!box) return;
+        let items = [['a', 10], ['b', 20], ['c', 30]];
+        let badge = 'готов';
+        let msg = 'Исходный словарь {"a": 10, "b": 20, "c": 30}.';
+        const draw = () => {
+          $('#del-cells').innerHTML = items.map(([k, v]) => `<span class="it">${v}<small>"${esc(k)}"</small></span>`).join('') || '<span class="it dim">{} (пусто)</span>';
+          $('#del-res').innerHTML = `<span class="badge ${badge.includes('Error') ? 'or' : 'ok'}">${esc(badge)}</span> <span>${esc(msg)}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => {
+          const op = b.dataset.op;
+          if (op === 'reset') {
+            items = [['a', 10], ['b', 20], ['c', 30]]; badge = 'сброс'; msg = 'Вернули исходный словарь.';
+          } else if (op === 'popb') {
+            const idx = items.findIndex(([k]) => k === 'b');
+            if (idx !== -1) { const [, v] = items.splice(idx, 1)[0]; badge = `вернул ${v}`; msg = 'pop("b") удалил пару и вернул 20.'; }
+            else { badge = 'KeyError!'; msg = 'Ключа "b" уже нет — повторный pop("b") без default вызывает KeyError.'; }
+          } else if (op === 'popz_def') {
+            badge = 'вернул -1'; msg = 'Ключа "z" нет, но второй аргумент -1 спас от ошибки.';
+          } else if (op === 'popz') {
+            badge = 'KeyError!'; msg = 'pop("z") без значения по умолчанию выбросил KeyError.';
+          } else if (op === 'popitem') {
+            if (!items.length) { badge = 'KeyError!'; msg = 'Словарь пуст — popitem() вызывает KeyError.'; }
+            else { const [k, v] = items.pop(); badge = `("${k}", ${v})`; msg = `popitem() удалил последнюю пару ("${k}", ${v}).`; }
+          } else if (op === 'clear') {
+            items = []; badge = 'возврат: None'; msg = 'clear() очистил весь словарь.';
+          }
+          draw();
+        });
+        draw();
+      }
+
+      if (type === 'views') {
+        const box = $('#lab-views');
+        if (!box) return;
+        let hasG = false;
+        let mode = 'keys';
+        const draw = () => {
+          const base = [['а', 1], ['б', 2], ['в', 3]];
+          if (hasG) base.push(['г', 4]);
+          $$('button', box).forEach(b => {
+            if (b.dataset.op === 'add4') {
+              b.classList.toggle('on', hasG);
+              b.textContent = hasG ? '− del d["г"]' : '+ d["г"] = 4';
+            }
+            else b.classList.toggle('on', b.dataset.op === mode);
+          });
+          if (mode === 'keys') {
+            $('#vw-cells').innerHTML = base.map(([k]) => `<span class="it ok">"${esc(k)}"</span>`).join('');
+            $('#vw-res').innerHTML = `<span class="badge ok">dict_keys</span> <span>Текущие ключи: [${base.map(([k]) => `"${k}"`).join(', ')}]</span>`;
+          } else if (mode === 'vals') {
+            $('#vw-cells').innerHTML = base.map(([, v]) => `<span class="it ok">${v}</span>`).join('');
+            $('#vw-res').innerHTML = `<span class="badge ok">dict_values</span> <span>Текущие значения: [${base.map(([, v]) => v).join(', ')}]</span>`;
+          } else {
+            $('#vw-cells').innerHTML = base.map(([k, v]) => `<span class="it ok">("${esc(k)}", ${v})</span>`).join('');
+            $('#vw-res').innerHTML = `<span class="badge ok">dict_items</span> <span>Пары (ключ, значение) обновляются вместе со словарём.</span>`;
+          }
+        };
+        $$('button', box).forEach(b => b.onclick = () => {
+          if (b.dataset.op === 'add4') hasG = !hasG;
+          else mode = b.dataset.op;
+          draw();
+        });
+        draw();
+      }
+
+      if (type === 'loop') {
+        const box = $('#lab-loop');
+        if (!box) return;
+        const cases = {
+          k: { cells: ['"Аня"', '"Боря"', '"Ваня"'], badge: 'только ключи', info: 'Переменная цикла получает только ключи по очереди.' },
+          v: { cells: ['5', '3', '4'], badge: 'только значения', info: 'd.values() выдаёт значения без ключей.' },
+          kv: { cells: ['Аня: 5', 'Боря: 3', 'Ваня: 4'], badge: 'пары k, v', info: 'Распаковка d.items() даёт сразу и ключ, и значение.' },
+          filt: { cells: ['Аня: 5', 'Ваня: 4'], badge: 'фильтр v >= 4', info: 'Боря (3) пропущен условием if v >= 4.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#lp-cells').innerHTML = c.cells.map(v => `<span class="it ok">${esc(v)}</span>`).join('');
+          $('#lp-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('k');
+      }
+
+      if (type === 'sort') {
+        const box = $('#lab-sort');
+        if (!box) return;
+        const cases = {
+          k: { pairs: [['"Аня"', 3], ['"Боря"', 4], ['"Ваня"', 5]], badge: 'sorted(d.items())', info: 'Сортировка по алфавиту ключей.' },
+          va: { pairs: [['"Аня"', 3], ['"Боря"', 4], ['"Ваня"', 5]], badge: 'key=lambda x: x[1]', info: 'По возрастанию значений (3, 4, 5).' },
+          vd: { pairs: [['"Ваня"', 5], ['"Боря"', 4], ['"Аня"', 3]], badge: 'reverse=True', info: 'По убыванию значений (5, 4, 3).' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#srt-cells').innerHTML = c.pairs.map(([k, v]) => `<span class="it ok">${v}<small>${esc(k)}</small></span>`).join('');
+          $('#srt-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('k');
+      }
+
+      if (type === 'comp') {
+        const box = $('#lab-comp');
+        if (!box) return;
+        const cases = {
+          sq: { pairs: [['1', '1'], ['2', '4'], ['3', '9'], ['4', '16']], badge: 'квадраты', info: 'Каждое число стало ключом, а его квадрат — значением.' },
+          flt: { pairs: [['"Аня"', '5'], ['"Ваня"', '4']], badge: 'фильтр', info: 'Из {"Аня": 5, "Боря": 3, "Ваня": 4} оставили только оценки >= 4.' },
+          inv: { pairs: [['5', '"Аня"'], ['3', '"Боря"'], ['4', '"Ваня"']], badge: 'инверсия', info: 'Ключи и значения поменялись местами.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#cmp-cells').innerHTML = c.pairs.map(([k, v]) => `<span class="it ok">${esc(v)}<small>${esc(k)}</small></span>`).join('');
+          $('#cmp-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('sq');
+      }
+
+      if (type === 'patterns') {
+        const inp = $('#pat-str');
+        if (!inp) return;
+        const draw = () => {
+          const s = inp.value;
+          const cnt = new Map();
+          for (const ch of s) {
+            cnt.set(ch, (cnt.get(ch) || 0) + 1);
+          }
+          const entries = [...cnt.entries()];
+          $('#pat-cells').innerHTML = entries.map(([k, v]) => `<span class="it ok">${v}<small>"${esc(k === ' ' ? '␣' : k)}"</small></span>`).join('') || '<span class="it dim">{} (пусто)</span>';
+          $('#pat-res').innerHTML = `<span class="badge ok">уникальных символов: ${entries.length}</span> <span>Всего символов: ${[...s].length}</span>`;
+        };
+        inp.oninput = draw;
+        draw();
+      }
+
+      if (type === 'nested') {
+        const box = $('#lab-nested');
+        if (!box) return;
+        const cases = {
+          alias: { d: '[1, 2, 3]', b: '[1, 2, 3]', bad: true, info: 'b = d не копирует словарь — это два имени для одного объекта.' },
+          shallow: { d: '[1, 2, 3]', b: '[1, 2, 3]', bad: true, info: 'copy() скопировал только внешний словарь, но вложенный список [1, 2] остался общим!' },
+          deep: { d: '[1, 2]', b: '[1, 2, 3]', bad: false, info: 'deepcopy() скопировал и внешний словарь, и внутренний список — d не пострадал.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#nst-cells').innerHTML = `
+            <span class="it ${c.bad ? 'bad' : 'ok'}">${esc(c.d)}<small>d["a"]</small></span>
+            <span class="it ok">${esc(c.b)}<small>b["a"]</small></span>
+          `;
+          $('#nst-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.bad ? 'd изменился!' : 'd не изменился'}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('alias');
+      }
+    }
+
+    const QUIZ = [
+      {
+        q: 'Что будет храниться в <code>x</code> после присваивания <code>x = {}</code>?',
+        opts: ['Пустое множество (set)', 'Пустой словарь (dict)', 'Пустой кортеж (tuple)', 'Ошибку SyntaxError'],
+        ans: 1,
+        why: 'Пустые фигурные скобки {} в Python всегда создают словарь dict. Для пустого множества нужно писать set().'
+      },
+      {
+        q: 'Что произойдёт при обращении <code>d["нет"]</code>, если такого ключа в словаре нет?',
+        opts: ['Вернётся None', 'Вернётся 0', 'Возникнет ошибка KeyError', 'Ключ автоматически добавится'],
+        ans: 2,
+        why: 'Квадратные скобки d[key] требуют наличия ключа и выбрасывают KeyError при его отсутствии. Для безопасного чтения используйте d.get(key).'
+      },
+      {
+        q: 'Что вернёт <code>{"а": 1, "б": 2}.get("в", 10)</code>?',
+        opts: ['10', 'None', 'Ошибку KeyError', 'False'],
+        ans: 0,
+        why: 'Ключа "в" нет в словаре, поэтому метод get() возвращает переданное значение по умолчанию — 10.'
+      },
+      {
+        q: 'Какой из этих объектов <b>нельзя</b> использовать как ключ словаря?',
+        opts: ['Кортеж (1, 2)', 'Строку "abc"', 'Число 42', 'Список [1, 2]'],
+        ans: 3,
+        why: 'Ключ должен быть хешируемым. Список [1, 2] не хешируется, поэтому попытка использовать его как ключ вызовет TypeError. Кортеж (1, 2) подходит: оба его элемента хешируемы.'
+      },
+      {
+        q: 'Что окажется в <code>c</code> в Python 3.9 и новее после <code>c = {"a": 1, "b": 2} | {"b": 9, "c": 3}</code>?',
+        opts: [
+          '{"a": 1, "b": 2, "c": 3}',
+          '{"b": 9, "c": 3}',
+          'Ошибку TypeError',
+          '{"a": 1, "b": 9, "c": 3}'
+        ],
+        ans: 3,
+        why: 'Оператор | объединяет словари (с Python 3.9), а при совпадении ключей приоритет у правого словаря: "b" станет 9.'
+      },
+      {
+        q: 'Как правильно перебрать сразу ключи и значения словаря <code>d</code> в цикле <code>for</code>?',
+        opts: [
+          'for k, v in d:',
+          'for k, v in d.items():',
+          'for k, v in d.keys():',
+          'for k, v in d.values():'
+        ],
+        ans: 1,
+        why: 'Метод d.items() возвращает пары (ключ, значение), которые удобно распаковывать в k и v.'
+      },
+      {
+        q: 'Какая строка безопасно увеличит счётчик для ключа <code>x</code> на 1, даже если ключа ещё нет в <code>cnt</code>?',
+        opts: [
+          'cnt[x] = cnt.get(x, 0) + 1',
+          'cnt[x] += 1',
+          'cnt.update(x, 1)',
+          'cnt.add(x)'
+        ],
+        ans: 0,
+        why: 'cnt.get(x, 0) вернёт 0, если ключа x ещё нет, и текущее значение, если он уже есть.'
+      }
+    ];
+    let qIdx = 0, qPicked = null, qScore = 0, qDone = false, qHistory = [];
+
+    const TABLE_INPUTS = {
+      access: 'd = {"Анна": 5, "Борис": 4}',
+      update: 'd = {"яблоко": 50}; d1 = {"a": 1}',
+      del: 'd = {"a": 10, "b": 20, "c": 30}',
+      views: 'd = {"a": 1, "b": 2}',
+      loop: 'd = {"Аня": 5, "Боря": 3, "Ваня": 4}',
+      sort: 'd = {"b": 1, "a": 2}',
+      comp: 'd = {"Аня": 5, "Боря": 3, "Ваня": 4}',
+      patterns: 's = "аба"; d = {}',
+      nested: 'import copy; d = {"a": [1, 2]}; users = {"ann": {"age": 20}}'
+    };
+
+    function renderMethods(key, title = 'Методы и операции', id = 'methods-title') {
+      const rows = METHODS[key];
+      const input = TABLE_INPUTS[key];
+      return `
+        <h2 id="${id}">${esc(title)}</h2>
+        ${input ? `<p>Исходные данные для каждой строки: <code>${esc(input)}</code></p>` : ''}
+        <div class="tw" tabindex="0" role="region" aria-labelledby="${id}">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Метод / оператор</th>
+                <th scope="col">Что делает</th>
+                <th scope="col">Пример → результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([method, description, example, result]) => `<tr>
+                <td><code>${esc(method)}</code></td>
+                <td>${esc(description)}</td>
+                <td><code>${esc(example)}</code> → <code>${esc(result)}</code></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (qDone) {
+        const pct = Math.round((qScore / QUIZ.length) * 100);
+        const verdict = qScore === QUIZ.length
+          ? 'Все ответы верны.'
+          : qScore >= Math.ceil(QUIZ.length * 0.7)
+            ? 'Повторите вопросы, в которых были ошибки.'
+            : 'Вернитесь к примерам и попробуйте ответить ещё раз.';
+        return `
+          <div class="quiz-box">
+            <div class="lab-head"><span>Результаты проверки</span><span class="lab-tag">${qScore} из ${QUIZ.length} (${pct}%)</span></div>
+            <div class="tip" style="margin:10px 0">${verdict}</div>
+            <div class="lab-cells" style="flex-direction:column;align-items:stretch;gap:6px;padding:12px">
+              ${qHistory.map((ok, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;background:var(--sheet);border:1px solid var(--bd)">
+                  <span><b>Вопрос ${i + 1}:</b> ${QUIZ[i].q.replace(/<br>/g, ' ')}</span>
+                  <span class="it ${ok ? 'ok' : 'bad'}" style="min-width:auto;padding:3px 9px">${ok ? 'Верно' : 'Ошибка'}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn sm p" id="qRestart">Пройти проверку заново ↺</button>
+            </div>
+          </div>
+        `;
+      }
+      const q = QUIZ[qIdx];
+      return `
+        <div class="quiz-box">
+          <div class="lab-head"><span>Вопрос ${qIdx + 1} из ${QUIZ.length}</span><span class="lab-tag">самопроверка</span></div>
+          <div class="quiz-q" tabindex="-1">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, i) => {
+              let cls = 'btn sec';
+              if (qPicked !== null) {
+                if (i === q.ans) cls = 'btn p';
+                else if (i === qPicked) cls = 'btn';
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${esc(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно.</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Показать результаты →' : 'Следующий вопрос →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheat() {
+      return S.map(scene => {
+        const key = scene.methods || scene.widget;
+        return METHODS[key] ? renderMethods(key, scene.navLabel, `cheat-${key}`) : '';
+      }).join('');
+    }
+
+    function renderCard() {
+      const s = S[cur];
+      $('#bar').style.width = `${Math.round(((cur + 1) / S.length) * 100)}%`;
+      const methodKey = s.methods || s.widget;
+
+      if (s.quiz) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div id="quiz-root">${renderQuiz()}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const bindQuiz = () => {
+          $$('.quiz-opts button').forEach(b => b.onclick = () => {
+            qPicked = Number(b.dataset.opt);
+            const ok = qPicked === QUIZ[qIdx].ans;
+            if (ok) qScore++;
+            qHistory[qIdx] = ok;
+            $('#quiz-root').innerHTML = renderQuiz();
+            bindQuiz();
+            $('#quiz-feedback').focus();
+          });
+          const qNext = $('#qNext');
+          if (qNext) {
+            qNext.onclick = () => {
+              if (qIdx === QUIZ.length - 1) {
+                qDone = true;
+              } else {
+                qIdx++;
+                qPicked = null;
+              }
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              const target = qDone ? $('.quiz-box .lab-head') : $('.quiz-q');
+              target?.focus?.();
+            };
+          }
+          const qRestart = $('#qRestart');
+          if (qRestart) {
+            qRestart.onclick = () => {
+              qIdx = 0;
+              qPicked = null;
+              qScore = 0;
+              qDone = false;
+              qHistory = [];
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              $('.quiz-q').focus();
+            };
+          }
+        };
+        bindQuiz();
+        $('#nextBtn').onclick = () => go(cur + 1);
+      } else if (s.cheat) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            ${renderCheat()}
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
+          </div>
+        `;
+        $('#restartBtn').onclick = () => go(0);
+      } else {
+        const lines = s.code.split('\n');
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div class="like"><b>Аналогия.</b> ${s.like}</div>
+            ${s.about.map(p => `<p>${p}</p>`).join('')}
+            <h2>Синтаксис и примеры</h2>
+            <pre tabindex="0" aria-label="Синтаксис и примеры"><code>${s.create.split('\n').map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+            <h2>Пошаговый разбор</h2>
+            <div class="step-layout">
+              <div>
+                <div class="stage ${s.cls}">
+                  <div class="line" id="stepCells"></div>
+                </div>
+                <p class="say" id="stepSay" role="status"></p>
+              </div>
+              <div>
+                <div class="ctrl">
+                  <button type="button" class="btn sec" id="stepPrev">‹ Шаг назад</button>
+                  <button type="button" class="btn p" id="stepNext">Шаг вперёд ›</button>
+                </div>
+                <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${lines.map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+              </div>
+            </div>
+            ${renderWidget(s.widget)}
+            ${METHODS[methodKey] ? renderMethods(methodKey) : ''}
+            <div class="tip"><b>Частая ошибка.</b> ${s.trap}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn" ${cur === 0 ? 'disabled' : ''}>← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const prev = $('#stepPrev');
+        const next = $('#stepNext');
+        function showStep() {
+          const index = stepIdx[cur];
+          const [line, cells, explanation] = s.steps[index];
+          $('#stepCells').innerHTML = parseTokens(cells);
+          $('#stepSay').textContent = `Шаг ${index + 1} из ${s.steps.length}: ${explanation}`;
+          $$('#codeLines span').forEach((element, i) => element.classList.toggle('cur', i === line));
+          prev.disabled = index === 0;
+          next.disabled = index === s.steps.length - 1;
+        }
+        prev.onclick = () => {
+          stepIdx[cur]--;
+          showStep();
+          if (prev.disabled) next.focus();
+        };
+        next.onclick = () => {
+          stepIdx[cur]++;
+          showStep();
+          if (next.disabled) prev.focus();
+        };
+        showStep();
+        $('#nextBtn').onclick = () => go(cur + 1);
+        bindWidget(s.widget);
+      }
+
+      const prevBtn = $('#prevBtn');
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      const full = $('#fullBtn');
+      full.hidden = !document.fullscreenEnabled;
+      syncFullscreenButton();
+      full.onclick = () => {
+        const tm = $('#tm');
+        if (!document.fullscreenElement) tm.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+    }
+
+    function syncFullscreenButton() {
+      const full = $('#fullBtn');
+      const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      full.textContent = document.fullscreenElement ? '×' : '⛶';
+      full.setAttribute('aria-label', label);
+      full.title = label;
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function go(i, initial = false) {
+      if (i < 0 || i >= S.length) return;
+      cur = i;
+      seen.add(i);
+      $$('#navList button').forEach((button, index) => {
+        button.classList.toggle('on', index === cur);
+        button.classList.toggle('seen', index !== cur && seen.has(index));
+        if (index === cur) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      renderCard();
+      history.replaceState(null, '', `#s${cur + 1}`);
+      if (!initial) {
+        const heading = $('#card h1');
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    renderNav();
+    const initialScene = /^#s(\d+)$/.exec(location.hash);
+    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
+    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
+  </script>
+</body>
+
+</html>
