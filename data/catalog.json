@@ -412,7 +412,8 @@
     },
     {
       "id": "python-types",
-      "title": "Типы данных в Python",
+      "title": "Типы данных",
+      "coverNote": "Python",
       "description": "Разберите типы данных Python на пошаговых примерах: от чисел и строк до коллекций, ссылок и преобразований. Есть песочницы и сводная таблица.",
       "subjectId": "informatics",
       "sectionId": "informatics",
@@ -426,7 +427,8 @@
     },
     {
       "id": "python-str-methods",
-      "title": "Методы строк в Python",
+      "title": "Методы строк",
+      "coverNote": "Python",
       "description": "Справочник по методам str: поиск, регистр, проверки, разбиение, форматирование и кодирование. Есть пошаговые примеры, песочницы и мини-тест.",
       "subjectId": "informatics",
       "sectionId": "informatics",
@@ -439,7 +441,8 @@
     },
     {
       "id": "python-list-methods",
-      "title": "Методы и функции списков в Python",
+      "title": "Методы списков",
+      "coverNote": "Python",
       "description": "Методы списков Python: добавление, удаление, поиск, сортировка и копирование. Есть пошаговые примеры, песочницы и шпаргалка.",
       "subjectId": "informatics",
       "sectionId": "informatics",
@@ -452,7 +455,8 @@
     },
     {
       "id": "python-set-methods",
-      "title": "Множества (set) в Python",
+      "title": "Методы множеств",
+      "coverNote": "Python",
       "description": "Множества в Python: создание, уникальность элементов, объединение, пересечение и разность. Есть пошаговые примеры, песочницы, самопроверка и шпаргалка.",
       "subjectId": "informatics",
       "sectionId": "informatics",
