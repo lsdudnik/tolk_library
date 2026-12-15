@@ -93,7 +93,7 @@
       "eyebrow": "Слова · грамматика · практика",
       "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам.",
       "catalogUrl": "shelves/foreign-languages/index.html",
-      "catalogFormatOrder": ["trainer", "widget", "reference"],
+      "catalogFormatOrder": ["trainer", "reference", "widget"],
       "catalogDescription": "Тренажёры, виджет и справочники для изучения английского и испанского языков."
     },
     {
@@ -585,7 +585,7 @@
       "showOnHome": true,
       "language": "испанский",
       "order": 5,
-      "homeOrder": 11
+      "homeOrder": 12
     },
     {
       "id": "prepositions",
@@ -643,7 +643,7 @@
       "showOnHome": true,
       "language": "английский",
       "order": 6,
-      "homeOrder": 12
+      "homeOrder": 11
     },
     {
       "id": "fractions",
