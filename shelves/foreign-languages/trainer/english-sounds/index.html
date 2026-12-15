@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description" content="Выберите английские звуки и прочитайте слова вслух. Переверните карточку, чтобы увидеть транскрипцию, узнать перевод и послушать произношение.">
+  <title>Фонетика — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/foreign-languages/trainer/english-sounds/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Фонетика — Толковая методичка">
+  <meta property="og:description" content="Выберите английские звуки и прочитайте слова вслух. Переверните карточку, чтобы увидеть транскрипцию, узнать перевод и послушать произношение.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/foreign-languages/trainer/english-sounds/">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/english-sounds.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Фонетика — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Фонетика — Толковая методичка">
+  <meta name="twitter:description" content="Выберите английские звуки и прочитайте слова вслух. Переверните карточку, чтобы увидеть транскрипцию, узнать перевод и послушать произношение.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/english-sounds.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+</head>
+<body class="material-page">
+  <main class="material">
+    <p class="eyebrow">Английский · тренажёр</p>
+    <h1 class="material-title">Фонетика</h1>
+    <p class="material-lead" id="lead">Тренируйте чтение и произношение: посмотрите на слово, попробуйте прочитать его, а затем переверните карточку, чтобы проверить транскрипцию, перевод и звучание.</p>
+
+    <div data-embed-workspace id="app">
+      <section id="setup" aria-label="Настройка тренировки">
+        <div class="setup-row setup-row--sounds">
+          <div class="field">
+            <span id="group-label">Что тренировать</span>
+            <div class="select" data-select="group">
+              <button type="button" class="select-trigger" aria-labelledby="group-label group-value" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-value" id="group-value"></span><span class="select-arrow" aria-hidden="true"></span>
+              </button>
+              <ul class="select-options" role="listbox" aria-labelledby="group-label" tabindex="-1" hidden></ul>
+              <select id="group" hidden></select>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <span id="sounds-label">Звуки</span>
+              <label class="select-all">
+                <input type="checkbox" id="sounds-all">
+                <span>Выделить все</span>
+              </label>
+            </div>
+            <div class="choice-group" id="sound-chips" role="group" aria-labelledby="sounds-label"></div>
+            <p class="field-hint" id="sound-hint" role="status"></p>
+          </div>
+        </div>
+
+        <div class="setup-row setup-row--options">
+          <div class="field">
+            <span id="level-label">Сложность чтения</span>
+            <div class="choice-group" id="level-buttons" role="group" aria-labelledby="level-label">
+              <button type="button" data-value="1" aria-pressed="true">Лёгкие</button>
+              <button type="button" data-value="2" aria-pressed="false">Средние</button>
+              <button type="button" data-value="3" aria-pressed="false">Сложные</button>
+              <button type="button" data-value="0" aria-pressed="false">Все уровни</button>
+            </div>
+            <select id="level" hidden>
+              <option value="1" selected>Лёгкие</option>
+              <option value="2">Средние</option>
+              <option value="3">Сложные</option>
+              <option value="0">Все уровни</option>
+            </select>
+          </div>
+          <div class="field">
+            <span id="count-label">Количество слов</span>
+            <div class="choice-group" id="count-buttons" role="group" aria-labelledby="count-label">
+              <button type="button" data-value="5" aria-pressed="false">5</button>
+              <button type="button" data-value="10" aria-pressed="true">10</button>
+              <button type="button" data-value="15" aria-pressed="false">15</button>
+            </div>
+            <select id="count" hidden>
+              <option>5</option>
+              <option selected>10</option>
+              <option>15</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setup-footer">
+          <div class="footer-start">
+            <button type="button" class="btn" id="start">Начать</button>
+            <label class="mode-check">
+              <input type="checkbox" id="mode" checked>
+              <span>Режим урок</span>
+            </label>
+          </div>
+          <button type="button" class="btn secondary" id="reset">Очистить историю слов</button>
+        </div>
+      </section>
+
+      <section id="play" hidden aria-label="Карточка">
+        <div class="play-top">
+          <p id="progress"></p>
+          <p class="mode-note" id="mode-note"></p>
+        </div>
+        <div id="card" class="flip-card">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">
+              <h2 id="word"></h2>
+            </div>
+            <div class="flip-face flip-back" id="back"></div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn" id="flip" aria-keyshortcuts="Space Enter"><span id="flip-label">Перевернуть</span> <kbd>Space</kbd></button>
+          <button type="button" class="btn secondary" id="no" aria-keyshortcuts="ArrowLeft" hidden>Учить <kbd>←</kbd></button>
+          <button type="button" class="btn" id="next" aria-keyshortcuts="ArrowRight" hidden>Дальше <kbd>→</kbd></button>
+          <button type="button" class="btn" id="yes" aria-keyshortcuts="ArrowRight" hidden>Верно <kbd>→</kbd></button>
+        </div>
+      </section>
+
+      <div id="end" class="end-panel" hidden>
+        <p id="end-text" tabindex="-1"></p>
+        <div class="words-done">
+          <p class="words-title" id="words-title">Слова в серии</p>
+          <ul class="words-list" id="words-list" aria-labelledby="words-title"></ul>
+        </div>
+        <div class="actions end-actions">
+          <button type="button" class="btn" id="redo">Повторить отмеченные</button>
+          <button type="button" class="btn secondary" id="again">Заново</button>
+          <button type="button" class="btn secondary" id="home-end" aria-keyshortcuts="Escape">К настройкам</button>
+        </div>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="actions" id="home-wrap" hidden>
+        <button type="button" class="btn secondary" id="home" aria-keyshortcuts="Escape">К настройкам</button>
+      </div>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

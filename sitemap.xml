@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tolk.ldudnik.ru/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/privacy.html</loc>
@@ -67,6 +67,14 @@
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/widget/que-hora-es-ahora.html</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/trainer/english-sounds/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/foreign-languages/trainer/zauchka/</loc>

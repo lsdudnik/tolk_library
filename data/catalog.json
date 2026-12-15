@@ -91,7 +91,10 @@
       "order": 5,
       "homeAnchor": "languages",
       "eyebrow": "Слова · грамматика · практика",
-      "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам."
+      "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам.",
+      "catalogUrl": "shelves/foreign-languages/index.html",
+      "catalogFormatOrder": ["trainer", "widget", "reference"],
+      "catalogDescription": "Тренажёры, виджет и справочники для изучения английского и испанского языков."
     },
     {
       "id": "history",
@@ -613,6 +616,34 @@
       "language": "испанский",
       "order": 4,
       "homeOrder": 10
+    },
+    {
+      "id": "english-sounds",
+      "title": "Фонетика",
+      "description": "Выберите английские звуки и прочитайте слова вслух. Переверните карточку, чтобы увидеть транскрипцию, узнать перевод и послушать произношение.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "trainer",
+      "keywords": [
+        "английский",
+        "фонетика",
+        "произношение",
+        "звуки",
+        "транскрипция",
+        "IPA",
+        "чтение",
+        "listening",
+        "pronunciation",
+        "phonetics",
+        "BrE",
+        "AmE"
+      ],
+      "url": "shelves/foreign-languages/trainer/english-sounds/index.html",
+      "status": "published",
+      "showOnHome": true,
+      "language": "английский",
+      "order": 6,
+      "homeOrder": 12
     },
     {
       "id": "fractions",
