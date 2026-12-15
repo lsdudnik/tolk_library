@@ -1043,6 +1043,38 @@
       "homeOrder": 33
     },
     {
+      "id": "history-ancient-world",
+      "title": "Древний мир",
+      "coverFormatNote": "5 класс",
+      "coverNote": "Что, где, когда",
+      "description": "Справочник по истории для 5 класса. Найдите событие по дате или названию, посмотрите на карте, где оно произошло, и сравните с событиями в других регионах.",
+      "subjectId": "history",
+      "sectionId": "history",
+      "formatId": "reference",
+      "keywords": ["древний мир", "5 класс", "хронология", "даты"],
+      "url": "shelves/history/reference/ancient-world.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 2,
+      "homeOrder": 38
+    },
+    {
+      "id": "history-middle-ages",
+      "title": "Средние века",
+      "coverFormatNote": "6 класс",
+      "coverNote": "Что, где, когда",
+      "description": "Справочник по истории для 6 класса. Сравните события на Руси и в других частях мира. Найдите человека или событие по имени, году или веку и откройте карту.",
+      "subjectId": "history",
+      "sectionId": "history",
+      "formatId": "reference",
+      "keywords": ["средние века", "средневековье", "6 класс", "хронология", "даты"],
+      "url": "shelves/history/reference/middle-ages.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 39
+    },
+    {
       "id": "scale-english",
       "title": "Шкала перевода баллов: Английский язык",
       "description": "Перевод первичных баллов ЕГЭ по английскому языку в тестовые.",
