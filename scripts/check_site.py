@@ -28,6 +28,7 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.stylesheets: list[str] = []
         self.icon_hrefs: list[str] = []
         self.ids: set[str] = set()
         self.id_list: list[str] = []
@@ -49,6 +50,8 @@ class PageParser(HTMLParser):
         if "data-embed-workspace" in values:
             self.embed_workspaces += 1
         classes = (values.get("class") or "").split()
+        if tag == "link" and "stylesheet" in (values.get("rel") or "").split():
+            self.stylesheets.append(values.get("href") or "")
         if any(name.startswith("data-catalog-") for name in values):
             self.is_catalog_page = True
         if tag == "link" and "apple-touch-icon" in (values.get("rel") or "").split():
@@ -260,34 +263,43 @@ def check_font_formats(errors: list[str]) -> None:
             errors.append(f"{fonts_css.relative_to(ROOT).as_posix()}: reference fonts only as .woff2")
 
 
-FS_TOKENS = ("--fs-title", "--fs-body", "--fs-hint", "--fs-code", "--fs-meta", "--fs-hero")
-FS_HERO_ALLOWED = {"36px", "32px"}
+FS_SIZES = {
+    "--fs-title": (28,), "--fs-body": (16,), "--fs-hint": (14,),
+    "--fs-code": (14,), "--fs-meta": (12,), "--fs-hero": (32, 36),
+}
+
+
+def material_stylesheets(page: Path, parser: PageParser) -> list[Path]:
+    styles = []
+    for href in parser.stylesheets:
+        target, _ = resolve_target(page, href)
+        if target and target.suffix == ".css" and target.is_file():
+            styles.append(target)
+    return styles
 
 
 def check_material_typography(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:
-    for page in parsed_pages:
+    for page, parser in parsed_pages.items():
         relative = page.relative_to(ROOT)
-        if relative.parts[0] != "shelves":
+        # A trainer can also be named index.html; only subject indexes are shelves.
+        if relative.parts[0] != "shelves" or (len(relative.parts) == 3 and page.name == "index.html"):
             continue
-        # Site-like shelf pages (catalog indexes) are not materials.
-        if relative.name == "index.html":
-            continue
-        try:
-            content = page.read_text(encoding="utf-8")
-        except (OSError, UnicodeError):
-            continue
-        uses_fs = any(token + ":" in content or token + " :" in content for token in FS_TOKENS)
-        if not uses_fs:
-            continue
-        label = relative.as_posix()
-        for token in FS_TOKENS:
-            if not re.search(rf"{re.escape(token)}\s*:", content):
-                errors.append(f"{label}: material typography scale is missing {token}")
-        hero_match = re.search(r"--fs-hero\s*:\s*(\d+px)", content)
-        if hero_match and hero_match.group(1) not in FS_HERO_ALLOWED:
-            errors.append(f"{label}: --fs-hero must be 36px or 32px (found {hero_match.group(1)})")
+        html = page.read_text(encoding="utf-8")
+        styles = re.findall(r"<style\b[^>]*>(.*?)</style>", html, re.I | re.S)
+        styles.extend(path.read_text(encoding="utf-8") for path in material_stylesheets(page, parser))
+        content = re.sub(r"/\*.*?\*/", "", "\n".join(styles), flags=re.S)
+        roots = ";\n".join(re.findall(r":root\s*\{([^{}]*)\}", content))
+        for token, allowed in FS_SIZES.items():
+            values = re.findall(rf"{token}\s*:\s*([^;}}]+)", roots)
+            if not values:
+                errors.append(f"{relative}: material :root is missing {token}")
+            for value in values:
+                size = re.fullmatch(r"(\d*\.?\d+)(px|rem)", value.strip())
+                if not size or float(size[1]) * (16 if size[2] == "rem" else 1) not in allowed:
+                    expected = " or ".join(f"{px}px" for px in allowed)
+                    errors.append(f"{relative}: expected {token} = {expected}, found {value.strip()}")
         if "--fs-ui" in content:
-            errors.append(f"{label}: use --fs-hint (14px) and --fs-meta (12px) instead of legacy --fs-ui")
+            errors.append(f"{relative}: use --fs-hint (14px) and --fs-meta (12px) instead of legacy --fs-ui")
 
 
 def check_page_structure(parsed_pages: dict[Path, PageParser], errors: list[str]) -> None:

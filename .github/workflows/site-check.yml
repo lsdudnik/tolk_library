@@ -15,5 +15,18 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Check local files and page fragments
         run: python3 scripts/check_site.py
+      - name: Check rendered typography of changed materials
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]]; then BASE=$(git hash-object -t tree /dev/null); fi
+          git diff --name-only -z "$BASE" HEAD -- 'shelves/*.html' 'shelves/*.css' 'assets/css/*.css' > "$RUNNER_TEMP/typography-paths"
+          if [[ -s "$RUNNER_TEMP/typography-paths" ]]; then
+            python3 -m pip install playwright
+            python3 -m playwright install chromium --only-shell
+            xargs -0 python3 scripts/check_typography.py < "$RUNNER_TEMP/typography-paths"
+          fi
