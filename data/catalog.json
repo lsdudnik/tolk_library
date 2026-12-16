@@ -945,6 +945,21 @@
       "homeOrder": 31
     },
     {
+      "id": "protein-structure",
+      "title": "Как устроен белок",
+      "coverNote": "3D",
+      "description": "Рассмотрите аминокислоту в 3D, сравните четыре уровня структуры белка и решите задания для подготовки к ЕГЭ.",
+      "subjectId": "biology",
+      "sectionId": "biology",
+      "formatId": "practicum",
+      "keywords": ["биология", "белки", "аминокислоты", "пептидная связь", "структура белка", "гидролиз", "денатурация", "биосинтез белка", "транскрипция", "трансляция", "егэ", "3D"],
+      "url": "shelves/biology/practicum/protein_structure.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 42
+    },
+    {
       "id": "pendulum",
       "title": "Математический маятник",
       "coverNote": "Эксперименты",
