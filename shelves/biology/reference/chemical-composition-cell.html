@@ -22,39 +22,27 @@
 b,small{color:var(--rust)}
 h2,h3,p{margin:0}
 button,select{font:inherit;color:inherit;border-radius:13px;border:1px solid #c7c8c1;background:var(--paper);padding:10px 15px;cursor:pointer;min-height:46px}
-button{font-weight:650}
-button:focus-visible,select:focus-visible{outline:3px solid #1e62a6;outline-offset:3px}
 button:hover:not(:disabled){border-color:var(--ink)}
-button[aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
 .cell-sections{gap:7px;margin-bottom:23px}
 .cell-sections button{flex:auto}
-.cell-sections button:last-child{border-color:var(--rust)}
-.cell-sections button:last-child:not([aria-pressed=true]){color:var(--rust)}
-.cell-sections button span{margin-right:8px}
 .grid{display:grid;gap:15px;grid-template-columns:repeat(3,1fr)}
 .half{grid-template-columns:1.15fr 1fr}
-article,.box{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,2vw,30px);border-radius:22px}
-small{display:block;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
+article,.box{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,2vw,30px);border-radius:16px}
+small{display:block;text-transform:uppercase;margin:0 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 .tiles+small{margin-top:17px}
-.tiles button{padding:6px 0;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:700 var(--fs-body)/1.55 var(--material-body-font)}
+.material .tiles button{min-width:0;padding:14px 0 6px;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:700 var(--fs-body)/1.55 var(--material-body-font)}
 .tiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tiles sup{font:400 var(--fs-meta)/1 var(--material-mono-font);position:absolute;left:5px;top:3px}
 #card{position:relative;overflow:hidden;isolation:isolate}
 #card:before{content:'';width:200px;height:200px;position:absolute;right:-48px;top:-88px;background:var(--tile);border-radius:50%;z-index:-1}
 #sign{position:absolute;top:15px;right:25px;font:600 clamp(26px,4vw,var(--fs-hero))/1 var(--material-heading-font)}
-#card h2{margin:4px 0 18px;max-width:calc(100% - 64px)}
+#card h2{margin:4px 0 18px;max-width:calc(100% - 60px);font-size:clamp(18px,4.8vw,var(--fs-title))}
 #card small{margin-bottom:3px}
 p+small,p+p{margin-top:14px}
 aside{padding:21px 0 8px}
 .formula{display:block;margin-bottom:7px}
-.note{border-left:4px solid #db612a;padding-left:15px;margin:18px 0}
-#inorg article:first-child{background:#e6f0fc}
-#inorg article:nth-child(2){background:#dceee4}
-#inorg article:last-child{background:#fbe8d6}
-#org article{border-top:5px solid var(--mint)}
-#org article:nth-child(2n){border-top-color:var(--orange)}
-#org article:nth-child(3n){border-top-color:#a8c7ed}
+.note{border-left:4px solid var(--material-accent);padding-left:15px;margin:18px 0}
 #org article p+p{margin-top:9px}
 .row{flex-wrap:wrap;margin:18px 0 0}
 #quiz,#exam{max-width:850px;margin:0}
@@ -66,7 +54,7 @@ label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;ma
 select{min-width:0;width:100%;font-weight:400}
 [hidden]{display:none!important}
 @media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.half,#inorg .grid{grid-template-columns:1fr}.cell-sections{display:grid;grid-template-columns:1fr 1fr}.cell-sections button{text-align:left}.tiles button{min-height:54px}}
-@media(max-width:580px){.grid,#answers{grid-template-columns:1fr}.cell-sections button{padding:8px}.cell-sections button span{display:none}.tiles{gap:5px}.tiles button{padding-top:14px}.tiles sup{left:3px}.row button{width:100%}label{grid-template-columns:1fr}select{padding:10px 4px}#card:before{right:-72px;top:-107px}#sign{right:17px}}
+@media(max-width:580px){.grid,#answers{grid-template-columns:1fr}.cell-sections button{padding:8px}.cell-sections button span{display:none}.tiles{gap:5px}.tiles sup{left:3px}.row button{width:100%}label{grid-template-columns:1fr}select{padding:10px 4px}#card:before{right:-72px;top:-107px}#sign{right:17px}}
 
 .diagram{margin:15px 0 0;padding:10px 13px 13px;background:#fffdf7b3;border:1px solid #d9d8ce;border-radius:13px}
 .diagram svg{display:block;width:100%;max-height:172px;margin:auto}
@@ -76,61 +64,54 @@ select{min-width:0;width:100%;font-weight:400}
 .curriculum{padding:18px 0 0}
 .lesson{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:8px 0}
 .lesson summary{cursor:pointer;font-weight:700;padding:12px 16px}
-.lesson summary:focus-visible{outline:3px solid #1e62a6;outline-offset:2px}
 .lesson div{padding:0 16px 14px}.lesson ul,.lesson ol{padding-left:1.4em;margin:8px 0}.lesson li+li{margin-top:8px}
 .modes{margin:0 0 21px;padding-bottom:17px;border-bottom:1px solid var(--line)}
 #exam input:not([type=checkbox]){width:min(12em,100%);min-height:44px;border:1px solid #74776e;border-radius:9px;padding:6px 10px}
 #exam fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:7px 13px;margin:12px 0}
 #exam .choice{display:flex;align-items:center;gap:12px;padding:7px 2px;font-weight:400}
-#exam input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#262b30}
-#exam input:focus-visible,#exam textarea:focus-visible{outline:3px solid #1e62a6;outline-offset:2px}
+#exam input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--material-action)}
 #exam .entry{display:block}
 #exam .entry input,#exam textarea{display:block;margin:7px 0}
 #exam textarea{display:block;width:100%;min-height:5em;resize:vertical;border:1px solid #74776e;border-radius:9px;padding:8px}
 #exam .diagram{max-width:470px}
-#exam .feedback{padding:13px;background:#efeee6;border-radius:12px;margin-top:12px}
 
-.bio-diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
-.bio-diagram{margin:0}.bio-diagram svg{max-width:430px;max-height:none;height:auto}
+.bio-diagram{margin:0}.bio-diagram svg{max-width:360px;max-height:none;height:auto}
 .bio-diagram svg .minor{font-size:var(--fs-hint)}
 .bio-diagram figcaption{max-width:52ch;margin-inline:auto}
-@media(max-width:690px){.bio-diagrams{grid-template-columns:1fr}}
 
 .visual-inset{margin:20px 0}.visual-inset>article:first-child{grid-column:1/-1}
-.visual-inset>article{min-width:0}
 .visual-quiz{margin-top:12px;padding:10px 12px;border:1px solid #d9d8ce;border-radius:10px}
 .visual-quiz p{margin:5px 0}.visual-quiz [role=status]{min-height:1em}.dna-answers{display:flex;gap:10px;flex-wrap:wrap;margin:7px 0}
 .dna-answers select{min-width:56px}
-.mem-target button[aria-pressed=true]{background:#addccf;color:#162f2a}
 :root{
- --material-accent-soft:#F68352;
  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
  --paper:var(--material-paper);--ink:var(--material-ink);--rust:var(--material-action);--line:#c8c5bd;--control-border:#857d70;
 }
 .material-title,h2,h3{text-wrap:balance;hyphens:manual}
+h3,.half article:first-child h2{margin-bottom:8px;font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
+.half article:first-child h2{margin-bottom:16px}
+@media(min-width:881px){
+ #inorg .grid{grid-template-columns:1fr 1fr}
+ #inorg .grid>article:first-child{grid-row:span 2}
+}
+#practice .modes{margin-top:16px}
+#practice :is(#quiz,#exam)>h3+p{color:var(--material-ink-soft)}
+#exam .choice{font-size:var(--fs-body);line-height:1.6}
+#why:not(:empty),#exam .feedback,#pair-message:not(:empty){
+ margin-top:16px;padding:12px 16px;border-left:3px solid var(--material-accent);
+ background:var(--warm-wash);border-radius:0 10px 10px 0;
+ color:var(--material-ink);font:400 var(--fs-hint)/1.5 var(--material-body-font);
+}
+#practice .feedback b{color:inherit}
 h2{margin-bottom:12px;font:500 clamp(20px,3.4vw,var(--fs-title))/1.16 var(--material-heading-font);letter-spacing:-.035em}
-h3,.half h2{margin-bottom:8px;font:500 var(--fs-body)/1.35 var(--material-heading-font);letter-spacing:-.015em}
-#quiz h3,#exam h3{font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
-#org article p,.compact{font-size:var(--fs-body);line-height:1.6}
 small{font:700 var(--fs-meta)/1.5 var(--material-body-font);letter-spacing:.06em}
-.diagram figcaption,#exam .feedback,#number-hint,[role=status]{font-size:var(--fs-hint);line-height:1.5}
+.diagram figcaption,#number-hint,[role=status]{font-size:var(--fs-hint);line-height:1.5}
 .formula{font:700 var(--fs-code)/1.45 var(--material-mono-font)}
-.cell-sections button,button:not(.tiles button),select,input,textarea{font-size:var(--fs-body);font-family:var(--material-body-font)}
 button:not(.tiles button),select,input:not([type=checkbox]),#exam input:not([type=checkbox]),#exam textarea{border-color:var(--control-border)}
-button:not(.tiles button){font-weight:700}
-.cell-sections button span{font:400 var(--fs-meta)/1.4 var(--material-mono-font)}
+.cell-sections button span{margin-right:8px;font:400 var(--fs-meta)/1.4 var(--material-mono-font)}
 button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-ink);color:#fff;border-color:var(--material-ink)}
 .cell-sections button:last-child:not([aria-pressed=true]){border-color:var(--material-action);color:var(--material-action)}
-button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:focus-visible,#exam input:focus-visible,#exam textarea:focus-visible{outline:3px solid var(--material-action)}
-#exam input[type=checkbox]{accent-color:var(--material-action)}
-.note{border-left-color:var(--material-accent)}
-#inorg article:first-child,#inorg article:nth-child(2),#inorg article:last-child{background:var(--material-paper)}
-#org article,#org article:nth-child(2n),#org article:nth-child(3n){border-top-color:var(--material-accent-soft)}
 .diagram,.visual-quiz{background:var(--material-paper);border-color:var(--line)}
-#exam .feedback{background:var(--material-paper-warm);color:var(--material-ink)}
-#exam .feedback b{color:var(--material-ink)}
-.mem-target button{background:var(--material-paper);color:var(--material-ink);border-color:var(--control-border);font-weight:700}
-.mem-target button[aria-pressed=true]{background:var(--material-ink)!important;color:#fff}
 
 /* Card accents mark topic families rather than interaction state. */
 :root{
@@ -152,7 +133,6 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 #elements .compact>article:nth-child(3n),#inorg .grid>article:nth-child(3n),#org .organic-cards>article:first-child,#org article[data-family="energy"]{
  --card-line:var(--warm-line);--card-wash:var(--warm-wash);--card-surface:#fdfbf8;--card-ink:var(--warm-ink);
 }
-#org article[data-family]{border-top:3px solid var(--card-line,#a9a297)}
 #org .diagram,#elements .compact .diagram,#inorg article .diagram{background:var(--card-wash,var(--material-paper));border-color:var(--card-line,var(--line))}
 #elements .compact .formula,#inorg .formula{
  display:table;margin-bottom:10px;padding:4px 10px;border-radius:8px;
@@ -176,38 +156,38 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 #mem-feedback{min-height:1.5em;margin-top:10px}
 
 /* custom: retain the original element selector, large symbol and colored corner. */
-.half article:first-child h2{margin-bottom:16px}
-#elements #card p{font:400 var(--fs-body)/1.6 var(--material-body-font);overflow-wrap:anywhere}
 .half article:first-child small,#card h2+small,#card p+small,#practice small,label,legend{font:700 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
 .card-jump{display:none;color:var(--rust);font:700 var(--fs-hint)/1.5 var(--material-body-font);min-height:44px;align-items:center;text-underline-offset:.2em}
 .card-jump:focus-visible,#card h2:focus-visible{outline:3px solid var(--material-action);outline-offset:3px}
 #card{scroll-margin-block-start:1rem}
 @media(max-width:880px){.card-jump{display:inline-flex;margin-top:8px}}
-#why{font-size:var(--fs-hint);line-height:1.5}
 .pair-preview{grid-column:2;font:400 var(--fs-hint)/1.5 var(--material-body-font);overflow-wrap:anywhere;color:var(--material-ink-soft)}
 @media(max-width:580px){.pair-preview{grid-column:1}}
-.diagram text{font-family:var(--material-body-font)}
 .protein-legend,.diagram text.diagram-short{display:none}
 .protein-legend{margin:0 0 8px;padding-inline-start:1.4em}
 #membrane-work .mem-marker{fill:var(--material-ink);font-weight:700}
 #membrane-work .mem-guide{fill:none;stroke:#526674;stroke-width:1.5;stroke-linecap:round}
-.visual-inset .bio-diagram{container-type:inline-size;margin-top:8px}
+.visual-inset .bio-diagram{margin-top:8px}
+/* Keep labels legible when a diagram shrinks inside a card. */
+.diagram{container-type:inline-size}
+@container (max-width:280px){
+ .diagram:not(.water-diagram,.bio-diagram) svg text{font-size:clamp(var(--fs-body),calc(32px - 5cqi),20px)}
+}
 @container (max-width:365px){
  /* custom: compensate for viewBox scaling on narrow diagrams. */
- .bio-diagram svg text,.bio-diagram svg .minor{font-size:calc(var(--fs-hint) * 1.55)}
+ .bio-diagram svg text,.bio-diagram svg .minor{font-size:clamp(var(--fs-hint),calc(32px - 5cqi),22px)}
  svg text.diagram-long{display:none}
  svg text.diagram-short{display:inline}
  .protein-legend{display:block}
 }
-@media(max-width:480px){#membrane-diagram svg text{font-size:calc(var(--fs-body) * 1.5)}}
+@media(max-width:360px){.diagram{padding-inline:6px}.visual-inset>article{padding-inline:10px}}
+@container (max-width:320px){#membrane-diagram svg text{font-size:calc(var(--fs-body) * 1.5)}}
 .material{max-width:1190px;font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material-lead{font-size:var(--fs-body)}
-.material .tiles button{min-width:0;padding-top:14px}
 .material button{font-weight:700}
 .material :is(select,input,textarea){font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material sub,.material sup{font-size:var(--fs-meta)}
 .grid>*{min-width:0}
-@media(max-width:580px){.material .tiles button{padding-inline:0}}
 @media(max-width:400px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:385px){.cell-sections{grid-template-columns:1fr}}
 </style>
@@ -235,11 +215,11 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 <h2>Вода и минеральные соли</h2>
 <p style="margin-bottom:18px">Что происходит, когда соль растворяется в воде?</p>
 <div class="grid">
-<article><small>01 / Вода</small><span class="formula">H₂O</span><h3>Растворитель</h3><p>У молекулы воды есть два полюса: у кислорода частичный отрицательный заряд, у атомов водорода положительный.</p><p>Благодаря этому вода окружает ионы. В водной среде клетки протекают многие химические реакции. В некоторых вода сама реагирует, например участвует в гидролизе. При испарении воды поверхность охлаждается; высокая теплоёмкость воды помогает организму медленнее нагреваться и остывать.</p><p>Вода помогает поддерживать форму растительной клетки: содержимое клетки давит на её стенку, создавая тургор.</p><figure class="diagram water-diagram"><svg role="img" viewBox="0 0 190 120"><title>Полярная молекула воды</title><desc>У кислорода частичный отрицательный заряд, у каждого атома водорода — частичный положительный.</desc><path d="M36 91l59-49 59 49" fill="none" stroke="#526674" stroke-width="6"/><g stroke="#526674" stroke-width="1.5"><circle cx="95" cy="42" r="25" fill="#ffc29b"/><circle cx="36" cy="91" r="19" fill="#dce8fa"/><circle cx="154" cy="91" r="19" fill="#dce8fa"/></g><text x="95" y="49">O</text><text x="36" y="97">H</text><text x="154" y="97">H</text><text x="95" y="14">δ−</text><text x="12" y="68">δ+</text><text x="177" y="68">δ+</text></svg><figcaption>δ показывает частичный заряд, а не заряд иона.</figcaption></figure></article>
+<article><small>01 / Вода</small><span class="formula">H₂O</span><h3>Растворитель</h3><p>У молекулы воды есть два полюса: у кислорода частичный отрицательный заряд, у атомов водорода положительный.</p><p>Благодаря этому вода окружает ионы. В водной среде клетки протекают многие химические реакции. В некоторых вода сама реагирует, например участвует в гидролизе. При испарении воды поверхность охлаждается; высокая теплоёмкость воды помогает организму медленнее нагреваться и остывать.</p><p>Вода помогает поддерживать форму растительной клетки: содержимое клетки давит на её стенку, создавая тургор.</p><figure class="diagram water-diagram"><svg role="img" viewBox="0 -7 190 127"><title>Полярная молекула воды</title><desc>У кислорода частичный отрицательный заряд, у каждого атома водорода — частичный положительный.</desc><path d="M36 91l59-49 59 49" fill="none" stroke="#526674" stroke-width="6"/><g stroke="#526674" stroke-width="1.5"><circle cx="95" cy="42" r="25" fill="#ffc29b"/><circle cx="36" cy="91" r="19" fill="#dce8fa"/><circle cx="154" cy="91" r="19" fill="#dce8fa"/></g><text x="95" y="49">O</text><text x="36" y="97">H</text><text x="154" y="97">H</text><text x="95" y="14">δ−</text><text x="12" y="68">δ+</text><text x="177" y="68">δ+</text></svg><figcaption>δ показывает частичный заряд, а не заряд иона.</figcaption></figure></article>
 <article><small>02 / Раствор</small><span class="formula">Na⁺ &nbsp; Cl⁻</span><h3>Свободные ионы</h3><p>К иону Na⁺ молекулы воды поворачиваются кислородом, а к Cl⁻ обращены атомы водорода.</p><p>Ионы перемещаются в растворе. Их распределение по обе стороны мембраны влияет на движение воды.</p><figure class="diagram"><svg role="img" viewBox="0 0 310 140"><title>Ионы в воде</title><desc>Молекулы воды обращены кислородом к Na⁺ и водородом к Cl⁻.</desc><circle cx="77" cy="62" r="17" fill="#ffc29b"/><text x="77" y="68">Na⁺</text><g transform="translate(77,30) rotate(0)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(109,62) rotate(90)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(77,94) rotate(180)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(45,62) rotate(270)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><circle cx="233" cy="62" r="17" fill="#c0d9fb"/><text x="233" y="68">Cl⁻</text><g transform="translate(233,30) rotate(180)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(265,62) rotate(270)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(233,94) rotate(360)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><g transform="translate(201,62) rotate(450)"><path d="M-13 -16L0 0L13 -16" stroke="#444" stroke-width="3"/><circle cy="0" r="9" fill="#eba978"/><circle cx="-13" cy="-16" r="6" fill="#a9ccf2"/><circle cx="13" cy="-16" r="6" fill="#a9ccf2"/></g><text x="77" y="134">Кислородом</text><text x="233" y="134">Водородом</text></svg><figcaption>Оранжевый шарик в молекуле воды — кислород, два голубых — водород.</figcaption></figure></article>
 <article><small>03 / Клетка</small><span class="formula">K⁺ &nbsp; Na⁺</span><h3>Работа мембраны</h3><p>В нервной клетке калия обычно больше внутри, а натрия снаружи.</p><p>Когда открываются ионные каналы, ионы проходят через мембрану. Это меняет разность электрических потенциалов и помогает передавать нервный импульс.</p></article>
 </div>
-<p class="note"><b>А если снаружи больше соли?</b> Если мембрана пропускает воду, но плохо пропускает соль, в более концентрированном солевом растворе животная клетка теряет воду и уменьшается. Такое движение воды через мембрану называют осмосом.</p><figure class="diagram"><svg role="img" viewBox="0 0 310 140"><title>Осмос в животной клетке</title><desc>В более концентрированном растворе вода выходит из клетки, объём клетки уменьшается.</desc><defs><marker id="arrow-os" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9370f"/></marker></defs><ellipse cx="68" cy="63" rx="43" ry="36" fill="#dce8fa" stroke="#49647c" stroke-width="2"/><ellipse cx="240" cy="63" rx="29" ry="25" fill="#dce8fa" stroke="#49647c" stroke-width="2"/><path d="M37 62H103 M119 62H185" stroke="#a9370f" stroke-width="3" marker-end="url(#arrow-os)"/><text x="71" y="125">Вода выходит</text><text x="243" y="125">Клетка сжалась</text></svg><figcaption>Стрелка показывает суммарное движение воды.</figcaption></figure>
+<p class="note"><b>А если снаружи больше соли?</b> Если мембрана пропускает воду, но плохо пропускает соль, в более концентрированном солевом растворе животная клетка теряет воду и уменьшается. Такое движение воды через мембрану называют осмосом.</p><figure class="diagram"><svg role="img" viewBox="0 0 310 140"><title>Осмос в животной клетке</title><desc>В более концентрированном растворе вода выходит из клетки, объём клетки уменьшается.</desc><defs><marker id="arrow-os" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9370f"/></marker></defs><ellipse cx="68" cy="63" rx="43" ry="36" fill="#dce8fa" stroke="#49647c" stroke-width="2"/><ellipse cx="240" cy="63" rx="29" ry="25" fill="#dce8fa" stroke="#49647c" stroke-width="2"/><path d="M37 62H103 M119 62H185" stroke="#a9370f" stroke-width="3" marker-end="url(#arrow-os)"/><text x="71" y="125">Вода выходит</text><text x="232" y="125">Клетка сжалась</text></svg><figcaption>Стрелка показывает суммарное движение воды.</figcaption></figure>
 <aside class="curriculum"><small>Школьная основа</small><details class="lesson"><summary>Почему свойства воды важны для клетки</summary><div><p>Полярность молекулы воды позволяет ей образовывать водородные связи с соседними молекулами воды и некоторыми другими молекулами. Много таких связей помогают воде медленно нагреваться и остывать, сглаживая перепады температуры.</p><p><b>Гидрофильные</b> частицы и группы хорошо взаимодействуют с водой (например, ионы и полярные головки фосфолипидов). <b>Гидрофобные</b> части (например, хвосты фосфолипидов) с водой взаимодействуют слабо. Поэтому фосфолипиды выстраиваются в двойной слой.</p></div></details><details class="lesson"><summary>Минеральные ионы и осмотический баланс</summary><div><p>Растворённые ионы поддерживают водный баланс и электрический потенциал мембраны; фосфатные соединения помогают сдерживать резкие изменения pH. В более разбавленном растворе вода поступает в клетку. У растений клеточная стенка сопротивляется увеличению объёма, и возникает <b>тургор</b> (давление содержимого клетки на стенку). Если концентрации веществ, не проходящих через мембрану, по обе стороны равны, нет суммарного движения воды из-за разницы концентраций.</p></div></details></aside></section>
 <section hidden id="org">
 <h2>Органические вещества</h2><p style="margin-bottom:18px">Сравните, из чего они состоят и какую работу выполняют в клетке.</p>
@@ -254,7 +234,7 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 <p class="note"><b>Почему крахмал и целлюлоза так различаются?</b> Оба состоят из остатков глюкозы, но связи между ними устроены по-разному. Цепи целлюлозы образуют прочные волокна, а крахмал удобно хранить в виде зёрен.</p><figure class="diagram"><svg role="img" viewBox="0 0 310 140"><title>Цепи крахмала и целлюлозы</title><desc>На условной схеме показан изгибающийся участок цепи крахмала и прямой участок цепи целлюлозы.</desc><polyline points="25,36 52,29 76,42 102,48 128,31 154,29 180,44" fill="none" stroke="#77563e" stroke-width="3"/><circle cx="25" cy="36" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="52" cy="29" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="76" cy="42" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="102" cy="48" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="128" cy="31" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="154" cy="29" r="8" fill="#ffc29b" stroke="#262b30"/><circle cx="180" cy="44" r="8" fill="#ffc29b" stroke="#262b30"/><text x="248" y="42">Крахмал</text><polyline points="25,103 51,103 77,103 103,103 129,103 155,103 181,103" fill="none" stroke="#77563e" stroke-width="3"/><circle cx="25" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="51" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="77" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="103" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="129" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="155" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><circle cx="181" cy="103" r="8" fill="#a5d7c4" stroke="#262b30"/><text x="248" y="109">Целлюлоза</text></svg><figcaption>Кружок — остаток глюкозы. У амилозы (компонента крахмала) цепь может закручиваться, у целлюлозы цепи вытянуты.</figcaption></figure>
 <article id="membrane-work" data-family="code"><h3>Мембрана: где находятся хвосты?</h3>
 <p class="mem-instruction" id="mem-instruction">Выберите область, в которой находятся гидрофобные хвосты фосфолипидов.</p>
-<figure id="membrane-diagram" class="diagram"><div class="mem-figure"><svg role="img" viewBox="0 0 310 140"><title>Двойной слой фосфолипидов</title><desc>Вода с обеих сторон мембраны. На схеме два ряда круглых деталей с тонкими линиями, отходящими от каждого круга.</desc><text x="155" y="21">Вода</text><text x="155" y="134">Вода</text><g class="mem-guides" aria-hidden="true"><path class="mem-guide" d="M22 23h25m-25 50h25m-25 50h25"/><text class="mem-marker" x="10" y="19">А</text><text class="mem-marker" x="10" y="69">Б</text><text class="mem-marker" x="10" y="119">В</text></g><path d="M28 44v12l-4 10 M34 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="31" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M28 106v-12l-4 -10 M34 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="31" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M59 44v12l-4 10 M65 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="62" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M59 106v-12l-4 -10 M65 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="62" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M90 44v12l-4 10 M96 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="93" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M90 106v-12l-4 -10 M96 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="93" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M121 44v12l-4 10 M127 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="124" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M121 106v-12l-4 -10 M127 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="124" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M152 44v12l-4 10 M158 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="155" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M152 106v-12l-4 -10 M158 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="155" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M183 44v12l-4 10 M189 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="186" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M183 106v-12l-4 -10 M189 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="186" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M214 44v12l-4 10 M220 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="217" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M214 106v-12l-4 -10 M220 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="217" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M245 44v12l-4 10 M251 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="248" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M245 106v-12l-4 -10 M251 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="248" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M276 44v12l-4 10 M282 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="279" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M276 106v-12l-4 -10 M282 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="279" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/></svg><div class="mem-target" role="group" aria-labelledby="mem-instruction"><button type="button" data-area="water" aria-pressed="false" aria-label="А: над мембраной">А</button><button type="button" data-area="inner" aria-pressed="false" aria-label="Б: между рядами">Б</button><button type="button" data-area="below" aria-pressed="false" aria-label="В: под мембраной">В</button></div></div><figcaption>Срез мембраны: вода находится сверху и снизу.</figcaption></figure>
+<figure id="membrane-diagram" class="diagram"><div class="mem-figure"><svg role="img" viewBox="-4 -7 318 158"><title>Двойной слой фосфолипидов</title><desc>Вода с обеих сторон мембраны. На схеме два ряда круглых деталей с тонкими линиями, отходящими от каждого круга.</desc><text x="155" y="21">Вода</text><text x="155" y="134">Вода</text><g class="mem-guides" aria-hidden="true"><path class="mem-guide" d="M22 23h25m-25 50h25m-25 50h25"/><text class="mem-marker" x="10" y="19">А</text><text class="mem-marker" x="10" y="69">Б</text><text class="mem-marker" x="10" y="119">В</text></g><path d="M28 44v12l-4 10 M34 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="31" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M28 106v-12l-4 -10 M34 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="31" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M59 44v12l-4 10 M65 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="62" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M59 106v-12l-4 -10 M65 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="62" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M90 44v12l-4 10 M96 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="93" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M90 106v-12l-4 -10 M96 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="93" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M121 44v12l-4 10 M127 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="124" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M121 106v-12l-4 -10 M127 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="124" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M152 44v12l-4 10 M158 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="155" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M152 106v-12l-4 -10 M158 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="155" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M183 44v12l-4 10 M189 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="186" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M183 106v-12l-4 -10 M189 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="186" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M214 44v12l-4 10 M220 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="217" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M214 106v-12l-4 -10 M220 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="217" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M245 44v12l-4 10 M251 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="248" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M245 106v-12l-4 -10 M251 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="248" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M276 44v12l-4 10 M282 44v12l4 10" stroke="#77563e" stroke-width="2.5"/><circle cx="279" cy="44" r="7" fill="#a5d7c4" stroke="#262b30"/><path d="M276 106v-12l-4 -10 M282 106v-12l4 -10" stroke="#77563e" stroke-width="2.5"/><circle cx="279" cy="106" r="7" fill="#a5d7c4" stroke="#262b30"/></svg><div class="mem-target" role="group" aria-labelledby="mem-instruction"><button type="button" data-area="water" aria-pressed="false" aria-label="А: над мембраной">А</button><button type="button" data-area="inner" aria-pressed="false" aria-label="Б: между рядами">Б</button><button type="button" data-area="below" aria-pressed="false" aria-label="В: под мембраной">В</button></div></div><figcaption>Срез мембраны: вода находится сверху и снизу.</figcaption></figure>
 <p id="mem-feedback" role="status"></p></article>
 <div class="bio-diagrams visual-inset" aria-label="Схемы органических веществ">
 <article data-family="protein"><h3>Белок: четыре уровня строения</h3><figure class="diagram bio-diagram"><svg role="img" viewBox="0 0 360 168"><title>Четыре уровня структуры белка</title><desc>Первичная: цепочка аминокислот. Вторичная: локальная спираль и складчатый участок. Третичная: одна свёрнутая цепь. Четвертичная: несколько цепей образуют комплекс.</desc><g fill="#f5f0e6" stroke="#d9d8ce"><rect x="5" y="5" width="170" height="75" rx="11"/><rect x="185" y="5" width="170" height="75" rx="11"/><rect x="5" y="88" width="170" height="75" rx="11"/><rect x="185" y="88" width="170" height="75" rx="11"/></g>
@@ -264,7 +244,7 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 <path d="M26 147C27 118 63 118 64 138C65 156 41 153 47 133C51 119 81 125 90 141C103 162 112 121 128 125C142 129 127 152 151 147" stroke="#30726a" stroke-width="5"/>
 <path d="M214 147c-11-12 6-25 17-18s16 19 28 10" stroke="#30726a" stroke-width="7"/><path d="M250 128c6-12 28-10 30 3s-13 24-26 19" stroke="#875624" stroke-width="7"/><path d="M283 144c13-24 29-19 29-5s12 16 21 4" stroke="#5d4a88" stroke-width="7"/></g></svg><figcaption><ol class="protein-legend"><li>Первичная</li><li>Вторичная</li><li>Третичная</li><li>Четвертичная</li></ol>Третичная структура — форма одной цепи. Четвертичная появляется, только когда несколько цепей образуют один белок. Схема условная.</figcaption></figure></article>
 <article data-family="code"><h3>ДНК: пары оснований</h3><figure class="diagram bio-diagram"><svg role="img" viewBox="0 0 360 168"><title>Комплементарные пары в двухцепочечной ДНК</title><desc>Две цепи ДНК. Основание А одной цепи образует пару с Т другой, а Г — с Ц.</desc><path d="M76 36Q59 76 76 136M284 36Q301 76 284 136" fill="none" stroke="#526674" stroke-width="5"/>
-<text x="72" y="23" class="minor">Цепь 1</text><text x="285" y="23" class="minor">Цепь 2</text>
+<text x="72" y="27" class="minor">Цепь 1</text><text x="285" y="27" class="minor">Цепь 2</text>
 <g stroke="#4a5660" stroke-width="3" stroke-dasharray="5 5"><path d="M127 63H233M127 105H233"/></g>
 <g stroke="#38434c" stroke-width="1.5"><rect x="88" y="48" width="45" height="30" rx="8" fill="#c3e7d9"/><rect x="227" y="48" width="45" height="30" rx="8" fill="#f8d599"/><rect x="88" y="90" width="45" height="30" rx="8" fill="#c9dcf5"/><rect x="227" y="90" width="45" height="30" rx="8" fill="#e6d5ef"/></g>
 <text x="110" y="69">А</text><text x="250" y="69">Т</text><text x="110" y="111">Г</text><text x="250" y="111">Ц</text>
