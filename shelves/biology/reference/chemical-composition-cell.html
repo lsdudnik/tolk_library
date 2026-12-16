@@ -43,7 +43,7 @@ small{display:block;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10p
 #card{position:relative;overflow:hidden;isolation:isolate}
 #card:before{content:'';width:200px;height:200px;position:absolute;right:-48px;top:-88px;background:var(--tile);border-radius:50%;z-index:-1}
 #sign{position:absolute;top:15px;right:25px;font:600 clamp(26px,4vw,var(--fs-hero))/1 var(--material-heading-font)}
-#card h2{margin:8px 0 22px;max-width:70%}
+#card h2{margin:4px 0 18px;max-width:calc(100% - 64px)}
 #card small{margin-bottom:3px}
 p+small,p+p{margin-top:14px}
 aside{padding:21px 0 8px}
@@ -100,7 +100,7 @@ select{min-width:0;width:100%;font-weight:400}
 @media(max-width:690px){.bio-diagrams{grid-template-columns:1fr}}
 
 .visual-inset{margin:20px 0}.visual-inset>article:first-child{grid-column:1/-1}
-.visual-inset>article{min-width:0}.visual-inset h3{margin:0}
+.visual-inset>article{min-width:0}
 .visual-quiz{margin-top:12px;padding:10px 12px;border:1px solid #d9d8ce;border-radius:10px}
 .visual-quiz p{margin:5px 0}.visual-quiz [role=status]{min-height:1em}.dna-answers{display:flex;gap:10px;flex-wrap:wrap;margin:7px 0}
 .dna-answers select{min-width:56px}
@@ -110,9 +110,10 @@ select{min-width:0;width:100%;font-weight:400}
  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
  --paper:var(--material-paper);--ink:var(--material-ink);--rust:var(--material-action);--line:#c8c5bd;--control-border:#857d70;
 }
-h2,h3{font-family:var(--material-heading-font);font-weight:600;line-height:1.16;letter-spacing:-.035em}
-h2{font-size:clamp(20px,3.4vw,var(--fs-title))}
-h3{font-size:var(--fs-body);line-height:1.35;letter-spacing:-.015em}
+.material-title,h2,h3{text-wrap:balance;hyphens:manual}
+h2{margin-bottom:12px;font:500 clamp(20px,3.4vw,var(--fs-title))/1.16 var(--material-heading-font);letter-spacing:-.035em}
+h3,.half h2{margin-bottom:8px;font:500 var(--fs-body)/1.35 var(--material-heading-font);letter-spacing:-.015em}
+#quiz h3,#exam h3{font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
 #org article p,.compact{font-size:var(--fs-body);line-height:1.6}
 small{font:700 var(--fs-meta)/1.5 var(--material-body-font);letter-spacing:.06em}
 .diagram figcaption,#exam .feedback,#number-hint,[role=status]{font-size:var(--fs-hint);line-height:1.5}
@@ -178,9 +179,9 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 #mem-feedback{min-height:1.5em;margin-top:10px}
 
 /* custom: retain the original element selector, large symbol and colored corner. */
-#elements .half>article>h2{font:600 clamp(20px,3.4vw,var(--fs-title))/1.16 var(--material-heading-font);letter-spacing:-.035em}
+.half article:first-child h2{margin-bottom:16px}
 #elements #card p{font:400 var(--fs-body)/1.6 var(--material-body-font);overflow-wrap:anywhere}
-#elements #card small{font:700 var(--fs-meta)/1.5 var(--material-body-font);letter-spacing:.06em}
+#card h2+small,#card p+small{font:700 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
 .card-jump{display:none;color:var(--rust);font:700 var(--fs-hint)/1.5 var(--material-body-font);min-height:44px;align-items:center;text-underline-offset:.2em}
 .card-jump:focus-visible,#card h2:focus-visible{outline:3px solid var(--material-action);outline-offset:3px}
 #card{scroll-margin-block-start:1rem}
@@ -209,6 +210,7 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 .grid>*{min-width:0}
 @media(max-width:580px){.cell-sections button{font-size:var(--fs-hint)}.material .tiles button{padding-inline:0}}
 @media(max-width:400px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.cell-sections{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="material-page">
@@ -329,7 +331,7 @@ function shuffle(list){
 }
 function draw(list,n,last){return [...shuffle(list.filter(q=>!last.includes(q))),...shuffle(list.filter(q=>last.includes(q)))].slice(0,n)}
 let score=0,questions=[],roundPairs=[],position=0;
-function show(html){clearPairObserver(quiz);quiz.innerHTML=html;const heading=quiz.querySelector('h2');heading.tabIndex=-1;if(!quiz.hidden&&!$('practice').hidden)heading.focus()}
+function show(html){clearPairObserver(quiz);quiz.innerHTML=html;const heading=quiz.querySelector('h3');heading.tabIndex=-1;if(!quiz.hidden&&!$('practice').hidden)heading.focus()}
 function launch(){
  questions=shuffle([...new Set(bank.map(q=>q[0]))].flatMap(theme=>draw(bank.filter(q=>q[0]===theme),2,questions)));
  roundPairs=draw(matchBank,4,roundPairs);score=0;position=0;ask();
@@ -337,7 +339,7 @@ function launch(){
 function ask(){
  if(position===questions.length){pairsRound();return}
  const [theme,q,opts,why]=questions[position], a=shuffle(opts), right=a.indexOf(opts[0]);
- show('<small>'+theme+' · вопрос '+(position+1)+' из '+questions.length+'</small><h2>'+q+'</h2><div id="answers">'+a.map(v=>'<button>'+v+'</button>').join('')+'</div><p id="why"></p><div class="row" hidden><button class="primary" id="next">'+(position===questions.length-1?'Собрать пары':'Дальше')+' →</button></div>');
+ show('<small>'+theme+' · вопрос '+(position+1)+' из '+questions.length+'</small><h3>'+q+'</h3><div id="answers">'+a.map(v=>'<button>'+v+'</button>').join('')+'</div><p id="why"></p><div class="row" hidden><button class="primary" id="next">'+(position===questions.length-1?'Собрать пары':'Дальше')+' →</button></div>');
  const buttons=quiz.querySelectorAll('#answers button');
  buttons.forEach((b,j)=>b.onclick=()=>{
  buttons.forEach(x=>x.disabled=true);buttons[right].className='good';
@@ -368,7 +370,7 @@ function observePairOptions(form){
 function clearPairObserver(area){area.querySelector('form')?.pairAbort?.abort()}
 function pairsRound(){
  const choices=shuffle(roundPairs).map(pair=>pair[1]);
- show('<small>Соберите пары · 4 балла</small><h2>Подберите пример или функцию</h2><p>Для каждого понятия выберите свой вариант. Каждый вариант используется один раз.</p><form>'+roundPairs.map(([s])=>'<label>'+s+'<select required><option value="">Выберите вариант</option>'+choices.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('')+'</select><span class="pair-preview" aria-hidden="true" hidden></span></label>').join('')+'<p id="pair-message" role="status"></p><button class="primary">Проверить пары</button></form><div id="summary"></div>');
+ show('<small>Соберите пары · 4 балла</small><h3>Подберите пример или функцию</h3><p>Для каждого понятия выберите свой вариант. Каждый вариант используется один раз.</p><form>'+roundPairs.map(([s])=>'<label>'+s+'<select required><option value="">Выберите вариант</option>'+choices.map((v,j)=>'<option value="'+j+'">'+v+'</option>').join('')+'</select><span class="pair-preview" aria-hidden="true" hidden></span></label>').join('')+'<p id="pair-message" role="status"></p><button class="primary">Проверить пары</button></form><div id="summary"></div>');
  const form=quiz.querySelector('form');form.pairAbort=new AbortController();observePairOptions(form);
  form.onsubmit=e=>{
   e.preventDefault();let count=0,errors=[];
@@ -384,7 +386,7 @@ function pairsRound(){
   $('again').onclick=launch;$('back').onclick=()=>{nav[0].click();nav[0].focus()};
  };
 }
-show('<small>Самопроверка</small><h2>Что запомнилось?</h2><p>Шесть вопросов: по два из каждого раздела. В конце соберите четыре пары. При повторе выпадут другие задания.</p><div class="row"><button class="primary" id="start">Начать</button></div>');
+show('<h3>Что запомнилось?</h3><p>Шесть вопросов: по два из каждого раздела. В конце соберите четыре пары. При повторе выпадут другие задания.</p><div class="row"><button class="primary" id="start">Начать</button></div>');
 $('start').onclick=launch;
 
 const exam=$('exam'),basicMode=$('mode-basic'),examMode=$('mode-exam');
