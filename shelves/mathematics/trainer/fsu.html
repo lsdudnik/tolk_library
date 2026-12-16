@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#D8D6C9">
+<meta name="description" content="Тренажёр по формулам сокращённого умножения: раскрытие скобок и разложение на множители. Пошаговые задания, подсказки, разбор и отчёт.">
+<title>Формулы сокращённого умножения — Толковая методичка</title>
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<style>
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--ok:#1E8E5A;--bad:#C93C50;
+--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font:var(--fs-body)/1.55 var(--body)}
+.tm{width:min(1440px,calc(100% - 32px));margin:8px auto 32px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
+#nl{display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:700 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
+.nav-toggle span{color:var(--or);font:700 var(--fs-body) var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+#nav.collapsed #nl{display:none}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.top h2{flex:1;min-width:0}.top .btn{flex:0 0 auto}
+.top #fs{width:26px;height:26px;min-height:0;padding:0;margin:-2px 0 0 auto;font:700 16px/1 var(--mono);display:grid;place-items:center}
+#nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer}
+#nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
+#nl button:disabled{opacity:.45;cursor:default}
+#nl button:not(:disabled):hover{background:rgba(245,245,245,.7)}
+#nl button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+#nl button.on b{background:var(--or);border-color:var(--or);color:#fff}
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px)}
+h2{margin:0 0 14px;font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:14px 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+.tm p{margin:0 0 12px;max-width:860px}
+.btn{font:700 var(--fs-body) var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer}
+.btn:hover:not(:disabled){background:#FBE0D3}
+.btn.fill{background:var(--or);color:#fff}
+.btn.sec{border-color:var(--bd);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+.chip.on{background:var(--or);color:#fff}
+.q{background:#EEE9DA;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;margin:10px 0;max-width:none}
+.q:empty{display:none}.q p{margin:0 0 6px;max-width:none}
+.msg{min-height:26px;font-weight:700}.msg:empty{display:none}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.eqbig{font:700 clamp(24px,4vw,var(--fs-hero))/1.25 var(--mono);margin:6px 0 14px;overflow-wrap:anywhere}
+input[type=text]{font:700 var(--fs-body) var(--mono);width:120px;padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=text].wide{width:min(260px,100%)}
+input[type=text]:disabled,select:disabled{background:#ECECEC}
+select{font:700 var(--fs-body) var(--mono);padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+.fl{display:inline-flex;gap:8px;align-items:center;margin:4px 18px 8px 0;font:700 var(--fs-body) var(--mono)}
+.cols{display:grid;gap:0 40px;align-items:start}.cols>*{min-width:0}
+@media screen and (min-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}br.d{display:none}}
+.mono{font-family:var(--mono);font-weight:700}
+table{border-collapse:collapse;width:100%;font:var(--fs-code)/1.45 var(--body);margin:10px 0}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#EEE9DA}tr{break-inside:avoid}
+.leg{font-size:var(--fs-hint);color:var(--mut);max-width:860px}
+.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}
+.card.is-report{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.setup-actions{margin-top:24px}
+ol,ul{margin:0 0 12px;padding-left:22px;max-width:860px}li{margin:0 0 6px}.q ol{margin:0}.leg ul ul{margin:4px 0}
+.card{overflow-wrap:break-word}
+.full p,.full h3,.full ul,.full ol{max-width:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0;max-width:980px}
+.fgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fcard{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:10px 12px}
+.fcard .nm{font-size:var(--fs-hint);color:var(--mut);margin-bottom:4px}
+.fcard .fm{font:700 var(--fs-code)/1.5 var(--mono)}
+.stepbox{border:1px solid var(--bd);border-radius:6px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.55);max-width:920px}
+.stepbox h3{margin:0 0 8px;font:700 var(--fs-body) var(--body);letter-spacing:0;display:flex;gap:10px;align-items:center}
+.stepn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 var(--fs-hint) var(--mono)}
+.stepbox.done .stepn{background:var(--ok)}
+.stepbox.done{border-color:rgba(30,142,90,.35);background:#F3FAF6}
+.stepbox.locked{opacity:.55}
+#demo input{accent-color:var(--or);width:min(140px,35vw)}
+#attempts{display:inline-block;font:700 var(--fs-body) var(--mono)}
+.is-report td{overflow-wrap:anywhere}
+.stepbox.hiddenstep{display:none}
+.choice{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);font:500 var(--fs-body) var(--body);cursor:pointer}
+.choice:hover:not(:disabled){border-color:var(--or2);background:#FFF8F5}
+.choice .cf{display:block;font:700 var(--fs-hint) var(--mono);color:var(--oi);margin-top:2px}
+.choice.good{border-color:var(--ok);background:#EFF8F2}
+.choice.badpick{border-color:var(--bad);background:#FBF0F2}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0}
+.slots{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:10px 0}
+.slot{display:flex;flex-direction:column;gap:4px}
+.slot label{font:700 var(--fs-hint) var(--mono);color:var(--mut)}
+.slot.slot-inline{flex-direction:row;align-items:center;gap:8px}
+.slot.slot-inline label{margin:0;white-space:nowrap;font-size:var(--fs-body);color:var(--ink)}
+.slot input{width:140px}.slot input.sm{width:110px}
+.hintbox{margin-top:10px;padding:10px 12px;border-radius:6px;background:#FFF7E8;border:1px solid #EED9A8;font-size:var(--fs-hint);max-width:860px}
+.hintbox:empty{display:none}
+.kbd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kbd button{font:700 var(--fs-hint) var(--mono);padding:6px 10px;min-height:36px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.kbd button:hover{background:#FBE0D3;border-color:var(--or2)}
+.smallmut{font-size:var(--fs-hint);color:var(--mut)}
+@media screen and (max-width:820px){.tm,.tm.nav-collapsed{grid-template-columns:1fr;gap:12px}#nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start}#nl{position:static;flex-direction:row;flex-wrap:wrap}.nav-toggle{width:auto;flex:0 0 auto}.nav-collapsed .nav-toggle{width:auto;padding:10px 12px}.nav-collapsed .nav-toggle .label{display:inline}#nl button span{display:none}}
+@media screen and (max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:6px;margin:0 0 10px;background:#fff}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 110px;color:var(--mut);font-weight:700}td:last-child{border-bottom:0}.slot input,.slot input.sm{width:120px}.fgrid.two{grid-template-columns:1fr}}
+.print-head{display:none}
+@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nav,#fs,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
+</style>
+</head>
+<body>
+<h1 class="visually-hidden">Формулы сокращённого умножения</h1>
+<div class="print-head"><img src="/assets/images/favicon.svg" width="36" height="36" alt=""><span>Толковая<br>методичка</span></div>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание">
+<button type="button" class="nav-toggle" id="navt" aria-controls="nl" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button>
+<div id="nl"></div>
+</nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+</div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M='−';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+
+/* ===== Формулы ===== */
+const FORMULAS=[
+ {id:'sq_sum',level:1,name:'Квадрат суммы',short:'(a + b)²',expandLhs:'(a + b)²',factorLhs:'a² + 2ab + b²',expandPattern:'(a + b)² = a² + 2ab + b²',factorPattern:'a² + 2ab + b² = (a + b)²'},
+ {id:'sq_diff',level:1,name:'Квадрат разности',short:'(a − b)²',expandLhs:'(a − b)²',factorLhs:'a² − 2ab + b²',expandPattern:'(a − b)² = a² − 2ab + b²',factorPattern:'a² − 2ab + b² = (a − b)²'},
+ {id:'diff_sq',level:1,name:'Разность квадратов',short:'a² − b²',expandLhs:'(a − b)(a + b)',factorLhs:'a² − b²',expandPattern:'(a − b)(a + b) = a² − b²',factorPattern:'a² − b² = (a − b)(a + b)'},
+ {id:'cube_sum',level:2,name:'Куб суммы',short:'(a + b)³',expandLhs:'(a + b)³',factorLhs:'a³ + 3a²b + 3ab² + b³',expandPattern:'(a + b)³ = a³ + 3a²b + 3ab² + b³',factorPattern:'a³ + 3a²b + 3ab² + b³ = (a + b)³'},
+ {id:'cube_diff',level:2,name:'Куб разности',short:'(a − b)³',expandLhs:'(a − b)³',factorLhs:'a³ − 3a²b + 3ab² − b³',expandPattern:'(a − b)³ = a³ − 3a²b + 3ab² − b³',factorPattern:'a³ − 3a²b + 3ab² − b³ = (a − b)³'},
+ {id:'sum_cubes',level:2,name:'Сумма кубов',short:'a³ + b³',expandLhs:'(a + b)(a² − ab + b²)',factorLhs:'a³ + b³',expandPattern:'(a + b)(a² − ab + b²) = a³ + b³',factorPattern:'a³ + b³ = (a + b)(a² − ab + b²)'},
+ {id:'diff_cubes',level:2,name:'Разность кубов',short:'a³ − b³',expandLhs:'(a − b)(a² + ab + b²)',factorLhs:'a³ − b³',expandPattern:'(a − b)(a² + ab + b²) = a³ − b³',factorPattern:'a³ − b³ = (a − b)(a² + ab + b²)'}
+];
+const FBY=id=>FORMULAS.find(f=>f.id===id);
+
+/* ===== Одночлены ===== */
+const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+const toSup=n=>n===1?'':String(n).split('').map(ch=>SUP[ch]||ch).join('');
+function normVars(v){const o={};Object.keys(v||{}).sort().forEach(k=>{const e=+v[k];if(e>0)o[k]=e});return o}
+function mono(coeff,vars={}){return{coeff:+coeff,vars:normVars(vars)}}
+function fmtMono(m){if(!m)return'';if(m.coeff===0)return'0';const ks=Object.keys(m.vars).sort(),has=ks.length>0;let p='';
+ if(m.coeff===-1&&has)p=M; else if(m.coeff===1&&has)p=''; else if(m.coeff<0)p=M+Math.abs(m.coeff); else p=String(m.coeff);
+ return p+ks.map(v=>v+toSup(m.vars[v])).join('')}
+function powMono(m,p){const nv={};Object.keys(m.vars).forEach(k=>nv[k]=m.vars[k]*p);return mono(Math.pow(m.coeff,p),nv)}
+function mulMono(a,b,s=1){const nv={...a.vars};Object.keys(b.vars).forEach(k=>nv[k]=(nv[k]||0)+b.vars[k]);return mono(a.coeff*b.coeff*s,nv)}
+function eqMono(a,b){if(!a||!b)return false;if(a.coeff!==b.coeff)return false;const k1=Object.keys(a.vars),k2=Object.keys(b.vars);if(k1.length!==k2.length)return false;return k1.every(k=>a.vars[k]===b.vars[k])}
+function parseMono(raw){if(typeof raw!=='string')return null;let s=raw.trim();if(!s)return null;
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(ch=>SUPD[ch]||'').join(''));
+ // нормализация: кириллица -> латиница, скобки/лишние знаки, запятая -> точка
+ const cyr={'а':'a','А':'a','в':'b','В':'b','с':'c','С':'c','е':'e','Е':'e','н':'h','Н':'h','к':'k','К':'k','м':'m','М':'m','о':'o','О':'o','р':'p','Р':'p','т':'t','Т':'t','х':'x','Х':'x','у':'y','У':'y'};
+ s=s.replace(/[А-Яа-яЁё]/g,ch=>cyr[ch]||ch);
+ s=s.replace(/[(){}\[\]]/g,'');
+ s=s.replace(/\s+/g,'').replace(/[*·⋅×]/g,'').replace(/[−–—]/g,'-').replace(/\*\*/g,'^').replace(/,/g,'.');
+ // убрать ведущий '+' у всего выражения
+ if(s[0]==='+') s=s.slice(1);
+ if(!s) return null;
+ if(!/^[+-]?\d*([a-zA-Z](\^?\d+)?)?([a-zA-Z](\^?\d+)?)*$/.test(s))return null;
+ let sign=1;if(s[0]==='-'){sign=-1;s=s.slice(1)}else if(s[0]==='+')s=s.slice(1);
+ if(!s)return null; const cm=s.match(/^(\d+)/); const coeff=cm?+cm[1]:1; const rest=cm?s.slice(cm[1].length):s;
+ const vars={}; if(rest){const re=/([a-zA-Z])(?:\^?(\d+))?/g; let used=0,m; while((m=re.exec(rest))){if(m.index!==used)return null;const letter=m[1].toLowerCase();const exp=m[2]?+m[2]:1;if(exp<=0)return null;vars[letter]=(vars[letter]||0)+exp;used=re.lastIndex;} if(used!==rest.length)return null;}
+ return mono(sign*coeff,vars)}
+
+/* ===== Генерация задания ===== */
+function genTask(level, dirSet, formula){
+ const direction=dirSet==='all'?pick(['expand','factor']):dirSet;
+ const pairs=[['x','y'],['a','b'],['m','n'],['c','d'],['p','q']];
+ const [v1,v2]=pick(pairs);
+ const isCube=formula.level===2;
+ let A,B;
+ if(level===1){
+  const t=ri(1,3);
+  if(t===1){A=mono(1,{[v1]:1}); B=mono(ri(2,7),{});} 
+  else if(t===2){A=mono(ri(2,5),{[v1]:1}); B=mono(ri(1,5),{});} 
+  else {A=mono(ri(1,4),{[v1]:1}); B=mono(ri(1,4),{[v2]:1});}
+ } else if(level===2){
+  const t=ri(1,3);
+  if(t===1){A=mono(1,{[v1]:1}); B=mono(ri(1,4),{});} 
+  else if(t===2){A=mono(ri(2,3),{[v1]:1}); B=mono(ri(1,2),{});} 
+  else {A=mono(1,{[v1]:1}); B=mono(ri(1,2),{[v2]:1});}
+ } else {
+  const maxC=isCube?3:6; const eA=isCube?pick([1,1,2]):pick([1,2]); const eB=isCube?1:pick([1,2]); const two=Math.random()<0.55;
+  A=mono(ri(2,maxC),{[v1]:eA}); B=two?mono(ri(1,maxC),{[v2]:eB}):mono(ri(2,maxC),{});
+ }
+ const T={a:A,b:B,a2:powMono(A,2),b2:powMono(B,2),ab:mulMono(A,B,1),twoAb:mulMono(A,B,2),a3:powMono(A,3),b3:powMono(B,3),threeA2b:mulMono(powMono(A,2),B,3),threeAb2:mulMono(A,powMono(B,2),3)};
+ const F={}; Object.keys(T).forEach(k=>F[k]=fmtMono(T[k]));
+ let expr='';
+ if(direction==='expand'){
+  if(formula.id==='sq_sum') expr=`(${F.a} + ${F.b})²`;
+  if(formula.id==='sq_diff') expr=`(${F.a} ${M} ${F.b})²`;
+  if(formula.id==='diff_sq') expr=`(${F.a} ${M} ${F.b})(${F.a} + ${F.b})`;
+  if(formula.id==='cube_sum') expr=`(${F.a} + ${F.b})³`;
+  if(formula.id==='cube_diff') expr=`(${F.a} ${M} ${F.b})³`;
+  if(formula.id==='sum_cubes') expr=`(${F.a} + ${F.b})(${F.a2} ${M} ${F.ab} + ${F.b2})`;
+  if(formula.id==='diff_cubes') expr=`(${F.a} ${M} ${F.b})(${F.a2} + ${F.ab} + ${F.b2})`;
+ } else {
+  if(formula.id==='sq_sum') expr=`${F.a2} + ${F.twoAb} + ${F.b2}`;
+  if(formula.id==='sq_diff') expr=`${F.a2} ${M} ${F.twoAb} + ${F.b2}`;
+  if(formula.id==='diff_sq') expr=`${F.a2} ${M} ${F.b2}`;
+  if(formula.id==='cube_sum') expr=`${F.a3} + ${F.threeA2b} + ${F.threeAb2} + ${F.b3}`;
+  if(formula.id==='cube_diff') expr=`${F.a3} ${M} ${F.threeA2b} + ${F.threeAb2} ${M} ${F.b3}`;
+  if(formula.id==='sum_cubes') expr=`${F.a3} + ${F.b3}`;
+  if(formula.id==='diff_cubes') expr=`${F.a3} ${M} ${F.b3}`;
+ }
+ const instruction = direction==='expand' ? 'Преобразуйте выражение в многочлен стандартного вида:' : 'Разложите выражение на множители по формуле:';
+ return {formula,direction,A,B,T,F,expr,instruction,slots:null};
+}
+
+function buildSlots(task){
+ const {formula,direction,T,F}=task; const id=formula.id;
+ if(direction==='expand'){
+  if(id==='sq_sum'||id==='sq_diff') return {slots:[{id:'t1',label:'первый квадрат',ph:'a²',expect:T.a2},{id:'s1',label:'знак',kind:'sign',expect:id==='sq_sum'?'+':'-'},{id:'t2',label:'удвоенное произведение',ph:'2ab',expect:T.twoAb,w:'wide'},{id:'s2',label:'знак',kind:'sign',expect:'+'},{id:'t3',label:'второй квадрат',ph:'b²',expect:T.b2}],answer:`${F.a2} ${id==='sq_sum'?'+':M} ${F.twoAb} + ${F.b2}`};
+  if(id==='diff_sq') return {slots:[{id:'t1',label:'a²',ph:'a²',expect:T.a2},{id:'s1',label:'знак',kind:'sign',expect:'-'},{id:'t2',label:'b²',ph:'b²',expect:T.b2}],answer:`${F.a2} ${M} ${F.b2}`};
+  if(id==='cube_sum'||id==='cube_diff') return {slots:[{id:'t1',label:'a³',ph:'a³',expect:T.a3},{id:'s1',label:'знак',kind:'sign',expect:id==='cube_sum'?'+':'-'},{id:'t2',label:'3a²b',ph:'3a²b',expect:T.threeA2b},{id:'s2',label:'знак',kind:'sign',expect:'+'},{id:'t3',label:'3ab²',ph:'3ab²',expect:T.threeAb2},{id:'s3',label:'знак',kind:'sign',expect:id==='cube_sum'?'+':'-'},{id:'t4',label:'b³',ph:'b³',expect:T.b3}],answer:`${F.a3} ${id==='cube_sum'?'+':M} ${F.threeA2b} + ${F.threeAb2} ${id==='cube_sum'?'+':M} ${F.b3}`};
+  if(id==='sum_cubes'||id==='diff_cubes') return {slots:[{id:'t1',label:'a³',ph:'a³',expect:T.a3},{id:'s1',label:'знак',kind:'sign',expect:id==='sum_cubes'?'+':'-'},{id:'t2',label:'b³',ph:'b³',expect:T.b3}],answer:`${F.a3} ${id==='sum_cubes'?'+':M} ${F.b3}`};
+ }
+ // factor
+ if(id==='sq_sum'||id==='sq_diff') return {slots:[{id:'p1',label:'(',kind:'static',text:'('},{id:'t1',label:'a',ph:'a',expect:T.a},{id:'s1',label:'знак',kind:'sign',expect:id==='sq_sum'?'+':'-'},{id:'t2',label:'b',ph:'b',expect:T.b},{id:'p2',label:')',kind:'static',text:')²'}],answer:`(${F.a} ${id==='sq_sum'?'+':M} ${F.b})²`};
+ if(id==='diff_sq') return {slots:[{id:'p1',kind:'static',text:'('},{id:'t1',label:'a',ph:'a',expect:T.a},{id:'s1',label:'знак',kind:'sign',expect:'-'},{id:'t2',label:'b',ph:'b',expect:T.b},{id:'p2',kind:'static',text:')('},{id:'t3',label:'a',ph:'a',expect:T.a},{id:'s2',label:'знак',kind:'sign',expect:'+'},{id:'t4',label:'b',ph:'b',expect:T.b},{id:'p3',kind:'static',text:')'}],answer:`(${F.a} ${M} ${F.b})(${F.a} + ${F.b})`};
+ if(id==='cube_sum'||id==='cube_diff') return {slots:[{id:'p1',kind:'static',text:'('},{id:'t1',label:'a',ph:'a',expect:T.a},{id:'s1',label:'знак',kind:'sign',expect:id==='cube_sum'?'+':'-'},{id:'t2',label:'b',ph:'b',expect:T.b},{id:'p2',kind:'static',text:')³'}],answer:`(${F.a} ${id==='cube_sum'?'+':M} ${F.b})³`};
+ if(id==='sum_cubes'||id==='diff_cubes') return {slots:[{id:'p1',kind:'static',text:'('},{id:'t1',label:'a',ph:'a',expect:T.a},{id:'s1',label:'знак',kind:'sign',expect:id==='sum_cubes'?'+':'-'},{id:'t2',label:'b',ph:'b',expect:T.b},{id:'p2',kind:'static',text:')('},{id:'t3',label:'a²',ph:'a²',expect:T.a2},{id:'s2',label:'знак',kind:'sign',expect:id==='sum_cubes'?'-':'+'},{id:'t4',label:'ab',ph:'ab',expect:T.ab},{id:'s3',label:'знак',kind:'sign',expect:'+'},{id:'t5',label:'b²',ph:'b²',expect:T.b2},{id:'p3',kind:'static',text:')'}],answer:`(${F.a} ${id==='sum_cubes'?'+':M} ${F.b})(${F.a2} ${id==='sum_cubes'?M:'+'} ${F.ab} + ${F.b2})`};
+}
+
+/* ===== Состояние ===== */
+const STEPS=['Что это','Формулы','Как пользоваться','Настройка','Тренировка','Отчёт'];
+const MODES={all:'Все направления',expand:'Только раскрытие',factor:'Только разложение'};
+const LEVELS={1:'Квадраты',2:'Кубы',3:'Смешанный'};
+const S={step:0,name:'',n:5,mode:'all',level:1,list:[],i:0,res:[],done:0,cur:null};
+const card=()=>$('#card');
+const NAV_KEY='tolk-fsu-nav-collapsed',navEl=$('#nav'),navToggle=$('#navt');
+function setNavCollapsed(c,persist=true){navEl.classList.toggle('collapsed',c);$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));const label=c?'Развернуть меню разделов':'Свернуть меню разделов';navToggle.setAttribute('aria-label',label);navToggle.title=label;navToggle.lastElementChild.textContent=c?'›':'‹';if(persist){try{localStorage.setItem(NAV_KEY,c?'1':'0')}catch(e){}}}
+let navSaved=false;try{navSaved=localStorage.getItem(NAV_KEY)==='1'}catch(e){} setNavCollapsed(navSaved,false);
+navToggle.onclick=()=>setNavCollapsed(!navEl.classList.contains('collapsed'));
+const KEY='tolk-fsu-v1',elTime=e=>(e.acc||0)+(Date.now()-e.t0);
+function save(){try{const e=S.cur;if(S.step===4&&e&&!e.fin){e.acc=elTime(e);e.t0=Date.now()}localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='cur'?undefined:v))}catch(_){} }
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
+ if(!o||!Array.isArray(o.list)||!Array.isArray(o.res)||!Number.isInteger(o.i)||!Number.isInteger(o.n)) return;
+ if(o.n!==o.list.length || o.i<0 || o.i>o.n) return;
+ if(![0,1,2,3,4,5].includes(o.step)) return;
+ if(!['all','expand','factor'].includes(o.mode)) o.mode='all';
+ if(![1,2,3].includes(o.level)) o.level=1;
+ Object.assign(S,o); S.cur=null;
+ if(S.step===4){
+  if(!S.list.length){S.step=3; return;}
+  if(S.i>=S.n){S.done=1;S.step=5;}
+  else {const e=S.list[S.i]; if(e&&e.fin){S.i++; if(S.i>=S.n){S.done=1;S.step=5}} else if(e){e.t0=Date.now()} else {S.step=3;}}
+ }
+ if(S.step===5 && !S.done) S.step=3;
+}catch(_){}}
+const pager=(p,n)=>(p!=null?`<button class="btn sec" data-go="${p}">Назад</button>`:'')+(n!=null?`<button class="btn fill" data-go="${n}">Дальше</button>`:'');
+function go(s){S.step=s;render()}
+function render(){const nl=$('#nl');nl.innerHTML='';
+ STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);b.onclick=()=>go(i);nl.append(b)});
+ $('#bar').style.width=(S.step===4?S.i/S.n*100:S.step/5*100)+'%';
+ card().innerHTML=''; [intro,formulas,howto,setup,train,report][S.step]();
+ card().classList.toggle('is-report',S.step===5);
+ const h2=card().querySelector('h2');
+ if(h2&&document.fullscreenEnabled&&top===self){const topRow=document.createElement('div');topRow.className='top';h2.before(topRow);topRow.appendChild(h2);const fs=E('button','btn','⛶');fs.type='button';fs.id='fs';fs.title='На весь экран';fs.setAttribute('aria-label','На весь экран');fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();topRow.appendChild(fs)}
+ card().onclick=e=>{const g=e.target.dataset&&e.target.dataset.go;if(g!=null)go(+g)}; save();
+}
+
+function intro(){card().innerHTML=`<h2><em>01</em>Что такое формулы сокращённого умножения</h2>
+<div class="cols">
+<div><p>Формулы сокращённого умножения помогают быстро раскрывать скобки и раскладывать выражения на множители без длинного умножения столбиком.</p>
+<p>У каждой формулы есть две стороны. Одну и ту же формулу можно читать слева направо — это <b>раскрытие</b>, а справа налево — <b>разложение на множители</b>.</p></div>
+<div id="demo"><p>Измените числа в скобках и проследите, как меняется удвоенное произведение.</p>
+<label class="fl">a = <output></output><input aria-label="Коэффициент при x" type="range" min="1" max="6" value="3"></label>
+<label class="fl">b = <output></output><input aria-label="Второе слагаемое" type="range" min="1" max="7" value="2"></label>
+<p class="mono" id="identity" aria-live="polite"></p>
+<p>В тренажёре вы будете делать это по шагам: сначала выбрать формулу, потом выделить элементы <span class="mono">a</span> и <span class="mono">b</span>, а затем собрать ответ.</p></div>
+</div>
+<div class="q"><p><b>Совет.</b> Самая частая ошибка — забыть удвоенное произведение <span class="mono">2ab</span> или потерять знак. Поэтому в тренировке знак и каждый блок проверяются отдельно.</p></div>
+${pager(null,1)}`;
+ const [a,b]=$$('#demo input');
+ function update(){
+  const x=+a.value,y=+b.value,term=fmtMono(mono(x,{x:1}));
+  a.previousElementSibling.value=term;
+  b.previousElementSibling.value=y;
+  $('#identity').innerHTML=`(${term} + ${y})² = ${fmtMono(mono(x*x,{x:2}))} + ${2*x*y}x + ${y*y}<br>2ab = 2 · ${term} · ${y} = ${2*x*y}x`;
+ }
+ a.oninput=b.oninput=update; update();
+}
+
+function formulas(){
+ const sq=FORMULAS.filter(f=>f.level===1).map(f=>`<div class="fcard"><div class="nm">${f.name}</div><div class="fm">${esc(f.expandPattern)}</div></div>`).join('');
+ const cu=FORMULAS.filter(f=>f.level===2).map(f=>`<div class="fcard"><div class="nm">${f.name}</div><div class="fm">${esc(f.expandPattern)}</div></div>`).join('');
+ card().innerHTML=`<h2><em>02</em>Семь формул</h2>
+<p>Эти формулы стоит узнавать «в лицо» в обе стороны.</p>
+<h3>Квадраты</h3>
+<div class="fgrid">${sq}</div>
+<h3>Кубы</h3>
+<div class="fgrid two">${cu}</div>
+<div class="q"><p><b>Как читать.</b> <span class="mono">a</span> и <span class="mono">b</span> — это не обязательно одна буква и одно число. Это могут быть выражения вроде <span class="mono">3x</span>, <span class="mono">2y²</span> или <span class="mono">5</span>.</p></div>
+${pager(0,2)}`}
+
+function howto(){card().innerHTML=`<h2><em>03</em>Как пользоваться тренажёром</h2>
+<div class="full">
+<h3>Шаг 1. Формула</h3><p>Посмотрите на структуру выражения: сколько слагаемых, какая степень, какие знаки.</p>
+<h3>Шаг 2. Элементы a и b</h3><p>Выделите, что в выражении играет роль <span class="mono">a</span> и что — роль <span class="mono">b</span>. Не переносите знак из шаблона внутрь <span class="mono">b</span>.</p>
+<h3>Шаг 3. Заполните поля ответа</h3><p>Запишите каждый одночлен в отдельное поле и выберите знаки между ними. На все три шага можно допустить две ошибки. После третьей откроется решение.</p>
+<p>Можно вводить степени как <span class="mono">x^2</span> или <span class="mono">x2</span>, а можно кнопками <span class="mono">²</span> и <span class="mono">³</span>.</p>
+</div>
+<div class="q"><p><b>Подсказки и решение.</b> «Напомнить» показывает образец на похожем задании. «Показать решение» раскрывает текущую задачу, но она не засчитывается.</p></div>
+${pager(1,3)}`}
+
+function setup(){card().innerHTML=`<h2><em>04</em>Настройка тренировки</h2>
+<div class="cols">
+<div><p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p></div>
+<div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. <br class="d">Выберите ник вместе с учителем.</p></div>
+</div>
+<div class="cols">
+<div><h3>Сколько заданий</h3><div class="row" id="cn"></div></div>
+<div><h3>Направление</h3><div class="row" id="md"></div></div>
+</div>
+<div style="margin-top:8px"><h3>Уровень</h3><div class="row" id="lv"></div><p class="smallmut">Уровень 1 — квадраты. Уровень 2 — кубы. Уровень 3 — смешанный набор с коэффициентами и степенями.</p></div>
+<div class="msg bad" id="msg" role="status"></div>
+<div class="setup-actions"><button class="btn fill" id="go">Начать</button>${pager(2,null)}</div>`;
+ const chips=(id,items,cur,set)=>{const h=$(id);items.forEach(([v,t])=>{const b=E('button','btn chip'+(v===cur()?' on':''),t);b.onclick=()=>{set(v);h.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')};h.append(b)})};
+ const counts=[3,5,7,8,10,15];
+ let count=counts.includes(S.n)?S.n:5;
+ chips('#cn',counts.map(x=>[x,x]),()=>count,v=>count=v);
+ chips('#md',Object.entries(MODES),()=>S.mode,v=>S.mode=v);
+ chips('#lv',[[1,'1: квадраты'],[2,'2: кубы'],[3,'3: смешанный']],()=>S.level,v=>S.level=v);
+ $('#go').onclick=()=>{S.name=$('#nm').value.trim(); if(!S.name){$('#msg').textContent='Введите ник.';return}
+  const pool=FORMULAS.filter(f=>S.level===3||f.level===S.level);
+  const bag=[];
+  const plan=Array.from({length:count},()=>{
+   if(!bag.length) bag.push(...pool);
+   return {formula:bag.splice(ri(0,bag.length-1),1)[0],direction:S.mode};
+  });
+  startRound(plan);
+ };
+}
+
+/* ===== Тренировка ===== */
+function freshTask(level,direction,formula,seen){
+ let task;
+ do {task=genTask(level,direction,formula)} while(seen.has(task.expr));
+ seen.add(task.expr);
+ return task;
+}
+function startRound(plan,review=false){
+ const seen=new Set(review?S.list.map(t=>t.expr):[]);
+ const list=plan.map(t=>freshTask(S.level,t.direction,t.formula,seen));
+ Object.assign(S,{list,n:list.length,i:0,res:[],done:0,cur:null,review});
+ go(4);
+}
+function ensureCur(){const e=S.list[S.i]; if(!e.t0) Object.assign(e,{t0:Date.now(),acc:0,att:0,h1:0,h2:0,h3:0,hint:'нет',last:'—',st1:0,st2:0,st3:0,fin:0,show:0,a:'',b:'' ,slotVals:{}}); if(!e.slots) e.slots=buildSlots(e); S.cur=e; return e}
+
+function train(){
+ const e=ensureCur(); $('#bar').style.width=S.i/S.n*100+'%';
+ const dirLabel=e.direction==='expand'?'Раскрытие скобок':'Разложение на множители';
+ const letters=Object.keys({...e.A.vars,...e.B.vars});
+ card().innerHTML=`<h2>${S.review?'Работа над ошибками · ':''}Задание ${S.i+1} из ${S.n} <span id="attempts" role="status">Осталось попыток: ${3-e.att} из 3</span></h2>
+ <p class="smallmut"><span class="mono">${dirLabel}</span> · уровень ${S.level}</p>
+ <div class="eqbig">${esc(e.expr)}</div>
+ <p>${esc(e.instruction)}</p>
+
+ <div class="stepbox ${e.st1?'done':''}" id="sb1">
+  <h3><span class="stepn">1</span>Выберите формулу</h3>
+  <div class="choices" id="choices">${FORMULAS.map(f=>`<button type="button" class="choice" data-fid="${f.id}" ${e.st1?'disabled':''}><span>${f.name}</span><span class="cf">${esc(e.direction==='expand'?f.expandPattern:f.factorPattern)}</span></button>`).join('')}</div>
+  <div class="msg" id="m1"></div>
+ </div>
+
+ <div class="stepbox ${e.st1?(e.st2?'done':''):'locked'}" id="sb2">
+  <h3><span class="stepn">2</span>Выделите элементы a и b</h3>
+  <p class="smallmut">Запишите элементы без знака из шаблона. Пример: для <span class="mono">(3x − 2)²</span> будет <span class="mono">a = 3x</span>, <span class="mono">b = 2</span>.</p>
+  <div class="slots">
+    <div class="slot slot-inline"><label for="ina">a =</label><input type="text" id="ina" autocomplete="off" value="${esc(e.a||'')}" ${(!e.st1||e.st2)?'disabled':''} placeholder="например, 3x"></div>
+    <div class="slot slot-inline"><label for="inb">b =</label><input type="text" id="inb" autocomplete="off" value="${esc(e.b||'')}" ${(!e.st1||e.st2)?'disabled':''} placeholder="например, 2"></div>
+  </div>
+  <div class="kbd" id="kbd2">
+    ${[...letters,'²','³'].map(x=>`<button type="button" data-ins="${esc(x)}">${esc(x)}</button>`).join('')}
+  </div>
+  <div class="row noprint">
+    <button class="btn" id="b2" ${(!e.st1||e.st2)?'disabled':''}>Проверить a и b</button>
+    <button class="btn sec" id="h2" ${(!e.st1||e.st2)?'disabled':''}>Подсказка</button>
+  </div>
+  <div class="msg" id="m2"></div>
+  <div class="hintbox" id="hb2"></div>
+ </div>
+
+ <div class="stepbox ${e.st2?(e.st3?'done':''):'locked'} ${e.st1?'':'hiddenstep'}" id="sb3">
+  <h3><span class="stepn">3</span>Соберите ответ</h3>
+  <p class="smallmut">${e.direction==='expand'?'Заполните блоки результата.':'Соберите множители по шаблону формулы.'}</p>
+  <div class="slots" id="slots"></div>
+  <div class="kbd" id="kbd3">
+    ${[...letters,'²','³','⁴','⁶'].map(x=>`<button type="button" data-ins3="${esc(x)}">${esc(x)}</button>`).join('')}
+  </div>
+  <div class="row noprint">
+    <button class="btn fill" id="b3" ${(!e.st2||e.st3)?'disabled':''}>Проверить ответ</button>
+    <button class="btn sec" id="h3" ${(!e.st2||e.st3)?'disabled':''}>Подсказка</button>
+  </div>
+  <div class="msg" id="m3"></div>
+  <div class="hintbox" id="hb3"></div>
+ </div>
+
+ <div class="q" id="sol" style="${e.show||e.fin&&e.show?'':'display:none'}"></div>
+
+ <div id="act" class="noprint">
+  <button class="btn sec" id="bh">Напомнить пример</button>
+  <button class="btn sec" id="bs" title="Текущее задание не засчитается">Показать решение</button>
+  <button class="btn sec" id="bk">Пропустить</button>
+ </div>`;
+
+ // mark chosen on re-render
+ if(e.st1){
+  const host=$('#choices'); if(host) host.outerHTML = formulaBadge(e);
+  $('#m1').className='msg ok'; $('#m1').textContent='Формула выбрана верно.';
+  $('#sb3').classList.remove('hiddenstep');
+ }
+ renderSlots(e);
+ bindTrain(e);
+ restoreHints(e);
+}
+
+function renderSlots(e){
+ const host=$('#slots'); host.innerHTML='';
+ e.slots.slots.forEach(s=>{
+  if(s.kind==='static'){ const sp=E('div','slot'); sp.innerHTML=`<label>&nbsp;</label><div class="mono" style="padding:10px 2px;font-size:20px">${esc(s.text)}</div>`; host.append(sp); return; }
+  if(s.kind==='sign'){ const d=E('div','slot'); d.innerHTML=`<label>${esc(s.label)}</label><select id="sl_${s.id}" ${(!e.st2||e.st3)?'disabled':''}><option value="+">+</option><option value="-">${M}</option></select>`; host.append(d); const sel=d.querySelector('select'); const v=e.slotVals&&e.slotVals[s.id]; if(v) sel.value=v; sel.onchange=()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=sel.value; save()}; return; }
+  const d=E('div','slot'); d.innerHTML=`<label for="sl_${s.id}">${esc(s.label)}</label><input type="text" id="sl_${s.id}" class="${s.w==='wide'?'wide':'sm'}" autocomplete="off" placeholder="${esc(s.ph||'')}" value="${esc((e.slotVals&&e.slotVals[s.id])||'')}" ${(!e.st2||e.st3)?'disabled':''}>`; host.append(d);
+  const inp=d.querySelector('input'); inp.addEventListener('input',()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=inp.value; save()}); inp.addEventListener('focus',()=>S._focus=inp);
+ });
+}
+
+function restoreHints(e){ if(e.h2s) $('#hb2').innerHTML=e.h2s; if(e.h3s) $('#hb3').innerHTML=e.h3s; if(e.show){ showSolutionBox(e,true); } }
+
+function bindTrain(e){
+ $$('.choice',card()).forEach(b=>b.onclick=()=>pickFormula(e,b.dataset.fid,b));
+ const ina=$('#ina'), inb=$('#inb'); S._focus=ina;
+ [ina,inb].forEach(inp=>{inp.addEventListener('focus',()=>S._focus=inp); inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault(); checkAB(e);}})});
+ [ina,inb].forEach(inp=>inp.oninput=()=>{e.a=ina.value;e.b=inb.value;save()});
+ $$('#kbd2 button,#kbd3 button').forEach(b=>b.onclick=()=>{
+  const box=b.closest('.stepbox'),field=box.contains(S._focus)?S._focus:$('input:enabled',box);
+  insAt(field,b.dataset.ins||b.dataset.ins3);
+ });
+ $$('#slots input',card()).forEach(inp=>{inp.addEventListener('focus',()=>S._focus=inp); inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault(); checkAns(e);}})});
+ const b2=$('#b2'),h2=$('#h2'),b3=$('#b3'),h3=$('#h3');
+ if(b2) b2.onclick=()=>checkAB(e);
+ if(h2) h2.onclick=()=>hint2(e);
+ if(b3) b3.onclick=()=>checkAns(e);
+ if(h3) h3.onclick=()=>hint3(e);
+ $('#bh').onclick=()=>{e.hint=e.hint==='нет'?'образец':e.hint; showExample(e); save();};
+ $('#bs').onclick=()=>{e.hint='решение'; e.show=1; showSolutionBox(e,false); finish(e,'не решено'); save();};
+ $('#bk').onclick=()=>{finish(e,'пропущено'); setMsg('#m3','Задание пропущено.','bad'); save();};
+}
+function insAt(inp,txt){if(!inp||inp.disabled)return; const s=inp.selectionStart??inp.value.length, en=inp.selectionEnd??inp.value.length; inp.value=inp.value.slice(0,s)+txt+inp.value.slice(en); const p=s+txt.length; inp.focus(); inp.setSelectionRange(p,p); inp.dispatchEvent(new Event('input')); }
+function setMsg(sel,text,cls){const m=$(sel); if(!m)return; m.className='msg '+(cls||''); m.textContent=text;}
+
+function formulaBadge(e){
+ const f=e.formula, pat=esc(e.direction==='expand'?f.expandPattern:f.factorPattern);
+ return `<div class="q" id="fbadge" style="margin:8px 0 10px"><p style="margin:0"><b>Формула:</b> ${esc(f.name)}<br><span class="mono">${pat}</span></p></div>`;
+}
+function revealStep2(e){
+ const host=$('#choices'); if(host){ host.outerHTML = formulaBadge(e); }
+ else { const fb=$('#fbadge'); if(!fb && $('#sb1')) $('#sb1').insertAdjacentHTML('beforeend', formulaBadge(e)); }
+ $('#sb2').classList.remove('locked'); $('#sb2').classList.remove('done');
+ $('#sb3').classList.remove('hiddenstep');
+ $('#ina').disabled=false; $('#inb').disabled=false; $('#b2').disabled=false; $('#h2').disabled=false; $('#ina').focus(); S._focus=$('#ina');
+}
+
+function mistake(e,step,answer,msg){
+ (e.errors??=[]).push({step,answer});
+ e.att++;
+ $('#attempts').textContent=`Осталось попыток: ${3-e.att} из 3`;
+ if(e.att>=3){
+  showSolutionBox(e,true);
+  finish(e,'неверно');
+  msg='Три попытки использованы. Разберите решение и переходите дальше.';
+ }
+ setMsg('#m'+step,msg,'bad'); save();
+}
+function pickFormula(e,fid,btn){
+ if(e.st1||e.fin) return;
+ if(fid===e.formula.id){
+  e.st1=1; setMsg('#m1','Верно. Формула выбрана.','ok');
+  revealStep2(e);
+ } else {
+  btn.classList.add('badpick'); btn.disabled=true;
+  const f=FBY(fid); let why='Сравните структуру: степень, число слагаемых и знаки.';
+  if(f.level!==e.formula.level) why = e.formula.level===1 ? 'Здесь работает формула с квадратами (2-я степень), а не с кубами.' : 'Здесь работает формула с кубами (3-я степень).';
+  else if((fid==='diff_sq') && e.formula.id!=='diff_sq') why='Здесь не разность квадратов: обратите внимание на число слагаемых и степень.';
+  return mistake(e,1,f.name,why);
+ }
+ save();
+}
+
+function hint2(e){e.h1++; e.hint=e.hint==='нет'?'подсказка':e.hint; const {formula,direction}=e; let t='';
+ if(direction==='expand'){
+  t=`Посмотрите на первую скобку в выражении <span class="mono">${esc(e.expr)}</span>. Первое слагаемое — это <span class="mono">a</span>, второе — <span class="mono">b</span>. Знак из формулы в <span class="mono">b</span> не входит.`;
+ } else {
+  if(formula.id==='diff_sq') t='Найдите два слагаемых-квадрата. Извлеките из каждого квадратный корень: корень из числа и разделите степень буквы на 2 — это и будут <span class="mono">a</span> и <span class="mono">b</span>.';
+  else if(formula.id==='sum_cubes'||formula.id==='diff_cubes') t='Найдите два слагаемых-куба. Извлеките из каждого кубический корень: корень из числа и разделите степень буквы на 3 — это и будут <span class="mono">a</span> и <span class="mono">b</span>.';
+  else if(formula.level===1) t='Крайние слагаемые — это квадраты. Извлеките из них квадратные корни (коэффициент и степень буквы), чтобы получить <span class="mono">a</span> и <span class="mono">b</span>.';
+  else t='Крайние слагаемые — это кубы. Извлеките из них кубические корни (коэффициент и степень буквы), чтобы получить <span class="mono">a</span> и <span class="mono">b</span>.';
+ }
+ e.h2s=t; $('#hb2').innerHTML=t; save(); }
+
+function checkAB(e){
+ if(!e.st1||e.st2||e.fin) return;
+ const a=parseMono($('#ina').value), b=parseMono($('#inb').value);
+ e.a=$('#ina').value.trim(); e.b=$('#inb').value.trim();
+ if(!a||!b){setMsg('#m2','Введите a и b. Можно использовать x, y, цифры и степени ²/³.','bad'); return;}
+ const okDirect=eqMono(a,e.A)&&eqMono(b,e.B);
+ const comm=['sq_sum','cube_sum','sum_cubes'].includes(e.formula.id);
+ const okSwap=comm && eqMono(a,e.B)&&eqMono(b,e.A);
+ if(okDirect||okSwap){
+  e.st2=1; setMsg('#m2','Верно. Теперь соберите ответ.','ok');
+  $('#ina').disabled=true; $('#inb').disabled=true; $('#b2').disabled=true; $('#h2').disabled=true;
+  $('#sb2').classList.add('done'); $('#sb3').classList.remove('locked');
+  $$('#slots input,#slots select',card()).forEach(x=>x.disabled=false); $('#b3').disabled=false; $('#h3').disabled=false;
+  const first=$('#slots input',card()); if(first){first.focus(); S._focus=first;}
+  save(); return;
+ }
+ let msg='Пока не совпадает. Сверьтесь со структурой выражения и с шаблоном формулы.';
+ if(eqMono(a,e.T.a2)||eqMono(a,e.T.a3)) msg='Проверьте a: запишите основание степени.';
+ else if(!eqMono(b,e.B)&&(eqMono(b,e.T.b2)||eqMono(b,e.T.b3))) msg='Проверьте b: запишите основание степени.';
+ else if(e.direction==='factor' && [a,b].some((v,i)=>{const base=i?e.B:e.A;return base.coeff>1 && v.coeff===base.coeff**(e.formula.level+1)})) msg='Проверьте коэффициенты: из числовой части тоже нужно извлечь корень.';
+ else if(b.coeff<0 && Math.abs(b.coeff)===Math.abs(e.B.coeff)) msg='Знак «минус» уже есть в формуле, поэтому b записываем без минуса.';
+ else if(!comm && eqMono(a,e.B) && eqMono(b,e.A)) msg='В этой формуле порядок важен: первым берётся уменьшаемое (a), вторым — вычитаемое (b).';
+ mistake(e,2,`a = ${e.a}, b = ${e.b}`,msg);
+}
+
+function hint3(e){e.h1++; e.hint=e.hint==='нет'?'подсказка':e.hint; const {formula,direction}=e; let t='';
+ if(direction==='expand'){
+  if(formula.id==='sq_sum'||formula.id==='sq_diff') t='Соберите три блока: квадрат первого (<span class="mono">a²</span>), удвоенное произведение (<span class="mono">2ab</span>) и квадрат второго (<span class="mono">b²</span>). Не забудьте возвести в квадрат и числовой коэффициент.';
+  else if(formula.id==='diff_sq') t='Нужны только два квадрата: <span class="mono">a²</span> и <span class="mono">b²</span>, между ними минус. Коэффициент тоже возводится в квадрат.';
+  else if(formula.id==='cube_sum'||formula.id==='cube_diff') t='Для куба четыре блока: <span class="mono">a³</span>, <span class="mono">3a²b</span>, <span class="mono">3ab²</span>, <span class="mono">b³</span>. Следите за знаками и коэффициентом 3 в средних блоках.';
+  else t='Скобка сворачивается в сумму/разность кубов: возведите <span class="mono">a</span> и <span class="mono">b</span> в третью степень (число и букву).';
+ } else {
+  if(formula.id==='sum_cubes'||formula.id==='diff_cubes') t='Первая скобка — <span class="mono">a</span> и <span class="mono">b</span> с тем же знаком. Вторая — неполный квадрат: <span class="mono">a²</span>, затем произведение <span class="mono">ab</span> с противоположным знаком (без двойки), затем <span class="mono">+ b²</span>.';
+  else if(formula.id==='diff_sq') t='Разложите на две скобки с одинаковыми <span class="mono">a</span> и <span class="mono">b</span>, но разными знаками: <span class="mono">(a − b)(a + b)</span>.';
+  else t='Подставьте найденные <span class="mono">a</span> и <span class="mono">b</span> в шаблон формулы. Проверьте знак в скобке: он совпадает со знаком среднего члена.';
+ }
+ e.h3s=t; $('#hb3').innerHTML=t; save(); }
+
+// Сравниваем одночлены вместе со знаками внутри каждого множителя.
+function answerKey(slots,values){
+ const groups=[[]];
+ let sign=1;
+ for(const s of slots){
+  if(s.kind==='static'){
+   if(s.text===')(') groups.push([]);
+   continue;
+  }
+  const v=values?values[s.id]:s.expect;
+  if(s.kind==='sign'){sign=v==='-'?-1:1;continue}
+  groups.at(-1).push(fmtMono(mono(sign*v.coeff,v.vars)));
+  sign=1;
+ }
+ return groups.map(g=>g.sort().join('|')).sort().join(';');
+}
+function checkAns(e){
+ if(!e.st2||e.st3||e.fin) return;
+ const vals={},slots=e.slots.slots;
+ let answer='';
+ for(const s of slots){
+  if(s.kind==='static'){answer+=s.text;continue}
+  const raw=$('#sl_'+s.id).value.trim();
+  if(s.kind==='sign'){vals[s.id]=raw;answer+=raw==='-'?' − ':' + ';continue}
+  const v=parseMono(raw);
+  if(!v){setMsg('#m3','Заполните все поля. Степень можно записать как x^2 или x².','bad');return}
+  vals[s.id]=v;
+  answer+=v.coeff<0?`(${raw})`:raw;
+ }
+ if(answerKey(slots,vals)===answerKey(slots)){
+  e.st3=1; e.last=answer; finish(e,'верно');
+  setMsg('#m3','Верно. '+answer,'ok'); $('#sb3').classList.add('done');
+  save(); return;
+ }
+ const {formula,direction,T}=e; const id=formula.id;
+ let msg='Пока не совпадает. Проверьте знак и каждый блок по формуле.';
+ if(direction==='expand' && (id==='sq_sum'||id==='sq_diff') && eqMono(vals.t2,T.ab)) msg='Проверьте среднее слагаемое: сколько раз произведение встречается при раскрытии скобок?';
+ else if(direction==='factor' && (id==='sum_cubes'||id==='diff_cubes') && vals.t4 && eqMono(vals.t4,T.twoAb)) msg='Во второй скобке должен быть неполный квадрат: ab без двойки.';
+ else if(direction==='factor' && (id==='sum_cubes'||id==='diff_cubes') && vals.s2 && vals.s2!== (id==='sum_cubes'?'-':'+')) msg='Проверьте знак перед ab во второй скобке: он противоположен знаку в первой скобке.';
+ else { const badCoeff=(v,base,raised)=>v&&base.coeff>1&&v.coeff===base.coeff&&JSON.stringify(v.vars)===JSON.stringify(raised.vars);
+  if(direction==='expand' && badCoeff(vals.t1,T.a,slots[0].expect)) msg='Числовой коэффициент тоже нужно возвести в степень.'; }
+ mistake(e,3,answer,msg);
+}
+
+function showExample(e){
+ // show a clean example of same formula/direction but different numbers (без готового ответа)
+ const sample=freshTask(S.level,e.direction,e.formula,new Set(S.list.map(t=>t.expr)));
+ const f=sample.formula, dir=sample.direction, F=sample.F;
+ const steps=[]; steps.push(`Выражение: <span class="mono">${esc(sample.expr)}</span>`);
+ steps.push(`Формула: <span class="mono">${esc(dir==='expand'?f.expandPattern:f.factorPattern)}</span>`);
+ steps.push(`Как выделить элементы: найдите в выражении части, которые играют роль <span class="mono">a</span> и <span class="mono">b</span> (знак шаблона в <span class="mono">b</span> не входит).`);
+ if(dir==='expand'){
+  if(f.id==='sq_sum'||f.id==='sq_diff') steps.push('Что считать дальше: квадрат первого, удвоенное произведение <span class="mono">2ab</span>, квадрат второго — и собрать с нужными знаками.');
+  else if(f.id==='diff_sq') steps.push('Что считать дальше: возвести <span class="mono">a</span> и <span class="mono">b</span> в квадрат и поставить минус между ними.');
+  else if(f.id==='cube_sum'||f.id==='cube_diff') steps.push('Что считать дальше: блоки <span class="mono">a³</span>, <span class="mono">3a²b</span>, <span class="mono">3ab²</span>, <span class="mono">b³</span> с правильными знаками.');
+  else steps.push('Что считать дальше: возвести <span class="mono">a</span> и <span class="mono">b</span> в куб (число и букву).');
+ } else {
+  if(f.id==='sum_cubes'||f.id==='diff_cubes') steps.push('Что считать дальше: первая скобка — <span class="mono">a</span> и <span class="mono">b</span>, вторая — неполный квадрат (<span class="mono">a²</span>, <span class="mono">ab</span> с противоположным знаком, <span class="mono">b²</span>).');
+  else if(f.id==='diff_sq') steps.push('Что считать дальше: две скобки <span class="mono">(a − b)(a + b)</span> с найденными <span class="mono">a</span> и <span class="mono">b</span>.');
+  else steps.push('Что считать дальше: подставить <span class="mono">a</span> и <span class="mono">b</span> в шаблон формулы и проверить знак.');
+ }
+ steps.push('<span class="smallmut">Ответ в этом примере специально не показан — попробуйте применить шаги к своему заданию.</span>');
+ $('#sol').style.display='block'; $('#sol').innerHTML='<p><b>Пример на похожем задании (без ответа)</b></p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+}
+
+function showSolutionBox(e,already){
+ e.slots=e.slots||buildSlots(e); const F=e.F, f=e.formula, dir=e.direction;
+ const steps=[]; steps.push(`Формула: <span class="mono">${esc(dir==='expand'?f.expandPattern:f.factorPattern)}</span>`);
+ steps.push(`Элементы: <span class="mono">a = ${esc(F.a)}</span>, <span class="mono">b = ${esc(F.b)}</span>.`);
+ if(dir==='expand'){
+  if(f.id==='sq_sum'||f.id==='sq_diff') steps.push(`Блоки: <span class="mono">a² = ${esc(F.a2)}</span>, <span class="mono">2ab = ${esc(F.twoAb)}</span>, <span class="mono">b² = ${esc(F.b2)}</span>.`);
+  if(f.id==='diff_sq') steps.push(`Блоки: <span class="mono">a² = ${esc(F.a2)}</span>, <span class="mono">b² = ${esc(F.b2)}</span>.`);
+  if(f.id==='cube_sum'||f.id==='cube_diff') steps.push(`Блоки: <span class="mono">a³ = ${esc(F.a3)}</span>, <span class="mono">3a²b = ${esc(F.threeA2b)}</span>, <span class="mono">3ab² = ${esc(F.threeAb2)}</span>, <span class="mono">b³ = ${esc(F.b3)}</span>.`);
+  if(f.id==='sum_cubes'||f.id==='diff_cubes') steps.push(`Блоки: <span class="mono">a³ = ${esc(F.a3)}</span>, <span class="mono">b³ = ${esc(F.b3)}</span>.`);
+ }
+ steps.push(`<b>Ответ: <span class="mono">${esc(e.slots.answer)}</span></b>`);
+ $('#sol').style.display='block'; $('#sol').innerHTML = (already?'<p><b>Решение</b></p>':'<p><b>Решение (задание не засчитывается)</b></p>') + '<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+ // fill UI
+ e.st1=e.st2=e.st3=1; e.a=F.a; e.b=F.b; e.slotVals=e.slotVals||{};
+ e.slots.slots.forEach(s=>{ if(s.kind==='static') return; if(s.kind==='sign') e.slotVals[s.id]=s.expect; else e.slotVals[s.id]=fmtMono(s.expect); });
+ // reveal fields if present
+ const ch=$('#choices'); if(ch) ch.outerHTML=formulaBadge(e);
+ $('#sb2').classList.remove('locked'); $('#sb3').classList.remove('locked'); $('#sb3').classList.remove('hiddenstep');
+ if($('#ina')){$('#ina').value=F.a; $('#ina').disabled=true;} if($('#inb')){$('#inb').value=F.b; $('#inb').disabled=true;}
+ if($('#b2')) $('#b2').disabled=true; if($('#h2')) $('#h2').disabled=true; if($('#b3')) $('#b3').disabled=true; if($('#h3')) $('#h3').disabled=true;
+ renderSlots(e); $$('#slots input,#slots select',card()).forEach(x=>x.disabled=true);
+ if(!$('#m1').classList.contains('bad')){ $('#m1').className='msg'; $('#m1').textContent='Показано решение.'; }
+ $('#sb2').classList.add('done'); $('#sb3').classList.add('done');
+}
+
+function finish(e,st){
+ if(e.fin) return; e.fin=1; e.st=st; e.ms=elTime(e); e.last = e.last && e.last!=='—' ? e.last : (st==='верно'?e.slots.answer:'—');
+ // lock
+ $$('.choice',card()).forEach(b=>b.disabled=true);
+ ['#ina','#inb','#b2','#h2','#b3','#h3','#bs','#bk'].forEach(id=>{const x=$(id); if(x) x.disabled=true;});
+ $$('#slots input,#slots select',card()).forEach(x=>x.disabled=true);
+ S.res[S.i]={expr:e.expr,ans:e.last,formula:e.formula.name,dir:e.direction==='expand'?'раскрытие':'разложение',att:e.att,ms:e.ms,hint:e.hint,st:e.st,level:S.level};
+ const act=$('#act'); act.innerHTML=`<button class="btn fill" id="nx">${S.i+1<S.n?'Дальше':'Показать отчёт'}</button>`; $('#nx').onclick=()=>{S.i++; if(S.i>=S.n){S.done=1; go(5)} else {S.cur=null; train();}}; $('#nx').focus();
+ save();
+}
+
+const tm=ms=>{const s=Math.max(1,Math.round(ms/1000));return s<60?s+' с':Math.floor(s/60)+' мин '+(s%60)+' с'};
+function report(){
+ const R=S.res, ok=R.filter(x=>x.st==='верно'), first=ok.filter(x=>x.att===0).length;
+ const lb=['№','Задание','Ответ','Формула','Действие','Попыток','Время','Подсказка','Итог'];
+ const byF={}; FORMULAS.forEach(f=>byF[f.name]={name:f.name,total:0,ok:0,shown:0,hint:0});
+ R.forEach(x=>{const b=byF[x.formula]; if(!b) return; b.total++; if(x.st==='верно') b.ok++; if(x.hint==='решение'||x.st==='не решено') b.shown++; if(x.hint!=='нет') b.hint++;});
+ const retry=S.list.filter((t,i)=>R[i].att>0||R[i].st!=='верно');
+ const trouble=[...new Set(retry.map(t=>t.formula.name))];
+ const mistakes=S.list.flatMap((t,i)=>(t.errors||[]).map(x=>`<li>№ ${i+1}, шаг ${x.step}: <span class="mono">${esc(x.answer)}</span></li>`));
+ card().innerHTML=`<h2>Отчёт</h2>
+ <p><b>Ник:</b> ${esc(S.name)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}<br><b>Тема:</b> Формулы сокращённого умножения<br><b>Уровень:</b> ${S.level} (${LEVELS[S.level]||''})<br><b>Направление:</b> ${MODES[S.mode]||S.mode}<br><b>Заданий:</b> ${R.length}</p>
+ <table><thead><tr>${lb.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>
+ ${R.map((x,i)=>[i+1,'<span class="mono">'+esc(x.expr)+'</span>',esc(x.ans),esc(x.formula),esc(x.dir),x.att,tm(x.ms),esc(x.hint),esc(x.st)]).map(r=>'<tr>'+r.map((c,j)=>`<td data-label="${lb[j]}">${c}</td>`).join('')+'</tr>').join('')}
+ </tbody></table>
+ <p><b>Итого:</b><br>верно: <b>${ok.length}</b> из <b>${R.length}</b><br>без неверных попыток: <b>${first}</b><br>образец/подсказка: <b>${R.filter(x=>x.hint==='подсказка'||x.hint==='образец').length}</b>, показано решение: <b>${R.filter(x=>x.hint==='решение').length}</b><br>общее время: <b>${tm(R.reduce((s,x)=>s+x.ms,0))}</b></p>
+ <h3>По формулам</h3>
+ <table><thead><tr><th>Формула</th><th>Заданий</th><th>Верно</th><th>Подсказки</th><th>Показ решения</th></tr></thead><tbody>
+ ${Object.values(byF).filter(x=>x.total>0).map(x=>`<tr><td data-label="Формула">${esc(x.name)}</td><td data-label="Заданий">${x.total}</td><td data-label="Верно">${x.ok}</td><td data-label="Подсказки">${x.hint}</td><td data-label="Показ решения">${x.shown}</td></tr>`).join('') || '<tr><td data-label="Формула" colspan="5">Пока нет данных.</td></tr>'}
+ </tbody></table>
+ ${mistakes.length?`<h3>Ошибочные ответы</h3><ul>${mistakes.join('')}</ul>`:''}
+ ${retry.length?`<div class="q"><p><b>Что повторить:</b> ${trouble.map(esc).join('; ')}.</p><p>Новых заданий: ${retry.length}. Сохранятся формулы и направления заданий с ошибками, пропусками или показом решения.</p><button class="btn noprint" id="retry">Поработать над ошибками</button></div>`:''}
+ <div class="leg"><b>Легенда для учителя</b><ul>
+ <li><b>Ответ</b> — принятый ответ ученика. Ошибочные ответы указаны отдельно по шагам.</li>
+ <li><b>Попыток</b> — количество неверных проверок и неверных выборов формулы (по всем шагам).</li>
+ <li><b>Подсказка</b>: нет / подсказка / образец (пример на похожем задании, без ответа) / решение.</li>
+ <li><b>Итог</b>: верно; неверно; не решено — показано решение; пропущено.</li>
+ <li>Задания с показом решения не считаются верно решёнными.</li>
+ </ul></div>
+ <div class="noprint" style="margin-top:14px"><button class="btn fill" onclick="window.print()">Сохранить PDF</button><button class="btn sec" data-go="3">Начать заново</button></div>`;
+ if(retry.length) $('#retry').onclick=()=>startRound(retry,true);
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(); else if(S.step===4&&S.cur&&!S.cur.fin) S.cur.t0=Date.now();});
+addEventListener('pagehide',save);
+load(); render();
+</script>
+</body>
+</html>
