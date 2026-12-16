@@ -93,6 +93,7 @@
   const isRussianPage = subjectId === 'russian';
   const isBiologyPage = subjectId === 'biology';
   const isPhysicsPage = subjectId === 'physics';
+  const isChemistryPage = subjectId === 'chemistry';
   const isHistoryPage = subjectId === 'history';
   const previousPage = document.referrer ? new URL(document.referrer) : null;
   const cameFromHome = previousPage?.origin === location.origin
@@ -111,10 +112,10 @@
             ? `${rootIndexPath}#russian`
             : isBiologyPage
               ? `${rootIndexPath}#biology`
-              : isPhysicsPage
+              : isPhysicsPage || isChemistryPage
                 ? (cameFromHome
-                  ? `${rootIndexPath}#physics`
-                  : new URL('shelves/physics/index.html', siteRoot).pathname)
+                  ? `${rootIndexPath}#${subjectId}`
+                  : new URL(`shelves/${subjectId}/index.html`, siteRoot).pathname)
                 : isHistoryPage
                   ? `${rootIndexPath}#history`
                   : rootIndexPath;
@@ -132,9 +133,11 @@
               ? 'К биологии'
               : isPhysicsPage
                 ? (cameFromHome ? 'К физике' : 'На полку')
-                : isHistoryPage
-                  ? 'К истории'
-                  : 'На главную';
+                : isChemistryPage
+                  ? (cameFromHome ? 'К химии' : 'На полку')
+                  : isHistoryPage
+                    ? 'К истории'
+                    : 'На главную';
   header.innerHTML = `
     <a class="site-back" href="${backHref}"><span aria-hidden="true">←</span> ${backLabel}</a>
     <div class="site-header-right">

@@ -78,9 +78,20 @@
       "catalogDescription": "Интерактивные материалы по физике: механика, электричество и задачи с моделями."
     },
     {
+      "id": "chemistry",
+      "name": "Химия",
+      "order": 4,
+      "homeAnchor": "chemistry",
+      "eyebrow": "Элементы · атомы · соединения",
+      "emptyMessage": "Скоро здесь появятся материалы по химии.",
+      "catalogUrl": "shelves/chemistry/index.html",
+      "catalogFormatOrder": ["reference"],
+      "catalogDescription": "Справочник по химии: положение элементов в периодической таблице, строение атомов и свойства соединений."
+    },
+    {
       "id": "russian",
       "name": "Русский язык",
-      "order": 4,
+      "order": 5,
       "homeAnchor": "russian",
       "eyebrow": "Орфография · пунктуация · речь",
       "emptyMessage": "Скоро здесь появятся материалы по русскому языку."
@@ -88,7 +99,7 @@
     {
       "id": "languages",
       "name": "Иностранные языки",
-      "order": 5,
+      "order": 6,
       "homeAnchor": "languages",
       "eyebrow": "Слова · грамматика · практика",
       "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам.",
@@ -99,7 +110,7 @@
     {
       "id": "history",
       "name": "История",
-      "order": 6,
+      "order": 7,
       "homeAnchor": "history",
       "eyebrow": "События · эпохи · источники",
       "emptyMessage": "Скоро здесь появятся материалы по истории."
@@ -107,7 +118,7 @@
     {
       "id": "biology",
       "name": "Биология",
-      "order": 7,
+      "order": 8,
       "homeAnchor": "biology",
       "eyebrow": "Клетка · организм · экосистемы",
       "emptyMessage": "Скоро здесь появятся материалы по биологии."
@@ -115,7 +126,7 @@
     {
       "id": "scores",
       "name": "Шкала перевода баллов",
-      "order": 8,
+      "order": 9,
       "homeAnchor": "scores",
       "eyebrow": "ЕГЭ · перевод баллов",
       "description": "Отметьте выполненные задания, чтобы перевести набранные первичные баллы в тестовые и узнать свой результат.",
@@ -1025,6 +1036,20 @@
       "showOnHome": true,
       "order": 1,
       "homeOrder": 31
+    },
+    {
+      "id": "periodic-table",
+      "title": "Периодическая таблица",
+      "description": "Интерактивная периодическая таблица всех 118 элементов. Нажмите на элемент, чтобы узнать, как устроен его атом и какие соединения он образует. Сравните два элемента или распечатайте карточки для занятий.",
+      "subjectId": "chemistry",
+      "sectionId": "chemistry",
+      "formatId": "reference",
+      "keywords": ["таблица Менделеева", "периодическая система", "химические элементы", "строение атома", "валентность", "степени окисления", "электроотрицательность", "ОГЭ"],
+      "url": "shelves/chemistry/reference/periodic_table.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 1,
+      "homeOrder": 40
     },
     {
       "id": "history-zauchka",

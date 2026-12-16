@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Интерактивная периодическая таблица всех 118 элементов. Нажмите на элемент, чтобы узнать, как устроен его атом и какие соединения он образует. Сравните два элемента или распечатайте карточки для занятий.">
+  <title>Периодическая таблица — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/chemistry/reference/periodic_table.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Периодическая таблица — Толковая методичка">
+  <meta property="og:description" content="Интерактивная периодическая таблица всех 118 элементов. Нажмите на элемент, чтобы узнать, как устроен его атом и какие соединения он образует. Сравните два элемента или распечатайте карточки для занятий.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/chemistry/reference/periodic_table.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/periodic-table.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Периодическая таблица — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Периодическая таблица — Толковая методичка">
+  <meta name="twitter:description" content="Интерактивная периодическая таблица всех 118 элементов. Нажмите на элемент, чтобы узнать, как устроен его атом и какие соединения он образует. Сравните два элемента или распечатайте карточки для занятий.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/periodic-table.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--ink:#303236;--soft:#52555A;--act:#A14214;--line:#D2D5D9;--line-strong:#AEB4BB;--surface:#F5F5F5;--paper:#FFFFFF}
+    /* семейства */
+    .alk{--bg:#F7D2BF;--ac:#E9835A}.ake{--bg:#F3E3B0;--ac:#D9A93A}.tr{--bg:#D5E7CE;--ac:#6FA866}.post{--bg:#CFE3E6;--ac:#5E9BA8}.mtl{--bg:#E3D5EA;--ac:#9A72B0}.non{--bg:#E9EEC0;--ac:#A3B03A}.nob{--bg:#CADDF3;--ac:#5B8FD0}.lan{--bg:#F6D0DB;--ac:#D9708F}.act{--bg:#E8CCBC;--ac:#B87D5A}
+
+    h2{font:500 clamp(1.125rem,2.5vw,var(--fs-title))/1.16 var(--material-heading-font);letter-spacing:-.03em;margin:0}
+    .hint{font-size:var(--fs-hint);line-height:1.5;color:var(--soft);margin:.35rem 0 0}
+    .err{font-size:var(--fs-hint);line-height:1.5;color:#9B1C1C;margin:.35rem 0 0;min-height:0}
+
+    /* панели / блоки */
+    .panel{padding:1rem 1.25rem;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+    .search-panel{padding-bottom:1.25rem}
+    .panel+.panel,.panel+.layout,.layout+.panel{margin-top:1rem}
+    .panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .75rem}
+    .panel-head h2{margin:0;flex:1 1 auto}
+    .panel-head .btn{margin-left:auto}
+    #fbody[hidden],#sbody[hidden],.cbody[hidden],.cs[hidden],#famtools[hidden],.legend[hidden],.scale[hidden],.mr[hidden],#tocmp[hidden]{display:none}
+
+    /* элементы управления */
+    .controls{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end}
+    .controls + .controls{margin-top:.75rem;padding-top:.875rem;border-top:1px solid var(--line)}
+    .field{min-width:0}
+    .field label{display:block;font-size:var(--fs-hint);line-height:1.4;color:var(--soft);margin-bottom:.35rem}
+    .field-search{flex:1 1 16rem;max-width:28rem}
+    .search-row{display:flex;gap:.5rem;align-items:stretch}
+    .lookup{position:relative;flex:1;min-width:0}
+    #q,#find{box-sizing:border-box;height:46px;line-height:1.2;margin:0}
+    #find{display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;flex:none}
+    #dl{position:absolute;top:calc(100% + 4px);left:0;z-index:5;width:max-content;min-width:100%;max-width:min(22rem,85vw);background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;padding:4px;box-sizing:border-box}
+    #dl [role=option]{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .5rem;cursor:pointer;border-radius:5px}
+    #dl [role=option]:hover,#dl [aria-selected=true]{background:#ECE7E2}
+    #dl b{min-width:2rem}
+    #dl span{color:var(--soft);min-width:2rem;text-align:right}
+    .btn,.bar input,input[type="text"],input[type="search"],select.btn{
+      font:inherit;font-size:var(--fs-body);line-height:1.3;color:var(--ink);
+      min-height:44px;padding:.55rem .9rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);
+    }
+    .toggles .btn,.cmp-actions .btn,.ca .btn{min-height:40px}
+    .search-row input{padding:.55rem .85rem}
+    input[type="text"],input[type="search"],select.btn{width:100%}
+    select.btn{padding-right:2rem;max-width:100%}
+    .btn{cursor:pointer;white-space:nowrap;min-height:44px;transition:background-color .15s,border-color .15s,color .15s}
+    .btn:hover{border-color:#7A7F86;background:#F2F2F2}
+    .btn:active{background:#EAEAEA}
+    .btn.main{background:var(--act);border-color:var(--act);color:#fff;font-weight:700}
+    .btn.main:hover{background:#8A3911;border-color:#8A3911;color:#fff}
+    .btn[aria-pressed="true"]{background:#ECE7E2;border-color:var(--act);color:var(--ink);box-shadow:inset 0 0 0 1px var(--act)}
+    .btn-ghost{background:transparent;border-color:transparent;color:var(--soft);padding-inline:.5rem}
+    .btn-ghost:hover{background:#F0F0F0;border-color:transparent;color:var(--ink)}
+    .bar input[aria-invalid="true"],input[aria-invalid="true"]{border-color:#9B1C1C;box-shadow:inset 0 0 0 1px #9B1C1C}
+    .toggles{display:flex;flex-wrap:wrap;gap:.5rem .625rem;align-items:center}
+    .toggles .btn{font-size:var(--fs-hint);min-height:44px;padding:.45rem .8rem}
+
+    /* легенда */
+    .legend{display:flex;flex-wrap:wrap;gap:.5rem .625rem;margin:0;padding:0;list-style:none}
+    .fam-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}
+    .fam-actions .btn{font-size:var(--fs-hint);min-height:40px;padding:.4rem .75rem}
+    .legend .btn{display:inline-flex;align-items:center;gap:.5rem;font-size:var(--fs-hint);min-height:40px;padding:.4rem .75rem}
+    .sw{width:.875rem;height:.875rem;border:1px solid rgba(48,50,54,.25);border-radius:3px;background:var(--bg);flex:none}
+    .scale{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.75rem 0 0}
+    .sc{flex:0 1 12rem;min-width:8rem;height:.75rem;border:1px solid var(--line-strong);border-radius:999px;background:linear-gradient(90deg,hsl(24 85% 96%),hsl(24 85% 62%))}
+
+    /* таблица */
+    .table-tools{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin-top:1rem;flex-wrap:wrap}
+    .table-tools .hint{flex:1 1 20rem;margin:0}
+    #fullscreen{margin-left:auto}
+    .scroll{overflow-x:auto;margin-top:.75rem;padding:.75rem;background:var(--paper);border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+    .pt{display:grid;grid-template-columns:1.5rem repeat(18,minmax(2.75rem,1fr));grid-template-rows:auto repeat(7,auto) .5rem auto auto;gap:3px;min-width:56rem}
+    .rw{display:contents}
+    @supports (grid-template-columns:subgrid){.rw{display:grid;grid-template-columns:subgrid;grid-column:1/-1}.rw>*{grid-row:auto!important}}
+    .gh,.lab{font-size:var(--fs-meta);line-height:1.2;text-align:center;color:var(--soft)}
+    .lab{text-align:right;align-self:center;padding-right:.5rem}
+    .gc{display:flex}.gc .t{flex:1;min-width:0}
+    .t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:2px;border:1px solid rgba(48,50,54,.28);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;transition:background-color .12s,border-color .12s}
+    .t:hover{border-color:rgba(48,50,54,.55)}
+    .t .n{font-size:var(--fs-meta);line-height:1}
+    .t .s{font-size:var(--fs-body);font-weight:700;line-height:1.2}
+    .t[aria-pressed="true"]{border:2px solid var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+    .t[aria-pressed="true"]::after{content:"●";position:absolute;top:2px;right:4px;font-size:10px;line-height:1;color:var(--act)}
+    .t.dim{background:#ECECEC!important;border-color:#D5D5D5;color:#6A6D72}
+    .t.dim .n,.t.dim .s{opacity:.7}
+    .t:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible,a:focus-visible{outline:3px solid var(--interface-focus,#A14214);outline-offset:2px}
+
+    /* карточка */
+    .layout{margin-top:1rem}
+    .card{display:flex;flex-wrap:wrap;gap:1rem 1.25rem;padding:1rem 1.25rem;margin:1rem 0 0;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ac,var(--line-strong));border-radius:12px}
+    .card.empty{display:none}
+    .ch{display:flex;align-items:center;gap:.5rem;flex-basis:100%;min-width:0}
+    .cs{font-size:var(--fs-hint);font-weight:700;color:var(--soft)}
+    .ca{display:flex;flex:none;gap:.25rem;margin-left:auto}
+    .ca .btn{display:grid;place-items:center;width:40px;height:40px;padding:0}
+    .ca svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    #cfold[aria-expanded=false] svg{transform:rotate(180deg)}
+    .cbody{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;flex-basis:100%}
+    .card{padding:.85rem 1rem;gap:.35rem;min-width:0}
+    .ch h2{margin:0;flex:1 1 auto;font:700 1.125rem/1.2 var(--material-body-font);overflow-wrap:anywhere}
+    .symbol{display:inline-block;background:var(--bg);padding:.35rem .5rem;border-radius:6px;margin-right:.4rem}
+    .cbody{min-width:0}
+    .cb{flex:1 1 16rem;min-width:0}.cb dl{flex:none}
+    .cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.25rem 1.5rem}
+    .cb>*,dl div{min-width:0}
+    .cb .hint{grid-column:1/-1}
+    dl{margin:0}
+    .mr{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.15rem 0;overflow-wrap:anywhere}
+    dt{font-size:var(--fs-hint);line-height:1.3;color:var(--soft)}
+    dd{margin:0;font-size:var(--fs-body);line-height:1.3;text-align:right}
+    .mr.diagram:not([hidden]){display:block}
+    .diagram dd{text-align:left;margin-top:.25rem}
+    .diagram .orb{white-space:normal;margin-right:0}
+    .diagram .bx{min-width:1.5em;margin:0 1px;padding:0 .1em}
+    dd.m{font:var(--fs-code)/1.45 var(--material-mono-font)}
+    .gt{font:700 var(--fs-hint)/1.4 var(--material-body-font);margin:.45rem 0 .2rem;padding-bottom:.2rem;border-bottom:1px solid var(--line);color:var(--ink)}
+    .ph{margin:0;font-size:var(--fs-body);color:var(--soft)}
+    .more{display:contents}
+
+    /* сравнение */
+    #cmp{margin-top:1rem}
+    .cmp-actions{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin-top:.75rem;align-items:center}
+    .cmp-actions .btn{font-size:var(--fs-hint);min-height:40px;padding:.45rem .8rem}
+    .cmpt{border-collapse:collapse;table-layout:fixed;width:100%;min-width:48rem}
+    .cmpt th,.cmpt td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;font-size:var(--fs-body);vertical-align:top;overflow-wrap:anywhere}
+    .cmpt th:first-child,.cmpt td:first-child{width:38%}
+    .cmpt th{background:#F0EFEB;font-weight:700}
+    .cmpt tr:nth-child(even) td{background:#FAFAF8}
+
+    /* вспомогательное */
+    #status{min-height:1.5rem;font-size:var(--fs-hint);line-height:1.5;margin:.75rem 0 0;color:var(--soft)}
+    .link-btn{display:inline-flex;align-items:center;min-height:44px;color:var(--act);font-size:var(--fs-hint);font-weight:700;text-decoration:none}
+    .link-btn:hover{text-decoration:underline}
+    a.btn{display:inline-flex;align-items:center;text-decoration:none}
+    .bx{display:inline-block;min-width:1.7em;padding:0 .2em;margin:0 2px;border:1px solid var(--line-strong);border-radius:4px;text-align:center;font:var(--fs-code)/1.45 var(--material-mono-font);background:#fff}
+    .orb{display:inline-block;margin:0 .75rem .25rem 0;white-space:nowrap}
+    .print-tools{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;margin-top:1.25rem}
+    .print-tools .hint{flex:1 1 24rem;margin:0}
+    #print-settings{margin-top:1.25rem}
+    #print-settings summary{cursor:pointer;font-weight:700}
+    #print-settings .controls,#print-settings .hint{margin-top:.8rem}
+    #print-settings .field{max-width:100%}
+    #print-settings .btn{max-width:100%;white-space:normal}
+    #print-settings input{accent-color:var(--act)}
+    #picked{display:flex;flex-wrap:wrap;gap:.35rem;max-height:12rem;overflow:auto}
+    #picked:not(:empty){margin-top:.75rem;padding:.3rem}
+    #picked .btn{padding:.25rem .55rem;font-size:var(--fs-hint)}
+    #print-pages,#pick-bar[hidden]{display:none}
+    #pick-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+    #pt.picking .t[aria-pressed=true]::after{content:"✓";font-size:14px;right:1px;top:0}
+    #print-table:disabled{opacity:.55;cursor:default}
+
+    /* крупный режим */
+    body.big .pt{grid-template-columns:1.5rem repeat(18,minmax(4rem,1fr));min-width:77rem}
+    body.big .t{min-height:64px}
+    body.big .t .s{font-size:24px} /* custom: крупный режим для проектора */
+
+    @media(min-width:88rem){
+      .layout{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:1.25rem;align-items:start}
+      #card{margin:0}
+      #card.compact{position:sticky;top:1rem}
+    }
+    @media(max-width:48rem){
+      .panel{padding:1rem}
+      .panel-head .btn{margin-left:0}
+      .field-search{max-width:none}
+      #big{display:none}
+    }
+    /* custom: текстовые блоки и колонка таблицы адаптируются по ширине окна */
+    .material-lead.material-prose{max-width:none;width:100%}
+    div.table-col{min-width:0;width:100%}
+
+    @media(max-width:30rem){
+      /* custom: панели, тексты и таблица на всю ширину узкого экрана */
+      .material-lead.material-prose,div.table-col{
+        width:auto;margin-left:-1.125rem;margin-right:-1.125rem;padding-left:1rem;padding-right:1rem
+      }
+      .panel,.scroll,.card{margin-left:-1.125rem;margin-right:-1.125rem;border-left:0;border-right:0;border-radius:0}
+      .panel{padding:1rem}
+      .scroll{margin-left:-1rem;margin-right:-1rem;padding:.75rem .5rem}
+      .card{padding:1rem}
+      .ch{column-gap:.25rem}
+      .ch h2{font-size:1rem}
+      .symbol{padding:.3rem;margin-right:.3rem;white-space:nowrap}
+      #find{padding:0 .75rem}
+      #q{padding-inline:.5rem}
+    }
+    @media(max-width:23rem){
+      .ch h2{display:flex;align-items:center;font-size:.9375rem}
+      .symbol{white-space:normal;flex:none;width:2.25rem;box-sizing:border-box;text-align:center;padding:.15rem;font-size:.875rem}
+    }
+    html:has(#screen[open]){overflow:hidden}
+    #screen{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:clamp(6px,1vw,18px);background:var(--paper);color:var(--ink)}
+    #screen[open]{display:flex;flex-direction:column}
+    #screen header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    #screen-info{font-size:var(--fs-body);line-height:1.3}
+    #screen #scroll{flex:1;min-height:0;border:0;padding:5px;margin:.35rem 0 0;container-type:size;display:flex}
+    #screen .pt{flex:none;margin:auto;width:min(100cqw,200cqh);min-width:42rem;min-height:0;aspect-ratio:2;grid-template-columns:1.25rem repeat(18,minmax(0,1fr));grid-template-rows:1.25rem repeat(7,minmax(0,1fr)) .25rem minmax(0,1fr) minmax(0,1fr);gap:2px}
+    #screen .t{min-height:0;min-width:0}
+    #screen .gh{font-size:clamp(11px,1.6cqw,16px)}
+    #screen .t .s{font-size:clamp(1rem,min(2vw,3.5vh),2.5rem)}
+    #screen .t .n{font-size:clamp(.75rem,min(1.2vw,2vh),1.25rem)}
+    @media(max-width:800px),(max-height:500px){
+      #screen .pt{gap:1px;min-width:36rem;grid-template-rows:1rem repeat(7,1fr) .125rem 1fr 1fr}
+      #screen .t{min-height:0;padding:0}
+      #screen .t .s{font-size:14px;line-height:1}
+      #screen .t .n{font-size:11px}
+    }
+    .print-brand{display:none}
+    @page{size:A4 portrait;margin:0}
+    @media print{
+      html,body.material-page,main.material,.table-col,.table-col *,.material-title{background:transparent!important;box-shadow:none!important;color:#000!important;outline:0!important}
+      html:has(#screen[open]){overflow:visible}
+      body.material-page>:not(main):not(:has(main)),.material-lead,.panel,#status,#status+p,
+      #screen,.table-col>:not(#scroll),.ca,.print-tools,#print-settings{display:none!important}
+      #screen::backdrop{display:none}
+      body.material-page,main.material,.layout,div.table-col{display:block;width:100%;max-width:none;margin:0;padding:0;border:0}
+      main.material,div.table-col{position:relative}
+      main.material{width:calc(100% - 24mm);margin-inline:auto}
+      .print-brand{display:flex;width:max-content;align-items:center;gap:13px;font:500 13px/1.35 var(--chrome-heading);letter-spacing:-.04em;text-transform:uppercase;color:var(--chrome-ink)}
+      .print-brand :is(img,canvas){width:43px;height:43px;border-radius:50%}
+      body.mono .print-brand :is(img,canvas){filter:grayscale(1)}
+      .table-brand{position:absolute;left:97%;top:12mm;transform-origin:top left;transform:rotate(90deg)}
+      body.cards-only .table-brand{display:none}
+      div.table-col{height:99vh}
+      .material-title,#scroll{position:absolute;top:12mm;left:0;width:calc(100vh - 24mm);max-width:none;margin:0;padding:0;border:0;transform-origin:top left;transform:rotate(90deg)}
+      .material-title{left:97%;text-align:center;font-size:20pt;line-height:1.2}
+      #scroll{left:87%;height:154mm;overflow:visible}
+      body #pt{width:100%;height:100%;min-width:0;gap:.6mm;grid-template-columns:6mm repeat(18,minmax(0,1fr));grid-template-rows:6mm repeat(7,1fr) 3mm 1fr 1fr}
+      #pt .t{min-width:0;min-height:0;padding:0;border:.25mm solid #222;border-radius:1mm;background:var(--bg)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      #pt .t::after{display:none}
+      #pt .gh,#pt .t .n{font-size:9pt;opacity:1}
+      #pt .t .s{font-size:14pt;opacity:1}
+      #card,body.cards-only .material-title,body.cards-only [data-embed-workspace]{display:none!important}
+      #print-pages{display:block}
+      .print-sheet{position:relative;height:calc(100vh - 12mm);padding-top:28mm;display:grid;grid-template-rows:1fr;gap:4mm;break-inside:avoid}
+      .print-sheet .print-brand{position:absolute;top:12mm;left:0}
+      .print-sheet+.print-sheet,body:not(.cards-only) .print-sheet:first-child{break-before:page}
+      .print-sheet .card{margin:0;display:block;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .print-sheet.single .card{display:grid;grid-template-rows:auto 1fr;padding:6mm;gap:2mm}
+      .print-sheet.single .ch h2{font-size:21pt}
+      .print-sheet.single .cb{grid-template-columns:minmax(0,1fr);gap:2mm}
+      .print-sheet.single .cb>div{display:flex;flex-direction:column}
+      .print-sheet.single dl{flex:1;display:grid;grid-auto-rows:auto}
+      .print-sheet.single .mr{align-items:center;gap:5mm;padding:.5mm 0}
+      .print-sheet.single .gt{font-size:15pt;margin:1mm 0}
+      .print-sheet.single :is(dt,dd){font-size:14pt;line-height:1.25}
+      .print-sheet.single .hint{font-size:12pt;line-height:1.3;align-self:end}
+      .print-sheet.single:has([data-detail]:not([hidden])) :is(dt,dd){font-size:12pt}
+      .print-sheet.single .bx{font-size:11pt}
+      .print-sheet:not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}
+      .print-sheet:not(.single) .card{padding:3mm}
+      .print-sheet:not(.single) .cb{display:block}
+      @supports(grid-template-rows:subgrid){
+        .print-sheet.two{grid-template-rows:repeat(var(--rows),auto);row-gap:0;align-content:start}
+        .print-sheet.two .card{display:grid;grid-row:1/-1;grid-template-rows:subgrid;row-gap:0}
+        .print-sheet.two :is(.cb,.cb>div,dl){display:contents}
+      }
+      .print-sheet:not(.single) .mr{padding:.25mm 0;gap:2mm}
+      .print-sheet:not(.single) :is(dt,dd,.hint,.gt,.bx){font-size:9pt;line-height:1.2}
+      .print-sheet.two .mr{padding:1mm 0}
+      .print-sheet.two :is(dt,dd,.hint,.gt,.bx){font-size:10.5pt;line-height:1.3}
+      .print-sheet.four{grid-template-rows:repeat(2,1fr);gap:0}
+      .print-sheet.four .card{border-radius:0;border-right:.2mm dashed #999;border-bottom:.2mm dashed #999}
+      .print-sheet.four .ch h2{font-size:12pt}
+      body.mono #pt .t,body.mono .print-sheet :is(.card,.symbol,.bx){background:white!important;border-color:#333}
+      body.mono .print-sheet *{color:black;border-color:#333}
+    }
+  </style>
+<body class="material-page">
+  <main class="material material--wide">
+    <div class="print-brand table-brand"><img src="/assets/images/favicon.svg" alt=""><span>Толковая<br>методичка</span></div>
+    <h1 class="material-title">Периодическая таблица</h1>
+    <p class="material-lead material-prose">Выберите элемент в таблице или найдите его по символу, названию или номеру. Кнопка «Подробнее» добавляет электронную конфигурацию, степени окисления и электроотрицательность. Переключатели позволяют раскрасить таблицу по электроотрицательности, показать массы как в ОГЭ, выбрать нумерацию групп (18 или 8 с подгруппами А и Б) и сравнить два элемента.</p>
+
+    <div data-embed-workspace>
+      <section class="panel search-panel" aria-labelledby="controls-h">
+        <div class="panel-head">
+          <h2 id="controls-h">Поиск и настройки</h2>
+          <button class="btn btn-ghost" id="ffold" type="button" aria-expanded="true" aria-controls="fbody">Свернуть</button>
+        </div>
+        <div id="fbody">
+          <div class="controls">
+            <div class="field field-search">
+              <label for="q">Элемент</label>
+              <div class="search-row">
+                <div class="lookup">
+                  <input id="q" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="dl" aria-expanded="false" placeholder="Fe, железо или 26" aria-describedby="q-help q-err">
+                  <div id="dl" role="listbox" aria-label="Подходящие элементы" hidden></div>
+                </div>
+                <button class="btn main" id="find" type="button">Найти</button>
+              </div>
+              <p class="err" id="q-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="mode">Раскраска</label>
+              <select id="mode" class="btn">
+                <option value="">По семействам</option>
+                <option value="en">По электроотрицательности</option>
+              </select>
+            </div>
+          </div>
+          <div class="controls toggles">
+            <button class="btn" id="more" type="button" aria-pressed="false">Подробнее: выкл.</button>
+            <button class="btn" id="exam" type="button" aria-pressed="false">Массы для ОГЭ: выкл.</button>
+            <button class="btn" id="gform" type="button" aria-pressed="false">Группы: 18</button>
+            <button class="btn" id="cmpmode" type="button" aria-pressed="false">Сравнить: выкл.</button>
+            <button class="btn" id="big" type="button" aria-pressed="false">Крупно: выкл.</button>
+            <button class="btn btn-ghost" id="reset" type="button">Сбросить</button>
+          </div>
+          <p class="hint" id="q-help">Например: Fe, железо или 26. «Сравнить» позволяет выбрать два элемента подряд. «Крупно» увеличивает ячейки для проектора.</p>
+        </div>
+      </section>
+
+      <p id="status" role="status"></p>
+      <p class="hint"><a class="link-btn" id="tocmp" href="#cmp" hidden>К сравнению ↓</a></p>
+
+      <div class="layout">
+        <div class="table-col">
+          <div class="panel-head">
+            <h2 id="sh">Семейства элементов</h2>
+            <span class="cs" id="ssum"></span>
+            <button class="btn btn-ghost" id="sfold" type="button" aria-expanded="true" aria-controls="sbody">Свернуть</button>
+          </div>
+          <div id="sbody">
+            <div class="fam-actions" id="famtools">
+              <button class="btn btn-ghost" id="allfam" type="button">Выделить все</button>
+              <button class="btn btn-ghost" id="nofam" type="button">Снять все</button>
+            </div>
+            <ul class="legend" id="legend"></ul>
+            <div class="scale hint" id="scale" hidden><span>Электроотрицательность: меньше</span><i class="sc" aria-hidden="true"></i><span>больше. Серый цвет: нет данных</span></div>
+            <p class="hint" id="fam-help">Кнопка семейства выделяет его в таблице, остальные ячейки становятся бледнее. Повторное нажатие снимает выделение.</p>
+          </div>
+
+          <div class="table-tools">
+            <p class="hint">Сверху указаны номера групп, слева — номера периодов. Стрелки перемещают по таблице, Enter или пробел выбирают ячейку.</p>
+            <button class="btn" id="fullscreen" type="button" aria-haspopup="dialog">Во весь экран</button>
+          </div>
+          <div id="pick-bar" hidden>
+            <span id="pick-count" role="status"></span>
+            <button type="button" class="btn" id="finish-pick">К настройкам печати</button>
+          </div>
+          <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Периодическая таблица, прокручивается по горизонтали">
+            <div class="pt" id="pt" role="grid" aria-label="Периодическая таблица элементов, стрелки перемещают между ячейками" aria-rowcount="10" aria-colcount="19"></div>
+          </div>
+          <p class="hint">Лантаноиды и актиноиды вынесены в нижние ряды, лантан и актиний стоят в третьей группе.</p>
+        </div>
+
+        <section class="card empty" id="card" aria-labelledby="card-h">
+          <h2 id="card-h" class="hint" style="margin:0;flex-basis:100%">Карточка элемента</h2>
+          <p class="ph">Элемент не выбран. Нажмите на ячейку таблицы.</p>
+        </section>
+      </div>
+
+      <dialog id="screen" aria-label="Периодическая таблица во весь экран">
+        <header><strong id="screen-info" role="status"></strong><button class="btn" id="exit-screen" type="button">Выйти</button></header>
+      </dialog>
+      <section id="cmp" class="panel" aria-labelledby="cmp-h" hidden>
+        <h2 id="cmp-h">Сравнение элементов</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Сравнение элементов, прокручивается по горизонтали">
+          <table class="cmpt" id="cmpt"></table>
+        </div>
+        <p class="hint" id="cmp-hint"></p>
+        <div class="cmp-actions">
+          <a class="btn" href="#scroll">К таблице</a>
+          <button class="btn btn-ghost" id="cmp-clear" type="button">Очистить сравнение</button>
+        </div>
+      </section>
+    </div>
+
+    <details class="panel" id="print-settings">
+      <summary>Распечатать материал</summary>
+      <p class="hint">Пока блок открыт, печать использует эти настройки. Сверните его, чтобы вернуться к обычной печати. Подборка сохранится до перезагрузки страницы.</p>
+      <div class="controls">
+        <label><input type="checkbox" id="with-table" checked> Таблица</label>
+        <label><input type="checkbox" id="with-cards" checked> Карточки элементов</label>
+      </div>
+      <div id="card-options">
+        <div class="controls">
+          <button class="btn" type="button" id="start-pick">Выбрать в таблице</button>
+          <div class="field"><label for="pick-group">Добавить в подборку</label>
+            <select class="btn" id="pick-group"><option value="">Семейство или период</option></select>
+          </div>
+          <button class="btn" type="button" id="pick-all">Выбрать все</button>
+          <button class="btn btn-ghost" type="button" id="pick-clear">Очистить</button>
+        </div>
+        <p class="hint">В режиме выбора нажмите на ячейку или найдите элемент через поиск. Повторное нажатие на ячейку снимает выбор. Карточки печатаются по атомному номеру.</p>
+        <div id="picked" aria-label="Выбранные элементы"></div>
+        <div class="controls">
+          <div class="field"><label for="per-sheet">Карточек на листе А4</label>
+            <select class="btn" id="per-sheet"><option>1</option><option>2</option><option>4</option></select>
+          </div>
+          <div class="field"><label for="print-detail">Содержание</label>
+            <select class="btn" id="print-detail"><option value="basic">Основное</option><option value="full">Подробное</option><option value="brief" hidden>Краткое для вырезания</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="print-color">Оформление</label>
+          <select class="btn" id="print-color"><option value="color">Цветное</option><option value="mono">Чёрно-белое</option></select>
+        </div>
+        <strong id="print-total" role="status"></strong>
+      </div>
+      <div class="print-tools">
+        <p class="hint" id="print-help">При цветной печати сохраняется выбранная раскраска таблицы. Карточки печатаются отдельно от таблицы. Чтобы сравнить элементы в двух столбцах, выберите 2 карточки на листе.</p>
+        <button class="btn main" type="button" id="print-table" aria-describedby="print-help">Распечатать</button>
+      </div>
+      <p class="hint">Данные: относительные атомные массы по таблице ИЮПАК, электроотрицательность по шкале Полинга. Для расчётов в ОГЭ массы округляют до целых, для хлора используют 35,5 (демоверсия ФИПИ 2027 года, задания 18 и 19). Формулы по номеру группы могут быть условными. Классификация элементов и форма таблицы в учебниках могут отличаться.</p>
+    </details>
+    <div id="print-pages"></div>
+  </main>
+
+  <script>
+  const D=`H|Водород|1,008|1s1|-1 +1|2,20
+He|Гелий|4,0026|1s2|0|
+Li|Литий|6,94|2s1|+1|0,98
+Be|Бериллий|9,0122|2s2|+2|1,57
+B|Бор|10,81|+2p1|+3|2,04
+C|Углерод|12,011|+2p2|-4 +2 +4|2,55
+N|Азот|14,007|+2p3|-3 +1 +2 +3 +4 +5|3,04
+O|Кислород|15,999|+2p4|-2 -1 +2|3,44
+F|Фтор|18,998|+2p5|-1|3,98
+Ne|Неон|20,180|+2p6|0|
+Na|Натрий|22,990|3s1|+1|0,93
+Mg|Магний|24,305|3s2|+2|1,31
+Al|Алюминий|26,982|+3p1|+3|1,61
+Si|Кремний|28,085|+3p2|-4 +4|1,90
+P|Фосфор|30,974|+3p3|-3 +3 +5|2,19
+S|Сера|32,06|+3p4|-2 +4 +6|2,58
+Cl|Хлор|35,45|+3p5|-1 +1 +3 +5 +7|3,16
+Ar|Аргон|39,95|+3p6|0|
+K|Калий|39,098|4s1|+1|0,82
+Ca|Кальций|40,078|4s2|+2|1,00
+Sc|Скандий|44,956|3d1 4s2|+3|1,36
+Ti|Титан|47,867|3d2 4s2|+2 +3 +4|1,54
+V|Ванадий|50,942|3d3 4s2|+2 +3 +4 +5|1,63
+Cr|Хром|51,996|3d5 4s1|+2 +3 +6|1,66
+Mn|Марганец|54,938|3d5 4s2|+2 +4 +6 +7|1,55
+Fe|Железо|55,845|3d6 4s2|+2 +3|1,83
+Co|Кобальт|58,933|3d7 4s2|+2 +3|1,88
+Ni|Никель|58,693|3d8 4s2|+2|1,91
+Cu|Медь|63,546|3d10 4s1|+1 +2|1,90
+Zn|Цинк|65,38|3d10 4s2|+2|1,65
+Ga|Галлий|69,723|+4p1|+3|1,81
+Ge|Германий|72,630|+4p2|-4 +2 +4|2,01
+As|Мышьяк|74,922|+4p3|-3 +3 +5|2,18
+Se|Селен|78,971|+4p4|-2 +4 +6|2,55
+Br|Бром|79,904|+4p5|-1 +1 +5 +7|2,96
+Kr|Криптон|83,798|+4p6|0|3,00
+Rb|Рубидий|85,468|5s1|+1|0,82
+Sr|Стронций|87,62|5s2|+2|0,95
+Y|Иттрий|88,906|4d1 5s2|+3|1,22
+Zr|Цирконий|91,224|4d2 5s2|+4|1,33
+Nb|Ниобий|92,906|4d4 5s1|+5|1,6
+Mo|Молибден|95,95|4d5 5s1|+6|2,16
+Tc|Технеций|(98)|4d5 5s2|+4 +7|1,9
+Ru|Рутений|101,07|4d7 5s1|+3 +4|2,2
+Rh|Родий|102,91|4d8 5s1|+3|2,28
+Pd|Палладий|106,42|4d10|+2 +4|2,20
+Ag|Серебро|107,87|4d10 5s1|+1|1,93
+Cd|Кадмий|112,41|4d10 5s2|+2|1,69
+In|Индий|114,82|+5p1|+3|1,78
+Sn|Олово|118,71|+5p2|+2 +4|1,96
+Sb|Сурьма|121,76|+5p3|-3 +3 +5|2,05
+Te|Теллур|127,60|+5p4|-2 +4 +6|2,1
+I|Иод|126,90|+5p5|-1 +1 +5 +7|2,66
+Xe|Ксенон|131,29|+5p6|0|2,6
+Cs|Цезий|132,91|6s1|+1|0,79
+Ba|Барий|137,33|6s2|+2|0,89
+La|Лантан|138,91|5d1 6s2|+3|1,10
+Ce|Церий|140,12|4f1 5d1 6s2|+3 +4|1,12
+Pr|Празеодим|140,91|4f3 6s2|+3|1,13
+Nd|Неодим|144,24|4f4 6s2|+3|1,14
+Pm|Прометий|(145)|4f5 6s2|+3|
+Sm|Самарий|150,36|4f6 6s2|+2 +3|1,17
+Eu|Европий|151,96|4f7 6s2|+2 +3|
+Gd|Гадолиний|157,25|4f7 5d1 6s2|+3|1,2
+Tb|Тербий|158,93|4f9 6s2|+3 +4|
+Dy|Диспрозий|162,50|4f10 6s2|+3|1,22
+Ho|Гольмий|164,93|4f11 6s2|+3|1,23
+Er|Эрбий|167,26|4f12 6s2|+3|1,24
+Tm|Тулий|168,93|4f13 6s2|+3|1,25
+Yb|Иттербий|173,05|4f14 6s2|+2 +3|
+Lu|Лютеций|174,97|4f14 5d1 6s2|+3|1,27
+Hf|Гафний|178,49|*5d2 6s2|+4|1,3
+Ta|Тантал|180,95|*5d3 6s2|+5|1,5
+W|Вольфрам|183,84|*5d4 6s2|+6|2,36
+Re|Рений|186,21|*5d5 6s2|+4 +7|1,9
+Os|Осмий|190,23|*5d6 6s2|+4 +8|2,2
+Ir|Иридий|192,22|*5d7 6s2|+3 +4|2,20
+Pt|Платина|195,08|*5d9 6s1|+2 +4|2,28
+Au|Золото|196,97|*5d10 6s1|+1 +3|2,54
+Hg|Ртуть|200,59|*5d10 6s2|+1 +2|2,00
+Tl|Таллий|204,38|+6p1|+1 +3|1,62
+Pb|Свинец|207,2|+6p2|+2 +4|2,33
+Bi|Висмут|208,98|+6p3|+3|2,02
+Po|Полоний|(209)|+6p4|+2 +4|2,0
+At|Астат|(210)|+6p5|-1 +1|2,2
+Rn|Радон|(222)|+6p6|0|
+Fr|Франций|(223)|7s1|+1|0,7
+Ra|Радий|(226)|7s2|+2|0,9
+Ac|Актиний|(227)|6d1 7s2|+3|1,1
+Th|Торий|232,04|6d2 7s2|+4|1,3
+Pa|Протактиний|231,04|5f2 6d1 7s2|+5|1,5
+U|Уран|238,03|5f3 6d1 7s2|+4 +6|1,38
+Np|Нептуний|(237)|5f4 6d1 7s2|+5|1,36
+Pu|Плутоний|(244)|5f6 7s2|+4|1,28
+Am|Америций|(243)|5f7 7s2|+3|1,3
+Cm|Кюрий|(247)|5f7 6d1 7s2|+3|1,3
+Bk|Берклий|(247)|5f9 7s2|+3 +4|1,3
+Cf|Калифорний|(251)|5f10 7s2|+3|1,3
+Es|Эйнштейний|(252)|5f11 7s2|+3|1,3
+Fm|Фермий|(257)|5f12 7s2|+3|1,3
+Md|Менделевий|(258)|5f13 7s2|+3|1,3
+No|Нобелий|(259)|5f14 7s2|+2 +3|1,3
+Lr|Лоуренсий|(266)|5f14 7s2 7p1|+3|
+Rf|Резерфордий|(267)|*6d2 7s2||
+Db|Дубний|(268)|*6d3 7s2||
+Sg|Сиборгий|(269)|*6d4 7s2||
+Bh|Борий|(270)|*6d5 7s2||
+Hs|Хассий|(277)|*6d6 7s2||
+Mt|Мейтнерий|(278)|*6d7 7s2||
+Ds|Дармштадтий|(281)|*6d8 7s2||
+Rg|Рентгений|(282)|*6d9 7s2||
+Cn|Коперниций|(285)|*6d10 7s2||
+Nh|Нихоний|(286)|+7p1||
+Fl|Флеровий|(289)|+7p2||
+Mc|Московий|(290)|+7p3||
+Lv|Ливерморий|(293)|+7p4||
+Ts|Теннессин|(294)|+7p5||
+Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.split("|");return{z:i+1,s,n,m,c,o,e}});
+
+  const CN={alk:"Щёлочные металлы",ake:"Щёлочноземельные металлы",tr:"Переходные металлы",post:"Постпереходные металлы",mtl:"Полуметаллы",non:"Неметаллы",nob:"Благородные газы",lan:"Лантаноиды",act:"Актиноиды"};
+  const L={alk:[3,11,19,37,55,87],ake:[4,12,20,38,56,88],nob:[2,10,18,36,54,86,118],mtl:[5,14,32,33,51,52],non:[1,6,7,8,9,15,16,17,34,35,53,85,117],post:[13,31,49,50,81,82,83,84,113,114,115,116]};
+  const RM=["","I","II","III","IV","V","VI","VII","VIII"];
+  const CORE=z=>z<3?"":z<11?"[He]":z<19?"[Ne]":z<37?"[Ar]":z<55?"[Kr]":z<87?"[Xe]":"[Rn]";
+  const FILL={2:"2s2",3:"3s2",4:"3d10 4s2",5:"4d10 5s2",6:"4f14 5d10 6s2",7:"5f14 6d10 7s2"};
+  const $=id=>document.getElementById(id);
+  const rm=matchMedia("(prefers-reduced-motion: reduce)");
+  const norm=s=>s.trim().toLowerCase().replace(/ё/g,"е").replace(/^йод$/,"иод");
+
+  function cat(z){for(const k in L)if(L[k].includes(z))return k;return z>56&&z<72?"lan":z>88&&z<104?"act":"tr"}
+  function period(z){return z<3?1:z<11?2:z<19?3:z<37?4:z<55?5:z<87?6:7}
+  function place(z){
+    const p=period(z);
+    if(z>57&&z<72)return{g:3,row:10,col:z-54};
+    if(z>89&&z<104)return{g:3,row:11,col:z-86};
+    let g;
+    if(z==1)g=1;else if(z==2)g=18;else if(z==57||z==89)g=3;
+    else for(const[t,d]of[[4,-2],[10,8],[12,-10],[18,0],[36,-18],[54,-36],[56,-54],[86,-68],[88,-86],[118,-100]])if(z<=t){g=z+d;break}
+    return{g,row:p+1,col:g};
+  }
+  function raw(e){let c=e.c;if(c[0]=="+")c=FILL[period(e.z)]+" "+c.slice(1);else if(c[0]=="*")c=(period(e.z)==6?"4f14 ":"5f14 ")+c.slice(1);return(CORE(e.z)+" "+c).trim()}
+  const sup=s=>s.replace(/(\d[spdf])(\d+)/g,"$1<sup>$2</sup>"),config=e=>sup(raw(e));
+  const sub=s=>s.replace(/(?<=[A-Za-z)])(\d+)/g,"<sub>$1</sub>");
+  const X={"[He]":"1s2","[Ne]":"[He] 2s2 2p6","[Ar]":"[Ne] 3s2 3p6","[Kr]":"[Ar] 3d10 4s2 4p6","[Xe]":"[Kr] 4d10 5s2 5p6","[Rn]":"[Xe] 4f14 5d10 6s2 6p6"};
+  function shells(e){let s=raw(e);while(s.includes("["))s=s.replace(/\[\w+\]/,m=>X[m]);const a=[];s.split(" ").forEach(t=>{a[t[0]-1]=(a[t[0]-1]||0)+ +t.slice(2)});return a.join(", ")}
+  function orb(e){return raw(e).split(" ").filter(t=>t[0]!="[").slice(-3).map(t=>{const n=+t.slice(2),b={s:1,p:3,d:5,f:7}[t[1]],c=Array(b).fill("");for(let i=0;i<n;i++){if(i<b)c[i]="↑";else c[i-b]+="↓"}return`<span class="orb"><b>${t.slice(0,2)}</b> `+c.map(x=>`<span class="bx">${x||"&nbsp;"}</span>`).join("")+"</span>"}).join("")}
+  const AM=[4,13,30,31,32,49,50,82],OX={1:"2O",2:"O",13:"2O3",14:"O2",15:"2O5",16:"O3",17:"2O7"};
+  const HY={4:"Be(OH)2",5:"H3BO3",6:"H2CO3",7:"HNO3",13:"Al(OH)3",14:"H2SiO3",15:"H3PO4",16:"H2SO4",17:"HClO4",30:"Zn(OH)2",31:"Ga(OH)3",33:"H3AsO4",34:"H2SeO4",35:"HBrO4",49:"In(OH)3",32:"Ge(OH)4",50:"Sn(OH)4",51:"HSbO3",82:"Pb(OH)4",52:"H2TeO4",53:"HIO4"};
+  const TO={24:["CrO3","кислотный"],25:["Mn2O7","кислотный"],26:["Fe2O3","амфотерный"],29:["CuO","основный"],30:["ZnO","амфотерный"]};
+  const RARE={C:"+2",O:"-1 +2",Cl:"+1 +3",Br:"+1",I:"+1",Mn:"+6",Ti:"+2 +3",V:"+2 +3",Ge:"+2",Hg:"+1"};
+  const DS="Цинк, кадмий и ртуть относят к переходным металлам не во всех учебниках: у них завершён d-подуровень.";
+  const NOTE={46:"Палладий находится в пятом периоде, но в основном состоянии пятый слой пуст. На четвёртом слое 18 электронов: 4s² 4p⁶ 4d¹⁰.",26:"Для железа приведён типичный оксид Fe<sub>2</sub>O<sub>3</sub>. Высшая степень окисления +6 встречается в ферратах.",29:"Для меди приведён типичный оксид CuO.",35:"Формула оксида составлена по номеру группы. Такие оксиды брома неустойчивы или не получены, кислота HBrO<sub>4</sub> существует.",53:"Формула оксида составлена по номеру группы. Из оксидов иода известен I<sub>2</sub>O<sub>5</sub>, кислота HIO<sub>4</sub> существует.",1:"Водород стоит в 1-й группе, но по свойствам близок и к галогенам.",30:DS,48:DS,80:DS,57:"В части учебников в третьей группе стоит лютеций, а не лантан.",71:"В части учебников в третьей группе стоит лютеций, а не лантан.",85:"Астат относят к галогенам или к полуметаллам: его свойства изучены слабо.",117:"Теннессин получен искусственно, его свойства предсказаны расчётом."};
+  [43,71,74,78,79,80,81,82,83,92,93].forEach(z=>NOTE[z]=(NOTE[z]?NOTE[z]+" ":"")+"Значение электроотрицательности в справочниках различается.");
+  function oxide(e){const c=e.cat,g=e.pl.g,z=e.z;if(TO[z])return TO[z];
+    if(z>=104||c=="nob"||c=="tr"||c=="lan"||c=="act"||[1,8,9,83,84,85].includes(z))return["—","—"];
+    if(z==35||z==53)return[e.s+"2O7 (условная формула)","—"];
+    if(z==51)return["Sb2O5","преимущественно кислотный, проявляет и основные свойства"];
+    return[e.s+OX[g],AM.includes(z)?"амфотерный":c=="non"||c=="mtl"?"кислотный":"основный"]}
+  const hyd=e=>HY[e.z]?sub(HY[e.z]):e.cat=="alk"?sub(e.s+"OH"):e.cat=="ake"?sub(e.s+"(OH)2"):oxide(e)[0]!="—"?"не приведена":"—";
+  let exam=false,short=false;
+  const gs=g=>g<=2?RM[g]+"А":g>=13?RM[g-10]+"А":g<=7?RM[g]+"Б":g<=10?"VIIIБ":g==11?"IБ":"IIБ";
+  const gl=g=>short?gs(g)+" ("+g+")":g+" ("+gs(g)+")";
+  function unp(e){return raw(e).split(" ").filter(t=>t[0]!="[").reduce((s,t)=>{const n=+t.slice(2),m={s:1,p:3,d:5,f:7}[t[1]];return s+(n<=m?n:2*m-n)},0)}
+  const mass=e=>{if(!exam||e.m[0]=="(")return e.m;return e.z==17?"35,5":String(Math.round(parseFloat(e.m.replace(",","."))))};
+  const layers=e=>shells(e).split(", ");
+  function valence(e,c,g){
+    if(c=="nob")return"обычно 0";
+    if(e.z==9)return"I";if(e.z==8)return"II";if(e.z==7)return"IV";
+    if(c=="tr"||c=="lan"||c=="act")return"не указана";
+    return g<=2?RM[g]:RM[g-10];
+  }
+  function hydride(e,c,g){
+    if(!(c=="non"||c=="mtl")||g<14||g>17||e.z==85||e.z==117)return"—";
+    const f=g==17?"H"+e.s:g==16?"H<sub>2</sub>"+e.s:e.s+"H<sub>"+(g==15?3:4)+"</sub>";
+    return RM[18-g]+" ("+f+")";
+  }
+  const typ=c=>c=="non"||c=="nob"?"неметалл":c=="mtl"?"полуметалл":"металл";
+
+  let sel=0,filt=new Set(),more=false,cmp=[],folded=false;
+  function fields(e){
+    const c=e.cat,g=e.pl.g,p=period(e.z),sh=e.z>=104,ty=[26,29].includes(e.z)?"типичного":"высшего";
+    const f=s=>s.split(" ").filter(Boolean).map(x=>x.replace("-","−")).join(", "),rr=(RARE[e.s]||"").split(" "),mn=(e.o||"").split(" ").filter(x=>x&&!rr.includes(x)).join(" "),ox=e.o?f(mn)+(RARE[e.s]?" (реже: "+f(RARE[e.s])+")":""):"—";
+    return[
+      ["Относительная атомная масса",mass(e)+(e.m[0]=="("?"\u00A0— массовое число самого устойчивого изотопа":"")],
+      ["Группа",gl(g)+(e.pl.row>9?" (элемент вынесен в нижний ряд)":"")],["Период",p],
+      ["Семейство",CN[c]],["Тип простого вещества",typ(c)],
+      ["Занятых электронных слоёв",layers(e).length],["Электронов на внешнем занятом слое",layers(e).at(-1)],
+      ["Высшая валентность",valence(e,c,g)],["Валентность в водородном соединении",hydride(e,c,g)],["Электронов по слоям",shells(e)],["Формула "+ty+" оксида"+(TO[e.z]?"":" (по номеру группы)"),sub(oxide(e)[0])],["Характер "+ty+" оксида",oxide(e)[1]],["Гидроксид (кислота или основание)",hyd(e)],
+      ["Электронная конфигурация",config(e)+(sh?" (расчётная)":""),1,1],["Орбитальная диаграмма (до трёх последних подуровней записи)",orb(e),0,1],["Неспаренных электронов",unp(e),0,1],
+      ["Степени окисления (основные и реже встречающиеся)",ox,1,1],["Электроотрицательность (по Полингу)",e.e||"—",1,1]];
+  }
+  const pt=$("pt"),rowsEl={};
+  [1,2,3,4,5,6,7,8,10,11].forEach(r=>{const d=document.createElement("div");d.setAttribute("role","row");d.setAttribute("aria-rowindex",r>9?r-1:r);d.className="rw";d.style.cssText=`--r:${r};grid-row:${r}`;pt.appendChild(d);rowsEl[r]=d});
+  const cell=(r,html,role,css)=>rowsEl[r].insertAdjacentHTML("beforeend",`<div role="${role}" class="gh" style="${css}">${html}</div>`);
+  for(let g=1;g<=18;g++)cell(1,g,"columnheader",`grid-row:var(--r);grid-column:${g+1}`);
+  pt.querySelectorAll("[role=columnheader]").forEach((x,i)=>x.dataset.g=i+1);
+  for(let q=1;q<=7;q++)cell(q+1,q,"rowheader",`grid-row:var(--r);grid-column:1;align-self:center`);
+  cell(10,"Лантаноиды","rowheader","grid-row:var(--r);grid-column:2/5;text-align:right;align-self:center;padding-right:.5rem");
+  cell(11,"Актиноиды","rowheader","grid-row:var(--r);grid-column:2/5;text-align:right;align-self:center;padding-right:.5rem");
+  D.forEach(e=>{
+    e.cat=cat(e.z);e.pl=place(e.z);
+    rowsEl[e.pl.row].insertAdjacentHTML("beforeend",`<div role="gridcell" class="gc" aria-colindex="${e.pl.col+1}" style="grid-row:var(--r);grid-column:${e.pl.col+1}"><button type="button" class="t ${e.cat}" data-z="${e.z}" aria-pressed="false" aria-label="${e.z}, ${e.n}, ${e.s}"><span class="n">${e.z}</span><span class="s">${e.s}</span></button></div>`);
+  });
+  $("legend").innerHTML=Object.keys(CN).map(k=>`<li><button type="button" class="btn ${k}" data-c="${k}" aria-pressed="false"><i class="sw"></i>${CN[k]}</button></li>`).join("");
+
+  function say(t){$("status").textContent=t}
+  function row(k,v,m){return`<div><dt>${k}</dt><dd${m?' class="m"':""}>${v}</dd></div>`}
+  function show(z){
+    sel=z;
+    if(screenView.open)updateScreen();
+    if(!picking)document.querySelectorAll(".t").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z==z));
+    if(!z){$("card").className="card empty";$("card").innerHTML='<h2 id="card-h" style="margin:0;flex-basis:100%;font-size:var(--fs-hint);color:var(--soft)">Карточка элемента</h2><p class="ph">Элемент не выбран. Нажмите на ячейку таблицы.</p>';return}
+    const e=D[z-1],c=e.cat,gh=cardFields(e,more);
+    const k=$("card");k.className="card "+c;
+    const foldLabel=folded?"Развернуть карточку":"Свернуть карточку";
+    k.innerHTML=`<div class="ch"><h2 id="card-h"><span class="symbol">${z} ${e.s}</span>${e.n}</h2><div class="ca">
+      <button class="btn" id="cfold" type="button" aria-expanded="${!folded}" aria-controls="cbody" title="${foldLabel}" aria-label="${foldLabel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="btn btn-ghost" id="cclose" type="button" aria-label="Закрыть карточку" title="Закрыть карточку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div></div><div class="cbody" id="cbody" ${folded?"hidden":""}><div class="cb">${gh}${NOTE[z]?`<p class="hint">${NOTE[z]}</p>`:""}</div></div>`;
+    say(`Выбран элемент: ${e.n}, ${e.s}, номер ${z}.`);
+  }
+  function cardFields(e,more,brief=false){
+    const z=e.z,F=fields(e);
+    const G=["Положение и общие сведения","Строение атома","Валентность и соединения"],GM=[0,0,0,0,0,1,1,2,2,1,2,2,2,1,1,1,2,2];
+    const labels={0:"Атомная масса",4:"Простое вещество",5:"Занятых слоёв",6:"Электронов на внешнем слое",8:"Валентность в соединении с H",10:TO[z]&&[26,29].includes(z)?"Типичный оксид":"Высший оксид",11:"Характер оксида",12:"Гидроксид или кислота",14:"Орбитали (до трёх последних подуровней)",16:"Степени окисления",17:"Электроотрицательность (Полинг)"};
+    return G.map((t,i)=>`<div><h3 class="gt">${t}</h3><dl>`+F.map((f,j)=>GM[j]!=i||brief&&[4,8,11,12].includes(j)?"":`<div class="mr${j==14?" diagram":""}"${f[3]?" data-detail":""}${f[3]&&!more?" hidden":""}><dt>${labels[j]||f[0]}</dt><dd${f[2]?' class="m"':""}>${f[1]}</dd></div>`).join("")+"</dl></div>").join("");
+  }
+  function applyFilter(){
+    const any=!$("mode").value&&filt.size>0;
+    document.querySelectorAll(".t").forEach(b=>b.classList.toggle("dim",any&&!filt.has(D[b.dataset.z-1].cat)));
+    document.querySelectorAll("#legend .btn").forEach(b=>b.setAttribute("aria-pressed",filt.has(b.dataset.c)));
+    $("ssum").textContent=any?"Выделено семейств: "+filt.size:"";
+  }
+  const screenView=$("screen"),scrollBox=$("scroll"),anchor=scrollBox.nextElementSibling;
+  const settings=$("print-settings"),picked=new Set(),pages=$("print-pages");
+  let picking=false,initialized=false,detail="basic";
+  const selectedCards=()=>D.filter(e=>picked.has(e.z));
+  $("pick-group").innerHTML+=Object.entries(CN).map(([k,name])=>`<option value="${k}">${name}</option>`).join("")+
+    Array.from({length:7},(_,i)=>`<option value="${i+1}">Период ${i+1}</option>`).join("");
+  function updatePrint(){
+    const cards=$("with-cards").checked,table=$("with-table").checked,n=cards?picked.size:0;
+    const count=Number(table)+Math.ceil(n/Number($("per-sheet").value));
+    $("card-options").hidden=!cards;
+    $("print-table").disabled=settings.open&&!count;
+    $("print-total").textContent=count?`Карточек: ${n} · Листов А4: ${count}`:"Выберите элементы или включите печать таблицы.";
+    $("pick-count").textContent=`Для печати: ${picked.size}`;
+    $("picked").innerHTML=selectedCards().map(e=>`<button class="btn" type="button" data-z="${e.z}" title="${e.n}" aria-label="Убрать из подборки: ${e.n}">${e.s} ×</button>`).join("");
+    tiles.forEach(b=>b.setAttribute("aria-pressed",picking?picked.has(+b.dataset.z):+b.dataset.z===sel));
+  }
+  function pickMode(on){
+    picking=on;pt.classList.toggle("picking",on);$("pick-bar").hidden=!on;
+    updatePrint();
+  }
+  function addPicked(z,toggle=false){
+    if(toggle&&picked.has(z))picked.delete(z);else picked.add(z);
+    updatePrint();say(`Выбрано для печати: ${picked.size}.`);
+  }
+  settings.addEventListener("toggle",()=>{
+    if(settings.open&&!initialized){
+      initialized=true;if(sel)picked.add(sel);
+      detail=more?"full":"basic";$("print-detail").value=detail;
+    }
+    pickMode(false);
+  });
+  settings.addEventListener("change",ev=>{
+    const input=ev.target;
+    if(input.id=="pick-group"&&input.value){
+      D.filter(e=>e.cat==input.value||period(e.z)==+input.value).forEach(e=>picked.add(e.z));
+      input.value="";
+    }
+    if(input.id=="print-detail")detail=input.value;
+    const brief=$("per-sheet").value=="4";
+    $("print-detail").disabled=brief;$("print-detail").value=brief?"brief":detail;
+    if(!$("with-cards").checked)pickMode(false);else updatePrint();
+  });
+  $("start-pick").onclick=()=>{
+    pickMode(true);scrollBox.focus({preventScroll:true});$("pick-bar").scrollIntoView({block:"start"});
+  };
+  $("finish-pick").onclick=()=>{pickMode(false);settings.querySelector("summary").focus();settings.scrollIntoView()};
+  $("pick-all").onclick=()=>{D.forEach(e=>picked.add(e.z));updatePrint()};
+  $("pick-clear").onclick=()=>{picked.clear();updatePrint()};
+  $("picked").onclick=ev=>{
+    const b=ev.target.closest("button");if(!b)return;
+    const index=[...$("picked").children].indexOf(b);
+    addPicked(+b.dataset.z,true);
+    ($("picked").children[index]||$("picked").lastElementChild||$("start-pick")).focus();
+  };
+  function prepareSheets(){
+    const custom=settings.open&&!$("print-table").disabled;
+    document.body.classList.toggle("cards-only",custom&&!$("with-table").checked);
+    document.body.classList.toggle("mono",custom&&$("print-color").value=="mono");
+    if(custom?!$("with-cards").checked:!sel)return;
+    const items=custom?selectedCards():[D[sel-1]],per=custom?Number($("per-sheet").value):1,brief=per==4;
+    const detailed=custom?!brief&&detail=="full":more;
+    const brand=document.querySelector(".table-brand");
+    const sheets=[];
+    for(let i=0;i<items.length;i+=per){
+      const cards=items.slice(i,i+per).map(e=>`<section class="card ${e.cat}">
+        <div class="ch"><h2><span class="symbol">${e.z} ${e.s}</span>${e.n}</h2></div>
+        <div class="cb">${cardFields(e,detailed,brief)}
+        ${!brief&&NOTE[e.z]?`<p class="hint">${NOTE[e.z]}</p>`:""}</div></section>`).join("");
+      sheets.push(`<div class="print-sheet ${per==1?"single":brief?"four":"two"}"><div class="print-brand"></div>${cards}</div>`);
+    }
+    pages.innerHTML=sheets.join("");
+    // В beforeprint браузер может не успеть загрузить новые <img>.
+    const logo=brand.querySelector("img");
+    pages.querySelectorAll(".print-brand").forEach(header=>{
+      const mark=document.createElement("canvas");
+      mark.width=mark.height=180;
+      if(logo.naturalWidth)mark.getContext("2d").drawImage(logo,0,0,180,180);
+      header.append(logo.naturalWidth?mark:logo.cloneNode(),brand.querySelector("span").cloneNode(true));
+    });
+    // Общие строки для заголовка, разделов, видимых свойств и примечания.
+    if(per==2&&items.length){
+      const rows=pages.querySelector(".card").querySelectorAll(".ch,.gt,.mr:not([hidden])").length+1;
+      pages.style.setProperty("--rows",rows);
+    }
+  }
+  $("print-table").addEventListener("click",()=>window.print());
+  window.addEventListener("beforeprint",()=>{
+    if(screenView.open)anchor.before(scrollBox);
+    prepareSheets();
+  });
+  window.addEventListener("afterprint",()=>{
+    pages.replaceChildren();document.body.classList.remove("cards-only","mono");
+    if(screenView.open)screenView.append(scrollBox);
+  });
+  function updateScreen(){
+    const e=D[sel-1];
+    $("screen-info").textContent=e?`${sel} · ${e.s} · ${e.n} · Ar ${mass(e)}`:($("mode").value?"Электроотрицательность":"Периодическая таблица");
+  }
+  let ownFullscreen=false;
+  $("fullscreen").addEventListener("click",async()=>{
+    screenView.append(scrollBox);updateScreen();screenView.showModal();
+    if(!document.fullscreenElement&&document.fullscreenEnabled){
+      try{await document.documentElement.requestFullscreen();ownFullscreen=true}
+      catch{/* Диалог занимает окно и без поддержки полноэкранного режима. */}
+    }
+  });
+  $("exit-screen").onclick=()=>screenView.close();
+  document.addEventListener("fullscreenchange",()=>{
+    if(ownFullscreen&&!document.fullscreenElement){ownFullscreen=false;screenView.close()}
+  });
+  screenView.addEventListener("close",()=>{
+    anchor.before(scrollBox);
+    if(ownFullscreen&&document.fullscreenElement)document.exitFullscreen();
+    ownFullscreen=false;$("fullscreen").focus();
+  });
+  const fitCard=()=>$("card").classList.toggle("compact",$("card").offsetHeight+32<=innerHeight);
+  new ResizeObserver(fitCard).observe($("card"));
+  window.addEventListener("resize",fitCard);
+  pt.addEventListener("click",ev=>{
+    const b=ev.target.closest(".t");if(!b)return;
+    b.focus();
+    if(picking&&!screenView.open){addPicked(+b.dataset.z,true);return}
+    show(+b.dataset.z);if(cmpMode&&!screenView.open)addCmp(+b.dataset.z);
+  });
+  $("legend").addEventListener("click",ev=>{
+    const b=ev.target.closest(".btn");if(!b)return;
+    const k=b.dataset.c;
+    if(filt.has(k))filt.delete(k);else filt.add(k);applyFilter();
+    say(filt.size?`Выделено семейств: ${filt.size} (${[...filt].map(x=>CN[x]).join(", ")}).`:"Выделение семейств снято.");
+  });
+  $("allfam").addEventListener("click",()=>{filt=new Set(Object.keys(CN));applyFilter();say(`Выделены все семейства, элементов: ${D.length}.`)});
+  $("nofam").addEventListener("click",()=>{filt.clear();applyFilter();say("Выделение семейств снято.")});
+  $("more").addEventListener("click",()=>{
+    more=!more;$("more").setAttribute("aria-pressed",more);
+    $("more").textContent="Подробнее: "+(more?"вкл.":"выкл.");
+    document.querySelectorAll("#card [data-detail]").forEach(r=>r.hidden=!more);renderCmp();
+    say(more?"Показаны электронная конфигурация, степени окисления и электроотрицательность.":"Подробные сведения скрыты.");
+  });
+  const query=$("q"),list=$("dl");
+  let active=-1;
+  function matches(q){
+    if(!q)return [];
+    const keys=e=>[String(e.z),norm(e.s),norm(e.n),...(e.z==53?["йод"]:[])];
+    return D.filter(e=>keys(e).some(k=>k.startsWith(q)))
+      .sort((a,b)=>Number(keys(b).includes(q))-Number(keys(a).includes(q)));
+  }
+  function hideList(){
+    active=-1;list.hidden=true;query.setAttribute("aria-expanded","false");
+    query.removeAttribute("aria-activedescendant");
+  }
+  function suggest(){
+    hideList();$("q-err").hidden=true;query.removeAttribute("aria-invalid");
+    const results=matches(norm(query.value)).slice(0,5);
+    if(!results.length)return;
+    list.innerHTML=results.map(e=>`<div id="opt-${e.z}" role="option" aria-selected="false" data-z="${e.z}"><span>${e.z}</span><b>${e.s}</b>${e.n}</div>`).join("");
+    list.hidden=false;query.setAttribute("aria-expanded","true");
+  }
+  function choose(option){
+    query.value=D[option.dataset.z-1].n;find();
+  }
+  function find(){
+    hideList();
+    const q=norm($("q").value),er=$("q-err");
+    er.hidden=true;$("q").removeAttribute("aria-invalid");
+    const results=matches(q),e=/^\d+$/.test(q)?D[+q-1]:results[0];
+    const amb=e&&results.length>1&&![norm(e.s),norm(e.n),String(e.z)].includes(q)?results:null;
+    if(!e){
+      er.textContent=q?"Элемент не найден. Проверьте символ, название или номер от 1 до 118.":"Введите символ, название или номер элемента.";
+      er.hidden=false;$("q").setAttribute("aria-invalid","true");say("");return;
+    }
+    show(e.z);
+    document.querySelector(`.t[data-z="${e.z}"]`).scrollIntoView({block:"nearest",inline:"nearest",behavior:rm.matches?"instant":"smooth"});
+    if(amb)say(`Подходит элементов: ${amb.length} (${amb.slice(0,5).map(x=>x.s).join(", ")}${amb.length>5?"…":""}). Показан первый, уточните запрос.`);
+    else if(picking)addPicked(e.z);
+    else if(cmpMode)addCmp(e.z);
+  }
+  query.addEventListener("input",suggest);
+  query.addEventListener("blur",hideList);
+  list.addEventListener("mousedown",ev=>ev.preventDefault());
+  list.addEventListener("click",ev=>{const option=ev.target.closest("[role=option]");if(option)choose(option)});
+  $("find").addEventListener("click",find);
+  query.addEventListener("keydown",ev=>{
+    if(ev.isComposing)return;
+    if(ev.key=="Enter"){ev.preventDefault();active<0?find():choose(list.children[active]);return}
+    if(ev.key=="Escape"&&!list.hidden){ev.preventDefault();hideList();return}
+    if(!["ArrowDown","ArrowUp"].includes(ev.key))return;
+    if(list.hidden)suggest();
+    if(list.hidden)return;
+    ev.preventDefault();
+    const n=list.children.length;
+    active=ev.key=="ArrowDown"?(active+1)%n:active<=0?n-1:active-1;
+    [...list.children].forEach((el,i)=>el.setAttribute("aria-selected",i==active));
+    query.setAttribute("aria-activedescendant",list.children[active].id);
+  });
+  $("reset").addEventListener("click",()=>{
+    if(more)$("more").click();
+    $("q").value="";$("q-err").hidden=true;$("q").removeAttribute("aria-invalid");
+    filt.clear();applyFilter();if(exam)$("exam").click();if(document.body.classList.contains("big"))$("big").click();if(cmpMode)$("cmpmode").click();$("mode").value="";paint();if(short)$("gform").click();folded=false;[["fbody","ffold"],["sbody","sfold"]].forEach(([c,b])=>{if($(c).hidden)$(b).click()});show(0);cmp=[];renderCmp();say("Всё сброшено: выбор, раскраска, массы, группы и сравнение.");
+  });
+
+  /* сравнение */
+  function renderCmp(){
+    $("cmp").hidden=!cmp.length;$("tocmp").hidden=!cmp.length;if(!cmp.length)return;
+    const F=cmp.map(z=>fields(D[z-1]));
+    let t="<tr><th scope=\"col\">Свойство</th>"+cmp.map(z=>`<th scope="col">${D[z-1].s}, ${D[z-1].n}</th>`).join("")+"</tr>";
+    F[0].forEach((f,i)=>{
+      if(f[3]&&!more)return;
+      const mixed=F.some(x=>x[i][0]!=f[0]);
+      const label=mixed?(i==10?"Формула оксида":"Характер оксида"):f[0];
+      t+=`<tr><th scope="row">${label}</th>`+F.map(x=>`<td${f[2]?' class="m"':""}>${mixed?(x[i][0].includes("типичного")?"Типичный: ":"Высший: "):""}${x[i][1]}</td>`).join("")+"</tr>";
+    });
+    $("cmpt").innerHTML=t;
+    $("cmp-hint").textContent=cmp.length<2?(cmpMode?"Выберите второй элемент в таблице или найдите его через поиск.":"Включите «Сравнить» и выберите второй элемент."):"Чтобы выбрать новую пару, нажмите «Очистить сравнение».";
+  }
+  $("gform").addEventListener("click",()=>{short=!short;$("gform").setAttribute("aria-pressed",short);$("gform").textContent="Группы: "+(short?"8 (А, Б)":"18");pt.querySelectorAll("[role=columnheader]").forEach(x=>x.textContent=short?gs(+x.dataset.g):x.dataset.g);if(sel)show(sel);renderCmp();say(short?"Номера групп показаны в короткой форме: римские цифры с подгруппами А и Б.":"Номера групп показаны от 1 до 18.")});
+  function foldable(bi,ci,name){const b=$(bi),c=$(ci);b.addEventListener("click",()=>{const f=!c.hidden;c.hidden=f;b.setAttribute("aria-expanded",!f);b.textContent=f?"Развернуть":"Свернуть";say(name+(f?": свёрнуто.":": развёрнуто."))})}
+  foldable("ffold","fbody","Поиск и настройки");foldable("sfold","sbody","Семейства элементов");
+  function closeCard(){const z=sel;show(0);say("Карточка закрыта.");const t=document.querySelector(`.t[data-z="${z}"]`);if(t)t.focus()}
+  $("card").addEventListener("click",ev=>{
+    if(ev.target.closest("#cclose"))closeCard();
+    else if(ev.target.closest("#cfold")){folded=!folded;const b=$("cfold");b.setAttribute("aria-expanded",!folded);b.title=folded?"Развернуть карточку":"Свернуть карточку";b.setAttribute("aria-label",b.title);$("cbody").hidden=folded;say(folded?"Карточка свёрнута.":"Карточка развёрнута.")}
+  });
+  document.addEventListener("keydown",ev=>{if(ev.key=="Escape"&&!screenView.open&&sel&&(pt.contains(ev.target)||$("card").contains(ev.target)))closeCard()});
+  let cmpMode=false;
+  function addCmp(z){
+    if(cmp.includes(z)){say("Этот элемент уже в сравнении.");return}
+    if(cmp.length==2){say("В сравнении уже два элемента. Перейдите «К сравнению» и нажмите «Очистить сравнение».");return}
+    cmp.push(z);renderCmp();
+    say(`В сравнение добавлен элемент: ${D[z-1].n}.`+(cmp.length<2?" Выберите второй элемент.":" Нажмите «К сравнению»."));
+  }
+  $("cmpmode").addEventListener("click",()=>{cmpMode=!cmpMode;$("cmpmode").setAttribute("aria-pressed",cmpMode);$("cmpmode").textContent="Сравнить: "+(cmpMode?"вкл.":"выкл.");renderCmp();say(cmpMode?(cmp.length?$("cmp-hint").textContent:"Выберите два элемента в таблице или найдите их через поиск."):"Режим сравнения выключен.")});
+  $("cmp-clear").addEventListener("click",()=>{cmp=[];renderCmp();say("Сравнение очищено.")});
+
+  /* навигация стрелками */
+  const tiles=[...pt.querySelectorAll(".t")],pl=t=>D[t.dataset.z-1].pl;
+  tiles.forEach(b=>b.tabIndex=-1);tiles[0].tabIndex=0;
+  pt.addEventListener("focusin",ev=>{const b=ev.target.closest(".t");if(b)tiles.forEach(t=>t.tabIndex=t==b?0:-1)});
+  pt.addEventListener("keydown",ev=>{
+    const b=ev.target.closest(".t"),k=ev.key;if(!b)return;
+    const{row:r,col:c}=pl(b),near=a=>a.sort((x,y)=>Math.abs(pl(x).col-c)-Math.abs(pl(y).col-c))[0];
+    let n=null;
+    if(k=="ArrowRight"||k=="ArrowLeft"){const d=k=="ArrowRight"?1:-1;n=near(tiles.filter(t=>pl(t).row==r&&(pl(t).col-c)*d>0))}
+    else if(k=="ArrowDown"||k=="ArrowUp"){const d=k=="ArrowDown"?1:-1;for(let q=r+d;q>=2&&q<=11&&!n;q+=d)n=near(tiles.filter(t=>pl(t).row==q))}
+    if(n){ev.preventDefault();n.focus();n.scrollIntoView({block:"nearest",inline:"nearest"})}
+  });
+
+  /* раскраска, массы, крупный режим */
+  function paint(){
+    const m=$("mode").value;
+    tiles.forEach(b=>{const e=D[b.dataset.z-1],v=parseFloat((e.e||"").replace(",","."));
+      if(m&&v)b.style.setProperty("--bg",`hsl(24 85% ${96-(v-.7)/3.3*34}%)`);else if(m)b.style.setProperty("--bg","#E8E8E8");else b.style.removeProperty("--bg");
+      b.querySelector(".n").textContent=m?(e.e||"—"):e.z;b.setAttribute("aria-label",`${e.z}, ${e.n}, ${e.s}`+(m?`, электроотрицательность ${e.e||"нет данных"}`:""))});
+    $("legend").hidden=!!m;$("famtools").hidden=!!m;$("scale").hidden=!m;$("sh").textContent=m?"Раскраска: электроотрицательность":"Семейства элементов";
+    $("fam-help").hidden=!!m;applyFilter();
+    say(m?"Чем темнее ячейка, тем выше электроотрицательность. Как правило, она растёт слева направо по периоду и снизу вверх по группе.":"Ячейки раскрашены по семействам.");
+  }
+  $("mode").addEventListener("change",paint);
+  $("exam").addEventListener("click",()=>{exam=!exam;$("exam").setAttribute("aria-pressed",exam);$("exam").textContent="Массы для ОГЭ: "+(exam?"вкл.":"выкл.");if(sel)show(sel);renderCmp();say(exam?"Массы округлены как в ОГЭ: хлор 35,5, остальные до целых.":"Показаны точные массы.")});
+  $("big").addEventListener("click",()=>{const on=document.body.classList.toggle("big");$("big").setAttribute("aria-pressed",on);$("big").textContent="Крупно: "+(on?"вкл.":"выкл.")});
+
+
+  </script>
+</body>
+</html>
