@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tolk.ldudnik.ru/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/privacy.html</loc>
@@ -67,6 +67,10 @@
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/biology/practicum/protein_structure.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://tolk.ldudnik.ru/shelves/biology/reference/chemical-composition-cell.html</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://tolk.ldudnik.ru/shelves/biology/reference/ecosystems.html</loc>
