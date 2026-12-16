@@ -80,11 +80,6 @@ select{min-width:0;width:100%;font-weight:400}
 .diagram figcaption{width:100%;overflow-wrap:anywhere;text-wrap:pretty}
 
 .visual-inset{margin:20px 0}.visual-inset>article:first-child{grid-column:1/-1}
-.visual-quiz{margin-top:12px;padding:10px 12px;border:1px solid #d9d8ce;border-radius:10px}
-.visual-quiz p{margin:5px 0}.visual-quiz [role=status]{margin:8px 0 0}.dna-answers{display:flex;gap:10px;flex-wrap:wrap;margin:7px 0}
-.dna-answers label{flex:1 1 6rem;grid-template-columns:auto minmax(0,1fr);margin:0;gap:4px}
-.dna-answers select{min-width:0;padding-inline:6px}
-#dna-mini button{width:100%}
 :root{
  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
  --paper:var(--material-paper);--ink:var(--material-ink);--rust:var(--material-action);--line:#c8c5bd;--control-border:#857d70;
@@ -109,7 +104,7 @@ h3,.half article:first-child h2{margin-bottom:8px;font:700 var(--fs-body)/1.55 v
 #practice:has(#start):has(#exam-start) :is(#quiz,#exam)[hidden]{display:block!important;visibility:hidden}
 .element-info[aria-hidden=true],.pending{visibility:hidden}
 html{scrollbar-gutter:stable}
-#mem-feedback,#dna-mini [role=status],#validation,#pair-message,.explanation{display:grid;grid-template-columns:minmax(0,1fr)}
+#mem-feedback,#validation,#pair-message,.explanation{display:grid;grid-template-columns:minmax(0,1fr)}
 [data-reserve]::before,[data-reserve]>span{grid-area:1/1}
 [data-reserve]::before{content:attr(data-reserve);visibility:hidden}
 #summary{padding-top:12px}
@@ -139,7 +134,7 @@ button:not(.tiles button),select,input:not([type=checkbox]),#exam input:not([typ
 .cell-sections button span{margin-right:8px;font:400 var(--fs-meta)/1.4 var(--material-mono-font)}
 button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-ink);color:#fff;border-color:var(--material-ink)}
 .cell-sections button:last-child:not([aria-pressed=true]){border-color:var(--material-action);color:var(--material-action)}
-.diagram,.visual-quiz{background:var(--material-paper);border-color:var(--line)}
+.diagram{background:var(--material-paper);border-color:var(--line)}
 
 /* Card accents mark topic families rather than interaction state. */
 :root{
@@ -210,7 +205,7 @@ button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-
 }
 @media(max-width:360px){.diagram{padding-inline:6px}.visual-inset>article{padding-inline:10px}}
 @container (max-width:320px){#membrane-diagram svg text{font-size:calc(var(--fs-body) * 1.5)}}
-.material{max-width:1190px;font:400 var(--fs-body)/1.6 var(--material-body-font)}
+.material{margin-top:16px;max-width:1190px;font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material-lead{font-size:var(--fs-body)}
 .material button{font-weight:700}
 .material :is(select,input,textarea){font:400 var(--fs-body)/1.6 var(--material-body-font)}
@@ -276,7 +271,7 @@ button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-
 <g stroke="#4a5660" stroke-width="3" stroke-dasharray="5 5"><path d="M127 63H233M127 105H233"/></g>
 <g stroke="#38434c" stroke-width="1.5"><rect x="88" y="48" width="45" height="30" rx="8" fill="#c3e7d9"/><rect x="227" y="48" width="45" height="30" rx="8" fill="#f8d599"/><rect x="88" y="90" width="45" height="30" rx="8" fill="#c9dcf5"/><rect x="227" y="90" width="45" height="30" rx="8" fill="#e6d5ef"/></g>
 <text x="110" y="69">А</text><text x="250" y="69">Т</text><text x="110" y="111">Г</text><text x="250" y="111">Ц</text>
-<text x="180" y="152">А = Т, Г = Ц</text></svg><figcaption>В двухцепочечной ДНК аденин образует пару с тимином (А–Т), а гуанин — с цитозином (Г–Ц). Поэтому доли А и Т равны, как и доли Г и Ц.</figcaption></figure><form class="visual-quiz" id="dna-mini" aria-label="Пары оснований ДНК"><div class="dna-answers"><label>А — <select required aria-label="Пара к аденину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label><label>Г — <select required aria-label="Пара к гуанину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label></div><button type="submit">Проверить пары</button><p role="status"></p></form></article>
+<text x="180" y="152">А = Т, Г = Ц</text></svg><figcaption>В двухцепочечной ДНК аденин образует пару с тимином (А–Т), а гуанин — с цитозином (Г–Ц). Поэтому доли А и Т равны, как и доли Г и Ц.</figcaption></figure></article>
 <article data-family="energy"><h3>АТФ: что меняется при гидролизе</h3><figure class="diagram bio-diagram"><svg role="img" viewBox="0 0 360 168"><title>Гидролиз АТФ до АДФ и фосфата</title><desc>В АТФ три фосфатные группы. При гидролизе с участием воды образуются АДФ с двумя группами и неорганический фосфат.</desc><text x="180" y="25">АТФ + H₂O</text><text x="180" y="106">АДФ + фосфат</text>
 <g fill="#e7e2f3" stroke="#62577a" stroke-width="1.5"><rect x="38" y="40" width="106" height="31" rx="8"/><rect x="38" y="119" width="106" height="31" rx="8"/></g>
 <g fill="#f6d190" stroke="#70542c" stroke-width="1.6"><circle cx="167" cy="55" r="13"/><circle cx="208" cy="55" r="13"/><circle cx="249" cy="55" r="13"/><circle cx="167" cy="134" r="13"/><circle cx="208" cy="134" r="13"/><circle cx="269" cy="134" r="13"/></g>
@@ -500,14 +495,9 @@ function examTask(){
  };
 }
 examHome(false);
-const dnaMini=$('dna-mini'), memFeedback=$('mem-feedback');
-const dnaFeedback=dnaMini.querySelector('[role=status]');
-const dnaError='Обе пары неверны. Сверьтесь со схемой.';
+const memFeedback=$('mem-feedback');
 const membraneAnswer='Верно. Хвосты обращены друг к другу внутри двойного слоя.';
-reserve(dnaFeedback,dnaError);
 reserve(memFeedback,membraneAnswer);
-dnaMini.addEventListener('change',()=>respond(dnaFeedback,''));
-dnaMini.addEventListener('submit',e=>{e.preventDefault();const a=[...dnaMini.querySelectorAll('select')].map(x=>x.value);const n=(a[0]==='Т'?1:0)+(a[1]==='Ц'?1:0);respond(dnaFeedback,n===2?'Обе пары верны: А–Т и Г–Ц.':n===1?'Верна одна пара из двух.':dnaError)});
 const memMarkers=document.querySelectorAll('#org .mem-target button');
 memMarkers.forEach(b=>b.addEventListener('click',()=>{memMarkers.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));respond(memFeedback,b.dataset.area==='inner'?membraneAnswer:'Здесь вода. Выберите область внутри мембраны.')}));
 
