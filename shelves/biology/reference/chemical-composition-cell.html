@@ -27,7 +27,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #1e62a6;outline-offs
 button:hover:not(:disabled){border-color:var(--ink)}
 button[aria-pressed=true],.primary{background:var(--ink);color:white;border-color:var(--ink)}
 .cell-sections{gap:7px;margin-bottom:23px}
-.cell-sections button{flex:auto;font-size:.93em}
+.cell-sections button{flex:auto}
 .cell-sections button:last-child{border-color:var(--rust)}
 .cell-sections button:last-child:not([aria-pressed=true]){color:var(--rust)}
 .cell-sections button span{margin-right:8px}
@@ -37,7 +37,7 @@ article,.box{border:1px solid var(--line);background:var(--paper);padding:clamp(
 small{display:block;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 .tiles+small{margin-top:17px}
-.tiles button{padding:6px 0;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:700 22px/1.2 var(--material-body-font)}
+.tiles button{padding:6px 0;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:700 var(--fs-body)/1.55 var(--material-body-font)}
 .tiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tiles sup{font:400 var(--fs-meta)/1 var(--material-mono-font);position:absolute;left:5px;top:3px}
 #card{position:relative;overflow:hidden;isolation:isolate}
@@ -47,7 +47,7 @@ small{display:block;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10p
 #card small{margin-bottom:3px}
 p+small,p+p{margin-top:14px}
 aside{padding:21px 0 8px}
-.formula{display:block;font-size:1.7em;line-height:1.4;font-weight:800;margin-bottom:7px}
+.formula{display:block;margin-bottom:7px}
 .note{border-left:4px solid #db612a;padding-left:15px;margin:18px 0}
 #inorg article:first-child{background:#e6f0fc}
 #inorg article:nth-child(2){background:#dceee4}
@@ -55,7 +55,6 @@ aside{padding:21px 0 8px}
 #org article{border-top:5px solid var(--mint)}
 #org article:nth-child(2n){border-top-color:var(--orange)}
 #org article:nth-child(3n){border-top-color:#a8c7ed}
-#org article p,.compact{font-size:.94em}
 #org article p+p{margin-top:9px}
 .row{flex-wrap:wrap;margin:18px 0 0}
 #quiz,#exam{max-width:850px;margin:0}
@@ -65,37 +64,35 @@ aside{padding:21px 0 8px}
 .bad{background:#ffe3d5!important;color:#892b0f}
 label{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:8px;margin:12px 0;font-weight:bold}
 select{min-width:0;width:100%;font-weight:400}
-.sources{margin:30px 0 5px;padding-top:13px;border-top:1px solid var(--line);font-weight:400;letter-spacing:0}
 [hidden]{display:none!important}
-@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.half,#inorg .grid{grid-template-columns:1fr}.cell-sections{display:grid;grid-template-columns:1fr 1fr}.cell-sections button{text-align:left;font-size:.9em}.tiles button{min-height:54px}}
-@media(max-width:580px){.grid,#answers{grid-template-columns:1fr}.cell-sections button{padding:8px;font-size:.86em}.cell-sections button span{display:none}.tiles{gap:5px}.tiles button{font-size:18px;padding-top:14px}.tiles sup{left:3px}.row button{width:100%}label{grid-template-columns:1fr}select{padding:10px 4px}#card:before{right:-72px;top:-107px}#sign{font-size:2em;right:17px}}
+@media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.half,#inorg .grid{grid-template-columns:1fr}.cell-sections{display:grid;grid-template-columns:1fr 1fr}.cell-sections button{text-align:left}.tiles button{min-height:54px}}
+@media(max-width:580px){.grid,#answers{grid-template-columns:1fr}.cell-sections button{padding:8px}.cell-sections button span{display:none}.tiles{gap:5px}.tiles button{padding-top:14px}.tiles sup{left:3px}.row button{width:100%}label{grid-template-columns:1fr}select{padding:10px 4px}#card:before{right:-72px;top:-107px}#sign{right:17px}}
 
 .diagram{margin:15px 0 0;padding:10px 13px 13px;background:#fffdf7b3;border:1px solid #d9d8ce;border-radius:13px}
 .diagram svg{display:block;width:100%;max-height:172px;margin:auto}
-.diagram text{font:700 18px var(--material-body-font);text-anchor:middle;fill:#262b30}
-.diagram figcaption{font-size:.9em;line-height:1.36;margin-top:8px}
+.diagram text{font:700 var(--fs-body) var(--material-body-font);text-anchor:middle;fill:#262b30}
+.diagram figcaption{margin-top:8px}
 #pair-message{margin:10px 0}
 .curriculum{padding:18px 0 0}
 .lesson{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:8px 0}
 .lesson summary{cursor:pointer;font-weight:700;padding:12px 16px}
-.lesson summary:focus-visible,.sources a:focus-visible{outline:3px solid #1e62a6;outline-offset:2px}
+.lesson summary:focus-visible{outline:3px solid #1e62a6;outline-offset:2px}
 .lesson div{padding:0 16px 14px}.lesson ul,.lesson ol{padding-left:1.4em;margin:8px 0}.lesson li+li{margin-top:8px}
-.sources a{color:var(--rust)}
 .modes{margin:0 0 21px;padding-bottom:17px;border-bottom:1px solid var(--line)}
-#exam input:not([type=checkbox]){font:inherit;width:min(12em,100%);min-height:44px;border:1px solid #74776e;border-radius:9px;padding:6px 10px}
+#exam input:not([type=checkbox]){width:min(12em,100%);min-height:44px;border:1px solid #74776e;border-radius:9px;padding:6px 10px}
 #exam fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:7px 13px;margin:12px 0}
 #exam .choice{display:flex;align-items:center;gap:12px;padding:7px 2px;font-weight:400}
 #exam input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#262b30}
 #exam input:focus-visible,#exam textarea:focus-visible{outline:3px solid #1e62a6;outline-offset:2px}
 #exam .entry{display:block}
 #exam .entry input,#exam textarea{display:block;margin:7px 0}
-#exam textarea{display:block;width:100%;min-height:5em;resize:vertical;font:inherit;border:1px solid #74776e;border-radius:9px;padding:8px}
+#exam textarea{display:block;width:100%;min-height:5em;resize:vertical;border:1px solid #74776e;border-radius:9px;padding:8px}
 #exam .diagram{max-width:470px}
 #exam .feedback{padding:13px;background:#efeee6;border-radius:12px;margin-top:12px}
 
 .bio-diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 .bio-diagram{margin:0}.bio-diagram svg{max-width:430px;max-height:none;height:auto}
-.bio-diagram svg text{font-size:17px}.bio-diagram svg .minor{font-size:14px}
+.bio-diagram svg .minor{font-size:var(--fs-hint)}
 .bio-diagram figcaption{max-width:52ch;margin-inline:auto}
 @media(max-width:690px){.bio-diagrams{grid-template-columns:1fr}}
 
@@ -124,7 +121,7 @@ button:not(.tiles button){font-weight:700}
 .cell-sections button span{font:400 var(--fs-meta)/1.4 var(--material-mono-font)}
 button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-ink);color:#fff;border-color:var(--material-ink)}
 .cell-sections button:last-child:not([aria-pressed=true]){border-color:var(--material-action);color:var(--material-action)}
-button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:focus-visible,.sources a:focus-visible,#exam input:focus-visible,#exam textarea:focus-visible{outline:3px solid var(--material-action)}
+button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:focus-visible,#exam input:focus-visible,#exam textarea:focus-visible{outline:3px solid var(--material-action)}
 #exam input[type=checkbox]{accent-color:var(--material-action)}
 .note{border-left-color:var(--material-accent)}
 #inorg article:first-child,#inorg article:nth-child(2),#inorg article:last-child{background:var(--material-paper)}
@@ -181,7 +178,7 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 /* custom: retain the original element selector, large symbol and colored corner. */
 .half article:first-child h2{margin-bottom:16px}
 #elements #card p{font:400 var(--fs-body)/1.6 var(--material-body-font);overflow-wrap:anywhere}
-#card h2+small,#card p+small{font:700 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
+.half article:first-child small,#card h2+small,#card p+small,#practice small,label,legend{font:700 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
 .card-jump{display:none;color:var(--rust);font:700 var(--fs-hint)/1.5 var(--material-body-font);min-height:44px;align-items:center;text-underline-offset:.2em}
 .card-jump:focus-visible,#card h2:focus-visible{outline:3px solid var(--material-action);outline-offset:3px}
 #card{scroll-margin-block-start:1rem}
@@ -196,21 +193,23 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 #membrane-work .mem-guide{fill:none;stroke:#526674;stroke-width:1.5;stroke-linecap:round}
 .visual-inset .bio-diagram{container-type:inline-size;margin-top:8px}
 @container (max-width:365px){
- .bio-diagram svg text,.bio-diagram svg .minor{font-size:22px}
+ /* custom: compensate for viewBox scaling on narrow diagrams. */
+ .bio-diagram svg text,.bio-diagram svg .minor{font-size:calc(var(--fs-hint) * 1.55)}
  svg text.diagram-long{display:none}
  svg text.diagram-short{display:inline}
  .protein-legend{display:block}
 }
-@media(max-width:480px){#membrane-diagram svg text{font-size:24px}}
+@media(max-width:480px){#membrane-diagram svg text{font-size:calc(var(--fs-body) * 1.5)}}
 .material{max-width:1190px;font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material-lead{font-size:var(--fs-body)}
-.sources{color:var(--material-ink-soft);font-size:var(--fs-hint);line-height:1.5}
 .material .tiles button{min-width:0;padding-top:14px}
 .material button{font-weight:700}
+.material :is(select,input,textarea){font:400 var(--fs-body)/1.6 var(--material-body-font)}
+.material sub,.material sup{font-size:var(--fs-meta)}
 .grid>*{min-width:0}
-@media(max-width:580px){.cell-sections button{font-size:var(--fs-hint)}.material .tiles button{padding-inline:0}}
+@media(max-width:580px){.material .tiles button{padding-inline:0}}
 @media(max-width:400px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:350px){.cell-sections{grid-template-columns:1fr}}
+@media(max-width:385px){.cell-sections{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="material-page">
@@ -269,7 +268,7 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 <g stroke="#4a5660" stroke-width="3" stroke-dasharray="5 5"><path d="M127 63H233M127 105H233"/></g>
 <g stroke="#38434c" stroke-width="1.5"><rect x="88" y="48" width="45" height="30" rx="8" fill="#c3e7d9"/><rect x="227" y="48" width="45" height="30" rx="8" fill="#f8d599"/><rect x="88" y="90" width="45" height="30" rx="8" fill="#c9dcf5"/><rect x="227" y="90" width="45" height="30" rx="8" fill="#e6d5ef"/></g>
 <text x="110" y="69">А</text><text x="250" y="69">Т</text><text x="110" y="111">Г</text><text x="250" y="111">Ц</text>
-<text x="180" y="152">А = Т, Г = Ц</text></svg><figcaption>У каждого А есть парное Т, у каждого Г — парное Ц. Поэтому в двухцепочечной ДНК их доли попарно равны.</figcaption></figure><form class="visual-quiz" id="dna-mini"><p><b>Проверьте себя:</b> дополните вторую цепь.</p><div class="dna-answers"><label>А — <select required aria-label="Пара к аденину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label><label>Г — <select required aria-label="Пара к гуанину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label></div><button type="submit">Проверить пары</button><p role="status"></p></form></article>
+<text x="180" y="152">А = Т, Г = Ц</text></svg><figcaption>У каждого А есть парное Т, у каждого Г — парное Ц. Поэтому в двухцепочечной ДНК их доли попарно равны.</figcaption></figure><form class="visual-quiz" id="dna-mini"><p>Дополните вторую цепь.</p><div class="dna-answers"><label>А — <select required aria-label="Пара к аденину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label><label>Г — <select required aria-label="Пара к гуанину"><option value="">?</option><option>А</option><option>Т</option><option>Г</option><option>Ц</option></select></label></div><button type="submit">Проверить пары</button><p role="status"></p></form></article>
 <article data-family="energy"><h3>АТФ: что меняется при гидролизе</h3><figure class="diagram bio-diagram"><svg role="img" viewBox="0 0 360 168"><title>Гидролиз АТФ до АДФ и фосфата</title><desc>В АТФ три фосфатные группы. При гидролизе с участием воды образуются АДФ с двумя группами и неорганический фосфат.</desc><text x="180" y="25">АТФ + H₂O</text><text x="180" y="106">АДФ + фосфат</text>
 <g fill="#e7e2f3" stroke="#62577a" stroke-width="1.5"><rect x="38" y="40" width="106" height="31" rx="8"/><rect x="38" y="119" width="106" height="31" rx="8"/></g>
 <g fill="#f6d190" stroke="#70542c" stroke-width="1.6"><circle cx="167" cy="55" r="13"/><circle cx="208" cy="55" r="13"/><circle cx="249" cy="55" r="13"/><circle cx="167" cy="134" r="13"/><circle cx="208" cy="134" r="13"/><circle cx="269" cy="134" r="13"/></g>
@@ -285,7 +284,6 @@ button:not(.tiles button):focus-visible,select:focus-visible,.lesson summary:foc
 <div id="quiz"></div>
 <div id="exam" hidden></div>
 </section>
-<div class="sources"><a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_soo_frp_biologiya_10_11_baz.pdf#page=7">Федеральная рабочая программа по биологии, 10–11 классы, базовый уровень</a> · <a href="https://fipi.ru/ege/demoversii-specifikacii-kodifikatory">ФИПИ: кодификатор ЕГЭ по биологии, 2027 (раздел 2.2)</a> · Для углубления: OpenStax, Biology 2e, §§ 2.1–2.2, гл. 3, § 7.1.</div>
 <noscript>Чтобы открыть карточки и самопроверку, включите JavaScript в браузере.</noscript>
 </main>
 <script>
