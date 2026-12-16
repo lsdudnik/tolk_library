@@ -4,6 +4,14 @@
 
 ## Текущее состояние
 
+2026-12-17 · Типографика новых материалов. Chromium, 1440×900, 1366×768, 1024×600, 768/480/390/320×900: проверены видимые заголовки, вводный текст и размеры текста и элементов управления на начальных экранах. На 1440, 390 и 320 px дополнительно проверены:
+
+- `/shelves/biology/practicum/protein_structure.html`, `/shelves/biology/reference/chemical-composition-cell.html` — заголовки пяти этапов и четырёх разделов.
+- `/shelves/chemistry/reference/periodic_table.html` — поиск и карточки пяти элементов.
+- `/shelves/foreign-languages/trainer/english-sounds/` — настройки, начало тренировки и переворот карточки.
+- `/shelves/history/reference/ancient-world.html`, `/shelves/history/reference/middle-ages.html` — лента и открытие карточки события.
+- `/shelves/informatics/reference/python-dict-methods.html`, `/shelves/informatics/review/prime-divisors.html`, `/shelves/mathematics/trainer/fsu.html` — переходы по 13, 17 и 4 доступным начальным сценам соответственно. При 1366×768 проверено, что компактный режим не увеличивает заголовки выше 28 px.
+
 `/shelves/biology/reference/chemical-composition-cell.html` · 2026-12-17 · Chrome, 1440/1024×600/768/480/390/320 px: четыре раздела, 14 элементов, схема мембраны, навигация с клавиатуры, уменьшенное движение. Проверены 33 вопроса, 12 пар и 12 заданий в формате ЕГЭ, баллы, пояснения, повторяющиеся варианты, пустой и неверный ввод. CSS-масштаб 200%, `?embed=1` во фрейме 320 px. Без горизонтального переполнения. Сверены метаданные, подключения, sitemap и OG-превью 1200×630.
 
 `/`, `/search.html` · 2026-12-17 · Chrome, 1440 и 390 px: «Химический состав клетки» на полке биологии, Enter/Escape, возврат фокуса, переход в справочник, поиск по запросу «состав клетки». Без JavaScript на главной одна ссылка на материал.

@@ -36,6 +36,8 @@
   <script src="/assets/js/metrika.js" defer></script>
   <style>
     :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--ink:#303236;--soft:#52555A;--act:#A14214;--line:#D2D5D9;--line-strong:#AEB4BB;--surface:#F5F5F5;--paper:#FFFFFF}
+    .material-title{font-size:clamp(1.375rem,5vw,var(--fs-title));line-height:1.16}
+    .material-lead{font-size:var(--fs-body)}
     /* семейства */
     .alk{--bg:#F7D2BF;--ac:#E9835A}.ake{--bg:#F3E3B0;--ac:#D9A93A}.tr{--bg:#D5E7CE;--ac:#6FA866}.post{--bg:#CFE3E6;--ac:#5E9BA8}.mtl{--bg:#E3D5EA;--ac:#9A72B0}.non{--bg:#E9EEC0;--ac:#A3B03A}.nob{--bg:#CADDF3;--ac:#5B8FD0}.lan{--bg:#F6D0DB;--ac:#D9708F}.act{--bg:#E8CCBC;--ac:#B87D5A}
 
@@ -60,7 +62,7 @@
     .field-search{flex:1 1 16rem;max-width:28rem}
     .search-row{display:flex;gap:.5rem;align-items:stretch}
     .lookup{position:relative;flex:1;min-width:0}
-    #q,#find{box-sizing:border-box;height:46px;line-height:1.2;margin:0}
+    #q,#find{box-sizing:border-box;height:46px;line-height:1.55;margin:0}
     #find{display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;flex:none}
     #dl{position:absolute;top:calc(100% + 4px);left:0;z-index:5;width:max-content;min-width:100%;max-width:min(22rem,85vw);background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;padding:4px;box-sizing:border-box}
     #dl [role=option]{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .5rem;cursor:pointer;border-radius:5px}
@@ -68,7 +70,7 @@
     #dl b{min-width:2rem}
     #dl span{color:var(--soft);min-width:2rem;text-align:right}
     .btn,.bar input,input[type="text"],input[type="search"],select.btn{
-      font:inherit;font-size:var(--fs-body);line-height:1.3;color:var(--ink);
+      font:inherit;font-size:var(--fs-body);line-height:1.55;color:var(--ink);
       min-height:44px;padding:.55rem .9rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--paper);
     }
     .toggles .btn,.cmp-actions .btn,.ca .btn{min-height:40px}
@@ -129,7 +131,7 @@
     #cfold[aria-expanded=false] svg{transform:rotate(180deg)}
     .cbody{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;flex-basis:100%}
     .card{padding:.85rem 1rem;gap:.35rem;min-width:0}
-    .ch h2{margin:0;flex:1 1 auto;font:700 1.125rem/1.2 var(--material-body-font);overflow-wrap:anywhere}
+    .ch h2{margin:0;flex:1 1 auto;font:500 var(--fs-body)/1.16 var(--material-heading-font);letter-spacing:-.015em;overflow-wrap:anywhere}
     .symbol{display:inline-block;background:var(--bg);padding:.35rem .5rem;border-radius:6px;margin-right:.4rem}
     .cbody{min-width:0}
     .cb{flex:1 1 16rem;min-width:0}.cb dl{flex:none}
@@ -138,8 +140,8 @@
     .cb .hint{grid-column:1/-1}
     dl{margin:0}
     .mr{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.15rem 0;overflow-wrap:anywhere}
-    dt{font-size:var(--fs-hint);line-height:1.3;color:var(--soft)}
-    dd{margin:0;font-size:var(--fs-body);line-height:1.3;text-align:right}
+    dt{font-size:var(--fs-hint);line-height:1.5;color:var(--soft)}
+    dd{margin:0;font-size:var(--fs-body);line-height:1.55;text-align:right}
     .mr.diagram:not([hidden]){display:block}
     .diagram dd{text-align:left;margin-top:.25rem}
     .diagram .orb{white-space:normal;margin-right:0}
@@ -154,7 +156,7 @@
     .cmp-actions{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin-top:.75rem;align-items:center}
     .cmp-actions .btn{font-size:var(--fs-hint);min-height:40px;padding:.45rem .8rem}
     .cmpt{border-collapse:collapse;table-layout:fixed;width:100%;min-width:48rem}
-    .cmpt th,.cmpt td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;font-size:var(--fs-body);vertical-align:top;overflow-wrap:anywhere}
+    .cmpt th,.cmpt td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;font-size:var(--fs-code);line-height:1.45;vertical-align:top;overflow-wrap:anywhere}
     .cmpt th:first-child,.cmpt td:first-child{width:38%}
     .cmpt th{background:#F0EFEB;font-weight:700}
     .cmpt tr:nth-child(even) td{background:#FAFAF8}
@@ -212,15 +214,15 @@
       .scroll{margin-left:-1rem;margin-right:-1rem;padding:.75rem .5rem}
       .card{padding:1rem}
       .ch{column-gap:.25rem}
-      .ch h2{font-size:1rem}
       .symbol{padding:.3rem;margin-right:.3rem;white-space:nowrap}
       #find{padding:0 .75rem}
       #q{padding-inline:.5rem}
     }
     @media(max-width:23rem){
-      .ch h2{display:flex;align-items:center;font-size:.9375rem}
-      .symbol{white-space:normal;flex:none;width:2.25rem;box-sizing:border-box;text-align:center;padding:.15rem;font-size:.875rem}
+      .ch h2{display:flex;align-items:center}
+      .symbol{white-space:normal;flex:none;width:2.25rem;box-sizing:border-box;text-align:center;padding:.15rem;font-size:var(--fs-code)}
     }
+    /* custom: в режиме проектора символы и номера масштабируются вместе с таблицей. */
     html:has(#screen[open]){overflow:hidden}
     #screen{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:clamp(6px,1vw,18px);background:var(--paper);color:var(--ink)}
     #screen[open]{display:flex;flex-direction:column}
@@ -240,6 +242,7 @@
     }
     .print-brand{display:none}
     @page{size:A4 portrait;margin:0}
+    /* custom: размеры печатной версии заданы в пунктах. */
     @media print{
       html,body.material-page,main.material,.table-col,.table-col *,.material-title{background:transparent!important;box-shadow:none!important;color:#000!important;outline:0!important}
       html:has(#screen[open]){overflow:visible}

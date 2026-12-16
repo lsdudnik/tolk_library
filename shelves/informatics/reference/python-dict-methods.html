@@ -294,9 +294,10 @@
       margin-right: .4em
     }
 
-    .card h2 {
+    #card h2 {
       margin: 18px 0 8px;
-      font: 700 var(--fs-body)/1.55 var(--head);
+      font: 700 var(--fs-body)/1.16 var(--head);
+      letter-spacing: -.02em;
       color: var(--ink)
     }
 
@@ -496,7 +497,7 @@
     }
 
     .line>b {
-      font: 700 var(--fs-code) var(--mono);
+      font: 700 var(--fs-code)/1.45 var(--mono);
       margin-right: 6px;
       color: var(--ink)
     }
@@ -595,7 +596,8 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
-      font: 700 var(--fs-hint)/1.4 var(--head);
+      font: 700 var(--fs-body)/1.16 var(--head);
+      letter-spacing: -.02em;
       color: var(--ink)
     }
 
@@ -1280,7 +1282,7 @@
           <div class="lab" id="lab-access">
             <div class="lab-head"><span>Сравнение d[key] и d.get(key, 0)</span><span class="lab-tag">живой поиск</span></div>
             <div class="lab-row">
-              <span style="font-size:14px;color:var(--mut)">Словарь: <code>{"Анна": 5, "Борис": 4, "Вера": 5}</code></span>
+              <span style="font-size:var(--fs-hint);color:var(--mut)">Словарь: <code>{"Анна": 5, "Борис": 4, "Вера": 5}</code></span>
               <label>Ключ: <input id="acc-key" value="Анна" maxlength="16" style="width:120px"></label>
             </div>
             <div class="lab-cells bag-mode" id="acc-cells"></div>

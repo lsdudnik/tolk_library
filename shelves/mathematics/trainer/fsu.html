@@ -53,8 +53,8 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 #nav.collapsed #nl{display:none}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .top h2{flex:1;min-width:0}.top .btn{flex:0 0 auto}
-.top #fs{width:26px;height:26px;min-height:0;padding:0;margin:-2px 0 0 auto;font:700 16px/1 var(--mono);display:grid;place-items:center}
-#nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer}
+.top #fs{width:26px;height:26px;min-height:0;padding:0;margin:-2px 0 0 auto;font:700 var(--fs-body)/1 var(--mono);display:grid;place-items:center}
+#nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint)/1.5 var(--body);color:var(--mut);cursor:pointer}
 #nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:700 var(--fs-hint) var(--mono);color:var(--ink)}
 #nl button:disabled{opacity:.45;cursor:default}
 #nl button:not(:disabled):hover{background:rgba(245,245,245,.7)}
@@ -64,11 +64,11 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
 .card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px)}
-h2{margin:0 0 14px;font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+#card h2{margin:0 0 14px;font:500 clamp(1.375rem,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
-h3{margin:14px 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+h3{margin:14px 0 4px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.03em}
 .tm p{margin:0 0 12px;max-width:860px}
-.btn{font:700 var(--fs-body) var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer}
+.btn{font:700 var(--fs-body)/1.55 var(--body);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer}
 .btn:hover:not(:disabled){background:#FBE0D3}
 .btn.fill{background:var(--or);color:#fff}
 .btn.sec{border-color:var(--bd);color:var(--ink)}
@@ -80,10 +80,10 @@ h3{margin:14px 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .msg{min-height:26px;font-weight:700}.msg:empty{display:none}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 .eqbig{font:700 clamp(24px,4vw,var(--fs-hero))/1.25 var(--mono);margin:6px 0 14px;overflow-wrap:anywhere}
-input[type=text]{font:700 var(--fs-body) var(--mono);width:120px;padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=text]{font:700 var(--fs-body)/1.55 var(--mono);width:120px;padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
 input[type=text].wide{width:min(260px,100%)}
 input[type=text]:disabled,select:disabled{background:#ECECEC}
-select{font:700 var(--fs-body) var(--mono);padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+select{font:700 var(--fs-body)/1.55 var(--body);padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
 .fl{display:inline-flex;gap:8px;align-items:center;margin:4px 18px 8px 0;font:700 var(--fs-body) var(--mono)}
 .cols{display:grid;gap:0 40px;align-items:start}.cols>*{min-width:0}
 @media screen and (min-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}br.d{display:none}}
@@ -105,7 +105,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:860px}li{margin:0 0 6px}.q ol{
 .fcard .nm{font-size:var(--fs-hint);color:var(--mut);margin-bottom:4px}
 .fcard .fm{font:700 var(--fs-code)/1.5 var(--mono)}
 .stepbox{border:1px solid var(--bd);border-radius:6px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.55);max-width:920px}
-.stepbox h3{margin:0 0 8px;font:700 var(--fs-body) var(--body);letter-spacing:0;display:flex;gap:10px;align-items:center}
+.stepbox h3{margin:0 0 8px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
 .stepn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 var(--fs-hint) var(--mono)}
 .stepbox.done .stepn{background:var(--ok)}
 .stepbox.done{border-color:rgba(30,142,90,.35);background:#F3FAF6}
@@ -115,7 +115,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:860px}li{margin:0 0 6px}.q ol{
 #attempts{display:inline-block;font:700 var(--fs-body) var(--mono)}
 .is-report td{overflow-wrap:anywhere}
 .stepbox.hiddenstep{display:none}
-.choice{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);font:500 var(--fs-body) var(--body);cursor:pointer}
+.choice{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);font:500 var(--fs-body)/1.55 var(--body);cursor:pointer}
 .choice:hover:not(:disabled){border-color:var(--or2);background:#FFF8F5}
 .choice .cf{display:block;font:700 var(--fs-hint) var(--mono);color:var(--oi);margin-top:2px}
 .choice.good{border-color:var(--ok);background:#EFF8F2}
@@ -456,7 +456,7 @@ function train(){
 function renderSlots(e){
  const host=$('#slots'); host.innerHTML='';
  e.slots.slots.forEach(s=>{
-  if(s.kind==='static'){ const sp=E('div','slot'); sp.innerHTML=`<label>&nbsp;</label><div class="mono" style="padding:10px 2px;font-size:20px">${esc(s.text)}</div>`; host.append(sp); return; }
+  if(s.kind==='static'){ const sp=E('div','slot'); sp.innerHTML=`<label>&nbsp;</label><div class="mono" style="padding:10px 2px;font-size:var(--fs-code);line-height:1.45">${esc(s.text)}</div>`; host.append(sp); return; }
   if(s.kind==='sign'){ const d=E('div','slot'); d.innerHTML=`<label>${esc(s.label)}</label><select id="sl_${s.id}" ${(!e.st2||e.st3)?'disabled':''}><option value="+">+</option><option value="-">${M}</option></select>`; host.append(d); const sel=d.querySelector('select'); const v=e.slotVals&&e.slotVals[s.id]; if(v) sel.value=v; sel.onchange=()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=sel.value; save()}; return; }
   const d=E('div','slot'); d.innerHTML=`<label for="sl_${s.id}">${esc(s.label)}</label><input type="text" id="sl_${s.id}" class="${s.w==='wide'?'wide':'sm'}" autocomplete="off" placeholder="${esc(s.ph||'')}" value="${esc((e.slotVals&&e.slotVals[s.id])||'')}" ${(!e.st2||e.st3)?'disabled':''}>`; host.append(d);
   const inp=d.querySelector('input'); inp.addEventListener('input',()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=inp.value; save()}); inp.addEventListener('focus',()=>S._focus=inp);

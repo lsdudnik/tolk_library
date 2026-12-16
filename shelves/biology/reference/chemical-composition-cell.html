@@ -111,10 +111,12 @@ select{min-width:0;width:100%;font-weight:400}
  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
  --paper:var(--material-paper);--ink:var(--material-ink);--rust:var(--material-action);--line:#c8c5bd;--control-border:#857d70;
 }
+.material-title{font-size:clamp(1.375rem,5vw,var(--fs-title));line-height:1.16}
 .material-title,h2,h3{text-wrap:balance;hyphens:manual}
-h3,.half article:first-child h2{margin-bottom:8px;font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
-.half article:first-child h2{margin-bottom:16px}
-.material article h3{font:500 var(--fs-body)/1.35 var(--material-heading-font);letter-spacing:-.015em;text-wrap:pretty}
+h3{margin-bottom:8px;font:500 var(--fs-body)/1.16 var(--material-heading-font);letter-spacing:-.015em}
+.half article:first-child h2{margin-bottom:16px;font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
+.material article h3{text-wrap:pretty}
+#practice h3{font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
 /* Stacked alternatives size the card to the longest text at its current width. */
 .element-info{grid-area:1/1;min-width:0}
 @supports(grid-template-rows:subgrid){
