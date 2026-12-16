@@ -70,7 +70,12 @@
     .viewer figcaption { text-align:center; text-wrap:balance; padding:6px 16px 16px; font-size:var(--fs-hint); color:var(--material-ink-soft); }
     .content-deck { display:contents; }
     .content-deck > section { display:flex; flex-direction:column; gap:12px; }
-    #stage-controls-container { padding-block:12px; align-self:center; }
+    #stage-controls-container { padding-block:12px; align-self:start; }
+    .stable-copy { display:grid; grid-template-columns:minmax(0,1fr); }
+    .stable-copy > * { grid-area:1 / 1; }
+    .stable-copy > [aria-hidden="true"] { visibility:hidden; }
+    .material .control-chip:disabled { color:#686a6e; background:transparent; cursor:default; }
+    .material .control-chip:disabled:hover { background:transparent; }
     #stage-info-card { border-top:1px solid #cfcec6; padding-top:24px; }
     .content-deck h2 { font:500 var(--material-panel)/1.2 var(--material-heading-font); letter-spacing:-.025em; }
     .content-deck p { margin:0; max-width:100%; text-wrap:pretty; }
@@ -1992,9 +1997,9 @@ THE SOFTWARE.
         function updateStats() {
           const count = state.n - 1;
           grid.replaceChildren(
-            createStatBox(state.isCondensing ? 'Остатков в цепи' : 'Свободных аминокислот', state.n),
-            createStatBox(state.isCondensing ? 'Связей образовано' : 'Связей разорвано', count),
-            createStatBox(state.isCondensing ? 'Выделено молекул H₂O' : 'Израсходовано молекул H₂O', count),
+            createStatBox(stableCopy(state.isCondensing, {true:'Остатков в цепи', false:'Свободных аминокислот'}, 'span'), state.n),
+            createStatBox(stableCopy(state.isCondensing, {true:'Связей образовано', false:'Связей разорвано'}, 'span'), count),
+            createStatBox(stableCopy(state.isCondensing, {true:'Выделено молекул H₂O', false:'Израсходовано молекул H₂O'}, 'span'), count),
             createStatBox('ΔM, г/моль', `${state.isCondensing ? '−' : '+'}${count * 18}`)
           );
         }
@@ -2050,7 +2055,9 @@ THE SOFTWARE.
 
         filters.forEach(f => {
           const chip = document.createElement('button');
-          chip.className = `control-chip ${state.highlight === f.id ? 'is-active' : ''}`;
+          chip.disabled = state.level === 'quaternary' && f.id !== 'all';
+          const selected = state.level === 'quaternary' ? 'all' : state.highlight;
+          chip.className = `control-chip ${selected === f.id ? 'is-active' : ''}`;
           if (chip) chip.textContent = f.label;
           chip.addEventListener('click', () => {
             state.highlight = f.id;
@@ -2087,9 +2094,7 @@ THE SOFTWARE.
           synthGroup.appendChild(chip);
         });
 
-        deck.append(title, levelGroup);
-        if (state.level !== 'quaternary') deck.append(filterTitle, filterGroup);
-        deck.append(synthTitle, synthGroup);
+        deck.append(title, levelGroup, filterTitle, filterGroup, synthTitle, synthGroup);
 
       } else if (state.stage === 4) {
         if (statusText) statusText.textContent = '4. Денатурация и ренатурация';
@@ -2132,7 +2137,7 @@ THE SOFTWARE.
       box.className = 'calc-stat';
       const l = document.createElement('div');
       l.className = 'calc-stat__label';
-      if (l) l.textContent = label;
+      l.append(label);
       const v = document.createElement('div');
       v.className = 'calc-stat__val';
       if (v) v.textContent = String(val);
@@ -2141,6 +2146,19 @@ THE SOFTWARE.
     }
 
     // --- RENDER STAGE EDUCATIONAL INFO CARD ---
+    // Overlap alternatives so wrapping, zoom and font changes size the row naturally.
+    function stableCopy(selected, variants, tag = 'p') {
+      const row = document.createElement(tag === 'span' ? 'span' : 'div');
+      row.className = 'stable-copy';
+      for (const [key, text] of Object.entries(variants)) {
+        const item = document.createElement(tag);
+        if (key !== String(selected)) item.setAttribute('aria-hidden', 'true');
+        item.textContent = text;
+        row.append(item);
+      }
+      return row;
+    }
+
     function renderInfoCard() {
       const card = document.getElementById('stage-info-card');
       if (!card) return;
@@ -2170,13 +2188,14 @@ THE SOFTWARE.
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        title.textContent = state.isCondensing ? 'Образование пептидной связи' : 'Гидролиз пептидных связей';
+        title.append(stableCopy(state.isCondensing, {
+          true: 'Образование пептидной связи', false: 'Гидролиз пептидных связей'
+        }, 'span'));
 
-        const p1 = document.createElement('p');
-        p1.className = 'control-body-m';
-        p1.textContent = state.isCondensing
-          ? 'На схеме конденсации свободных аминокислот карбоксильная группа одной аминокислоты реагирует с аминогруппой другой. Образуется пептидная связь C–N (оранжевая) и выделяется молекула воды. Это суммарная схема для расчёта, а не механизм синтеза на рибосоме. Атомы водорода показаны только в воде.'
-          : 'При полном гидролизе на разрыв каждой пептидной связи расходуется одна молекула воды. В результате образуются свободные аминокислоты. На схеме их атомы водорода не показаны.';
+        const p1 = stableCopy(state.isCondensing, {
+          true: 'На схеме конденсации свободных аминокислот карбоксильная группа одной аминокислоты реагирует с аминогруппой другой. Образуется пептидная связь C–N (оранжевая) и выделяется молекула воды. Это суммарная схема для расчёта, а не механизм синтеза на рибосоме. Атомы водорода показаны только в воде.',
+          false: 'При полном гидролизе на разрыв каждой пептидной связи расходуется одна молекула воды. В результате образуются свободные аминокислоты. На схеме их атомы водорода не показаны.'
+        });
 
         const trap = document.createElement('div');
         trap.className = 'ege-trap-box';
@@ -2193,47 +2212,31 @@ THE SOFTWARE.
         title.style.margin = '0';
         if (title) title.textContent = '4 уровня организации и матричный синтез';
 
-        const p1 = document.createElement('p');
-        p1.className = 'control-body-m';
+        const p1 = stableCopy(state.level, {
+          primary: 'Первичная структура — последовательность аминокислотных остатков в полипептидной цепи. Соседние остатки соединены ковалентными пептидными связями. На схеме зелёным показаны боковые цепи, а каждый шарик остова обозначает положение одного остатка.',
+          secondary_alpha: 'В правой α-спирали на один виток приходится около 3,6 остатка. Группа C=O остатка i образует водородную связь с группой N–H остатка i + 4. Розовые пунктирные линии условно связывают соответствующие остатки, зелёные шарики обозначают боковые цепи.',
+          secondary_beta: 'В β-слое вытянутые участки полипептидных цепей располагаются рядом. Водородные связи между группами C=O и N–H остова соседних участков показаны розовым. Боковые цепи поочерёдно направлены по разные стороны слоя. Поверните модель, чтобы увидеть три участка.',
+          tertiary: 'Третичная структура — пространственная укладка одной полипептидной цепи. Её стабилизируют гидрофобные взаимодействия, водородные и ионные связи. В некоторых белках между остатками цистеина образуются ковалентные дисульфидные мостики. На модели жёлтым показан мостик S–S, розовым пунктиром — водородная связь между боковыми цепями.',
+          quaternary: 'Четвертичная структура — взаимное расположение и взаимодействие нескольких полипептидных цепей в составе одного белка. Например, в гемоглобине A две α- и две β-цепи. Два цвета на схеме обозначают два типа цепей. Гемы не показаны.'
+        });
 
-        if (state.level === 'primary') {
-          if (p1) p1.textContent = 'Первичная структура — последовательность аминокислотных остатков в полипептидной цепи. Соседние остатки соединены ковалентными пептидными связями. На схеме зелёным показаны боковые цепи, а каждый шарик остова обозначает положение одного остатка.';
-        } else if (state.level === 'secondary_alpha' || state.level === 'secondary_beta') {
-          p1.textContent = state.level === 'secondary_alpha'
-            ? 'В правой α-спирали на один виток приходится около 3,6 остатка. Группа C=O остатка i образует водородную связь с группой N–H остатка i + 4. Розовые пунктирные линии условно связывают соответствующие остатки, зелёные шарики обозначают боковые цепи.'
-            : 'В β-слое вытянутые участки полипептидных цепей располагаются рядом. Водородные связи между группами C=O и N–H остова соседних участков показаны розовым. Боковые цепи поочерёдно направлены по разные стороны слоя. Поверните модель, чтобы увидеть три участка.';
-        } else if (state.level === 'tertiary') {
-          if (p1) p1.textContent = 'Третичная структура — пространственная укладка одной полипептидной цепи. Её стабилизируют гидрофобные взаимодействия, водородные и ионные связи. В некоторых белках между остатками цистеина образуются ковалентные дисульфидные мостики. На модели жёлтым показан мостик S–S, розовым пунктиром — водородная связь между боковыми цепями.';
-        } else if (state.level === 'quaternary') {
-          if (p1) p1.textContent = 'Четвертичная структура — взаимное расположение и взаимодействие нескольких полипептидных цепей в составе одного белка. Например, в гемоглобине A две α- и две β-цепи. Два цвета на схеме обозначают два типа цепей. Гемы не показаны.';
-        }
-
-        // Matrix synthesis note
         const synthBox = document.createElement('div');
-        synthBox.className = 'calc-stat';
-        synthBox.style.marginTop = '6px';
-        const stTitle = document.createElement('div');
-        stTitle.className = 'calc-stat__label';
-
-        const stVal = document.createElement('div');
-        stVal.className = 'control-body-m';
-        stVal.style.marginTop = '4px';
-
-        if (state.synthesisTab === 'dna') {
-          if (stTitle) stTitle.textContent = 'Транскрипция';
-          if (stVal) stVal.textContent = 'РНК-полимераза синтезирует РНК по матричной цепи ДНК. Например, участку ДНК 3′–ТАЦ ЦГТ ААА–5′ соответствует фрагмент РНК 5′–АУГ ГЦА УУУ–3′.';
-        } else if (state.synthesisTab === 'mrna') {
-          if (stTitle) stTitle.textContent = 'Трансляция';
-          if (stVal) stVal.textContent = 'На рибосоме кодон иРНК 5′–АУГ–3′ спаривается с антикодоном тРНК 3′–УАЦ–5′. У эукариот в цитоплазме эта тРНК доставляет метионин.';
-        } else if (state.synthesisTab === 'trna') {
-          if (stTitle) stTitle.textContent = 'Связь структуры и гена:';
-          if (stVal) stVal.textContent = 'Рибосома считывает кодоны иРНК в направлении от 5′ к 3′. В примере 5′–АУГ ГЦА УУУ–3′ они задают последовательность: метионин — аланин — фенилаланин.';
-        } else if (state.synthesisTab === 'mutation') {
-          if (stTitle) stTitle.textContent = 'Точечная генетическая мутация:';
-          if (stVal) stVal.textContent = 'При мутации, приводящей к образованию гемоглобина S, в кодирующей цепи ДНК триплет ГАГ меняется на ГТГ, а в иРНК — ГАГ на ГУГ. В шестой позиции зрелой β-цепи вместо глутамата оказывается валин. При недостатке кислорода молекулы гемоглобина S могут образовывать волокна и деформировать эритроцит.';
-        }
-
-        synthBox.append(stTitle, stVal);
+        synthBox.className = 'ege-trap-box';
+        synthBox.setAttribute('aria-live', 'polite');
+        synthBox.append(
+          stableCopy(state.synthesisTab, {
+            dna: 'Транскрипция',
+            mrna: 'Трансляция',
+            trna: 'Связь структуры и гена',
+            mutation: 'Точечная генетическая мутация'
+          }, 'strong'),
+          stableCopy(state.synthesisTab, {
+            dna: 'РНК-полимераза синтезирует РНК по матричной цепи ДНК. Например, участку ДНК 3′–ТАЦ ЦГТ ААА–5′ соответствует фрагмент РНК 5′–АУГ ГЦА УУУ–3′.',
+            mrna: 'На рибосоме кодон иРНК 5′–АУГ–3′ спаривается с антикодоном тРНК 3′–УАЦ–5′. У эукариот в цитоплазме эта тРНК доставляет метионин.',
+            trna: 'Рибосома считывает кодоны иРНК в направлении от 5′ к 3′. В примере 5′–АУГ ГЦА УУУ–3′ они задают последовательность: метионин — аланин — фенилаланин.',
+            mutation: 'При мутации, приводящей к образованию гемоглобина S, в кодирующей цепи ДНК триплет ГАГ меняется на ГТГ, а в иРНК — ГАГ на ГУГ. В шестой позиции зрелой β-цепи вместо глутамата оказывается валин. При недостатке кислорода молекулы гемоглобина S могут образовывать волокна и деформировать эритроцит.'
+          }, 'span')
+        );
         card.append(title, p1, synthBox);
 
       } else if (state.stage === 4) {
@@ -2242,16 +2245,11 @@ THE SOFTWARE.
         title.style.margin = '0';
         if (title) title.textContent = 'Денатурация и ренатурация белка';
 
-        const p1 = document.createElement('p');
-        p1.className = 'control-body-m';
-
-        if (state.denatState === 'native') {
-          if (p1) p1.textContent = 'В нативном состоянии белок сохраняет характерную для него пространственную структуру, необходимую для выполнения функции. Подходящие температура и pH зависят от конкретного белка.';
-        } else if (state.denatState === 'reversible') {
-          if (p1) p1.textContent = 'При обратимой денатурации пространственная структура белка частично или полностью нарушается. Если вернуть подходящие условия, белок может восстановить исходную структуру и функцию. Это называют ренатурацией.';
-        } else if (state.denatState === 'irreversible') {
-          if (p1) p1.textContent = 'При необратимой денатурации белок не восстанавливает исходную форму. Например, при варке яйца развёрнутые белковые цепи слипаются. На модели каждая цепь показана своим цветом.';
-        }
+        const p1 = stableCopy(state.denatState, {
+          native: 'В нативном состоянии белок сохраняет характерную для него пространственную структуру, необходимую для выполнения функции. Подходящие температура и pH зависят от конкретного белка.',
+          reversible: 'При обратимой денатурации пространственная структура белка частично или полностью нарушается. Если вернуть подходящие условия, белок может восстановить исходную структуру и функцию. Это называют ренатурацией.',
+          irreversible: 'При необратимой денатурации белок не восстанавливает исходную форму. Например, при варке яйца развёрнутые белковые цепи слипаются. На модели каждая цепь показана своим цветом.'
+        });
 
         const trap = document.createElement('div');
         trap.className = 'ege-trap-box';
