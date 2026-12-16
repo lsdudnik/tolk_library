@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+`/shelves/biology/practicum/protein_structure.html` · 2026-12-17 · Chromium, 1440/950/390/320 px: восемь подзаголовков четырёх этапов — 20/19/18/18 px (Unbounded), без горизонтального переполнения; типографическая проверка материала без ошибок.
+
 `/shelves/biology/reference/chemical-composition-cell.html` · 2026-12-17 · Chromium, 1440/950/390/320 px: четыре подзаголовка разделов — 20/19/18/18 px, без переполнения.
 
 `/shelves/chemistry/reference/periodic_table.html` · 2026-12-17 · Chromium, 1440/390/320 px: отступ от шапки 16 px, заголовок раздела «Семейства элементов» 24/18/18 px, без горизонтального переполнения страницы.
