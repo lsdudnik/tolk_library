@@ -33,44 +33,61 @@
     .material { width:min(72rem, calc(100% - 2 * var(--material-gutter))); }
     .material-title { font-size:clamp(22px, 5vw, var(--fs-title)); }
     .material-lead { font-size:var(--fs-body); max-width:74ch; }
-    .stage-nav, .flex-wrap-group { display:flex; flex-wrap:wrap; gap:8px; }
+    [data-embed-workspace] {
+      display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items:start; gap:24px clamp(20px,3vw,40px);
+    }
+    .stage-nav, #stage-info-card { grid-column:1/-1; }
+    .stage-nav { display:flex; flex-wrap:wrap; justify-content:space-between; border-bottom:1px solid #cfcec6; }
     .material button {
-      padding:9px 15px; border:1px solid #a8a79e; border-radius:24px; background:transparent;
+      padding:8px 12px; border:0; border-radius:6px; background:#e8e8e3;
       color:var(--material-ink); cursor:pointer; font:700 var(--fs-body)/1.4 var(--material-body-font);
     }
-    .stage-nav button { flex:auto; }
-    .material button:is(.is-active,.control-btn--accent) { background:#303236; color:white; border-color:#303236; }
-    .material button.is-active::before { content:''; display:inline-block; width:8px; height:8px; margin:0 7px 2px 0; border-radius:50%; background:#f68352; }
-    @media (hover:hover) {
-      .material button:enabled:hover { background:#f68352; color:#303236; border-color:#f68352; }
-    }
-    .viewer, .content-deck > section { border:1px solid #cfcec6; border-radius:8px; background:white; }
-    .viewer { margin:16px 0; overflow:clip; background:#303236; color:#fff; }
-    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px 0; font-size:var(--fs-hint); }
-    .toolbar button { color:white; border-color:#f68352; font-size:var(--fs-hint); flex:none; }
-    #canvas-container { height:clamp(260px, 42vh, 430px); }
+    .material button:is(.is-active,.control-btn--accent) { background:#ffdfca; color:#84340f; }
+    .stage-nav .stage-btn, .toolbar button { padding:8px 4px; background:transparent; border-radius:0; }
+    .stage-nav .stage-btn { display:flex; align-items:center; gap:8px; border-bottom:3px solid transparent; }
+    .stage-btn::before { content:'0' attr(data-stage); color:var(--material-ink-soft); font:700 var(--fs-code)/1 var(--material-mono-font); }
+    .stage-nav .stage-btn.is-active { background:transparent; border-color:var(--material-accent); color:var(--material-ink); }
+    .stage-btn.is-active::before, .toolbar button { color:#a14214; }
+    .viewer { margin:0; background:#fff; border-radius:8px; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 16px 0; font-size:var(--fs-hint); }
+    .toolbar button { font-size:var(--fs-hint); flex:none; }
+    #canvas-container { height:clamp(270px, 38vh, 380px); }
     canvas { display:block; width:100%; height:100%; cursor:grab; }
     canvas:active { cursor:grabbing; }
-    .viewer figcaption { text-align:center; padding:4px 14px 14px; font-size:var(--fs-hint); }
-    .content-deck { display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap:16px; }
-    .content-deck > section { display:flex; flex-direction:column; gap:12px; padding:clamp(14px,2vw,24px); }
-    .content-deck h2 { font:500 clamp(18px,2vw,var(--fs-title))/1.16 var(--material-heading-font); letter-spacing:-.03em; }
-    .content-deck p { margin:0; }
+    .viewer figcaption { text-align:center; padding:6px 16px 16px; font-size:var(--fs-hint); color:var(--material-ink-soft); }
+    .content-deck { display:contents; }
+    .content-deck > section { display:flex; flex-direction:column; gap:12px; }
+    #stage-controls-container { padding-block:12px; align-self:center; }
+    #stage-info-card { border-top:1px solid #cfcec6; padding-top:24px; }
+    .content-deck h2 { font:500 var(--material-panel)/1.2 var(--material-heading-font); letter-spacing:-.025em; }
+    .content-deck p { margin:0; max-width:80ch; }
+    .flex-wrap-group { display:flex; flex-wrap:wrap; gap:6px; }
+    .atom-list { display:grid; gap:4px; }
+    .atom-list button { display:flex; align-items:center; gap:12px; text-align:left; background:transparent; }
+    .atom-list button::before { content:''; flex:none; width:13px; height:13px; border-radius:50%; background:var(--atom); }
+    .atom-list code { margin-left:auto; font:700 var(--fs-code)/1.4 var(--material-mono-font); }
+    @media (hover:hover) {
+      .material button:enabled:hover { color:#90380d; background:#ffe9db; }
+      .stage-nav .stage-btn:enabled:hover, .toolbar button:enabled:hover { background:transparent; color:#a14214; }
+    }
     .ege-trap-box, .calc-stat { padding:12px; border-radius:6px; background:#f5f5f5; font-size:var(--fs-hint); }
-    .ege-trap-box { border-left:3px solid var(--material-accent); }
+    .ege-trap-box { background:#fff; border-left:3px solid var(--material-accent); }
     .ege-trap-box strong { display:block; color:#a14214; }
     .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr)); gap:8px; }
     .calc-stat__val, .control-slider-value { font:700 var(--fs-code)/1.5 var(--material-mono-font); }
     .control-slider { width:100%; margin:0; min-height:44px; accent-color:#a14214; }
     .quiz-options { display:grid; gap:8px; }
-    .material .quiz-option-btn { text-align:left; border-radius:8px; }
+    .material .quiz-option-btn { text-align:left; border:1px solid #cfcec6; border-radius:8px; }
     .material .is-correct { background:#def1e2; border-color:#33754b; }
     .material .is-wrong { background:#ffe3d6; border-color:#a14214; }
-    @media(max-width:800px) { .content-deck { grid-template-columns:100%; } }
-    @media(max-width:520px) {
-      .stage-nav button { font-size:var(--fs-hint); padding:7px 9px; }
-      .toolbar { padding:10px 10px 0; }
-      .toolbar button { padding:6px 9px; }
+    @media(max-width:800px) {
+      [data-embed-workspace] { grid-template-columns:minmax(0,1fr); gap:16px; }
+      #stage-controls-container { padding:0; }
+      .stage-nav { justify-content:flex-start; gap:0 12px; }
+      .stage-nav .stage-btn { font-size:var(--fs-hint); gap:5px; }
+      #canvas-container { height:clamp(220px,32vh,310px); }
+      .toolbar { padding:4px 10px 0; }
     }
   </style>
 </head>
@@ -81,11 +98,11 @@
 
     <div data-embed-workspace>
       <nav class="stage-nav control-segmented-group" role="tablist" aria-label="Этапы практикума">
-      <button class="control-segmented-btn stage-btn is-active" role="tab" id="tab-stage-1" aria-selected="true" tabindex="0" data-stage="1">1. Мономер</button>
-      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-2" aria-selected="false" tabindex="-1" data-stage="2">2. Связь и расчёт</button>
-      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-3" aria-selected="false" tabindex="-1" data-stage="3">3. 3D-уровни и синтез</button>
-      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-4" aria-selected="false" tabindex="-1" data-stage="4">4. Денатурация</button>
-      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-5" aria-selected="false" tabindex="-1" data-stage="5">5. Без подписей</button>
+      <button class="control-segmented-btn stage-btn is-active" role="tab" id="tab-stage-1" aria-selected="true" tabindex="0" data-stage="1">Мономер</button>
+      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-2" aria-selected="false" tabindex="-1" data-stage="2">Связь и расчёт</button>
+      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-3" aria-selected="false" tabindex="-1" data-stage="3">Уровни и синтез</button>
+      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-4" aria-selected="false" tabindex="-1" data-stage="4">Денатурация</button>
+      <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-5" aria-selected="false" tabindex="-1" data-stage="5">Практика</button>
 </nav>
       <figure class="viewer">
         <div class="toolbar">
@@ -93,7 +110,7 @@
           <button id="btn-reset-cam">Сбросить вид</button>
         </div>
         <div id="canvas-container"><canvas id="proteinCanvas" aria-label="Интерактивная трёхмерная модель"></canvas></div>
-        <figcaption>Потяните модель, чтобы повернуть. Меняйте масштаб колёсиком или двумя пальцами.</figcaption>
+        <figcaption>Вращайте модель мышью или пальцем. Масштаб — колёсиком или двумя пальцами.</figcaption>
       </figure>
       <div class="content-deck">
         <section id="stage-controls-container"></section>
@@ -1232,7 +1249,7 @@ THE SOFTWARE.
       C: 0x555555,
       N: 0x3186ff,
       O: 0xde2d29,
-      H: 0xeeeeee,
+      H: 0xb0bac6,
       S: 0xf5d77f,
       R: 0x0ebc5f,
       backbone: 0x9dd2ff,
@@ -1318,7 +1335,7 @@ THE SOFTWARE.
       const h = container.clientHeight || 340;
 
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x303236);
+      scene.background = new THREE.Color(0xffffff);
 
       camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
       camera.position.set(0, 3, 12);
@@ -1742,6 +1759,12 @@ THE SOFTWARE.
       controls.update();
     }
 
+    function groupId(id) {
+      if (id.startsWith('carboxyl_')) return 'carboxyl_c';
+      if (id.startsWith('h_amino')) return 'amino';
+      return id;
+    }
+
     // Canvas click interaction handler
     function onCanvasClick(event) {
       if (!renderer || !camera || interactiveObjects.length === 0) return;
@@ -1755,7 +1778,7 @@ THE SOFTWARE.
       if (intersects.length > 0) {
         const hit = intersects[0].object;
         if (hit.userData) {
-          state.selectedAtomId = hit.userData.id;
+          state.selectedAtomId = groupId(hit.userData.id);
           if (state.stage === 1) { updateViz(); return; }
           // Pulse scale on click
           hit.userData.targetScale = new THREE.Vector3(1.4, 1.4, 1.4);
@@ -1774,35 +1797,40 @@ THE SOFTWARE.
       deck.replaceChildren(); // Safe DOM clear
 
       if (state.stage === 1) {
-        if (statusText) statusText.textContent = '1. Строение аминокислоты (Мономер)';
+        if (statusText) statusText.textContent = '3D-модель';
 
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        if (title) title.textContent = 'Элементы мономера белка';
+        if (title) title.textContent = 'Строение аминокислоты';
 
         const desc = document.createElement('p');
         desc.className = 'control-body-m';
         desc.style.margin = '0';
-        if (desc) desc.textContent = 'Нажмите на атом в модели или выберите часть аминокислоты:';
+        if (desc) desc.textContent = 'Выберите часть аминокислоты в списке или на модели.';
 
         const btnGroup = document.createElement('div');
-        btnGroup.className = 'flex-wrap-group';
-
+        btnGroup.className = 'atom-list';
         const groups = [
-          { id: 'c_alpha', label: 'Cα (центральный углерод)' },
-          { id: 'amino', label: '-NH₂ (Аминогруппа)' },
-          { id: 'carboxyl_c', label: '-COOH (Карбоксил)' },
-          { id: 'radical', label: '-R (Радикал)' }
+          ['c_alpha', 'Центральный углерод', 'Cα', '#555555'],
+          ['amino', 'Аминогруппа', '−NH₂', '#3186ff'],
+          ['carboxyl_c', 'Карбоксильная группа', '−COOH', '#de2d29'],
+          ['h_alpha', 'Водород', '−H', '#a1aab6'],
+          ['radical', 'Радикал', '−R', '#0aaf58']
         ];
-
-        groups.forEach(g => {
+        groups.forEach(([id, label, formula, color]) => {
           const btn = document.createElement('button');
-          btn.className = `control-chip ${state.selectedAtomId === g.id ? 'is-active' : ''}`;
-          if (btn) btn.textContent = g.label;
+          const active = state.selectedAtomId === id;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+          btn.style.setProperty('--atom', color);
+          const code = document.createElement('code');
+          code.textContent = formula;
+          btn.append(label, code);
           btn.addEventListener('click', () => {
-            state.selectedAtomId = g.id;
+            state.selectedAtomId = active ? null : id;
             updateViz();
+            document.querySelectorAll('.atom-list button')[groups.findIndex(group => group[0] === id)].focus({preventScroll:true});
           });
           btnGroup.appendChild(btn);
         });
@@ -2055,7 +2083,7 @@ THE SOFTWARE.
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        if (title) title.textContent = 'Строение аминокислоты';
+        if (title) title.textContent = 'Что общего у аминокислот?';
 
         const p1 = document.createElement('p');
         p1.className = 'control-body-m';
@@ -2266,7 +2294,7 @@ THE SOFTWARE.
     function updateViz() {
       if (state.stage === 1) {
         for (const atom of interactiveObjects) {
-          const selected = atom.userData.id === state.selectedAtomId;
+          const selected = groupId(atom.userData.id) === state.selectedAtomId;
           atom.material.emissive.setHex(selected ? 0x8a380e : 0);
           atom.scale.setScalar(selected ? 1.25 : 1);
         }
