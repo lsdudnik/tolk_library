@@ -32,7 +32,7 @@
     }
     .material { width:min(72rem, calc(100% - 2 * var(--material-gutter))); }
     .material-title { font-size:clamp(22px, 5vw, var(--fs-title)); }
-    .material-lead { font-size:var(--fs-body); max-width:74ch; }
+    .material-lead { font-size:var(--fs-body); max-width:100%; text-wrap:pretty; }
     [data-embed-workspace] {
       display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr);
       align-items:start; gap:24px clamp(20px,3vw,40px);
@@ -55,13 +55,13 @@
     #canvas-container { height:clamp(270px, 38vh, 380px); }
     canvas { display:block; width:100%; height:100%; cursor:grab; }
     canvas:active { cursor:grabbing; }
-    .viewer figcaption { text-align:center; padding:6px 16px 16px; font-size:var(--fs-hint); color:var(--material-ink-soft); }
+    .viewer figcaption { text-align:center; text-wrap:balance; padding:6px 16px 16px; font-size:var(--fs-hint); color:var(--material-ink-soft); }
     .content-deck { display:contents; }
     .content-deck > section { display:flex; flex-direction:column; gap:12px; }
     #stage-controls-container { padding-block:12px; align-self:center; }
     #stage-info-card { border-top:1px solid #cfcec6; padding-top:24px; }
     .content-deck h2 { font:500 var(--material-panel)/1.2 var(--material-heading-font); letter-spacing:-.025em; }
-    .content-deck p { margin:0; max-width:80ch; }
+    .content-deck p { margin:0; max-width:100%; text-wrap:pretty; }
     .flex-wrap-group { display:flex; flex-wrap:wrap; gap:6px; }
     .atom-list { display:grid; gap:4px; }
     .atom-list button { display:flex; align-items:center; gap:12px; text-align:left; background:transparent; }
@@ -1366,7 +1366,7 @@ THE SOFTWARE.
     camera.lookAt(0, 0, 0);
 
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.shadowMap.enabled = true;
 
@@ -1400,7 +1400,7 @@ THE SOFTWARE.
       mouse = new THREE.Vector2();
 
       canvas.addEventListener('click', onCanvasClick);
-      window.addEventListener('resize', onWindowResize);
+      new ResizeObserver(resizeViewer).observe(container);
 
       // Initial Render Build
       rebuild3DScene();
@@ -1429,14 +1429,15 @@ THE SOFTWARE.
       renderer.render(scene, camera);
     }
 
-    function onWindowResize() {
+    function resizeViewer() {
       const container = document.getElementById('canvas-container');
       if (!container || !renderer || !camera) return;
       const w = container.clientWidth;
       const h = container.clientHeight;
+      if (!w || !h) return;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(w, h, false);
       fitCamera();
     }
 
