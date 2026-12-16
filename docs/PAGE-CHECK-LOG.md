@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+`/shelves/russian/reference/morphological-analysis.html` · 2026-12-17 · Chromium на 8821, 1440/950/390/320 px: пройдены 17 сцен; все H2 20/19/18/18 px (Unbounded), H1 без изменений, переполнения нет.
+
 `/shelves/russian/reference/morphological-analysis.html` · 2026-12-17 · Chromium, 1440/950/390/320 px на 8821: внутренний верхний отступ 24 px, внешний 16 px; «Содержание» 20/19/18/18 px; заголовки остальных сцен не менялись.
 
 `/shelves/russian/reference/morphological-analysis.html` · 2026-12-17 · Chromium, 1440×900/1024×600/390×844/320×720: отступ рамки 16 px; H1 28/28/24/24 px, вводный текст и пример 16 px. Открыта карточка «Существительное»; горизонтального переполнения нет.
