@@ -813,6 +813,20 @@
       "homeOrder": 10
     },
     {
+      "id": "fsu",
+      "title": "Формулы сокращённого умножения",
+      "description": "Разберите семь формул сокращённого умножения, потренируйтесь раскрывать скобки и раскладывать многочлены на множители. Из отчёта можно перейти к работе над ошибками.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": ["ФСУ", "формулы сокращённого умножения", "квадрат суммы", "разность квадратов", "кубы", "алгебра", "разложение на множители"],
+      "url": "shelves/mathematics/trainer/fsu.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 6,
+      "homeOrder": 41
+    },
+    {
       "id": "stress-trainer-ege",
       "title": "Ударения",
       "coverNote": "ЕГЭ",
