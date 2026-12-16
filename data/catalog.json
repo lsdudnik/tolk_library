@@ -64,7 +64,10 @@
       "order": 2,
       "homeAnchor": "math",
       "eyebrow": "Дроби · проценты · графики",
-      "emptyMessage": "Скоро здесь появятся материалы по математике."
+      "emptyMessage": "Скоро здесь появятся материалы по математике.",
+      "catalogUrl": "shelves/mathematics/index.html",
+      "catalogFormatOrder": ["practicum", "reference", "trainer"],
+      "catalogDescription": "Практикумы по дробям, пропорциям и процентам, справочник по графикам функций и тренажёры по квадратным уравнениям и формулам сокращённого умножения."
     },
     {
       "id": "physics",
