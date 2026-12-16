@@ -94,7 +94,7 @@
 <body class="material-page">
   <main class="material">
     <h1 class="material-title">Как устроен белок</h1>
-    <p class="material-lead material-prose">Поверните модель аминокислоты, соберите цепь и сравните четыре уровня структуры белка. В конце практикума — пять заданий ЕГЭ.</p>
+    <p class="material-lead material-prose">Поверните модель аминокислоты, соберите цепь и сравните четыре уровня структуры белка.</p>
 
     <div data-embed-workspace>
       <nav class="stage-nav control-segmented-group" role="tablist" aria-label="Этапы практикума">
@@ -1260,7 +1260,7 @@ THE SOFTWARE.
     const QUIZ_QUESTIONS = [
       {
         id: 'q1',
-        question: 'Какая химическая группа в молекуле аминокислоты обусловливает её кислотные свойства?',
+        question: 'Какая группа в молекуле глицина H₂N–CH₂–COOH может отдать протон при переходе в форму H₃N⁺–CH₂–COO⁻?',
         targetId: 'carboxyl',
         options: [
           { text: 'Карбоксильная группа (-COOH)', isCorrect: true },
@@ -1273,7 +1273,7 @@ THE SOFTWARE.
       },
       {
         id: 'q2',
-        question: 'Сколько молекул воды выделяется и сколько пептидных связей образуется при синтезе гептапептида (7 аминокислот)?',
+        question: 'Сколько пептидных связей образуется и сколько молекул воды выделяется при конденсации семи свободных аминокислот в линейный гептапептид?',
         targetId: 'peptide_bond',
         options: [
           { text: '6 пептидных связей и 6 молекул H₂O', isCorrect: true },
@@ -1282,7 +1282,7 @@ THE SOFTWARE.
           { text: '7 пептидных связей и 6 молекул H₂O', isCorrect: false }
         ],
         explanation: 'При реакциях конденсации количество пептидных связей и выделяющихся молекул воды равно (n - 1). Для 7 остатков: 7 - 1 = 6.',
-        wrongExplanation: 'Ловушка ЕГЭ: линейная цепь из n остатков содержит (n - 1) связей, а не n!'
+        wrongExplanation: 'Для соединения семи остатков в одну линейную цепь нужны шесть пептидных связей. При конденсации выделяется шесть молекул воды.'
       },
       {
         id: 'q3',
@@ -1295,35 +1295,40 @@ THE SOFTWARE.
           { text: 'Ковалентными пептидными связями', isCorrect: false }
         ],
         explanation: 'Вторичная структура (α-спираль и β-слой) удерживается водородными связями между C=O и NH группами полипептидного остова.',
-        wrongExplanation: 'Радикалы R не участвуют в формировании вторичной структуры! Они образуют связи третичной структуры.'
+        wrongExplanation: 'Боковые цепи влияют на способность образовать спираль. Саму спираль стабилизируют водородные связи между группами C=O и N–H остова.'
       },
       {
         id: 'q4',
         question: 'Что происходит при обратимой денатурации белка?',
         targetId: 'denat_rev',
         options: [
-          { text: 'Разрушаются вторичная и третичная структуры, но сохраняется первичная', isCorrect: true },
+          { text: 'Нарушается пространственная структура, сохраняется последовательность аминокислот', isCorrect: true },
           { text: 'Разрушаются пептидные связи первичной структуры', isCorrect: false },
           { text: 'Происходит распад аминокислот на углекислый газ и аммиак', isCorrect: false },
           { text: 'Сворачивание глобулы в более плотную четвертичную структуру', isCorrect: false }
         ],
-        explanation: 'При обратимой денатурации ковалентные пептидные связи (первичная структура) НЕ рушатся. После устранения фактора возможна ренатурация.',
+        explanation: 'При обратимой денатурации ковалентные пептидные связи (первичная структура) сохраняются. После устранения фактора возможна ренатурация.',
         wrongExplanation: 'Первичная структура при обратимой денатурации сохраняется полностью!'
       },
       {
         id: 'q5',
-        question: 'Точечная мутация заменила гидрофильную глутаминовую кислоту на гидрофобный валин в цепи гемоглобина. К какому следствию это приводит в ЕГЭ?',
+        question: 'В шестой позиции зрелой β-цепи гемоглобина глутамат заменён валином. Что может произойти при низком содержании кислорода?',
         targetId: 'mutation',
         options: [
-          { text: 'Изменяется третичная/четвертичная структура, выпадают кристаллы (серповидноклеточная анемия)', isCorrect: true },
+          { text: 'Молекулы гемоглобина S образуют волокна, и эритроцит деформируется', isCorrect: true },
           { text: 'Белок теряет способность образовывать пептидные связи', isCorrect: false },
           { text: 'Белок превращается в нуклеиновую кислоту', isCorrect: false },
           { text: 'Никаких изменений не происходит, так как кодон синонимичен', isCorrect: false }
         ],
-        explanation: 'Первичная структура определяет третичную. Замена всего одной аминокислоты изменяет гидрофобные взаимодействия и конформацию глобулы.',
-        wrongExplanation: 'Замена аминокислоты с разной полярностью кардинально меняет третичную упаковку белка!'
+        explanation: 'Боковая цепь валина образует гидрофобный участок на поверхности гемоглобина S. В отсутствие связанного кислорода такие молекулы могут соединяться в длинные волокна.',
+        wrongExplanation: 'Замена меняет взаимодействие между молекулами гемоглобина. При низком содержании кислорода гемоглобин S может образовывать волокна, которые деформируют эритроцит.'
       }
     ];
+
+    // Keep each question’s answer order stable while it is displayed.
+    QUIZ_QUESTIONS.forEach(({options}, index) => {
+      options.splice([1, 3, 0, 2, 1][index], 0, options.shift());
+    });
 
     // --- THREE.JS SCENE SETUP & BUILDERS ---
     function initThreeScene() {
@@ -1465,22 +1470,38 @@ THE SOFTWARE.
       return mesh;
     }
 
+    function carbonylBond(c, o) {
+      const shift = new THREE.Vector3().subVectors(o, c).normalize();
+      shift.set(-shift.y, shift.x, 0).multiplyScalar(.09);
+      for (const direction of [-1, 1]) {
+        createBondCylinder(c.clone().addScaledVector(shift, direction), o.clone().addScaledVector(shift, direction), .04, ATOM_COLORS.O);
+      }
+    }
+
     // --- REBUILD 3D SCENE BASED ON STATE ---
-    function rebuild3DScene() {
+    function rebuild3DScene(view = state) {
+      if (view.stage === 5) {
+        const examples = [
+          {stage:1}, {stage:2, n:7, isCondensing:true},
+          {stage:3, level:'secondary_alpha'}, {stage:4, denatState:'reversible'},
+          {stage:3, level:'quaternary'}
+        ];
+        return rebuild3DScene({...examples[state.quiz.index], highlight:'all'});
+      }
       if (!scene) return;
       clearMoleculeGroup();
 
-      const isHighlightBackbone = state.highlight === 'backbone';
-      const isHighlightSidechains = state.highlight === 'sidechains';
+      const isHighlightBackbone = view.highlight === 'backbone';
+      const isHighlightSidechains = view.highlight === 'sidechains';
 
-      if (state.stage === 1) {
+      if (view.stage === 1) {
         // --- STAGE 1: Single Amino Acid Monomer ---
         // C_alpha at center
         const cAlpha = createAtomSphere(ATOM_COLORS.C, 0.45, new THREE.Vector3(0, 0, 0), 'Центральный α-Углерод (Cα)', 'backbone', 'c_alpha');
         // Amino group (-NH2)
         const nGroup = createAtomSphere(ATOM_COLORS.N, 0.4, new THREE.Vector3(-1.4, 0.6, 0), 'Аминогруппа (-NH₂)', 'backbone', 'amino');
         const h1 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-2.1, 0.9, 0.4), 'Водород (-H)', 'backbone', 'h_amino1');
-        const h2 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-1.7, 0.4, -0.8), 'Водород (-H)', 'backbone', 'h_amino2');
+        const h2 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-1.95, -0.08, -0.55), 'Водород (-H)', 'backbone', 'h_amino2');
 
         // Carboxyl group (-COOH)
         const cCarb = createAtomSphere(ATOM_COLORS.C, 0.4, new THREE.Vector3(1.4, 0.6, 0), 'Карбоксильный Углерод (-C=O)', 'backbone', 'carboxyl_c');
@@ -1488,10 +1509,10 @@ THE SOFTWARE.
         const oSingle = createAtomSphere(ATOM_COLORS.O, 0.35, new THREE.Vector3(2.2, -0.4, 0), 'Гидроксил (-OH)', 'carboxyl', 'carboxyl_oh');
 
         // Hydrogen (-H)
-        const hAlpha = createAtomSphere(ATOM_COLORS.H, 0.25, new THREE.Vector3(0, 1.3, 0), 'Атом Водорода (-H)', 'backbone', 'h_alpha');
+        const hAlpha = createAtomSphere(ATOM_COLORS.H, 0.25, new THREE.Vector3(0, .68, 1.05), 'Атом Водорода (-H)', 'backbone', 'h_alpha');
 
         // Radical (-R)
-        const radicalR = createAtomSphere(ATOM_COLORS.R, 0.55, new THREE.Vector3(0, -1.5, 0), 'Радикал (-R)', 'sidechain', 'radical');
+        const radicalR = createAtomSphere(ATOM_COLORS.R, 0.55, new THREE.Vector3(0, -1.4, -.55), 'Радикал (-R)', 'sidechain', 'radical');
 
         // Bonds
         createBondCylinder(cAlpha.position, nGroup.position, 0.08, ATOM_COLORS.C);
@@ -1499,7 +1520,9 @@ THE SOFTWARE.
         createBondCylinder(nGroup.position, h2.position, 0.04, ATOM_COLORS.H);
 
         createBondCylinder(cAlpha.position, cCarb.position, 0.08, ATOM_COLORS.C);
-        createBondCylinder(cCarb.position, oDouble.position, 0.09, ATOM_COLORS.O);
+        carbonylBond(cCarb.position, oDouble.position);
+        const hydroxylH = createAtomSphere(ATOM_COLORS.H, .22, new THREE.Vector3(3, -.12, 0), 'Водород группы OH', 'carboxyl', 'carboxyl_h');
+        createBondCylinder(oSingle.position, hydroxylH.position, .05, ATOM_COLORS.H);
         createBondCylinder(cCarb.position, oSingle.position, 0.07, ATOM_COLORS.O);
 
         createBondCylinder(cAlpha.position, hAlpha.position, 0.05, ATOM_COLORS.H);
@@ -1507,10 +1530,10 @@ THE SOFTWARE.
 
         camera.position.set(0, 0.5, 7);
 
-      } else if (state.stage === 2) {
+      } else if (view.stage === 2) {
         // --- STAGE 2: Dipeptide Condensation / Hydrolysis & Chain Math ---
-        const spacing = 2.8;
-        const total = state.n;
+        const spacing = view.isCondensing ? 2.8 : 3.9;
+        const total = view.n;
         const startX = -((total - 1) * spacing) / 2;
 
         for (let i = 0; i < total; i++) {
@@ -1532,26 +1555,28 @@ THE SOFTWARE.
           createBondCylinder(ca.position, cNode.position, 0.07, ATOM_COLORS.C);
 
           const oNode = createAtomSphere(ATOM_COLORS.O, 0.33, new THREE.Vector3(posX + 0.9, 1.3, 0), `Кислород =O #${i+1}`, 'backbone', `o_${i}`);
-          createBondCylinder(cNode.position, oNode.position, 0.07, ATOM_COLORS.O);
-
-          // Peptide bond to next residue
-          if (!isLast) {
-            const nextNPos = new THREE.Vector3(posX + spacing - 0.9, 0.5, 0);
-            createBondCylinder(cNode.position, nextNPos, 0.1, 0xde2d29); // Highlight peptide bond in red
-
-            // Water molecule floating above if condensation is active
-            if (state.isCondensing) {
-              const h2oPos = new THREE.Vector3(posX + spacing/2, 2.2, Math.sin(i) * 0.5);
-              const h2oObj = createAtomSphere(0x3186ff, 0.3, h2oPos, `Молекула H₂O #${i+1}`, 'h2o', `h2o_${i}`);
-              h2oObj.userData.targetPos = new THREE.Vector3(posX + spacing/2, 2.8 + Math.sin(Date.now()*0.003 + i)*0.2, Math.sin(i)*0.5);
+          carbonylBond(cNode.position, oNode.position);
+          // Hydrogens on the peptide and free amino acids are implicit.
+          if (isLast || !view.isCondensing) {
+            const oh = createAtomSphere(ATOM_COLORS.O, .3, new THREE.Vector3(posX + 1.58, -.04, 0), 'Группа OH', 'hydroxyl', `oh_${i}`);
+            createBondCylinder(cNode.position, oh.position, .06, ATOM_COLORS.O);
+          } else {
+            const nextN = new THREE.Vector3(posX + spacing - .9, .5, 0);
+            createBondCylinder(cNode.position, nextN, .1, 0xe85416);
+            const center = new THREE.Vector3(posX + spacing/2, 2.55, 0);
+            createAtomSphere(ATOM_COLORS.O, .29, center, 'Кислород воды', 'water', `water_o_${i}`);
+            for (const side of [-1, 1]) {
+              const h = center.clone().add(new THREE.Vector3(side * .42, .325, 0));
+              createAtomSphere(ATOM_COLORS.H, .18, h, 'Водород воды', 'water', `water_h_${i}_${side}`);
+              createBondCylinder(center, h, .045, ATOM_COLORS.H);
             }
           }
         }
         camera.position.set(0, 1, Math.max(8, total * 1.5));
 
-      } else if (state.stage === 3) {
+      } else if (view.stage === 3) {
         // --- STAGE 3: 3D Protein Levels & Matrix Synthesis ---
-        if (state.level === 'primary') {
+        if (view.level === 'primary') {
           // Linear chain
           const count = 10;
           for (let i = 0; i < count; i++) {
@@ -1567,34 +1592,21 @@ THE SOFTWARE.
               createBondCylinder(new THREE.Vector3(prevX, prevY, 0), ca.position, 0.08, ATOM_COLORS.backbone);
             }
           }
-        } else if (state.level === 'secondary_alpha') {
-          // Alpha Helix spiral
-          const turns = 12;
-          for (let i = 0; i < turns; i++) {
-            const angle = i * 0.7;
-            const radius = 1.6;
-            const x = Math.cos(angle) * radius;
-            const z = Math.sin(angle) * radius;
-            const y = (i - turns/2) * 0.5;
-
-            const ca = createAtomSphere(isHighlightBackbone ? ATOM_COLORS.backbone : ATOM_COLORS.C, 0.32, new THREE.Vector3(x, y, z), `α-Спираль остаток #${i+1}`, 'backbone', `sec_a_${i}`);
-            const rad = createAtomSphere(isHighlightSidechains ? 0x0ebc5f : ATOM_COLORS.R, isHighlightSidechains ? 0.45 : 0.3, new THREE.Vector3(x*1.4, y, z*1.4), `Радикал R${i+1}`, 'sidechain', `sec_a_r_${i}`);
-            createBondCylinder(ca.position, rad.position, 0.05, ATOM_COLORS.R);
-
-            if (i > 0) {
-              const prevAngle = (i - 1) * 0.7;
-              const prevPos = new THREE.Vector3(Math.cos(prevAngle)*radius, (i - 1 - turns/2)*0.5, Math.sin(prevAngle)*radius);
-              createBondCylinder(prevPos, ca.position, 0.08, ATOM_COLORS.backbone);
-            }
-
-            // Hydrogen bonds between turns (i and i+3)
-            if (i >= 3) {
-              const prev3Angle = (i - 3) * 0.7;
-              const prev3Pos = new THREE.Vector3(Math.cos(prev3Angle)*radius, (i - 3 - turns/2)*0.5, Math.sin(prev3Angle)*radius);
-              createBondCylinder(ca.position, prev3Pos, 0.03, ATOM_COLORS.hbond, true);
-            }
+        } else if (view.level === 'secondary_alpha') {
+          // Right-handed helix: 100 degrees per residue, i → i+4 hydrogen bonds.
+          const positions = [];
+          for (let i = 0; i < 15; i++) {
+            const angle = -i * Math.PI / 1.8;
+            const pos = new THREE.Vector3(Math.cos(angle), (i - 7) * .65, Math.sin(angle));
+            positions.push(pos);
+            createAtomSphere(isHighlightBackbone ? ATOM_COLORS.backbone : ATOM_COLORS.C, .3, pos, `Остаток ${i+1}`, 'backbone', `sec_a_${i}`);
+            const side = pos.clone().multiply(new THREE.Vector3(1.8, 1, 1.8));
+            createAtomSphere(ATOM_COLORS.R, isHighlightSidechains ? .45 : .3, side, `Радикал ${i+1}`, 'sidechain', `sec_a_r_${i}`);
+            createBondCylinder(pos, side, .05, ATOM_COLORS.R);
+            if (i > 0) createBondCylinder(positions[i-1], pos, .08, ATOM_COLORS.backbone);
+            if (i >= 4) createBondCylinder(positions[i-4], pos, .045, ATOM_COLORS.hbond, true);
           }
-        } else if (state.level === 'secondary_beta') {
+        } else if (view.level === 'secondary_beta') {
           // Beta Sheet pleated strands
           for (let strand = 0; strand < 3; strand++) {
             const zOffset = (strand - 1) * 1.5;
@@ -1602,7 +1614,7 @@ THE SOFTWARE.
               const x = (i - 3) * 1.2;
               const y = (i % 2 === 0 ? 0.3 : -0.3);
               const ca = createAtomSphere(isHighlightBackbone ? ATOM_COLORS.backbone : ATOM_COLORS.C, 0.3, new THREE.Vector3(x, y, zOffset), `β-слой остаток ${i+1}`, 'backbone', `beta_${strand}_${i}`);
-              const rad = createAtomSphere(isHighlightSidechains ? 0x0ebc5f : ATOM_COLORS.R, 0.3, new THREE.Vector3(x, y + (i%2===0 ? 0.8 : -0.8), zOffset), `Радикал R`, 'sidechain', `beta_r_${strand}_${i}`);
+              const rad = createAtomSphere(ATOM_COLORS.R, isHighlightSidechains ? .43 : .3, new THREE.Vector3(x, y + (i%2===0 ? 0.8 : -0.8), zOffset), `Радикал R`, 'sidechain', `beta_r_${strand}_${i}`);
               createBondCylinder(ca.position, rad.position, 0.04, ATOM_COLORS.R);
 
               if (i > 0) {
@@ -1618,7 +1630,7 @@ THE SOFTWARE.
               }
             }
           }
-        } else if (state.level === 'tertiary') {
+        } else if (view.level === 'tertiary') {
           // Tertiary Globule (folded 3D knot)
           const pointsCount = 28;
           const tertiaryPos = [];
@@ -1643,10 +1655,7 @@ THE SOFTWARE.
               createBondCylinder(tertiaryPos[i-1], pos, 0.08, ATOM_COLORS.backbone);
             }
           }
-          // Disulfide bridges between distant radicals
-          createBondCylinder(tertiaryPos[3], tertiaryPos[18], 0.06, ATOM_COLORS.S, true);
-          createBondCylinder(tertiaryPos[8], tertiaryPos[24], 0.06, ATOM_COLORS.S, true);
-        } else if (state.level === 'quaternary') {
+        } else if (view.level === 'quaternary') {
           // Quaternary Complex (4 Subunits like Hemoglobin)
           const subunitOffsets = [
             new THREE.Vector3(-1.4, 1.2, 0),
@@ -1654,7 +1663,7 @@ THE SOFTWARE.
             new THREE.Vector3(-1.4, -1.2, 0),
             new THREE.Vector3(1.4, -1.2, 0)
           ];
-          const subunitColors = [0x3186ff, 0x0ebc5f, 0xf5d77f, 0xde2d29];
+          const subunitColors = [0x3186ff, 0x0ebc5f, 0x0ebc5f, 0x3186ff];
 
           subunitOffsets.forEach((offset, sIdx) => {
             const subColor = subunitColors[sIdx];
@@ -1679,10 +1688,10 @@ THE SOFTWARE.
         }
         camera.position.set(0, 0, 9);
 
-      } else if (state.stage === 4) {
+      } else if (view.stage === 4) {
         // --- STAGE 4: Denaturation & Renaturation ---
         const count = 22;
-        if (state.denatState === 'native') {
+        if (view.denatState === 'native') {
           // Native folded globule
           for (let i = 0; i < count; i++) {
             const angle = i * 0.7;
@@ -1696,7 +1705,7 @@ THE SOFTWARE.
               createBondCylinder(prevPos, pos, 0.08, ATOM_COLORS.backbone);
             }
           }
-        } else if (state.denatState === 'reversible') {
+        } else if (view.denatState === 'reversible') {
           // Uncoiled random coil (secondary/tertiary destroyed, primary backbone intact)
           for (let i = 0; i < count; i++) {
             const x = (i - count/2) * 0.6;
@@ -1709,7 +1718,7 @@ THE SOFTWARE.
               createBondCylinder(prevPos, pos, 0.07, 0xf5d77f);
             }
           }
-        } else if (state.denatState === 'irreversible') {
+        } else if (view.denatState === 'irreversible') {
           // Aggregation of intact chains after irreversible unfolding.
           for (let chain = 0; chain < 3; chain++) {
             let previous;
@@ -1724,26 +1733,6 @@ THE SOFTWARE.
         }
         camera.position.set(0, 0, 9);
 
-      } else if (state.stage === 5) {
-        // --- STAGE 5: Blind Quiz Mode 3D Explorer ---
-        const currentQ = QUIZ_QUESTIONS[state.quiz.index];
-        const count = 10;
-        for (let i = 0; i < count; i++) {
-          const angle = i * 0.65;
-          const pos = new THREE.Vector3(Math.cos(angle)*2.2, Math.sin(angle)*2.2, (i%2===0?0.4:-0.4));
-          const isTarget = currentQ && currentQ.targetId && (
-            (currentQ.targetId === 'carboxyl' && i === 1) ||
-            (currentQ.targetId === 'peptide_bond' && i === 4) ||
-            (currentQ.targetId === 'secondary_alpha' && i >= 2 && i <= 6)
-          );
-          createAtomSphere(isTarget ? 0x3186ff : ATOM_COLORS.C, isTarget ? 0.42 : 0.3, pos, `Элемент #${i+1}`, 'quiz_target', `quiz_atom_${i}`);
-          if (i > 0) {
-            const prevAngle = (i-1)*0.65;
-            const prevPos = new THREE.Vector3(Math.cos(prevAngle)*2.2, Math.sin(prevAngle)*2.2, ((i-1)%2===0?0.4:-0.4));
-            createBondCylinder(prevPos, pos, 0.08, isTarget ? 0x3186ff : ATOM_COLORS.backbone);
-          }
-        }
-        camera.position.set(0, 0, 8);
       }
       fitCamera();
     }
@@ -1843,7 +1832,7 @@ THE SOFTWARE.
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        if (title) title.textContent = 'Параметры конденсации и формулы ЕГЭ';
+        if (title) title.textContent = 'Конденсация и полный гидролиз';
 
         // Slider for N amino acids
         const sliderRow = document.createElement('div');
@@ -1879,6 +1868,7 @@ THE SOFTWARE.
           const p = ((state.n - 2) / (10 - 2)) * 100;
           e.target.style.setProperty('--progress', p + '%');
           rebuild3DScene();
+          updateStats();
           renderInfoCard();
           statusText.textContent = `2. Расчёт цепи (n = ${state.n})`;
         });
@@ -1900,7 +1890,7 @@ THE SOFTWARE.
 
         const hydroBtn = document.createElement('button');
         hydroBtn.className = `control-btn ${!state.isCondensing ? 'control-btn--accent' : 'control-btn--tonal'}`;
-        if (hydroBtn) hydroBtn.textContent = 'Гидролиз (с участием H₂O)';
+        if (hydroBtn) hydroBtn.textContent = 'Полный гидролиз (расход H₂O)';
         hydroBtn.addEventListener('click', () => {
           state.isCondensing = false;
           rebuild3DScene();
@@ -1909,18 +1899,18 @@ THE SOFTWARE.
 
         btnGroup.append(condenseBtn, hydroBtn);
 
-        // Calculated Math Stats Box
-        const peptideBonds = state.n - 1;
-        const waterMols = state.n - 1;
-        const massLoss = waterMols * 18;
-
         const grid = document.createElement('div');
         grid.className = 'calc-grid';
-
-        grid.appendChild(createStatBox('Остатков (n)', state.n));
-        grid.appendChild(createStatBox('Пептидных связей (n-1)', peptideBonds));
-        grid.appendChild(createStatBox('Молекул H₂O (n-1)', waterMols));
-        grid.appendChild(createStatBox('Потеря массы (г/моль)', `-${massLoss}`));
+        function updateStats() {
+          const count = state.n - 1;
+          grid.replaceChildren(
+            createStatBox(state.isCondensing ? 'Остатков в цепи' : 'Свободных аминокислот', state.n),
+            createStatBox(state.isCondensing ? 'Связей образовано' : 'Связей разорвано', count),
+            createStatBox(state.isCondensing ? 'Выделено молекул H₂O' : 'Израсходовано молекул H₂O', count),
+            createStatBox('ΔM, г/моль', `${state.isCondensing ? '−' : '+'}${count * 18}`)
+          );
+        }
+        updateStats();
 
         deck.append(title, sliderRow, btnGroup, grid);
 
@@ -1966,7 +1956,7 @@ THE SOFTWARE.
 
         const filters = [
           { id: 'all', label: 'Весь белок' },
-          { id: 'backbone', label: 'Остов (-NH- и -C=O)' },
+          { id: 'backbone', label: 'Остов цепи' },
           { id: 'sidechains', label: 'Радикалы (-R)' }
         ];
 
@@ -1993,7 +1983,7 @@ THE SOFTWARE.
 
         const synthTabs = [
           { id: 'dna', label: 'ДНК → иРНК' },
-          { id: 'mrna', label: 'иРНК → тРНК' },
+          { id: 'mrna', label: 'Кодон и антикодон' },
           { id: 'trna', label: 'Аминокислоты' },
           { id: 'mutation', label: 'Точечная мутация' }
         ];
@@ -2009,7 +1999,9 @@ THE SOFTWARE.
           synthGroup.appendChild(chip);
         });
 
-        deck.append(title, levelGroup, filterTitle, filterGroup, synthTitle, synthGroup);
+        deck.append(title, levelGroup);
+        if (state.level !== 'quaternary') deck.append(filterTitle, filterGroup);
+        deck.append(synthTitle, synthGroup);
 
       } else if (state.stage === 4) {
         if (statusText) statusText.textContent = '4. Денатурация и ренатурация';
@@ -2023,8 +2015,8 @@ THE SOFTWARE.
         btnGroup.className = 'flex-wrap-group';
 
         const denatBtns = [
-          { id: 'native', label: 'Нативная (0°C..37°C)' },
-          { id: 'reversible', label: 'Обратимая денатурация (t° / pH)' },
+          { id: 'native', label: 'Нативное состояние' },
+          { id: 'reversible', label: 'Обратимая денатурация' },
           { id: 'irreversible', label: 'Необратимая денатурация' }
         ];
 
@@ -2048,11 +2040,11 @@ THE SOFTWARE.
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        if (title) title.textContent = 'Проверка знаний без подписей';
+        if (title) title.textContent = 'Самопроверка';
 
         const scoreBox = document.createElement('div');
         scoreBox.className = 'calc-grid';
-        scoreBox.appendChild(createStatBox('Пройдено вопросов', `${state.quiz.index + 1} / ${QUIZ_QUESTIONS.length}`));
+        scoreBox.appendChild(createStatBox('Пройдено вопросов', `${state.quiz.answeredCount} / ${QUIZ_QUESTIONS.length}`));
         scoreBox.appendChild(createStatBox('Верно с 1-й попытки', `${state.quiz.score}`));
 
         deck.append(title, scoreBox);
@@ -2087,13 +2079,13 @@ THE SOFTWARE.
 
         const p1 = document.createElement('p');
         p1.className = 'control-body-m';
-        if (p1) p1.textContent = 'Все 20 стандартных аминокислот имеют единый план строения: центральный α-углерод связан с аминогруппой (-NH₂), карбоксильной группой (-COOH), атомом водорода (-H) и уникальным радикалом (-R).';
+        if (p1) p1.textContent = 'На схеме показана незаряженная форма α-аминокислоты. С центральным атомом углерода связаны аминогруппа, карбоксильная группа, атом водорода и боковая цепь R. У глицина R — атом водорода. У пролина боковая цепь замыкается на атом азота, образуя кольцо.';
 
         const trap = document.createElement('div');
         trap.className = 'ege-trap-box';
         const trapTitle = document.createElement('strong');
         if (trapTitle) trapTitle.textContent = 'Обратите внимание';
-        const trapText = document.createTextNode(' Аминокислоты — амфотерные соединения. -NH₂ проявляет основные свойства (присоединяет H⁺), а -COOH — кислотные (отдает H⁺). Все 20 аминокислот отличаются ДРУГ ОТ ДРУГА ТОЛЬКО СТРОЕНИЕМ РАДИКАЛА (-R)!');
+        const trapText = document.createTextNode(' Аминокислоты амфотерны: группа −COOH может отдавать протон, а −NH₂ — присоединять его. В воде при pH около 7 у свободного глицина преобладает форма H₃N⁺–CH₂–COO⁻.');
         trap.append(trapTitle, trapText);
 
         card.append(title, p1, trap);
@@ -2102,17 +2094,19 @@ THE SOFTWARE.
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
         title.style.margin = '0';
-        if (title) title.textContent = 'Образование пептидной связи и расчёт массы цепи';
+        title.textContent = state.isCondensing ? 'Образование пептидной связи' : 'Гидролиз пептидных связей';
 
         const p1 = document.createElement('p');
         p1.className = 'control-body-m';
-        if (p1) p1.textContent = `При реакциях конденсации карбоксильная группа (-COOH) одной аминокислоты реагирует с аминогруппой (-NH₂) другой. Выделяется 1 молекула H₂O и образуется прочная ковалентная пептидная связь (-CO-NH-).`;
+        p1.textContent = state.isCondensing
+          ? 'На схеме конденсации свободных аминокислот карбоксильная группа одной аминокислоты реагирует с аминогруппой другой. Образуется пептидная связь C–N (оранжевая) и выделяется молекула воды. Это суммарная схема для расчёта, а не механизм синтеза на рибосоме. Атомы водорода показаны только в воде.'
+          : 'При полном гидролизе на разрыв каждой пептидной связи расходуется одна молекула воды. В результате образуются свободные аминокислоты. На схеме их атомы водорода не показаны.';
 
         const trap = document.createElement('div');
         trap.className = 'ege-trap-box';
         const trapTitle = document.createElement('strong');
-        if (trapTitle) trapTitle.textContent = 'Расчётная формула для задач №27/28 ЕГЭ:';
-        const trapText = document.createTextNode(` Для линейного полипептида из n = ${state.n} остатков аминокислот: Число пептидных связей = n - 1 (${state.n - 1}). Выделяется (n - 1) молекул H₂O (${state.n - 1}). Суммарная масса отщеплённой воды = (n - 1) × 18 г/моль = ${(state.n - 1)*18} г/моль.`);
+        trapTitle.textContent = 'Расчёт для одной линейной цепи';
+        const trapText = document.createTextNode(` Число пептидных связей: n − 1 = ${state.n} − 1 = ${state.n - 1}. Молярная масса пептида меньше суммы молярных масс свободных аминокислот примерно на (${state.n} − 1) × 18 = ${(state.n - 1)*18} г/моль. ΔM показывает эту разность со знаком для выбранного направления реакции.`);
         trap.append(trapTitle, trapText);
 
         card.append(title, p1, trap);
@@ -2127,13 +2121,15 @@ THE SOFTWARE.
         p1.className = 'control-body-m';
 
         if (state.level === 'primary') {
-          if (p1) p1.textContent = 'Первичная структура: Линейная цепь аминокислот, соединённых ковалентными пептидными связями. Самая прочная структура, закодированная в ДНК.';
+          if (p1) p1.textContent = 'Первичная структура — последовательность аминокислотных остатков в полипептидной цепи. Соседние остатки соединены ковалентными пептидными связями. На схеме зелёным показаны боковые цепи, а каждый шарик остова обозначает положение одного остатка.';
         } else if (state.level === 'secondary_alpha' || state.level === 'secondary_beta') {
-          if (p1) p1.textContent = 'Вторичная структура (α-спираль или β-складчатый слой): Сворачивание полипептидного остова, стабилизируемое водородными связями между CO- и NH-группами остова (радикалы R НЕ УЧАСТВУЮТ!).';
+          p1.textContent = state.level === 'secondary_alpha'
+            ? 'В правой α-спирали на один виток приходится около 3,6 остатка. Группа C=O остатка i образует водородную связь с группой N–H остатка i + 4. Розовые линии условно связывают соответствующие остатки, зелёные шарики обозначают боковые цепи.'
+            : 'В β-слое вытянутые участки полипептидных цепей располагаются рядом. Водородные связи между группами C=O и N–H остова соседних участков показаны розовым. Боковые цепи поочерёдно направлены по разные стороны слоя. Поверните модель, чтобы увидеть три участка.';
         } else if (state.level === 'tertiary') {
-          if (p1) p1.textContent = 'Третичная структура (Глобула или Фибрилла): Трехмерное сворачивание цепи за счет связей МЕЖДУ РАДИКАЛАМИ (R-группами): дисульфидные -S-S-, ионные, водородные и гидрофобные взаимодействия.';
+          if (p1) p1.textContent = 'Третичная структура — пространственная укладка одной полипептидной цепи. Её стабилизируют гидрофобные взаимодействия, водородные и ионные связи. В некоторых белках между остатками цистеина образуются ковалентные дисульфидные мостики.';
         } else if (state.level === 'quaternary') {
-          if (p1) p1.textContent = 'Четвертичная структура: Объединение нескольких отдельных полипептидных субъединиц (глобул) и простетических групп (например, гем с Fe²⁺ в гемоглобине).';
+          if (p1) p1.textContent = 'Четвертичная структура — взаимное расположение и взаимодействие нескольких полипептидных цепей в составе одного белка. Например, в гемоглобине A две α- и две β-цепи. Два цвета на схеме обозначают два типа цепей. Гемы не показаны.';
         }
 
         // Matrix synthesis note
@@ -2148,17 +2144,17 @@ THE SOFTWARE.
         stVal.style.marginTop = '4px';
 
         if (state.synthesisTab === 'dna') {
-          if (stTitle) stTitle.textContent = 'Транскрипция (Ядро):';
-          if (stVal) stVal.textContent = 'ДНК (3\'-ТАК ЦГТ ААА-5\') → иРНК (5\'-АУГ ГЦА УУУ-3\'). Рибосома считывает триплеты (кодоны).';
+          if (stTitle) stTitle.textContent = 'Транскрипция';
+          if (stVal) stVal.textContent = 'РНК-полимераза синтезирует РНК по матричной цепи ДНК. Например, участку ДНК 3′–ТАЦ ЦГТ ААА–5′ соответствует фрагмент РНК 5′–АУГ ГЦА УУУ–3′.';
         } else if (state.synthesisTab === 'mrna') {
-          if (stTitle) stTitle.textContent = 'Трансляция (Рибосома):';
-          if (stVal) stVal.textContent = 'Кодон иРНК АУГ спаривается с комплементарным антикодоном тРНК УАЦ, приносящим метионин.';
+          if (stTitle) stTitle.textContent = 'Трансляция';
+          if (stVal) stVal.textContent = 'На рибосоме кодон иРНК 5′–АУГ–3′ спаривается с антикодоном тРНК 3′–УАЦ–5′. У эукариот в цитоплазме эта тРНК доставляет метионин.';
         } else if (state.synthesisTab === 'trna') {
           if (stTitle) stTitle.textContent = 'Связь структуры и гена:';
-          if (stVal) stVal.textContent = 'Последовательность нуклеотидов ДНК определяет первичную структуру белка, а первичная — все последующие уровни!';
+          if (stVal) stVal.textContent = 'Рибосома считывает кодоны иРНК в направлении от 5′ к 3′. В примере 5′–АУГ ГЦА УУУ–3′ они задают последовательность: метионин — аланин — фенилаланин.';
         } else if (state.synthesisTab === 'mutation') {
           if (stTitle) stTitle.textContent = 'Точечная генетическая мутация:';
-          if (stVal) stVal.textContent = 'Замена всего одного нуклеотида (например, ГАА → ГУА) меняет Глутамат на Валин → Серповидноклеточная анемия.';
+          if (stVal) stVal.textContent = 'При мутации, приводящей к образованию гемоглобина S, в кодирующей цепи ДНК триплет ГАГ меняется на ГТГ, а в иРНК — ГАГ на ГУГ. В шестой позиции зрелой β-цепи вместо глутамата оказывается валин. При недостатке кислорода молекулы гемоглобина S могут образовывать волокна и деформировать эритроцит.';
         }
 
         synthBox.append(stTitle, stVal);
@@ -2174,9 +2170,9 @@ THE SOFTWARE.
         p1.className = 'control-body-m';
 
         if (state.denatState === 'native') {
-          if (p1) p1.textContent = 'Нативное состояние: Белок полностью функционален, имеет естественную 3D-конформацию при физиологической температуре (37°C) и pH.';
+          if (p1) p1.textContent = 'В нативном состоянии белок сохраняет характерную для него пространственную структуру, необходимую для выполнения функции. Подходящие температура и pH зависят от конкретного белка.';
         } else if (state.denatState === 'reversible') {
-          if (p1) p1.textContent = 'Обратимая денатурация: Разрушаются четвертичная, третичная и вторичная структуры (слабые водородные и ионные связи), но ПЕРВИЧНАЯ СТРУКТУРА (пептидные связи) СОХРАНЯЕТСЯ. При возврате к 37°C возможна РЕНАТУРАЦИЯ.';
+          if (p1) p1.textContent = 'При обратимой денатурации пространственная структура белка частично или полностью нарушается. Если вернуть подходящие условия, белок может восстановить исходную структуру и функцию. Это называют ренатурацией.';
         } else if (state.denatState === 'irreversible') {
           if (p1) p1.textContent = 'При необратимой денатурации белок не восстанавливает исходную форму. Например, при варке яйца развёрнутые белковые цепи слипаются. На модели каждая цепь показана своим цветом.';
         }
@@ -2184,7 +2180,7 @@ THE SOFTWARE.
         const trap = document.createElement('div');
         trap.className = 'ege-trap-box';
         const trapTitle = document.createElement('strong');
-        if (trapTitle) trapTitle.textContent = 'Главное правило ЕГЭ:';
+        if (trapTitle) trapTitle.textContent = 'Денатурация и гидролиз';
         const trapText = document.createTextNode(' При денатурации последовательность аминокислот сохраняется. Разрыв пептидных связей с участием воды называют гидролизом.');
         trap.append(trapTitle, trapText);
 
@@ -2276,6 +2272,7 @@ THE SOFTWARE.
             resetBtn.addEventListener('click', () => {
               state.quiz.index = 0;
               state.quiz.score = 0;
+              state.quiz.answeredCount = 0;
               state.quiz.selectedOption = null;
               state.quiz.isSubmitted = false;
               state.quiz.firstTrySuccess = true;
