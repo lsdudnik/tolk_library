@@ -6,7 +6,8 @@
   --fs-meta: 12px;
   --fs-hero: 36px;
 }
-.material-title { font-size: clamp(1.375rem, 5vw, var(--fs-title)); line-height: 1.16; }
+.material { margin-block-start: 1rem; padding-block-start: 1rem; }
+.material-title { font: 500 clamp(1.5rem, 5vw, var(--fs-title))/1.16 var(--material-heading-font); }
 #app [hidden] { display: none !important; }
 #app { --orange-ink: #A14214; }
 .material-page .eyebrow {

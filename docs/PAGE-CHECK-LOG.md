@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+`/shelves/foreign-languages/trainer/english-sounds/` · 2026-12-17 · Chromium, 1440×900/1024×600/390×844/320×720: H1 Unbounded 28/28/24/24 px, отступ рамки от шапки 16 px, горизонтального переполнения нет. При 320 px в `?embed=1` проверены настройки, старт и переворот карточки.
+
 `/shelves/biology/practicum/protein_structure.html` · 2026-12-17 · Chromium, 1440/950/390/320 px: восемь подзаголовков четырёх этапов — 20/19/18/18 px (Unbounded), без горизонтального переполнения; типографическая проверка материала без ошибок.
 
 `/shelves/biology/reference/chemical-composition-cell.html` · 2026-12-17 · Chromium, 1440/950/390/320 px: четыре подзаголовка разделов — 20/19/18/18 px, без переполнения.
