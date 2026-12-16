@@ -45,12 +45,12 @@
 
     /* панели / блоки */
     .panel{padding:1rem 1.25rem;background:var(--paper);border:1px solid var(--line);border-radius:12px}
-    .search-panel{padding-bottom:1.25rem}
+    #fbody{margin-top:.8rem}
     .panel+.panel,.panel+.layout,.layout+.panel{margin-top:1rem}
     .panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 .75rem}
     .panel-head h2{margin:0;flex:1 1 auto}
     .panel-head .btn{margin-left:auto}
-    #fbody[hidden],#sbody[hidden],.cbody[hidden],.cs[hidden],#famtools[hidden],.legend[hidden],.scale[hidden],.mr[hidden],#tocmp[hidden]{display:none}
+    #sbody[hidden],.cbody[hidden],.cs[hidden],#famtools[hidden],.legend[hidden],.scale[hidden],.mr[hidden],#tocmp[hidden]{display:none}
 
     /* элементы управления */
     .controls{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:flex-end}
@@ -169,7 +169,7 @@
     .print-tools{display:flex;align-items:center;gap:.75rem 1rem;flex-wrap:wrap;margin-top:1.25rem}
     .print-tools .hint{flex:1 1 24rem;margin:0}
     #print-settings{margin-top:1.25rem}
-    #print-settings summary{cursor:pointer;font-weight:700}
+    .search-panel summary,#print-settings summary{cursor:pointer;font-weight:700}
     #print-settings .controls,#print-settings .hint{margin-top:.8rem}
     #print-settings .field{max-width:100%}
     #print-settings .btn{max-width:100%;white-space:normal}
@@ -306,11 +306,8 @@
     <p class="material-lead material-prose">Выберите элемент в таблице или найдите его по символу, названию или номеру. Кнопка «Подробнее» добавляет электронную конфигурацию, степени окисления и электроотрицательность. Переключатели позволяют раскрасить таблицу по электроотрицательности, показать массы как в ОГЭ, выбрать нумерацию групп (18 или 8 с подгруппами А и Б) и сравнить два элемента.</p>
 
     <div data-embed-workspace>
-      <section class="panel search-panel" aria-labelledby="controls-h">
-        <div class="panel-head">
-          <h2 id="controls-h">Поиск и настройки</h2>
-          <button class="btn btn-ghost" id="ffold" type="button" aria-expanded="true" aria-controls="fbody">Свернуть</button>
-        </div>
+      <details class="panel search-panel" open>
+        <summary id="controls-h">Поиск и настройки</summary>
         <div id="fbody">
           <div class="controls">
             <div class="field field-search">
@@ -342,7 +339,7 @@
           </div>
           <p class="hint" id="q-help">Например: Fe, железо или 26. «Сравнить» позволяет выбрать два элемента подряд. «Крупно» увеличивает ячейки для проектора.</p>
         </div>
-      </section>
+      </details>
 
       <p id="status" role="status"></p>
       <p class="hint"><a class="link-btn" id="tocmp" href="#cmp" hidden>К сравнению ↓</a></p>
@@ -872,7 +869,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   $("reset").addEventListener("click",()=>{
     if(more)$("more").click();
     $("q").value="";$("q-err").hidden=true;$("q").removeAttribute("aria-invalid");
-    filt.clear();applyFilter();if(exam)$("exam").click();if(document.body.classList.contains("big"))$("big").click();if(cmpMode)$("cmpmode").click();$("mode").value="";paint();if(short)$("gform").click();folded=false;[["fbody","ffold"],["sbody","sfold"]].forEach(([c,b])=>{if($(c).hidden)$(b).click()});show(0);cmp=[];renderCmp();say("Всё сброшено: выбор, раскраска, массы, группы и сравнение.");
+    filt.clear();applyFilter();if(exam)$("exam").click();if(document.body.classList.contains("big"))$("big").click();if(cmpMode)$("cmpmode").click();$("mode").value="";paint();if(short)$("gform").click();folded=false;if($("sbody").hidden)$("sfold").click();show(0);cmp=[];renderCmp();say("Всё сброшено: выбор, раскраска, массы, группы и сравнение.");
   });
 
   /* сравнение */
@@ -891,7 +888,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   }
   $("gform").addEventListener("click",()=>{short=!short;$("gform").setAttribute("aria-pressed",short);$("gform").textContent="Группы: "+(short?"8 (А, Б)":"18");pt.querySelectorAll("[role=columnheader]").forEach(x=>x.textContent=short?gs(+x.dataset.g):x.dataset.g);if(sel)show(sel);renderCmp();say(short?"Номера групп показаны в короткой форме: римские цифры с подгруппами А и Б.":"Номера групп показаны от 1 до 18.")});
   function foldable(bi,ci,name){const b=$(bi),c=$(ci);b.addEventListener("click",()=>{const f=!c.hidden;c.hidden=f;b.setAttribute("aria-expanded",!f);b.textContent=f?"Развернуть":"Свернуть";say(name+(f?": свёрнуто.":": развёрнуто."))})}
-  foldable("ffold","fbody","Поиск и настройки");foldable("sfold","sbody","Семейства элементов");
+  foldable("sfold","sbody","Семейства элементов");
   function closeCard(){const z=sel;show(0);say("Карточка закрыта.");const t=document.querySelector(`.t[data-z="${z}"]`);if(t)t.focus()}
   $("card").addEventListener("click",ev=>{
     if(ev.target.closest("#cclose"))closeCard();
