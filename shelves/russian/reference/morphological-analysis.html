@@ -150,9 +150,11 @@
 button.chip{min-height:44px;padding:.4rem .9rem;border:1px solid #52555A;border-radius:2rem;background:transparent;color:#303236;font:500 var(--fs-body) var(--material-body-font);cursor:pointer}
 button.chip[aria-pressed=true]{background:#303236;color:#F5F5F5}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--interface-focus);outline-offset:2px}
-.material{margin-block-start:1rem;padding-block-start:1rem}
+.material{margin-block-start:1rem;padding-block-start:1.5rem}
 .material-title{font:500 clamp(1.5rem,5vw,var(--fs-title))/1.16 var(--material-heading-font);text-wrap:balance}
 #card h2{font:500 clamp(1.25rem,3.4vw,var(--fs-title))/1.16 var(--material-heading-font);margin:2rem 0 .5rem;letter-spacing:-.03em}
+/* custom: «Содержание» использует шкалу подзаголовка из TYPOGRAPHY.md. */
+#card .toc-heading{font-size:var(--material-panel)}
 #card h3{font:500 var(--fs-body)/1.6 var(--material-heading-font);letter-spacing:-.02em}
 #card{scroll-margin-top:16px}
 .sample{font-size:var(--fs-body);border-left:4px solid #E85416;padding:.5rem 1rem;background:#D8D6C9}
@@ -372,6 +374,7 @@ function own() {
 
 function render() {
   const h = el('h2', titles[now]); h.tabIndex = -1;
+  if (now === 0) h.classList.add('toc-heading');
   const body = now === 0 ? contents() : now === 1 ? legend() : now === titles.length - 2 ? traps() : now === titles.length - 1 ? own() : part(now - 2);
   const scene = el('div', '', 'scene'); scene.append(h, ...body); stage.replaceChildren(scene);
   count.textContent = now ? `${now} из ${titles.length - 1}` : '';
