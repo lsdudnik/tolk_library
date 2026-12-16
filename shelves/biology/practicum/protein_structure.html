@@ -3,19 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#F5F5F5">
-  <meta name="description" content="Рассмотрите аминокислоту в 3D, сравните четыре уровня структуры белка и решите задания ЕГЭ.">
+  <meta name="description" content="Рассмотрите аминокислоту в 3D, сравните четыре уровня структуры белка и решите задания для подготовки к ЕГЭ.">
   <title>Как устроен белок — Толковая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/biology/practicum/protein_structure.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Толковая методичка">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Как устроен белок — Толковая методичка">
-  <meta property="og:description" content="Интерактивный практикум по биологии с 3D-моделями белков и заданиями ЕГЭ.">
+  <meta property="og:description" content="Практикум с 3D-моделями белков и авторскими заданиями для подготовки к ЕГЭ.">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og-default.png">
   <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/biology/practicum/protein_structure.html">
   <meta name="twitter:title" content="Как устроен белок — Толковая методичка">
-  <meta name="twitter:description" content="Интерактивный практикум по биологии с 3D-моделями белков и заданиями ЕГЭ.">
+  <meta name="twitter:description" content="Практикум с 3D-моделями белков и авторскими заданиями для подготовки к ЕГЭ.">
   <link rel="icon" type="image/svg+xml" href="../../../assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="../../../assets/images/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/images/apple-touch-icon.png">
@@ -26,11 +31,18 @@
   <link rel="stylesheet" href="../../../assets/css/site-chrome.css" data-site-chrome>
   <link rel="stylesheet" href="../../../assets/css/material.css">
   <script src="../../../assets/js/site-chrome.js" defer></script>
+  <script src="../../../assets/js/metrika.js" defer></script>
   <style>
     :root {
       --fs-title:28px; --fs-body:16px; --fs-hint:14px; --fs-code:14px; --fs-meta:12px; --fs-hero:36px;
     }
-    .material { width:min(72rem, calc(100% - 2 * var(--material-gutter))); }
+    .material { width:min(72rem, calc(100% - 2 * var(--material-gutter))); margin-top: .5rem; }
+    .viewer canvas:focus-visible { outline-offset:-3px; }
+    .viewer .key-help { display:none; }
+    .viewer:has(canvas:focus-visible) .key-help { display:block; }
+    .quiz-result { padding-top:12px; border-top:1px solid #cfcec6; }
+    .quiz-result strong { font:700 var(--fs-body)/1.5 var(--material-mono-font); }
+    .sr-notice { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
     .material-title { font-size:clamp(22px, 5vw, var(--fs-title)); }
     .material-lead { font-size:var(--fs-body); max-width:100%; text-wrap:pretty; }
     [data-embed-workspace] {
@@ -101,7 +113,11 @@
     .quiz-feedback { background:white; border-left:3px solid #a14214; padding:12px 16px; }
     .quiz-feedback.correct { border-color:#33754b; }
     @media(max-width:800px) {
-      [data-embed-workspace], [data-embed-workspace].quiz-mode { grid-template-columns:minmax(0,1fr); gap:16px; }
+      [data-embed-workspace], [data-embed-workspace].quiz-mode { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .quiz-mode #canvas-container { height:clamp(155px,24svh,230px); }
+      .quiz-mode #stage-info-card { padding:0; gap:8px; }
+      .viewer figcaption { padding:0 10px 8px; }
+      .material-lead { margin-bottom:12px; }
       #stage-controls-container { padding:0; }
       .stage-nav { justify-content:flex-start; gap:0 12px; }
       .stage-nav .stage-btn { font-size:var(--fs-hint); gap:5px; }
@@ -128,14 +144,18 @@
           <strong id="status-text" aria-live="polite"></strong>
           <button id="btn-reset-cam">Сбросить вид</button>
         </div>
-        <div id="canvas-container"><canvas id="proteinCanvas" aria-label="Интерактивная трёхмерная модель"></canvas></div>
-        <figcaption>Вращайте модель мышью или пальцем. Масштаб — колёсиком или двумя пальцами.</figcaption>
+        <div id="canvas-container"><canvas id="proteinCanvas" tabindex="0" aria-label="Интерактивная трёхмерная модель" aria-describedby="model-help"></canvas></div>
+        <figcaption id="model-help">Перетащите для поворота. Масштаб — колёсиком или двумя пальцами.
+          <span class="key-help">Стрелки — поворот, + и − — масштаб, Home — исходный вид.</span>
+        </figcaption>
       </figure>
       <div class="content-deck">
         <section id="stage-controls-container"></section>
         <section id="stage-info-card"></section>
       </div>
     </div>
+    <p class="sr-notice" role="status" id="result-status"></p>
+    <p style="font-size:var(--fs-hint);color:var(--material-ink-soft);margin:20px 0 0">Модели схематичны. Размеры атомов, длины связей и углы между ними показаны условно.</p>
   </main>
   <script>
 /* Three.js r146 and OrbitControls
@@ -1250,6 +1270,7 @@ THE SOFTWARE.
         index: 0,
         score: 0,
         answeredCount: 0,
+        mistakes: [],
         selectedOption: null,
         isSubmitted: false,
         firstTrySuccess: true
@@ -1261,7 +1282,7 @@ THE SOFTWARE.
     let moleculeGroup, animFrameId;
     let raycaster, mouse;
     let interactiveObjects = [];
-    let targetPositions = []; // For lerping atoms during stage animations
+
 
     // Color definitions for atoms and groups
     const ATOM_COLORS = {
@@ -1272,7 +1293,7 @@ THE SOFTWARE.
       S: 0xf5d77f,
       R: 0x0ebc5f,
       backbone: 0x9dd2ff,
-      hbond: 0xffa6d7
+      hbond: 0xc74188
     };
 
     // --- QUIZ QUESTIONS BANK (ЕГЭ по биологии) ---
@@ -1344,10 +1365,63 @@ THE SOFTWARE.
       }
     ];
 
-    // Keep each question’s answer order stable while it is displayed.
-    QUIZ_QUESTIONS.forEach(({options}, index) => {
-      options.splice([1, 3, 0, 2, 1][index], 0, options.shift());
-    });
+    function shuffleAnswers() {
+      for (const {options} of QUIZ_QUESTIONS) {
+        const previous = options.slice();
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        if (options.every((item, i) => item === previous[i])) options.push(options.shift());
+      }
+    }
+    shuffleAnswers();
+
+    // Project the same scene onto Canvas 2D when the browser cannot create a WebGL context.
+    function flatRenderer(canvas) {
+      const ctx = canvas.getContext('2d');
+      let ratio = 1;
+      return {
+        domElement: canvas,
+        setPixelRatio(value) { ratio = value; },
+        setSize(w, h) { canvas.width = w * ratio; canvas.height = h * ratio; },
+        render(scene, camera) {
+          const w = canvas.width, h = canvas.height;
+          camera.updateMatrixWorld();
+          scene.updateMatrixWorld();
+          const project = pos => {
+            const v = pos.clone().project(camera);
+            return [(1 + v.x) * w / 2, (1 - v.y) * h / 2];
+          };
+          ctx.clearRect(0, 0, w, h);
+          const items = moleculeGroup.children.map(mesh => ({mesh, depth:-mesh.position.clone().applyMatrix4(camera.matrixWorldInverse).z}));
+          for (const {mesh, depth} of items.sort((a,b) => b.depth - a.depth)) {
+            if (depth <= camera.near) continue;
+            const scale = camera.projectionMatrix.elements[5] * h / (2 * depth);
+            const color = '#' + mesh.material.color.getHexString();
+            const shape = mesh.geometry.parameters;
+            ctx.beginPath();
+            if (mesh.geometry.type === 'SphereGeometry') {
+              const [x,y] = project(mesh.position);
+              const r = shape.radius * scale * mesh.scale.x;
+              const shade = ctx.createRadialGradient(x-r*.3,y-r*.4,0,x,y,r);
+              shade.addColorStop(0,'#ffffff'); shade.addColorStop(.5,color); shade.addColorStop(1,'#'+mesh.material.color.clone().multiplyScalar(.6).getHexString());
+              ctx.fillStyle = shade;
+              ctx.arc(x,y,r,0,Math.PI*2);
+              ctx.fill();
+              if (mesh.material.emissive.getHex()) { ctx.strokeStyle='#a14214'; ctx.lineWidth=2*ratio; ctx.stroke(); }
+            } else {
+              const delta = new THREE.Vector3(0,shape.height/2,0).applyQuaternion(mesh.quaternion);
+              ctx.moveTo(...project(mesh.position.clone().sub(delta)));
+              ctx.lineTo(...project(mesh.position.clone().add(delta)));
+              ctx.lineWidth = Math.max(1,shape.radiusTop * scale * 2);
+              ctx.strokeStyle = color;
+              ctx.stroke();
+            }
+          }
+        }
+      };
+    }
 
     // --- THREE.JS SCENE SETUP & BUILDERS ---
     function initThreeScene() {
@@ -1365,18 +1439,33 @@ THE SOFTWARE.
       camera.position.set(0, 3, 12);
     camera.lookAt(0, 0, 0);
 
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setSize(w, h, false);
+      const attributes = {antialias:true, alpha:true};
+      const context = canvas.getContext('webgl2', attributes) || canvas.getContext('webgl', attributes);
+      renderer = context ? new THREE.WebGLRenderer({canvas, context, ...attributes}) : flatRenderer(canvas);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true;
-
-      if (typeof THREE.OrbitControls === 'function') {
-        controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true;
-        controls.dampingFactor = 0.05;
-        controls.maxDistance = 30;
-        controls.minDistance = 3;
-      }
+      renderer.setSize(w, h, false);
+      controls = new THREE.OrbitControls(camera, canvas);
+      controls.enableDamping = false;
+      controls.minDistance = 3;
+      controls.addEventListener('change', requestRender);
+      canvas.addEventListener('webglcontextrestored', requestRender);
+      canvas.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const offset = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+        switch (event.key) {
+          case 'ArrowLeft': offset.theta -= .15; break;
+          case 'ArrowRight': offset.theta += .15; break;
+          case 'ArrowUp': offset.phi -= .15; break;
+          case 'ArrowDown': offset.phi += .15; break;
+          case '+': case '=': offset.radius /= 1.12; break;
+          case '-': offset.radius *= 1.12; break;
+          case 'Home': event.preventDefault(); fitCamera(); return;
+          default: return;
+        }
+        event.preventDefault();
+        camera.position.setFromSpherical(offset.makeSafe()).add(controls.target);
+        controls.update();
+      });
 
       // Lights
       const ambient = new THREE.AmbientLight(0xffffff, 0.7);
@@ -1384,7 +1473,7 @@ THE SOFTWARE.
 
       const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
       dirLight.position.set(10, 15, 10);
-      dirLight.castShadow = true;
+
       scene.add(dirLight);
 
       const backLight = new THREE.DirectionalLight(0x3186ff, 0.4);
@@ -1399,34 +1488,21 @@ THE SOFTWARE.
       raycaster = new THREE.Raycaster();
       mouse = new THREE.Vector2();
 
-      canvas.addEventListener('click', onCanvasClick);
+      let pointer;
+      canvas.addEventListener('pointerdown', e => { pointer = e.isPrimary ? [e.clientX, e.clientY] : null; });
+      canvas.addEventListener('click', e => {
+        if (pointer && Math.hypot(e.clientX-pointer[0], e.clientY-pointer[1]) < 5) onCanvasClick(e);
+      });
       new ResizeObserver(resizeViewer).observe(container);
-
-      // Initial Render Build
       rebuild3DScene();
-      animateLoop();
     }
 
-    function animateLoop() {
-      animFrameId = requestAnimationFrame(animateLoop);
-      if (controls) controls.update();
-
-      // Lerp target positions if any
-      interactiveObjects.forEach(obj => {
-        if (obj.userData.targetPos) {
-          obj.position.lerp(obj.userData.targetPos, 0.08);
-        }
-        if (obj.userData.targetScale) {
-          obj.scale.lerp(obj.userData.targetScale, 0.08);
-        }
-        // Pulse effect for highlighted backbone/sidechains
-        if (obj.userData.isHighlighted) {
-          const pulse = 1 + Math.sin(Date.now() * 0.006) * 0.08;
-          obj.scale.set(pulse, pulse, pulse);
-        }
+    function requestRender() {
+      if (!renderer || animFrameId) return;
+      animFrameId = requestAnimationFrame(() => {
+        animFrameId = null;
+        renderer.render(scene, camera);
       });
-
-      renderer.render(scene, camera);
     }
 
     function resizeViewer() {
@@ -1473,12 +1549,18 @@ THE SOFTWARE.
 
     function createBondCylinder(start, end, radius, color, isDashed = false) {
       const distance = start.distanceTo(end);
+      if (isDashed) {
+        const count = Math.max(3, Math.ceil(distance / .32));
+        for (let i = 0; i < count; i++) {
+          createBondCylinder(start.clone().lerp(end, i/count), start.clone().lerp(end, (i+.57)/count), radius, color);
+        }
+        return;
+      }
       const geo = new THREE.CylinderGeometry(radius, radius, distance, 12);
       const mat = new THREE.MeshStandardMaterial({
         color: color,
         roughness: 0.4,
-        transparent: isDashed,
-        opacity: isDashed ? 0.6 : 1.0
+        opacity: 1
       });
       const mesh = new THREE.Mesh(geo, mat);
 
@@ -1502,7 +1584,7 @@ THE SOFTWARE.
     function rebuild3DScene(view = state) {
       if (view.stage === 5) {
         const examples = [
-          {stage:1}, {stage:2, n:7, isCondensing:true},
+          {stage:1, glycine:true}, {stage:2, n:7, isCondensing:true},
           {stage:3, level:'secondary_alpha'}, {stage:4, denatState:'reversible'},
           {stage:3, level:'quaternary'}
         ];
@@ -1519,20 +1601,22 @@ THE SOFTWARE.
         // C_alpha at center
         const cAlpha = createAtomSphere(ATOM_COLORS.C, 0.45, new THREE.Vector3(0, 0, 0), 'Центральный α-Углерод (Cα)', 'backbone', 'c_alpha');
         // Amino group (-NH2)
-        const nGroup = createAtomSphere(ATOM_COLORS.N, 0.4, new THREE.Vector3(-1.4, 0.6, 0), 'Аминогруппа (-NH₂)', 'backbone', 'amino');
-        const h1 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-2.1, 0.9, 0.4), 'Водород (-H)', 'backbone', 'h_amino1');
+        const nGroup = createAtomSphere(ATOM_COLORS.N, 0.4, new THREE.Vector3(-1.25, .884, 0), 'Аминогруппа (-NH₂)', 'backbone', 'amino');
+        const h1 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-1.36, 1.77, .45), 'Водород (-H)', 'backbone', 'h_amino1');
         const h2 = createAtomSphere(ATOM_COLORS.H, 0.22, new THREE.Vector3(-1.95, -0.08, -0.55), 'Водород (-H)', 'backbone', 'h_amino2');
 
         // Carboxyl group (-COOH)
-        const cCarb = createAtomSphere(ATOM_COLORS.C, 0.4, new THREE.Vector3(1.4, 0.6, 0), 'Карбоксильный Углерод (-C=O)', 'backbone', 'carboxyl_c');
-        const oDouble = createAtomSphere(ATOM_COLORS.O, 0.38, new THREE.Vector3(1.8, 1.7, 0), 'Кислород (-O)', 'backbone', 'carboxyl_o');
-        const oSingle = createAtomSphere(ATOM_COLORS.O, 0.35, new THREE.Vector3(2.2, -0.4, 0), 'Гидроксил (-OH)', 'carboxyl', 'carboxyl_oh');
+        const cCarb = createAtomSphere(ATOM_COLORS.C, 0.4, new THREE.Vector3(1.25, .884, 0), 'Карбоксильный Углерод (-C=O)', 'backbone', 'carboxyl_c');
+        const oDouble = createAtomSphere(ATOM_COLORS.O, 0.38, new THREE.Vector3(1.14, 2.09, 0), 'Кислород (-O)', 'backbone', 'carboxyl_o');
+        const oSingle = createAtomSphere(ATOM_COLORS.O, 0.35, new THREE.Vector3(2.46, .32, 0), 'Гидроксил (-OH)', 'carboxyl', 'carboxyl_oh');
 
         // Hydrogen (-H)
-        const hAlpha = createAtomSphere(ATOM_COLORS.H, 0.25, new THREE.Vector3(0, .68, 1.05), 'Атом Водорода (-H)', 'backbone', 'h_alpha');
+        const hAlpha = createAtomSphere(ATOM_COLORS.H, 0.25, new THREE.Vector3(0, -.635, .898), 'Атом Водорода (-H)', 'backbone', 'h_alpha');
 
         // Radical (-R)
-        const radicalR = createAtomSphere(ATOM_COLORS.R, 0.55, new THREE.Vector3(0, -1.4, -.55), 'Радикал (-R)', 'sidechain', 'radical');
+        const radicalR = view.glycine
+          ? createAtomSphere(ATOM_COLORS.H, .25, new THREE.Vector3(0, -.635, -.898), 'Водород', 'backbone', 'h_gly')
+          : createAtomSphere(ATOM_COLORS.R, .52, new THREE.Vector3(0, -.884, -1.25), 'Радикал (−R)', 'sidechain', 'radical');
 
         // Bonds
         createBondCylinder(cAlpha.position, nGroup.position, 0.08, ATOM_COLORS.C);
@@ -1541,12 +1625,12 @@ THE SOFTWARE.
 
         createBondCylinder(cAlpha.position, cCarb.position, 0.08, ATOM_COLORS.C);
         carbonylBond(cCarb.position, oDouble.position);
-        const hydroxylH = createAtomSphere(ATOM_COLORS.H, .22, new THREE.Vector3(3, -.12, 0), 'Водород группы OH', 'carboxyl', 'carboxyl_h');
+        const hydroxylH = createAtomSphere(ATOM_COLORS.H, .22, new THREE.Vector3(3.17, .91, 0), 'Водород группы OH', 'carboxyl', 'carboxyl_h');
         createBondCylinder(oSingle.position, hydroxylH.position, .05, ATOM_COLORS.H);
         createBondCylinder(cCarb.position, oSingle.position, 0.07, ATOM_COLORS.O);
 
         createBondCylinder(cAlpha.position, hAlpha.position, 0.05, ATOM_COLORS.H);
-        createBondCylinder(cAlpha.position, radicalR.position, 0.09, ATOM_COLORS.R);
+        createBondCylinder(cAlpha.position, radicalR.position, 0.07, view.glycine ? ATOM_COLORS.H : ATOM_COLORS.R);
 
         camera.position.set(0, 0.5, 7);
 
@@ -1651,63 +1735,41 @@ THE SOFTWARE.
             }
           }
         } else if (view.level === 'tertiary') {
-          // Tertiary Globule (folded 3D knot)
-          const pointsCount = 28;
-          const tertiaryPos = [];
-          for (let i = 0; i < pointsCount; i++) {
-            const t = i / pointsCount * Math.PI * 4;
-            const x = Math.sin(t) * (2 + Math.cos(t * 2));
-            const y = Math.cos(t * 1.5) * 2;
-            const z = Math.sin(t * 2.5) * 1.8;
-            tertiaryPos.push(new THREE.Vector3(x, y, z));
+          // A folded chain with a pair of cysteines and a polar contact.
+          const residues = [], sides = [];
+          for (let i = 0; i < 28; i++) {
+            const row = Math.floor(i/7), step = row % 2 ? 6-i%7 : i%7;
+            const pos = new THREE.Vector3((step-3)*.88, (row%2 ? -1 : 1)*1.35 + Math.sin(step*1.5)*.28, row<2 ? 1 : -1);
+            if (row >= 2) pos.y *= -1;
+            residues.push(pos);
+            createAtomSphere(isHighlightBackbone ? ATOM_COLORS.backbone : ATOM_COLORS.C, .27, pos, `Остаток ${i+1}`, 'backbone', `tert_${i}`);
+            if (i) createBondCylinder(residues[i-1], pos, .085, ATOM_COLORS.backbone);
+            const sulfur = i === 1 || i === 12;
+            const contact = sulfur || i === 5 || i === 8;
+            const side = pos.clone().add(contact ? new THREE.Vector3(0,row ? .85 : -.85,.18) : new THREE.Vector3(.12,.27*(i%2?1:-1),.61*(row<2?1:-1)));
+            sides.push(side);
+            const color = sulfur ? ATOM_COLORS.S : ATOM_COLORS.R;
+            createAtomSphere(color, isHighlightSidechains ? .34 : .24, side, sulfur ? 'Сера цистеина' : `Радикал ${i+1}`, 'sidechain', `tert_r_${i}`);
+            createBondCylinder(pos, side, .06, color);
           }
-
-          for (let i = 0; i < pointsCount; i++) {
-            const pos = tertiaryPos[i];
-            const ca = createAtomSphere(isHighlightBackbone ? ATOM_COLORS.backbone : ATOM_COLORS.C, 0.3, pos, `Глобула Cα #${i+1}`, 'backbone', `tert_${i}`);
-
-            // Sidechains forming bonds inside globule
-            const radPos = pos.clone().add(new THREE.Vector3((Math.sin(i)*0.6), (Math.cos(i)*0.6), (Math.sin(i*2)*0.6)));
-            const rad = createAtomSphere(isHighlightSidechains ? 0x0ebc5f : ATOM_COLORS.R, isHighlightSidechains ? 0.45 : 0.32, radPos, `Радикал R${i+1}`, 'sidechain', `tert_r_${i}`);
-            createBondCylinder(ca.position, rad.position, 0.05, ATOM_COLORS.R);
-
-            if (i > 0) {
-              createBondCylinder(tertiaryPos[i-1], pos, 0.08, ATOM_COLORS.backbone);
-            }
-          }
+          createBondCylinder(sides[1], sides[12], .12, 0xd49b12);
+          createBondCylinder(sides[5], sides[8], .055, ATOM_COLORS.hbond, true);
         } else if (view.level === 'quaternary') {
-          // Quaternary Complex (4 Subunits like Hemoglobin)
-          const subunitOffsets = [
-            new THREE.Vector3(-1.4, 1.2, 0),
-            new THREE.Vector3(1.4, 1.2, 0),
-            new THREE.Vector3(-1.4, -1.2, 0),
-            new THREE.Vector3(1.4, -1.2, 0)
-          ];
-          const subunitColors = [0x3186ff, 0x0ebc5f, 0x0ebc5f, 0x3186ff];
-
-          subunitOffsets.forEach((offset, sIdx) => {
-            const subColor = subunitColors[sIdx];
-            for (let i = 0; i < 8; i++) {
-              const angle = i * 0.8;
-              const pos = new THREE.Vector3(
-                offset.x + Math.cos(angle)*0.9,
-                offset.y + Math.sin(angle)*0.9,
-                offset.z + (i%2 === 0 ? 0.3 : -0.3)
-              );
-              createAtomSphere(subColor, 0.32, pos, `Субъединица #${sIdx+1}, Остаток ${i+1}`, 'quaternary_subunit', `quat_${sIdx}_${i}`);
-              if (i > 0) {
-                const prevPos = new THREE.Vector3(
-                  offset.x + Math.cos((i-1)*0.8)*0.9,
-                  offset.y + Math.sin((i-1)*0.8)*0.9,
-                  offset.z + ((i-1)%2 === 0 ? 0.3 : -0.3)
-                );
-                createBondCylinder(prevPos, pos, 0.07, subColor);
-              }
+          // Four compact chains; each coil is a schematic segment, not an atom.
+          for (let unit = 0; unit < 4; unit++) {
+            const color = unit === 0 || unit === 3 ? 0x3186ff : ATOM_COLORS.R;
+            const offset = new THREE.Vector3(unit%2 ? 1.27 : -1.27, unit<2 ? 1.27 : -1.27, unit%2 ? .32 : -.32);
+            let previous;
+            for (let i = 0; i < 36; i++) {
+              const helix = Math.floor(i/9), angle = i* Math.PI/1.8;
+              const pos = new THREE.Vector3((helix===0 || helix===3 ? -.52 : .52)+.36*Math.cos(angle), (i%9-4)*.215*(helix%2 ? -1 : 1), (helix<2 ? -.56 : .56) + .36*Math.sin(angle));
+              pos.applyAxisAngle(new THREE.Vector3(0,0,1), unit%2 ? .35 : -.35).add(offset);
+              createAtomSphere(color, .19, pos, `Субъединица ${unit+1}`, 'quaternary_subunit', `quat_${unit}_${i}`);
+              if (previous) createBondCylinder(previous,pos,.135,color);
+              previous = pos;
             }
-          });
+          }
         }
-        camera.position.set(0, 0, 9);
-
       } else if (view.stage === 4) {
         // --- STAGE 4: Denaturation & Renaturation ---
         const count = 22;
@@ -1764,8 +1826,13 @@ THE SOFTWARE.
       const distance = size.z / 2 + 1.15 * Math.max(size.y, size.x / camera.aspect) / (2 * Math.tan(camera.fov * Math.PI / 360));
       controls.target.copy(bounds.getCenter(new THREE.Vector3()));
       controls.maxDistance = Math.max(30, distance * 2);
-      camera.position.copy(controls.target).add(new THREE.Vector3(0, 0, distance));
+      const direction = new THREE.Vector3(0,0,1);
+      if (state.stage === 1 || (state.stage === 5 && state.quiz.index === 0)) direction.set(.7,.32,1);
+      if (state.stage === 3 && state.level === 'secondary_beta') direction.set(.15,.85,1);
+      if (state.stage === 3 && state.level === 'tertiary') direction.set(.25,.28,1);
+      camera.position.copy(controls.target).add(direction.setLength(distance));
       controls.update();
+      requestRender();
     }
 
     function groupId(id) {
@@ -1788,10 +1855,10 @@ THE SOFTWARE.
         const hit = intersects[0].object;
         if (hit.userData) {
           state.selectedAtomId = groupId(hit.userData.id);
-          if (state.stage === 1) { updateViz(); return; }
-          // Pulse scale on click
-          hit.userData.targetScale = new THREE.Vector3(1.4, 1.4, 1.4);
-          setTimeout(() => { hit.userData.targetScale = new THREE.Vector3(1, 1, 1); }, 300);
+          if (state.stage !== 1) {
+            document.getElementById('status-text').textContent = hit.userData.name;
+            return;
+          }
           updateViz();
         }
       }
@@ -1862,7 +1929,8 @@ THE SOFTWARE.
         const labelDiv = document.createElement('div');
         labelDiv.style.cssText = 'display:flex; justify-content:space-between; gap:12px; align-items:center;';
 
-        const sLabel = document.createElement('span');
+        const sLabel = document.createElement('label');
+        sLabel.htmlFor = 'chain-length';
         sLabel.className = 'control-slider-label control-body-m';
         if (sLabel) sLabel.textContent = 'Число остатков аминокислот в цепи (n):';
 
@@ -1874,7 +1942,7 @@ THE SOFTWARE.
 
         const slider = document.createElement('input');
         slider.type = 'range';
-        slider.setAttribute('aria-label', 'Число аминокислотных остатков');
+        slider.id = 'chain-length';
         slider.className = 'control-slider';
         slider.min = '2';
         slider.max = '10';
@@ -2132,10 +2200,10 @@ THE SOFTWARE.
           if (p1) p1.textContent = 'Первичная структура — последовательность аминокислотных остатков в полипептидной цепи. Соседние остатки соединены ковалентными пептидными связями. На схеме зелёным показаны боковые цепи, а каждый шарик остова обозначает положение одного остатка.';
         } else if (state.level === 'secondary_alpha' || state.level === 'secondary_beta') {
           p1.textContent = state.level === 'secondary_alpha'
-            ? 'В правой α-спирали на один виток приходится около 3,6 остатка. Группа C=O остатка i образует водородную связь с группой N–H остатка i + 4. Розовые линии условно связывают соответствующие остатки, зелёные шарики обозначают боковые цепи.'
+            ? 'В правой α-спирали на один виток приходится около 3,6 остатка. Группа C=O остатка i образует водородную связь с группой N–H остатка i + 4. Розовые пунктирные линии условно связывают соответствующие остатки, зелёные шарики обозначают боковые цепи.'
             : 'В β-слое вытянутые участки полипептидных цепей располагаются рядом. Водородные связи между группами C=O и N–H остова соседних участков показаны розовым. Боковые цепи поочерёдно направлены по разные стороны слоя. Поверните модель, чтобы увидеть три участка.';
         } else if (state.level === 'tertiary') {
-          if (p1) p1.textContent = 'Третичная структура — пространственная укладка одной полипептидной цепи. Её стабилизируют гидрофобные взаимодействия, водородные и ионные связи. В некоторых белках между остатками цистеина образуются ковалентные дисульфидные мостики.';
+          if (p1) p1.textContent = 'Третичная структура — пространственная укладка одной полипептидной цепи. Её стабилизируют гидрофобные взаимодействия, водородные и ионные связи. В некоторых белках между остатками цистеина образуются ковалентные дисульфидные мостики. На модели жёлтым показан мостик S–S, розовым пунктиром — водородная связь между боковыми цепями.';
         } else if (state.level === 'quaternary') {
           if (p1) p1.textContent = 'Четвертичная структура — взаимное расположение и взаимодействие нескольких полипептидных цепей в составе одного белка. Например, в гемоглобине A две α- и две β-цепи. Два цвета на схеме обозначают два типа цепей. Гемы не показаны.';
         }
@@ -2238,11 +2306,16 @@ THE SOFTWARE.
                 state.quiz.score++;
               }
             } else {
+              state.quiz.mistakes.push(state.quiz.index);
               state.quiz.firstTrySuccess = false;
             }
 
             updateViz();
-            card.querySelector('.quiz-feedback').focus({preventScroll:true});
+            const feedback = card.querySelector('.quiz-feedback');
+            feedback.focus({preventScroll:true});
+            feedback.scrollIntoView({block:'nearest', behavior:'instant'});
+            document.getElementById('result-status').textContent =
+              `${opt.isCorrect ? 'Верно' : 'Неверно'}. Верных ответов: ${state.quiz.score} из ${state.quiz.answeredCount}.`;
           });
 
           optionsDiv.appendChild(btn);
@@ -2283,13 +2356,27 @@ THE SOFTWARE.
               state.quiz.firstTrySuccess = true;
               rebuild3DScene();
               updateViz();
+              card.querySelector('.quiz-question').focus();
             });
             nextRow.appendChild(nextBtn);
           } else {
+            const result = document.createElement('div');
+            result.className = 'quiz-result';
+            const summary = document.createElement('strong');
+            summary.textContent = `Результат: ${state.quiz.score} из ${QUIZ_QUESTIONS.length}`;
+            const review = document.createElement('p');
+            const topics = ['Группы аминокислоты', 'Пептидная связь', 'α-спираль', 'Денатурация', 'Гемоглобин S'];
+            const missed = topics.filter((topic, i) => state.quiz.mistakes.includes(i));
+            review.textContent = missed.length ? `Стоит повторить: ${missed.join(' · ')}.` : 'Все ответы верны.';
+            result.append(summary, review);
+            card.appendChild(result);
             const resetBtn = document.createElement('button');
             resetBtn.className = 'control-btn control-btn--accent';
             if (resetBtn) resetBtn.textContent = 'Повторить задания';
             resetBtn.addEventListener('click', () => {
+              shuffleAnswers();
+              state.quiz.mistakes = [];
+              document.getElementById('result-status').textContent = 'Новая попытка';
               state.quiz.index = 0;
               state.quiz.score = 0;
               state.quiz.answeredCount = 0;
@@ -2298,6 +2385,7 @@ THE SOFTWARE.
               state.quiz.firstTrySuccess = true;
               rebuild3DScene();
               updateViz();
+              card.querySelector('.quiz-question').focus();
             });
             nextRow.appendChild(resetBtn);
           }
@@ -2309,6 +2397,8 @@ THE SOFTWARE.
 
     // Main Update Dispatcher
     function updateViz() {
+      const deck = document.getElementById('stage-controls-container');
+      const focused = deck.contains(document.activeElement) ? document.activeElement.textContent : null;
       document.querySelector('[data-embed-workspace]').classList.toggle('quiz-mode', state.stage === 5);
       if (state.stage === 1) {
         for (const atom of interactiveObjects) {
@@ -2328,6 +2418,11 @@ THE SOFTWARE.
 
       renderControls();
       renderInfoCard();
+      for (const button of deck.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button.matches('.control-btn--accent, .is-active')));
+        if (button.textContent === focused) button.focus({preventScroll:true});
+      }
+      requestRender();
     }
 
     const tabs = [...document.querySelectorAll('.stage-btn')];
