@@ -94,7 +94,7 @@
     {
       "id": "russian",
       "name": "Русский язык",
-      "order": 5,
+      "order": 6,
       "homeAnchor": "russian",
       "eyebrow": "Орфография · пунктуация · речь",
       "emptyMessage": "Скоро здесь появятся материалы по русскому языку."
@@ -102,7 +102,7 @@
     {
       "id": "languages",
       "name": "Иностранные языки",
-      "order": 6,
+      "order": 7,
       "homeAnchor": "languages",
       "eyebrow": "Слова · грамматика · практика",
       "emptyMessage": "Скоро здесь появятся материалы по иностранным языкам.",
@@ -113,7 +113,7 @@
     {
       "id": "history",
       "name": "История",
-      "order": 7,
+      "order": 8,
       "homeAnchor": "history",
       "eyebrow": "События · эпохи · источники",
       "emptyMessage": "Скоро здесь появятся материалы по истории."
@@ -121,7 +121,7 @@
     {
       "id": "biology",
       "name": "Биология",
-      "order": 8,
+      "order": 5,
       "homeAnchor": "biology",
       "eyebrow": "Клетка · организм · экосистемы",
       "emptyMessage": "Скоро здесь появятся материалы по биологии."
