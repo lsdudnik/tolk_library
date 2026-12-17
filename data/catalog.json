@@ -1479,6 +1479,28 @@
       "scaleLabel": "Французский язык"
     },
     {
+      "id": "crystal-lattices",
+      "title": "Кристаллические решётки",
+      "description": "Рассмотрите 3D-модели кристаллических решёток веществ, проверьте, как они ведут себя при сдвиге и нагреве, и выясните, когда проводят ток.",
+      "subjectId": "chemistry",
+      "sectionId": "chemistry",
+      "formatId": "practicum",
+      "keywords": [
+        "кристаллическая решётка",
+        "ионная решётка",
+        "атомная решётка",
+        "молекулярная решётка",
+        "металлическая решётка",
+        "химия",
+        "3D"
+      ],
+      "url": "shelves/chemistry/practicum/crystal-lattices.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 2,
+      "homeOrder": 41
+    },
+    {
       "id": "scale-chemistry",
       "title": "Шкала перевода баллов: Химия",
       "description": "Перевод первичных баллов ЕГЭ по химии в тестовые.",

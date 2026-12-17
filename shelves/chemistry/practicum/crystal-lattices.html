@@ -1,0 +1,2343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F5">
+  <meta name="description" content="Рассмотрите 3D-модели кристаллических решёток веществ, проверьте, как они ведут себя при сдвиге и нагреве, и выясните, когда проводят ток.">
+  <title>Кристаллические решётки — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/chemistry/practicum/crystal-lattices.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Кристаллические решётки — Толковая методичка">
+  <meta property="og:description" content="Рассмотрите 3D-модели кристаллических решёток веществ, проверьте, как они ведут себя при сдвиге и нагреве, и выясните, когда проводят ток.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/chemistry/practicum/crystal-lattices.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/crystal-lattices.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Кристаллические решётки — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Кристаллические решётки — Толковая методичка">
+  <meta name="twitter:description" content="Рассмотрите 3D-модели кристаллических решёток веществ, проверьте, как они ведут себя при сдвиге и нагреве, и выясните, когда проводят ток.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/crystal-lattices.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+      --bg: #D8D6C9;
+      --paper: #F5F5F5;
+      --surface: #ECEAE0;
+      --surface-2: #E2DFD1;
+      --line: #D8D6C9;
+      --line-strong: #C4C0AE;
+      --ink: #303236;
+      --muted: #52555A;
+      --accent: #E85416;
+      --accent-soft: rgba(232, 84, 22, 0.12);
+      --olive: #4E6846;
+      --olive-soft: rgba(78, 104, 70, 0.14);
+      --warn: #92480D;
+      --warn-soft: rgba(184, 107, 20, 0.14);
+      --err: #B8332A;
+      --err-soft: rgba(184, 51, 42, 0.12);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 24px rgba(29, 30, 27, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Unbounded', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    code, .mono, .formula {
+      font-family: 'Anonymous Pro', monospace;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    /* Header */
+    .material-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(29, 30, 27, 0.08);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Cards & Layout */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .substance-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn:hover { border-color: var(--line-strong); background: var(--surface-2); }
+    .chip-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .chip-btn .f {
+      font-family: 'Anonymous Pro', monospace;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .viewer-wrap {
+      position: relative;
+      height: 450px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #F7F6F0 0%, #EAE7DA 100%);
+    }
+
+    #threeCanvasHost {
+      width: 100%;
+      height: 100%;
+    }
+
+    .viewer-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .size-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      background: rgba(250, 249, 245, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .size-switch button {
+      border: 0;
+      background: transparent;
+      font-family: 'Anonymous Pro', monospace;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .size-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .viewer-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .info-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .lattice-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lattice-tag.olive { background: var(--olive-soft); color: var(--olive); }
+    .lattice-tag.warn { background: var(--warn-soft); color: var(--warn); }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+
+    .meta-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .meta-label { color: var(--muted); font-size: 11px; display: block; }
+    .meta-val { font-weight: 700; font-size: 13px; }
+
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Experiments */
+    .exp-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .exp-tab {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .exp-tab.active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .hyp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .hyp-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .hyp-btn:hover { border-color: var(--line-strong); }
+    .hyp-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover { background: var(--surface-2); }
+
+    .exp-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .exp-result.ok { border-color: var(--olive); background: var(--olive-soft); }
+    .exp-result.bad { border-color: var(--err); background: var(--err-soft); }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    .cond-stage {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .cond-stage button {
+      flex: 1;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      cursor: pointer;
+      font-family: 'Zen Maru Gothic', sans-serif;
+    }
+
+    .cond-stage button.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .bulb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      margin-top: 8px;
+    }
+
+    .bulb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #CFCBC0;
+      border: 2px solid #8E8B7E;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .bulb.on {
+      background: #F6B928;
+      border-color: #D48806;
+      box-shadow: 0 0 16px rgba(246, 185, 40, 0.85);
+    }
+
+    /* Sorting */
+    .sort-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .cards-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 92px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .formula-card {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: 'Anonymous Pro', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+      transition: all 0.14s ease;
+      box-shadow: 0 2px 6px rgba(29,30,27,0.04);
+    }
+
+    .formula-card:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .formula-card.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .buckets-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .buckets-grid { grid-template-columns: 1fr; }
+    }
+
+    .bucket {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .bucket.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .bucket-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .placed-chip {
+      font-family: 'Anonymous Pro', monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      cursor: pointer;
+    }
+
+    .placed-chip.correct {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    .placed-chip.wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    /* Quiz */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.right {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--ink);
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border-left: 4px solid var(--olive);
+      font-size: 14px;
+    }
+
+    .explain-box.bad { border-left-color: var(--err); }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    /* Cheat sheet table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: rgba(236, 234, 224, 0.45); }
+
+    .app{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-meta:12px;--fs-code:14px;--fs-hero:36px;padding-top:16px;overflow-wrap:anywhere}
+    .app [hidden]{display:none!important}
+    .app :focus-visible{outline:3px solid #a14214;outline-offset:2px}
+    .app h1,.app h2,.app h3,.app .bucket-title{font-weight:500;letter-spacing:-.03em;line-height:1.24}
+    .app h1{margin:0;font-size:clamp(24px,5vw,var(--fs-title));line-height:1.16}
+    .app h2,.app h3,.app .bucket-title{font-size:clamp(18px,2vw,20px)}
+    .app .material-intro{padding-top:24px;align-items:flex-start;flex-direction:column}
+    .app .material-intro p{margin:8px 0 0;color:var(--muted)}
+    .app .viewer-wrap{display:flex;flex-direction:column;height:auto;padding:10px;gap:8px}
+    .app .viewer-hud-top,.app .viewer-legend{position:static;flex-wrap:wrap;pointer-events:auto;align-items:center}
+    .app .viewer-hud-top{order:-1}
+    .app .viewer-legend,.app .hud-pill,.app .hint,.app th,.app .meta-label,.app .q-meta{font-size:var(--fs-hint);line-height:1.5}
+    .app .hud-pill{border:none;background:none;padding:0;box-shadow:none;border-radius:0}
+    .app .viewer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+    .app .viewer-actions button{min-width:36px;padding:4px 8px;min-height:36px}
+    .app #threeCanvasHost{height:clamp(228px,35vw,385px);display:grid;place-items:center}
+    .app canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;touch-action:none;cursor:grab}
+    .app canvas:active{cursor:grabbing}
+    .app .hint{color:var(--muted);margin:8px 0 0}
+    .app .panel,.app .info-card,.app .lab-grid>*,.app .meta-box,.app .meta-row>*,.app .hyp-btn,.app .exp-tab{min-width:0}
+    .app .meta-val,.app .exp-result,.app .explain-box,.app table,.app .q-text,.app button{font-size:var(--fs-body);line-height:1.5}
+    .app .mono,.app .formula,.app .chip-btn .f,.app .formula-card,.app .placed-chip{font-family:'Anonymous Pro',monospace;font-size:var(--fs-code);line-height:1.45}
+    .app .lattice-tag{font-size:var(--fs-meta)}
+    .app button{min-height:40px;max-width:100%;overflow-wrap:anywhere}
+    .app .info-head,.app .quiz-footer,.app .quiz-footer>div,.app .exp-pane>div,.app .cond-stage,.app .exp-tabs{flex-wrap:wrap}
+    .app .info-head{gap:8px}
+    .app .slider-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+    .app input{min-width:0;max-width:100%;accent-color:var(--accent)}
+    .app input[type=number]{border-radius:8px;padding:6px;border:1px solid var(--line-strong);width:100px;background:var(--paper);font:inherit}
+    .app #exp-temp{color-scheme:light;color:var(--ink)}
+    .app #tempNumber{color:var(--ink);-webkit-text-fill-color:currentColor;caret-color:currentColor}
+    .app #tempResult{color:var(--ink)}
+    .app .bulb{flex-shrink:0}
+    .app .btn-primary,.app .size-switch button.active{background:#a14214;color:white}
+    .app .btn-primary:disabled{color:var(--muted);background:var(--surface);cursor:not-allowed}
+    .app .bucket-title{background:transparent;border:0;padding:0;text-align:left;cursor:pointer;width:100%;color:var(--ink)}
+    .app .bucket{min-height:140px}
+    .app .viewer-legend{gap:8px 14px}
+    .app .nav-btn.active{box-shadow:inset 0 -3px var(--accent)}
+    .app .formula-card,.app .placed-chip{color:var(--ink)}
+    .app .cond-stage button.active,.app .chip-btn.active,.app .exp-tab.active,.app .hyp-btn.selected,.app .formula-card.selected{color:#882f09;background:#ffebdf;border-color:#a14214}
+    @media(max-width:600px){
+      .app{padding:16px 8px 28px}
+      .app .material-intro,.app .info-card,.app .panel{padding:12px}
+      .app .material-intro{padding-top:24px}
+      .app .material-intro,.app .lab-grid{gap:10px}
+      .app .nav-tabs,.app .substance-bar{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .app .nav-btn,.app .chip-btn{padding:6px 4px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 6px}
+      .app .chip-btn .f{display:block}
+      .app .info-head,.app .exp-tabs,.app .cond-stage{display:flex;flex-wrap:wrap}
+      .app .hyp-grid,.app .meta-row{grid-template-columns:minmax(0,1fr)}
+      .app .exp-tab,.app .cond-stage button{padding:6px;flex:1 1 auto}
+      .app .bucket{min-height:86px}
+      .app .table-wrap{border:0;border-radius:0;background:transparent;overflow:visible}
+      .app .table-wrap table,.app .table-wrap tbody,.app .table-wrap tr,.app .table-wrap td{display:block;width:100%;min-width:0}
+      .app .table-wrap thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+      .app .table-wrap tbody tr{background:#fff;border:1px solid #cfcec6;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+      .app .table-wrap tbody tr:last-child{margin-bottom:0}
+      .app .table-wrap td{padding:6px 0;border-bottom:0}
+      .app .table-wrap td:first-child{background:transparent;margin-top:0;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:16px}
+      .app .table-wrap td:nth-child(2)::before{content:'В узлах: ';font-weight:700;color:var(--muted)}
+      .app .table-wrap td:nth-child(3)::before{content:'Свойства: ';font-weight:700;color:var(--muted)}
+      .app .table-wrap td:nth-child(4)::before{content:'Примеры: ';font-weight:700;color:var(--muted)}
+    }
+    @media(max-height:800px){.app .panel,.app .info-card{padding:12px}.app .substance-bar{gap:6px}.app .material-intro{gap:8px;margin-bottom:10px}.app #threeCanvasHost{height:clamp(220px,33vw,300px)}}
+    @media(prefers-reduced-motion:reduce){.app *{transition:none!important}}
+
+  
+ .app{margin:8px auto 24px;width:min(72rem,calc(100% - 2 * clamp(.75rem,3vw,2rem)));max-width:none;padding:clamp(1rem,4vw,2.5rem);border:1px solid #30323629;border-radius:8px;background:#f5f5f5}
+ .app .material-intro{padding:0;margin:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;gap:16px}
+ .app .nav-tabs,.app .exp-tabs{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #cfcec6;border-radius:0;padding:0;gap:0 12px;background:none;counter-reset:st}
+ .app .nav-btn,.app .exp-tab{display:flex;align-items:center;gap:8px;padding:8px 4px;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;box-shadow:none;color:#52555a}
+ .app .nav-btn::before{counter-increment:st;content:'0' counter(st);font:700 var(--fs-code)/1 'Anonymous Pro',monospace}
+ .app .nav-btn.active,.app .exp-tab.active{color:#303236;background:none;border-color:#e85416;box-shadow:none}
+ .app .nav-btn.active::before,.app .viewer-actions button{color:#a14214}
+ .app .lab-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px clamp(20px,3vw,40px)}
+ .app .panel,.app .info-card{border:0;box-shadow:none;padding:0;background:none;border-radius:0}
+ .app .viewer-wrap{margin:0;background:#fff;border:0;border-radius:8px;padding:0;gap:0}
+ .app .viewer-hud-top{padding:6px 16px 0;justify-content:space-between;gap:4px 10px}
+ .app .viewer-actions button{border:0;background:transparent;padding:8px 4px;font-size:var(--fs-hint)}
+ .app #threeCanvasHost{height:clamp(270px,38vh,380px)}
+ .app canvas:focus-visible{outline-offset:-3px}
+ .app .viewer-legend,.app .hud-pill{background:none;border:0;padding:6px 16px;color:#52555a;justify-content:center;text-align:center}
+ .app .viewer-wrap figcaption{padding:0 0 10px}
+ .app .model-status{font-weight:700;font-size:var(--fs-hint)}
+ .app .chip-btn,.app .hyp-btn,.app .cond-stage button,.app .btn-secondary,.app .size-switch button,.app .btn-primary{border:0;border-radius:6px;background:#e8e8e3;color:#303236;box-shadow:none}
+ .app .chip-btn.active,.app .hyp-btn.selected,.app .cond-stage button.active,.app .size-switch button.active,.app .btn-primary:enabled{background:#ffdfca;color:#84340f}
+ .app .btn-primary:disabled{color:#686a6e;background:transparent}
+ .app .size-switch{background:none;border:0;box-shadow:none;display:flex;align-items:center;gap:4px}
+ .app .size-switch button{margin:0;min-height:32px;padding:4px 8px;font-size:var(--fs-hint);line-height:1}
+ .app .meta-box{background:#e8e8e3;border:0;border-radius:6px}
+ .app .note-box,.app .exp-result,.app .explain-box{border-radius:6px;border:0;border-left:3px solid #e85416;background:#fff}
+ .app .exp-result.ok,.app .explain-box:not(.bad){border-color:#33754b}
+ .app .exp-result.bad{border-color:#a14214}
+ .app .opt-btn{display:flex;align-items:center;gap:12px;font-weight:400;background:none;border:0;border-radius:6px}
+ .app .opt-btn::before{content:attr(data-letter);display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid #a8a79e;border-radius:50%;font:700 var(--fs-code)/1 'Anonymous Pro',monospace}
+ .app .opt-btn.right{background:#e2f0e5}
+ .app .opt-btn.wrong{background:#ffe3d6}
+ .app .opt-btn.right::before{content:'✓';color:#21603e;border-color:currentColor}
+ .app .opt-btn.wrong::before{content:'×';color:#a14214;border-color:currentColor}
+ .app .bucket-title{min-height:44px}
+ .app .table-wrap{background:#fff;border:1px solid #cfcec6;border-radius:8px;overflow:auto}
+ .app .table-wrap table{margin:0}
+ .app .table-wrap th{background:#eceae0;color:#52555a;font-size:12px;font-weight:500;padding:12px 14px;border-bottom:1px solid #cfcec6}
+ .app .table-wrap td{padding:14px 14px;line-height:1.6;vertical-align:top}
+ .app .table-wrap th:first-child,.app .table-wrap td:first-child{white-space:nowrap}
+ .app .table-wrap tbody tr:last-child td{border-bottom:0}
+ @media(hover:hover){.app button:enabled:hover{color:#90380d;background:#ffe9db}.app .nav-btn:enabled:hover,.app .exp-tab:enabled:hover,.app .viewer-actions button:enabled:hover{background:none;color:#a14214}}
+ @media(max-width:800px){
+  .app .lab-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .app .nav-tabs,.app .exp-tabs{justify-content:flex-start}
+  .app .nav-btn,.app .exp-tab{font-size:var(--fs-hint);gap:5px;flex:0 0 auto}
+  .app #threeCanvasHost{height:clamp(220px,32vh,310px)}
+ }
+ @media(max-width:600px){.app .material-intro{padding:0;margin-bottom:10px}.app .substance-bar{display:flex;gap:5px}.app .chip-btn{padding:6px 8px}.app .viewer-hud-top{padding:4px 10px 0}.app .viewer-legend,.app .hud-pill{padding-inline:10px}.app .exp-tabs{gap:0 9px}}
+ @media(max-height:800px){.app{padding-block:clamp(1rem,3vh,1.5rem)}}
+ .app .compare-controls{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 10px}
+ .app #compareLab,.app #cellNote{padding:0 12px 10px}
+ .app #cellNote{text-align:center}
+   .app .lab-grid.compare-active{grid-template-columns:minmax(0,1fr)}
+ .app .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .app .compare-grid figure{margin:0;border:1px solid #cfcec6;border-radius:8px;overflow:hidden;text-align:center}
+ .app .compare-grid h3{margin:8px 0 0}
+ .app .compare-grid figcaption{font-size:var(--fs-hint);padding:4px 6px 10px}
+ .app .compare-canvas{height:clamp(170px,28vh,295px);position:relative}
+ .app .compare-canvas{align-content:center;padding:2px}.app .compare-canvas figcaption{padding:8px}
+ .app .compare-question{margin-top:8px;padding:10px;background:#f5f5f5;border-radius:6px;text-align:center}
+ .app .compare-question .exp-result{text-align:left}
+ .app #compareBtn[aria-pressed=true],.app #cellToggle[aria-pressed=true]{background:#ffdfca;color:#84340f}
+ @media(max-width:420px){.app .compare-canvas{height:155px}}
+ </style>
+</head>
+<body class="material-page">
+<main class="app material"><div class="material-intro"><div><h1>Кристаллические решётки</h1><p>Рассмотрите решётки 9 веществ в 3D. Проверьте, что происходит при сдвиге и нагреве, и выясните, когда вещества проводят ток.</p></div>
+      <nav data-embed-workspace class="nav-tabs" aria-label="Разделы практикума">
+        <button class="nav-btn active" data-tab="lab">3D-лаборатория</button>
+        <button class="nav-btn" data-tab="sort">Сортировка</button>
+        <button class="nav-btn" data-tab="quiz">Тренажёр</button>
+        <button class="nav-btn" data-tab="table">Шпаргалка</button>
+      </nav>
+</div>
+
+    <!-- 1. 3D LAB -->
+    <section id="tab-lab" class="section active">
+      <div class="substance-bar" id="substanceBar"></div>
+
+      <div class="lab-grid">
+        <div class="panel">
+          <figure class="viewer-wrap">
+            <div id="threeCanvasHost"></div>
+
+            <div class="viewer-hud-top"><strong class="model-status" id="modelStatus"></strong>
+              <div class="viewer-actions"><button class="btn-secondary" id="zoomOut" aria-label="Отдалить">−</button><button class="btn-secondary" id="zoomIn" aria-label="Приблизить">+</button><button class="btn-secondary" id="resetView">Сбросить вид</button></div><div class="size-switch" role="group" aria-label="Размер решётки">
+                <button data-size="1">1×1×1</button>
+                <button data-size="2" class="active">2×2×2</button>
+                <button data-size="3">3×3×3</button>
+              </div>
+            </div>
+
+            <div class="compare-controls">
+<button id="cellToggle" class="btn-secondary" aria-pressed="false" hidden>Выделить ячейку</button>
+<button id="compareBtn" class="btn-secondary" aria-pressed="false" hidden>Сравнить алмаз и графит</button>
+</div>
+<p id="cellNote" class="hint" hidden></p>
+<section id="compareLab" hidden aria-label="Алмаз и графит">
+<div class="compare-grid"><figure><h3>Алмаз</h3><div class="compare-canvas" id="diamondCompare"></div><figcaption>Кубическая решётка</figcaption></figure><figure><h3>Графит</h3><div class="compare-canvas" id="graphiteCompare"></div><figcaption>Гексагональная решётка · укладка ABAB</figcaption></figure></div>
+<p class="hint">Поверните одну модель: вторая повернётся вместе с ней. Масштаб условный, поэтому сравнивать расстояния между атомами по этим моделям нельзя.</p>
+<div class="compare-question"><strong>В каком кристалле слои легче сдвинуть?</strong>
+<div class="compare-controls"><button class="btn-secondary" data-compare-answer="diamond">Алмаз</button><button class="btn-secondary" data-compare-answer="graphite">Графит</button></div>
+<div class="exp-result" id="compareFeedback" role="status" hidden></div></div>
+</section><div class="viewer-legend" id="viewerLegend"></div><p class="hud-pill" id="structureNote" hidden></p><figcaption><div class="hud-pill" id="viewerHint">Поворачивайте модель мышью, пальцем или стрелками. Масштаб меняйте колёсиком или жестом двумя пальцами. Home возвращает исходный вид.</div><div class="hud-pill">Модель упрощена. Во вкладке «Ток» модель не меняется при выборе расплава или раствора.</div></figcaption></figure>
+        </div>
+
+        <div>
+          <div class="info-card" id="substanceCard"></div>
+
+          <div class="info-card">
+            <div class="exp-tabs">
+              <button class="exp-tab active" data-exp="shift">Сдвиг / удар</button>
+              <button class="exp-tab" data-exp="temp">Нагрев</button>
+              <button class="exp-tab" data-exp="cond">Ток</button>
+            </div>
+
+            <!-- Exp 1: Hypothesis + Shift -->
+            <div id="exp-shift" class="exp-pane">
+              <div style="font-weight:700;">Что произойдёт, если сдвинуть слои кристалла? Выберите ответ и проверьте его на модели.</div>
+              <div class="hyp-grid" id="hypGrid">
+                <button class="hyp-btn" data-hyp="brittle">Расколется</button>
+                <button class="hyp-btn" data-hyp="plastic">Пластично деформируется</button>
+                <button class="hyp-btn" data-hyp="layers">Расслоится</button>
+                <button class="hyp-btn" data-hyp="rigid">Каркас окажет сопротивление</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn-primary" id="runShiftBtn">Запустить сдвиг</button>
+                <button class="btn-secondary" id="resetShiftBtn">Сброс</button>
+              </div>
+              <div class="exp-result" id="shiftResult" role="status" style="display:none;"></div>
+            </div>
+
+            <!-- Exp 2: Temperature -->
+            <div id="exp-temp" class="exp-pane" style="display:none;">
+              <div style="font-weight:700;"><label>Температура: <input id="tempNumber" type="number" min="-100" max="2000" step="0.1" value="20"> °C</label></div>
+              <div class="slider-row">
+                <span class="mono" style="">−100°</span>
+                <input type="range" id="tempSlider" min="-100" max="2000" step="0.1" aria-label="Температура, °C" value="20" />
+                <span class="mono" style="">2 000°</span>
+              </div>
+              <div class="exp-result" id="tempResult" role="status"></div><p class="hint">Введите температуру или передвиньте ползунок. Модель показывает нагрев при 1 атм без доступа кислорода. Температуры переходов приблизительные.</p>
+            </div>
+
+            <!-- Exp 3: Conductivity -->
+            <div id="exp-cond" class="exp-pane" style="display:none;">
+              <div style="font-weight:700;">Когда вещество проводит ток?</div>
+              <div class="cond-stage" id="condStages">
+                <button class="active" data-cond="solid">Твёрдое</button>
+                <button data-cond="melt">Расплав</button>
+                <button data-cond="sol">Водный раствор</button>
+              </div>
+              <div class="bulb-row">
+                <div class="bulb" id="condBulb"></div>
+                <div id="condText" style=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SORTING -->
+    <section id="tab-sort" class="section">
+      <div class="panel">
+        <div class="sort-top">
+          <div>
+            <h2 style="margin:0 0 4px;">Распределите вещества по типам решёток</h2>
+            <p style="margin:0;color:var(--muted);">
+              Перетащите карточку в нужную группу. Можно также выбрать карточку и нажать на название решётки. Чтобы вернуть карточку в общий список, нажмите на неё в группе.
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" id="checkSortBtn">Проверить</button>
+            <button class="btn-secondary" id="newSortBtn">Новый набор карточек</button>
+          </div>
+        </div>
+
+        <div class="cards-pool" id="sortPool"></div>
+
+        <div class="buckets-grid">
+          <div class="bucket" data-bucket="ionic">
+            <button class="bucket-title">Ионная</button>
+            <div class="bucket-items" id="bucket-ionic"></div>
+          </div>
+          <div class="bucket" data-bucket="atomic">
+            <button class="bucket-title">Атомная</button>
+            <div class="bucket-items" id="bucket-atomic"></div>
+          </div>
+          <div class="bucket" data-bucket="metallic">
+            <button class="bucket-title">Металлическая</button>
+            <div class="bucket-items" id="bucket-metallic"></div>
+          </div>
+          <div class="bucket" data-bucket="molecular">
+            <button class="bucket-title">Молекулярная</button>
+            <div class="bucket-items" id="bucket-molecular"></div>
+          </div>
+        </div>
+
+        <div class="exp-result" id="sortFeedback" role="status" style="display:none;margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. QUIZ -->
+    <section id="tab-quiz" class="section">
+      <div class="panel">
+        <div class="quiz-header">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span style="font-weight:700;">Режим:</span>
+            <button class="chip-btn active" id="mode12Btn">12 случайных вопросов</button>
+            <button class="chip-btn" id="mode36Btn">Все 36 вопросов</button>
+            <button class="chip-btn" id="retryMistakesBtn" style="display:none;">Работа над ошибками (<span id="mistakesCount">0</span>)</button>
+          </div>
+          <div class="mono" style="font-weight:600;" id="quizScoreBox">Счёт: 0 / 0</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="quiz-footer">
+          <div class="mono" style="color:var(--muted);" id="quizCounter"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" id="restartQuizBtn">Начать заново</button>
+            <button class="btn-primary" id="nextQuizBtn" style="display:none;">Следующий вопрос</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHEAT SHEET -->
+    <section id="tab-table" class="section">
+      <div class="panel">
+        <h2 style="margin:0 0 6px;">Типы кристаллических решёток</h2>
+        <p style="margin:0 0 16px;color:var(--muted);">
+          Сравните, какие частицы находятся в узлах и как строение кристалла влияет на его свойства.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Тип решётки</th>
+                <th>В узлах</th>
+                <th>Свойства</th>
+                <th>Примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ионная</strong></td>
+                <td>Катионы и анионы</td>
+                <td>Обычно тугоплавкие и хрупкие. В твёрдом кристалле ионы почти не перемещаются, поэтому он обычно плохо проводит ток. В расплавах и водных растворах, если они образуются, заряд переносят подвижные ионы.</td>
+                <td><span class="formula">NaCl, KBr, CaF₂</span>. <strong>Соли со сложными ионами:</strong> <span class="formula">NH₄Cl, NaNO₃, K₂SO₄, CH₃COONa</span>. Внутри сложных ионов есть ковалентные связи. Тип решётки определяют частицы в узлах: здесь это ионы.</td>
+              </tr>
+              <tr>
+                <td><strong>Атомная</strong></td>
+                <td>Атомы, связанные в каркас или слои</td>
+                <td>Обычно тугоплавкие, нелетучие и нерастворимые. Твёрдость и проводимость зависят от строения: алмаз очень твёрдый и почти не проводит ток, графит мягкий и проводит ток вдоль слоёв, кремний — полупроводник.</td>
+                <td><span class="formula">C</span> (алмаз, графит), <span class="formula">Si</span>, <span class="formula">B</span>, <span class="formula">SiO₂</span> (кварц), <span class="formula">SiC</span>, чёрный фосфор. Формула <span class="formula">SiO₂</span> показывает соотношение атомов в каркасе кварца. Распространённый красный фосфор аморфен, у него нет кристаллической решётки.</td>
+              </tr>
+              <tr>
+                <td><strong>Металлическая</strong></td>
+                <td>В узлах — положительные остовы атомов металла. Валентные электроны могут перемещаться по кристаллу.</td>
+                <td>Металлический блеск, высокая электро- и теплопроводность (в твёрдом виде и в расплаве), пластичность.</td>
+                <td><span class="formula">Fe, Cu, Al, Na, Mg</span>, сплавы (латунь, бронза).</td>
+              </tr>
+              <tr>
+                <td><strong>Молекулярная</strong></td>
+                <td>Молекулы</td>
+                <td>Обычно плавятся и кипят при сравнительно низких температурах. Многие летучи. Кристаллы часто мягкие или хрупкие и обычно не проводят ток.</td>
+                <td>Простые вещества с молекулярным строением (<span class="formula">I₂, S₈, P₄, O₂, H₂</span>), галогеноводороды, <span class="formula">CO₂</span>, <span class="formula">H₂O</span> (лёд), большинство органических веществ (сахароза, нафталин).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+</main><script>
+(()=>{
+"use strict";
+    const SUBSTANCES = [
+      {
+        id: 'nacl',
+        name: 'Хлорид натрия',
+        formula: 'NaCl',
+        lattice: 'ionic',
+        latticeLabel: 'Ионная',
+        tagClass: '',
+        nodes: 'Ионы Na⁺ и Cl⁻',
+        bond: 'Ионная связь',
+
+
+        outcome: 'brittle',
+        note: 'При сдвиге слоёв рядом оказываются ионы одного знака. Они отталкиваются, и кристалл раскалывается.',
+        cond: { solid: false, melt: true, sol: true },
+        condDesc: {
+          solid: 'В твёрдом NaCl ионы не могут свободно перемещаться по кристаллу и переносить заряд.',
+          melt: 'В расплаве ионы Na⁺ и Cl⁻ могут перемещаться и переносить заряд.',
+          sol: 'В растворе заряд переносят подвижные ионы Na⁺ и Cl⁻, окружённые молекулами воды.'
+        },
+        legend: [
+          { color: '#5E8CE6', label: 'Na⁺' },
+          { color: '#56B870', label: 'Cl⁻' },
+          { color: '#C9C4B5', label: 'Ионное притяжение' }
+        ]
+      },
+      {
+        id: 'nh4cl',
+        name: 'Хлорид аммония',
+        formula: 'NH₄Cl',
+        lattice: 'ionic',
+        latticeLabel: 'Ионная',
+        tagClass: '',
+        nodes: 'Катионы NH₄⁺ и анионы Cl⁻',
+        bond: 'Ионная между ионами; внутри NH₄⁺ — ковалентная',
+
+
+        outcome: 'brittle',
+        note: 'В узлах находятся ионы NH₄⁺ и Cl⁻. Ковалентные связи внутри NH₄⁺ не меняют тип решётки.',
+        cond: { solid: false, melt: false, sol: true },
+        condDesc: {
+          solid: 'В твёрдой соли ионы закреплены в узлах и не могут свободно перемещаться.',
+          melt: 'Хлорид аммония возгоняется с разложением на NH₃ и HCl. Устойчивого расплава при 1 атм нет.',
+          sol: 'В водном растворе образуются подвижные ионы NH₄⁺ и Cl⁻ — раствор проводит ток.'
+        },
+        legend: [
+          { color: '#4E79A7', label: 'NH₄⁺' },
+          { color: '#56B870', label: 'Cl⁻' }
+        ]
+      },
+      {
+        id: 'k2so4',
+        name: 'Сульфат калия',
+        formula: 'K₂SO₄',
+        lattice: 'ionic',
+        latticeLabel: 'Ионная',
+        tagClass: '',
+        nodes: 'Ионы K⁺ и SO₄²⁻',
+        bond: 'Ионная между K⁺ и SO₄²⁻; в SO₄²⁻ — ковалентная',
+
+
+        outcome: 'brittle',
+        note: 'В сульфат-ионе SO₄²⁻ атомы связаны ковалентно, но кристалл K₂SO₄ — ионный, поскольку его узлы занимают ионы K⁺ и SO₄²⁻.',
+        cond: { solid: false, melt: true, sol: true },
+        condDesc: {
+          solid: 'В твёрдом кристалле ионы не могут свободно перемещаться и переносить заряд.',
+          melt: 'В расплаве заряд переносят подвижные ионы K⁺ и SO₄²⁻.',
+          sol: 'В растворе заряд переносят ионы K⁺ и SO₄²⁻.'
+        },
+        legend: [
+          { color: '#7B68EE', label: 'K⁺' },
+          { color: '#E89B2D', label: 'SO₄²⁻' }
+        ]
+      },
+      {
+        id: 'diamond',
+        name: 'Алмаз',
+        formula: 'C',
+        lattice: 'atomic',
+        latticeLabel: 'Атомная',
+        tagClass: 'olive',
+        nodes: 'Атомы углерода (sp³)',
+        bond: 'Прочная ковалентная неполярная',
+
+
+        outcome: 'rigid',
+        note: 'Каждый атом углерода связан с четырьмя соседями. Чтобы сдвинуть часть каркаса, нужно разорвать прочные ковалентные связи.',
+        cond: { solid: false, melt: false, sol: false },
+        condDesc: {
+          solid: 'В чистом алмазе валентные электроны заняты в ковалентных связях, и свободных носителей заряда практически нет.',
+          melt: 'Устойчивого расплава углерода при этом давлении нет.',
+          sol: 'В воде нерастворим.'
+        },
+        legend: [
+          { color: '#555555', label: 'Атом C (каркас)' },
+          { color: '#B0BAC6', label: 'Ковалентная связь' }
+        ]
+      },
+      {
+        id: 'graphite',
+        name: 'Графит',
+        formula: 'C',
+        lattice: 'atomic',
+        latticeLabel: 'Атомная слоистая',
+        tagClass: 'olive',
+        nodes: 'Атомы углерода в слоях (sp²)',
+        bond: 'Ковалентные в слое + делокализованные π-электроны',
+
+
+        outcome: 'layers',
+        note: 'Связи внутри слоёв прочные. Сами слои удерживаются слабее и легко скользят. Тонкие слои графита отделяются и оставляют след на бумаге.',
+        cond: { solid: true, melt: true, sol: false },
+        condDesc: {
+          solid: 'Делокализованные π-электроны обеспечивают проводимость вдоль графитовых слоёв.',
+          melt: 'Устойчивого расплава углерода при этом давлении нет.',
+          sol: 'В воде нерастворим.'
+        },
+        legend: [
+          { color: '#555555', label: 'Атом C в слое' },
+          { color: '#4E6846', label: 'Связи в слое' },
+          { color: '#D8D6C9', label: 'Взаимодействие между слоями' }
+        ]
+      },
+      {
+        id: 'sio2',
+        name: 'Кварц (кремнезём)',
+        formula: 'SiO₂',
+        lattice: 'atomic',
+        latticeLabel: 'Атомная',
+        tagClass: 'olive',
+        nodes: 'Атомы Si и O в каркасе',
+        bond: 'Ковалентная полярная (немолекулярное строение)',
+
+
+        outcome: 'rigid',
+        note: 'В кварце нет отдельных молекул SiO₂. Формула показывает, что на один атом кремния в каркасе приходится два атома кислорода.',
+        cond: { solid: false, melt: false, sol: false },
+        condDesc: {
+          solid: 'В твёрдом кварце электроны участвуют в связях Si–O и почти не переносят заряд по кристаллу.',
+          melt: 'Расплав кремнезёма очень вязкий и слабо проводит ток.',
+          sol: 'Практически нерастворим в воде.'
+        },
+        legend: [
+          { color: '#4E6846', label: 'Атом Si' },
+          { color: '#DE2D29', label: 'Атом O' }
+        ]
+      },
+      {
+        id: 'cu',
+        name: 'Медь',
+        formula: 'Cu',
+        lattice: 'metallic',
+        latticeLabel: 'Металлическая',
+        tagClass: 'warn',
+        nodes: 'Положительные остовы атомов меди; между ними могут перемещаться валентные электроны',
+        bond: 'Металлическая связь',
+
+
+        outcome: 'plastic',
+        note: 'Слои атомов меди могут смещаться: общие валентные электроны продолжают удерживать их вместе. Поэтому медь пластична.',
+        cond: { solid: true, melt: true, sol: false },
+        condDesc: {
+          solid: 'Подвижные валентные электроны переносят заряд.',
+          melt: 'В расплаве сохраняется высокая электропроводность.',
+          sol: 'Медь в воде не растворяется.'
+        },
+        legend: [
+          { color: '#D97736', label: 'Узел меди (Cu)' },
+          { color: '#69A8D6', label: 'Электронный газ' }
+        ]
+      },
+      {
+        id: 'co2',
+        name: '«Сухой лёд»',
+        formula: 'CO₂',
+        lattice: 'molecular',
+        latticeLabel: 'Молекулярная',
+        tagClass: '',
+        nodes: 'Молекулы CO₂',
+        bond: 'Внутри молекулы — ковалентная полярная; между ними — межмолекулярная',
+
+
+        outcome: 'brittle',
+        note: 'Между молекулами CO₂ действуют слабые силы. Твёрдый образец при сдвиге может расколоться, но связи внутри молекул сохранятся.',
+        cond: { solid: false, melt: false, sol: false },
+        condDesc: {
+          solid: 'Молекулы нейтральны, свободных зарядов нет.',
+          melt: 'При 1 атм CO₂ сублимирует. Для существования жидкости нужно более высокое давление.',
+          sol: 'Часть растворённого CO₂ реагирует с водой. В растворе появляются ионы H₃O⁺ и HCO₃⁻.'
+        },
+        legend: [
+          { color: '#555555', label: 'C' },
+          { color: '#DE2D29', label: 'O' },
+          { color: '#A8A596', label: 'Межмолекулярное притяжение' }
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'Белый фосфор',
+        formula: 'P₄',
+        lattice: 'molecular',
+        latticeLabel: 'Молекулярная',
+        tagClass: '',
+        nodes: 'Тетраэдрические молекулы P₄',
+        bond: 'Внутри P₄ — ковалентная неполярная; между молекулами — слабая',
+
+
+        outcome: 'plastic',
+        note: 'В узлах решётки белого фосфора находятся отдельные молекулы P₄. У чёрного фосфора атомы связаны в слои.',
+        cond: { solid: false, melt: false, sol: false },
+        condDesc: {
+          solid: 'В твёрдом белом фосфоре молекулы P₄ нейтральны, а подвижных носителей заряда нет.',
+          melt: 'Расплавленный белый фосфор ток не проводит.',
+          sol: 'В воде нерастворим.'
+        },
+        legend: [
+          { color: '#E85416', label: 'Атом P (в молекуле P₄)' }
+        ]
+      }
+    ];
+
+    const SORT_POOL = [
+      { f: 'NaCl', t: 'ionic' }, { f: 'KBr', t: 'ionic' }, { f: 'CaF₂', t: 'ionic' },
+      { f: 'NH₄Cl', t: 'ionic' }, { f: 'NaNO₃', t: 'ionic' }, { f: 'K₂SO₄', t: 'ionic' },
+      { f: 'CH₃COONa', t: 'ionic' },
+      { f: 'C (алмаз)', t: 'atomic' }, { f: 'C (графит)', t: 'atomic' }, { f: 'SiO₂', t: 'atomic' },
+      { f: 'SiC', t: 'atomic' }, { f: 'Si', t: 'atomic' }, { f: 'B', t: 'atomic' },
+      { f: 'P (чёрный)', t: 'atomic' },
+      { f: 'Cu', t: 'metallic' }, { f: 'Fe', t: 'metallic' }, { f: 'Al', t: 'metallic' },
+      { f: 'Na', t: 'metallic' }, { f: 'Mg', t: 'metallic' }, { f: 'Au', t: 'metallic' },
+      { f: 'CO₂', t: 'molecular' }, { f: 'H₂O (лёд)', t: 'molecular' }, { f: 'I₂', t: 'molecular' },
+      { f: 'P₄ (белый)', t: 'molecular' }, { f: 'S₈', t: 'molecular' }, { f: 'C₁₂H₂₂O₁₁', t: 'molecular' },
+      { f: 'C₁₀H₈', t: 'molecular' }, { f: 'HF (тв.)', t: 'molecular' }
+    ];
+
+    const QUESTIONS = [
+      {
+        type: 'Выбор ответа',
+        q: 'Какие частицы находятся в узлах ионной кристаллической решётки?',
+        opts: ['Ионы', 'Только нейтральные атомы', 'Только молекулы', 'Электронный газ без катионов'],
+        a: 0,
+        exp: 'В узлах находятся положительные ионы (катионы) и отрицательные ионы (анионы).'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Какая кристаллическая решётка у хлорида аммония NH₄Cl?',
+        opts: ['Ионная', 'Атомная', 'Молекулярная', 'Металлическая'],
+        a: 0,
+        exp: 'Внутри катиона NH₄⁺ есть ковалентные связи, но кристалл построен из ионов NH₄⁺ и Cl⁻, поэтому решётка ионная.'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Какая кристаллическая решётка у кварца SiO₂?',
+        opts: ['Атомная', 'Молекулярная', 'Ионная', 'Металлическая'],
+        a: 0,
+        exp: 'В кварце атомы кремния и кислорода образуют трёхмерный каркас из прочных связей Si–O.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество имеет кристаллическую решётку, отличную от остальных трёх?',
+        opts: ['I₂ (иод)', 'Алмаз', 'Кварц (SiO₂)', 'Карбид кремния (SiC)'],
+        a: 0,
+        exp: 'Алмаз, SiO₂ и SiC имеют атомную решётку, а кристаллический иод I₂ — молекулярную.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли утверждение: «Вещества с молекулярной кристаллической решёткой обычно имеют высокие температуры плавления»?',
+        opts: ['Неверно: если молекулы слабо притягиваются, кристалл обычно плавится при низкой температуре', 'Верно: ковалентные связи внутри молекул очень прочные', 'Верно для всех твёрдых веществ при 20 °C', 'Неверно: у них всегда металлическая связь'],
+        a: 0,
+        exp: 'При плавлении молекулы перестают занимать фиксированные места в решётке. Связи внутри молекул сохраняются.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Почему металлы обычно пластичны?',
+        opts: [
+          'При сдвиге слоёв подвижные электроны сохраняют связь между катионами',
+          'В металлах вообще нет химических связей',
+          'Металлы состоят из отдельных молекул',
+          'Ионы в металлах отталкиваются при сдвиге'
+        ],
+        a: 0,
+        exp: 'При сдвиге слоёв притяжение между общими электронами и положительными остовами атомов сохраняется. Поэтому металл может менять форму, не раскалываясь.'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Какая решётка у сульфата калия K₂SO₄?',
+        opts: ['Ионная', 'Молекулярная', 'Атомная', 'Металлическая'],
+        a: 0,
+        exp: 'Несмотря на ковалентные связи внутри иона SO₄²⁻, кристалл K₂SO₄ состоит из ионов K⁺ и SO₄²⁻ — решётка ионная.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Какое вещество проводит электрический ток в твёрдом состоянии?',
+        opts: ['Медь (Cu)', 'Хлорид натрия (NaCl)', 'Сахароза (C₁₂H₂₂O₁₁)', '«Сухой лёд» (CO₂)'],
+        a: 0,
+        exp: 'В меди заряд переносят подвижные электроны. В твёрдых NaCl, сахарозе и CO₂ при обычных условиях таких носителей заряда нет.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество имеет молекулярную кристаллическую решётку?',
+        opts: ['Белый фосфор (P₄)', 'Алмаз', 'Кремний (Si)', 'Хлорид калия (KCl)'],
+        a: 0,
+        exp: 'Белый фосфор состоит из отдельных молекул P₄ (молекулярная решётка), у алмаза и кремния решётка атомная, а у KCl — ионная.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли, что графит имеет атомную решётку, но проводит ток вдоль слоёв?',
+        opts: ['Верно', 'Неверно: графит имеет молекулярную решётку', 'Неверно: графит не проводит ток ни в одном направлении', 'Неверно: графит — ионное соединение'],
+        a: 0,
+        exp: 'Графит — атомный кристалл со слоистым строением; делокализованные π-электроны обеспечивают проводимость вдоль слоёв.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Какое вещество проводит ток в расплаве и водном растворе, но не проводит в твёрдом состоянии?',
+        opts: ['NaCl', 'Железо (Fe)', 'Графит', 'Нафталин'],
+        a: 0,
+        exp: 'В твёрдом NaCl ионы закреплены в узлах. В расплаве и растворе они перемещаются и переносят заряд.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое из перечисленных веществ имеет немолекулярное строение?',
+        opts: ['Оксид магния (MgO)', 'Вода (H₂O)', 'Иод (I₂)', 'Метан (CH₄)'],
+        a: 0,
+        exp: 'MgO имеет ионную кристаллическую решётку (немолекулярное строение), а H₂O, I₂ и CH₄ — молекулярное.'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Какая решётка у ацетата натрия CH₃COONa?',
+        opts: ['Ионная', 'Молекулярная', 'Атомная', 'Металлическая'],
+        a: 0,
+        exp: 'Ацетат натрия состоит из ионов Na⁺ и CH₃COO⁻. Связи внутри ацетат-иона ковалентные, но в узлах решётки находятся ионы.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество не относится к веществам с атомной кристаллической решёткой?',
+        opts: ['Ромбическая сера (S₈)', 'Алмаз', 'Кварц (SiO₂)', 'Карбид кремния (SiC)'],
+        a: 0,
+        exp: 'Кристаллическая сера S₈ построена из молекул — это молекулярная решётка.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Почему ионные кристаллы часто хрупки при ударе?',
+        opts: [
+          'При сдвиге слоёв одноимённо заряженные ионы сближаются и отталкиваются',
+          'Ионная связь слабее водородной',
+          'В них слишком много свободных электронов',
+          'Они состоят из отдельных молекул'
+        ],
+        a: 0,
+        exp: 'При сдвиге слоёв ионы одного знака могут оказаться рядом. Они отталкиваются, и кристалл раскалывается.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли, что лёд (H₂O) имеет молекулярную кристаллическую решётку?',
+        opts: ['Верно', 'Неверно: вода имеет ионную решётку', 'Неверно: лёд имеет атомную решётку', 'Неверно: лёд имеет металлическую решётку'],
+        a: 0,
+        exp: 'В узлах кристаллической решётки льда находятся молекулы H₂O.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Какое из перечисленных веществ самое твёрдое и тугоплавкое?',
+        opts: ['Карбид кремния (SiC)', 'Нафталин', 'Белый фосфор (P₄)', '«Сухой лёд» (CO₂)'],
+        a: 0,
+        exp: 'SiC (карборунд) имеет атомную кристаллическую решётку с прочными ковалентными связями — он очень твёрдый и тугоплавкий.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Что характерно для молекулярной кристаллической решётки?',
+        opts: [
+          'Относительно низкая прочность и летучесть многих веществ',
+          'Высокая электропроводность в твёрдом виде',
+          'Трёхмерный ковалентный каркас из атомов',
+          'Наличие катионов металла и электронного газа'
+        ],
+        a: 0,
+        exp: 'При слабом притяжении между молекулами вещество обычно легче плавится и испаряется.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Водный раствор какого вещества практически не проводит электрический ток?',
+        opts: ['Сахароза (C₁₂H₂₂O₁₁)', 'Хлорид калия (KCl)', 'Гидроксид натрия (NaOH)', 'Хлорид натрия (NaCl)'],
+        a: 0,
+        exp: 'Сахароза растворяется в воде в виде нейтральных молекул, не образуя ионов. Растворы солей и щёлочи из списка содержат подвижные ионы и проводят ток.'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Что удерживает молекулы в кристалле CO₂?',
+        opts: ['Межмолекулярное взаимодействие', 'Ионная связь', 'Металлическая связь', 'Прочная ковалентная связь'],
+        a: 0,
+        exp: 'Внутри молекулы CO₂ — ковалентная полярная связь, а между молекулами в кристалле — слабые межмолекулярные силы.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какой тип решётки характерен для сплавов (например, латуни и бронзы)?',
+        opts: ['Металлическая', 'Молекулярная', 'Ионная', 'Атомная'],
+        a: 0,
+        exp: 'Металлические сплавы сохраняют металлическую кристаллическую решётку и типичные металлические свойства.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли утверждение: «Все вещества с ковалентной связью имеют молекулярную кристаллическую решётку»?',
+        opts: [
+          'Неверно: алмаз, графит, SiO₂ и SiC имеют атомную решётку',
+          'Верно без исключений',
+          'Верно только для газов',
+          'Неверно: ковалентная связь бывает только в металлах'
+        ],
+        a: 0,
+        exp: 'В молекулярном кристалле ковалентные связи соединяют атомы внутри отдельных молекул. В атомном кристалле они связывают атомы в каркас или слои.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Почему графит оставляет след на бумаге, а алмаз царапает стекло?',
+        opts: [
+          'У графита слои легко смещаются друг относительно друга, а у алмаза жёсткий трёхмерный каркас',
+          'У алмаза слабые связи между атомами',
+          'Графит — ионное соединение',
+          'Алмаз состоит из отдельных молекул'
+        ],
+        a: 0,
+        exp: 'В алмазе связи образуют жёсткий трёхмерный каркас, а в графите слои связаны слабо и легко расслаиваются.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество имеет ионную кристаллическую решётку?',
+        opts: ['Фторид кальция (CaF₂)', 'Кремний (Si)', 'Хлор (Cl₂, тв.)', 'Бор (B)'],
+        a: 0,
+        exp: 'В узлах решётки фторида кальция находятся ионы Ca²⁺ и F⁻.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество не имеет металлической кристаллической решётки?',
+        opts: ['Хлорид меди(II) (CuCl₂)', 'Магний (Mg)', 'Серебро (Ag)', 'Цинк (Zn)'],
+        a: 0,
+        exp: 'Хлорид меди(II) CuCl₂ — соль, у него нет металлической решётки. Магний, серебро и цинк — металлы.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Какое свойство чаще всего отличает вещества с атомной решёткой от веществ с молекулярной решёткой?',
+        opts: [
+          'Обычно более высокая температура плавления',
+          'Летучесть при комнатной температуре',
+          'Хорошая растворимость в неполярных растворителях',
+          'Низкая температура кипения'
+        ],
+        a: 0,
+        exp: 'Чтобы разрушить протяжённый ковалентный каркас, обычно требуется больше энергии, чем чтобы преодолеть притяжение между молекулами.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли, что в твёрдом хлориде натрия NaCl есть свободные электроны, как в металле?',
+        opts: ['Нет, в NaCl ионы, а свободных электронов нет', 'Да, электроны свободно движутся по кристаллу', 'Да, но только возле ионов Cl⁻', 'Нет, там только нейтральные молекулы NaCl'],
+        a: 0,
+        exp: 'В ионных кристаллах частицы — ионы, а не «электронный газ».'
+      },
+      {
+        type: 'Тип решётки',
+        q: 'Какая решётка у нитрата натрия NaNO₃?',
+        opts: ['Ионная', 'Молекулярная', 'Атомная', 'Металлическая'],
+        a: 0,
+        exp: 'В узлах решётки нитрата натрия находятся ионы Na⁺ и NO₃⁻.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество при комнатной температуре в твёрдом состоянии имеет молекулярную решётку?',
+        opts: ['Нафталин (C₁₀H₈)', 'Хлорид магния (MgCl₂)', 'Оксид кремния (SiO₂)', 'Натрий (Na)'],
+        a: 0,
+        exp: 'Кристалл нафталина состоит из отдельных молекул C₁₀H₈.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Что происходит при плавлении или сублимации молекулярного кристалла?',
+        opts: [
+          'Молекулы выходят из своих узлов, сохраняя связи между атомами',
+          'Разрываются все связи внутри молекул',
+          'Образуется металлическая решётка',
+          'Образуется ковалентный каркас из атомов'
+        ],
+        a: 0,
+        exp: 'При плавлении молекулы перестают занимать фиксированные места в решётке. При сублимации они покидают кристалл и переходят в газ.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какое вещество имеет атомную кристаллическую решётку?',
+        opts: ['Чёрный фосфор', 'Белый фосфор (P₄)', 'Вода (H₂O, лёд)', 'Бромид калия (KBr)'],
+        a: 0,
+        exp: 'В чёрном фосфоре атомы связаны в ковалентные слои: это атомная решётка. Кристалл белого фосфора состоит из отдельных молекул P₄.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Какой признак характерен для металлической решётки?',
+        opts: [
+          'Положительные ионные остовы и делокализованные валентные электроны',
+          'Отдельные молекулы, связанные только водородными связями',
+          'Чередование только катионов и анионов без электронного газа',
+          'Молекулярное строение'
+        ],
+        a: 0,
+        exp: 'В школьной модели металлической связи положительные остовы атомов удерживаются притяжением к общим делокализованным электронам.'
+      },
+      {
+        type: 'Верно / неверно',
+        q: 'Верно ли утверждение: «Водный раствор хлорида натрия проводит электрический ток»?',
+        opts: ['Верно', 'Неверно: растворы солей не проводят ток', 'Неверно: ток проводит только сухой порошок NaCl', 'Неверно: NaCl не растворяется в воде'],
+        a: 0,
+        exp: 'При растворении NaCl в воде ионы Na⁺ и Cl⁻ переходят в раствор и переносят заряд.'
+      },
+      {
+        type: 'Свойства веществ',
+        q: 'Какое из этих веществ наименее летучее при обычных условиях?',
+        opts: ['Оксид алюминия (Al₂O₃)', 'Иод (I₂)', '«Сухой лёд» (CO₂)', 'Нафталин'],
+        a: 0,
+        exp: 'Al₂O₃ имеет ионную кристаллическую решётку и высокую температуру плавления, поэтому нелетуч при обычных условиях.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'Когда хлорид натрия NaCl хорошо проводит ток?',
+        opts: [
+          'В расплаве и в водном растворе',
+          'Только в твёрдом кристаллическом виде',
+          'Только при охлаждении ниже −100 °C',
+          'Ни при каких условиях'
+        ],
+        a: 0,
+        exp: 'В твёрдом NaCl ионы закреплены в кристалле. В расплаве и водном растворе они подвижны и переносят заряд.'
+      },
+      {
+        type: 'Выбор ответа',
+        q: 'В кристалле какого вещества чередуются катионы и анионы?',
+        opts: ['Бромид натрия (NaBr)', 'Алмаз', 'Сера (S₈)', 'Кремний (Si)'],
+        a: 0,
+        exp: 'NaBr — ионное соединение (Na⁺ и Br⁻), остальные в списке — простые вещества с атомной или молекулярной решёткой.'
+      }
+    ];
+
+    // --- TAB NAVIGATION ---
+    const navBtns = document.querySelectorAll('.app .nav-btn');
+    const sections = document.querySelectorAll('.app .section');
+    navBtns.forEach(btn => {
+      btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));
+      btn.addEventListener('click', () => {
+        navBtns.forEach(b => b.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        navBtns.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        if (btn.dataset.tab === 'lab') handleResize();
+      });
+    });
+    let currentSub = SUBSTANCES[0];
+    let gridSize = 2;
+    let tempC = 20;
+    let shiftProgress = 0;
+    let shiftTarget = 0;
+    // Поворот ортогональной проекции в трёх измерениях. Геометрия условна.
+    const host = document.getElementById('threeCanvasHost');
+    const canvas = document.createElement('canvas');
+    let ctx, nodes=[], edges=[], radius=1, yaw=.62,pitch=.40,zoom=1,panX=0,panY=0, expMode='shift', phase='solid';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let cellOn=false,comparisonOn=false,model=null;
+    const bd=document.getElementById('compareBtn'), bt=document.getElementById('cellToggle'), mainLegend=document.getElementById('viewerLegend'), mainHelp=document.getElementById('viewerHint');
+    const compareSection=document.getElementById('compareLab'), cellNote=document.getElementById('cellNote');
+    const compareTargets=['diamond','graphite'].map(id=>({id,host:document.getElementById(id+'Compare'),canvas:document.createElement('canvas')}));
+    const units={diamond:'Кубическая ячейка алмаза',graphite:'Гексагональная ячейка графита (два слоя: A и B)',nacl:'Кубическая ячейка хлорида натрия',cu:'Кубическая ячейка меди'};
+    function geometry(sub,gridSize) {
+      const nodes=[],edges=[];
+      let basis=null;
+      const n=gridSize+1,id=sub.id,colors=sub.legend.map(l=>l.color);
+      function point(x,y,z,k,r=.2,g=nodes.length) {
+        return nodes.push({x,y,z,color:colors[k],r,g})-1;
+      }
+      function edge(a,b,c='#b0bac6',weak=false){edges.push({a,b,c,weak})}
+      function neighbors(dist,callback){
+        const size=nodes.length;
+        for(let i=0;i<size;i++) for(let j=i+1;j<size;j++){
+          const a=nodes[i], b=nodes[j];
+          if(Math.abs((a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2-dist)<.001)callback(i,j,a,b);
+        }
+      }
+      if(id==='graphite'){
+        const a=Math.sqrt(3), layer=2.36;
+        basis=[[a,0,0],[a/2,0,1.5],[0,2*layer,0]];
+        // Bernal ABAB graphite: each layer is a honeycomb; B is A translated by one C–C bond.
+        for(let ix=0;ix<n;ix++)for(let iz=0;iz<n;iz++)for(let iy=0;iy<=2*gridSize;iy++){
+          for(const k of [0,1]){
+            const f=ix+(k+iy%2)/3,g=iz+(k+iy%2)/3;
+            if(f<=gridSize&&g<=gridSize)point(a*(f+g/2),iy*layer,1.5*g,0,.20);
+          }
+        }
+        neighbors(1,(i,j)=>edge(i,j,'#7d8e94'));
+      } else if(id==='sio2'){
+        // Dextro alpha-quartz, z(+), 298 K. Sutter et al. (2022), tables 2–4:
+        // https://journals.iucr.org/j/issues/2022/04/00/te5094/
+        const u=.4697,x=.4133,y=.2672,z=.1188,a=4.913,c=5.405,scale=.49;
+        const Si=[[u,0,0],[0,u,2/3],[-u,-u,1/3]];
+        const O=[[x,y,z],[-y,x-y,z+2/3],[y-x,-x,z+1/3],[x-y,-y,-z],[-x,y-x,1/3-z],[y,x,2/3-z]];
+        const wrap=f=>f-Math.floor(f);
+        for(const [k,basis] of [[0,Si],[1,O]])for(const [fa,fb,fc] of basis){
+          for(let i=0;i<gridSize;i++)for(let j=0;j<gridSize;j++)for(let l=0;l<gridSize;l++){
+            const f=i+wrap(fa),g=j+wrap(fb),h=l+wrap(fc);
+            point(scale*a*(f-g/2),scale*c*h,scale*a*Math.sqrt(3)*g/2,k,k?.17:.235)
+          }
+        }
+        // Si–O nearest-neighbour distances at 298 K are about 1.61–1.62 Å.
+        for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+          const p=nodes[i],q=nodes[j];
+          if(p.color!==q.color&&Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<1.70*scale)edge(i,j)
+        }
+      } else if(id==='nh4cl'){
+        // Ambient CsCl-type structure; NH4+ is shown by its ion centre.
+        // Levy & Peterson neutron diffraction, reviewed in https://journals.iucr.org/b/issues/2006/03/00/bk0150/
+        for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)point(i,j,k,0,.22);
+        for(let i=0;i<gridSize;i++)for(let j=0;j<gridSize;j++)for(let k=0;k<gridSize;k++){
+          const cl=point(i+.5,j+.5,k+.5,1,.26);
+          for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++)edge(((i+dx)*n+j+dy)*n+k+dz,cl,'#a6a395',true)
+        }
+      } else if(['diamond','cu'].includes(id)){
+
+        const cu=id==='cu',cap=gridSize*4, scale=cu?.35:.6;
+        if(id==='diamond'||cu)basis=[[4*scale,0,0],[0,4*scale,0],[0,0,4*scale]];
+        for(let x=0;x<=cap;x++)for(let y=0;y<=cap;y++)for(let z=0;z<=cap;z++){
+          if((x%2!==y%2)||(x%2!==z%2))continue;
+          if((x%2===0&&(x+y+z)%4===0)||(!cu&&x%2===1&&(x+y+z)%4===3)){
+            point(scale*x,scale*y,scale*z,0,cu?.37:.23);
+            if(cu)point(scale*x+.39,scale*y+.29,scale*z+.21,1,.105);
+          }
+        }
+        if(!cu)neighbors(3*scale**2,(i,j)=>edge(i,j,colors[1]));
+      } else {
+        if(id==='nacl')basis=[[2,0,0],[0,2,0],[0,0,2]];
+        const side=id==='nacl'?gridSize*2+1:n;
+        for(let x=0;x<side;x++)for(let y=0;y<side;y++)for(let z=0;z<side;z++){
+          const g=nodes.length;
+          if(id==='co2'){
+            const c=point(x*1.5,y*1.4,z*1.4,0,.19,g);
+            for(let d of [-1,1])edge(c,point(x*1.5+d*.39,y*1.4+d*.135,z*1.4,1,.17,g),'#52555a');
+            if(y)edge(c,g-3*n,colors[2],true);
+          } else if(id==='p4'){
+            for(const [a,b,c] of [[1,1,1],[-1,-1,1],[1,-1,-1],[-1,1,-1]]){
+              const p=point(x*1.3+a*.184,y*1.3+b*.184,z*1.3+c*.184,0,.152,g);
+              for(let j=g;j<p;j++)edge(p,j,'#a14214')
+            }
+          } else if(id==='k2so4'){
+            point(x*1.5,y*1.5,z*1.5,1,.38);
+            for(let d of [-1,1])point(x*1.5+.42*d,y*1.5+.42*d,z*1.5,0,.245)
+          } else {
+            const k=(x+y+z)%2;
+            point(x,y,z,k,k?.36:.28)
+          }
+        }
+        if(id==='nacl')neighbors(1,(a,b)=>edge(a,b,'#a6a395',true));
+      }
+      const cell=[];
+      if(basis){
+        const u=gridSize>=3?1:0;
+        for(let k=0;k<8;k++)cell.push(Object.fromEntries(['x','y','z'].map((key,index)=>[key,basis.reduce((s,b,i)=>s+(u+((k>>i)&1))*b[index],0)])));
+      }
+      for(const key of ['x','y','z']){
+        const values=nodes.map(p=>p[key]), mid=(Math.min(...values)+Math.max(...values))/2;
+        nodes.forEach(p=>p[key]-=mid);cell.forEach(p=>p[key]-=mid)
+      }
+      return {nodes,edges,radius:Math.max(...nodes.map(p=>Math.hypot(p.x,p.y,p.z)+p.r)),cell};
+    }
+    function buildLattice() {
+      model=geometry(currentSub,gridSize);
+      if(comparisonOn)compareTargets.forEach(target=>{target.model=geometry(SUBSTANCES.find(s=>s.id===target.id),gridSize)});
+      updateViewerMode();
+      resetView();
+    }
+    function resetView(){yaw=.62;pitch=.40;zoom=1;panX=panY=0;draw()}
+    function handleResize(){
+      if(!ctx)return;
+      const dpr=Math.min(devicePixelRatio||1,2);
+      const targets=comparisonOn?compareTargets:[{host,canvas,ctx}];
+      for(const item of targets){
+        if(!item.ctx||!item.host.clientWidth)continue;
+        item.canvas.width=item.host.clientWidth*dpr;item.canvas.height=item.host.clientHeight*dpr;
+        item.ctx.setTransform(dpr,0,0,dpr,0,0)
+      }
+      draw()
+    }
+    const rgbCache=new Map();
+    function mix(color,to,f){
+      let rgb=rgbCache.get(color);
+      if(!rgb){const n=parseInt(color.slice(1),16);rgb=[n>>16,(n>>8)&255,n&255];rgbCache.set(color,rgb)}
+      return 'rgb('+rgb.map(x=>Math.round(x+(to-x)*f)).join(',')+')'
+    }
+    function draw(t=0){
+      if(!ctx)return;
+      if(comparisonOn){compareTargets.forEach(target=>{if(target.ctx&&target.model)paint(0,target.host,target.ctx,target.model,target.id,true)});return}
+      if(model)paint(t,host,ctx,model,currentSub.id,false);
+    }
+    function paint(t,host,ctx,{nodes,edges,radius,cell},id,compare){
+      if(!host.clientWidth||!nodes.length)return;
+      const w=host.clientWidth,h=host.clientHeight, s=Math.min(w,h)*.405*zoom/radius;
+      ctx.clearRect(0,0,w,h);
+      const shift=!compare&&expMode==='shift'?shiftProgress:0;
+      const heating=!compare&&expMode==='temp', disordered=heating&&phase!=='solid';
+      const cloud=heating&&phase==='gas';
+      const hotSolid=heating&&phase==='solid'&&(id==='sio2'&&tempC>=573||id==='nh4cl'&&tempC>=184.4||id==='k2so4'&&tempC>=586.9);
+      if(hotSolid||cloud&&['nacl','nh4cl','k2so4'].includes(id)){
+        ctx.fillStyle='#52555a';ctx.font='16px "Zen Maru Gothic", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        const message=hotSolid?['При нагреве решётка','перестраивается']:id==='nh4cl'?['При разложении','решётка исчезает']:['В паре нет','кристаллической решётки'];
+        message.forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-.5)*22,w-16));
+        return;
+      }
+      const free=disordered||cloud;
+      const amp=heating&&!reduce.matches&&!free?.006+.047*(tempC+100)/2100:0;
+      const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+      const pts=nodes.map(p=>{
+        const center=nodes[p.g], side=center.y>=0?1:-1;
+        let {x,y,z}=p;
+        if(free){
+          const a=p.g*7.237,b=p.g*1.623,c=p.g*3.91;
+          const f=reduce.matches?0:t;
+          const r=radius*.49;
+          x+=r*Math.sin(a+f*.36)-center.x;
+          y+=r*Math.cos(b+f*.31)*(cloud?1:.69)+(cloud?0:r*.34)-center.y;
+          z+=r*Math.cos(c+f*.25)-center.z;
+        }else{
+          x+=amp*Math.sin(t*4+p.g);y+=amp*Math.cos(t*3+p.g);
+          if(currentSub.outcome==='layers')x+=center.y*shift*.42;
+          if(currentSub.outcome==='plastic')x+=side*shift*.35;
+          if(currentSub.outcome==='brittle'){x+=side*shift*.46;y+=side*shift*.36}
+        }
+        const q=z*cy-x*sy,depth=q*cp+y*sp, k=1/(1-depth/(radius*4.5));
+        return {x:w/2+panX+s*k*(x*cy+z*sy), y:h/2+panY+s*k*(y*cp-q*sp), z:depth, r:p.r*s*k,color:p.color,side}
+      });
+      const items=pts.slice();
+      for(const {a,b,c,weak} of edges){
+        const u=pts[a],v=pts[b];
+        if(free&&(nodes[a].g!==nodes[b].g||currentSub.id==='co2'&&weak))continue;
+        if(shift>.25&&u.side!==v.side&&(currentSub.outcome==='brittle'||weak))continue;
+        items.push({u,v,c,weak,z:(u.z+v.z)/2})
+      }
+      if(cellOn&&cell.length){
+        const wire=cell.map(({x,y,z})=>{
+          const q=z*cy-x*sy,depth=q*cp+y*sp,k=1/(1-depth/(radius*4.5));
+          return {x:w/2+panX+s*k*(x*cy+z*sy),y:h/2+panY+s*k*(y*cp-q*sp),r:0,z:depth}
+        });
+        for(let i=0;i<8;i++)for(const bit of [1,2,4])if(!(i&bit)){
+          const u=wire[i],v=wire[i|bit];items.push({u,v,c:'#a14214',weak:false,frame:true,z:(u.z+v.z)/2})
+        }
+      }
+      for(const p of items.sort((a,b)=>a.z-b.z)){
+        if(p.u){
+          ctx.setLineDash(p.weak?[4,4]:[]);ctx.lineWidth=p.frame?2:Math.max(1,s*(p.weak?.032:.068));ctx.strokeStyle=p.c;
+          const dx=p.v.x-p.u.x,dy=p.v.y-p.u.y,d=Math.hypot(dx,dy);
+          if(d>p.u.r+p.v.r){ctx.beginPath();ctx.moveTo(p.u.x+dx*p.u.r/d,p.u.y+dy*p.u.r/d);ctx.lineTo(p.v.x-dx*p.v.r/d,p.v.y-dy*p.v.r/d);ctx.stroke()}ctx.setLineDash([]);
+        }else{
+          const {x,y,r,color}=p;
+          const grad=ctx.createRadialGradient(x+r*.30,y-r*.38,0,x,y,r*1.05);
+          grad.addColorStop(0,mix(color,255,.72));grad.addColorStop(.24,mix(color,255,.27));
+          grad.addColorStop(.55,color);grad.addColorStop(1,mix(color,24,.49));
+          ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+        }
+      }
+    }
+    function updateViewerMode(){
+      const canCompare=['diamond','graphite'].includes(currentSub.id);
+      if(!canCompare){comparisonOn=false;document.getElementById('compareFeedback').hidden=true;}
+      // Unit-cell outlines describe the original crystal only.
+      const showingOriginal=expMode!=='temp'&&(expMode!=='shift'||shiftTarget===0);
+      const canCell=comparisonOn||showingOriginal&&Boolean(units[currentSub.id]);
+      if(!canCell)cellOn=false;
+      bd.hidden=!canCompare;bt.hidden=!canCell||!ctx;
+      bd.textContent=comparisonOn?'Вернуться к одному образцу':'Сравнить алмаз и графит';
+      bd.setAttribute('aria-pressed',String(comparisonOn));bt.setAttribute('aria-pressed',String(cellOn));
+      compareSection.hidden=!comparisonOn;
+      host.hidden=comparisonOn;
+      const lab=document.querySelector('.lab-grid');lab.classList.toggle('compare-active',comparisonOn);lab.lastElementChild.hidden=comparisonOn;
+      mainLegend.hidden=comparisonOn||!ctx;
+      mainHelp.hidden=!ctx;
+      cellNote.hidden=!cellOn||!ctx;
+      if(cellOn)cellNote.textContent=(comparisonOn?'Оранжевые контуры — кубическая и гексагональная ячейки.':units[currentSub.id]+'. Оранжевый контур отмечает её границы.')+' Ячейка повторяется в пространстве. Частицы на границах общие для соседних ячеек. На модели выделена ячейка исходного кристалла.';
+      handleResize();
+    }
+    bt.onclick=()=>{cellOn=!cellOn;updateViewerMode();draw()};
+    bd.onclick=()=>{comparisonOn=!comparisonOn;document.getElementById('compareFeedback').hidden=true;buildLattice()};
+    document.querySelectorAll('[data-compare-answer]').forEach(btn=>btn.onclick=()=>{
+      const res=document.getElementById('compareFeedback');
+      const ok=btn.dataset.compareAnswer==='graphite';res.hidden=false;res.className='exp-result '+(ok?'ok':'bad');
+      res.textContent=(ok?'Верно. ':'Неверно. ')+'В графите атомы прочно связаны внутри слоёв, а взаимодействие между слоями слабее. Поэтому они легко скользят. В алмазе ковалентные связи образуют трёхмерный каркас.';
+    });
+    function unavailable(){
+      ctx=null;host.textContent='Модель недоступна. Попробуйте ответить на вопрос и прочитайте объяснение ниже.';
+      document.querySelector('.viewer-actions').hidden=true;
+      host.parentElement.querySelector('.size-switch').hidden=true;
+      for(const target of compareTargets)target.host.textContent=target.id==='diamond'?'У каждого атома C четыре ближайших соседа. Связи направлены в трёх измерениях.':'У каждого атома C три ближайших соседа в одном слое. Соседние слои сдвинуты в порядке ABAB.';
+      updateViewerMode();
+      host.parentElement.querySelector('.viewer-legend').hidden=true;
+    }
+    function setupCanvas(){
+      ctx=canvas.getContext('2d');if(!ctx)return unavailable();
+      bindCanvas(canvas,'Модель кристалла');host.replaceChildren(canvas);
+      for(const target of compareTargets){
+        target.ctx=target.canvas.getContext('2d');
+        if(!target.ctx)continue;
+        bindCanvas(target.canvas,target.id==='diamond'?'Алмаз':'Графит');target.host.append(target.canvas);
+      }
+      document.getElementById('resetView').onclick=resetView;
+      document.getElementById('zoomIn').onclick=()=>scale(1.2);
+      document.getElementById('zoomOut').onclick=()=>scale(1/1.2);
+      if('ResizeObserver' in window){
+        const ro=new ResizeObserver(handleResize);ro.observe(host);compareTargets.forEach(target=>ro.observe(target.host));
+      }else window.addEventListener('resize',handleResize);
+      updateViewerMode();
+      let last=0;
+      function tick(ms){
+        if(!ctx)return;
+        if(!comparisonOn&&!cellOn&&ms-last>32&&host.clientWidth&&(expMode==='temp'&&!reduce.matches||Math.abs(shiftTarget-shiftProgress)>.001)){
+          shiftProgress+=reduce.matches?shiftTarget-shiftProgress:(shiftTarget-shiftProgress)*.16;
+          last=ms;try{draw(ms/1000)}catch{unavailable();return}
+        }
+        requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    }
+    const scale=f=>{zoom=Math.max(.45,Math.min(4,zoom*f));draw()};
+    function bindCanvas(canvas,label){
+      canvas.tabIndex=0;canvas.setAttribute('aria-label',label+'. Стрелки вращают, плюс и минус меняют масштаб, Home сбрасывает вид.');
+      canvas.setAttribute('aria-describedby','viewerHint');
+      const pointers=new Map();
+      canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2})};
+      canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+      canvas.oncontextmenu=e=>e.preventDefault();
+      canvas.onpointermove=e=>{
+        const p=pointers.get(e.pointerId);if(!p)return;
+        const dx=e.clientX-p.x,dy=e.clientY-p.y,other=[...pointers].find(([id])=>id!==e.pointerId)?.[1];
+        if(other){
+          const before=Math.hypot(p.x-other.x,p.y-other.y), after=Math.hypot(e.clientX-other.x,e.clientY-other.y);
+          if(before>3)scale(after/before)
+        }else if(p.pan){panX+=dx;panY+=dy}else{yaw+=dx*.012;pitch-=dy*.012}
+        p.x=e.clientX;p.y=e.clientY;draw()
+      };
+      canvas.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();scale(Math.exp(-e.deltaY*.001))},{passive:false});
+      canvas.onkeydown=e=>{
+        if(e.altKey||e.ctrlKey||e.metaKey)return;
+        const fn={ArrowLeft:()=>yaw-=.16,ArrowRight:()=>yaw+=.16,ArrowUp:()=>pitch+=.16,ArrowDown:()=>pitch-=.16,'+':()=>scale(1.2),'=':()=>scale(1.2),'-':()=>scale(1/1.2),Home:resetView,'0':resetView}[e.key];
+        if(fn){fn();e.preventDefault();draw()}
+      };
+    }
+    // --- LAB UI & EXPERIMENTS ---
+    const subBar = document.getElementById('substanceBar');
+    SUBSTANCES.forEach((s, idx) => {
+      const b = document.createElement('button');
+      b.className = 'chip-btn' + (idx === 0 ? ' active' : '');
+      b.innerHTML = `<span>${s.name}</span><span class="f">${s.formula}</span>`;
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#substanceBar .chip-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentSub = s;
+resetHyp(); updateTempUI();
+        renderSubstanceInfo();
+        buildLattice();
+        updateCondUI();
+      });
+      subBar.appendChild(b);
+    });
+
+    function renderSubstanceInfo() {
+      document.getElementById('substanceCard').innerHTML = `
+        <div class="info-head">
+          <div>
+            <h2 style="margin:0;">${currentSub.name} <span class="mono" style="font-size:14px;color:var(--muted);">(${currentSub.formula})</span></h2>
+          </div>
+          <span class="lattice-tag ${currentSub.tagClass}">${currentSub.latticeLabel}</span>
+        </div>
+        <div class="meta-row">
+          <div class="meta-box"><span class="meta-label">В узлах</span><span class="meta-val">${currentSub.nodes}</span></div>
+          <div class="meta-box"><span class="meta-label">Связи в кристалле</span><span class="meta-val">${currentSub.bond}</span></div>
+        </div>
+
+
+      `;
+
+      document.getElementById('modelStatus').textContent=currentSub.formula+(currentSub.id==='sio2'?' · α-кварц':'');
+      const structureNote=document.getElementById('structureNote');
+      structureNote.textContent=({sio2:'α-кварц при комнатной температуре. На границах фрагмента часть связей не показана.',nh4cl:'Структура типа CsCl при комнатной температуре. NH₄⁺ показан шаром; на границах фрагмента не все соседи видны.',k2so4:'Модель показывает, из каких ионов состоит кристалл. Их расположение условное.',co2:'Модель показывает молекулы CO₂. Их ориентация в решётке упрощена.',p4:'Модель показывает молекулы P₄. Их расположение условное.'})[currentSub.id]||'';
+      structureNote.hidden=!structureNote.textContent;
+      document.getElementById('viewerLegend').innerHTML = currentSub.legend
+        .map(item => `<span class="legend-item"><span class="dot" style="background:${item.color};"></span><span>${item.label}</span></span>`)
+        .join('');
+    }
+
+    document.querySelectorAll('.size-switch button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-switch button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gridSize = Number(btn.dataset.size);
+        buildLattice();
+      });
+    });
+
+    document.querySelectorAll('.app .exp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.exp-pane').forEach(p => p.style.display = 'none');
+        document.getElementById('exp-' + tab.dataset.exp).style.display = 'block';
+        expMode=tab.dataset.exp;updateViewerMode();
+      });
+    });
+
+    let chosenHyp = null;
+    const runBtn=document.getElementById('runShiftBtn');
+    const result=document.getElementById('shiftResult');
+    function resetHyp(){
+      chosenHyp=null;shiftTarget=0;shiftProgress=0;
+      result.replaceChildren();result.style.display='none';
+      document.querySelectorAll('.hyp-btn').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});
+      runBtn.disabled=true;updateViewerMode()
+    }
+    document.querySelectorAll('.hyp-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      resetHyp();chosenHyp=btn.dataset.hyp;btn.classList.add('selected');btn.setAttribute('aria-pressed','true');runBtn.disabled=false
+    }));
+    runBtn.onclick=()=>{
+      if(!chosenHyp)return;
+      shiftTarget=1;updateViewerMode();
+      const ok=chosenHyp===currentSub.outcome;
+      const extra={
+        nh4cl:'При сдвиге слоёв сближаются ионы одного знака. Они отталкиваются, и кристалл может расколоться.',
+        k2so4:'При сдвиге слоёв сближаются ионы одного знака. Они отталкиваются, и кристалл может расколоться.',
+        sio2:'Слой не скользит свободно: пришлось бы разорвать связи Si–O. При достаточно сильном ударе кварц может расколоться.',
+        diamond:'Твёрдость не исключает хрупкости: при ударе алмаз может расколоться по плоскости спайности.',
+        p4:'При комнатной температуре белый фосфор мягкий, воскообразный. Молекулы слабо притягиваются друг к другу, поэтому образец легко деформировать. При сильном охлаждении он хрупок.'
+      };
+      const labels={brittle:'Кристалл раскалывается',plastic:'Образец пластично деформируется',layers:'Слои скользят',rigid:'Каркас сопротивляется сдвигу'};
+      result.style.display='block';result.className='exp-result '+(ok?'ok':'bad');
+      result.innerHTML='<strong>'+(ok?'Верно. ':'Ответ не совпал с результатом. ')+labels[currentSub.outcome]+'.</strong> '+(extra[currentSub.id]||'')+' '+currentSub.note;
+    };
+    document.getElementById('resetShiftBtn').onclick=resetHyp;
+    const tempSlider=document.getElementById('tempSlider');
+    const tempNumber=document.getElementById('tempNumber');
+    // Температуры переходов ориентировочные; химические реакции с воздухом исключены.
+    const transitions={
+      nacl:[801,1465],nh4cl:[338],k2so4:[1067,1689],diamond:[],graphite:[],sio2:[1710],cu:[1085],co2:[-78.5],p4:[44.1,280.5]
+    };
+    function updateTempUI(){
+      tempC=Number(tempSlider.value);tempNumber.value=tempC;
+      const id=currentSub.id,[start,boil]=transitions[id];
+      let description='',label='Твёрдое вещество';
+      phase='solid';
+      if(id==='diamond'||id==='graphite'){
+        description='При 1 атм углерод не образует устойчивого расплава. В этом диапазоне он остаётся твёрдым.'+(id==='diamond'?' При сильном нагреве алмаз может перейти в графит. Модель не показывает перестройку каркаса.':'');
+      }else if(id==='co2'||id==='nh4cl'){
+        description=id==='co2'?'При 1 атм сухой лёд сублимирует примерно при −78,5 °C. Жидкая фаза при этом давлении невозможна.':'Около 338 °C хлорид аммония возгоняется с разложением на NH₃ и HCl. Устойчивого расплава при 1 атм нет.';
+        if(tempC===start){label=id==='co2'?'Сублимация':'Возгонка с разложением';if(id==='nh4cl')phase='gas';}
+        if(id==='nh4cl'&&tempC>=184.4&&tempC<338)description+=' Выше примерно 184 °C NH₄Cl остаётся твёрдым, но его решётка перестраивается.';
+        if(id==='nh4cl'&&tempC< -31)description+=' Ниже примерно −31 °C ориентация ионов NH₄⁺ становится упорядоченной. На модели эти ионы показаны шарами.';
+        if(tempC>start){phase='gas';label=id==='co2'?'Газ':'Газообразные продукты'}
+      }else{
+        description='Плавление примерно при '+String(start).replace('.',',')+' °C.'+(boil?' Кипение примерно при '+String(boil).replace('.',',')+' °C.':'');
+        if(tempC===start)label='Плавление: твёрдая и жидкая фазы';
+        if(tempC>start){phase='liquid';label='Расплав'}
+        if(tempC===boil)label='Кипение: жидкость и пар';
+        if(tempC>boil){phase='gas';label='Газообразное состояние'}
+        if(id==='sio2'&&tempC>=573&&tempC<start)description+=' Примерно при 573 °C α-кварц переходит в β-кварц.';
+        if(id==='k2so4'&&tempC>=586.9&&tempC<start)description+=' Около 587 °C при нагревании кристалл перестраивается, не плавясь.';
+        if(id==='k2so4'&&tempC>=1689){phase='gas';label='Область кипения';description='Справочная температура кипения: 1689 °C.';}
+      }
+      if(phase==='gas')description+=id==='nh4cl'?' При разложении исходная кристаллическая решётка исчезает.':' В газовой фазе кристаллической решётки нет.';
+      document.getElementById('tempResult').innerHTML='<strong>'+currentSub.formula+' · '+label+'.</strong> '+description;
+      draw();
+    }
+    tempSlider.oninput=updateTempUI;
+    tempNumber.onchange=()=>{if(tempNumber.value!==''&&Number.isFinite(tempNumber.valueAsNumber))tempSlider.value=String(Math.round(tempNumber.valueAsNumber*10)/10);updateTempUI()};
+    function notApplicable(){
+      return condMode==='melt'&&['nh4cl','diamond','graphite','co2'].includes(currentSub.id)||
+        condMode==='sol'&&['diamond','graphite','sio2','cu','p4'].includes(currentSub.id)
+    }
+
+
+    let condMode = 'solid';
+    document.querySelectorAll('#condStages button').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#condStages button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        condMode = b.dataset.cond;
+        updateCondUI();
+      });
+    });
+
+    function updateCondUI() {
+      const conducts = Boolean(currentSub.cond[condMode]);
+      const bulb = document.getElementById('condBulb');
+      bulb.classList.toggle('on', conducts);
+
+      const na=notApplicable(),weak=currentSub.id==='co2'&&condMode==='sol'||currentSub.id==='sio2'&&condMode==='melt';
+      bulb.hidden=na;bulb.classList.toggle('on',!na&&conducts);
+      document.getElementById('condText').innerHTML='<strong>'+(na?'Это состояние не показано':weak?'Слабая проводимость':conducts?'Проводит ток':'Не проводит ток')+':</strong> '+currentSub.condDesc[condMode];
+      draw()
+    }
+    // --- SORTING GAME ---
+    let selectedFormula = null;
+    let placedMap = {}; // formula -> bucket
+
+    function pickRandom(arr, count) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    let currentSortItems = [];
+
+    function initSortRound() {
+      currentSortItems = pickRandom(SORT_POOL, 12);
+      placedMap = {};
+      selectedFormula = null;
+      document.getElementById('sortFeedback').style.display = 'none';
+      renderSortBoard();
+    }
+
+    function renderSortBoard(restore=null) { document.getElementById('sortFeedback').style.display='none';
+      const pool = document.getElementById('sortPool');
+      pool.innerHTML = '';
+
+      ['ionic', 'atomic', 'metallic', 'molecular'].forEach(b => {
+        document.getElementById('bucket-' + b).innerHTML = '';
+      });
+
+      currentSortItems.forEach(item => {
+        const assignedBucket = placedMap[item.f];
+        if (!assignedBucket) {
+          const card = document.createElement('button');
+          card.className = 'formula-card' + (selectedFormula === item.f ? ' selected' : '');
+          card.textContent=item.f;card.dataset.formula=item.f;card.setAttribute('aria-pressed',String(selectedFormula===item.f));
+          card.draggable = true;
+
+          card.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', item.f);
+            selectedFormula = item.f;
+          });
+
+          card.addEventListener('click', () => {
+            selectedFormula = selectedFormula === item.f ? null : item.f;
+            renderSortBoard(item.f);
+          });
+
+          pool.appendChild(card);
+        } else {
+          const chip = document.createElement('button');
+          chip.className = 'placed-chip';
+          chip.textContent = item.f;
+          chip.title = 'Нажмите, чтобы вернуть карточку в общий список';
+          chip.addEventListener('click', () => {
+            delete placedMap[item.f];
+            renderSortBoard(item.f);
+          });
+          document.getElementById('bucket-' + assignedBucket).appendChild(chip);
+        }
+      });
+      if(restore) [...pool.children].find(el=>el.dataset.formula===restore)?.focus();
+    }
+
+    document.querySelectorAll('.bucket').forEach(bucketEl => {
+      const bKey = bucketEl.dataset.bucket;
+
+      bucketEl.addEventListener('dragover', e => {
+        e.preventDefault();
+        bucketEl.classList.add('drag-over');
+      });
+
+      bucketEl.addEventListener('dragleave', () => {
+        bucketEl.classList.remove('drag-over');
+      });
+
+      bucketEl.addEventListener('drop', e => {
+        e.preventDefault();
+        bucketEl.classList.remove('drag-over');
+        const f = e.dataTransfer.getData('text/plain') || selectedFormula;
+        if (currentSortItems.some(item=>item.f===f)) {
+          placedMap[f] = bKey;
+          selectedFormula = null;
+          renderSortBoard();
+        }
+      });
+
+      bucketEl.addEventListener('click', e => {
+        if (e.target.classList.contains('placed-chip')) return;
+        if (selectedFormula) {
+          placedMap[selectedFormula] = bKey;
+          selectedFormula = null;
+          renderSortBoard();
+        }
+      });
+    });
+
+    document.getElementById('checkSortBtn').addEventListener('click', () => {
+      let okCount = 0;
+      let totalPlaced = 0;
+      const names = { ionic: 'Ионная', atomic: 'Атомная', metallic: 'Металлическая', molecular: 'Молекулярная' };
+
+      currentSortItems.forEach(item => {
+        const b = placedMap[item.f];
+        if (!b) return;
+        totalPlaced++;
+        const chips = [...document.getElementById('bucket-' + b).children];
+        const targetChip = chips.find(c => c.textContent === item.f);
+        if (targetChip) {
+          if (item.t === b) {
+            okCount++;
+            targetChip.classList.add('correct');
+          } else {
+            targetChip.classList.add('wrong');
+            targetChip.title = `Правильно: ${names[item.t]}. Нажмите, чтобы вернуть`;
+          }
+        }
+      });
+
+      const fb = document.getElementById('sortFeedback');
+      fb.style.display = 'block';
+      fb.className = 'exp-result ' + (okCount === 12 ? 'ok' : '');
+      fb.innerHTML = `<strong>Верно: ${okCount} из 12.</strong> Распределено: ${totalPlaced} из 12. Карточки не в своей группе отмечены красным.`;
+    });
+
+    document.getElementById('newSortBtn').addEventListener('click', initSortRound);
+
+    // --- QUIZ ---
+    let quizMode = '12'; // '12' | '36' | 'mistakes'
+    let activeQuestions = [];
+    let qIndex = 0;
+    let score = 0;
+    let answered = 0;
+    let mistakeSet = [];
+
+    function startQuiz(mode = quizMode) {
+      quizMode = mode;
+      document.getElementById('mode12Btn').classList.toggle('active', mode === '12');
+      document.getElementById('mode36Btn').classList.toggle('active', mode === '36');
+      document.getElementById('retryMistakesBtn').classList.toggle('active', mode === 'mistakes');
+
+      if (mode === '12') {
+        activeQuestions = pickRandom(QUESTIONS, 12);
+      } else if (mode === '36') {
+        activeQuestions = pickRandom(QUESTIONS, QUESTIONS.length);
+      } else if (mode === 'mistakes') {
+        activeQuestions = [...mistakeSet];
+      }
+
+      qIndex = 0;
+      score = 0;
+      answered = 0;
+      if (mode !== 'mistakes') mistakeSet = [];
+      updateMistakesBtn();
+      renderQuestion();
+    }
+
+    function updateMistakesBtn() {
+      const btn = document.getElementById('retryMistakesBtn');
+      const cnt = document.getElementById('mistakesCount');
+      cnt.textContent = mistakeSet.length;
+      btn.style.display = mistakeSet.length > 0 ? 'inline-flex' : 'none';
+    }
+
+    function renderQuestion() {
+      const container = document.getElementById('quizContainer');
+      const nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.style.display = 'none';
+
+      document.getElementById('quizScoreBox').textContent = `Счёт: ${score} / ${answered}`;
+      const pct = activeQuestions.length ? (qIndex / activeQuestions.length) * 100 : 0;
+      document.getElementById('quizProgress').style.width = pct + '%';
+      document.getElementById('quizCounter').textContent =
+        activeQuestions.length ? `Вопрос ${Math.min(qIndex + 1, activeQuestions.length)} из ${activeQuestions.length}` : '';
+
+      if (qIndex >= activeQuestions.length) {
+        document.getElementById('quizProgress').style.width = '100%';
+        container.innerHTML = `
+          <div class="info-card" style="text-align:center;padding:24px;">
+            <h3 class="quiz-finish" tabindex="-1" style="margin:0 0 8px;">Результат</h3>
+            <p style="margin:0 0 14px;">Правильных ответов: <strong>${score} из ${activeQuestions.length}</strong>.</p>
+            <p style="margin:0;color:var(--muted);">
+              ${mistakeSet.length > 0
+                ? 'Нажмите «Работа над ошибками», чтобы повторить вопросы, в которых ошиблись.'
+                : 'Все ответы верны.'}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const item = activeQuestions[qIndex];
+      container.innerHTML = `
+        <div class="q-meta">
+          <span class="lattice-tag">${item.type}</span>
+        </div>
+        <p class="q-text" tabindex="-1">${item.q}</p>
+        <div class="options-list" id="optsList"></div>
+        <div id="expArea" role="status"></div>
+      `;
+
+      const optsList = document.getElementById('optsList');
+      pickRandom(item.opts.map((_,i)=>i),item.opts.length).forEach((idx,pos)=>{ const optText=item.opts[idx];
+        const btn = document.createElement('button');
+        btn.className='opt-btn';btn.dataset.index=String(idx);btn.dataset.letter='АБВГ'[pos]||String(pos+1);
+        btn.textContent = optText;
+        btn.addEventListener('click', () => handleAnswer(idx, item));
+        optsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx, item) {
+      answered++;
+      const isRight = chosenIdx === item.a;
+      if (isRight) {
+        score++;
+        mistakeSet = mistakeSet.filter(q => q !== item);
+      } else {
+        if (!mistakeSet.includes(item)) mistakeSet.push(item);
+      }
+      updateMistakesBtn();
+
+      const btns = document.querySelectorAll('#optsList .opt-btn');
+      btns.forEach(b=>{ const idx=Number(b.dataset.index);
+        b.disabled = true;
+        if (idx === item.a) b.classList.add('right');
+        else if (idx === chosenIdx && !isRight) b.classList.add('wrong');
+      });
+
+      document.getElementById('quizScoreBox').textContent = `Счёт: ${score} / ${answered}`;
+      document.getElementById('expArea').innerHTML = `
+        <div class="explain-box ${isRight ? '' : 'bad'}">
+          <strong>${isRight ? 'Верно.' : 'Неверно.'}</strong> ${item.exp}
+        </div>
+      `;
+      const next=document.getElementById('nextQuizBtn');next.style.display='inline-block';next.focus();
+    }
+
+    document.getElementById('nextQuizBtn').addEventListener('click', () => {
+      qIndex++;
+      renderQuestion();document.querySelector('.q-text,.quiz-finish')?.focus();
+    });
+
+    document.getElementById('mode12Btn').addEventListener('click', () => startQuiz('12'));
+    document.getElementById('mode36Btn').addEventListener('click', () => startQuiz('36'));
+    document.getElementById('retryMistakesBtn').addEventListener('click', () => startQuiz('mistakes'));
+    document.getElementById('restartQuizBtn').addEventListener('click', () => startQuiz(quizMode === 'mistakes' ? '12' : quizMode));
+
+
+    initSortRound();
+    startQuiz('12');
+    resetHyp();renderSubstanceInfo();updateTempUI();updateCondUI();
+    try{buildLattice();setupCanvas()}catch{unavailable()}
+    })();
+  </script>
+</body>
+</html>
