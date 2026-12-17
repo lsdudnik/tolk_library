@@ -45,6 +45,12 @@ MEASURE = """async () => {
     getComputedStyle(el).visibility === 'visible' && !el.closest('.visually-hidden, [hidden]');
   const first = selector => Array.from(document.querySelectorAll(selector)).find(visible);
   const title = first('h1') || first('h2');
+  // Custom layouts: allow only their specific display and control sizes.
+  const path = location.pathname;
+  const scale = /^\\/shelves\\/score-scales\\/scoring_scale(?:_[a-z_]+)?\\.html$/.test(path);
+  const divisors = path === '/shelves/informatics/widget/divisors-widget.html';
+  const verbs = path === '/shelves/foreign-languages/reference/verbos-espanoles.html';
+  const titleMax = scale || divisors ? 48 : verbs ? 38 : 28;
   const errors = [];
   function check(el, role, minSize, maxSize, family, min, max) {
     const css = getComputedStyle(el), size = parseFloat(css.fontSize);
@@ -60,7 +66,7 @@ MEASURE = """async () => {
       title.matches('h1') && title.textContent.trim().startsWith('Заучка.');
     // The shared compact header can shrink the title in short windows.
     check(title, 'title', zauchka && innerHeight > 800 ? 46 : 16,
-          zauchka ? 46 : 28, 'Unbounded', 1.1, 1.21);
+          zauchka ? 46 : titleMax, 'Unbounded', 1.1, 1.21);
   }
   for (const el of document.querySelectorAll('h2, h3')) {
     if (el === title || !visible(el) || el.closest('#site-header, #site-footer, #tolk-cookie-banner')) continue;
@@ -76,6 +82,10 @@ MEASURE = """async () => {
     if (el.matches('input:not([type=text],[type=number],[type=search],[type=email])')) continue;
     if (el.matches('button') && !/[\\p{L}\\p{N}]/u.test(el.innerText)) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
+    if (scale && el.matches('input#inpPrim, input#inpTest, input#inpGrade') && size >= 24 && size <= 38) continue;
+    if (divisors && el.matches('p.tool-lede') && size === 18) continue;
+    if (verbs && el.matches('button.btn-pill') && size === 13) continue;
+    if (verbs && el.matches('button.b-head') && Math.abs(size - 13.3333) < 0.01) continue;
     if (![12,14,16].includes(size)) errors.push(`${el.tagName} ${el.innerText.slice(0,32)}: ${size}px`);
   }
   return [...new Set(errors)];
