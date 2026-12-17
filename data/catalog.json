@@ -927,7 +927,7 @@
       "url": "shelves/biology/reference/inheritance.html",
       "status": "published",
       "showOnHome": true,
-      "order": 1,
+      "order": 3,
       "homeOrder": 14
     },
     {
@@ -941,7 +941,7 @@
       "url": "shelves/biology/reference/ecosystems.html",
       "status": "published",
       "showOnHome": true,
-      "order": 2,
+      "order": 4,
       "homeOrder": 31
     },
     {
@@ -956,7 +956,7 @@
       "url": "shelves/biology/practicum/protein_structure.html",
       "status": "published",
       "showOnHome": true,
-      "order": 3,
+      "order": 1,
       "homeOrder": 42
     },
     {
@@ -970,7 +970,7 @@
       "url": "shelves/biology/reference/chemical-composition-cell.html",
       "status": "published",
       "showOnHome": true,
-      "order": 4,
+      "order": 2,
       "homeOrder": 43
     },
     {
