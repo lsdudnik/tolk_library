@@ -343,10 +343,11 @@
       top.append(note);
     }
 
+    const displayTitle = material.coverTitle || material.title;
     const title = document.createElement("span");
     title.className = "book-title";
-    if (material.title.length > 22) title.classList.add("book-title--long");
-    material.title.split("\n").forEach((line, i) => {
+    if (displayTitle.length > 22) title.classList.add("book-title--long");
+    displayTitle.split("\n").forEach((line, i) => {
       if (i) title.append(document.createElement("br"));
       title.append(document.createTextNode(line));
     });
@@ -512,7 +513,7 @@
         wrapper.append(bookshelf);
       }
 
-      if (section.catalogUrl) {
+      if (section.catalogUrl && section.id !== "chemistry") {
         const more = document.createElement("div");
         more.className = "shelf-more";
         const link = document.createElement("a");

@@ -87,7 +87,6 @@
       "homeAnchor": "chemistry",
       "eyebrow": "Элементы · атомы · соединения",
       "emptyMessage": "Скоро здесь появятся материалы по химии.",
-      "catalogUrl": "shelves/chemistry/index.html",
       "catalogFormatOrder": ["reference", "practicum"],
       "catalogDescription": "Интерактивные материалы по химии: периодическая таблица, строение атомов и практикум по кристаллическим решёткам."
     },
@@ -1482,7 +1481,9 @@
     {
       "id": "crystal-lattices",
       "title": "Кристаллические решётки",
-      "description": "Сравните алмаз и графит в 3D, проверьте, что происходит при сдвиге и нагреве и когда вещества проводят ток. Есть сортировка по типам решёток.",
+      "coverTitle": "Решётки",
+      "coverNote": "3D",
+      "description": "Рассмотрите 3D-модели кристаллических решёток веществ, проверьте, как они ведут себя при сдвиге и нагреве, и выясните, когда проводят ток.",
       "subjectId": "chemistry",
       "sectionId": "chemistry",
       "formatId": "practicum",
