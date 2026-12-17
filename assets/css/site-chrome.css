@@ -298,8 +298,7 @@ body.has-site-chrome {
       row-gap: 6px;
     }
 
-    :is(.scale-intro, .tool-intro, .clock-heading, .intro, #start-screen) h1,
-    .tm[data-embed-workspace] .card h2 {
+    :is(.scale-intro, .tool-intro, .clock-heading, .intro, #start-screen) h1 {
       font-size: var(--compact-title);
     }
 
