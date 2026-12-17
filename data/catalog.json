@@ -900,6 +900,26 @@
       "homeOrder": 3
     },
     {
+      "id": "comma-navigator",
+      "title": "Навигатор по запятым",
+      "description": "Когда ставить запятую перед «и», «как», «когда» и «потому что»? Шестнадцать частых случаев с примерами и пояснениями.",
+      "subjectId": "russian",
+      "sectionId": "russian",
+      "formatId": "reference",
+      "keywords": [
+        "запятая",
+        "пунктуация",
+        "запятая перед и",
+        "запятая перед как",
+        "ЕГЭ по русскому языку"
+      ],
+      "url": "shelves/russian/reference/comma-navigator.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 4
+    },
+    {
       "id": "inheritance",
       "title": "Наследование признаков",
       "description": "Разберите решётку Пеннета, доминирование и сцепление с полом: собирайте скрещивания, смотрите генотипы и фенотипы потомства, проверяйте себя по шпаргалке.",
