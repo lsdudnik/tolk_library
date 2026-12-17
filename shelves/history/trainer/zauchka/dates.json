@@ -1,6 +1,6 @@
 {
   "title": "История России. Опорные даты для подготовки к ЕГЭ",
-  "selection": "Опорные даты по навигатору ФИПИ ЕГЭ-2026 и события из опубликованных заданий № 1. Периоды учебные. В двойных датах сначала указан старый стиль, в скобках — новый. Отметка соответствия учитывает карточки с одинаково записанной датой во всём словаре. Год, полная дата и диапазон считаются отдельно.",
+  "selection": "Опорные даты по навигатору ФИПИ ЕГЭ-2026 и события из опубликованных заданий № 1. Все четыре события из задания № 1 демоверсии ФИПИ ЕГЭ-2027 есть в наборе. Для российской части задания № 2 добавлена осада Пскова. Периоды учебные. В двойных датах сначала указан старый стиль, в скобках — новый. Отметка соответствия учитывает карточки с одинаково записанной датой во всём словаре. Год, полная дата и диапазон считаются отдельно.",
   "sources": {
     "1": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-1-istorija-do-16v.pdf",
     "2": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-2-istorija-rossii-16-17.pdf",
@@ -8,7 +8,9 @@
     "4": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-4-istorija-rossii-do-1914.pdf",
     "5": "https://doc.fipi.ru/navigator-podgotovki/navigator-ege/2026/is-5-istorija-rossii-s-1914.pdf",
     "bank1": "https://reshay-istoriyu.ru/ege/daty/",
-    "college": "https://etnosocium.ru/sites/default/files/book_announcements/khrestomatiya-dokumenty-po-istorii-gosudarstvennogo-upravleniya-v-rossii.pdf#page=98"
+    "college": "https://etnosocium.ru/sites/default/files/book_announcements/khrestomatiya-dokumenty-po-istorii-gosudarstvennogo-upravleniya-v-rossii.pdf#page=98",
+    "demo2027": "https://doc.fipi.ru/ege/demoversii-specifikacii-kodifikatory/2027/is_11_2027.zip",
+    "pskovDefense": "https://pskov.ru/region/istoriya/livonskaya-voyna"
   },
   "periods": [
     {
@@ -650,8 +652,19 @@
           "matchType": "single",
           "matchNote": "В словаре с этой датой связано одно событие.",
           "hints": {
-            "eventToDate": "Раньше: 1572 — Разгром войска Девлет-Гирея при Молодях. Позже: 1589 — Иов стал первым московским патриархом.",
+            "eventToDate": "Раньше: 1572 — Разгром войска Девлет-Гирея при Молодях. Позже: 1581–1582 — Осада Пскова войском Стефана Батория.",
             "dateToEvent": "Крестьянам стали запрещать переход даже в Юрьев день."
+          }
+        },
+        {
+          "date": "1581–1582",
+          "event": "Осада Пскова войском Стефана Батория",
+          "source": "pskovDefense",
+          "matchType": "single",
+          "matchNote": "В словаре с этой датой связано одно событие.",
+          "hints": {
+            "eventToDate": "Осада началась в год введения заповедных лет и завершилась на следующий год.",
+            "dateToEvent": "В последние годы Ливонской войны город выдержал осаду войска Речи Посполитой."
           }
         },
         {
@@ -661,7 +674,7 @@
           "matchType": "single",
           "matchNote": "В словаре с этой датой связано одно событие.",
           "hints": {
-            "eventToDate": "Раньше: 1581 — Начало введения заповедных лет при Иване IV. Позже: 1591 — Гибель царевича Дмитрия в Угличе.",
+            "eventToDate": "Раньше: 1581–1582 — Осада Пскова войском Стефана Батория. Позже: 1591 — Гибель царевича Дмитрия в Угличе.",
             "dateToEvent": "У Русской церкви появился предстоятель в новом сане."
           }
         },
