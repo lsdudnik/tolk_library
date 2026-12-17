@@ -87,7 +87,6 @@
       "homeAnchor": "chemistry",
       "eyebrow": "Элементы · атомы · соединения",
       "emptyMessage": "Скоро здесь появятся материалы по химии.",
-      "catalogUrl": "shelves/chemistry/index.html",
       "catalogFormatOrder": ["reference"],
       "catalogDescription": "Справочник по химии: положение элементов в периодической таблице, строение атомов и свойства соединений."
     },
