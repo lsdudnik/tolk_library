@@ -148,7 +148,7 @@
       $('#cf').textContent=f.length||'';
       const cnt={};f.forEach(x=>cnt[x]=(cnt[x]||0)+1);
       $('#pw').innerHTML=f.length?n+' = '+Object.keys(cnt).map(k=>cnt[k]>1?k+'<sup>'+cnt[k]+'</sup>':k).join(' · '):'';
-      $('#nf').textContent=f.length?(ps.has(n)?'Простое число раскладывается само в себя.':'Произведение всех множителей равно '+n+'.'):'';
+      $('#nf').textContent=f.length?(ps.has(n)?'У простого числа в разложении один множитель: само это число.':'Произведение всех множителей равно '+n+'.'):'';
     }
     $('#n').addEventListener('input',calc);calc();
   </script>

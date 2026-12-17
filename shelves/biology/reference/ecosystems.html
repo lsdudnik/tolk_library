@@ -1034,7 +1034,7 @@ function go(idx) {
   try {
     sc.init($('#sceneBody'));
   } catch (err) {
-    $('#sceneBody').innerHTML = `<div class="info-drawer"><p>Ошибка отрисовки сцены: ${esc(err.message)}</p></div>`;
+    $('#sceneBody').innerHTML = `<div class="info-drawer"><p>Не удалось открыть этот раздел. Попробуйте обновить страницу или выбрать другой раздел.</p></div>`;
   }
 }
 

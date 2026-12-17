@@ -240,8 +240,7 @@ i(n){const M=['Сокращение','Сложение (знаменатели �
  $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus()};
  bindChips(n,'ch',x=>{mode=x;gen()});
  n.addEventListener('keydown',e=>{if(e.key=='Enter'&&T.ty!=3)chk()});gen()}},
-/* 6 */{t:'Шпаргалка',h:`<p class="lead">Коротко о главном.</p>
-<div class="tw"><table><thead><tr><th>Что нужно сделать</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
+/* 6 */{t:'Шпаргалка',h:`<div class="tw"><table><thead><tr><th>Что нужно сделать</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
 <tr><td>Прочитать дробь</td><td>Сверху — сколько частей взяли, снизу — на сколько частей поделили</td><td>${fr(3,4)}: взяли 3 из 4</td></tr>
 <tr><td>Получить равную дробь</td><td>Умножить числитель и знаменатель на одно число</td><td>${fr(1,2)} = ${fr(3,6)}</td></tr>
 <tr><td>Сократить дробь</td><td>Разделить числитель и знаменатель на одно число</td><td>${fr(6,8)} = ${fr(3,4)}</td></tr>

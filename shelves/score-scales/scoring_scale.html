@@ -525,7 +525,7 @@ body{
     </div>
     <div class="tasks" id="tasksGrid"></div>
     <div class="tools">
-      <button id="btnTopics">Показать содержания заданий</button>
+      <button id="btnTopics">Показать темы заданий</button>
       <button id="btnDiff">Показать сложность</button>
       <button id="btnClear">Сбросить всё</button>
       <button id="btnAll">Отметить все (29)</button>
@@ -784,7 +784,7 @@ $('#btnTopics').addEventListener('click', () => {
   $('#tasksGrid').classList.toggle('with-topics', showTopics);
   const btn = $('#btnTopics');
   btn.classList.toggle('active-toggle', showTopics);
-  btn.textContent = showTopics ? 'Скрыть содержания заданий' : 'Показать содержания заданий';
+  btn.textContent = showTopics ? 'Скрыть темы заданий' : 'Показать темы заданий';
 });
 
 $('#btnDiff').addEventListener('click', () => {

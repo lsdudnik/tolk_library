@@ -517,7 +517,7 @@ button.task{appearance:none}
     <div class="tasks with-parts" id="tasksGrid"></div>
     <div class="tools">
       <button type="button" id="btnParts" class="active-toggle">Скрыть деление на части</button>
-      <button type="button" id="btnTopics">Показать содержания заданий</button>
+      <button type="button" id="btnTopics">Показать темы заданий</button>
       <button type="button" id="btnDiff">Показать сложность</button>
       <button type="button" id="btnClear">Сбросить всё</button>
       <button type="button" id="btnAll">Отметить все (58)</button>
@@ -825,7 +825,7 @@ $('#btnTopics').addEventListener('click', () => {
   $('#tasksGrid').classList.toggle('with-topics', showTopics);
   const btn = $('#btnTopics');
   btn.classList.toggle('active-toggle', showTopics);
-  btn.textContent = showTopics ? 'Скрыть содержания заданий' : 'Показать содержания заданий';
+  btn.textContent = showTopics ? 'Скрыть темы заданий' : 'Показать темы заданий';
 });
 
 $('#btnDiff').addEventListener('click', () => {

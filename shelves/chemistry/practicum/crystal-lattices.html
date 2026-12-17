@@ -2019,7 +2019,7 @@ resetHyp(); updateTempUI();
       };
       const labels={brittle:'Кристалл раскалывается',plastic:'Образец пластично деформируется',layers:'Слои скользят',rigid:'Каркас сопротивляется сдвигу'};
       result.style.display='block';result.className='exp-result '+(ok?'ok':'bad');
-      result.innerHTML='<strong>'+(ok?'Верно. ':'Ответ не совпал с результатом. ')+labels[currentSub.outcome]+'.</strong> '+(extra[currentSub.id]||'')+' '+currentSub.note;
+      result.innerHTML='<strong>'+(ok?'Верно. ':'')+labels[currentSub.outcome]+'.</strong> '+(extra[currentSub.id]||'')+' '+currentSub.note;
     };
     document.getElementById('resetShiftBtn').onclick=resetHyp;
     const tempSlider=document.getElementById('tempSlider');

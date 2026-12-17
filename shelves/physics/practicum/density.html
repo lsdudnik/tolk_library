@@ -244,7 +244,7 @@ function Men(host){host=wrapIn(host,'pw');let cfg=0,V0,th=0;const id='n'+(++uid)
    const ppm=(GX.bot-GX.top)/CF[cfg].max,sh=shiftPx(th)/ppm,app=V0+sh,okTrue=Math.abs(v-V0)<=g/2+1e-9,okApp=Math.abs(v-app)<=g/2+1e-9,dir=sh>0?'вверх':'вниз',base=`Уровень воды V = ${V0} мл. Цена деления ${g} мл, отсчёт считают с точностью до половины деления: ±${f(g/2,1)} мл.`;
    if(okTrue)msg.innerHTML=`<span class="ok">✓ Верно.</span> ${base}`+(th?` При таком положении глаза прибор показал бы ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir}.`:'');
    else if(okApp)msg.innerHTML=`<span class="ok">✓ Верно: это видимое показание.</span> При таком положении глаза прибор показывает ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir} от истинного уровня. ${base}`;
-   else msg.innerHTML=`<span class="bad">⚠ Не совсем.</span> ${base}`+(th?` Оранжевая метка при таком глазе показывает ${f(app,1)} мл — на ${f(Math.abs(sh),1)} мл ${dir} от истинного уровня.`:'')}};
+   else msg.innerHTML=`<span class="bad">⚠ Не совсем.</span> ${base}`+(th?` При таком положении глаза оранжевая метка показывает ${f(app,1)} мл. Это на ${f(Math.abs(sh),1)} мл ${sh>0?'больше':'меньше'} показания на уровне мениска.`:'')}};
  loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);beaker(c,Object.assign({lev:V0,eye:th},CF[cfg]))})}
 /* 4. объём погружением */
 function Dip(host){host=wrapIn(host,'pw');const B=[{n:'Тело 1',V:12.4},{n:'Тело 2',V:23.4},{n:'Тело 3',V:37.2}];let bi=1,inn=0,lev=50,by=60;

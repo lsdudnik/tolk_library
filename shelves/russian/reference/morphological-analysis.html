@@ -368,7 +368,7 @@ function own() {
   }
   const start = btn('Разобрать', () => { text = area.value.trim(); words = [...text.matchAll(/([\p{L}\d]+(?:-[\p{L}\d]+)*)([^\p{L}\d\s]*)/gu)].map(m => ({ w: m[1], tail: m[2], r: '', pos: '', f: [] })); cur = words.length ? 0 : -1; draw(); if (!words.length) area.focus(); }, 'chip main');
   draw();
-  return [el('p', 'Введите предложение, нажмите на слово и отметьте, что это. Линия появится сама, а к части речи откроются подсказки. Признаки определяете вы: программа их не угадывает.'), label, area, start, line, panel];
+  return [el('p', 'Введите предложение и выберите слово. Укажите, каким членом предложения оно является: под словом появится подчёркивание. Затем выберите часть речи и заполните разбор по подсказкам.'), label, area, start, line, panel];
 }
 
 function render() {

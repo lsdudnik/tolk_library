@@ -103,12 +103,13 @@
           <div class="footer-start">
             <button type="button" class="btn" id="start">Начать</button>
             <label class="mode-check">
-              <input type="checkbox" id="mode" checked>
-              <span>Режим урок</span>
+              <input type="checkbox" id="mode" aria-describedby="lesson-help" checked>
+              <span>Для урока</span>
             </label>
           </div>
           <button type="button" class="btn secondary" id="reset">Очистить историю слов</button>
         </div>
+        <p class="mode-note" id="lesson-help">Листайте карточки без оценки. Чтобы отмечать слова для повтора, выключите этот режим.</p>
       </section>
 
       <section id="play" hidden aria-label="Карточка">
