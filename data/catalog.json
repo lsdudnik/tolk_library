@@ -1113,6 +1113,31 @@
       "homeOrder": 33
     },
     {
+      "id": "history-zauchka-world",
+      "title": "Заучка. Даты по всеобщей истории",
+      "coverTitle": "Заучка.\nДаты",
+      "coverFormatNote": "ЕГЭ",
+      "coverNote": "Всеобщая история",
+      "description": "Повторяйте даты и события всеобщей истории от Древнего мира до начала XXI века. Выберите период и режим: карточки, тест или сопоставление.",
+      "subjectId": "history",
+      "sectionId": "history",
+      "formatId": "trainer",
+      "keywords": [
+        "всеобщая история",
+        "всемирная история",
+        "даты",
+        "события",
+        "хронология",
+        "карточки дат",
+        "ЕГЭ"
+      ],
+      "url": "shelves/history/trainer/zauchka-world/index.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 4,
+      "homeOrder": 34
+    },
+    {
       "id": "history-ancient-world",
       "title": "Древний мир",
       "coverFormatNote": "5 класс",

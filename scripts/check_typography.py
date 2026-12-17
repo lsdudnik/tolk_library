@@ -62,7 +62,8 @@ MEASURE = """async () => {
   }
   if (!title) errors.push('no visible heading');
   else {
-    const zauchka = location.pathname.endsWith('/trainer/zauchka/index.html') &&
+    const zauchka = (location.pathname.endsWith('/trainer/zauchka/index.html') ||
+      location.pathname === '/shelves/history/trainer/zauchka-world/index.html') &&
       title.matches('h1') && title.textContent.trim().startsWith('Заучка.');
     // The shared compact header can shrink the title in short windows.
     check(title, 'title', zauchka && innerHeight > 800 ? 46 : 16,
