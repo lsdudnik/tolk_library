@@ -928,7 +928,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 3,
-      "homeOrder": 14
+      "homeOrder": 42
     },
     {
       "id": "ecosystems",
@@ -942,7 +942,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 4,
-      "homeOrder": 31
+      "homeOrder": 43
     },
     {
       "id": "protein-structure",
@@ -957,7 +957,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 1,
-      "homeOrder": 42
+      "homeOrder": 14
     },
     {
       "id": "chemical-composition-cell",
@@ -971,7 +971,7 @@
       "status": "published",
       "showOnHome": true,
       "order": 2,
-      "homeOrder": 43
+      "homeOrder": 31
     },
     {
       "id": "pendulum",
