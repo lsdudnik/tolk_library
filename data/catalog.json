@@ -87,8 +87,9 @@
       "homeAnchor": "chemistry",
       "eyebrow": "Элементы · атомы · соединения",
       "emptyMessage": "Скоро здесь появятся материалы по химии.",
-      "catalogFormatOrder": ["reference"],
-      "catalogDescription": "Справочник по химии: положение элементов в периодической таблице, строение атомов и свойства соединений."
+      "catalogUrl": "shelves/chemistry/index.html",
+      "catalogFormatOrder": ["reference", "practicum"],
+      "catalogDescription": "Интерактивные материалы по химии: периодическая таблица, строение атомов и практикум по кристаллическим решёткам."
     },
     {
       "id": "russian",
@@ -1496,7 +1497,7 @@
       ],
       "url": "shelves/chemistry/practicum/crystal-lattices.html",
       "status": "published",
-      "showOnHome": false,
+      "showOnHome": true,
       "order": 2,
       "homeOrder": 41
     },

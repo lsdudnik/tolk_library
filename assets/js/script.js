@@ -1,18 +1,37 @@
 (() => {
   const homeCover = document.querySelector(".home-cover");
-  const robotAnimation = homeCover?.querySelector(".home-cover-art source");
-  if (robotAnimation && "IntersectionObserver" in window) {
-    let sceneVisible = false;
-    const updateRobotAnimation = () => {
-      robotAnimation.media = sceneVisible && !document.hidden
-        ? "(prefers-reduced-motion: no-preference)"
-        : "not all";
+  const mascot = homeCover?.querySelector(".home-cover-image[data-animated-src]");
+  if (mascot) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const shouldAnimate = () => {
+      if (reducedMotion.matches) return false;
+      if (connection?.saveData) return false;
+      return !/(^|-)2g$/.test(connection?.effectiveType || "");
     };
-    new IntersectionObserver(([entry]) => {
-      sceneVisible = entry.isIntersecting && entry.intersectionRatio > 0;
-      updateRobotAnimation();
-    }).observe(homeCover);
-    document.addEventListener("visibilitychange", updateRobotAnimation);
+    const loadAnimatedMascot = () => {
+      if (!shouldAnimate() || mascot.dataset.animatedLoaded) return;
+      const src = mascot.dataset.animatedSrc;
+      if (!src || mascot.getAttribute("src") === src) return;
+      const preloaded = new Image();
+      preloaded.decoding = "async";
+      preloaded.onload = () => {
+        if (!shouldAnimate() || !mascot.isConnected) return;
+        mascot.src = src;
+        mascot.dataset.animatedLoaded = "true";
+      };
+      preloaded.src = src;
+    };
+    const schedule = () => {
+      if (!shouldAnimate()) return;
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(loadAnimatedMascot, { timeout: 1500 });
+      } else {
+        window.setTimeout(loadAnimatedMascot, 300);
+      }
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
   }
 
   const initializeInteractions = () => {
