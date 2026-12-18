@@ -829,6 +829,20 @@
       "homeOrder": 41
     },
     {
+      "id": "multiplication-zauchka",
+      "title": "Заучка.\nТаблица умножения",
+      "coverTitle": "Заучка.\nУмножение",
+      "description": "Тренируйте таблицу умножения от 1 до 10: вспоминайте ответы, вводите их или выбирайте из вариантов. Повторяйте отдельно то, что не запомнилось.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "trainer",
+      "keywords": ["таблица умножения", "умножение от 1 до 10", "карточки", "устный счёт"],
+      "url": "shelves/mathematics/trainer/zauchka/index.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 7
+    },
+    {
       "id": "stress-trainer-ege",
       "title": "Ударения",
       "coverNote": "ЕГЭ",
