@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>Pronombres españoles — Интерактивный справочник местоимений</title>
+<style>
+  :root {
+    --gunmetal: #2D3142;
+    --payne: #4F5D75;
+    --silver: #BFC0C0;
+    --white: #FFFFFF;
+    --coral: #EF8354;
+    --coral-soft: rgba(239, 131, 84, 0.12);
+    --coral-border: rgba(239, 131, 84, 0.38);
+    --bg: #F4F5F7;
+    --surface: #FFFFFF;
+    --surface-muted: #F8F9FB;
+    --border: #E2E5E9;
+    --text: #2D3142;
+    --text-muted: #5B667A;
+    --shadow: 0 6px 22px rgba(45, 49, 66, 0.07);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding: 28px 16px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--gunmetal);
+    line-height: 1.15;
+  }
+
+  .title-block p {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    max-width: 720px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-overview {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--gunmetal);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .btn-overview:hover {
+    border-color: #9AA6B8;
+    background: #FBFCFD;
+  }
+
+  .btn-overview:focus-visible,
+  .tab-btn:focus-visible,
+  .form-chip:focus-visible,
+  .btn-listen-all:focus-visible,
+  .example-es:focus-visible {
+    outline: 2px solid rgba(239, 131, 84, 0.55);
+    outline-offset: 2px;
+  }
+
+  .btn-overview.active {
+    background: var(--gunmetal);
+    color: var(--white);
+    border-color: var(--gunmetal);
+  }
+
+  .audio-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    line-height: 1.3;
+  }
+
+  /* Tabs / Columns bar */
+  .tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 10px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+    box-shadow: 0 2px 6px rgba(45, 49, 66, 0.03);
+    min-width: 0;
+  }
+
+  .tab-btn:hover {
+    border-color: #9AA6B8;
+    transform: translateY(-1px);
+  }
+
+  .tab-btn.active {
+    background: var(--gunmetal);
+    border-color: var(--gunmetal);
+    color: var(--white);
+    box-shadow: 0 8px 18px rgba(45, 49, 66, 0.18);
+    transform: none;
+  }
+
+  .tab-btn .tab-title {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tab-btn .tab-sub {
+    display: block;
+    font-size: 0.72rem;
+    margin-top: 4px;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+
+  .tab-btn.active .tab-sub {
+    color: #D7DBE2;
+  }
+
+  /* Main card */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel-title-wrap {
+    min-width: 0;
+    flex: 1 1 320px;
+  }
+
+  .panel-title-wrap h2 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--gunmetal);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    line-height: 1.2;
+  }
+
+  .case-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--coral-soft);
+    color: #B84D20;
+    border: 1px solid var(--coral-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+
+  .panel-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    max-width: 860px;
+  }
+
+  .btn-listen-all {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--gunmetal);
+    font-size: 0.83rem;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+
+  .btn-listen-all:hover {
+    border-color: var(--coral);
+    color: #B84D20;
+    background: rgba(239, 131, 84, 0.08);
+  }
+
+  /* Case / Grammar notes */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .note-box {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--payne);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.87rem;
+    color: #3E4558;
+    line-height: 1.55;
+  }
+
+  .note-box.trap {
+    border-left-color: var(--coral);
+    background: rgba(239, 131, 84, 0.05);
+  }
+
+  .note-box strong {
+    color: var(--gunmetal);
+  }
+
+  .note-box em {
+    color: #4A5268;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.93rem;
+    min-width: 640px;
+  }
+
+  thead th {
+    background: #F7F8FA;
+    color: var(--payne);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E8EBEF;
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: #FAFBFC;
+  }
+
+  .person-cell {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--payne);
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .form-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--gunmetal);
+    background: #F7F8FA;
+    border: 1px solid #DDE2E8;
+    padding: 5px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    margin: 2px 4px 2px 0;
+    vertical-align: middle;
+    font-family: inherit;
+    line-height: 1.2;
+  }
+
+  .form-chip:hover {
+    border-color: #9AA6B8;
+    background: #EEF2F6;
+  }
+
+  .form-chip:active {
+    transform: translateY(1px);
+  }
+
+  .form-chip.trap {
+    background: rgba(239, 131, 84, 0.1);
+    border-color: rgba(239, 131, 84, 0.32);
+    color: #A34318;
+  }
+
+  .form-chip.trap:hover {
+    background: rgba(239, 131, 84, 0.18);
+    border-color: rgba(239, 131, 84, 0.45);
+  }
+
+  .chip-tag {
+    font-size: 0.67rem;
+    font-weight: 600;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .speak-icon {
+    font-size: 0.78rem;
+    opacity: 0.55;
+    line-height: 1;
+    flex: 0 0 auto;
+  }
+
+  .example-es {
+    font-weight: 600;
+    color: var(--gunmetal);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 6px;
+    margin: -4px -6px;
+    border-radius: 8px;
+    transition: background 0.14s ease, color 0.14s ease;
+    line-height: 1.45;
+  }
+
+  .example-es:hover {
+    background: rgba(239, 131, 84, 0.08);
+  }
+
+  .example-es .hl {
+    color: #C4521D;
+    font-weight: 800;
+    background: rgba(239, 131, 84, 0.1);
+    padding: 0 2px;
+    border-radius: 4px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .example-ru {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+
+  /* Overview matrix */
+  .overview-cell {
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+
+  .overview-cell:hover {
+    background: #FFF7F3 !important;
+  }
+
+  .overview-cell:focus-visible {
+    outline: 2px solid rgba(239, 131, 84, 0.55);
+    outline-offset: -2px;
+  }
+
+  .overview-form {
+    font-weight: 700;
+    color: var(--gunmetal);
+    display: inline-block;
+    line-height: 1.35;
+  }
+
+  .overview-form.trap {
+    color: #B84D20;
+  }
+
+  .overview-hint {
+    font-size: 0.78rem;
+    color: #7A8496;
+    margin-top: 10px;
+  }
+
+  .overview-extras {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+
+  .extra-card {
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #3E4558;
+  }
+
+  .extra-card strong {
+    color: var(--gunmetal);
+  }
+
+  .extra-card .extra-title {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--gunmetal);
+  }
+
+  .overview-preview {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #F8F9FB;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    min-height: 52px;
+  }
+
+  .overview-preview .es {
+    font-weight: 700;
+    color: var(--gunmetal);
+  }
+
+  .overview-preview .ru {
+    color: var(--text-muted);
+  }
+
+  footer {
+    margin-top: 18px;
+    padding: 0 4px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6E788A;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1100px) {
+    .tabs-bar {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    body { padding: 16px 10px 36px; }
+    .panel { padding: 14px; }
+    .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .title-block h1 { font-size: 1.4rem; }
+    .panel-title-wrap h2 { font-size: 1.15rem; }
+    .table-wrap { border-radius: 12px; }
+    table { min-width: 580px; }
+    thead th, tbody td { padding: 10px 10px; }
+  }
+
+  @media (max-width: 420px) {
+    .header-actions { width: 100%; }
+    .btn-overview { width: 100%; justify-content: center; }
+    .audio-hint { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-block">
+      <h1>Pronombres españoles</h1>
+      <p>Личные, возвратные, притяжательные и другие испанские местоимения — по таблицам, с примерами и озвучкой.</p>
+    </div>
+    <div class="header-actions">
+      <button id="overviewBtn" class="btn-overview" type="button" aria-pressed="false">⊞ Общая таблица</button>
+      <div class="audio-hint">🔊 Клик по форме или примеру — озвучка (es-ES)</div>
+    </div>
+  </header>
+
+  <nav id="tabsBar" class="tabs-bar" aria-label="Категории местоимений"></nav>
+
+  <main id="panel" class="panel" aria-live="polite"></main>
+
+  <footer>
+    Коралловым выделены формы-ловушки и важные отличия от русского языка.
+  </footer>
+</div>
+
+<script>
+  const TABS = [
+    {
+      id: "sujeto",
+      title: "Личные",
+      sub: "кто? (именительный)",
+      caseLabel: "Именительный падеж · подлежащее",
+      desc: "Обычно опускаются, так как лицо понятно по окончанию глагола. Ставятся для акцента или контраста.",
+      notes: [
+        { type: "normal", html: "<strong>Когда ставить:</strong> для противопоставления (<em>Yo trabajo, pero él estudia</em>) или уточнения (<em>ella</em> vs <em>él</em> vs <em>usted</em>)." },
+        { type: "trap", html: "<strong>Usted / ustedes:</strong> вежливое «вы», но глагол употребляется в <strong>3-м лице</strong> — как при <em>él/ella</em> и <em>ellos/ellas</em>." }
+      ],
+      headers: ["Лицо", "Местоимение", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "yo" }], exEs: "Yo vivo en Madrid, pero él vive en Sevilla.", hl: ["Yo", "él"], exRu: "Я живу в Мадриде, а он живёт в Севилье." },
+        { person: "2 ед.", forms: [{ t: "tú" }], exEs: "¿Y tú qué opinas?", hl: ["tú"], exRu: "А ты что думаешь? (tú с ударением — «ты», без — «твой»)" },
+        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted", trap: true }], exEs: "Usted habla muy bien español.", hl: ["Usted"], exRu: "Вы (уважит.) очень хорошо говорите по-испански." },
+        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Nosotros vamos al cine hoy.", hl: ["Nosotros"], exRu: "Мы (муж./смеш.) идём сегодня в кино." },
+        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "¿Vosotros tenéis frío?", hl: ["Vosotros"], exRu: "Вам холодно? (в Испании; в Латинской Америке — ustedes)" },
+        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes", trap: true }], exEs: "Ellas estudian medicina.", hl: ["Ellas"], exRu: "Они (женщины) изучают медицину." }
+      ]
+    },
+    {
+      id: "reflexivos",
+      title: "Возвратные",
+      sub: "-se (себя / -ся)",
+      caseLabel: "Возвратные глаголы (llamarse, levantarse)",
+      desc: "Показывают, что действие направлено на самого субъекта или на друг друга. В инфинитиве местоимение пишется слитно на конце.",
+      notes: [
+        { type: "normal", html: "<strong>Позиция:</strong> перед личной формой глагола (<em>me levanto</em>). С инфинитивом или герундием возможно два варианта: перед глаголом или слитно после (<em>me quiero duchar</em> = <em>quiero ducharme</em>)." },
+        { type: "trap", html: "<strong>В 3-м лице всегда se:</strong> и для ед. числа (<em>él/ella/usted</em>), и для мн. числа (<em>ellos/ellas/ustedes</em>)." }
+      ],
+      headers: ["Лицо", "Местоимение", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me levanto a las siete.", hl: ["Me"], exRu: "Я встаю в семь." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "¿Cómo te llamas?", hl: ["te"], exRu: "Как тебя зовут?" },
+        { person: "3 ед.", forms: [{ t: "se", trap: true }], exEs: "Ella se ducha por la mañana.", hl: ["se"], exRu: "Она принимает душ утром." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos vemos mañana.", hl: ["Nos"], exRu: "Увидимся завтра." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os quedáis en casa?", hl: ["Os"], exRu: "Вы остаётесь дома? (форма для vosotros)" },
+        { person: "3 мн.", forms: [{ t: "se", trap: true }], exEs: "Ellos se acuestan tarde.", hl: ["se"], exRu: "Они ложатся спать поздно." }
+      ]
+    },
+    {
+      id: "cd",
+      title: "Прямое CD",
+      sub: "кого? что? (вин.)",
+      caseLabel: "Винительный падеж · прямое дополнение",
+      desc: "Отвечает на вопрос «кого? что?». Заменяет слово, на которое действие направлено напрямую.",
+      notes: [
+        { type: "normal", html: "<strong>Род и число:</strong> в 3-м лице согласуется с тем, что заменяем — <em>el libro → <strong>lo</strong></em>, <em>la casa → <strong>la</strong></em>, <em>los libros → <strong>los</strong></em>, <em>las casas → <strong>las</strong></em>." },
+        { type: "trap", html: "<strong>Предлог «a» с людьми:</strong> перед конкретным человеком часто ставится <em>a</em> (<em>Veo <strong>a</strong> Juan</em>), но это всё равно прямое дополнение: <em>Lo veo</em>. В Испании для мужчины можно услышать и <em>Le veo</em> (leísmo)." }
+      ],
+      headers: ["Лицо", "CD (вин. падеж)", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Él me escucha siempre.", hl: ["me"], exRu: "Он меня всегда слушает." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te llamo luego.", hl: ["Te"], exRu: "Я тебе позже позвоню. (в исп. — прямое дополнение)" },
+        { person: "3 ед.", forms: [{ t: "lo", trap: true }, { t: "la", trap: true }], exEs: "Compro el libro → Lo compro.", hl: ["Lo"], exRu: "Покупаю книгу → Покупаю её (книга муж. рода)." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos esperan fuera.", hl: ["Nos"], exRu: "Нас ждут снаружи." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "Os invito a cenar.", hl: ["Os"], exRu: "Приглашаю вас на ужин." },
+        { person: "3 мн.", forms: [{ t: "los", trap: true }, { t: "las", trap: true }], exEs: "¿Dónde están las llaves? No las encuentro.", hl: ["las"], exRu: "Где ключи? Я их не нахожу." }
+      ]
+    },
+    {
+      id: "ci",
+      title: "Косвенное CI",
+      sub: "кому? чему? (дат.)",
+      caseLabel: "Дательный падеж · косвенное дополнение",
+      desc: "Отвечает на вопрос «кому? чему?». Показывает адресата действия — эта форма нужна, например, с глаголами типа gustar.",
+      notes: [
+        { type: "normal", html: "<strong>Нет разделения по роду:</strong> «ему» и «ей» — <strong>le</strong>, «им» — <strong>les</strong>." },
+        { type: "trap", html: "<strong>Связка с gustar / doler / encantar:</strong> «мне нравится» → <em><strong>Me</strong> gusta</em>, «ей болит голова» → <em><strong>Le</strong> duele la cabeza</em> (всегда дательный падеж CI)." }
+      ],
+      headers: ["Лицо", "CI (дат. падеж)", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me gusta el café sin azúcar.", hl: ["Me"], exRu: "Мне нравится кофе без сахара." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te doy mi número.", hl: ["Te"], exRu: "Я даю тебе свой номер." },
+        { person: "3 ед.", forms: [{ t: "le", trap: true }], exEs: "Le escribo una carta a Ana.", hl: ["Le"], exRu: "Я пишу письмо Ане (ей)." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos parece buena idea.", hl: ["Nos"], exRu: "Нам это кажется хорошей идеей." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os duele algo?", hl: ["Os"], exRu: "У вас что-нибудь болит?" },
+        { person: "3 мн.", forms: [{ t: "les", trap: true }], exEs: "Les explico el ejercicio a los alumnos.", hl: ["Les"], exRu: "Я объясняю упражнение ученикам (им)." }
+      ]
+    },
+    {
+      id: "cdci",
+      title: "CD + CI",
+      sub: "комбинации (le → se)",
+      caseLabel: "Дательный + винительный вместе",
+      desc: "Когда в одном предложении два безударных местоимения-дополнения, сначала идёт CI (кому), затем CD (что).",
+      notes: [
+        { type: "trap", html: "<strong>Главное правило le / les → se:</strong> перед <em>lo, la, los, las</em> местоимения <em>le</em> и <em>les</em> обязательно превращаются в <strong>se</strong> (<em>Le lo doy</em> — ошибка! Правильно: <strong><em>Se lo doy</em></strong>)." },
+        { type: "normal", html: "<strong>Важно:</strong> это не возвратное <em>se</em>, а замена формы <em>le/les</em>. В Испании также встречается <em>leísmo</em> для людей муж. рода (<em>Le vi</em>), но для предметов остаётся <strong>lo</strong>." }
+      ],
+      headers: ["Кому (CI)", "Комбинации с lo / la / los / las", "Пример замены"],
+      rows: [
+        { person: "мне (me)", forms: [{ t: "me lo" }, { t: "me la" }, { t: "me los" }, { t: "me las" }], exEs: "¿Me pasas la sal? — Sí, te la paso.", hl: ["te", "la"], exRu: "Передашь мне соль? — Да, передам её тебе." },
+        { person: "тебе (te)", forms: [{ t: "te lo" }, { t: "te la" }, { t: "te los" }, { t: "te las" }], exEs: "Te lo digo en serio.", hl: ["Te", "lo"], exRu: "Я тебе это серьёзно говорю." },
+        { person: "ему/ей/Вам (le → se)", forms: [{ t: "se lo", trap: true }, { t: "se la", trap: true }, { t: "se los", trap: true }, { t: "se las", trap: true }], exEs: "Le doy el libro → Se lo doy.", hl: ["Se", "lo"], exRu: "Даю ему/ей книгу → Даю её ему/ей." },
+        { person: "нам (nos)", forms: [{ t: "nos lo" }, { t: "nos la" }, { t: "nos los" }, { t: "nos las" }], exEs: "Nos las compraron ayer.", hl: ["Nos", "las"], exRu: "Нам их (жен. р.) купили вчера." },
+        { person: "вам (os)", forms: [{ t: "os lo" }, { t: "os la" }, { t: "os los" }, { t: "os las" }], exEs: "Os lo envío por correo.", hl: ["Os", "lo"], exRu: "Я вам это отправлю по почте." },
+        { person: "им/Вам (les → se)", forms: [{ t: "se lo", trap: true }, { t: "se la", trap: true }, { t: "se los", trap: true }, { t: "se las", trap: true }], exEs: "Les doy los libros → Se los doy.", hl: ["Se", "los"], exRu: "Даю им книги → Даю их им." }
+      ]
+    },
+    {
+      id: "preposicionales",
+      title: "Предложные",
+      sub: "con / para / de…",
+      caseLabel: "Косвенные падежи с предлогами",
+      desc: "Используются после любых предлогов (a, de, en, para, por, sin, con). По-русски переводятся род., дат., твор. или предл. падежами.",
+      notes: [
+        { type: "trap", html: "<strong>Особые формы с «con»:</strong> не <em>con mí</em>, а <strong>conmigo</strong>; не <em>con ti</em>, а <strong>contigo</strong>. Форма <strong>consigo</strong> — возвратная (относится к подлежащему: <em>él lo lleva consigo</em>)." },
+        { type: "normal", html: "<strong>Ударение и исключения:</strong> <strong>mí</strong> пишется с ударением, а <strong>ti</strong> — <strong>без</strong>. После <em>entre</em> и <em>según</em> в нормативной речи используются <em>tú / yo</em> (<em>entre tú y yo</em>)." }
+      ],
+      headers: ["Лицо", "После предлогов (para / de / con)", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "mí", trap: true }, { t: "conmigo", trap: true }], exEs: "Este regalo es para mí. ¿Vienes conmigo?", hl: ["mí", "conmigo"], exRu: "Этот подарок для меня. Пойдёшь со мной?" },
+        { person: "2 ед.", forms: [{ t: "ti", trap: true }, { t: "contigo", trap: true }], exEs: "No puedo vivir sin ti. Hablo contigo.", hl: ["ti", "contigo"], exRu: "Не могу жить без тебя. Говорю с тобой." },
+        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted" }, { t: "consigo", trap: true, tag: "возвр." }], exEs: "Depende de él. Lo lleva consigo.", hl: ["él", "consigo"], exRu: "Зависит от него. Он носит это с собой (возвр.)." },
+        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Es importante para nosotros.", hl: ["nosotros"], exRu: "Это важно для нас." },
+        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "He preparado esto para vosotros.", hl: ["vosotros"], exRu: "Я приготовил это для вас." },
+        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes" }], exEs: "Vivo cerca de ellos.", hl: ["ellos"], exRu: "Я живу рядом с ними." }
+      ]
+    },
+    {
+      id: "posesivos",
+      title: "Притяжательные",
+      sub: "чей? (mi / mío)",
+      caseLabel: "Принадлежность · краткие и ударные формы",
+      desc: "Краткие формы (mi, tu, su…) ставятся перед существительным. Ударные (mío, tuyo, suyo…) — после существительного или самостоятельно.",
+      notes: [
+        { type: "normal", html: "<strong>nuestro / vuestro:</strong> по форме совпадают в позиции до и после существительного; после существительного часто звучит как уточнение или акцент (<em>un amigo nuestro</em>)." },
+        { type: "trap", html: "<strong>Ловушка su / sus:</strong> может значить «его», «её», «их» и «Ваш». При неоднозначности уточняют: <em>la casa <strong>de él / de ella / de usted / de ellos</strong></em>." }
+      ],
+      headers: ["Лицо", "Перед сущ. (краткие)", "После сущ. / сами (ударные)", "Пример и перевод"],
+      rows: [
+        { person: "1 ед.", forms: [{ t: "mi / mis" }], extraForms: [{ t: "mío/a/os/as" }], exEs: "Mi casa es tuya. Es un amigo mío.", hl: ["Mi", "tuya", "mío"], exRu: "Мой дом — твой. Это один мой друг." },
+        { person: "2 ед.", forms: [{ t: "tu / tus" }], extraForms: [{ t: "tuyo/a/os/as" }], exEs: "Tu coche es rápido. ¿Este bolígrafo es tuyo?", hl: ["Tu", "tuyo"], exRu: "Твоя машина быстрая. Эта ручка твоя?" },
+        { person: "3 ед.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Su idea es buena (de él / de ella / de usted).", hl: ["Su"], exRu: "Его / её / Ваша идея хороша." },
+        { person: "1 мн.", forms: [{ t: "nuestro/a/os/as" }], extraForms: [{ t: "nuestro/a/os/as", tag: "та же форма" }], exEs: "Nuestra clase empieza a las diez.", hl: ["Nuestra"], exRu: "Наш урок начинается в десять." },
+        { person: "2 мн.", forms: [{ t: "vuestro/a/os/as" }], extraForms: [{ t: "vuestro/a/os/as", tag: "та же форма" }], exEs: "Vuestros libros están aquí.", hl: ["Vuestros"], exRu: "Ваши книги здесь." },
+        { person: "3 мн.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Es su problema (de ellos / de ustedes).", hl: ["su"], exRu: "Это их / Ваша проблема." }
+      ]
+    },
+    {
+      id: "demostrativos",
+      title: "Указательные",
+      sub: "este / ese / aquel",
+      caseLabel: "Дистанция в пространстве и времени",
+      desc: "Выбор зависит от расстояния: рядом с говорящим (este), ближе к собеседнику (ese), далеко от обоих (aquel).",
+      notes: [
+        { type: "normal", html: "<strong>Три дистанции:</strong> <em>aquí</em> → <strong>este</strong> (этот здесь); <em>ahí</em> → <strong>ese</strong> (тот рядом с тобой); <em>allí</em> → <strong>aquel</strong> (вон тот далеко / давно)." },
+        { type: "trap", html: "<strong>Нейтральные esto / eso / aquello:</strong> не ставятся перед существительным. Используются для абстрактного «это» или неизвестного предмета (<em>¿Qué es <strong>esto</strong>?</em>)." }
+      ],
+      headers: ["Дистанция", "Муж. род (ед. / мн.)", "Жен. род (ед. / мн.)", "Нейтральное", "Пример и перевод"],
+      rows: [
+        { person: "Рядом (aquí)", forms: [{ t: "este" }, { t: "estos" }], extraForms: [{ t: "esta" }, { t: "estas" }], neutral: "esto", exEs: "¿Qué es esto? Me gusta este café.", hl: ["esto", "este"], exRu: "Что это? Мне нравится этот кофе (здесь)." },
+        { person: "У тебя (ahí)", forms: [{ t: "ese" }, { t: "esos" }], extraForms: [{ t: "esa" }, { t: "esas" }], neutral: "eso", exEs: "Quiero esa camiseta. Eso es verdad.", hl: ["esa", "Eso"], exRu: "Я хочу ту футболку (рядом с тобой). Это правда." },
+        { person: "Далеко (allí)", forms: [{ t: "aquel" }, { t: "aquellos" }], extraForms: [{ t: "aquella" }, { t: "aquellas" }], neutral: "aquello", exEs: "En aquellos años vivía en Barcelona.", hl: ["aquellos"], exRu: "В те (далёкие) годы я жил в Барселоне." }
+      ]
+    }
+  ];
+
+  const OVERVIEW_ROWS = [
+    { person: "1 ед.", sujeto: "yo", refl: "me", cd: "me", ci: "me", prep: "mí (conmigo)", pos: "mi / mío", speakPrep: "mí, conmigo" },
+    { person: "2 ед.", sujeto: "tú", refl: "te", cd: "te", ci: "te", prep: "ti (contigo)", pos: "tu / tuyo", speakPrep: "ti, contigo" },
+    { person: "3 ед.", sujeto: "él / ella / usted", refl: "se", cd: "lo / la", ci: "le", prep: "él / ella / usted (consigo)", pos: "su / suyo", speakPrep: "él, ella, usted, consigo", trapCols: ["cd", "ci", "refl", "pos"] },
+    { person: "1 мн.", sujeto: "nosotros/as", refl: "nos", cd: "nos", ci: "nos", prep: "nosotros/as", pos: "nuestro/a" },
+    { person: "2 мн.", sujeto: "vosotros/as", refl: "os", cd: "os", ci: "os", prep: "vosotros/as", pos: "vuestro/a" },
+    { person: "3 мн.", sujeto: "ellos / ellas / ustedes", refl: "se", cd: "los / las", ci: "les", prep: "ellos / ellas / ustedes", pos: "su / suyo", speakPrep: "ellos, ellas, ustedes", trapCols: ["cd", "ci", "refl", "pos"] }
+  ];
+
+  let activeTab = "cd";
+  let showOverview = false;
+  let queueTimer = null;
+
+  function stopSpeech() {
+    if (queueTimer) {
+      clearTimeout(queueTimer);
+      queueTimer = null;
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function speak(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    stopSpeech();
+    const clean = String(text).replace(/→/g, ". ").replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "es-ES";
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+
+  function speakQueue(items) {
+    if (!("speechSynthesis" in window) || !items || !items.length) return;
+    stopSpeech();
+    let idx = 0;
+    const next = () => {
+      if (idx >= items.length) return;
+      const clean = String(items[idx]).replace(/→/g, ". ").replace(/\s+/g, " ").trim();
+      idx += 1;
+      if (!clean) {
+        next();
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "es-ES";
+      u.rate = 0.85;
+      u.onend = () => { queueTimer = setTimeout(next, 260); };
+      u.onerror = () => { queueTimer = setTimeout(next, 120); };
+      window.speechSynthesis.speak(u);
+    };
+    next();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function highlightText(sentence, hlList) {
+    const escapedSentence = escapeHtml(sentence);
+    if (!hlList || !hlList.length) return escapedSentence;
+
+    const pattern = hlList
+      .slice()
+      .sort((a, b) => b.length - a.length)
+      .map((h) => escapeHtml(h).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
+
+    if (!pattern) return escapedSentence;
+
+    // Unicode-aware boundaries so accented forms like "tú", "mí", "él" are highlighted.
+    const re = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}_])(${pattern})(?=$|[^\\p{L}\\p{M}\\p{N}_])`, "giu");
+    return escapedSentence.replace(re, (match, prefix, word) => `${prefix}<span class="hl">${word}</span>`);
+  }
+
+  function getSpeakValue(text) {
+    const raw = String(text).trim();
+    const speechMap = {
+      "nosotros/as": "nosotros, nosotras",
+      "vosotros/as": "vosotros, vosotras",
+      "nuestro/a": "nuestro, nuestra",
+      "vuestro/a": "vuestro, vuestra",
+      "mío/a/os/as": "mío, mía, míos, mías",
+      "tuyo/a/os/as": "tuyo, tuya, tuyos, tuyas",
+      "suyo/a/os/as": "suyo, suya, suyos, suyas",
+      "nuestro/a/os/as": "nuestro, nuestra, nuestros, nuestras",
+      "vuestro/a/os/as": "vuestro, vuestra, vuestros, vuestras",
+      "mi / mis": "mi, mis",
+      "tu / tus": "tu, tus",
+      "su / sus": "su, sus",
+      "lo / la": "lo, la",
+      "los / las": "los, las"
+    };
+    if (speechMap[raw]) return speechMap[raw];
+    return raw
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function renderTabs() {
+    const bar = document.getElementById("tabsBar");
+    bar.innerHTML = TABS.map((t) => `
+      <button
+        class="tab-btn ${!showOverview && activeTab === t.id ? "active" : ""}"
+        data-tab="${escapeHtml(t.id)}"
+        type="button"
+        aria-pressed="${!showOverview && activeTab === t.id ? "true" : "false"}"
+      >
+        <span class="tab-title">${escapeHtml(t.title)}</span>
+        <span class="tab-sub">${escapeHtml(t.sub)}</span>
+      </button>
+    `).join("");
+
+    bar.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        showOverview = false;
+        activeTab = btn.dataset.tab;
+        const overviewBtn = document.getElementById("overviewBtn");
+        overviewBtn.classList.remove("active");
+        overviewBtn.setAttribute("aria-pressed", "false");
+        renderTabs();
+        renderPanel();
+      });
+    });
+  }
+
+  function renderOverview() {
+    const panel = document.getElementById("panel");
+    const colLabels = [
+      { key: "sujeto", label: "Личные (кто?)" },
+      { key: "refl", label: "Возвратные (-se)" },
+      { key: "cd", label: "CD (вин. кого/что?)" },
+      { key: "ci", label: "CI (дат. кому?)" },
+      { key: "prep", label: "Предложные" },
+      { key: "pos", label: "Притяжательные" }
+    ];
+
+    panel.innerHTML = `
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>Общая таблица основных форм <span class="case-badge">Обзор</span></h2>
+          <p class="panel-desc">Нажмите на ячейку, чтобы услышать форму. Подробности и примеры — в соответствующей вкладке выше.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Лицо</th>
+              ${colLabels.map((c) => `<th>${escapeHtml(c.label)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${OVERVIEW_ROWS.map((r) => `
+              <tr>
+                <td class="person-cell">${escapeHtml(r.person)}</td>
+                ${colLabels.map((c) => {
+                  const isTrap = (r.trapCols || []).includes(c.key);
+                  const val = r[c.key];
+                  const speakVal = c.key === "prep" && r.speakPrep ? r.speakPrep : getSpeakValue(val);
+                  const info = `${r.person} · ${c.label}: ${val}`;
+                  return `
+                    <td class="overview-cell" data-speak="${escapeHtml(speakVal)}" data-info="${escapeHtml(info)}" tabindex="0" role="button" aria-label="Озвучить: ${escapeHtml(info)}">
+                      <span class="overview-form ${isTrap ? "trap" : ""}">${escapeHtml(val)}</span>
+                    </td>
+                  `;
+                }).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="overview-hint">Подсказка: в этой таблице собраны основные личные формы. Комбинации <em>se lo / se la…</em> и указательные местоимения — ниже.</p>
+      <div class="overview-extras">
+        <div class="extra-card">
+          <span class="extra-title"><strong>Комбинации CD + CI (le / les → se)</strong></span>
+          me lo · te lo · <strong>se lo / se la / se los / se las</strong> · nos lo · os lo
+        </div>
+        <div class="extra-card">
+          <span class="extra-title"><strong>Указательные (дистанция)</strong></span>
+          aquí: <strong>este / esta / esto</strong> · ahí: <strong>ese / esa / eso</strong> · allí: <strong>aquel / aquella / aquello</strong>
+        </div>
+      </div>
+      <div class="overview-preview" id="overviewPreview" aria-live="polite">
+        <span class="es">Кликните по любой ячейке таблицы выше</span>
+        <span class="ru">Здесь появится выбранная форма · прозвучит испанский вариант</span>
+      </div>
+    `;
+
+    panel.querySelectorAll(".overview-cell").forEach((cell) => {
+      const activate = () => {
+        const speakText = cell.getAttribute("data-speak") || "";
+        const info = cell.getAttribute("data-info") || "";
+        speak(speakText);
+        const prev = document.getElementById("overviewPreview");
+        if (prev) {
+          prev.innerHTML = `<span class="es">🔊 ${escapeHtml(info)}</span><span class="ru">Для примеров и правил откройте соответствующую вкладку</span>`;
+        }
+      };
+      cell.addEventListener("click", activate);
+      cell.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate();
+        }
+      });
+    });
+  }
+
+  function renderChips(list) {
+    return list.map((f) => {
+      const speakText = getSpeakValue(f.t);
+      const label = escapeHtml(f.t);
+      const tag = f.tag ? ` <span class="chip-tag">${escapeHtml(f.tag)}</span>` : "";
+      return `
+        <button class="form-chip ${f.trap ? "trap" : ""}" type="button" data-speak="${escapeHtml(speakText)}" aria-label="Озвучить: ${escapeHtml(speakText)}">
+          <span>${label}${tag}</span>
+          <span class="speak-icon" aria-hidden="true">🔊</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderPanel() {
+    if (showOverview) {
+      renderOverview();
+      return;
+    }
+
+    const tab = TABS.find((t) => t.id === activeTab) || TABS[0];
+    const panel = document.getElementById("panel");
+
+    const notesHtml = tab.notes.map((n) => `
+      <div class="note-box ${n.type === "trap" ? "trap" : ""}">${n.html}</div>
+    `).join("");
+
+    const rowsHtml = tab.rows.map((r) => {
+      const mainChips = renderChips(r.forms);
+      const extraCell = r.extraForms ? `<td>${renderChips(r.extraForms)}</td>` : "";
+      const neutralCell = Object.prototype.hasOwnProperty.call(r, "neutral") ? `
+        <td>
+          ${r.neutral
+            ? `<button class="form-chip trap" type="button" data-speak="${escapeHtml(getSpeakValue(r.neutral))}" aria-label="Озвучить: ${escapeHtml(r.neutral)}">
+                <span>${escapeHtml(r.neutral)}</span>
+                <span class="speak-icon" aria-hidden="true">🔊</span>
+              </button>`
+            : `<span class="text-muted">—</span>`}
+        </td>
+      ` : "";
+
+      return `
+        <tr>
+          <td class="person-cell">${escapeHtml(r.person)}</td>
+          <td>${mainChips}</td>
+          ${extraCell}
+          ${neutralCell}
+          <td>
+            <div class="example-es" data-speak="${escapeHtml(r.exEs)}" role="button" tabindex="0" aria-label="Озвучить пример: ${escapeHtml(r.exEs)}">
+              <span>${highlightText(r.exEs, r.hl)}</span>
+              <span class="speak-icon" aria-hidden="true">🔊</span>
+            </div>
+            <div class="example-ru">${escapeHtml(r.exRu)}</div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    panel.innerHTML = `
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2>${escapeHtml(tab.title)} <span class="case-badge">${escapeHtml(tab.caseLabel)}</span></h2>
+          <p class="panel-desc">${escapeHtml(tab.desc)}</p>
+        </div>
+        <button class="btn-listen-all" id="listenAllBtn" type="button" aria-label="Озвучить все примеры в разделе">🔊 Озвучить все примеры</button>
+      </div>
+      <div class="notes-grid">${notesHtml}</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>${tab.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+
+    panel.querySelectorAll("[data-speak]").forEach((el) => {
+      const activate = () => {
+        const value = el.getAttribute("data-speak") || "";
+        speak(value);
+      };
+      el.addEventListener("click", activate);
+      if (el.getAttribute("role") === "button") {
+        el.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            activate();
+          }
+        });
+      }
+    });
+
+    const listenAllBtn = document.getElementById("listenAllBtn");
+    if (listenAllBtn) {
+      listenAllBtn.addEventListener("click", () => {
+        speakQueue(tab.rows.map((r) => r.exEs));
+      });
+    }
+  }
+
+  document.getElementById("overviewBtn").addEventListener("click", (e) => {
+    stopSpeech();
+    showOverview = !showOverview;
+    e.currentTarget.classList.toggle("active", showOverview);
+    e.currentTarget.setAttribute("aria-pressed", showOverview ? "true" : "false");
+    renderTabs();
+    renderPanel();
+  });
+
+  renderTabs();
+  renderPanel();
+</script>
+</body>
+</html>

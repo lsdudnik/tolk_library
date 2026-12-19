@@ -634,6 +634,29 @@
       "homeOrder": 12
     },
     {
+      "id": "pronombres-espanoles",
+      "title": "Pronombres españoles",
+      "description": "Интерактивный справочник по испанским местоимениям: личные, возвратные, прямые и косвенные дополнения, притяжательные и указательные формы с примерами и озвучкой.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "reference",
+      "keywords": [
+        "испанский",
+        "местоимения",
+        "pronombres",
+        "грамматика",
+        "прямое дополнение",
+        "косвенное дополнение",
+        "притяжательные",
+        "указательные"
+      ],
+      "url": "shelves/foreign-languages/reference/pronombres-espanoles.html",
+      "status": "published",
+      "showOnHome": false,
+      "language": "испанский",
+      "order": 6
+    },
+    {
       "id": "prepositions",
       "title": "English Prepositions",
       "description": "Справочник по английским предлогам места, времени и движения: правила, примеры, устойчивые сочетания и задания для самопроверки.",
