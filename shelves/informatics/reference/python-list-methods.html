@@ -2136,7 +2136,8 @@
       if (!initial) {
         const heading = $('#card h1');
         heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        const target = document.querySelector('.main') || $('#card');
+        target.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       }
     }
 
