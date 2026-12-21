@@ -9,3 +9,6 @@ Thumbs.db
 # Local test output
 .pytest_cache/
 __pycache__/
+
+# Local drafts
+in_process/
