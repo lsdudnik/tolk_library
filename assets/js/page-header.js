@@ -85,3 +85,44 @@
     root.style.setProperty("--page-header-height", `${header.offsetHeight}px`);
   }).observe(header);
 })();
+
+(() => {
+  if (new URLSearchParams(location.search).get("embed") === "1") return;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const snow = document.createElement("div");
+  snow.setAttribute("aria-hidden", "true");
+  snow.style.cssText = "position:fixed;inset:0;overflow:clip;pointer-events:none;z-index:1000";
+
+  const arms = Array.from({ length: 6 }, (_, i) =>
+    `<path transform="rotate(${i * 60})" d="M0 0V-11 M-3-10L0-7L3-10 M-2.5-6L0-4L2.5-6"/>`
+  ).join("");
+  const crystal = `<svg viewBox="-12 -12 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round">${arms}</svg>`;
+
+  function updateSnow() {
+    snow.replaceChildren();
+    if (reducedMotion.matches) {
+      snow.remove();
+      return;
+    }
+    const count = Math.min(85, Math.ceil(innerWidth / 17));
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement("span");
+      const size = 11 + Math.random() * 9;
+      flake.innerHTML = crystal;
+      const drift = Math.random() * 80 - 40;
+      const duration = 13000 + Math.random() * 13000;
+      flake.style.cssText = `position:absolute;left:${Math.random() * 100}%;width:${size}px;height:${size}px;
+        filter:drop-shadow(0 0 1px #83b1d6b3) drop-shadow(0 0 2px #a5d1f380);opacity:${size / 24};rotate:${Math.random() * 60}deg`;
+      snow.append(flake);
+      flake.animate([
+        { transform: "translateY(-24px)" },
+        { transform: `translate(${drift}px, 50vh)` },
+        { transform: "translateY(calc(100vh + 10px))" }
+      ], { duration, delay: -Math.random() * duration, iterations: Infinity });
+    }
+    document.body.append(snow);
+  }
+
+  reducedMotion.addEventListener("change", updateSnow);
+  updateSnow();
+})();

@@ -74,6 +74,34 @@
   ]
 }
 </script>
+  <style>
+    .home-cover-art { position:relative; }
+    .home-cover-art::before, .home-cover-art::after {
+      content:"";
+      position:absolute;
+      pointer-events:none;
+      left:25.57%;
+      top:-10.2%;
+      width:80.11%;
+      aspect-ratio:2;
+      background:url("/assets/images/home-robot-hat.png") center / contain no-repeat;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .home-cover-art::before { clip-path:polygon(0 0,100% 0,100% 48%,82% 55%,75% 75%,75% 100%,0 100%); }
+      .home-cover-art::after {
+        clip-path:polygon(100% 47%,100% 100%,74% 100%,74% 74%,81% 54%);
+        transform-origin:79% 65%;
+        animation: pompom-sway 3.6s ease-in-out infinite alternate;
+      }
+      @keyframes pompom-sway {
+        from { transform:rotate(-3deg); }
+        to { transform:rotate(3deg); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .home-cover-art::after { content:none; }
+    }
+  </style>
 </head>
 <body>
   <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><symbol id="format-book-icon" viewBox="0 0 231.796 297.282"><path d="M0 44.347 C0 19.855 19.855 0 44.347 0 L228.371 0 C229.524 0 230.666 0.044 231.796 0.13 L231.796 21.02 L48.419 21.02 C36.596 21.02 27.011 30.604 27.011 42.428 C27.011 54.251 36.596 63.836 48.419 63.836 L231.796 63.836 L231.796 297.151 C230.666 297.238 229.524 297.282 228.371 297.282 L44.347 297.282 C19.855 297.282 0 277.427 0 252.934 Z" fill="currentColor"/></symbol></svg>
@@ -81,7 +109,161 @@
     <section class="intro home-cover" aria-labelledby="page-title">
       <div class="home-cover-copy">
         <p class="eyebrow">Библиотека полезного</p>
-        <h1 id="page-title">Всё нужное — <br><span>по полочкам</span></h1>
+        <h1 id="page-title"><span style="position:relative;display:inline-block;color:inherit">Всё нужное —<svg class="holiday-thread" aria-hidden="true" focusable="false" viewBox="0 0 480 32" preserveAspectRatio="none" style="bottom:-.15em;height:.3em">
+          <style>
+            .holiday-thread { position:absolute; left:0; width:100%; overflow:visible; pointer-events:none; }
+            .holiday-thread .bulb-glow { opacity:.65; }
+            @media (prefers-reduced-motion: no-preference) {
+              .holiday-thread .bulb-glow { animation: warm-light var(--period) ease-in-out var(--delay) infinite; }
+              @keyframes warm-light {
+                0%, 100% { opacity:.36; }
+                16% { opacity:.92; }
+                27% { opacity:.57; }
+                39% { opacity:.81; }
+                62% { opacity:.28; }
+                81% { opacity:1; }
+              }
+            }
+          </style>
+          <defs>
+            <radialGradient id="warm-halo">
+              <stop stop-color="#ffb648"/>
+              <stop offset=".36" stop-color="#ffb648" stop-opacity=".48"/>
+              <stop offset="1" stop-color="#ffb648" stop-opacity="0"/>
+            </radialGradient>
+            <g id="glass-light">
+              <path d="M0 0v4" stroke="#554935" stroke-width="2"/>
+              <path d="M-3 5Q-9 12 0 20Q9 12 3 5Z" fill="currentColor"/>
+              <path d="M-2 8Q-4 11-1 15" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cy="12" rx="2" ry="4" fill="#fff4bc" opacity=".78"/>
+              <rect x="-3" y="2" width="6" height="4" rx="1" fill="#947343"/>
+              <path d="M-2 3h4" stroke="#ffdc88"/>
+            </g>
+          </defs>
+          <path d="M0 1q80 16 160 0q80 20 160 0q80 14 160 0" fill="none" stroke="#625844" stroke-width="1.4"/>
+          <g transform="translate(16 3.88) rotate(13)" color="#da4634" style="--period:3.92s;--delay:-3.74s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(48 7.72) rotate(-6)" color="#159c8c" style="--period:6.15s;--delay:-2.10s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(80 9.00) rotate(5)" color="#ffac15" style="--period:4.93s;--delay:-4.11s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(112 7.72) rotate(-14)" color="#477bb9" style="--period:4.87s;--delay:-4.25s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(144 3.88) rotate(8)" color="#da4634" style="--period:4.79s;--delay:-3.26s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(176 4.60) rotate(13)" color="#159c8c" style="--period:4.98s;--delay:-4.38s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(208 9.40) rotate(-6)" color="#ffac15" style="--period:5.95s;--delay:-1.97s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(240 11.00) rotate(5)" color="#477bb9" style="--period:5.08s;--delay:-3.28s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(272 9.40) rotate(-14)" color="#da4634" style="--period:5.00s;--delay:-2.60s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(304 4.60) rotate(8)" color="#159c8c" style="--period:5.30s;--delay:-4.16s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(336 3.52) rotate(13)" color="#ffac15" style="--period:4.32s;--delay:-2.74s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(368 6.88) rotate(-6)" color="#477bb9" style="--period:3.77s;--delay:-2.32s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(400 8.00) rotate(5)" color="#da4634" style="--period:5.83s;--delay:-2.66s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(432 6.88) rotate(-14)" color="#159c8c" style="--period:5.15s;--delay:-1.68s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(464 3.52) rotate(8)" color="#ffac15" style="--period:5.80s;--delay:-2.33s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+        </svg></span> <br><span style="position:relative;display:inline-block">по полочкам<svg class="holiday-thread" aria-hidden="true" focusable="false" viewBox="0 0 480 32" preserveAspectRatio="none" style="bottom:max(-17px,-.21em);height:min(23px,.34em)">
+          <path d="M0 1q80 16 160 0q80 20 160 0q80 14 160 0" fill="none" stroke="#625844" stroke-width="1.4"/>
+          <g transform="translate(16 3.88) rotate(13)" color="#da4634" style="--period:4.63s;--delay:-0.46s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(48 7.72) rotate(-6)" color="#159c8c" style="--period:3.76s;--delay:-2.78s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(80 9.00) rotate(5)" color="#ffac15" style="--period:4.76s;--delay:-0.75s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(112 7.72) rotate(-14)" color="#477bb9" style="--period:4.74s;--delay:-3.35s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(144 3.88) rotate(8)" color="#da4634" style="--period:3.86s;--delay:-0.06s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(176 4.60) rotate(13)" color="#159c8c" style="--period:5.73s;--delay:-0.73s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(208 9.40) rotate(-6)" color="#ffac15" style="--period:6.29s;--delay:-5.71s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(240 11.00) rotate(5)" color="#477bb9" style="--period:6.22s;--delay:-5.99s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(272 9.40) rotate(-14)" color="#da4634" style="--period:5.25s;--delay:-1.02s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(304 4.60) rotate(8)" color="#159c8c" style="--period:6.18s;--delay:-2.14s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(336 3.52) rotate(13)" color="#ffac15" style="--period:4.72s;--delay:-0.84s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(368 6.88) rotate(-6)" color="#477bb9" style="--period:4.01s;--delay:-1.43s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(400 8.00) rotate(5)" color="#da4634" style="--period:5.44s;--delay:-1.87s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(432 6.88) rotate(-14)" color="#159c8c" style="--period:5.85s;--delay:-2.70s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+          <g transform="translate(464 3.52) rotate(8)" color="#ffac15" style="--period:4.85s;--delay:-3.02s">
+            <ellipse class="bulb-glow" cy="12" rx="18" ry="20" fill="url(#warm-halo)"/>
+            <use href="#glass-light"/>
+          </g>
+        </svg></span></h1>
         <p class="intro-copy">Интерактивные материалы для объяснения, практики и проверки знаний. Подходят для работы в классе, на онлайн-доске и для самостоятельных занятий в браузере.</p>
         <div class="home-cover-actions">
           <a class="scroll-cue" href="#shelves"><span aria-hidden="true">↓</span> К полкам</a>
