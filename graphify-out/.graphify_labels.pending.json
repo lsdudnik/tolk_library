@@ -24,5 +24,6 @@
   "22": "page-header.js",
   "23": "SECURITY.md",
   "24": "site-chrome.js",
-  "25": "paronyms-dict.js"
+  "25": "paronyms-dict.js",
+  "26": "make_og_materials.py"
 }

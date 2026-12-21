@@ -1,18 +1,18 @@
-# Graph Report - tolk_library  (2026-12-21)
+# Graph Report - tolk_library  (2026-12-22)
 
 ## Corpus Check
-- 54 files · ~431,510 words
+- 54 files · ~432,135 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 97 file(s) not represented in the graph (top: (none) 78, .woff2 17, .apng 1)
-- WARNING: 97 of 326 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 97 of 328 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 442 nodes · 809 edges · 26 communities (17 shown, 9 thin omitted)
+- 443 nodes · 812 edges · 27 communities (17 shown, 10 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `276a83fa`
+- Built from commit: `285a1891`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,6 +39,7 @@
 - Сторонние лицензии
 - images/README.md
 - SECURITY.md
+- make_og_materials.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `main()` - 19 edges
@@ -67,15 +68,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 9 thin omitted)
+## Communities (27 total, 10 thin omitted)
 
 ### Community 0 - "mathematics/trainer/zauchka/script.js"
 Cohesion: 0.10
 Nodes (47): addShortcut(), addStickerEvent(), allFacts, button(), byId(), expression(), fact(), factors (+39 more)
 
 ### Community 1 - "check_site.py"
-Cohesion: 0.08
-Nodes (29): check_bookmark_icons(), check_canonicals(), check_catalog_descriptions(), check_critical_preloads(), check_font_formats(), check_material_typography(), check_metadata_files(), check_og_images() (+21 more)
+Cohesion: 0.10
+Nodes (27): check_bookmark_icons(), check_canonicals(), check_catalog_descriptions(), check_critical_preloads(), check_font_formats(), check_material_typography(), check_metadata_files(), check_og_images() (+19 more)
 
 ### Community 2 - "foreign-languages/trainer/zauchka/script.js"
 Cohesion: 0.09
@@ -103,7 +104,7 @@ Nodes (19): BASE, jobs, local-links, name, runs-on, steps, name, on (+11 more)
 
 ### Community 8 - "catalog.js"
 Cohesion: 0.16
-Nodes (13): createArrivalBook(), createArrivalCard(), createBookCard(), initLibrarySearch(), createResult(), render(), resultsUrl(), mountSearchFilter() (+5 more)
+Nodes (14): appendArrivalText(), createArrivalBook(), createArrivalCard(), createBookCard(), initLibrarySearch(), createResult(), render(), resultsUrl() (+6 more)
 
 ### Community 9 - "Правила нового материала"
 Cohesion: 0.15
@@ -138,7 +139,7 @@ Cohesion: 0.83
 Nodes (3): closeItem(), resetPreview(), sync()
 
 ## Knowledge Gaps
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -148,7 +149,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `mathematics/trainer/zauchka/script.js` be split into smaller, more focused modules?**
   _Cohesion score 0.10204081632653061 - nodes in this community are weakly interconnected._
 - **Should `check_site.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08287961282516637 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10289115646258504 - nodes in this community are weakly interconnected._
 - **Should `foreign-languages/trainer/zauchka/script.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09438775510204081 - nodes in this community are weakly interconnected._
 - **Should `Правила для агентов` be split into smaller, more focused modules?**
