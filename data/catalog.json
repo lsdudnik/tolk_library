@@ -44,6 +44,10 @@
     {
       "id": "chemistry",
       "name": "Химия"
+    },
+    {
+      "id": "tolkovoe-buro",
+      "name": "Толковое бюро"
     }
   ],
   "sections": [
@@ -133,6 +137,15 @@
       "eyebrow": "ЕГЭ · перевод баллов",
       "description": "Отметьте выполненные задания, чтобы перевести набранные первичные баллы в тестовые и узнать свой результат.",
       "displayMode": "exam-spines"
+    },
+    {
+      "id": "tolkovoe-buro",
+      "name": "Толковое бюро",
+      "showOnHome": false,
+      "order": 10,
+      "homeAnchor": "tolkovoe-buro",
+      "eyebrow": "Дела · расследования",
+      "emptyMessage": "Скоро здесь появятся новые дела Толкового бюро."
     }
   ],
   "formats": [
@@ -1605,6 +1618,35 @@
       "order": 16,
       "homeOrder": 30,
       "scaleLabel": "Химия"
+    },
+    {
+      "id": "buro-case-3112",
+      "title": "Дело № 31/12",
+      "coverTitle": "Дело № 31/12",
+      "coverNote": "31/12",
+      "coverSeries": "Толковое бюро",
+      "coverLead": "Новый год подал заявление об отказе от исполнения своих обязанностей.",
+      "coverMarks": ["Заявка № 314", "31 декабря · 21:40"],
+      "coverArt": [
+        "shelves/tolkovoe-buro/3112/art/cover-square.webp",
+        "shelves/tolkovoe-buro/3112/art/cover-bureau.webp"
+      ],
+      "description": "Раскройте дело № 31/12 вместе с Толковым бюро! Исследуйте город, общайтесь с его жителями, собирайте улики и решайте головоломки, чтобы выяснить, что же произошло.\n\nВ сюжетном режиме вас будут направлять по ходу расследования, а в свободном вы сами решаете, куда отправиться и за какую зацепку взяться.\n\nИгру можно пройти самостоятельно или устроить совместное расследование с учениками любого класса.",
+      "subjectId": "tolkovoe-buro",
+      "sectionId": "tolkovoe-buro",
+      "formatId": "quest",
+      "keywords": ["толковое бюро", "дело 31/12", "квест", "расследование", "логика"],
+      "url": "shelves/tolkovoe-buro/3112/Buro-Game.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 1,
+      "coverFormatNote": "Дело"
     }
-  ]
+  ],
+  "featuredArrival": {
+    "enabled": true,
+    "eyebrow": "Толковое бюро",
+    "label": "Специальное поступление",
+    "materialIds": ["buro-case-3112"]
+  }
 }

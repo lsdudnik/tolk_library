@@ -1,18 +1,18 @@
 # Graph Report - tolk_library  (2026-12-21)
 
 ## Corpus Check
-- 52 files · ~393,926 words
+- 54 files · ~431,510 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 90 file(s) not represented in the graph (top: (none) 71, .woff2 17, .apng 1)
-- WARNING: 90 of 302 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 97 file(s) not represented in the graph (top: (none) 78, .woff2 17, .apng 1)
+- WARNING: 97 of 326 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 427 nodes · 792 edges · 26 communities (17 shown, 9 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.84)
+- 442 nodes · 809 edges · 26 communities (17 shown, 9 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `588d611b`
+- Built from commit: `276a83fa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,7 +30,7 @@
 - timeline.js
 - Толковая методичка
 - home-likes.js
-- make_og_materials.py
+- vite.config.ts
 - cookie-consent.js
 - Как предлагать изменения
 - План готовности к открытому развитию
@@ -48,18 +48,20 @@
 5. `byId()` - 13 edges
 6. `byId()` - 13 edges
 7. `nextExercise()` - 12 edges
-8. `nextRound()` - 11 edges
+8. `pairs()` - 11 edges
 9. `nextRound()` - 11 edges
-10. `pairs()` - 11 edges
+10. `nextRound()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `BuroFX` --indirect_call--> `sync()`  [INFERRED]
+  shelves/tolkovoe-buro/3112/fx.js → assets/js/catalog.js
 - `affected_pages()` --calls--> `PageParser`  [EXTRACTED]
+  scripts/check_typography.py → scripts/check_site.py
+- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 - `affected_pages()` --calls--> `resolve_target()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 - `serve()` --calls--> `resolve_target()`  [EXTRACTED]
-  scripts/check_typography.py → scripts/check_site.py
-- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 
 ## Import Cycles
@@ -72,8 +74,8 @@ Cohesion: 0.10
 Nodes (47): addShortcut(), addStickerEvent(), allFacts, button(), byId(), expression(), fact(), factors (+39 more)
 
 ### Community 1 - "check_site.py"
-Cohesion: 0.10
-Nodes (27): check_bookmark_icons(), check_canonicals(), check_catalog_descriptions(), check_critical_preloads(), check_font_formats(), check_material_typography(), check_metadata_files(), check_og_images() (+19 more)
+Cohesion: 0.08
+Nodes (29): check_bookmark_icons(), check_canonicals(), check_catalog_descriptions(), check_critical_preloads(), check_font_formats(), check_material_typography(), check_metadata_files(), check_og_images() (+21 more)
 
 ### Community 2 - "foreign-languages/trainer/zauchka/script.js"
 Cohesion: 0.09
@@ -100,8 +102,8 @@ Cohesion: 0.10
 Nodes (19): BASE, jobs, local-links, name, runs-on, steps, name, on (+11 more)
 
 ### Community 8 - "catalog.js"
-Cohesion: 0.22
-Nodes (8): createBookCard(), initLibrarySearch(), createResult(), render(), resultsUrl(), mountSearchFilter(), renderHome(), renderSectionCatalog()
+Cohesion: 0.16
+Nodes (13): createArrivalBook(), createArrivalCard(), createBookCard(), initLibrarySearch(), createResult(), render(), resultsUrl(), mountSearchFilter() (+5 more)
 
 ### Community 9 - "Правила нового материала"
 Cohesion: 0.15
@@ -142,11 +144,11 @@ Nodes (3): closeItem(), resetPreview(), sync()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Правила нового материала` connect `Правила нового материала` to `Правила для агентов`?**
-  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Should `mathematics/trainer/zauchka/script.js` be split into smaller, more focused modules?**
   _Cohesion score 0.10204081632653061 - nodes in this community are weakly interconnected._
 - **Should `check_site.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10289115646258504 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08287961282516637 - nodes in this community are weakly interconnected._
 - **Should `foreign-languages/trainer/zauchka/script.js` be split into smaller, more focused modules?**
   _Cohesion score 0.09438775510204081 - nodes in this community are weakly interconnected._
 - **Should `Правила для агентов` be split into smaller, more focused modules?**

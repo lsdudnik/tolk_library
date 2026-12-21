@@ -383,6 +383,146 @@
     return item;
   }
 
+  function appendArrivalText(element, text) {
+    for (const part of text.split(/(№\s*\d+(?:\/\d+)?)/)) {
+      if (/^№\s*\d/.test(part)) {
+        const number = document.createElement("span");
+        number.className = "case-number";
+        number.textContent = part;
+        element.append(number);
+      } else {
+        element.append(part);
+      }
+    }
+  }
+
+  function createArrivalBook(material, catalog) {
+    const item = document.createElement("div");
+    item.className = "book-item arrival-book";
+
+    const volume = document.createElement("div");
+    volume.className = "book-volume";
+
+    const cover = document.createElement("a");
+    cover.className = "book book--arrival book-cover";
+    cover.href = materialLink(material);
+    cover.setAttribute("aria-label", `Открыть материал: ${material.title}`);
+
+    const inner = document.createElement("span");
+    inner.className = "arrival-cover-inner";
+    const series = document.createElement("span");
+    series.className = "arrival-cover-series";
+    series.textContent = material.coverSeries
+      || catalog.subjects.find((entry) => entry.id === material.subjectId)?.name
+      || "";
+    const title = document.createElement("span");
+    title.className = "arrival-cover-title";
+    appendArrivalText(title, material.coverTitle || material.title);
+
+    const evidence = document.createElement("span");
+    evidence.className = "arrival-cover-evidence";
+    (material.coverArt || []).forEach((src) => {
+      const image = document.createElement("img");
+      image.src = new URL(src, siteRoot).href;
+      image.alt = "";
+      evidence.append(image);
+    });
+
+    const marks = document.createElement("span");
+    marks.className = "arrival-cover-marks";
+    (material.coverMarks || []).forEach((text) => {
+      const mark = document.createElement("span");
+      appendArrivalText(mark, text);
+      marks.append(mark);
+    });
+
+    const lead = document.createElement("span");
+    lead.className = "arrival-cover-lead";
+    lead.textContent = material.coverLead || "";
+    inner.append(series, title, evidence, marks, lead);
+    cover.append(inner);
+    volume.append(cover);
+    item.append(volume);
+    return item;
+  }
+
+  function createArrivalCard(material, catalog) {
+    const card = document.createElement("article");
+    card.className = "arrival-feature";
+    card.setAttribute("aria-label", material.title);
+    card.append(createArrivalBook(material, catalog));
+
+    const copy = document.createElement("div");
+    copy.className = "arrival-copy";
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = material.coverSeries
+      || catalog.subjects.find((entry) => entry.id === material.subjectId)?.name
+      || "";
+    const title = document.createElement("h4");
+    title.className = "arrival-copy-title";
+    appendArrivalText(title, material.title);
+    copy.append(eyebrow, title);
+    (material.description || "").split(/\n\s*\n/).filter(Boolean).forEach((text) => {
+      const paragraph = document.createElement("p");
+      paragraph.className = "arrival-copy-description";
+      appendArrivalText(paragraph, text);
+      copy.append(paragraph);
+    });
+    const link = document.createElement("a");
+    link.className = "arrival-open";
+    link.href = materialLink(material);
+    link.append(document.createTextNode("Начать расследование "));
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(arrow);
+    copy.append(link);
+    card.append(copy);
+    return card;
+  }
+
+  function renderFeaturedArrival(catalog, host, observer) {
+    const arrival = catalog.featuredArrival;
+    if (!arrival?.enabled || !Array.isArray(arrival.materialIds)) return;
+    const byId = new Map(catalog.materials.map((material) => [material.id, material]));
+    const materials = arrival.materialIds.map((id) => byId.get(id)).filter(Boolean);
+    if (!materials.length) return;
+
+    const wrapper = document.createElement("section");
+    wrapper.className = "shelf-section shelf-section--arrival";
+    wrapper.id = "special-arrival";
+    wrapper.setAttribute("aria-labelledby", "section-title-special-arrival");
+
+    const heading = document.createElement("div");
+    heading.className = "shelf-heading";
+    const snowflake = document.createElement("span");
+    snowflake.className = "shelf-index shelf-index--snowflake";
+    snowflake.setAttribute("aria-hidden", "true");
+    snowflake.innerHTML = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+      <path d="M16 2v28M3.9 9l24.2 14M3.9 23l24.2-14"/>
+      <path d="m16 6-3 3m3-3 3 3M16 26l-3-3m3 3 3-3M6.6 11.5l.4-4.2m-.4 4.2 4.1-.8M25.4 20.5l-.4 4.2m.4-4.2-4.1.8M6.6 20.5l4.1.8m-4.1-.8.4 4.2M25.4 11.5l-4.1-.8m4.1.8-.4-4.2"/>
+    </svg>`;
+    const headingCopy = document.createElement("div");
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = arrival.eyebrow || "Новое";
+    const title = document.createElement("h3");
+    title.id = "section-title-special-arrival";
+    title.textContent = arrival.label || "Специальное поступление";
+    headingCopy.append(eyebrow, title);
+    const count = document.createElement("span");
+    count.className = "shelf-caption";
+    count.textContent = `${materials.length} ${getMaterialForm(materials.length)}`;
+    heading.append(snowflake, headingCopy, count);
+    wrapper.append(heading);
+
+    materials.forEach((material) => wrapper.append(createArrivalCard(material, catalog)));
+    if (observer) wrapper.classList.add("shelf-awaiting-view");
+    host.append(wrapper);
+    observer?.observe(wrapper);
+  }
+
   function renderFormatLegend(catalog) {
     const list = document.querySelector("[data-format-list]");
     if (!list) return;
@@ -415,10 +555,13 @@
         }
       })
       : null;
+    const visibleSections = catalog.sections.filter((section) => section.showOnHome !== false);
     const sectionCount = document.querySelector("[data-section-count]");
-    if (sectionCount) sectionCount.textContent = `${catalog.sections.length} разделов`;
+    if (sectionCount) sectionCount.textContent = `${visibleSections.length} разделов`;
 
-    catalog.sections.slice().sort((a, b) => a.order - b.order).forEach((section) => {
+    renderFeaturedArrival(catalog, host, shelfObserver);
+
+    visibleSections.slice().sort((a, b) => a.order - b.order).forEach((section) => {
       const published = activeMaterials(catalog, section.id);
       const featured = published.filter((material) => material.showOnHome)
         .sort((a, b) => a.homeOrder - b.homeOrder);

@@ -42,15 +42,15 @@
     "semantic_hash": ""
   },
   "assets/css/styles.css": {
-    "mtime": 1797846274.710655,
-    "seen": 1797848494.608002,
-    "ast_hash": "9eb8a2cbb2a0068cc5ab7cabed71143d",
+    "mtime": 1797854733.0046144,
+    "seen": 1797854748.484158,
+    "ast_hash": "f34d74e200407e39ead0da5a218f0f43",
     "semantic_hash": ""
   },
   "assets/js/catalog.js": {
-    "mtime": 1797846274.7442424,
-    "seen": 1797848494.6080031,
-    "ast_hash": "7afd06a9ebd3b146ac4c05cc5777e4f5",
+    "mtime": 1797854702.259828,
+    "seen": 1797854748.484159,
+    "ast_hash": "1a0afec6060fa32c3b74cc4fccbadac0",
     "semantic_hash": ""
   },
   "assets/js/cookie-consent.js": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "assets/js/page-header.js": {
-    "mtime": 1797846274.7452981,
-    "seen": 1797848494.608006,
-    "ast_hash": "30a9762baebdeefc85b49eeea1bf9d4b",
+    "mtime": 1797849926.3099897,
+    "seen": 1797854336.988224,
+    "ast_hash": "d1589f6fae50d096e712b6a2277fbf93",
     "semantic_hash": ""
   },
   "assets/js/script.js": {
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1797846274.7465465,
-    "seen": 1797848494.608008,
-    "ast_hash": "7fe1b5c5e28a5f11944b48e376b9233a",
+    "mtime": 1797854657.8508832,
+    "seen": 1797854748.484284,
+    "ast_hash": "fd2e83e192c6fa0f62a1225bcb8df945",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -240,9 +240,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797846274.7086904,
-    "seen": 1797848494.608027,
-    "ast_hash": "9ee3b5514a1c0ff3e4bed693c2b156c1",
+    "mtime": 1797854204.9528456,
+    "seen": 1797854336.9889238,
+    "ast_hash": "886bd7d033766cd00abd80886821fd59",
     "semantic_hash": ""
   },
   "SECURITY.md": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1797846274.7472122,
-    "seen": 1797848494.608033,
-    "ast_hash": "c420193465d3d426c1a49377d2b23ab6",
+    "mtime": 1797850743.2461228,
+    "seen": 1797854336.9890618,
+    "ast_hash": "4d3f8652a4d902e44406e07a11ea3ddf",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797846274.7481616,
-    "seen": 1797848494.6080372,
-    "ast_hash": "801c5a603b98701581542989d38db3e9",
+    "mtime": 1797850709.1737287,
+    "seen": 1797854336.989164,
+    "ast_hash": "4f496aa756085aa708cd283a4fd91bf0",
     "semantic_hash": ""
   },
   "licenses/README.md": {
@@ -1263,6 +1263,108 @@
     "mtime": 1797846274.7714715,
     "seen": 1797848494.6081522,
     "ast_hash": "4348c6f395e030d263613e8758416b84",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/fx.js": {
+    "mtime": 1797772076.8057168,
+    "seen": 1797854336.988831,
+    "ast_hash": "b17b36348316eb3f9c1c88630afce29a",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/vite.config.ts": {
+    "mtime": 1797771270.1909266,
+    "seen": 1797854336.988832,
+    "ast_hash": "a5347d07de61fc4a7d18fc7d7f7ba069",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/Buro-Game.html": {
+    "mtime": 1797852618.0450022,
+    "seen": 1797854336.9908469,
+    "ast_hash": "aa498e4742c473f35e041297b2059f58",
+    "semantic_hash": ""
+  },
+  "assets/images/home-robot-hat.png": {
+    "mtime": 1797850653.875026,
+    "seen": 1797854336.990907,
+    "ast_hash": "bb5679a3c12acdf9f1af8998b3ecdd25",
+    "semantic_hash": ""
+  },
+  "generated_images/exec-40f822c9-5965-407b-a42e-2b2e605c0631.png": {
+    "mtime": 1797850592.0338144,
+    "seen": 1797854336.9924102,
+    "ast_hash": "94b3b428abb16083fcd30c232c6b920c",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/cover-bureau.webp": {
+    "mtime": 1797854060.3859725,
+    "seen": 1797854336.992556,
+    "ast_hash": "44061055a26f94421ee679ce088db242",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/cover-square.webp": {
+    "mtime": 1797854060.328631,
+    "seen": 1797854336.992557,
+    "ast_hash": "9527be367d601ffe6449880feb4cfd1c",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/archive.webp": {
+    "mtime": 1797771270.1949992,
+    "seen": 1797854336.992558,
+    "ast_hash": "f5be0c6f876ed031f7ca210ead9edf40",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/bureau.webp": {
+    "mtime": 1797779759.0739698,
+    "seen": 1797854336.9925592,
+    "ast_hash": "fe8c6a1ed55e367e07b828e1e3223cc3",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/conveyor.webp": {
+    "mtime": 1797779759.0732317,
+    "seen": 1797854336.9925601,
+    "ast_hash": "7c206424611e3b03d8508453dbe7f605",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/fox.webp": {
+    "mtime": 1797779759.0726216,
+    "seen": 1797854336.9925609,
+    "ast_hash": "dad53e2e82cc3daa9337bf736be16c5e",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/post.webp": {
+    "mtime": 1797779759.0749521,
+    "seen": 1797854336.9925618,
+    "ast_hash": "d29526a8a3edf8d66d2a11617704f3ca",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/snowmen.webp": {
+    "mtime": 1797779759.0711799,
+    "seen": 1797854336.992563,
+    "ast_hash": "fb9b3592b8f922d30e38c74f63f587ee",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/square.webp": {
+    "mtime": 1797779759.0752852,
+    "seen": 1797854336.992564,
+    "ast_hash": "5280dfe75be6d67b55c008205051fc16",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/sweets.webp": {
+    "mtime": 1797779759.0746443,
+    "seen": 1797854336.992565,
+    "ast_hash": "9f8016f1651c4f482e4f4f65eeace745",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/tower.webp": {
+    "mtime": 1797779759.0701792,
+    "seen": 1797854336.992566,
+    "ast_hash": "60cbefae57d12ceb74534e749f11a4c3",
+    "semantic_hash": ""
+  },
+  "shelves/tolkovoe-buro/3112/art/final/workshop.webp": {
+    "mtime": 1797779759.075887,
+    "seen": 1797854336.992567,
+    "ast_hash": "5c8ee0890cdb22695019d5459046926d",
     "semantic_hash": ""
   }
 }
