@@ -15,7 +15,8 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", ".github"}
+# Generated tooling output and unpublished drafts are not site pages.
+SKIP_DIRS = {".git", ".github", "graphify-out", "in_process"}
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 SITE_ORIGIN = "https://tolk.ldudnik.ru/"
 SITEMAP_NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

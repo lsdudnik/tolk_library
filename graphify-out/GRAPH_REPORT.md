@@ -1,7 +1,7 @@
 # Graph Report - tolk_library  (2026-12-22)
 
 ## Corpus Check
-- 54 files · ~432,135 words
+- 54 files · ~432,169 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 97 file(s) not represented in the graph (top: (none) 78, .woff2 17, .apng 1)
 - WARNING: 97 of 328 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `285a1891`
+- Built from commit: `f1c4ec35`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,11 +58,11 @@
   shelves/tolkovoe-buro/3112/fx.js → assets/js/catalog.js
 - `affected_pages()` --calls--> `PageParser`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
-- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
-  scripts/check_typography.py → scripts/check_site.py
 - `affected_pages()` --calls--> `resolve_target()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 - `serve()` --calls--> `resolve_target()`  [EXTRACTED]
+  scripts/check_typography.py → scripts/check_site.py
+- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 
 ## Import Cycles

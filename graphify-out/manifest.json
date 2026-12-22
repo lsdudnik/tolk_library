@@ -96,9 +96,9 @@
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
-    "mtime": 1797846274.749281,
-    "seen": 1797848494.6080089,
-    "ast_hash": "8fa663c484eb4ff1865ca16d97177534",
+    "mtime": 1797929829.690475,
+    "seen": 1797929844.929605,
+    "ast_hash": "3b35ab5b13cc76442a3d806b03c7850b",
     "semantic_hash": ""
   },
   "scripts/check_typography.py": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1797878023.113029,
-    "seen": 1797878026.67529,
-    "ast_hash": "bf1673f292fe311b9001124fca89dbd2",
+    "mtime": 1797929839.5309744,
+    "seen": 1797929844.930413,
+    "ast_hash": "9437aebc4cb59e04c01b3fa36c8f7c42",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
