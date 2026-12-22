@@ -5475,6 +5475,30 @@ function draw(t) {
   sprite(x, y, false); sprite(k, l, true);
   BuroFX.front(a, room, t, dt, RM);
 
+  {
+    const ex = spots.find(o => o.exit);
+    if (ex) {
+      const ax = ex.u * 10, ay = ex.v * 10 + 3;
+      a.save();
+      a.fillStyle = '#ffe9a8';
+      a.strokeStyle = '#5a2e24';
+      a.lineWidth = 3;
+      a.lineJoin = 'round';
+      a.beginPath();
+      a.moveTo(ax, ay + 16);
+      a.lineTo(ax - 12, ay + 2);
+      a.lineTo(ax - 5, ay + 2);
+      a.lineTo(ax - 5, ay - 10);
+      a.lineTo(ax + 5, ay - 10);
+      a.lineTo(ax + 5, ay + 2);
+      a.lineTo(ax + 12, ay + 2);
+      a.closePath();
+      a.fill();
+      a.stroke();
+      a.restore();
+    }
+  }
+
   a.font = '700 ' + labelPx + 'px Handjet, "Courier New", monospace'; a.textAlign = 'center';
   if (hint) {
     const labels = spots;
