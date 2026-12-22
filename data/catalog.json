@@ -670,6 +670,29 @@
       "order": 6
     },
     {
+      "id": "preguntas-espanoles",
+      "title": "Preguntas y exclamaciones",
+      "description": "Интерактивный справочник по испанским вопросительным словам и восклицаниям: значения, употребление, предлоги, косвенные вопросы, примеры и озвучка.",
+      "subjectId": "foreign-languages",
+      "sectionId": "languages",
+      "formatId": "reference",
+      "keywords": [
+        "испанский",
+        "вопросительные слова",
+        "восклицания",
+        "preguntas",
+        "exclamaciones",
+        "грамматика",
+        "предлоги",
+        "косвенные вопросы"
+      ],
+      "url": "shelves/foreign-languages/reference/preguntas-espanoles.html",
+      "status": "published",
+      "showOnHome": false,
+      "language": "испанский",
+      "order": 8
+    },
+    {
       "id": "prepositions",
       "title": "English Prepositions",
       "description": "Справочник по английским предлогам места, времени и движения: правила, примеры, устойчивые сочетания и задания для самопроверки.",
