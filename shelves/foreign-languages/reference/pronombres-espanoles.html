@@ -40,6 +40,8 @@
     --fs-code: 14px;
     --fs-meta: 12px;
     --fs-hero: 32px;
+    --body-font: 'Zen Maru Gothic', system-ui, sans-serif;
+    --heading-font: 'Unbounded', system-ui, sans-serif;
     --gunmetal: #2D3142;
     --payne: #4F5D75;
     --silver: #BFC0C0;
@@ -64,15 +66,17 @@
   }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    font-family: var(--body-font);
     background: var(--bg);
     color: var(--text);
-    line-height: 1.45;
+    line-height: 1.6;
     padding: 28px 16px 48px;
     -webkit-font-smoothing: antialiased;
   }
 
   .app {
+    width: 100%;
+    min-width: 0;
     max-width: 1160px;
     margin: 0 auto;
   }
@@ -86,19 +90,25 @@
     margin-bottom: 20px;
   }
 
-  .title-block h1 {
-    font-size: 1.7rem;
-    font-weight: 800;
+  h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: 600;
     letter-spacing: -0.02em;
-    color: var(--gunmetal);
-    line-height: 1.15;
   }
 
-  .title-block p {
-    font-size: 0.94rem;
+  .title-block h1 {
+    font-size: clamp(1.375rem, 3vw, var(--fs-title));
+    color: var(--gunmetal);
+    line-height: 1.16;
+  }
+
+  .title-block .material-lead {
+    font-family: var(--body-font);
+    font-size: var(--fs-body);
     color: var(--text-muted);
     margin-top: 4px;
     max-width: 720px;
+    line-height: 1.6;
   }
 
   .header-actions {
@@ -113,7 +123,7 @@
     border: 1.5px solid var(--border);
     background: var(--surface);
     color: var(--gunmetal);
-    font-size: 0.88rem;
+    font-size: var(--fs-hint);
     font-weight: 600;
     padding: 10px 14px;
     border-radius: 12px;
@@ -146,13 +156,13 @@
   }
 
   .audio-hint {
-    font-size: 0.8rem;
+    font-size: var(--fs-hint);
     color: var(--text-muted);
     background: var(--surface);
     border: 1px solid var(--border);
     padding: 8px 12px;
     border-radius: 10px;
-    line-height: 1.3;
+    line-height: 1.5;
   }
 
   /* Tabs / Columns bar */
@@ -175,6 +185,8 @@
     transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
     box-shadow: 0 2px 6px rgba(45, 49, 66, 0.03);
     min-width: 0;
+    font: inherit;
+    font-size: var(--fs-hint);
   }
 
   .tab-btn:hover {
@@ -192,9 +204,9 @@
 
   .tab-btn .tab-title {
     display: block;
-    font-size: 0.9rem;
+    font-size: var(--fs-hint);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.3;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -202,10 +214,10 @@
 
   .tab-btn .tab-sub {
     display: block;
-    font-size: 0.72rem;
+    font-size: var(--fs-meta);
     margin-top: 4px;
     color: var(--text-muted);
-    line-height: 1.25;
+    line-height: 1.4;
   }
 
   .tab-btn.active .tab-sub {
@@ -238,18 +250,18 @@
   }
 
   .panel-title-wrap h2 {
-    font-size: 1.28rem;
-    font-weight: 800;
+    font-size: var(--fs-body);
+    font-weight: 700;
     color: var(--gunmetal);
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    line-height: 1.2;
+    line-height: 1.55;
   }
 
   .case-badge {
-    font-size: 0.74rem;
+    font-size: var(--fs-meta);
     font-weight: 700;
     background: var(--coral-soft);
     color: #B84D20;
@@ -260,9 +272,10 @@
   }
 
   .panel-desc {
-    font-size: 0.92rem;
+    font-size: var(--fs-hint);
     color: var(--text-muted);
     margin-top: 6px;
+    line-height: 1.5;
     max-width: 860px;
   }
 
@@ -271,7 +284,7 @@
     border: 1px solid var(--border);
     background: var(--surface-muted);
     color: var(--gunmetal);
-    font-size: 0.83rem;
+    font-size: var(--fs-hint);
     font-weight: 600;
     padding: 9px 13px;
     border-radius: 10px;
@@ -301,7 +314,7 @@
     border-left: 4px solid var(--payne);
     border-radius: 12px;
     padding: 12px 14px;
-    font-size: 0.87rem;
+    font-size: var(--fs-hint);
     color: #3E4558;
     line-height: 1.55;
   }
@@ -332,14 +345,15 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.93rem;
+    font-size: var(--fs-code);
     min-width: 640px;
+    line-height: 1.45;
   }
 
   thead th {
     background: #F7F8FA;
     color: var(--payne);
-    font-size: 0.76rem;
+    font-size: var(--fs-meta);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -367,7 +381,7 @@
   }
 
   .person-cell {
-    font-size: 0.84rem;
+    font-size: var(--fs-hint);
     font-weight: 700;
     color: var(--payne);
     white-space: nowrap;
@@ -379,7 +393,7 @@
     align-items: center;
     gap: 6px;
     font-weight: 700;
-    font-size: 0.96rem;
+    font-size: var(--fs-body);
     color: var(--gunmetal);
     background: #F7F8FA;
     border: 1px solid #DDE2E8;
@@ -414,7 +428,7 @@
   }
 
   .chip-tag {
-    font-size: 0.67rem;
+    font-size: var(--fs-meta);
     font-weight: 600;
     opacity: 0.85;
     text-transform: uppercase;
@@ -422,7 +436,7 @@
   }
 
   .speak-icon {
-    font-size: 0.78rem;
+    font-size: var(--fs-meta);
     opacity: 0.55;
     line-height: 1;
     flex: 0 0 auto;
@@ -457,10 +471,10 @@
   }
 
   .example-ru {
-    font-size: 0.83rem;
+    font-size: var(--fs-hint);
     color: var(--text-muted);
     margin-top: 5px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   /* Overview matrix */
@@ -490,7 +504,7 @@
   }
 
   .overview-hint {
-    font-size: 0.78rem;
+    font-size: var(--fs-hint);
     color: #7A8496;
     margin-top: 10px;
   }
@@ -507,8 +521,8 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 12px 14px;
-    font-size: 0.86rem;
-    line-height: 1.55;
+    font-size: var(--fs-hint);
+    line-height: 1.5;
     color: #3E4558;
   }
 
@@ -533,7 +547,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    font-size: 0.9rem;
+    font-size: var(--fs-body);
     min-height: 52px;
   }
 
@@ -550,7 +564,7 @@
     margin-top: 18px;
     padding: 0 4px;
     text-align: center;
-    font-size: 0.8rem;
+    font-size: var(--fs-meta);
     color: #6E788A;
     line-height: 1.5;
   }
@@ -565,8 +579,6 @@
     body { padding: 16px 10px 36px; }
     .panel { padding: 14px; }
     .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .title-block h1 { font-size: 1.4rem; }
-    .panel-title-wrap h2 { font-size: 1.15rem; }
     .table-wrap { border-radius: 12px; }
     table { min-width: 580px; }
     thead th, tbody td { padding: 10px 10px; }
@@ -584,7 +596,7 @@
   <header>
     <div class="title-block">
       <h1>Pronombres españoles</h1>
-      <p>Личные, возвратные, притяжательные и другие испанские местоимения — по таблицам, с примерами и озвучкой.</p>
+      <p class="material-lead">Личные, возвратные, притяжательные и другие испанские местоимения — по таблицам, с примерами и озвучкой.</p>
     </div>
     <div class="header-actions">
       <button id="overviewBtn" class="btn-overview" type="button" aria-pressed="false">⊞ Общая таблица</button>
@@ -597,7 +609,7 @@
   <main id="panel" class="panel" aria-live="polite"></main>
 
   <footer>
-    Коралловым выделены формы-ловушки и важные отличия от русского языка.
+    Коралловым выделены формы и случаи, которые часто путают, а также важные отличия от русского языка.
   </footer>
 </div>
 
@@ -615,12 +627,12 @@
       ],
       headers: ["Лицо", "Местоимение", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "yo" }], exEs: "Yo vivo en Madrid, pero él vive en Sevilla.", hl: ["Yo", "él"], exRu: "Я живу в Мадриде, а он живёт в Севилье." },
-        { person: "2 ед.", forms: [{ t: "tú" }], exEs: "¿Y tú qué opinas?", hl: ["tú"], exRu: "А ты что думаешь? (tú с ударением — «ты», без — «твой»)" },
-        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted", trap: true }], exEs: "Usted habla muy bien español.", hl: ["Usted"], exRu: "Вы (уважит.) очень хорошо говорите по-испански." },
-        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Nosotros vamos al cine hoy.", hl: ["Nosotros"], exRu: "Мы (муж./смеш.) идём сегодня в кино." },
-        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "¿Vosotros tenéis frío?", hl: ["Vosotros"], exRu: "Вам холодно? (в Испании; в Латинской Америке — ustedes)" },
-        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes", trap: true }], exEs: "Ellas estudian medicina.", hl: ["Ellas"], exRu: "Они (женщины) изучают медицину." }
+        { person: "1 ед.", forms: [{ t: "yo" }], exEs: "Yo vivo en Madrid, pero él vive en Sevilla.", hl: ["Yo", "él"], exRu: "Я живу в Мадриде, а он живёт в Севилье." },
+        { person: "2 ед.", forms: [{ t: "tú" }], exEs: "¿Y tú qué opinas?", hl: ["tú"], exRu: "А ты что думаешь? (tú с ударением — «ты», без — «твой»)" },
+        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted", trap: true }], exEs: "Usted habla muy bien español.", hl: ["Usted"], exRu: "Вы (уважит.) очень хорошо говорите по-испански." },
+        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Nosotros vamos al cine hoy.", hl: ["Nosotros"], exRu: "Мы (муж./смеш.) идём сегодня в кино." },
+        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "¿Vosotros tenéis frío?", hl: ["Vosotros"], exRu: "Вам холодно? (в Испании; в Латинской Америке — ustedes)" },
+        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes", trap: true }], exEs: "Ellas estudian medicina.", hl: ["Ellas"], exRu: "Они (женщины) изучают медицину." }
       ]
     },
     {
@@ -631,16 +643,16 @@
       desc: "Показывают, что действие направлено на самого субъекта или на друг друга. В инфинитиве местоимение пишется слитно на конце.",
       notes: [
         { type: "normal", html: "<strong>Позиция:</strong> перед личной формой глагола (<em>me levanto</em>). С инфинитивом или герундием возможно два варианта: перед глаголом или слитно после (<em>me quiero duchar</em> = <em>quiero ducharme</em>)." },
-        { type: "trap", html: "<strong>В 3-м лице всегда se:</strong> и для ед. числа (<em>él/ella/usted</em>), и для мн. числа (<em>ellos/ellas/ustedes</em>)." }
+        { type: "trap", html: "<strong>В 3-м лице всегда se:</strong> и для ед. числа (<em>él/ella/usted</em>), и для мн. числа (<em>ellos/ellas/ustedes</em>)." }
       ],
       headers: ["Лицо", "Местоимение", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me levanto a las siete.", hl: ["Me"], exRu: "Я встаю в семь." },
-        { person: "2 ед.", forms: [{ t: "te" }], exEs: "¿Cómo te llamas?", hl: ["te"], exRu: "Как тебя зовут?" },
-        { person: "3 ед.", forms: [{ t: "se", trap: true }], exEs: "Ella se ducha por la mañana.", hl: ["se"], exRu: "Она принимает душ утром." },
-        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos vemos mañana.", hl: ["Nos"], exRu: "Увидимся завтра." },
-        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os quedáis en casa?", hl: ["Os"], exRu: "Вы остаётесь дома? (форма для vosotros)" },
-        { person: "3 мн.", forms: [{ t: "se", trap: true }], exEs: "Ellos se acuestan tarde.", hl: ["se"], exRu: "Они ложатся спать поздно." }
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me levanto a las siete.", hl: ["Me"], exRu: "Я встаю в семь." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "¿Cómo te llamas?", hl: ["te"], exRu: "Как тебя зовут?" },
+        { person: "3 ед.", forms: [{ t: "se", trap: true }], exEs: "Ella se ducha por la mañana.", hl: ["se"], exRu: "Она принимает душ утром." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos vemos mañana.", hl: ["Nos"], exRu: "Увидимся завтра." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os quedáis en casa?", hl: ["Os"], exRu: "Вы остаётесь дома? (форма для vosotros)" },
+        { person: "3 мн.", forms: [{ t: "se", trap: true }], exEs: "Ellos se acuestan tarde.", hl: ["se"], exRu: "Они ложатся спать поздно." }
       ]
     },
     {
@@ -653,14 +665,14 @@
         { type: "normal", html: "<strong>Род и число:</strong> в 3-м лице согласуется с тем, что заменяем — <em>el libro → <strong>lo</strong></em>, <em>la casa → <strong>la</strong></em>, <em>los libros → <strong>los</strong></em>, <em>las casas → <strong>las</strong></em>." },
         { type: "trap", html: "<strong>Предлог «a» с людьми:</strong> перед конкретным человеком часто ставится <em>a</em> (<em>Veo <strong>a</strong> Juan</em>), но это всё равно прямое дополнение: <em>Lo veo</em>. В Испании для мужчины можно услышать и <em>Le veo</em> (leísmo)." }
       ],
-      headers: ["Лицо", "CD (вин. падеж)", "Пример и перевод"],
+      headers: ["Лицо", "CD (вин. падеж)", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Él me escucha siempre.", hl: ["me"], exRu: "Он меня всегда слушает." },
-        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te llamo luego.", hl: ["Te"], exRu: "Я тебе позже позвоню. (в исп. — прямое дополнение)" },
-        { person: "3 ед.", forms: [{ t: "lo", trap: true }, { t: "la", trap: true }], exEs: "Compro el libro → Lo compro.", hl: ["Lo"], exRu: "Покупаю книгу → Покупаю её (книга муж. рода)." },
-        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos esperan fuera.", hl: ["Nos"], exRu: "Нас ждут снаружи." },
-        { person: "2 мн.", forms: [{ t: "os" }], exEs: "Os invito a cenar.", hl: ["Os"], exRu: "Приглашаю вас на ужин." },
-        { person: "3 мн.", forms: [{ t: "los", trap: true }, { t: "las", trap: true }], exEs: "¿Dónde están las llaves? No las encuentro.", hl: ["las"], exRu: "Где ключи? Я их не нахожу." }
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Él me escucha siempre.", hl: ["me"], exRu: "Он меня всегда слушает." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te llamo luego.", hl: ["Te"], exRu: "Я тебе позже позвоню. (в исп. — прямое дополнение)" },
+        { person: "3 ед.", forms: [{ t: "lo", trap: true }, { t: "la", trap: true }], exEs: "Compro el libro → Lo compro.", hl: ["Lo"], exRu: "Покупаю книгу → Покупаю её (книга муж. рода)." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos esperan fuera.", hl: ["Nos"], exRu: "Нас ждут снаружи." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "Os invito a cenar.", hl: ["Os"], exRu: "Приглашаю вас на ужин." },
+        { person: "3 мн.", forms: [{ t: "los", trap: true }, { t: "las", trap: true }], exEs: "¿Dónde están las llaves? No las encuentro.", hl: ["las"], exRu: "Где ключи? Я их не нахожу." }
       ]
     },
     {
@@ -673,14 +685,14 @@
         { type: "normal", html: "<strong>Нет разделения по роду:</strong> «ему» и «ей» — <strong>le</strong>, «им» — <strong>les</strong>." },
         { type: "trap", html: "<strong>Связка с gustar / doler / encantar:</strong> «мне нравится» → <em><strong>Me</strong> gusta</em>, «ей болит голова» → <em><strong>Le</strong> duele la cabeza</em> (всегда дательный падеж CI)." }
       ],
-      headers: ["Лицо", "CI (дат. падеж)", "Пример и перевод"],
+      headers: ["Лицо", "CI (дат. падеж)", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me gusta el café sin azúcar.", hl: ["Me"], exRu: "Мне нравится кофе без сахара." },
-        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te doy mi número.", hl: ["Te"], exRu: "Я даю тебе свой номер." },
-        { person: "3 ед.", forms: [{ t: "le", trap: true }], exEs: "Le escribo una carta a Ana.", hl: ["Le"], exRu: "Я пишу письмо Ане (ей)." },
-        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos parece buena idea.", hl: ["Nos"], exRu: "Нам это кажется хорошей идеей." },
-        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os duele algo?", hl: ["Os"], exRu: "У вас что-нибудь болит?" },
-        { person: "3 мн.", forms: [{ t: "les", trap: true }], exEs: "Les explico el ejercicio a los alumnos.", hl: ["Les"], exRu: "Я объясняю упражнение ученикам (им)." }
+        { person: "1 ед.", forms: [{ t: "me" }], exEs: "Me gusta el café sin azúcar.", hl: ["Me"], exRu: "Мне нравится кофе без сахара." },
+        { person: "2 ед.", forms: [{ t: "te" }], exEs: "Te doy mi número.", hl: ["Te"], exRu: "Я даю тебе свой номер." },
+        { person: "3 ед.", forms: [{ t: "le", trap: true }], exEs: "Le escribo una carta a Ana.", hl: ["Le"], exRu: "Я пишу письмо Ане (ей)." },
+        { person: "1 мн.", forms: [{ t: "nos" }], exEs: "Nos parece buena idea.", hl: ["Nos"], exRu: "Нам это кажется хорошей идеей." },
+        { person: "2 мн.", forms: [{ t: "os" }], exEs: "¿Os duele algo?", hl: ["Os"], exRu: "У вас что-нибудь болит?" },
+        { person: "3 мн.", forms: [{ t: "les", trap: true }], exEs: "Les explico el ejercicio a los alumnos.", hl: ["Les"], exRu: "Я объясняю упражнение ученикам (им)." }
       ]
     },
     {
@@ -690,15 +702,15 @@
       caseLabel: "Дательный + винительный вместе",
       desc: "Когда в одном предложении два безударных местоимения-дополнения, сначала идёт CI (кому), затем CD (что).",
       notes: [
-        { type: "trap", html: "<strong>Главное правило le / les → se:</strong> перед <em>lo, la, los, las</em> местоимения <em>le</em> и <em>les</em> обязательно превращаются в <strong>se</strong> (<em>Le lo doy</em> — ошибка! Правильно: <strong><em>Se lo doy</em></strong>)." },
-        { type: "normal", html: "<strong>Важно:</strong> это не возвратное <em>se</em>, а замена формы <em>le/les</em>. В Испании также встречается <em>leísmo</em> для людей муж. рода (<em>Le vi</em>), но для предметов остаётся <strong>lo</strong>." }
+        { type: "trap", html: "<strong>Главное правило le / les → se:</strong> перед <em>lo, la, los, las</em> местоимения <em>le</em> и <em>les</em> обязательно превращаются в <strong>se</strong> (<em>Le lo doy</em> — неверно; правильно: <strong><em>Se lo doy</em></strong>)." },
+        { type: "normal", html: "<strong>Важно:</strong> здесь <em>se</em> заменяет форму <em>le/les</em> и не является возвратным местоимением. В Испании также встречается <em>leísmo</em> для людей муж. рода (<em>Le vi</em>), но для предметов остаётся <strong>lo</strong>." }
       ],
       headers: ["Кому (CI)", "Комбинации с lo / la / los / las", "Пример замены"],
       rows: [
         { person: "мне (me)", forms: [{ t: "me lo" }, { t: "me la" }, { t: "me los" }, { t: "me las" }], exEs: "¿Me pasas la sal? — Sí, te la paso.", hl: ["te", "la"], exRu: "Передашь мне соль? — Да, передам её тебе." },
         { person: "тебе (te)", forms: [{ t: "te lo" }, { t: "te la" }, { t: "te los" }, { t: "te las" }], exEs: "Te lo digo en serio.", hl: ["Te", "lo"], exRu: "Я тебе это серьёзно говорю." },
         { person: "ему/ей/Вам (le → se)", forms: [{ t: "se lo", trap: true }, { t: "se la", trap: true }, { t: "se los", trap: true }, { t: "se las", trap: true }], exEs: "Le doy el libro → Se lo doy.", hl: ["Se", "lo"], exRu: "Даю ему/ей книгу → Даю её ему/ей." },
-        { person: "нам (nos)", forms: [{ t: "nos lo" }, { t: "nos la" }, { t: "nos los" }, { t: "nos las" }], exEs: "Nos las compraron ayer.", hl: ["Nos", "las"], exRu: "Нам их (жен. р.) купили вчера." },
+        { person: "нам (nos)", forms: [{ t: "nos lo" }, { t: "nos la" }, { t: "nos los" }, { t: "nos las" }], exEs: "Nos las compraron ayer.", hl: ["Nos", "las"], exRu: "Нам их (жен. р.) купили вчера." },
         { person: "вам (os)", forms: [{ t: "os lo" }, { t: "os la" }, { t: "os los" }, { t: "os las" }], exEs: "Os lo envío por correo.", hl: ["Os", "lo"], exRu: "Я вам это отправлю по почте." },
         { person: "им/Вам (les → se)", forms: [{ t: "se lo", trap: true }, { t: "se la", trap: true }, { t: "se los", trap: true }, { t: "se las", trap: true }], exEs: "Les doy los libros → Se los doy.", hl: ["Se", "los"], exRu: "Даю им книги → Даю их им." }
       ]
@@ -708,19 +720,19 @@
       title: "Предложные",
       sub: "con / para / de…",
       caseLabel: "Косвенные падежи с предлогами",
-      desc: "Используются после любых предлогов (a, de, en, para, por, sin, con). По-русски переводятся род., дат., твор. или предл. падежами.",
+      desc: "Используются после любых предлогов (a, de, en, para, por, sin, con). По-русски переводятся род., дат., твор. или предл. падежами.",
       notes: [
-        { type: "trap", html: "<strong>Особые формы с «con»:</strong> не <em>con mí</em>, а <strong>conmigo</strong>; не <em>con ti</em>, а <strong>contigo</strong>. Форма <strong>consigo</strong> — возвратная (относится к подлежащему: <em>él lo lleva consigo</em>)." },
+        { type: "trap", html: "<strong>Особые формы с «con»:</strong> после <em>con</em> формы <em>con mí</em> и <em>con ti</em> не употребляются: используются <strong>conmigo</strong> и <strong>contigo</strong>. Форма <strong>consigo</strong> — возвратная (относится к подлежащему: <em>él lo lleva consigo</em>)." },
         { type: "normal", html: "<strong>Ударение и исключения:</strong> <strong>mí</strong> пишется с ударением, а <strong>ti</strong> — <strong>без</strong>. После <em>entre</em> и <em>según</em> в нормативной речи используются <em>tú / yo</em> (<em>entre tú y yo</em>)." }
       ],
       headers: ["Лицо", "После предлогов (para / de / con)", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "mí", trap: true }, { t: "conmigo", trap: true }], exEs: "Este regalo es para mí. ¿Vienes conmigo?", hl: ["mí", "conmigo"], exRu: "Этот подарок для меня. Пойдёшь со мной?" },
-        { person: "2 ед.", forms: [{ t: "ti", trap: true }, { t: "contigo", trap: true }], exEs: "No puedo vivir sin ti. Hablo contigo.", hl: ["ti", "contigo"], exRu: "Не могу жить без тебя. Говорю с тобой." },
-        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted" }, { t: "consigo", trap: true, tag: "возвр." }], exEs: "Depende de él. Lo lleva consigo.", hl: ["él", "consigo"], exRu: "Зависит от него. Он носит это с собой (возвр.)." },
-        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Es importante para nosotros.", hl: ["nosotros"], exRu: "Это важно для нас." },
-        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "He preparado esto para vosotros.", hl: ["vosotros"], exRu: "Я приготовил это для вас." },
-        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes" }], exEs: "Vivo cerca de ellos.", hl: ["ellos"], exRu: "Я живу рядом с ними." }
+        { person: "1 ед.", forms: [{ t: "mí", trap: true }, { t: "conmigo", trap: true }], exEs: "Este regalo es para mí. ¿Vienes conmigo?", hl: ["mí", "conmigo"], exRu: "Этот подарок для меня. Пойдёшь со мной?" },
+        { person: "2 ед.", forms: [{ t: "ti", trap: true }, { t: "contigo", trap: true }], exEs: "No puedo vivir sin ti. Hablo contigo.", hl: ["ti", "contigo"], exRu: "Не могу жить без тебя. Говорю с тобой." },
+        { person: "3 ед.", forms: [{ t: "él" }, { t: "ella" }, { t: "usted" }, { t: "consigo", trap: true, tag: "возвр." }], exEs: "Depende de él. Lo lleva consigo.", hl: ["él", "consigo"], exRu: "Зависит от него. Он носит это с собой (возвр.)." },
+        { person: "1 мн.", forms: [{ t: "nosotros" }, { t: "nosotras" }], exEs: "Es importante para nosotros.", hl: ["nosotros"], exRu: "Это важно для нас." },
+        { person: "2 мн.", forms: [{ t: "vosotros" }, { t: "vosotras" }], exEs: "He preparado esto para vosotros.", hl: ["vosotros"], exRu: "Я приготовил это для вас." },
+        { person: "3 мн.", forms: [{ t: "ellos" }, { t: "ellas" }, { t: "ustedes" }], exEs: "Vivo cerca de ellos.", hl: ["ellos"], exRu: "Я живу рядом с ними." }
       ]
     },
     {
@@ -731,16 +743,16 @@
       desc: "Краткие формы (mi, tu, su…) ставятся перед существительным. Ударные (mío, tuyo, suyo…) — после существительного или самостоятельно.",
       notes: [
         { type: "normal", html: "<strong>nuestro / vuestro:</strong> по форме совпадают в позиции до и после существительного; после существительного часто звучит как уточнение или акцент (<em>un amigo nuestro</em>)." },
-        { type: "trap", html: "<strong>Ловушка su / sus:</strong> может значить «его», «её», «их» и «Ваш». При неоднозначности уточняют: <em>la casa <strong>de él / de ella / de usted / de ellos</strong></em>." }
+        { type: "trap", html: "<strong>Значения su / sus:</strong> может значить «его», «её», «их» и «Ваш». При неоднозначности уточняют: <em>la casa <strong>de él / de ella / de usted / de ellos</strong></em>." }
       ],
-      headers: ["Лицо", "Перед сущ. (краткие)", "После сущ. / сами (ударные)", "Пример и перевод"],
+      headers: ["Лицо", "Перед сущ. (краткие)", "После сущ. / сами (ударные)", "Пример и перевод"],
       rows: [
-        { person: "1 ед.", forms: [{ t: "mi / mis" }], extraForms: [{ t: "mío/a/os/as" }], exEs: "Mi casa es tuya. Es un amigo mío.", hl: ["Mi", "tuya", "mío"], exRu: "Мой дом — твой. Это один мой друг." },
-        { person: "2 ед.", forms: [{ t: "tu / tus" }], extraForms: [{ t: "tuyo/a/os/as" }], exEs: "Tu coche es rápido. ¿Este bolígrafo es tuyo?", hl: ["Tu", "tuyo"], exRu: "Твоя машина быстрая. Эта ручка твоя?" },
-        { person: "3 ед.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Su idea es buena (de él / de ella / de usted).", hl: ["Su"], exRu: "Его / её / Ваша идея хороша." },
-        { person: "1 мн.", forms: [{ t: "nuestro/a/os/as" }], extraForms: [{ t: "nuestro/a/os/as", tag: "та же форма" }], exEs: "Nuestra clase empieza a las diez.", hl: ["Nuestra"], exRu: "Наш урок начинается в десять." },
-        { person: "2 мн.", forms: [{ t: "vuestro/a/os/as" }], extraForms: [{ t: "vuestro/a/os/as", tag: "та же форма" }], exEs: "Vuestros libros están aquí.", hl: ["Vuestros"], exRu: "Ваши книги здесь." },
-        { person: "3 мн.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Es su problema (de ellos / de ustedes).", hl: ["su"], exRu: "Это их / Ваша проблема." }
+        { person: "1 ед.", forms: [{ t: "mi / mis" }], extraForms: [{ t: "mío/a/os/as" }], exEs: "Mi casa es tuya. Es un amigo mío.", hl: ["Mi", "tuya", "mío"], exRu: "Мой дом — твой. Это один мой друг." },
+        { person: "2 ед.", forms: [{ t: "tu / tus" }], extraForms: [{ t: "tuyo/a/os/as" }], exEs: "Tu coche es rápido. ¿Este bolígrafo es tuyo?", hl: ["Tu", "tuyo"], exRu: "Твоя машина быстрая. Эта ручка твоя?" },
+        { person: "3 ед.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Su idea es buena (de él / de ella / de usted).", hl: ["Su"], exRu: "Его / её / Ваша идея хороша." },
+        { person: "1 мн.", forms: [{ t: "nuestro/a/os/as" }], extraForms: [{ t: "nuestro/a/os/as", tag: "та же форма" }], exEs: "Nuestra clase empieza a las diez.", hl: ["Nuestra"], exRu: "Наш урок начинается в десять." },
+        { person: "2 мн.", forms: [{ t: "vuestro/a/os/as" }], extraForms: [{ t: "vuestro/a/os/as", tag: "та же форма" }], exEs: "Vuestros libros están aquí.", hl: ["Vuestros"], exRu: "Ваши книги здесь." },
+        { person: "3 мн.", forms: [{ t: "su / sus", trap: true }], extraForms: [{ t: "suyo/a/os/as", trap: true }], exEs: "Es su problema (de ellos / de ustedes).", hl: ["su"], exRu: "Это их / Ваша проблема." }
       ]
     },
     {
@@ -753,7 +765,7 @@
         { type: "normal", html: "<strong>Три дистанции:</strong> <em>aquí</em> → <strong>este</strong> (этот здесь); <em>ahí</em> → <strong>ese</strong> (тот рядом с тобой); <em>allí</em> → <strong>aquel</strong> (вон тот далеко / давно)." },
         { type: "trap", html: "<strong>Нейтральные esto / eso / aquello:</strong> не ставятся перед существительным. Используются для абстрактного «это» или неизвестного предмета (<em>¿Qué es <strong>esto</strong>?</em>)." }
       ],
-      headers: ["Дистанция", "Муж. род (ед. / мн.)", "Жен. род (ед. / мн.)", "Нейтральное", "Пример и перевод"],
+      headers: ["Дистанция", "Муж. род (ед. / мн.)", "Жен. род (ед. / мн.)", "Нейтральное", "Пример и перевод"],
       rows: [
         { person: "Рядом (aquí)", forms: [{ t: "este" }, { t: "estos" }], extraForms: [{ t: "esta" }, { t: "estas" }], neutral: "esto", exEs: "¿Qué es esto? Me gusta este café.", hl: ["esto", "este"], exRu: "Что это? Мне нравится этот кофе (здесь)." },
         { person: "У тебя (ahí)", forms: [{ t: "ese" }, { t: "esos" }], extraForms: [{ t: "esa" }, { t: "esas" }], neutral: "eso", exEs: "Quiero esa camiseta. Eso es verdad.", hl: ["esa", "Eso"], exRu: "Я хочу ту футболку (рядом с тобой). Это правда." },
@@ -763,12 +775,12 @@
   ];
 
   const OVERVIEW_ROWS = [
-    { person: "1 ед.", sujeto: "yo", refl: "me", cd: "me", ci: "me", prep: "mí (conmigo)", pos: "mi / mío", speakPrep: "mí, conmigo" },
-    { person: "2 ед.", sujeto: "tú", refl: "te", cd: "te", ci: "te", prep: "ti (contigo)", pos: "tu / tuyo", speakPrep: "ti, contigo" },
-    { person: "3 ед.", sujeto: "él / ella / usted", refl: "se", cd: "lo / la", ci: "le", prep: "él / ella / usted (consigo)", pos: "su / suyo", speakPrep: "él, ella, usted, consigo", trapCols: ["cd", "ci", "refl", "pos"] },
-    { person: "1 мн.", sujeto: "nosotros/as", refl: "nos", cd: "nos", ci: "nos", prep: "nosotros/as", pos: "nuestro/a" },
-    { person: "2 мн.", sujeto: "vosotros/as", refl: "os", cd: "os", ci: "os", prep: "vosotros/as", pos: "vuestro/a" },
-    { person: "3 мн.", sujeto: "ellos / ellas / ustedes", refl: "se", cd: "los / las", ci: "les", prep: "ellos / ellas / ustedes", pos: "su / suyo", speakPrep: "ellos, ellas, ustedes", trapCols: ["cd", "ci", "refl", "pos"] }
+    { person: "1 ед.", sujeto: "yo", refl: "me", cd: "me", ci: "me", prep: "mí (conmigo)", pos: "mi / mío", speakPrep: "mí, conmigo" },
+    { person: "2 ед.", sujeto: "tú", refl: "te", cd: "te", ci: "te", prep: "ti (contigo)", pos: "tu / tuyo", speakPrep: "ti, contigo" },
+    { person: "3 ед.", sujeto: "él / ella / usted", refl: "se", cd: "lo / la", ci: "le", prep: "él / ella / usted (consigo)", pos: "su / suyo", speakPrep: "él, ella, usted, consigo", trapCols: ["cd", "ci", "refl", "pos"] },
+    { person: "1 мн.", sujeto: "nosotros/as", refl: "nos", cd: "nos", ci: "nos", prep: "nosotros/as", pos: "nuestro/a" },
+    { person: "2 мн.", sujeto: "vosotros/as", refl: "os", cd: "os", ci: "os", prep: "vosotros/as", pos: "vuestro/a" },
+    { person: "3 мн.", sujeto: "ellos / ellas / ustedes", refl: "se", cd: "los / las", ci: "les", prep: "ellos / ellas / ustedes", pos: "su / suyo", speakPrep: "ellos, ellas, ustedes", trapCols: ["cd", "ci", "refl", "pos"] }
   ];
 
   let activeTab = "cd";
@@ -902,8 +914,8 @@
     const colLabels = [
       { key: "sujeto", label: "Личные (кто?)" },
       { key: "refl", label: "Возвратные (-se)" },
-      { key: "cd", label: "CD (вин. кого/что?)" },
-      { key: "ci", label: "CI (дат. кому?)" },
+      { key: "cd", label: "CD (вин. кого/что?)" },
+      { key: "ci", label: "CI (дат. кому?)" },
       { key: "prep", label: "Предложные" },
       { key: "pos", label: "Притяжательные" }
     ];
