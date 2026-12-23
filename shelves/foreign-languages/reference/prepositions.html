@@ -91,6 +91,7 @@ mark{background:#FBE0D3;font-weight:600}
 <section></section>
 <p class="row"><button id="prev">← Назад</button><button id="next">Дальше →</button></p></div>
 </main>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=s=>document.querySelector(s), S=$('section');
 const E={'где?':'🗺️','когда?':'⏰','куда?':'🚀',at:'📍',on:'🔛',in:'📦',for:'⏳',since:'🚩',during:'🎬',by:'🏁',until:'✋'};
@@ -175,7 +176,11 @@ document.addEventListener('keydown',event=>{
   }
 });
 topics.innerHTML=P.map(([title],i)=>`<button data-n="${i}">${'💡 📍 📦 ⏰ 🚀 ⚖️ 🔗 ⚠️ 🎯 🗒️'.split(' ')[i]} ${title}</button>`).join('');
-function show(i){n=i;topicsToggle.textContent=`Темы · ${P[i][0]}`;[...topics.children].forEach((button,j)=>button.setAttribute('aria-pressed',j===i));S.innerHTML=`<h2>${P[i][0]}</h2>`+P[i][1]();$('#prev').disabled=!i;$('#next').hidden=i==P.length-1;const q=$('#quiz');if(q)start(q.dataset.q)}
+function show(i, source='navigation') {
+ if(i<0 || i>=P.length || (source==='navigation' && i===n)) return;
+ n=i;topicsToggle.textContent=`Темы · ${P[i][0]}`;[...topics.children].forEach((button,j)=>button.setAttribute('aria-pressed',j===i));S.innerHTML=`<h2>${P[i][0]}</h2>`+P[i][1]();$('#prev').disabled=!i;$('#next').hidden=i==P.length-1;const q=$('#quiz');if(q)start(q.dataset.q);
+ if(source!=='exercise') sceneNavigation.finish(i,source,{anchor:S,nav:topics});
+}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.n){
  if(topics.contains(b) && topicsToggle.getAttribute('aria-expanded')==='true'){
@@ -183,9 +188,9 @@ if(d.n){
   topicsToggle.focus({preventScroll:true});
  }
  show(+d.n);
-}else if(b.id=='prev')show(n-1);else if(b.id=='next')show(n+1);
-else if('reset'in d)show(n);
-else if(d.level){L=+d.level;show(n);$(`[data-level="${L}"]`).focus()}else if(d.v)answer(d.v);else if(b.id=='go')go();
+}else if(b.id=='prev')show(n-1,'footer');else if(b.id=='next')show(n+1,'footer');
+else if('reset'in d)show(n,'exercise');
+else if(d.level){L=+d.level;show(n,'exercise');$(`[data-level="${L}"]`).focus()}else if(d.v)answer(d.v);else if(b.id=='go')go();
 else if(d.card){const on=b.textContent!=d.card;b.textContent=on?d.card:d.face;b.setAttribute('aria-pressed',on)}
 else if(d.pos){const [ru,x,y]=POS[d.pos],s=$('.ball').style;s.left=`calc(${x}% - 17px)`;s.top=y+'px';s.zIndex=d.pos=='behind'?1:3;
  const two=d.pos=='between';$('#b2').hidden=!two;if(d.pos=='next to')s.left='calc(50% + 58px)';
@@ -193,7 +198,7 @@ else if(d.pos){const [ru,x,y]=POS[d.pos],s=$('.ball').style;s.left=`calc(${x}% -
 else if(d.move){const [ru,a,z,y=115,y0]=MOVE[d.move],el=$('.ball'),s=el.style;s.transition='none';s.zIndex=3;s.left=a+'%';s.top=(y0??(d.move=='onto'?15:y))+'px';el.offsetWidth;s.transition='';s.left=`calc(${z}% - 17px)`;s.top=y+'px';
  $('.say').textContent=`The ball moves ${d.move} the box. – ${ru}`}
 });
-show(0);
+show(sceneNavigation.initial(P.length),'initial');
 </script>
 </body>
 </html>

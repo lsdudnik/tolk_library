@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+`/shelves/foreign-languages/reference/preposiciones.html` · `/shelves/foreign-languages/reference/prepositions.html` · `/shelves/foreign-languages/trainer/zauchka/` · 2026-12-23 · Chromium, 1440/1024/768/480/390/320 px, reduced motion. Проверены переход со стартового экрана «Заучки» на следующий шаг и возврат, адрес и отступ 12 px. В справочниках проверены все темы в обоих направлениях и выбор из содержания.
+
 `/shelves/history/trainer/zauchka-world/` · `/shelves/history/trainer/zauchka/` · 2026-12-23 · Chromium, 1440/1024/768/480/390/320 px, reduced motion. Проверены переход со стартового экрана «Заучки» на следующий шаг и возврат, адрес и отступ 12 px.
 
 `/shelves/mathematics/trainer/zauchka/` · 2026-12-23 · Chromium, 1440/1024/768/480/390/320 px, reduced motion. Проверены переход со стартового экрана «Заучки» на следующий шаг и возврат, адрес и отступ 12 px.

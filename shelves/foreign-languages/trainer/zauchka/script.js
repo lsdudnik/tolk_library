@@ -109,19 +109,21 @@
     ? $("[data-embed-workspace]") : null;
 
   function showScreen(id) {
+    if (!$("#" + id).hidden) return;
     stopSpeech();
     screens.forEach(s => $("#" + s).hidden = s !== id);
     const stepMap = { "lang-screen": 0, "entry-screen": 1, "review-screen": 2, "study-screen": 3 };
     setStep(stepMap[id] ?? 0);
-    if (document.fullscreenElement === $("#top")) {
-      $("#top").scrollTop = 0;
-    } else if (embedWorkspace) {
+    if (embedWorkspace && !document.fullscreenElement) {
+      history.replaceState(history.state, "", `#s${stepMap[id] + 1}`);
       const top = Math.round(window.scrollY + embedWorkspace.getBoundingClientRect().top);
       document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
       document.documentElement.classList.add("site-embed-aligned");
       window.scrollTo({ top, behavior: "instant" });
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      sceneNavigation.finish(stepMap[id], 'footer', {
+        anchor: $(".workspace"), heading: $("#" + id + " h2")
+      });
     }
   }
 
@@ -897,6 +899,15 @@
   }
 
   initLanguages();
+  // Проверка и учёба доступны только после заполнения списка.
+  if (location.hash && !embedWorkspace) {
+    const initial = sceneNavigation.initial(screens.length);
+    if (initial === 1) {
+      $("#lang-screen").hidden = true;
+      $("#entry-screen").hidden = false;
+      setStep(1);
+    } else history.replaceState(history.state, "", "#s1");
+  }
   renderSaved();
   updateInputCount();
 })();
