@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description"
+    content="Сопоставьте граф с таблицей дорог и найдите кратчайший путь. В практикуме шесть задач с пошаговым разбором и песочница для построения графов.">
+  <title>Графы и таблицы. Задание 1 ЕГЭ по информатике — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/practicum/graphs-practicum.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Графы и таблицы. Задание 1 ЕГЭ по информатике — Толковая методичка">
+  <meta property="og:description"
+    content="Сопоставьте граф с таблицей дорог и найдите кратчайший путь. В практикуме шесть задач с пошаговым разбором и песочница для построения графов.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/practicum/graphs-practicum.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/graphs-practicum.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Графы и таблицы. Задание 1 ЕГЭ по информатике — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Графы и таблицы. Задание 1 ЕГЭ по информатике — Толковая методичка">
+  <meta name="twitter:description"
+    content="Сопоставьте граф с таблицей дорог и найдите кратчайший путь. В практикуме шесть задач с пошаговым разбором и песочница для построения графов.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/graphs-practicum.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+<style>
+:root{
+  --bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+  --or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#146D61;--state:#865C00;--prog:#563DB6;--ok:#146B45;--bad:#AA2840;
+  --body:'Geologica',system-ui,-apple-system,sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',system-ui,sans-serif;
+  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:32px
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
+  color:var(--ink);font:300 var(--fs-body)/1.55 var(--body)
+}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tm{width:min(1440px,calc(100% - 48px));margin:16px auto 36px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+#nav{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-body)/1.55 var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--interface-focus, #4B607F);outline-offset:3px}
+.nav-toggle span{color:var(--oi);font:600 var(--fs-body) var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint)/1.45 var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:600 var(--fs-body)/1.55 var(--body);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--oi);color:#fff;animation:pop .4s}
+
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .45s}
+.card{min-height:calc(100svh - 90px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(18px,3vw,36px);animation:up .4s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{margin:0 0 14px;font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--oi);margin-right:.4em}
+h3{margin:0 0 6px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.02em}
+.lead{font-size:var(--fs-body);font-weight:400;max-width:960px;margin:0 0 14px;line-height:1.65}
+p{margin:0 0 12px}
+.fs{flex:0 0 auto}
+
+.btn{font:600 var(--fs-body)/1.55 var(--body);letter-spacing:.02em;padding:9px 15px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:#FBE0D3;transform:translateY(-2px);box-shadow:0 4px 0 rgba(232,84,22,.22)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.p{background:var(--oi);border-color:var(--oi);color:#fff}.btn.p:hover{background:#80320D;border-color:#80320D}
+.btn.t{border-color:var(--tape);color:var(--tape)}.btn.t:hover{background:#E3F3F0;box-shadow:0 4px 0 rgba(30,142,126,.2)}
+.btn.pr{border-color:var(--prog);color:var(--prog)}.btn.pr:hover{background:#E9E4F8;box-shadow:0 4px 0 rgba(106,79,209,.2)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--interface-focus, #4B607F);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd);flex-wrap:wrap}
+
+.tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:11px 15px;margin:14px 0}
+.tip.t{border-left-color:var(--tape);background:#E6F2EF}
+.tip.p{border-left-color:var(--prog);background:#EFEBF9}
+.tip.s{border-left-color:var(--state);background:#F8F0DB}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-weight:600;color:#fff;overflow-wrap:anywhere;font-size:var(--fs-hint)}
+.pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}.pill.ok{background:var(--ok)}.pill.bad{background:var(--bad)}
+code{font:600 var(--fs-code)/1.45 var(--mono);background:#E6E2D3;padding:2px 6px;border-radius:5px}
+
+/* Карточки и сетки */
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 16px}
+.part{padding:14px;border-radius:6px;border:2px solid;background:#fff;transition:.2s}
+.part:hover{transform:translateY(-3px)}
+.part .sym{font:700 var(--fs-body) var(--mono);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:6px;margin-bottom:8px;color:#fff}
+.part p{margin:0;font-size:var(--fs-hint);color:var(--mut)}
+.part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.t .sym{background:var(--tape)}
+.part.h{border-color:var(--oi)}.part.h h3{color:var(--oi)}.part.h .sym{background:var(--or)}
+.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}.part.p .sym{background:var(--prog)}
+.part.s{border-color:var(--state)}.part.s h3{color:var(--state)}.part.s .sym{background:var(--state)}
+
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.acts b{padding:7px 14px;border-radius:30px;background:#EEE9DA;border:1px solid var(--bd);font-size:var(--fs-hint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;align-items:center}
+.chip{font:600 var(--fs-body)/1.55 var(--body);padding:8px 14px;border-radius:8px;border:2px solid;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{transform:translateY(-2px)}.chip.on{color:#fff}
+.chip.cs{border-color:var(--state)}.chip.cs.on{background:var(--state)}
+.chip.ct{border-color:var(--tape)}.chip.ct.on{background:var(--tape)}
+.chip.ch{border-color:var(--oi)}.chip.ch.on{background:var(--or)}
+.chip.cn{border-color:var(--prog)}.chip.cn.on{background:var(--prog)}
+
+/* Рабочая область графа и таблицы */
+.split{display:grid;grid-template-columns:minmax(290px,1.05fr) minmax(290px,1fr);gap:16px;align-items:start;margin:12px 0}
+.panel{background:#fff;border:2px solid var(--bd);border-radius:8px;padding:12px;position:relative;overflow:hidden}
+.panel.gt{border-color:var(--tape)}
+.panel.mp{border-color:var(--prog)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font:500 var(--fs-hint)/1.45 var(--body);flex-wrap:wrap;color:var(--mut)}
+.panel-head b{color:var(--ink)}
+
+svg.graph{width:100%;height:auto;display:block;user-select:none;background:radial-gradient(circle at 1px 1px,rgba(48,50,54,.08) 1px,transparent 0) 0 0/22px 22px}
+svg.graph .edge{stroke:#6D7278;stroke-width:2.5;transition:stroke .25s,stroke-width .25s,opacity .25s;cursor:pointer}
+svg.graph .edge.hl{stroke:var(--or);stroke-width:4.5}
+svg.graph .edge.ok{stroke:var(--ok);stroke-width:4.5}
+svg.graph .edge.bad{stroke:var(--bad);stroke-width:4.5;stroke-dasharray:6 4}
+svg.graph .edge.dim{opacity:.18}
+svg.graph .wlabel{cursor:pointer}
+svg.graph .wlabel rect{fill:#F5F5F5;stroke:var(--bd);stroke-width:1.2;rx:4;transition:fill .2s,stroke .2s}
+svg.graph .wlabel text{font:700 var(--fs-code) var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.graph .wlabel.hl rect{fill:#FBE0D3;stroke:var(--or);stroke-width:2}
+svg.graph .wlabel.ok rect{fill:#E0F5EA;stroke:var(--ok);stroke-width:2}
+svg.graph .wlabel.bad rect{fill:#FCE9EC;stroke:var(--bad);stroke-width:2}
+svg.graph .wlabel.dim{opacity:.25}
+
+svg.graph .node{cursor:pointer;transition:opacity .25s}
+svg.graph .node circle.main-c{fill:#fff;stroke:var(--tape);stroke-width:3;transition:fill .2s,stroke .2s,stroke-width .2s}
+svg.graph .node text.lbl{font:700 var(--fs-body) var(--mono);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.graph .node text.deg{font:700 var(--fs-meta) var(--mono);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.graph .node .dbadge{fill:var(--state);stroke:#fff;stroke-width:2}
+svg.graph .node .map-tag rect{fill:var(--prog);stroke:#fff;stroke-width:1.5;rx:4}
+svg.graph .node .map-tag text{font:700 var(--fs-meta) var(--mono);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg.graph .node.hl circle.main-c{fill:var(--or);stroke:var(--oi)}
+svg.graph .node.hl text.lbl{fill:#fff}
+svg.graph .node.sel circle.main-c{fill:#FFE9A8;stroke:var(--state);stroke-width:4}
+svg.graph .node.ok circle.main-c{fill:var(--ok);stroke:#125E3B}
+svg.graph .node.ok text.lbl{fill:#fff}
+svg.graph .node.bad circle.main-c{fill:var(--bad);stroke:#7D1E2C}
+svg.graph .node.bad text.lbl{fill:#fff}
+svg.graph .node.dim{opacity:.28}
+svg.graph .node:hover circle.main-c{stroke:var(--or);stroke-width:4}
+
+/* Матрица смежности */
+.mtw{overflow-x:auto}
+table.mat{border-collapse:collapse;width:100%;font:600 var(--fs-code)/1.45 var(--mono);text-align:center}
+table.mat th,table.mat td{border:1px solid var(--bd);padding:6px 5px;min-width:34px;transition:background .2s,color .2s}
+table.mat th{background:#E9E4F8;color:var(--prog);font-size:var(--fs-meta);cursor:pointer}
+table.mat th:hover{background:#D9D0F4}
+table.mat td.diag{background:#EAE7DC;color:#B0ABA0}
+table.mat td.has{background:#F8F6FC;color:var(--ink);font-weight:700;cursor:pointer}
+table.mat td.has:hover{background:#FBE0D3}
+table.mat td.hl,table.mat th.hl{background:#FFE9A8!important;color:var(--ink)!important}
+table.mat td.hl-cell{background:#FBE0D3!important;color:var(--oi)!important;outline:2px solid var(--or);outline-offset:-2px}
+table.mat tr.hl td.has{background:#FFF3CF}
+table.mat td.deg{background:#F8F0DB;color:#8E6100;font-weight:700;cursor:pointer}
+table.mat th.deg{background:#E8D39E;color:#5E4000;cursor:default}
+table.mat td.ok,table.mat th.ok{background:#D5F3E4!important;color:#125E3B!important}
+table.mat td.bad,table.mat th.bad{background:#FCE9EC!important;color:var(--bad)!important}
+table.mat td.edit{cursor:pointer}
+table.mat td.edit:hover{background:#E3F3F0}
+
+/* Пошаговый разбор */
+.steps-box{background:#fff;border:2px solid var(--bd);border-radius:8px;padding:12px 14px;margin:10px 0}
+.step-row{padding:8px 12px;border-radius:6px;margin:6px 0;background:#F4F2EA;border-left:4px solid var(--bd);font-size:var(--fs-hint);cursor:pointer;transition:.2s}
+.step-row:hover{background:#ECE8DA}
+.step-row.on{background:#FFF3CF;border-left-color:var(--state);font-weight:500}
+.step-row.done{background:#E7F6EF;border-left-color:var(--ok)}
+.step-row b{font-family:var(--body);color:var(--ink)}
+
+/* Проверка ответа */
+.check-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#EEE9DA;border-radius:8px;padding:12px 14px;margin-top:12px}
+.check-bar input[type=text],.check-bar input[type=number],.check-bar select{font:500 var(--fs-body)/1.55 var(--body);padding:7px 11px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+.msg{margin:8px 0 0;font-weight:600;font-size:var(--fs-hint)}.msg:empty{display:none}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+
+/* Таблица соответствия */
+.map-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.map-slot{background:#fff;border:2px solid var(--bd);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;min-width:62px;transition:.2s}
+.map-slot label{font:700 var(--fs-meta) var(--mono);color:var(--prog);margin-bottom:4px}
+.map-slot select{font:500 var(--fs-body)/1.55 var(--body);padding:3px 4px;border:1px solid var(--bd);border-radius:4px;background:#F8F7F3;color:var(--ink)}
+.map-slot.ok{border-color:var(--ok);background:#E7F6EF}
+.map-slot.bad{border-color:var(--bad);background:#FCE9EC}
+
+/* Словарь */
+.glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;align-items:start}
+.glossary details{padding:0;border:1px solid var(--bd);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.glossary details[open]{border-color:var(--prog);box-shadow:0 4px 14px rgba(48,50,54,.07)}
+.glossary summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;list-style:none;cursor:pointer;font-weight:600}
+.glossary summary::-webkit-details-marker{display:none}
+.glossary summary::before{content:'＋';display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#EEE9DA;color:var(--oi);font:600 var(--fs-code)/1.45 var(--mono)}
+.glossary details[open] summary::before{content:'−';background:#E9E4F8;color:var(--prog)}
+.glossary .definition{padding:0 16px 14px 48px;color:var(--mut);font-size:var(--fs-hint)}
+.glossary .definition p{margin:0 0 6px}
+.glossary .example{display:inline-block;padding:3px 8px;border-radius:5px;background:#F3F0E8;color:var(--ink);font:500 var(--fs-hint)/1.45 var(--body)}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{40%{transform:scale(1.25)}}
+@media(max-width:1050px){
+  .tm{grid-template-columns:minmax(0,1fr);gap:12px}
+  #nav{position:static;flex-direction:row;align-items:flex-start;padding-bottom:6px}
+  .nav-toggle{width:auto;flex:0 0 auto}
+  .nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:thin}
+  .nav-list>button span{display:none}
+  #nav .nav-list>button{flex:0 0 auto;padding:4px}
+  .split{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .tm{width:calc(100% - 20px);margin:10px auto 24px}
+  .glossary{grid-template-columns:1fr}
+}
+h2,.btn,.panel-head,.msg{overflow-wrap:anywhere;min-width:0}
+.panel,.body,.map-slot{min-width:0}
+.step-row{cursor:default}
+.steps-box:empty{display:none}
+@media(max-width:1050px){.tm.nav-collapsed,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.chip,.check-bar>*{max-width:100%;overflow-wrap:anywhere}.pn{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tm [role="button"]:focus-visible,.tm input:focus-visible,.tm select:focus-visible{outline:3px solid var(--interface-focus,#4B607F);outline-offset:-2px}
+.tm .main{scroll-margin-top:80px}
+.tm:fullscreen .main{scroll-margin-top:0}
+.tm .chip,.tm input,.tm select{min-height:44px}
+</style>
+</head>
+<body class="material-page">
+<main>
+<h1 class="visually-hidden">Графы и таблицы — практикум по заданию 1 ЕГЭ по информатике</h1>
+<div class="tm" id="tm" data-embed-workspace>
+  <nav id="nav" aria-label="Содержание">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание">
+      <span class="label">Содержание</span><span aria-hidden="true">◂</span>
+    </button>
+    <div class="nav-list" id="nav-list"></div>
+  </nav>
+  <div class="main">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="card" id="card"></div>
+  </div>
+</div>
+
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const E = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const edgeKey = (u, v) => [u, v].sort().join('-');
+
+/* Универсальный рендер SVG-графа с поддержкой подсветки шагов, подписей соответствия и кликов */
+function keyboardAction(el, label) {
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', label);
+  el.onkeydown = event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    const scope = el.closest('svg, table').parentElement.closest('.panel');
+    const buttons = () => [...scope.querySelectorAll('[role="button"]')];
+    const index = buttons().indexOf(el);
+    el.onclick();
+    buttons()[index]?.focus({ preventScroll: true });
+  };
+}
+
+function renderGraph(host, g, opt = {}) {
+  const w = g.w || 420, h = g.h || 260;
+  const directed = !!g.directed;
+  const showDeg = !!opt.showDeg;
+  const showWeights = opt.showWeights !== false;
+  const hlNodes = new Set(opt.hlNodes || []);
+  const okNodes = new Set(opt.okNodes || []);
+  const badNodes = new Set(opt.badNodes || []);
+  const selNodes = new Set(opt.selNodes || []);
+  const hlEdges = new Set((opt.hlEdges || []).map(key => edgeKey(...key.split('-'))));
+  const okEdges = new Set((opt.okEdges || []).map(key => edgeKey(...key.split('-'))));
+  const badEdges = new Set((opt.badEdges || []).map(key => edgeKey(...key.split('-'))));
+  const dimOthers = !!opt.dimOthers && (hlNodes.size > 0 || okNodes.size > 0 || hlEdges.size > 0 || okEdges.size > 0);
+  const nodeTags = opt.nodeTags || {};
+
+  const deg = {};
+  g.nodes.forEach(n => deg[n.id] = 0);
+  g.edges.forEach(e => {
+    if (e.u === e.v) deg[e.u] += 2;
+    else { deg[e.u]++; deg[e.v]++; }
+  });
+
+  const defs = directed
+    ? `<defs><marker id="arr-${g.id||'g'}" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6D7278"/></marker></defs>`
+    : '';
+
+  const nodeById = Object.fromEntries(g.nodes.map(n => [n.id, n]));
+  const edgesSvg = g.edges.map(e => {
+    const a = nodeById[e.u], b = nodeById[e.v];
+    const key = edgeKey(e.u, e.v);
+    const isActive = hlEdges.has(key) || okEdges.has(key) || badEdges.has(key);
+    const cls = [
+      'edge',
+      hlEdges.has(key) ? 'hl' : '',
+      okEdges.has(key) ? 'ok' : '',
+      badEdges.has(key) ? 'bad' : '',
+      (dimOthers && !isActive) ? 'dim' : ''
+    ].filter(Boolean).join(' ');
+    const marker = directed ? `marker-end="url(#arr-${g.id||'g'})"` : '';
+    if (e.u === e.v) {
+      const lx = a.x + 34, ly = a.y - 34;
+      return `<path class="${cls}" data-edge="${key}" d="M ${a.x+14} ${a.y-12} C ${lx+18} ${ly-10}, ${lx+24} ${a.y+18}, ${a.x+16} ${a.y+12}" fill="none"/>${showWeights ? `<g class="wlabel" data-edge="${key}"><rect x="${a.x+41}" y="${a.y-12}" width="28" height="20"/><text x="${a.x+55}" y="${a.y-2}">${e.w}</text></g>` : ''}`;
+    }
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const wBadge = (showWeights && e.w != null)
+      ? `<g class="wlabel ${hlEdges.has(key)?'hl':''} ${okEdges.has(key)?'ok':''} ${badEdges.has(key)?'bad':''} ${(dimOthers && !isActive)?'dim':''}" data-edge="${key}"><rect x="${mx-14}" y="${my-10}" width="28" height="20"/><text x="${mx}" y="${my}">${e.w}</text></g>`
+      : '';
+    return `<line class="${cls}" data-edge="${key}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" ${marker}/>${wBadge}`;
+  }).join('');
+
+  const nodesSvg = g.nodes.map(n => {
+    const isActive = hlNodes.has(n.id) || okNodes.has(n.id) || badNodes.has(n.id) || selNodes.has(n.id);
+    const cls = [
+      'node',
+      hlNodes.has(n.id) ? 'hl' : '',
+      okNodes.has(n.id) ? 'ok' : '',
+      badNodes.has(n.id) ? 'bad' : '',
+      selNodes.has(n.id) ? 'sel' : '',
+      (dimOthers && !isActive) ? 'dim' : ''
+    ].filter(Boolean).join(' ');
+    const badge = showDeg
+      ? `<circle class="dbadge" cx="${n.x+16}" cy="${n.y-16}" r="10"/><text class="deg" x="${n.x+16}" y="${n.y-16}">${deg[n.id]}</text>`
+      : '';
+    const tag = nodeTags[n.id]
+      ? `<g class="map-tag"><rect x="${n.x-15}" y="${n.y+21}" width="30" height="16"/><text x="${n.x}" y="${n.y+29}">${nodeTags[n.id]}</text></g>`
+      : '';
+    return `<g class="${cls}" data-node="${n.id}"><circle class="main-c" cx="${n.x}" cy="${n.y}" r="19"/><text class="lbl" x="${n.x}" y="${n.y}">${n.label || n.id}</text>${badge}${tag}</g>`;
+  }).join('');
+
+  host.innerHTML = `<svg class="graph" viewBox="0 0 ${w} ${h}" role="img" aria-label="Схема графа">${defs}${edgesSvg}${nodesSvg}</svg>`;
+  if (opt.onNodeClick || opt.onEdgeClick) host.firstElementChild.setAttribute('role', 'group');
+  if (opt.onNodeClick) {
+    host.querySelectorAll('.node').forEach(el => {
+      keyboardAction(el, `Вершина ${el.dataset.node}`);
+      el.onclick = () => opt.onNodeClick(el.dataset.node, deg[el.dataset.node]);
+    });
+  }
+  if (opt.onEdgeClick) {
+    host.querySelectorAll('[data-edge]').forEach(el => {
+      if (!el.classList.contains('wlabel')) keyboardAction(el, `Ребро ${el.dataset.edge}`);
+      el.onclick = () => opt.onEdgeClick(el.dataset.edge);
+    });
+  }
+  return deg;
+}
+
+/* Универсальный рендер матрицы смежности с кликами по заголовкам, строкам и ячейкам */
+function renderMatrix(host, labels, matrix, opt = {}) {
+  const showDeg = !!opt.showDeg;
+  const hlRow = opt.hlRow ?? -1;
+  const hlCol = opt.hlCol ?? -1;
+  const hlRows = new Set(opt.hlRows || []);
+  const okRows = new Set(opt.okRows || []);
+  const badRows = new Set(opt.badRows || []);
+  const hlCell = opt.hlCell || null; // [r, c]
+
+  let html = `<div class="mtw"><table class="mat"><thead><tr><th></th>`;
+  labels.forEach((l, j) => {
+    const cls = [
+      hlCol === j || hlRows.has(j) ? 'hl' : '',
+      okRows.has(j) ? 'ok' : '',
+      badRows.has(j) ? 'bad' : ''
+    ].filter(Boolean).join(' ');
+    html += `<th class="${cls}" data-h="${j}">${l}</th>`;
+  });
+  if (showDeg) html += `<th class="deg" title="Степень вершины">∑</th>`;
+  html += `</tr></thead><tbody>`;
+  labels.forEach((l, i) => {
+    let d = 0;
+    const rActive = hlRow === i || hlRows.has(i);
+    const rOk = okRows.has(i);
+    const rBad = badRows.has(i);
+    html += `<tr class="${rActive ? 'hl' : ''}"><th class="${rOk ? 'ok' : rBad ? 'bad' : rActive ? 'hl' : ''}" data-h="${i}">${l}</th>`;
+    labels.forEach((_, j) => {
+      if (i === j && !matrix[i][j]) {
+        html += `<td class="diag">—</td>`;
+      } else {
+        const val = matrix[i][j];
+        if (val !== '' && val !== 0 && val != null) d += i === j ? 2 : 1;
+        const isPairHl = hlCell && ((hlCell[0] === i && hlCell[1] === j) || (hlCell[0] === j && hlCell[1] === i));
+        const isCross = hlRow === i || hlCol === j;
+        const cls = [
+          val ? 'has' : '',
+          opt.editable ? 'edit' : '',
+          isPairHl ? 'hl-cell' : (isCross ? 'hl' : '')
+        ].filter(Boolean).join(' ');
+        html += `<td class="${cls}" data-r="${i}" data-c="${j}">${val === '' || val == null ? '' : val}</td>`;
+      }
+    });
+    if (showDeg) html += `<td class="deg" data-h="${i}">${d}</td>`;
+    html += `</tr>`;
+  });
+  html += `</tbody></table></div>`;
+  const scrollLeft = host.querySelector('.mtw')?.scrollLeft || 0;
+  host.innerHTML = html;
+  host.querySelector('.mtw').scrollLeft = scrollLeft;
+
+  if (opt.onHeaderClick) {
+    host.querySelectorAll('[data-h]').forEach(el => {
+      keyboardAction(el, `Выбрать ${labels[el.dataset.h]}`);
+      el.onclick = () => opt.onHeaderClick(+el.dataset.h);
+    });
+  }
+  if (opt.onCellClick) {
+    host.querySelectorAll('td[data-r]').forEach(td => {
+      keyboardAction(td, `${labels[td.dataset.r]} — ${labels[td.dataset.c]}: ${td.textContent || 'нет связи'}`);
+      td.onclick = () => opt.onCellClick(+td.dataset.r, +td.dataset.c);
+    });
+  }
+}
+
+function buildMatrix(nodeIds, edges, weighted = true) {
+  const n = nodeIds.length;
+  const idx = Object.fromEntries(nodeIds.map((id, i) => [id, i]));
+  const m = Array.from({ length: n }, () => Array(n).fill(''));
+  edges.forEach(e => {
+    const i = idx[e.u], j = idx[e.v];
+    if (i == null || j == null) return;
+    const val = weighted ? e.w : '*';
+    m[i][j] = val;
+    m[j][i] = val;
+  });
+  return m;
+}
+
+/* ==================== СЦЕНЫ ==================== */
+// В DOM попадает только текущий шаг. Поля ответа остаются у ученика.
+function walkthrough(root, steps, paint) {
+  const bar = $('.check-bar', root);
+  const controls = E('div', 'chips');
+  const back = E('button', 'btn', '← Шаг назад');
+  const next = E('button', 'btn p');
+  const reset = E('button', 'btn', 'Скрыть разбор');
+  const note = E('div', 'steps-box');
+  note.setAttribute('role', 'status');
+  controls.append(back, next, reset);
+  bar.before(controls, note);
+  let index = -1;
+  function show(i) {
+    index = i;
+    const last = i === steps.length - 1;
+    back.hidden = reset.hidden = i < 0;
+    back.disabled = i === 0;
+    next.disabled = last;
+    next.textContent = i < 0 ? 'Разобрать по шагам' : last ? 'Разбор завершён' : 'Следующий шаг →';
+    note.innerHTML = i < 0 ? '' : `<div class="step-row ${last ? 'done' : 'on'}"><b>Шаг ${i+1} из ${steps.length}.</b> ${steps[i].text}</div>`;
+    paint(i);
+    if (last) back.focus({ preventScroll: true });
+    if (i === 0 && steps.length > 1) next.focus({ preventScroll: true });
+  }
+  back.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  reset.onclick = () => { show(-1); next.focus(); };
+  show(-1);
+  return () => show(-1);
+}
+
+const S = [
+  /* 1. Введение */
+  {
+    t: 'Что такое граф и таблица',
+    h: `<p class="lead"><b>Задание № 1 ЕГЭ по информатике</b> проверяет умение связывать две модели одной и той же сети дорог: <b>рисунок-граф</b> и <b>таблицу (матрицу смежности)</b>. Здесь буквы на схеме и в таблице совпадают. В следующих задачах вы научитесь сопоставлять буквы с номерами <code>П1, П2, …</code>.</p>
+    <div class="trio">
+      <div class="part t"><span class="sym">●</span><h3>Вершина</h3><p>Точка на схеме: город, перекрёсток или сервер.</p></div>
+      <div class="part h"><span class="sym">╱</span><h3>Ребро</h3><p>Линия между вершинами: дорога или канал связи.</p></div>
+      <div class="part s"><span class="sym">∑</span><h3>Степень вершины</h3><p>Сколько рёбер выходит из этой вершины.</p></div>
+      <div class="part p"><span class="sym">▦</span><h3>Матрица смежности</h3><p>Таблица, где на пересечении указано наличие или длина дороги.</p></div>
+    </div>
+    <div class="tip">Нажмите на <b>вершину</b>, <b>ребро</b> или <b>клетку вне диагонали</b>, чтобы мгновенно подсветить связь между графом и матрицей.</div>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Интерактивный граф</span><b id="s1-info">выберите вершину или ребро</b></div><div id="s1-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Его матрица смежности</span><span>симметрична</span></div><div id="s1-m"></div></div>
+    </div>
+    <div class="acts"><b>1. Посчитайте степени</b><b>2. Найдите уникальные точки</b><b>3. Сравните соседей</b><b>4. Запишите ответ</b></div>`,
+    i(d) {
+      const g = {
+        id: 'intro', w: 400, h: 250,
+        nodes: [
+          { id: 'А', x: 60, y: 125 }, { id: 'Б', x: 155, y: 65 },
+          { id: 'В', x: 155, y: 190 }, { id: 'Г', x: 265, y: 125 }, { id: 'Д', x: 345, y: 65 }
+        ],
+        edges: [
+          { u: 'А', v: 'Б', w: 5 }, { u: 'А', v: 'В', w: 8 },
+          { u: 'Б', v: 'Г', w: 6 }, { u: 'В', v: 'Г', w: 4 },
+          { u: 'Б', v: 'В', w: 3 }, { u: 'Г', v: 'Д', w: 9 }
+        ]
+      };
+      const ids = g.nodes.map(n => n.id);
+      const mat = buildMatrix(ids, g.edges, true);
+      let active = -1, pair = null;
+      const draw = () => {
+        let hlNodes = [], hlEdges = [];
+        if (pair) {
+          hlNodes = [ids[pair[0]], ids[pair[1]]];
+          hlEdges = [edgeKey(ids[pair[0]], ids[pair[1]])];
+        } else if (active >= 0) {
+          hlNodes = [ids[active]];
+          hlEdges = g.edges.filter(e => e.u === ids[active] || e.v === ids[active]).map(e => edgeKey(e.u, e.v));
+        }
+        const deg = renderGraph($('#s1-g', d), g, {
+          showDeg: true, hlNodes, hlEdges,
+          onNodeClick: (id) => { pair = null; active = ids.indexOf(id); $('#s1-info', d).textContent = `вершина ${id}: степень ${deg[id]}`; draw(); },
+          onEdgeClick: (ek) => {
+            const [u, v] = ek.split('-');
+            const r = ids.indexOf(u), c = ids.indexOf(v);
+            active = -1; pair = [r, c];
+            $('#s1-info', d).textContent = `ребро ${u}–${v}: длина ${mat[r][c]}`;
+            draw();
+          }
+        });
+        renderMatrix($('#s1-m', d), ids, mat, {
+          showDeg: true, hlRow: active, hlCol: active, hlCell: pair,
+          onHeaderClick: (idx) => { pair = null; active = idx; $('#s1-info', d).textContent = `вершина ${ids[idx]}: степень ${deg[ids[idx]]}`; draw(); },
+          onCellClick: (r, c) => {
+            if (mat[r][c]) { active = -1; pair = [r, c]; $('#s1-info', d).textContent = `дорога ${ids[r]}–${ids[c]}: длина ${mat[r][c]}`; }
+            else { pair = null; active = r; $('#s1-info', d).textContent = `между ${ids[r]} и ${ids[c]} дороги нет`; }
+            draw();
+          }
+        });
+      };
+      draw();
+    }
+  },
+
+  /* 2. Виды графов */
+  {
+    t: 'Виды графов',
+    h: `<p class="lead">В задачах встречаются разные типы графов. Переключайте режимы, чтобы увидеть, как меняется схема и смысл линий.</p>
+    <div class="chips" id="s2-chips"></div>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span id="s2-type">Неориентированный</span><span id="s2-meta">рёбра без стрелок</span></div><div id="s2-g"></div></div>
+      <div class="panel" id="s2-desc"></div>
+    </div>`,
+    i(d) {
+      const modes = {
+        'Неориентированный': {
+          meta: 'двустороннее движение',
+          desc: `<h3 style="color:var(--tape)">Неориентированный граф</h3><p>Ни одному ребру не присвоено направление: по дороге можно идти <b>в обе стороны</b>.</p><p>Его матрица смежности всегда <b>симметрична</b> относительно главной диагонали.</p><div class="tip t">Большинство задач № 1 в ЕГЭ построено именно на таких графах.</div>`,
+          g: { id: 'undir', w: 380, h: 250, directed: false, nodes: [{ id: 'A', x: 190, y: 40 }, { id: 'B', x: 310, y: 120 }, { id: 'C', x: 260, y: 220 }, { id: 'D', x: 120, y: 220 }, { id: 'E', x: 70, y: 120 }], edges: [{ u: 'A', v: 'B' }, { u: 'B', v: 'C' }, { u: 'C', v: 'D' }, { u: 'D', v: 'E' }, { u: 'E', v: 'A' }, { u: 'A', v: 'C' }, { u: 'B', v: 'E' }] },
+          opt: { showWeights: false }
+        },
+        'Ориентированный': {
+          meta: 'есть направление (стрелки)',
+          desc: `<h3 style="color:var(--oi)">Ориентированный граф (орграф)</h3><p>Каждому ребру присвоено <b>направление</b>: например, улица с односторонним движением или передача данных от сервера к клиенту.</p><p>У вершин появляются <i>входящая</i> и <i>исходящая</i> степени.</p><div class="tip">Такие графы часто встречаются в задачах на подсчёт числа путей.</div>`,
+          g: { id: 'dir', w: 380, h: 250, directed: true, nodes: [{ id: 'A', x: 190, y: 40 }, { id: 'B', x: 310, y: 120 }, { id: 'C', x: 260, y: 220 }, { id: 'D', x: 120, y: 220 }, { id: 'E', x: 70, y: 120 }], edges: [{ u: 'A', v: 'B' }, { u: 'B', v: 'C' }, { u: 'C', v: 'D' }, { u: 'E', v: 'D' }, { u: 'E', v: 'A' }, { u: 'A', v: 'C' }, { u: 'E', v: 'B' }] },
+          opt: { showWeights: false }
+        },
+        'Взвешенный': {
+          meta: 'у каждого ребра есть вес',
+          desc: `<h3 style="color:var(--prog)">Взвешенный граф</h3><p>Каждому ребру соответствует число — <b>вес ребра</b> (длина дороги в км, стоимость билета, время передачи).</p><p>Если весов нет, граф называют <b>невзвешенным</b> — в таблице тогда ставят звёздочки <code>*</code>.</p><div class="tip p">Во взвешенной сети дорог сравнивают суммы длин. В невзвешенном графе кратчайший путь содержит меньше всего рёбер.</div>`,
+          g: { id: 'wei', w: 380, h: 250, directed: false, nodes: [{ id: 'A', x: 190, y: 40 }, { id: 'B', x: 310, y: 120 }, { id: 'C', x: 260, y: 220 }, { id: 'D', x: 120, y: 220 }, { id: 'E', x: 70, y: 120 }], edges: [{ u: 'A', v: 'B', w: 14 }, { u: 'B', v: 'C', w: 7 }, { u: 'C', v: 'D', w: 19 }, { u: 'D', v: 'E', w: 9 }, { u: 'E', v: 'A', w: 11 }, { u: 'A', v: 'C', w: 22 }, { u: 'B', v: 'E', w: 15 }] },
+          opt: { showWeights: true }
+        }
+      };
+      const chips = $('#s2-chips', d);
+      const select = (k) => {
+        [...chips.children].forEach(b => {
+          b.classList.toggle('on', b.textContent === k);
+          b.setAttribute('aria-pressed', String(b.textContent === k));
+        });
+        $('#s2-type', d).textContent = k;
+        $('#s2-meta', d).textContent = modes[k].meta;
+        $('#s2-desc', d).innerHTML = modes[k].desc;
+        renderGraph($('#s2-g', d), modes[k].g, modes[k].opt);
+      };
+      Object.keys(modes).forEach(k => {
+        const b = E('button', 'chip ct', k);
+        b.onclick = () => select(k);
+        chips.appendChild(b);
+      });
+      select('Неориентированный');
+    }
+  },
+
+  /* 3. Степень вершины и матрица */
+  {
+    t: 'Степень вершины и матрица',
+    h: `<p class="lead"><b>Степень вершины</b> — количество рёбер, которые из неё выходят. У изолированной вершины степень <code>0</code>, а <b>петля</b> (ребро в саму себя) прибавляет сразу <code>2</code> к степени.</p>
+    <div class="chips">
+      <button class="btn t" id="s3-tog-deg">Показать/скрыть степени</button>
+      <button class="btn pr" id="s3-tog-w">Переключить * / веса</button>
+    </div>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Граф с петлёй и изолированной точкой</span><b id="s3-sel">выберите вершину</b></div><div id="s3-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Матрица смежности</span><span>петля учитывается дважды</span></div><div id="s3-m"></div></div>
+    </div>
+    <div class="tip s">Считайте заполненные клетки вне диагонали. Петля на диагонали добавляет 2 к степени независимо от веса. У Г три обычных ребра и петля: 3 + 2 = 5.</div>`,
+    i(d) {
+      let showDeg = true, weighted = false, active = -1, pair = null;
+      const g = {
+        id: 'deg', w: 410, h: 255,
+        nodes: [
+          { id: 'А', x: 55, y: 80 }, { id: 'Б', x: 165, y: 120 },
+          { id: 'В', x: 295, y: 65 }, { id: 'Г', x: 295, y: 175 },
+          { id: 'Д', x: 190, y: 210 }, { id: 'Е', x: 65, y: 205 }
+        ],
+        edges: [
+          { u: 'А', v: 'Б', w: 4 }, { u: 'Б', v: 'В', w: 7 }, { u: 'Б', v: 'Г', w: 2 },
+          { u: 'Б', v: 'Д', w: 5 }, { u: 'В', v: 'Г', w: 6 }, { u: 'Г', v: 'Д', w: 9 },
+          { u: 'Г', v: 'Г', w: 3 }
+        ]
+      };
+      const ids = g.nodes.map(n => n.id);
+      const draw = () => {
+        $('#s3-tog-deg', d).setAttribute('aria-pressed', String(showDeg));
+        $('#s3-tog-w', d).setAttribute('aria-pressed', String(weighted));
+        const mat = buildMatrix(ids, g.edges, weighted);
+        let hlNodes = [], hlEdges = [];
+        if (pair) {
+          hlNodes = [ids[pair[0]], ids[pair[1]]];
+          hlEdges = [edgeKey(ids[pair[0]], ids[pair[1]])];
+        } else if (active >= 0) {
+          hlNodes = [ids[active]];
+          hlEdges = g.edges.filter(e => e.u === ids[active] || e.v === ids[active]).map(e => edgeKey(e.u, e.v));
+        }
+        const deg = renderGraph($('#s3-g', d), g, {
+          showDeg, showWeights: weighted, hlNodes, hlEdges,
+          onNodeClick: (id) => { pair = null; active = ids.indexOf(id); $('#s3-sel', d).textContent = `${id}: степень ${deg[id]}`; draw(); },
+          onEdgeClick: (ek) => {
+            const [u, v] = ek.split('-');
+            pair = [ids.indexOf(u), ids.indexOf(v)]; active = -1;
+            $('#s3-sel', d).textContent = u === v ? `петля в ${u}` : `ребро ${u}–${v}`;
+            draw();
+          }
+        });
+        renderMatrix($('#s3-m', d), ids, mat, {
+          showDeg, hlRow: active, hlCol: active, hlCell: pair,
+          onHeaderClick: (idx) => { pair = null; active = idx; $('#s3-sel', d).textContent = `${ids[idx]}: степень ${deg[ids[idx]]}`; draw(); },
+          onCellClick: (r, c) => {
+            if (mat[r][c]) { pair = [r, c]; active = -1; $('#s3-sel', d).textContent = `${ids[r]}–${ids[c]}`; }
+            else { pair = null; active = r; $('#s3-sel', d).textContent = `связи нет`; }
+            draw();
+          }
+        });
+      };
+      $('#s3-tog-deg', d).onclick = () => { showDeg = !showDeg; draw(); };
+      $('#s3-tog-w', d).onclick = () => { weighted = !weighted; draw(); };
+      draw();
+    }
+  },
+
+  /* 4. Алгоритм решения */
+  {
+    t: 'Алгоритм решения задачи № 1',
+    h: `<p class="lead">Чтобы сопоставить вершины графа со строками таблицы, сравните число дорог и связи между соседями.</p>
+    <div class="trio">
+      <div class="part s"><span class="sym">1</span><h3>Степени</h3><p>Подпишите степень у каждой вершины на графе и у каждой строки в таблице.</p></div>
+      <div class="part h"><span class="sym">2</span><h3>Уникальные точки</h3><p>Найдите вершины с редкой степенью (например, единственную вершину степени 5).</p></div>
+      <div class="part t"><span class="sym">3</span><h3>Соседи</h3><p>Посмотрите, с кем соединена уникальная точка, и сравните степени её соседей.</p></div>
+      <div class="part p"><span class="sym">4</span><h3>Ответ</h3><p>Выпишите нужное число, пару номеров или буквенную последовательность.</p></div>
+    </div>
+    <div class="tip p">
+      <b>Что делать, если граф симметричный?</b><br>
+      Некоторые вершины выглядят одинаково и могут меняться местами. Тогда делаем так:
+      <ol style="margin:6px 0 0;padding-left:20px">
+        <li><b>Предполагаем</b> расположение неоднозначных вершин.</li>
+        <li>Проверяем по матрице смежности, выполняются ли <b>все связи и дополнительные условия</b>.</li>
+        <li>Если условие нарушено, проверяем другое сопоставление. Иногда приходится менять сразу несколько пар.</li>
+      </ol>
+    </div>`,
+    i() {}
+  },
+
+  /* 5. Задача 1. Кратчайший путь (с живой подсветкой маршрутов на графе и в таблице) */
+  {
+    t: 'Задача 1. Кратчайший путь',
+    h: `<p class="lead"><b>Условие:</b> Между пунктами A, B, C, D, E, F построены дороги (длины указаны в таблице). Определите длину <b>кратчайшего пути</b> между пунктами <b>A</b> и <b>B</b>.</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Схема дорог</span><b id="t1-info">выберите вершину или дорогу</b></div><div id="t1-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Таблица дорог</span><span>выберите длину дороги</span></div><div id="t1-m"></div></div>
+    </div>
+
+    <div class="check-bar">
+      <label for="t1-ans"><b>Ваш ответ (длина):</b></label>
+      <input id="t1-ans" type="number" placeholder="?" style="width:90px">
+      <button class="btn p" id="t1-chk">Проверить</button>
+      <div class="msg" id="t1-msg"></div>
+    </div>`,
+    i(d) {
+      const ids = ['A', 'B', 'C', 'D', 'E', 'F'];
+      const g = {
+        id: 't1', w: 380, h: 235,
+        nodes: [
+          { id: 'A', x: 55, y: 120 }, { id: 'B', x: 325, y: 120 },
+          { id: 'C', x: 190, y: 45 }, { id: 'D', x: 190, y: 195 },
+          { id: 'E', x: 280, y: 45 }, { id: 'F', x: 95, y: 205 }
+        ],
+        edges: [
+          { u: 'A', v: 'B', w: 12 }, { u: 'A', v: 'C', w: 2 }, { u: 'A', v: 'D', w: 5 },
+          { u: 'A', v: 'F', w: 7 }, { u: 'B', v: 'C', w: 3 }, { u: 'B', v: 'D', w: 6 },
+          { u: 'C', v: 'E', w: 8 }, { u: 'D', v: 'F', w: 9 }
+        ]
+      };
+      const mat = buildMatrix(ids, g.edges, true);
+      const routes = [
+        { text: 'Прямая дорога <b>A → B</b> = <b>12</b>', nodes: ['A', 'B'], edges: ['A-B'], ok: false },
+        { text: 'Через D: <b>A → D → B</b> = 5 + 6 = <b>11</b>', nodes: ['A', 'D', 'B'], edges: ['A-D', 'B-D'], ok: false },
+        { text: 'Через F и D: <b>A → F → D → B</b> = 7 + 9 + 6 = <b>22</b>', nodes: ['A', 'F', 'D', 'B'], edges: ['A-F', 'D-F', 'B-D'], ok: false },
+        { text: 'Через C: <b>A → C → B</b> = 2 + 3 = <b>5</b>. Это минимум. Из E можно только вернуться в C, а повторный проход увеличивает длину.', nodes: ['A', 'C', 'B'], edges: ['A-C', 'B-C'], ok: true }
+      ];
+      let step = -1, selCell = null, selRow = -1;
+
+      const draw = () => {
+        let hlNodes = [], okNodes = [], hlEdges = [], okEdges = [], dimOthers = false;
+        if (selCell) {
+          hlNodes = [ids[selCell[0]], ids[selCell[1]]];
+          hlEdges = [edgeKey(ids[selCell[0]], ids[selCell[1]])];
+        } else if (selRow >= 0) {
+          hlNodes = [ids[selRow]];
+          hlEdges = g.edges.filter(e => e.u === ids[selRow] || e.v === ids[selRow]).map(e => edgeKey(e.u, e.v));
+        } else if (step >= 0) {
+          const r = routes[step];
+          dimOthers = true;
+          if (r.ok) { okNodes = r.nodes; okEdges = r.edges; }
+          else { hlNodes = r.nodes; hlEdges = r.edges; }
+        }
+        renderGraph($('#t1-g', d), g, {
+          hlNodes, okNodes, hlEdges, okEdges, dimOthers,
+          onNodeClick: (id) => { step = -1; selCell = null; selRow = ids.indexOf(id); $('#t1-info', d).textContent = `из пункта ${id}`; draw(); },
+          onEdgeClick: (ek) => {
+            const [u, v] = ek.split('-');
+            step = -1; selRow = -1; selCell = [ids.indexOf(u), ids.indexOf(v)];
+            $('#t1-info', d).textContent = `ребро ${u}–${v} = ${mat[selCell[0]][selCell[1]]}`;
+            draw();
+          }
+        });
+        renderMatrix($('#t1-m', d), ids, mat, {
+          hlRow: selRow, hlCol: selRow, hlCell: selCell,
+          onHeaderClick: (idx) => { step = -1; selCell = null; selRow = idx; $('#t1-info', d).textContent = `строка ${ids[idx]}`; draw(); },
+          onCellClick: (r, c) => {
+            if (mat[r][c]) { step = -1; selRow = -1; selCell = [r, c]; $('#t1-info', d).textContent = `дорога ${ids[r]}–${ids[c]} = ${mat[r][c]}`; draw(); }
+          }
+        });
+      };
+      walkthrough(d, routes, i => {
+        step = i; selCell = null; selRow = -1;
+        $('#t1-info', d).textContent = i < 0 ? 'Выберите вершину или дорогу' : `Маршрут ${i+1}`;
+        draw();
+      });
+      $('#t1-chk', d).onclick = () => {
+        const v = Number($('#t1-ans', d).value);
+        const m = $('#t1-msg', d);
+        if (v === 5) { m.className = 'msg ok'; m.textContent = 'Верно. Кратчайший путь A → C → B = 2 + 3 = 5.'; }
+        else { m.className = 'msg bad'; m.textContent = 'Ответ неверный. Сравните прямую дорогу с путями через соседей A.'; }
+      };
+    }
+  },
+
+  /* 6. Задача 2. Длина дороги (визуализация шагов прямо на графе + клики по таблице) */
+  {
+    t: 'Задача 2. Поиск длины дороги',
+    h: `<p class="lead"><b>Условие:</b> Таблица и граф нарисованы независимо. Определите сумму протяжённостей дорог <b>H–G</b> и <b>A–B</b>. Открывайте шаги разбора — на графе появятся найденные номера <code>П</code>, а в таблице подсветятся нужные строки.</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Схема дорог</span><b id="t2-info">выберите вершину</b></div><div id="t2-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Таблица (П1–П8)</span><span>выберите строку</span></div><div id="t2-m"></div></div>
+    </div>
+
+    <div class="check-bar">
+      <label for="t2-ans"><b>Сумма H–G и A–B:</b></label>
+      <input id="t2-ans" type="number" placeholder="?" style="width:95px">
+      <button class="btn p" id="t2-chk">Проверить</button>
+      <div class="msg" id="t2-msg"></div>
+    </div>`,
+    i(d) {
+      let step = -1, selRow = -1, selCell = null;
+      const g = {
+        id: 't2', w: 410, h: 250,
+        nodes: [
+          { id: 'A', x: 55, y: 195 }, { id: 'B', x: 55, y: 55 },
+          { id: 'C', x: 135, y: 95 }, { id: 'D', x: 135, y: 155 },
+          { id: 'E', x: 280, y: 55 }, { id: 'F', x: 215, y: 100 },
+          { id: 'G', x: 345, y: 145 }, { id: 'H', x: 240, y: 205 }
+        ],
+        edges: [
+          { u: 'A', v: 'B' }, { u: 'B', v: 'C' }, { u: 'C', v: 'D' }, { u: 'D', v: 'A' },
+          { u: 'B', v: 'E' }, { u: 'E', v: 'F' }, { u: 'F', v: 'G' }, { u: 'E', v: 'G' },
+          { u: 'G', v: 'H' }, { u: 'H', v: 'A' }
+        ]
+      };
+      const labels = ['П1', 'П2', 'П3', 'П4', 'П5', 'П6', 'П7', 'П8'];
+      const edgesW = [
+        { u: 'П1', v: 'П4', w: 5 }, { u: 'П1', v: 'П5', w: 11 }, { u: 'П1', v: 'П8', w: 13 },
+        { u: 'П2', v: 'П3', w: 4 }, { u: 'П2', v: 'П7', w: 8 },
+        { u: 'П3', v: 'П5', w: 17 }, { u: 'П3', v: 'П6', w: 9 },
+        { u: 'П4', v: 'П8', w: 16 }, { u: 'П5', v: 'П7', w: 19 }, { u: 'П6', v: 'П8', w: 14 }
+      ];
+      const mat = buildMatrix(labels, edgesW, true);
+      const logic = [
+        {
+          text: 'Среди вершин степени 2 только <b>C–D</b> соединены (это П2 и П7), а <b>F и H</b> не соединены (это П4 и П6).',
+          hlNodes: ['C', 'D', 'F', 'H'], hlEdges: ['C-D'], hlRows: [1, 3, 5, 6],
+          tags: { C: 'П2/7', D: 'П2/7', F: 'П4/6', H: 'П4/6' }
+        },
+        {
+          text: 'У F и H общий сосед G. В строках П4 и П6 отмечен один общий пункт: <b>G = П8</b>.',
+          hlNodes: ['F', 'H', 'G'], hlEdges: ['F-G', 'G-H'], okRows: [7], hlRows: [3, 5],
+          tags: { G: 'П8' }
+        },
+        {
+          text: 'От G (П8) идём по цепочке вершин степени 3: <b>E = П1</b>, <b>B = П5</b>, <b>A = П3</b>. Из П4 и П6 только П4 связана с E (П1), поэтому F = П4, H = П6.',
+          hlNodes: ['G', 'E', 'B', 'A'], hlEdges: ['E-G', 'B-E', 'A-B'], okRows: [0, 2, 4, 7],
+          tags: { F: 'П4', H: 'П6', G: 'П8', E: 'П1', B: 'П5', A: 'П3' }
+        },
+        {
+          text: 'Сосед B — C (П7), сосед A — D (П2). Считаем: <b>H–G</b> (П6–П8) = <b>14</b>, <b>A–B</b> (П3–П5) = <b>17</b>. Сумма = <b>31</b>.',
+          okNodes: ['H', 'G', 'A', 'B'], okEdges: ['G-H', 'A-B'], okRows: [2, 4, 5, 7],
+          tags: { F: 'П4', H: 'П6', G: 'П8', E: 'П1', B: 'П5', A: 'П3', D: 'П2', C: 'П7' }
+        }
+      ];
+
+      const draw = () => {
+        const curL = step >= 0 ? logic[step] : null;
+        renderGraph($('#t2-g', d), g, {
+          showDeg: true, showWeights: false,
+          hlNodes: curL ? (curL.hlNodes || []) : [],
+          okNodes: curL ? (curL.okNodes || []) : [],
+          hlEdges: curL ? (curL.hlEdges || []) : [],
+          okEdges: curL ? (curL.okEdges || []) : [],
+          nodeTags: curL ? curL.tags : {},
+          onNodeClick: (id) => { $('#t2-info', d).textContent = `вершина ${id}`; }
+        });
+        renderMatrix($('#t2-m', d), labels, mat, {
+          showDeg: true,
+          hlRow: selRow, hlCol: selRow, hlCell: selCell,
+          hlRows: curL ? (curL.hlRows || []) : [],
+          okRows: curL ? (curL.okRows || []) : [],
+          onHeaderClick: (idx) => { selCell = null; selRow = idx; $('#t2-info', d).textContent = `строка ${labels[idx]}`; draw(); },
+          onCellClick: (r, c) => {
+            if (mat[r][c]) { selRow = -1; selCell = [r, c]; $('#t2-info', d).textContent = `${labels[r]}–${labels[c]} = ${mat[r][c]} км`; }
+            else { selCell = null; selRow = r; }
+            draw();
+          }
+        });
+      };
+      walkthrough(d, logic, i => {
+        step = i; selCell = null; selRow = -1;
+        $('#t2-info', d).textContent = i < 0 ? 'Выберите вершину' : `Шаг ${i+1}`;
+        draw();
+      });
+      $('#t2-chk', d).onclick = () => {
+        const v = Number($('#t2-ans', d).value);
+        const m = $('#t2-msg', d);
+        if (v === 31) { m.className = 'msg ok'; m.textContent = 'Верно. H–G = 14, A–B = 17, их сумма 31.'; }
+        else { m.className = 'msg bad'; m.textContent = 'Проверьте сумму. Сравните соседей вершин степени 2.'; }
+      };
+    }
+  },
+
+  /* 7. Задача 3. Полное сопоставление */
+  {
+    t: 'Задача 3. Полное сопоставление',
+    h: `<p class="lead"><b>Условие:</b> Заполните соответствие между номерами <code>П1…П7</code> и буквами <code>A…G</code>. Выберите каждую букву один раз. На графе появятся номера пунктов.</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Схема (A–G)</span><b id="t3-info">выберите букву ниже</b></div><div id="t3-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Таблица (П1–П7)</span><span>выберите строку</span></div><div id="t3-m"></div></div>
+    </div>
+    <p style="margin:8px 0 4px"><b>Соберите ответ:</b></p>
+    <div class="map-grid" id="t3-slots"></div>
+    <div class="check-bar">
+      <button class="btn p" id="t3-chk">Проверить таблицу</button>
+
+      <button class="btn" id="t3-clr">Очистить</button>
+      <div class="msg" id="t3-msg"></div>
+    </div>`,
+    i(d) {
+      const g = {
+        id: 't3', w: 390, h: 250,
+        nodes: [
+          { id: 'D', x: 145, y: 45 }, { id: 'B', x: 265, y: 65 },
+          { id: 'E', x: 65, y: 115 }, { id: 'C', x: 165, y: 145 },
+          { id: 'A', x: 85, y: 205 }, { id: 'G', x: 220, y: 215 }, { id: 'F', x: 325, y: 165 }
+        ],
+        edges: [
+          { u: 'D', v: 'E' }, { u: 'E', v: 'A' }, { u: 'A', v: 'G' }, { u: 'G', v: 'F' },
+          { u: 'F', v: 'B' }, { u: 'B', v: 'D' }, { u: 'D', v: 'C' }, { u: 'B', v: 'C' }, { u: 'C', v: 'G' }
+        ]
+      };
+      const ans = ['C', 'A', 'B', 'E', 'G', 'F', 'D'];
+      const labels = ['П1', 'П2', 'П3', 'П4', 'П5', 'П6', 'П7'];
+      const edgesT = [
+        { u: 'П1', v: 'П3' }, { u: 'П1', v: 'П5' }, { u: 'П1', v: 'П7' },
+        { u: 'П2', v: 'П4' }, { u: 'П2', v: 'П5' },
+        { u: 'П3', v: 'П6' }, { u: 'П3', v: 'П7' },
+        { u: 'П4', v: 'П7' }, { u: 'П5', v: 'П6' }
+      ];
+      const mat = buildMatrix(labels, edgesT, false);
+      const userMap = Array(7).fill('');
+      let hlRow = -1, selCell = null;
+
+      const slots = $('#t3-slots', d);
+      const letters = ['', 'A', 'B', 'C', 'D', 'E', 'F', 'G'];
+      slots.innerHTML = labels.map((l, i) => `
+        <div class="map-slot" data-i="${i}">
+          <label for="s3-sel-${i}">${l}</label>
+          <select id="s3-sel-${i}">${letters.map(ch => `<option value="${ch}">${ch || '?'}</option>`).join('')}</select>
+        </div>`).join('');
+
+      let hint;
+      const draw = () => {
+        const nodeTags = {};
+        userMap.forEach((letter, i) => { if (letter) nodeTags[letter] = labels[i]; });
+        renderGraph($('#t3-g', d), g, { showDeg: true, showWeights: false, nodeTags, hlNodes: hint?.ids });
+        renderMatrix($('#t3-m', d), labels, mat, {
+          showDeg: true, hlRows: hint?.rows, hlRow, hlCol: hlRow, hlCell: selCell,
+          onHeaderClick: (idx) => { selCell = null; hlRow = idx; $('#t3-info', d).textContent = `строка ${labels[idx]}`; draw(); },
+          onCellClick: (r, c) => { selCell = mat[r][c] ? [r, c] : null; hlRow = r; $('#t3-info', d).textContent = `${labels[r]}–${labels[c]}`; draw(); }
+        });
+      };
+      slots.querySelectorAll('select').forEach((sel, i) => {
+        sel.onchange = () => {
+          if (sel.value && userMap.includes(sel.value)) {
+            sel.value = userMap[i];
+            $('#t3-msg', d).textContent = 'Эта буква уже выбрана.';
+            return;
+          }
+          userMap[i] = sel.value;
+          sel.parentElement.classList.remove('ok', 'bad');
+          draw();
+        };
+      });
+      draw();
+
+      $('#t3-chk', d).onclick = () => {
+        let right = 0;
+        labels.forEach((_, i) => {
+          const sl = slots.children[i];
+          sl.classList.remove('ok', 'bad');
+          if (userMap[i] === ans[i]) { sl.classList.add('ok'); right++; }
+          else sl.classList.add('bad');
+        });
+        const m = $('#t3-msg', d);
+        if (right === 7) { m.className = 'msg ok'; m.textContent = 'Верно. Ответ: CABEGFD'; }
+        else { m.className = 'msg bad'; m.textContent = `Совпало ${right} из 7. Сравните степени соседей F.`; }
+      };
+      const hints = [
+        { text: 'Найдите вершины степени 2. Это A, E и F. В таблице две дороги у П2, П4 и П6.', ids: ['A','E','F'], rows: [1,3,5] },
+        { text: 'Только F соединена с двумя вершинами степени 3. Это П6. Её соседи B и G — П3 и П5.', ids: ['F'], rows: [5] },
+        { text: 'B входит в треугольник B–C–D, а G не входит в треугольник. П3 связана с П1 и П7, которые связаны между собой. Значит, B = П3, G = П5.', ids: ['B','G'], rows: [2,4] },
+        { text: 'У G есть второй сосед степени 2 помимо F — это A (П2). По цепочке A–E–D находим E = П4 и D = П7.', ids: ['A','E','D'], rows: [1,3,6] },
+        { text: 'Остаётся C = П1. Читаем буквы от П1 до П7: <b>CABEGFD</b>.', ids: ['C'], rows: [0] }
+      ];
+      const hide = walkthrough(d, hints, i => { hint = hints[i]; hlRow = -1; selCell = null; draw(); });
+      $('#t3-clr', d).onclick = () => {
+        hide();
+        labels.forEach((_, i) => {
+          userMap[i] = '';
+          const sl = slots.children[i];
+          sl.querySelector('select').value = '';
+          sl.classList.remove('bad', 'ok');
+        });
+        $('#t3-msg', d).textContent = '';
+        draw();
+      };
+    }
+  },
+
+  /* 8. Задача 4. Определение номеров */
+  {
+    t: 'Задача 4. Поиск номеров вершин',
+    h: `<p class="lead"><b>Условие:</b> На рисунке и в таблице одна и та же схема. Определите номера пунктов <b>Г</b> и <b>Е</b> в таблице. В ответе запишите два числа без пробелов (сначала Г, затем Е).</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Схема (А–З)</span><b id="t4-info">выберите вершину</b></div><div id="t4-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Таблица (П1–П8)</span><span>выберите строку</span></div><div id="t4-m"></div></div>
+    </div>
+
+    <div class="check-bar">
+      <label for="t4-ans"><b>Номера Г и Е (слитно):</b></label>
+      <input id="t4-ans" type="text" maxlength="2" placeholder="??" style="width:80px">
+      <button class="btn p" id="t4-chk">Проверить</button>
+      <div class="msg" id="t4-msg"></div>
+    </div>`,
+    i(d) {
+      const g = {
+        id: 't4', w: 380, h: 265,
+        nodes: [
+          { id: 'А', x: 145, y: 35 }, { id: 'Е', x: 75, y: 95 },
+          { id: 'Ж', x: 215, y: 95 }, { id: 'Г', x: 145, y: 125 },
+          { id: 'В', x: 295, y: 130 }, { id: 'З', x: 215, y: 175 },
+          { id: 'Д', x: 135, y: 230 }, { id: 'Б', x: 275, y: 230 }
+        ],
+        edges: [
+          { u: 'А', v: 'Е' }, { u: 'А', v: 'Ж' }, { u: 'Е', v: 'Ж' }, { u: 'Е', v: 'Г' },
+          { u: 'Ж', v: 'Г' }, { u: 'Г', v: 'З' }, { u: 'Ж', v: 'В' }, { u: 'В', v: 'З' },
+          { u: 'Е', v: 'Д' }, { u: 'Д', v: 'З' }, { u: 'Д', v: 'Б' }, { u: 'З', v: 'Б' }
+        ]
+      };
+      const labels = ['П1', 'П2', 'П3', 'П4', 'П5', 'П6', 'П7', 'П8'];
+      const edgesT = [
+        { u: 'П1', v: 'П2' }, { u: 'П1', v: 'П4' }, { u: 'П1', v: 'П6' }, { u: 'П1', v: 'П7' },
+        { u: 'П2', v: 'П5' }, { u: 'П3', v: 'П5' }, { u: 'П3', v: 'П8' },
+        { u: 'П4', v: 'П7' }, { u: 'П4', v: 'П8' }, { u: 'П5', v: 'П6' },
+        { u: 'П5', v: 'П8' }, { u: 'П6', v: 'П8' }
+      ];
+      const mat = buildMatrix(labels, edgesT, false);
+      let hint;
+      let hlRow = -1, selCell = null, hlNode = '', showSol = false;
+
+      const draw = () => {
+        const hlEdges = hlNode ? g.edges.filter(e => e.u === hlNode || e.v === hlNode).map(e => edgeKey(e.u, e.v)) : (showSol ? ['Е-Г', 'Ж-Г', 'Г-З'] : []);
+        renderGraph($('#t4-g', d), g, {
+          showDeg: true, showWeights: false,
+          hlNodes: hlNode ? [hlNode] : hint?.ids || [],
+          okNodes: showSol ? ['Г', 'Е'] : [],
+          hlEdges,
+          nodeTags: showSol ? { Г: 'П6', Е: 'П8', З: 'П1', Ж: 'П5', Б: 'П7' } : {},
+          onNodeClick: (id) => { showSol = false; hlNode = id; $('#t4-info', d).textContent = `вершина ${id}`; draw(); }
+        });
+        renderMatrix($('#t4-m', d), labels, mat, {
+          showDeg: true, hlRows: hint?.rows, hlRow, hlCol: hlRow, hlCell: selCell,
+          okRows: showSol ? [5, 7] : [],
+          onHeaderClick: (idx) => { showSol = false; selCell = null; hlRow = idx; $('#t4-info', d).textContent = `строка ${labels[idx]}`; draw(); },
+          onCellClick: (r, c) => { showSol = false; selCell = mat[r][c] ? [r, c] : null; hlRow = r; draw(); }
+        });
+      };
+      draw();
+      const hints = [
+        { text: 'У Г степень 3, как у Д. Сравните степени их соседей.', ids: ['Г','Д'], rows: [3,5] },
+        { text: 'У Г все три соседа имеют степень 4. Только П6 связана со всеми такими строками: П1, П5 и П8. Значит, Г = П6.', ids: ['Г'], rows: [5] },
+        { text: 'Д соответствует оставшейся строке степени 3 — П4. Из соседей Г только Е и З связаны с Д. У Е есть связь с Ж, у З нет. Вершине Ж соответствует оставшаяся строка П5. Найдите среди П1 и П8 соседа П5.', ids: ['Д','Е','З'], rows: [0,7] },
+        { text: 'П8 связана с П5, поэтому Е = П8. Записываем сначала Г, затем Е: <b>68</b>.' }
+      ];
+      walkthrough(d, hints, i => {
+        hint = hints[i]; showSol = i === hints.length - 1;
+        hlNode = ''; hlRow = -1; selCell = null; draw();
+      });
+      $('#t4-chk', d).onclick = () => {
+        const v = $('#t4-ans', d).value.trim();
+        const m = $('#t4-msg', d);
+        if (v === '68') { m.className = 'msg ok'; m.textContent = 'Верно. Г = П6, Е = П8 → ответ 68.'; }
+        else { m.className = 'msg bad'; m.textContent = 'Ответ неверный. Сравните степени соседей Г и Д.'; }
+      };
+    }
+  },
+
+  /* 9. Задача 5. Симметричный граф */
+  {
+    t: 'Задача 5. Симметричный граф',
+    h: `<p class="lead"><b>Условие:</b> Граф симметричен, поэтому некоторые пункты нельзя отличить друг от друга. Определите, какие номера в таблице могут соответствовать пунктам <b>Б</b> и <b>Г</b>. Запишите их в возрастающем порядке без пробелов.</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Симметричная схема</span><b id="t5-info">выберите вершину</b></div><div id="t5-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Таблица (1–7)</span><span>выберите строку</span></div><div id="t5-m"></div></div>
+    </div>
+
+    <div class="check-bar">
+      <label for="t5-ans"><b>Номера для Б и Г (по возрастанию):</b></label>
+      <input id="t5-ans" type="text" maxlength="2" placeholder="??" style="width:80px">
+      <button class="btn p" id="t5-chk">Проверить</button>
+      <div class="msg" id="t5-msg"></div>
+    </div>`,
+    i(d) {
+      const g = {
+        id: 't5', w: 380, h: 250,
+        nodes: [
+          { id: 'А', x: 190, y: 40 },
+          { id: 'Б', x: 115, y: 120 }, { id: 'Г', x: 265, y: 120 },
+          { id: 'В', x: 190, y: 120 }, { id: 'Е', x: 190, y: 205 },
+          { id: 'Ж', x: 70, y: 205 }, { id: 'Д', x: 310, y: 205 }
+        ],
+        edges: [
+          { u: 'А', v: 'Б' }, { u: 'А', v: 'В' }, { u: 'А', v: 'Г' },
+          { u: 'Б', v: 'В' }, { u: 'В', v: 'Г' }, { u: 'Б', v: 'Ж' },
+          { u: 'Б', v: 'Е' }, { u: 'Г', v: 'Е' }, { u: 'Г', v: 'Д' },
+          { u: 'Ж', v: 'Е' }, { u: 'Е', v: 'Д' }
+        ]
+      };
+      const labels = ['1', '2', '3', '4', '5', '6', '7'];
+      const edgesT = [
+        { u: '1', v: '2' }, { u: '1', v: '3' }, { u: '1', v: '6' },
+        { u: '2', v: '3' }, { u: '2', v: '4' }, { u: '2', v: '5' },
+        { u: '3', v: '6' }, { u: '4', v: '5' }, { u: '4', v: '6' },
+        { u: '4', v: '7' }, { u: '6', v: '7' }
+      ];
+      const mat = buildMatrix(labels, edgesT, false);
+      let hint;
+      let hlRow = -1, selCell = null, hlNode = '', showHint = false;
+
+      const draw = () => {
+        const hlEdges = hlNode ? g.edges.filter(e => e.u === hlNode || e.v === hlNode).map(e => edgeKey(e.u, e.v)) : (showHint ? ['Ж-Е', 'Е-Д'] : []);
+        renderGraph($('#t5-g', d), g, {
+          showDeg: true, showWeights: false,
+          hlNodes: hlNode ? [hlNode] : hint?.ids || (showHint ? ['Ж', 'Д'] : []),
+          okNodes: showHint ? ['Б', 'Г'] : [],
+          hlEdges,
+          nodeTags: showHint ? { Е: '4', Ж: '5/7', Д: '5/7', Б: '2/6', Г: '2/6' } : {},
+          onNodeClick: (id) => { showHint = false; hlNode = id; $('#t5-info', d).textContent = `вершина ${id}`; draw(); }
+        });
+        renderMatrix($('#t5-m', d), labels, mat, {
+          showDeg: true, hlRows: hint?.rows, hlRow, hlCol: hlRow, hlCell: selCell,
+
+          okRows: showHint ? [1, 5] : [],
+          onHeaderClick: (idx) => { showHint = false; selCell = null; hlRow = idx; $('#t5-info', d).textContent = `строка ${labels[idx]}`; draw(); },
+          onCellClick: (r, c) => { showHint = false; selCell = mat[r][c] ? [r, c] : null; hlRow = r; draw(); }
+        });
+      };
+      draw();
+      const hints = [
+        { text: 'У Б, Г и Е по четыре дороги. В таблице это строки 2, 4 и 6.', ids: ['Б','Г','Е'], rows: [1,3,5] },
+        { text: 'Ж и Д имеют степень 2. Найдите их общего соседа в строках 5 и 7.', ids: ['Ж','Д'], rows: [4,6] },
+        { text: 'Общий сосед — Е, строка 4. Для Б и Г остаются 2 и 6. При отражении они меняются местами. В порядке возрастания: <b>26</b>.' }
+      ];
+      walkthrough(d, hints, i => {
+        hint = hints[i]; showHint = i === hints.length - 1;
+        hlNode = ''; hlRow = -1; selCell = null; draw();
+      });
+      $('#t5-chk', d).onclick = () => {
+        const v = $('#t5-ans', d).value.trim();
+        const m = $('#t5-msg', d);
+        if (v === '26') { m.className = 'msg ok'; m.textContent = 'Верно. Из вершин степени 4 только Е связана с обеими вершинами степени 2. Это пункт 4. Для Б и Г остаются 2 и 6.'; }
+        else { m.className = 'msg bad'; m.textContent = 'Ответ неверный. Сравните соседей вершин степени 4.'; }
+      };
+    }
+  },
+
+  /* 10. Задача 6. Симметричный граф с условием */
+  {
+    t: 'Задача 6. Симметрия с условием',
+    h: `<p class="lead"><b>Условие:</b> На первой схеме подписи А, В и Е верны. Остальные подписи либо верны, либо нужно одновременно поменять местами Б и Г, Ж и Д. Длины дорог указаны в километрах. Кратчайший путь из А в Д не превышает 32 км. Найдите длину кратчайшего пути из Ж в Г.</p>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Схема с весами</span><b id="t6-state">вариант 1</b></div><div id="t6-g"></div></div>
+      <div class="panel mp"><div class="panel-head">Варианты подписей</div><div class="chips"><button class="btn" id="t6-v1">Исходные</button><button class="btn" id="t6-v2">После обмена</button></div><p>Сравните расстояния от А до Д на обеих схемах. При обмене подписей длины дорог сохраняются.</p></div>
+    </div>
+    <div class="check-bar">
+      <label for="t6-ans"><b>Кратчайший путь Ж–Г:</b></label>
+      <input id="t6-ans" type="number" placeholder="?" style="width:90px">
+      <button class="btn p" id="t6-chk">Проверить</button>
+      <div class="msg" id="t6-msg"></div>
+    </div>`,
+    i(d) {
+      const edges = [
+            { u: 'А', v: 'Б', w: 14 }, { u: 'А', v: 'В', w: 13 }, { u: 'А', v: 'Г', w: 19 },
+            { u: 'Б', v: 'В', w: 15 }, { u: 'В', v: 'Г', w: 20 },
+            { u: 'Б', v: 'Ж', w: 16 }, { u: 'Б', v: 'Е', w: 21 },
+            { u: 'Г', v: 'Е', w: 22 }, { u: 'Г', v: 'Д', w: 14 },
+            { u: 'Ж', v: 'Е', w: 9 }, { u: 'Е', v: 'Д', w: 11 }
+      ];
+      const nodes = [
+        { id: 'А', x: 190, y: 35 }, { id: 'Б', x: 105, y: 115 },
+        { id: 'В', x: 190, y: 115 }, { id: 'Г', x: 275, y: 115 },
+        { id: 'Ж', x: 80, y: 205 }, { id: 'Е', x: 190, y: 205 }, { id: 'Д', x: 300, y: 205 }
+      ];
+      const swap = { Б: 'Г', Г: 'Б', Ж: 'Д', Д: 'Ж' };
+      const hints = [
+        { text: 'В исходной схеме к Д ведут дороги из Г и Е. Сначала проверьте путь А–Г–Д.', path: ['А-Г','Г-Д'] },
+        { text: 'Через Г получаем 19 + 14 = 33 км. Обход к Г требует минимум двух дорог (не менее 13 + 9 км). До Е тоже нужно минимум две дороги, затем ещё 11 км до Д. Условие не выполнено.', path: ['А-Г','Г-Д'] },
+        { text: 'Меняем подписи. Теперь А–Г–Д даёт 14 + 16 = 30 км. Этого достаточно для условия. Рассмотрите выходы из Ж.', reflected: true, path: ['А-Б','Б-Ж'] },
+        { text: 'Из Ж через Е: 11 + 21 = <b>32 км</b>. Через Б нужно минимум ещё две дороги: 14 + 9 + 11 > 32. Обход из Е через Д даёт 9 + 16 > 21, через Б ещё длиннее. Ответ: <b>32</b>.', reflected: true, path: ['Д-Е','Е-Б'] }
+      ];
+      function show(reflected, path = []) {
+        $('#t6-v1', d).setAttribute('aria-pressed', String(!reflected));
+        $('#t6-v2', d).setAttribute('aria-pressed', String(!!reflected));
+        $('#t6-state', d).textContent = reflected ? 'После обмена' : 'Исходные подписи';
+        const labelled = nodes.map(n => ({ ...n, label: reflected && swap[n.id] || n.id }));
+        renderGraph($('#t6-g', d), { id: 't6', w: 380, h: 245, nodes: labelled, edges }, { hlEdges: path });
+      }
+      const hide = walkthrough(d, hints, i => show(hints[i]?.reflected, hints[i]?.path));
+      $('#t6-v1', d).onclick = hide;
+      $('#t6-v2', d).onclick = () => { hide(); show(true); };
+      $('#t6-chk', d).onclick = () => {
+        const v = Number($('#t6-ans', d).value);
+        const m = $('#t6-msg', d);
+        if (v === 32) { m.className = 'msg ok'; m.textContent = 'Верно. Ж → Е → Г = 11 + 21 = 32.'; }
+        else { m.className = 'msg bad'; m.textContent = 'Ответ неверный. Сначала проверьте ограничение на путь А–Д.'; }
+      };
+    }
+  },
+
+  /* 11. Песочница */
+  {
+    t: 'Песочница графов',
+    h: `<p class="lead">Соберите свой граф в матрице смежности: <b>нажимайте на ячейки</b>, чтобы добавлять или удалять рёбра, и сразу смотрите на схему и степени вершин.</p>
+    <div class="chips">
+      <button class="btn t" id="sb-rnd">Случайный граф</button>
+      <button class="btn" id="sb-clr">Очистить всё</button>
+    </div>
+    <div class="split">
+      <div class="panel gt"><div class="panel-head"><span>Ваш граф</span><b id="sb-stats">рёбер: 0</b></div><div id="sb-g"></div></div>
+      <div class="panel mp"><div class="panel-head"><span>Редактор матрицы</span><span>выберите клетку</span></div><div id="sb-m"></div></div>
+    </div>`,
+    i(d) {
+      const ids = ['А', 'Б', 'В', 'Г', 'Д', 'Е'];
+      const n = ids.length;
+      const mat = Array.from({ length: n }, () => Array(n).fill(''));
+      const coords = [
+        { id: 'А', x: 190, y: 35 }, { id: 'Б', x: 305, y: 95 },
+        { id: 'В', x: 305, y: 190 }, { id: 'Г', x: 190, y: 235 },
+        { id: 'Д', x: 75, y: 190 }, { id: 'Е', x: 75, y: 95 }
+      ];
+      let hlRow = -1;
+      const draw = () => {
+        const edges = [];
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          if (mat[i][j]) edges.push({ u: ids[i], v: ids[j] });
+        }
+        $('#sb-stats', d).textContent = `рёбер: ${edges.length}`;
+        const hlNodes = hlRow >= 0 ? [ids[hlRow]] : [];
+        const hlEdges = hlRow >= 0 ? edges.filter(e => e.u === ids[hlRow] || e.v === ids[hlRow]).map(e => edgeKey(e.u, e.v)) : [];
+        renderGraph($('#sb-g', d), { id: 'sb', w: 380, h: 270, nodes: coords, edges }, {
+          showDeg: true, showWeights: false, hlNodes, hlEdges,
+          onNodeClick: (id) => { hlRow = ids.indexOf(id); draw(); }
+        });
+        renderMatrix($('#sb-m', d), ids, mat, {
+          showDeg: true, editable: true, hlRow, hlCol: hlRow,
+          onHeaderClick: (idx) => { hlRow = idx; draw(); },
+          onCellClick: (r, c) => {
+            if (r === c) return;
+            const nv = mat[r][c] ? '' : '*';
+            mat[r][c] = nv; mat[c][r] = nv;
+            hlRow = -1;
+            draw();
+          }
+        });
+      };
+      $('#sb-rnd', d).onclick = () => {
+        for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+          const nv = Math.random() < 0.45 ? '*' : '';
+          mat[i][j] = nv; mat[j][i] = nv;
+        }
+        hlRow = -1; draw();
+      };
+      $('#sb-clr', d).onclick = () => {
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) mat[i][j] = '';
+        hlRow = -1; draw();
+      };
+      mat[0][1] = mat[1][0] = '*';
+      mat[1][2] = mat[2][1] = '*';
+      mat[0][5] = mat[5][0] = '*';
+      draw();
+    }
+  },
+
+  /* 12. Словарь */
+  {
+    t: 'Словарь терминов',
+    h: `<p class="lead">Выберите термин, чтобы прочитать определение.</p>
+    <div class="glossary">
+      <details><summary><span class="pill t">Граф</span></summary><div class="definition"><p>Набор точек (вершин), соединённых линиями (рёбрами). Удобен для описания дорог, сетей и связей.</p></div></details>
+      <details><summary><span class="pill t">Вершина и ребро</span></summary><div class="definition"><p><b>Вершина</b> — объект (город, сервер). <b>Ребро</b> — связь между двумя вершинами.</p></div></details>
+      <details><summary><span class="pill s">Степень вершины</span></summary><div class="definition"><p>Количество рёбер, выходящих из вершины. Петля добавляет к степени сразу 2.</p><span class="example">Считайте каждую связь один раз, петлю — дважды.</span></div></details>
+      <details><summary><span class="pill p">Матрица смежности</span></summary><div class="definition"><p>Квадратная таблица, где на пересечении строки и столбца отмечено наличие или вес ребра.</p><span class="example">для неориентированного графа симметрична</span></div></details>
+      <details><summary><span class="pill h">Взвешенный граф</span></summary><div class="definition"><p>Граф, у каждого ребра которого есть число — вес (длина, время, стоимость).</p></div></details>
+      <details><summary><span class="pill ok">Симметричный граф</span></summary><div class="definition"><p>В таком графе можно переставить некоторые вершины, сохранив все связи. Для их различения нужно дополнительное условие.</p></div></details>
+    </div>`,
+    i() {}
+  }
+];
+
+/* ==================== НАВИГАЦИЯ ==================== */
+const nav = $('#nav'), navList = $('#nav-list'), seen = new Set();
+let card = $('#card'), cur = 0;
+const navToggle = $('#nav-toggle');
+navToggle.onclick = () => {
+  const collapsed = nav.classList.toggle('collapsed');
+  $('#tm').classList.toggle('nav-collapsed', collapsed);
+  navToggle.setAttribute('aria-expanded', String(!collapsed));
+  navToggle.setAttribute('aria-label', collapsed ? 'Развернуть содержание' : 'Свернуть содержание');
+  $('span[aria-hidden="true"]', navToggle).textContent = collapsed ? '▸' : '◂';
+};
+
+S.forEach((s, k) => {
+  const b = E('button', '', `<b>${k + 1}</b><span>${s.t}</span>`);
+  b.title = s.t;
+  b.setAttribute('aria-label', `${k + 1}. ${s.t}`);
+  b.onclick = () => go(k);
+  navList.appendChild(b);
+});
+
+function go(k, initial = false) {
+  k = Math.max(0, Math.min(S.length - 1, k));
+  seen.add(k);
+  try { history.replaceState(null, '', '#s' + (k + 1)); } catch (e) {}
+  cur = k;
+  [...navList.children].forEach((b, j) => { b.className = j === k ? 'on' : seen.has(j) ? 'seen' : ''; });
+  $('#bar').style.width = ((k + 1) / S.length * 100) + '%';
+  const s = S[k], n = card.cloneNode(false);
+  n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? `<button class="btn fs" id="fs" title="На весь экран">⛶</button>` : ''}</div>
+    <div class="body">${s.h}</div>
+    <div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+  card.replaceWith(n);
+  card = n;
+  $('#pv', n).onclick = () => go(k - 1);
+  $('#nx', n).onclick = () => go(k + 1);
+  const f = $('#fs', n);
+  if (f) {
+    const update = () => {
+      f.title = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      f.setAttribute('aria-label', f.title);
+      f.textContent = document.fullscreenElement ? '×' : '⛶';
+    };
+    update();
+    document.onfullscreenchange = update;
+    f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
+  }
+  s.i(n);
+  const active = navList.children[k];
+  [...navList.children].forEach(b => b.removeAttribute('aria-current'));
+  active.setAttribute('aria-current', 'step');
+  if (navList.scrollWidth > navList.clientWidth) navList.scrollLeft = active.offsetLeft - navList.offsetLeft;
+  if (!initial) {
+    $('h2', n).tabIndex = -1;
+    $('h2', n).focus({ preventScroll: true });
+    if (k === 0) (document.fullscreenElement || window).scrollTo(0, 0);
+    else $('.main').scrollIntoView({ block: 'start' });
+  }
+  const msg = $('.msg', n);
+  if (msg) {
+    msg.setAttribute('role', 'status');
+    const field = $('input', n);
+    if (field) {
+      field.setAttribute('aria-describedby', msg.id);
+      $('.check-bar button', n).addEventListener('click', () => {
+        if (!field.value.trim()) msg.textContent = 'Введите ответ.';
+        field.setAttribute('aria-invalid', String(msg.classList.contains('bad')));
+      });
+    }
+    n.oninput = () => { field?.removeAttribute('aria-invalid'); msg.textContent = ''; msg.className = 'msg'; };
+    n.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input')) $('.check-bar button', n).click(); };
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if ((cur === 0 && e.key === 'ArrowLeft') || (cur === S.length - 1 && e.key === 'ArrowRight')) return;
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+function openHash() {
+  const match = /^#s(\d+)$/.exec(location.hash);
+  const index = match ? Number(match[1]) - 1 : 0;
+  go(index >= 0 && index < S.length ? index : 0, true);
+  (document.fullscreenElement || window).scrollTo(0, 0);
+}
+history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', openHash);
+openHash();
+</script>
+</body>
+</html>
