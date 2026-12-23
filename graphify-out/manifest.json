@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1798026390.84658,
-    "seen": 1798026426.384695,
-    "ast_hash": "c6fbff28ea353e72fa91bc1327acd46a",
+    "mtime": 1798026824.9529912,
+    "seen": 1798027009.8865259,
+    "ast_hash": "5d2e282d592c2da414b7513e15cc65ab",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "shelves/foreign-languages/trainer/zauchka/script.js": {
-    "mtime": 1797846274.756983,
-    "seen": 1797848494.608014,
-    "ast_hash": "17fa56366ba8e92e9b5e73c8ce3eaf2a",
+    "mtime": 1798030594.017187,
+    "seen": 1798030602.404434,
+    "ast_hash": "296b41f660080237d89ff31214edfd28",
     "semantic_hash": ""
   },
   "shelves/foreign-languages/trainer/zauchka/styles.css": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka-world/script.js": {
-    "mtime": 1797846274.7609723,
-    "seen": 1797848494.608018,
-    "ast_hash": "903901a889f364b4d99614ad740dd477",
+    "mtime": 1798030569.5870037,
+    "seen": 1798030602.404542,
+    "ast_hash": "fcb0d9ed7a5955e8b3e5d67a5765fb01",
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka-world/styles.css": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka/script.js": {
-    "mtime": 1797846274.7617471,
-    "seen": 1797848494.60802,
-    "ast_hash": "0d51c6c0f7ab23078b6ee7ef80730b93",
+    "mtime": 1798030569.587373,
+    "seen": 1798030602.40465,
+    "ast_hash": "ca1e96844d4ff75eeca8e86963fd86d6",
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka/styles.css": {
@@ -192,9 +192,9 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/zauchka/script.js": {
-    "mtime": 1797846274.7716177,
-    "seen": 1797848494.608021,
-    "ast_hash": "0e74aebe3101471364b87dbc982857a7",
+    "mtime": 1798030569.5862043,
+    "seen": 1798030602.4047391,
+    "ast_hash": "9093f6e6c1d914757deeaed6f4af8839",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/zauchka/styles.css": {
@@ -282,15 +282,15 @@
     "semantic_hash": ""
   },
   "docs/MATERIAL-RULES.md": {
-    "mtime": 1797846274.7469604,
-    "seen": 1797848494.608032,
-    "ast_hash": "1fd56f1ca7175aadceafc8af7d6dbfc1",
+    "mtime": 1798029741.919423,
+    "seen": 1798029753.431925,
+    "ast_hash": "09512aa1d8cc95daa8b6220dcbca1b2f",
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798026425.5800877,
-    "seen": 1798026426.3854148,
-    "ast_hash": "39b5bf4fab29e79a816224563383784c",
+    "mtime": 1798030477.9330754,
+    "seen": 1798030602.405851,
+    "ast_hash": "7345029f90d8eabf9bab1c8a0780e268",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -378,15 +378,15 @@
     "semantic_hash": ""
   },
   "shelves/biology/reference/ecosystems.html": {
-    "mtime": 1798017308.4850557,
-    "seen": 1798025307.4880168,
-    "ast_hash": "b31ccb26b8167138760c65cd1b4576fb",
+    "mtime": 1798030361.7492726,
+    "seen": 1798030602.406424,
+    "ast_hash": "a0c1aadbc34eb63ba14eb753966342ad",
     "semantic_hash": ""
   },
   "shelves/biology/reference/inheritance.html": {
-    "mtime": 1798017308.484266,
-    "seen": 1798025307.488018,
-    "ast_hash": "90c4e64ce78b7c031e3b06bb932190b6",
+    "mtime": 1798030330.3227959,
+    "seen": 1798030602.406425,
+    "ast_hash": "e4b77e9b68a602e3da2e88c0a232a959",
     "semantic_hash": ""
   },
   "shelves/chemistry/index.html": {
@@ -414,15 +414,15 @@
     "semantic_hash": ""
   },
   "shelves/foreign-languages/reference/preposiciones.html": {
-    "mtime": 1798016301.4878426,
-    "seen": 1798025307.488023,
-    "ast_hash": "5713f062fc40a3c670842405a67b98dd",
+    "mtime": 1798030526.821328,
+    "seen": 1798030602.406552,
+    "ast_hash": "c2a63d5d9b75ee91fa4a8125c2c8ed39",
     "semantic_hash": ""
   },
   "shelves/foreign-languages/reference/prepositions.html": {
-    "mtime": 1798016301.4854507,
-    "seen": 1798025307.488024,
-    "ast_hash": "d5c0c948d007633bfcb33a65f314c64c",
+    "mtime": 1798030526.8216696,
+    "seen": 1798030602.4065542,
+    "ast_hash": "b7beb3486749f9d613c640eb727d4ed0",
     "semantic_hash": ""
   },
   "shelves/foreign-languages/reference/pronombres-espanoles.html": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "shelves/foreign-languages/trainer/zauchka/index.html": {
-    "mtime": 1798015251.01973,
-    "seen": 1798025307.4880278,
-    "ast_hash": "6349ba18e3e5660920dd5ee92933e107",
+    "mtime": 1798030526.793447,
+    "seen": 1798030602.406631,
+    "ast_hash": "880e08aae61cd1a93aa6c9da4047759d",
     "semantic_hash": ""
   },
   "shelves/foreign-languages/widget/que-hora-es-ahora.html": {
@@ -468,15 +468,15 @@
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka-world/index.html": {
-    "mtime": 1798015251.0301356,
-    "seen": 1798025307.488031,
-    "ast_hash": "508554d4fbce2da402d1765a0145ff68",
+    "mtime": 1798030526.7653906,
+    "seen": 1798030602.406867,
+    "ast_hash": "13fde19d2909bf824e0ac953dde9c3d9",
     "semantic_hash": ""
   },
   "shelves/history/trainer/zauchka/index.html": {
-    "mtime": 1798015251.0306108,
-    "seen": 1798025307.488032,
-    "ast_hash": "f4c5f06613b0111e94f9563c51ba8c9b",
+    "mtime": 1798030526.7658942,
+    "seen": 1798030602.406869,
+    "ast_hash": "dc9be2f71e60034e9e065cb761442621",
     "semantic_hash": ""
   },
   "shelves/informatics/index.html": {
@@ -486,27 +486,27 @@
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/ip-masks.html": {
-    "mtime": 1798017308.4111204,
-    "seen": 1798025307.488033,
-    "ast_hash": "20151371dfbdec32f5187740b8606051",
+    "mtime": 1798030160.6020002,
+    "seen": 1798030602.406961,
+    "ast_hash": "6199ecde9616d92d0314fbb7b2fd41a1",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/recursion.html": {
-    "mtime": 1798017308.4106817,
-    "seen": 1798025307.488034,
-    "ast_hash": "145aae2f0ac21957c28a8bd5e9e1f51e",
+    "mtime": 1798030160.601683,
+    "seen": 1798030602.4069629,
+    "ast_hash": "c1992631295a3c5b0b6cec03a8299594",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/sliding-window.html": {
-    "mtime": 1798017308.4100683,
-    "seen": 1798025307.488035,
-    "ast_hash": "e3aa87dbc0ea7ed34b44a07604f2d6df",
+    "mtime": 1798030160.6012406,
+    "seen": 1798030602.406965,
+    "ast_hash": "f0c7ed3b0431be623a741c506e885fa7",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/turing-machine.html": {
-    "mtime": 1798017682.5694253,
-    "seen": 1798025307.4880362,
-    "ast_hash": "e0f11929dc78de16b6ff48dd9dc1c3a9",
+    "mtime": 1798030160.600869,
+    "seen": 1798030602.406967,
+    "ast_hash": "ba0731f342dd31671029382c5de9a503",
     "semantic_hash": ""
   },
   "shelves/informatics/quest/logic_digger.html": {
@@ -522,51 +522,51 @@
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-dict-methods.html": {
-    "mtime": 1798017308.411933,
-    "seen": 1798025307.488039,
-    "ast_hash": "67af9bf4b191b73eedadac9fc677dbd0",
+    "mtime": 1798030160.6025193,
+    "seen": 1798030602.407125,
+    "ast_hash": "fe9302b5cff45731d4c54ece0696a852",
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-list-methods.html": {
-    "mtime": 1798017308.413161,
-    "seen": 1798025307.488039,
-    "ast_hash": "ef588665bc9cb41926cd01db49bc714b",
+    "mtime": 1798030160.6036527,
+    "seen": 1798030602.4071271,
+    "ast_hash": "84c0a71577b3db365f6b1a9a6916448a",
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-set-methods.html": {
-    "mtime": 1798017308.4137464,
-    "seen": 1798025307.48804,
-    "ast_hash": "d22d634923dec2d56f374c752bb5d499",
+    "mtime": 1798030160.604049,
+    "seen": 1798030602.407128,
+    "ast_hash": "8402f5457c27474353cb4a42c8770e3c",
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-str-methods.html": {
-    "mtime": 1798017308.4144776,
-    "seen": 1798025307.488041,
-    "ast_hash": "d14a0a75c63be49772307c5ae9aa6581",
+    "mtime": 1798030160.6045268,
+    "seen": 1798030602.407129,
+    "ast_hash": "95945310085bd4933f42ea0281c69600",
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-types.html": {
-    "mtime": 1798017308.4125056,
-    "seen": 1798025307.488043,
-    "ast_hash": "068742c3c398ccb1f5ff444fed7a4c2d",
+    "mtime": 1798030160.6028597,
+    "seen": 1798030602.407132,
+    "ast_hash": "ca3be459cb1b86fee193019f3954413d",
     "semantic_hash": ""
   },
   "shelves/informatics/review/logic-expressions-graphs.html": {
-    "mtime": 1798017308.4086044,
-    "seen": 1798025307.488043,
-    "ast_hash": "311267d8bd1b4901a1d2318e0cd4a22f",
+    "mtime": 1798030160.5995393,
+    "seen": 1798030602.4071329,
+    "ast_hash": "15cc5a8bf4ae2ef6116158f0044a23c1",
     "semantic_hash": ""
   },
   "shelves/informatics/review/prime-divisors.html": {
-    "mtime": 1798017308.4081604,
-    "seen": 1798025307.488044,
-    "ast_hash": "f00d324cbf2efb469a8b63d699a996a4",
+    "mtime": 1798030160.59917,
+    "seen": 1798030602.407134,
+    "ast_hash": "4170db2751902e89e0bc4d134cf52111",
     "semantic_hash": ""
   },
   "shelves/informatics/review/server-log-trainer.html": {
-    "mtime": 1798017308.409013,
-    "seen": 1798025307.488045,
-    "ast_hash": "d820955eeb230cf11b525ae7631d34cb",
+    "mtime": 1798030160.5998392,
+    "seen": 1798030602.407136,
+    "ast_hash": "04f5710efb9b1e793abce25b3e579e02",
     "semantic_hash": ""
   },
   "shelves/informatics/widget/bits-widget.html": {
@@ -588,45 +588,45 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/fractions.html": {
-    "mtime": 1798017308.3986669,
-    "seen": 1798025307.488048,
-    "ast_hash": "77fd7257e8873ef9df69404b4ae2e951",
+    "mtime": 1798030233.1401641,
+    "seen": 1798030602.407219,
+    "ast_hash": "0e07362ce39301664464536ff7a271a8",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/percent.html": {
-    "mtime": 1798017308.3980742,
-    "seen": 1798025307.4880488,
-    "ast_hash": "8e02a4e356dfdccd3a9edcd4316080f8",
+    "mtime": 1798030233.1398509,
+    "seen": 1798030602.407221,
+    "ast_hash": "4d6ee1082605e7fe99858b008f58b3a1",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/proportions.html": {
-    "mtime": 1798017308.3992147,
-    "seen": 1798025307.48805,
-    "ast_hash": "036a794a71b8eb50221949511c581148",
+    "mtime": 1798030233.1403785,
+    "seen": 1798030602.407223,
+    "ast_hash": "c425318cc77609ec4b2c0a0773535dea",
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/graphs_of_functions.html": {
-    "mtime": 1798017308.399942,
-    "seen": 1798025307.488051,
-    "ast_hash": "cbb8445db7f4f08b820a5061e48051fa",
+    "mtime": 1798030233.1407106,
+    "seen": 1798030602.4072242,
+    "ast_hash": "2bf346ae9461bc3716764e9cbc4c05aa",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/fsu.html": {
-    "mtime": 1798017308.4009187,
-    "seen": 1798025307.488051,
-    "ast_hash": "475cda80339de0098391ab2cb08ba7d7",
+    "mtime": 1798030218.2574701,
+    "seen": 1798030602.4072251,
+    "ast_hash": "0c7a7da95ca35213f70edec790a8115d",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/quadratic.html": {
-    "mtime": 1798017308.4004452,
-    "seen": 1798025307.488052,
-    "ast_hash": "d70ab4ec4cd5e081c19003a27b19f62b",
+    "mtime": 1798030218.2571201,
+    "seen": 1798030602.4072268,
+    "ast_hash": "47da0fa50196412cbebf4b12ae64a35e",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/zauchka/index.html": {
-    "mtime": 1798015251.014459,
-    "seen": 1798025307.488053,
-    "ast_hash": "88365c56823bb51bbd375bee81f813c3",
+    "mtime": 1798030526.7325957,
+    "seen": 1798030602.407228,
+    "ast_hash": "dd12c276083b5d8c3994cfce9a995284",
     "semantic_hash": ""
   },
   "shelves/physics/index.html": {
@@ -636,39 +636,39 @@
     "semantic_hash": ""
   },
   "shelves/physics/practicum/density.html": {
-    "mtime": 1798017308.4785116,
-    "seen": 1798025307.488055,
-    "ast_hash": "d7fd1248996ed4f2b8cbb15b95e27bb2",
+    "mtime": 1798030260.074764,
+    "seen": 1798030602.407258,
+    "ast_hash": "deb6872663b03905c31e99af8a0f33d5",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/friction.html": {
-    "mtime": 1798017308.480097,
-    "seen": 1798025307.4880562,
-    "ast_hash": "2ea5e2d2519816a9b2d2d9b64ca208f6",
+    "mtime": 1798030260.106404,
+    "seen": 1798030602.407259,
+    "ast_hash": "80bdb50487080e26c3d2bf38fce3c96d",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/lever.html": {
-    "mtime": 1798017308.4796257,
-    "seen": 1798025307.4880562,
-    "ast_hash": "221b0896572106d739d5fd12a501addf",
+    "mtime": 1798030260.106937,
+    "seen": 1798030602.40726,
+    "ast_hash": "50ee06d7279d61eb552b6e48b3834460",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/ohm-law.html": {
-    "mtime": 1798017308.4790344,
-    "seen": 1798025307.4880571,
-    "ast_hash": "a19140f38aa4d2d6d8a770224837ede0",
+    "mtime": 1798030260.0750568,
+    "seen": 1798030602.407261,
+    "ast_hash": "5c8dc446f69fc5d627888261a02a2a59",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/pendulum.html": {
-    "mtime": 1798017308.477884,
-    "seen": 1798025307.488058,
-    "ast_hash": "2b189a3464afd209f15ccbaed0d59210",
+    "mtime": 1798030260.074372,
+    "seen": 1798030602.4072618,
+    "ast_hash": "d4ed893429175b12b65b28a134809c73",
     "semantic_hash": ""
   },
   "shelves/physics/reference/newton-laws.html": {
-    "mtime": 1798016302.0382764,
-    "seen": 1798025307.4880588,
-    "ast_hash": "b402de36fcc7496389c1a8088c92a5a7",
+    "mtime": 1798030297.3967097,
+    "seen": 1798030602.407264,
+    "ast_hash": "aabf444d31f18551e3a4241fd5e6a6e9",
     "semantic_hash": ""
   },
   "shelves/russian/reference/comma-navigator.html": {
@@ -678,21 +678,21 @@
     "semantic_hash": ""
   },
   "shelves/russian/reference/morphological-analysis.html": {
-    "mtime": 1798017682.550779,
-    "seen": 1798025307.488061,
-    "ast_hash": "4fe691b9ccf8649d8eaf8abda0c14ea7",
+    "mtime": 1798030446.7257211,
+    "seen": 1798030602.407292,
+    "ast_hash": "59f1b7350f14fe208708191a6e2fde00",
     "semantic_hash": ""
   },
   "shelves/russian/trainer/paronyms-trainer-ege.html": {
-    "mtime": 1798016301.4825888,
-    "seen": 1798025307.488061,
-    "ast_hash": "689b982a0c5015959517644241a43b5d",
+    "mtime": 1798030446.726992,
+    "seen": 1798030602.4072928,
+    "ast_hash": "d67a8564a0e90ce8bf228d217d90b138",
     "semantic_hash": ""
   },
   "shelves/russian/trainer/stress-trainer-ege.html": {
-    "mtime": 1798016301.4816222,
-    "seen": 1798025307.488062,
-    "ast_hash": "8b19b4633ab74a32579df6e3dd18b387",
+    "mtime": 1798030446.7264695,
+    "seen": 1798030602.407294,
+    "ast_hash": "3d5b1a25cfbd6ff728d6d826fff83ff3",
     "semantic_hash": ""
   },
   "shelves/score-scales/scoring_scale.html": {
@@ -978,9 +978,9 @@
     "semantic_hash": ""
   },
   "shelves/informatics/reference/python-tuple-methods.html": {
-    "mtime": 1798025282.72285,
-    "seen": 1798025307.4880419,
-    "ast_hash": "3f6c24af983c75c5aa128cfbd4b93d12",
+    "mtime": 1798030160.603222,
+    "seen": 1798030602.40713,
+    "ast_hash": "fcd52b76739bc015f6d2f1457d1c091a",
     "semantic_hash": ""
   },
   "ui-texts.md": {
@@ -990,15 +990,21 @@
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/graphs-practicum.html": {
-    "mtime": 1798026390.8459299,
-    "seen": 1798026426.386098,
-    "ast_hash": "dd5da9dfbfb46e32a616982bd6b34837",
+    "mtime": 1798029741.9191885,
+    "seen": 1798029753.432852,
+    "ast_hash": "1b5206c7b2498a817ee79201711b5798",
     "semantic_hash": ""
   },
   "scripts/page_outline.py": {
     "mtime": 1798026629.2434552,
     "seen": 1798026643.81603,
     "ast_hash": "01955ae63b977515874373e6bbe597ba",
+    "semantic_hash": ""
+  },
+  "assets/js/scene-navigation.js": {
+    "mtime": 1798030049.491206,
+    "seen": 1798030602.404192,
+    "ast_hash": "a87432a92b1d2655a00199642643ea44",
     "semantic_hash": ""
   }
 }

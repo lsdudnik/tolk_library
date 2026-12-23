@@ -1,18 +1,18 @@
 # Graph Report - tolk_library  (2026-12-23)
 
 ## Corpus Check
-- 56 files · ~455,468 words
+- 57 files · ~457,639 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 104 file(s) not represented in the graph (top: (none) 79, .woff2 23, .apng 1)
-- WARNING: 104 of 272 files seen (38%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 104 of 273 files seen (38%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 474 nodes · 851 edges · 28 communities (19 shown, 9 thin omitted)
+- 478 nodes · 854 edges · 29 communities (19 shown, 10 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1a19d58b`
+- Built from commit: `dd3ccb5a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,15 +44,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `main()` - 19 edges
-2. `PageParser` - 18 edges
-3. `byId()` - 18 edges
+2. `byId()` - 18 edges
+3. `PageParser` - 18 edges
 4. `nextRound()` - 14 edges
 5. `byId()` - 13 edges
 6. `byId()` - 13 edges
 7. `nextExercise()` - 12 edges
-8. `pairs()` - 11 edges
+8. `nextRound()` - 11 edges
 9. `nextRound()` - 11 edges
-10. `nextRound()` - 11 edges
+10. `pairs()` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `BuroFX` --indirect_call--> `sync()`  [INFERRED]
@@ -69,7 +69,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (28 total, 9 thin omitted)
+## Communities (29 total, 10 thin omitted)
 
 ### Community 0 - "mathematics/trainer/zauchka/script.js"
 Cohesion: 0.10
@@ -108,8 +108,8 @@ Cohesion: 0.16
 Nodes (14): appendArrivalText(), createArrivalBook(), createArrivalCard(), createBookCard(), initLibrarySearch(), createResult(), render(), resultsUrl() (+6 more)
 
 ### Community 9 - "Правила нового материала"
-Cohesion: 0.15
-Nodes (13): 1. Куда класть файл, 2. Каркас страницы, 3. Общие шапка и футер, 4. Композиция, типографика и цвет, 5. Адаптивность, 6. Доступность и взаимодействие, 7.1. OG-превью, 7.2. Карта сайта (+5 more)
+Cohesion: 0.14
+Nodes (14): 1. Куда класть файл, 2. Каркас страницы, 3. Общие шапка и футер, 4. Композиция, типографика и цвет, 5. Адаптивность, 6. Доступность и взаимодействие, 7.1. OG-превью, 7.2. Карта сайта (+6 more)
 
 ### Community 10 - "timeline.js"
 Cohesion: 0.38
@@ -148,7 +148,7 @@ Cohesion: 0.10
 Nodes (19): 0. Как говорит Кубик, 10. Администрирование, 11. Атрибуты (aria-label, title, placeholder, data-tip), 12. Сообщения об ошибках, 13. Прочие состояния (JS), 1. Заставка и шапка, 2. Карточка профиля на главной, 3. Привязка аккаунта (+11 more)
 
 ## Knowledge Gaps
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
