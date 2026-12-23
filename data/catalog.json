@@ -531,7 +531,7 @@
     },
     {
       "id": "python-tuple-methods",
-      "title": "Кортежи (tuple)",
+      "title": "Кортежи",
       "coverNote": "Python",
       "description": "Как создать кортеж в Python, получить срез и распаковать значения. В песочницах можно попробовать count() и index(). Есть самопроверка и шпаргалка.",
       "subjectId": "informatics",
@@ -560,7 +560,7 @@
     {
       "id": "graphs-practicum",
       "title": "Графы и таблицы",
-      "coverNote": "ЕГЭ · Задание 1",
+      "coverNote": "ЕГЭ · 1",
       "description": "Сопоставьте граф с таблицей дорог и найдите кратчайший путь. В практикуме шесть задач с пошаговым разбором и песочница для построения графов.",
       "subjectId": "informatics",
       "sectionId": "informatics",
