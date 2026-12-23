@@ -632,7 +632,8 @@
       <div class="card" id="card"></div>
     </div>
   </div>
-  <script>
+  <script src="/assets/js/scene-navigation.js"></script>
+<script>
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const fmt = n => { if (!Number.isFinite(n)) return '—'; const r = Math.round(n * 100) / 100; return String(r).replace('.', ',') };
     const chips = (list, cur, id) => `<div class="chips" id="${id}">` + list.map((x, k) => `<button class="chip ${k == cur ? 'on' : ''}" data-k="${k}">${x}</button>`).join('') + '</div>';
@@ -1324,19 +1325,21 @@
     try { savedNav = localStorage.getItem(NAV_KEY) === '1' } catch (e) { }
     setNavCollapsed(savedNav, false);
     toggleBtn.onclick = () => setNavCollapsed(!nav.classList.contains('collapsed'));
-    function go(k) {
-      k = Math.max(0, Math.min(S.length - 1, k)); seen.add(k); cur = k; try { history.replaceState(null, '', '#s' + (k + 1)) } catch (e) { }
+    function go(k, source='navigation') {
+      if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
+      seen.add(k); cur = k;
       [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
-      navList.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       $('#bar').style.width = (k + 1) / S.length * 100 + '%';
       const s = S[k], n = card.cloneNode(false);
       n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
-      card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1); $('#nx', n).onclick = () => go(k + 1);
+      if(source!=='initial') n.style.animation='none';
+      card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1,'footer'); $('#nx', n).onclick = () => go(k + 1,'footer');
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
-      s.i(n)
+      s.i(n);
+      sceneNavigation.finish(k, source, { nav: navList });
     }
     document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });
-    let h0 = 1; try { h0 = +location.hash.slice(2) || 1 } catch (e) { } go(Math.max(0, h0 - 1));
+    go(sceneNavigation.initial(S.length),'initial');
   </script>
 </body>
 

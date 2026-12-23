@@ -145,6 +145,7 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 <nav id="nav" aria-label="Содержание"></nav>
 <div class="main"><div class="pbar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)];
@@ -220,7 +221,7 @@ i(n){const M=['Сокращение','Сложение (знаменатели �
   else{let b,d,a,c;do{b=rnd(2,9);d=rnd(2,9);a=rnd(1,b-1);c=rnd(1,d-1)}while(b==d);const x=a*d,y=c*b;T={ty,exp:x<y?'<':x>y?'>':'=',txt:`Что больше? ${fr(a,b)} ? ${fr(c,d)}`,hint:`Приведите к общему знаменателю ${lcm(b,d)}: получится ${fr(a*lcm(b,d)/b,lcm(b,d))} и ${fr(c*lcm(b,d)/d,lcm(b,d))}. Теперь сравните числители.`}}
   $('#q',n).innerHTML=T.txt;$('#hb',n).innerHTML='';$('#m',n).textContent='';
   $('#ans',n).innerHTML=T.ty==3?['<','=','>'].map(s=>`<button class="chip" data-s="${s}">${s}</button>`).join(''):`<span class="op">Ответ:</span><span class="fr"><input type="number" id="x" min="0" aria-label="числитель"><input type="number" id="y" min="1" aria-label="знаменатель"></span>`;
-  $$('[data-s]',n).forEach(b=>b.onclick=()=>chk(b.dataset.s));const x=$('#x',n);if(x)x.focus()};
+  $$('[data-s]',n).forEach(b=>b.onclick=()=>chk(b.dataset.s));const x=$('#x',n);if(x)x.focus({preventScroll:true})};
  const msg=(h,c)=>{const m=$('#m',n);m.className='msg '+c;m.innerHTML=h};
  const chk=s=>{let good,val;
   if(T.ty==3)val=s;else{
@@ -237,7 +238,7 @@ i(n){const M=['Сокращение','Сложение (знаменатели �
  $('#chk',n).onclick=()=>T.ty==3?msg('Выберите знак: <, = или >.','bad'):chk();
  $('#hn',n).onclick=()=>{const box=$('#hb',n);box.innerHTML=box.firstChild?'':`<div class="q">💡 ${T.hint}</div>`};
  $('#nx2',n).onclick=gen;
- $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus()};
+ $('#rst',n).onclick=()=>{ok=0;sr=0;tt=0;updScore();$('#m',n).textContent='';$('#m',n).className='msg';const x=$('#x',n);if(x)x.focus({preventScroll:true})};
  bindChips(n,'ch',x=>{mode=x;gen()});
  n.addEventListener('keydown',e=>{if(e.key=='Enter'&&T.ty!=3)chk()});gen()}},
 /* 6 */{t:'Шпаргалка',h:`<div class="tw"><table><thead><tr><th>Что нужно сделать</th><th>Правило</th><th>Пример</th></tr></thead><tbody>
@@ -276,17 +277,21 @@ let savedNav=false;
 try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
 setNavCollapsed(savedNav,false);
 toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
-function go(k){k=Math.max(0,Math.min(S.length-1,k));seen.add(k);cur=k;try{history.replaceState(null,'','#s'+(k+1))}catch(e){}
+function go(k, source='navigation') {
+  if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
+  seen.add(k);cur=k;
  [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
- navList.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
- card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
+ if(source!=='initial') n.style.animation='none';
+  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');$('#nx',n).onclick=()=>go(k+1,'footer');
  const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
- s.i(n)}
+ s.i(n);
+  sceneNavigation.finish(k, source, { nav: navList });
+}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
-let h0=1;try{h0=+location.hash.slice(2)||1}catch(e){}go(Math.max(0,h0-1));
+go(sceneNavigation.initial(S.length),'initial');
 </script>
 </body>
 </html>

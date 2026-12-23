@@ -153,6 +153,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:860px}li{margin:0 0 6px}.q ol{
 </nav>
 <div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -287,9 +288,14 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
  if(S.step===5 && !S.done) S.step=3;
 }catch(_){}}
 const pager=(p,n)=>(p!=null?`<button class="btn sec" data-go="${p}">Назад</button>`:'')+(n!=null?`<button class="btn fill" data-go="${n}">Дальше</button>`:'');
-function go(s){S.step=s;render()}
+function go(s, source='footer'){
+ if(source!=='initial' && s===S.step)return;
+ S.step=s;
+ render();
+ sceneNavigation.finish(s,source);
+}
 function render(){const nl=$('#nl');nl.innerHTML='';
- STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);b.onclick=()=>go(i);nl.append(b)});
+ STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);b.onclick=()=>go(i,'navigation');nl.append(b)});
  $('#bar').style.width=(S.step===4?S.i/S.n*100:S.step/5*100)+'%';
  card().innerHTML=''; [intro,formulas,howto,setup,train,report][S.step]();
  card().classList.toggle('is-report',S.step===5);
@@ -709,7 +715,12 @@ function report(){
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(); else if(S.step===4&&S.cur&&!S.cur.fin) S.cur.t0=Date.now();});
 addEventListener('pagehide',save);
-load(); render();
+load();
+// Прямые ссылки не открывают незавершённый отчёт и не прерывают тренировку.
+const requestedStep=sceneNavigation.initial(STEPS.length,S.step);
+const trainingStep=STEPS.length-2;
+const available=requestedStep<trainingStep || (requestedStep===trainingStep+1 && S.done);
+go(S.step!==trainingStep && available ? requestedStep : S.step,'initial');
 </script>
 </body>
 </html>
