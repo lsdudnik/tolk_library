@@ -777,6 +777,7 @@
   </div>
 </main>
 
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 (() => {
   'use strict';
@@ -3259,13 +3260,13 @@
       button.innerHTML = `<b aria-hidden="true">${index + 1}</b><span>${scene.short}</span>`;
       button.setAttribute('aria-label', `${index + 1}. ${scene.short}`);
       button.title = scene.short;
-      button.addEventListener('click', () => goToScene(index, true));
+      button.addEventListener('click', () => goToScene(index));
       navList.append(button);
     });
   }
 
-  function goToScene(idx, navigate = false) {
-    if (idx < 0 || idx >= SCENES.length || (navigate && idx === currentIdx)) return;
+  function goToScene(idx, source = 'navigation') {
+    if (idx < 0 || idx >= SCENES.length || (source !== 'initial' && idx === currentIdx)) return;
     if (activeCleanup) {
       try { activeCleanup(); } catch (e) {}
       activeCleanup = null;
@@ -3284,7 +3285,6 @@
     const step = currentIdx + 1;
     const number = String(step).padStart(2, '0');
     sceneTitle.innerHTML = `<em>${number}</em>${SCENES[currentIdx].title}`;
-    container.closest('.card').id = `s${step}`;
     $('#progressFill').style.width = `${(step / SCENES.length) * 100}%`;
     $('#prevBtn').disabled = currentIdx === 0;
     $('#nextBtn').hidden = currentIdx === SCENES.length - 1;
@@ -3298,12 +3298,7 @@
       else button.removeAttribute('aria-current');
     });
 
-    if (navigate) {
-      history.replaceState(null, '', `#s${step}`);
-      if (document.fullscreenElement === workspace) workspace.scrollTop = 0;
-      else workspace.scrollIntoView({ block: 'start' });
-      sceneTitle.focus({ preventScroll: true });
-    }
+    sceneNavigation.finish(idx, source, { heading: sceneTitle, nav: null });
     revealCurrentSection();
   }
 
@@ -3333,8 +3328,8 @@
     try { localStorage.setItem(NAV_KEY, collapsed ? '1' : '0'); } catch {}
   });
 
-  $('#prevBtn').addEventListener('click', () => goToScene(currentIdx - 1, true));
-  $('#nextBtn').addEventListener('click', () => goToScene(currentIdx + 1, true));
+  $('#prevBtn').addEventListener('click', () => goToScene(currentIdx - 1, 'footer'));
+  $('#nextBtn').addEventListener('click', () => goToScene(currentIdx + 1, 'footer'));
 
   fullscreenBtn.hidden = window.top !== window.self || !document.fullscreenEnabled || !workspace.requestFullscreen;
   fullscreenBtn.addEventListener('click', async () => {
@@ -3360,13 +3355,12 @@
       || e.target.closest('input, textarea, select, [contenteditable], .table-wrap')) return;
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     e.preventDefault();
-    goToScene(currentIdx + (e.key === 'ArrowRight' ? 1 : -1), true);
+    goToScene(currentIdx + (e.key === 'ArrowRight' ? 1 : -1));
   });
 
   buildNav();
   try { setNavCollapsed(localStorage.getItem(NAV_KEY) === '1'); } catch {}
-  const section = Number(/^#s([1-9][0-9]?)$/.exec(location.hash)?.[1] || 1);
-  goToScene(section - 1);
+  goToScene(sceneNavigation.initial(SCENES.length), 'initial');
 })();
 </script>
 </body>

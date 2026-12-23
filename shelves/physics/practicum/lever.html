@@ -141,6 +141,7 @@ select,input[type=number],#ans{font:600 var(--fs-body) var(--mono);padding:8px 1
 <div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
 </main>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
@@ -511,13 +512,12 @@ const S=[
 <div id="cc" style="margin-top:16px"></div>`,i(d){calc(d)}}];
 const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
 const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));navToggle.setAttribute('aria-label',c?'Развернуть содержание':'Свернуть содержание')};
-S.forEach((s,k)=>{const b=E('button','',`<b aria-hidden="true">${k+1}</b><span>${s.t}</span>`);b.type='button';b.setAttribute('aria-label',s.t);b.onclick=()=>go(k,true);navList.appendChild(b)});
-function go(k,focusScene=false){
- if(k<0||k>=S.length)return;
+S.forEach((s,k)=>{const b=E('button','',`<b aria-hidden="true">${k+1}</b><span>${s.t}</span>`);b.type='button';b.setAttribute('aria-label',s.t);b.onclick=()=>go(k);navList.appendChild(b)});
+function go(k, source='navigation') {
+  if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
  killAll();
  seen.add(k);
  cur=k;
- history.replaceState(null,'',`#s${k+1}`);
  [...navList.children].forEach((button,index)=>{
   button.className=index===k?'on':seen.has(index)?'seen':'';
   if(index===k)button.setAttribute('aria-current','step');
@@ -528,20 +528,21 @@ function go(k,focusScene=false){
  n.innerHTML=`<div class="top"><h2 tabindex="-1"><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${document.fullscreenEnabled?'<button class="btn fs" id="fs" type="button"></button>':''}</div>
  <div class="body">${s.h}</div>
  <div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button>${k<S.length-1?'<button class="btn p" id="nx0" type="button">Далее →</button>':''}</div>`;
- card.replaceWith(n);
+ if(source!=='initial') n.style.animation='none';
+  card.replaceWith(n);
  card=n;
- $('#pv',n).onclick=()=>go(k-1,true);
+ $('#pv',n).onclick=()=>go(k-1,'footer');
  const next=$('#nx0',n);
- if(next)next.onclick=()=>go(k+1,true);
+ if(next)next.onclick=()=>go(k+1,'footer');
  const fsb=$('#fs',n);
  if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
  syncFullscreenButton();
- s.i(n);
- table();
+ s.i(n);table();
  n.addEventListener('input',requestDraw);
  n.addEventListener('click',requestDraw);
- if(focusScene)$('h2',n).focus();
+ sceneNavigation.finish(k,source);
 }
+
 function syncFullscreenButton(){
  const button=$('#fs',card);
  if(!button)return;
@@ -559,8 +560,7 @@ navList.addEventListener('keydown',event=>{
  const index=[...navList.children].indexOf(event.target);
  navList.children[index+delta]?.focus();
 });
-const initial=Number(/^#s(\d+)$/.exec(location.hash)?.[1]);
-go(initial>=1&&initial<=S.length?initial-1:0);
+go(sceneNavigation.initial(S.length),'initial');
 </script>
 </body>
 </html>
