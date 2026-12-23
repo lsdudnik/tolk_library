@@ -524,6 +524,7 @@
     </section>
   </main>
 
+  <script src="/assets/js/scene-navigation.js"></script>
   <script>
     /* База слов. Ударная гласная — ЗАГЛАВНАЯ (в начале слова тоже: «Иксы» = ударное И).
        Элементы разделяются переносом строки, «;» или «,». Текст в скобках — уточнение. */
@@ -769,8 +770,13 @@
     };
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
     const embedded = new URLSearchParams(location.search).get("embed") === "1";
-    function scene(n) {
+    function scene(n, source = 'footer') {
       [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+      const section = $("scene" + n);
+      sceneNavigation.finish(n, source, {
+        anchor: section,
+        heading: section.querySelector('h2, .prog')
+      });
       if (!embedded) return;
       const anchor = n === 1 ? $("exercise-panel") : $("scene" + n);
       const top = Math.round(anchor.getBoundingClientRect().top + window.scrollY);
@@ -869,7 +875,7 @@
       $("redo").hidden = !errors.length;
       const h = store.get(); h.unshift({ d: new Date().toLocaleString("ru-RU"), s: score, n });
       store.set(h.slice(0, 20)); renderHist();
-      scene(2); $("again").focus();
+      scene(2);
     }
     function renderHist() {
       const ul = $("hist"); ul.innerHTML = "";
@@ -891,7 +897,7 @@
     window.addEventListener("resize", refit);
     document.fonts.ready.then(refit);
     if (window.innerWidth >= 600) $("notes").open = true;
-    buildSizes(); renderHist(); scene(0);
+    buildSizes(); renderHist(); scene(0, 'initial');
   </script>
 </body>
 

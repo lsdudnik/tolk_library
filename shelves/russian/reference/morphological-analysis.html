@@ -211,7 +211,8 @@ label{display:block;font-weight:600}label .how{display:block;font-weight:300}
       <section id="card"></section>
       <nav id="bar" aria-label="Переход по сценам"></nav>
     </div>
-    <script>
+    <script src="/assets/js/scene-navigation.js"></script>
+<script>
 'use strict';
 // [название, группа, вопрос, предложение, слово, начальная форма, постоянные, как, непостоянные, как, роль, как]
 const POS = [
@@ -378,9 +379,15 @@ function render() {
   count.textContent = now ? `${now} из ${titles.length - 1}` : '';
   prev.disabled = !now; next.hidden = now === titles.length - 1;
 }
-function go(i) { now = Math.max(0, Math.min(titles.length - 1, i)); render(); stage.querySelector('h2').focus({ preventScroll: true }); stage.scrollIntoView({ block: 'start', behavior: 'instant' }); }
+function go(i, source = 'navigation') {
+  if (i < 0 || i >= titles.length || (source !== 'initial' && i === now)) return;
+  now = i;
+  render();
+  if (source !== 'initial') stage.firstElementChild.style.animation = 'none';
+  sceneNavigation.finish(now, source, { anchor: stage });
+}
 
-const prev = btn('← Назад', () => go(now - 1)), next = btn('Дальше →', () => go(now + 1)), count = el('span', '', 'how');
+const prev = btn('← Назад', () => go(now - 1, 'footer')), next = btn('Дальше →', () => go(now + 1, 'footer')), count = el('span', '', 'how');
 pos.append(btn('☰ Содержание', () => go(0)));
 if (document.fullscreenEnabled) {
   const workspace = pos.parentElement;
@@ -396,7 +403,7 @@ if (document.fullscreenEnabled) {
 }
 bar.append(prev, count, next);
 document.addEventListener('keydown', e => { if (e.target.closest('input, textarea, select')) return; if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(now + 1); if (e.key === 'ArrowLeft') go(now - 1); });
-render();
+go(sceneNavigation.initial(titles.length), 'initial');
 </script>
   </main>
 </body>

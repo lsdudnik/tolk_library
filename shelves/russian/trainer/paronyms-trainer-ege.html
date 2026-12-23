@@ -638,6 +638,7 @@
   <!-- Внешний файл со словарём паронимов -->
   <script src="/shelves/russian/trainer/paronyms-dict.js?v=2"></script>
 
+  <script src="/assets/js/scene-navigation.js"></script>
   <script>
     /* База заданий загружается из paronyms-dict.js (window.PARONYMS_RAW).
        p — часть речи (n, a, v); s — предложение с неверным словом в {фигурных скобках};
@@ -674,7 +675,14 @@
       }
       return a;
     };
-    const scene = n => [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+    function scene(n, source = 'footer') {
+      [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
+      const section = $("scene" + n);
+      sceneNavigation.finish(n, source, {
+        anchor: section,
+        heading: section.querySelector('h2, .prog')
+      });
+    }
     const pool = () => posF === "all" ? DICT : DICT.filter(d => d.p === posF);
     const qLen = () => size === 0 ? pool().length : Math.min(size, pool().length);
     const norm = t => t.toLowerCase().replace(/ё/g, "е").replace(/[^а-я-]/g, "");
@@ -976,7 +984,6 @@
       store.set(h.slice(0, 20));
       renderHist();
       scene(2);
-      $("again").focus();
     }
 
     function renderHist() {
@@ -1068,7 +1075,7 @@
     buildSettings();
     renderHist();
     renderPairs();
-    scene(0);
+    scene(0, 'initial');
   </script>
 </body>
 
