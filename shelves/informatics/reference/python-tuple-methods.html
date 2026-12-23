@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#D8D6C9">
+  <meta name="description"
+    content="Как создать кортеж в Python, получить срез и распаковать значения. В песочницах можно попробовать count() и index(). Есть самопроверка и шпаргалка.">
+  <title>Кортежи (tuple) в Python — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/reference/python-tuple-methods.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Кортежи (tuple) в Python — Толковая методичка">
+  <meta property="og:description"
+    content="Справочник по кортежам tuple в Python: создание, индексы и срезы, неизменяемость, распаковка, методы count/index и шпаргалка.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/informatics/reference/python-tuple-methods.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/python-tuple-methods.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Кортежи (tuple) в Python — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Кортежи (tuple) в Python — Толковая методичка">
+  <meta name="twitter:description"
+    content="Справочник по кортежам tuple в Python: создание, индексы, неизменяемость, распаковка, методы и шпаргалка.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/python-tuple-methods.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/material.css">
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+  <style>
+    :root {
+      --bg: #D8D6C9;
+      --ink: #303236;
+      --ink2: #4D4F54;
+      --mut: #52555A;
+      --sub: #6F7378;
+      --card: #ECEAE2;
+      --sheet: #F5F5F5;
+      --line: rgba(48, 50, 54, .055);
+      --bd: rgba(48, 50, 54, .18);
+      --or: #E85416;
+      --or2: #F68352;
+      --interface-focus: #4B607F;
+      --result-accent: #4B607F;
+      --tape: #52555A;
+      --body: 'Geologica', system-ui, -apple-system, sans-serif;
+      --mono: 'Anonymous Pro', ui-monospace, monospace;
+      --head: 'Unbounded', system-ui, -apple-system, sans-serif;
+      --fs-title: 28px;
+      --fs-body: 16px;
+      --fs-hint: 14px;
+      --fs-code: 14px;
+      --fs-meta: 12px;
+      --fs-hero: 36px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%
+    }
+
+    body {
+      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
+      color: var(--ink);
+      font: 300 var(--fs-body)/1.55 var(--body)
+    }
+
+    .tm {
+      width: min(1440px, calc(100% - 64px));
+      margin: 8px auto 32px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      transition: grid-template-columns .25s, gap .25s
+    }
+
+    .tm.nav-collapsed {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .tm:fullscreen {
+      width: 100%;
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      overflow: auto
+    }
+
+    #nav {
+      position: sticky;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .nav-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font:600 var(--fs-body)/1.55 var(--body);
+      text-align: left;
+      cursor: pointer
+    }
+
+    .nav-toggle span {
+      color: var(--mut);
+      font:600 var(--fs-body) var(--mono)
+    }
+
+    .nav-toggle .label {
+      color: inherit;
+      font: inherit
+    }
+
+    .nav-collapsed .nav-toggle {
+      justify-content: center;
+      padding: 10px 4px
+    }
+
+    .nav-collapsed .nav-toggle .label {
+      display: none
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    #nav.collapsed .nav-list {
+      display: none
+    }
+
+    #nav .nav-list>button {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: none;
+      font: 500 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut);
+      cursor: pointer;
+      transition: .2s
+    }
+
+    #nav .nav-list>button b {
+      flex: 0 0 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sheet);
+      border: 1px solid var(--bd);
+      font:600 var(--fs-meta) var(--mono);
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button span strong {
+      font-weight:600;
+      color: var(--ink)
+    }
+
+    #nav .nav-list>button:hover {
+      background: rgba(236, 234, 226, .85)
+    }
+
+    #nav .nav-list>button.seen b {
+      background: #E3E0D5;
+      border-color: var(--sub)
+    }
+
+    #nav .nav-list>button.on {
+      background: var(--card);
+      border-color: var(--bd);
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    #nav .nav-list>button.on b {
+      background: var(--mut);
+      border-color: var(--mut);
+      color: #fff
+    }
+
+    .main {
+      min-width: 0
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(48, 50, 54, .14);
+      overflow: hidden;
+      margin-bottom: 12px
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--sub), var(--ink));
+      transition: width .5s
+    }
+
+    .card {
+      position: relative;
+      min-height: calc(100svh - 190px);
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
+      padding: clamp(16px, 3vw, 36px);
+      animation: up .45s both;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card>.body {
+      flex: 1;
+      container-type: inline-size
+    }
+
+    .icon-full {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      border: 1.5px solid var(--sub);
+      background: var(--sheet);
+      color: var(--ink);
+      font: 600 18px/1 var(--mono);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .icon-full[hidden] {
+      display: none
+    }
+
+    .icon-full:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .icon-full:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .card h1 {
+      margin: 0 48px 14px 0;
+      font: 500 clamp(1.375rem, 3.2vw, var(--fs-title))/1.16 var(--head);
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      color: var(--ink)
+    }
+
+    .card h1 em {
+      font-style: normal;
+      color: var(--or);
+      font-weight:600;
+      margin-right: .4em
+    }
+
+    .card h2 {
+      margin: 18px 0 8px;
+      font:600 var(--fs-body)/1.16 var(--head);
+      color: var(--ink)
+    }
+
+    .lead {
+      font-size: var(--fs-body);
+      font-weight: 500;
+      max-width: none;
+      margin: 0 0 14px;
+      color: var(--ink2)
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--ink);
+      max-width: 72ch
+    }
+
+    ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+      max-width: 72ch
+    }
+
+    @media (min-width: 1101px) {
+      p, ul {
+        max-width: none
+      }
+    }
+
+    .key-acc {
+      color: var(--or);
+      font-weight: 600
+    }
+
+    .btn {
+      font:600 var(--fs-body)/1.55 var(--body);
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      min-height: 44px;
+      border-radius: 6px;
+      border: 2px solid var(--mut);
+      background: var(--sheet);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .15s, background .2s
+    }
+
+    .btn:hover {
+      background: #E3E1D8;
+      transform: translateY(-2px)
+    }
+
+    .btn.p {
+      background: var(--mut);
+      color: #fff
+    }
+
+    .btn.p:hover {
+      background: var(--ink2)
+    }
+
+    .btn.sec {
+      border-color: var(--sub);
+      color: var(--ink2);
+      background: var(--sheet)
+    }
+
+    .btn.sec:hover {
+      background: #E3E1D8
+    }
+
+    .btn.sec.on {
+      background: var(--ink2);
+      border-color: var(--ink2);
+      color: #fff
+    }
+
+    .btn.sm {
+      min-height: 44px;
+      padding: 5px 11px;
+      font-size: var(--fs-hint);
+      margin: 2px 6px 2px 0
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .btn:focus-visible,
+    .nav-toggle:focus-visible,
+    .chain-node:focus-visible,
+    #nav .nav-list>button:focus-visible,
+    summary:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    pre:focus-visible,
+    .tw:focus-visible {
+      outline: 3px solid var(--or2);
+      outline-offset: 3px
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bd);
+      flex-wrap: wrap
+    }
+
+    .pn-left,
+    .pn-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .pn-right {
+      margin-left: auto
+    }
+
+    .pn .btn {
+      margin: 0
+    }
+
+    .tip {
+      background: #E2DFD5;
+      border-left: 5px solid var(--or);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      color: var(--ink2)
+    }
+
+    .like {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-left: 5px solid var(--sub);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      color: var(--ink2)
+    }
+
+    .ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font:600 var(--fs-hint)/1.45 var(--body);
+      color: var(--mut)
+    }
+
+    .ctrl label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .stage {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 18px 14px;
+      min-height: 156px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px
+    }
+
+    @container (min-width: 42rem) {
+      .step-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start
+      }
+
+      .step-layout .ctrl {
+        margin-top: 0
+      }
+    }
+
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px
+    }
+
+    .line>b {
+      font:600 var(--fs-code)/1.45 var(--mono);
+      margin-right: 6px;
+      color: var(--ink)
+    }
+
+    .it {
+      min-width: 46px;
+      padding: 8px 10px;
+      text-align: center;
+      background: var(--mut);
+      color: #fff;
+      border-radius: 6px;
+      font:600 var(--fs-code)/1.45 var(--mono);
+      transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
+    }
+
+    .it small {
+      display: block;
+      font-size: var(--fs-meta);
+      opacity: .88;
+      margin-top: 2px
+    }
+
+    .it.hot {
+      background: var(--ink2);
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      transform: translateY(-2px)
+    }
+
+    .it.bad {
+      background: #232528;
+      color: #fff;
+      box-shadow: inset 0 0 0 2px var(--or);
+      animation: sh .45s 2
+    }
+
+    .it.ok {
+      background: var(--result-accent);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .it.dim {
+      opacity: .36;
+      transform: scale(.94)
+    }
+
+    .it.cut {
+      background: transparent;
+      color: var(--sub);
+      border: 1.5px dashed var(--sub);
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .brick .it {
+      border-radius: 2px;
+      border: 2px solid var(--ink);
+      margin: 0 -2px
+    }
+
+    .shelf .line {
+      border: 4px solid var(--mut);
+      border-radius: 6px;
+      padding: 10px
+    }
+
+    .glass .line {
+      border: 3px double var(--mut);
+      border-radius: 18px;
+      padding: 10px;
+      background: rgba(236, 234, 226, .55)
+    }
+
+    .glass .it {
+      border-radius: 999px;
+      padding: 8px 14px
+    }
+
+    .locker .it {
+      border-top: 8px solid #9AA0A8
+    }
+
+    .lab {
+      margin-top: 16px;
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 14px 16px
+    }
+
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font:600 var(--fs-hint)/1.4 var(--head);
+      color: var(--ink)
+    }
+
+    .lab-tag {
+      font:600 var(--fs-meta) var(--mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E2DFD5;
+      color: var(--ink)
+    }
+
+    .lab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .lab-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      flex-wrap: wrap;
+      font:600 var(--fs-hint) var(--body);
+      color: var(--mut)
+    }
+
+    .lab-cells {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      min-height: 62px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 6px
+    }
+
+    .lab-cells .it {
+      min-width: 38px;
+      padding: 6px 10px
+    }
+
+    .lab-cells.bag-mode {
+      border: 3px double var(--mut);
+      border-radius: 16px;
+      gap: 8px;
+      padding: 12px
+    }
+
+    .lab-cells.bag-mode .it {
+      border-radius: 999px;
+      padding: 6px 14px
+    }
+
+    .lab-res {
+      margin-top: 10px;
+      min-height: 44px;
+      font:600 var(--fs-code)/1.45 var(--mono);
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center
+    }
+
+    .lab-res .badge {
+      background: var(--mut);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 5px
+    }
+
+    .lab-res .badge, .it, .tw td {
+      max-width: 100%;
+      overflow-wrap: anywhere
+    }
+
+    .lab-res .badge.ok {
+      background: var(--result-accent)
+    }
+
+    .lab-res .badge.or {
+      background: var(--result-accent)
+    }
+
+    .quiz-box {
+      background: var(--sheet);
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px
+    }
+
+    .quiz-q {
+      font:600 var(--fs-body)/1.5 var(--body);
+      margin-bottom: 10px
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px
+    }
+
+    @keyframes sh {
+      25% {
+        transform: translateX(-7px)
+      }
+      75% {
+        transform: translateX(7px)
+      }
+    }
+
+    pre {
+      background: var(--mut);
+      color: #fff;
+      border-radius: 8px;
+      padding: 10px 0;
+      overflow-x: auto;
+      font: var(--fs-code)/1.45 var(--mono);
+      margin: 10px 0
+    }
+
+    pre span {
+      display: block;
+      padding: 0 14px;
+      min-width: max-content
+    }
+
+    pre span.cur {
+      background: var(--ink);
+      box-shadow: inset 4px 0 var(--or)
+    }
+
+    .say {
+      font-size: var(--fs-hint);
+      line-height: 1.5;
+      font-weight:600;
+      min-height: 64px;
+      color: var(--ink)
+    }
+
+    input, select {
+      min-height: 44px;
+      font: 300 var(--fs-body)/1.55 var(--body);
+      padding: 5px 10px;
+      border: 1px solid var(--mut);
+      border-radius: 6px;
+      background: var(--sheet);
+      color: var(--ink);
+      max-width: 100%
+    }
+
+    code {
+      font: var(--fs-code)/1.45 var(--mono);
+      background: rgba(82, 85, 90, .09);
+      padding: 1px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    li {
+      margin-bottom: 6px
+    }
+
+    .tw {
+      overflow: auto;
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: var(--fs-code);
+      line-height: 1.45;
+      background: var(--sheet);
+      border-radius: 6px;
+      overflow: hidden
+    }
+
+    th,
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--bd);
+      text-align: left;
+      vertical-align: top
+    }
+
+    th {
+      background: #DFDDD3;
+      color: var(--ink);
+      font:600 var(--fs-meta) var(--mono);
+      text-transform: uppercase
+    }
+
+    @keyframes up {
+      from {
+        opacity: 0;
+        transform: translateY(16px)
+      }
+    }
+
+    @media(max-width:1100px) {
+      .tm,
+      .tm.nav-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px
+      }
+
+      #nav {
+        position: static;
+        flex-direction: row;
+        align-items: flex-start;
+        overflow-x: auto;
+        padding-bottom: 4px
+      }
+
+      .nav-toggle {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .nav-list {
+        flex-direction: row;
+        min-width: 0;
+        overflow-x: auto
+      }
+
+      #nav .nav-list>button {
+        min-height: 44px;
+        flex: 0 0 auto;
+        padding: 4px 8px
+      }
+
+      .card {
+        min-height: calc(100svh - 230px)
+      }
+    }
+
+    @media(max-width:680px) {
+      .tm {
+        width: min(600px, calc(100% - 32px))
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body class="material-page">
+  <main>
+    <div class="tm" id="tm" data-embed-workspace>
+      <nav id="nav" aria-label="Содержание"></nav>
+      <div class="main">
+        <div class="pbar"><i id="bar"></i></div>
+        <div class="card" id="card"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    const METHODS = {
+      create: [
+        ['(1, 2, 3)', 'Литерал кортежа: элементы в круглых скобках через запятую', '(1, 2, 3)', '(1, 2, 3)'],
+        ['()', 'Создаёт пустой кортеж длиной 0', 'len(())', '0'],
+        ['(5,)', 'Кортеж из одного элемента — запятая обязательна!', 'type((5,))', '<class \'tuple\'>'],
+        ['1, 2, 3', 'Упаковка без скобок: кортеж создаёт сама запятая', 't = 1, 2', '(1, 2)'],
+        ['tuple(iter)', 'Преобразует строку, список или range в кортеж', 'tuple("кот")', '("к", "о", "т")']
+      ],
+      index: [
+        ['t[i]', 'Обращение к элементу по индексу (0 — первый, -1 — последний)', 't[-1]', 'последний элемент'],
+        ['t[a:b]', 'Срез от a до b (не включая b); возвращает новый кортеж', '(10, 20, 30, 40)[1:3]', '(20, 30)'],
+        ['t[::-1]', 'Разворот кортежа (возвращает новый кортеж)', '(1, 2, 3)[::-1]', '(3, 2, 1)'],
+        ['len(t)', 'Количество элементов в кортеже', 'len((10, 20, 30))', '3']
+      ],
+      immutable: [
+        ['t[i] = x', 'Запрещено: кортеж нельзя изменять после создания', 't[0] = 99', 'TypeError'],
+        ['t + (x,)', 'Создаёт новый кортеж, склеивая старый и новый элемент', '(1, 2) + (3,)', '(1, 2, 3)'],
+        ['t[0].append(x)', 'Если внутри лежит изменяемый список, сам список менять можно', '([1, 2], 3)[0].append(9)', '([1, 2, 9], 3)']
+      ],
+      methods: [
+        ['t.count(x)', 'Считает, сколько раз элемент x встречается в кортеже', '(1, 2, 1, 3).count(1)', '2'],
+        ['t.index(x[, start])', 'Индекс первого вхождения x; если нет — ValueError', '(10, 20, 30).index(20)', '1'],
+        ['x in t', 'Проверяет, есть ли элемент x в кортеже (True / False)', '20 in (10, 20, 30)', 'True'],
+        ['min(t), max(t), sum(t)', 'Минимум, максимум и сумма элементов кортежа', 'sum((1, 2, 3))', '6']
+      ],
+      unpack: [
+        ['a, b = t', 'Распаковка: раскладывает элементы кортежа по переменным', 'x, y = (10, 20)', 'x=10, y=20'],
+        ['a, b = b, a', 'Обмен значений двух переменных без временной переменной', 'a, b = 1, 2; a, b = b, a', 'a=2, b=1'],
+        ['head, *rest = t', 'Звёздочка собирает «всё остальное» в список (list)', 'a, *b = (1, 2, 3)', 'a=1, b=[2, 3]'],
+        ['a, _ = t', 'Нижнее подчёркивание — общепринятое имя для ненужного элемента', 'x, _ = (5, 99)', 'x=5']
+      ],
+      ops: [
+        ['t1 + t2', 'Конкатенация: создаёт новый кортеж из элементов t1 и t2', '(1, 2) + (3, 4)', '(1, 2, 3, 4)'],
+        ['t * n', 'Повторяет элементы кортежа n раз в новом кортеже', '(0, 1) * 2', '(0, 1, 0, 1)'],
+        ['t1 < t2', 'Лексикографическое сравнение: элемент за элементом слева направо', '(1, 5) < (2, 0)', 'True'],
+        ['sorted(t)', 'Возвращает отсортированный список (list!), а не кортеж', 'sorted((3, 1, 2))', '[1, 2, 3]']
+      ],
+      vslist: [
+        ['d[(1, 2)] = "ок"', 'Кортеж из хешируемых элементов можно сделать ключом dict', 'd = {(0, 0): "старт"}', 'работает'],
+        ['s = {(1, 2)}', 'Хешируемый кортеж можно положить во множество set (список нельзя)', '{(1, 2), (3, 4)}', 'работает'],
+        ['return x, y', 'Функция возвращает несколько значений именно как кортеж', 'def f(): return 1, 2', '(1, 2)']
+      ],
+      loop: [
+        ['for x in t:', 'Перебирает элементы кортежа по порядку', 'for x in (10, 20): ...', '10, затем 20'],
+        ['enumerate(t)', 'На каждом шаге выдаёт кортеж (индекс, элемент)', 'list(enumerate(("а", "б")))', '[(0, "а"), (1, "б")]'],
+        ['zip(a, b)', 'Соединяет последовательности в пары-кортежи', 'list(zip([1, 2], ["а", "б"]))', '[(1, "а"), (2, "б")]'],
+        ['tuple(expr for x in t)', 'Создаёт кортеж из генераторного выражения', 'tuple(x * 2 for x in (1, 2))', '(2, 4)']
+      ]
+    };
+
+    const S = [
+      {
+        t: 'Что такое кортеж и как его создать',
+        navLabel: 'Создание кортежа',
+        like: 'Запакованная в пластик посылка с фиксированным порядком предметов: вы видите, что на каком месте лежит, но достать или поменять содержимое внутри коробки уже нельзя.',
+        lead: '<span class="key-acc">Кортеж (tuple)</span> — это <span class="key-acc">неизменяемый</span> упорядоченный набор элементов. Главный знак кортежа в Python — не скобки, а <span class="key-acc">запятая</span>.',
+        about: [
+          '<b>Как создать кортеж.</b> Перечислите элементы в круглых скобках: <code>t = (1, 2, 3)</code> или даже без них: <code>t = 1, 2, 3</code>. Пустой кортеж создаётся парой скобок <code>()</code> или <code>tuple()</code>.',
+          '<b>Кортеж из одного элемента.</b> Обязательно ставьте запятую: <code>(5,)</code>. Без запятой <code>(5)</code> — это просто число <code>5</code> в математических скобках!'
+        ],
+        create: 'empty = ()                # пустой кортеж\none = (5,)                # кортеж из 1 элемента (с запятой!)\nnum = (5)                 # это обычное int, НЕ кортеж!\npacked = 10, 20, 30       # (10, 20, 30)\nchars = tuple("кот")      # ("к", "о", "т")',
+        cls: 'glass',
+        code: 'a = (10, 20, 30)\nb = (5,)\nc = (5)\nd = tuple("аб")',
+        steps: [
+          [0, '10/0* 20/1* 30/2*', 'Обычный кортеж из трёх чисел.'],
+          [1, '5/0*', 'Запятая после 5 делает b кортежем длины 1.'],
+          [2, 'int(5)|bad', 'Без запятой (5) — это просто число int, а не кортеж!'],
+          [3, '"а"/0* "б"/1*', 'tuple("аб") разобрал строку по символам в кортеж.']
+        ],
+        trap: 'Самая частая ошибка новичков — писать <code>t = (5)</code> вместо <code>t = (5,)</code>. Если передать <code>(5)</code> туда, где ждут кортеж (например, <code>(1, 2) + (5)</code>), программа упадёт с <code>TypeError</code>.',
+        widget: 'create'
+      },
+      {
+        t: 'Индексы, отрицательные индексы и срезы',
+        navLabel: 'Индексы и срезы',
+        like: 'Нумерованные места в вагоне поезда: у каждого элемента есть точный номер с начала (0, 1, 2…) и с конца (-1, -2…), и можно выписать билет сразу на диапазон мест.',
+        lead: 'Индексация и срезы в кортеже работают <span class="key-acc">точно так же, как в списках</span>: <code>t[0]</code>, <code>t[-1]</code>, <code>t[1:3]</code>, <code>t[::-1]</code>.',
+        about: [
+          '<b>Положительные и отрицательные индексы:</b> первый элемент имеет индекс <code>0</code>, последний — <code>-1</code>. Попытка выйти за границы вызывает <code>IndexError</code>.',
+          '<b>Срезы возвращают кортеж:</b> выражение <code>t[1:4]</code> берёт элементы с индексами 1, 2, 3 и возвращает <span class="key-acc">кортеж</span>.'
+        ],
+        create: 't = ("а", "б", "в", "г", "д")\nt[0]          # "а"\nt[-1]         # "д"\nt[1:4]        # ("б", "в", "г")\nt[::-1]       # ("д", "г", "в", "б", "а")',
+        cls: 'shelf',
+        code: 't = ("а", "б", "в", "г")\nfirst = t[0]\nlast = t[-1]\nslice_t = t[1:3]',
+        steps: [
+          [0, '"а"/0 "б"/1 "в"/2 "г"/3', 'Кортеж t из четырёх строк.'],
+          [1, '"а"/0* "б"/1 "в"/2 "г"/3', 't[0] берёт первый элемент — "а".'],
+          [2, '"а"/0 "б"/1 "в"/2 "г"/-1*', 't[-1] берёт последний элемент — "г".'],
+          [3, '"б"/0* "в"/1*', 'Срез t[1:3] вернул новый кортеж ("б", "в").']
+        ],
+        trap: 'Выход за границы в индексе <code>t[10]</code> вызывает <code>IndexError</code>, а в срезе <code>t[10:20]</code> — спокойно возвращает пустой кортеж <code>()</code>.',
+        widget: 'index'
+      },
+      {
+        t: 'Неизменяемость кортежа и вложенные списки',
+        navLabel: 'Неизменяемость',
+        like: 'В запечатанном конверте нельзя заменить фотографию, но если внутри лежит блокнот с кольцами, на его страницах всё ещё можно писать.',
+        lead: 'Кортеж <span class="key-acc">нельзя изменить</span> после создания: у него нет <code>append</code>, <code>remove</code>, <code>sort</code>, и запись <code>t[0] = 99</code> запрещена.',
+        about: [
+          '<b>Как «изменить» кортеж:</b> на самом деле создают новый кортеж (например, <code>t = t + (4,)</code>) и записывают в ту же переменную.',
+          '<b>Важный нюанс:</b> кортеж хранит ссылки на объекты. Если внутри кортежа лежит изменяемый список <code>([1, 2], 3)</code>, заменить сам элемент <code>t[0]</code> нельзя, но изменить список через <code>t[0].append(9)</code> — можно!'
+        ],
+        create: 't = (10, 20, 30)\n# t[0] = 99           # TypeError: tuple не поддерживает замену\nt = t + (40,)         # (10, 20, 30, 40) — новый кортеж\n\nmix = ([1, 2], 3)\nmix[0].append(9)      # ([1, 2, 9], 3) — сам список изменился!',
+        cls: 'locker',
+        code: 't = (10, 20)\nt2 = t + (30,)\nmix = ([1, 2], 3)\nmix[0].append(9)\nt[0] = 99',
+        steps: [
+          [0, '10/0 20/1', 'Исходный кортеж t.'],
+          [1, '10/0* 20/1* 30/2*', 't + (30,) создал новый кортеж t2, не трогая старый t.'],
+          [2, '[1, 2]/0 3/1', 'Первый элемент mix — список [1, 2].'],
+          [3, '[1, 2, 9]/0* 3/1', 'Вложенный список внутри кортежа mix изменился на месте!'],
+          [4, 'TypeError|bad', 'Попытка t[0] = 99 вызывает TypeError: кортеж неизменяем.']
+        ],
+        trap: 'Кортеж, внутри которого есть список (например, <code>([1, 2], 3)</code>), перестаёт быть хешируемым: его нельзя использовать как ключ словаря или положить в <code>set</code>.',
+        widget: 'immutable'
+      },
+      {
+        t: 'Методы кортежа: count(), index() и поиск',
+        navLabel: 'Методы и поиск',
+        like: 'В запечатанной посылке нельзя ничего переставлять, но можно пересчитать, сколько там одинаковых деталей (<code>count</code>), и узнать, на каком месте лежит первая из них (<code>index</code>).',
+        lead: 'У кортежа всего <span class="key-acc">два собственных метода</span>: <code>count(x)</code> и <code>index(x)</code>. Также работают встроенные <code>in</code>, <code>len</code>, <code>min</code>, <code>max</code>, <code>sum</code>.',
+        about: [
+          '<b><code>t.count(x)</code>:</b> возвращает количество вхождений <code>x</code> (если элемента нет, вернёт <code>0</code>).',
+          '<b><code>t.index(x[, start[, end]])</code>:</b> ищет первое вхождение <code>x</code> и возвращает его индекс. Если элемента нет — выбрасывает <code>ValueError</code>.'
+        ],
+        create: 't = (10, 20, 10, 30, 10)\nt.count(10)           # 3\nt.index(30)           # 3\n20 in t               # True\nsum(t)                # 80',
+        cls: 'glass',
+        code: 't = (10, 20, 10, 30)\nc = t.count(10)\ni = t.index(20)\nj = t.index(99)',
+        steps: [
+          [0, '10/0 20/1 10/2 30/3', 'Кортеж t из четырёх чисел.'],
+          [1, '10/0* 20/1 10/2* 30/3;count>2*', 't.count(10) насчитал два вхождения числа 10.'],
+          [2, '10/0 20/1* 10/2 30/3;index>1*', 't.index(20) нашёл 20 на позиции 1.'],
+          [3, 'ValueError|bad', 'Числа 99 нет в кортеже — index(99) падает с ValueError.']
+        ],
+        trap: 'Перед вызовом <code>t.index(x)</code> проверяйте <code>if x in t:</code>, иначе программа упадёт с <code>ValueError</code>, когда элемента не окажется в кортеже.',
+        widget: 'methods'
+      },
+      {
+        t: 'Упаковка и распаковка кортежей',
+        navLabel: 'Распаковка',
+        like: 'Разложить покупки из пакета сразу по полкам одним движением, а не доставать по одной вещи по индексу.',
+        lead: '<span class="key-acc">Распаковка</span> позволяет в одну строку присвоить элементы кортежа разным переменным: <code>x, y = point</code>. Звёздочка <code>*</code> собирает остаток в список.',
+        about: [
+          '<b>Обмен переменных:</b> классический трюк <code>a, b = b, a</code> работает именно через упаковку правой части в кортеж и мгновенную распаковку.',
+          '<b>Сбор остатка через <code>*</code>:</b> запись <code>first, *mid, last = t</code> поместит первый элемент в <code>first</code>, последний в <code>last</code>, а всё между ними — в список <code>mid</code>.'
+        ],
+        create: 'point = (10, 20)\nx, y = point               # x = 10, y = 20\na, b = 5, 9\na, b = b, a                # обмен значений без temp\nhead, *tail = (1, 2, 3, 4) # head = 1, tail = [2, 3, 4]',
+        cls: 'shelf',
+        code: 'a, b = 5, 9\na, b = b, a\nhead, *rest = (1, 2, 3, 4)',
+        steps: [
+          [0, 'a>5;b>9', 'Упаковка и распаковка задали a = 5, b = 9.'],
+          [1, 'a>9*;b>5*', 'a, b = b, a поменял значения переменных местами.'],
+          [2, 'head>1*;rest>[2, 3, 4]*', 'head получил 1, а *rest собрал остальные элементы в список [2, 3, 4].']
+        ],
+        trap: 'Если число переменных слева не совпадает с длиной кортежа (и нет звёздочки <code>*</code>), Python выбросит <code>ValueError: too many/not enough values to unpack</code>.',
+        widget: 'unpack'
+      },
+      {
+        t: 'Операции (+, *), сравнение и sorted()',
+        navLabel: 'Операции и сравнение',
+        like: 'Сравнение слов по алфавиту: сначала смотрят первую букву; если буквы совпали — переходят ко второй, и так до первого различия.',
+        lead: 'Кортежи можно складывать (<code>+</code>), умножать на число (<code>*</code>) и сравнивать поэлементно (<code>&lt;</code>, <code>&gt;</code>, <code>==</code>).',
+        about: [
+          '<b>Поэлементное сравнение:</b> в <code>(1, 5) &lt; (2, 0)</code> сравниваются первые элементы: <code>1 &lt; 2</code>, поэтому ответ сразу <code>True</code>, до <code>5</code> и <code>0</code> дело даже не доходит.',
+          '<b>Сортировка кортежа:</b> так как кортеж неизменяем, у него нет <code>t.sort()</code>. Функция <code>sorted(t)</code> возвращает <span class="key-acc">список</span>; если нужен кортеж, оберните в <code>tuple(sorted(t))</code>.'
+        ],
+        create: '(1, 2) + (3, 4)        # (1, 2, 3, 4)\n(0, 1) * 3             # (0, 1, 0, 1, 0, 1)\n(1, 5) < (2, 0)        # True (1 < 2)\ntuple(sorted((3,1,2))) # (1, 2, 3)',
+        cls: 'glass',
+        code: 'a = (1, 2) + (3,)\nb = (0,) * 3\ncmp = (1, 5) < (2, 0)\ns = sorted((3, 1, 2))',
+        steps: [
+          [0, '1/0* 2/1* 3/2*', '(1, 2) + (3,) склеил два кортежа в (1, 2, 3).'],
+          [1, '0/0* 0/1* 0/2*', '(0,) * 3 повторил элемент трижды.'],
+          [2, 'ответ>True*', 'Сравнили первые элементы: 1 < 2 даёт True.'],
+          [3, '1/0* 2/1* 3/2*;тип>list*', 'sorted() вернул отсортированный список [1, 2, 3].']
+        ],
+        trap: 'Выражение <code>(1, 2) + (3)</code> выдаст <code>TypeError</code>, потому что <code>(3)</code> — это число, а не кортеж. Правильно: <code>(1, 2) + (3,)</code>.',
+        widget: 'ops'
+      },
+      {
+        t: 'Зачем нужен кортеж, если есть список?',
+        navLabel: 'Кортеж vs список',
+        like: 'Список — это черновик в тетради, куда дописывают и вычёркивают. Кортеж — это координаты точки на карте или паспортные данные: они не должны случайно измениться.',
+        lead: 'Кортеж выбирают для <span class="key-acc">защиты от случайных правок</span>, для <span class="key-acc">ключей словаря / элементов множества</span> и для <span class="key-acc">возврата нескольких значений</span> из функции.',
+        about: [
+          '<b>Ключи словаря и элементы <code>set</code>:</b> список нельзя сделать ключом <code>dict</code>, а кортеж из чисел и строк — можно (например, координаты <code>grid[(x, y)] = "стена"</code>).',
+          '<b>Память:</b> в CPython кортеж обычно занимает меньше памяти, чем список с теми же элементами, и чётко показывает читателю кода: «эта структура фиксирована».'
+        ],
+        create: 'grid = {(0, 0): "старт", (2, 3): "клад"}  # координаты как ключ\nvisited = {(1, 2), (3, 4)}                 # пары во множестве\n\ndef min_max(a):\n    return min(a), max(a)                  # вернёт кортеж',
+        cls: 'locker',
+        code: 'grid = {}\ngrid[(2, 3)] = "клад"\ns = {(1, 2), (1, 2)}\ngrid[[2, 3]] = "ой"',
+        steps: [
+          [0, 'пусто|dim', 'Пустой словарь grid.'],
+          [1, '(2, 3)>"клад"*', 'Кортеж (2, 3) успешно стал ключом словаря.'],
+          [2, '(1, 2)*', 'Множество приняло кортеж (1, 2) и убрало дубликат.'],
+          [3, 'TypeError|bad', 'Список [2, 3] нельзя использовать как ключ — TypeError.']
+        ],
+        trap: 'Функция с <code>return a, b</code> всегда возвращает <span class="key-acc">один кортеж</span> <code>(a, b)</code>, а не два отдельных объекта.',
+        widget: 'vslist'
+      },
+      {
+        t: 'Перебор, enumerate, zip и генераторы',
+        navLabel: 'Циклы, zip, генераторы',
+        like: '<code>enumerate</code> и <code>zip</code> работают как застёжка-молния: соединяют элементы в аккуратные пары-кортежи прямо на лету.',
+        lead: 'В циклах кортежи встречаются постоянно: <code>enumerate()</code> и <code>zip()</code> выдают именно <span class="key-acc">кортежи</span>. А вот <code>(x for x in a)</code> — это <span class="key-acc">генератор</span>, а не кортеж!',
+        about: [
+          '<b><code>enumerate</code> и <code>zip</code>:</b> <code>for i, val in enumerate(t):</code> даёт индекс и значение; <code>for a, b in zip(xs, ys):</code> соединяет два набора попарно.',
+          '<b>Подвох со скобками:</b> запись <code>(x * 2 for x in t)</code> создаёт ленивый объект-генератор (одноразовый), а не кортеж. Чтобы получить кортеж, пишите <code>tuple(x * 2 for x in t)</code>.'
+        ],
+        create: 't = ("а", "б", "в")\nfor i, ch in enumerate(t):\n    print(i, ch)              # 0 а, 1 б, 2 в\n\ng = (x * 2 for x in (1, 2))   # <generator object>\nres = tuple(x * 2 for x in (1, 2))  # (2, 4)',
+        cls: 'shelf',
+        code: 'names = ("Аня", "Боря")\nscores = (5, 4)\npairs = tuple(zip(names, scores))\nsq = tuple(x * x for x in scores)',
+        steps: [
+          [0, '"Аня"/0 "Боря"/1', 'Кортеж имён.'],
+          [1, '5/0 4/1', 'Кортеж оценок.'],
+          [2, '("Аня", 5)/0* ("Боря", 4)/1*', 'zip соединил элементы попарно, а tuple(...) собрал результат в кортеж.'],
+          [3, '25/0* 16/1*', 'tuple(x * x for x in scores) построил кортеж квадратов (25, 16).']
+        ],
+        trap: 'В Python <span class="key-acc">нет</span> «генератора кортежей» в круглых скобках: <code>(x for x in a)</code> всегда создаёт объект-генератор, который можно прочитать только один раз.',
+        widget: 'loop'
+      },
+      {
+        t: 'Самопроверка',
+        navLabel: 'Самопроверка',
+        lead: 'Короткая проверка знаний по кортежам (tuple) в Python.',
+        quiz: true
+      },
+      {
+        t: 'Шпаргалка',
+        navLabel: 'Шпаргалка',
+        lead: 'Сводная таблица всех операций и методов кортежа tuple.',
+        cheat: true
+      }
+    ];
+
+    let cur = 0;
+    const seen = new Set([0]);
+    const stepIdx = S.map(() => 0);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function parseTokens(str) {
+      if (str.includes('>')) {
+        return str.split(';').map(part => {
+          if (!part.includes('>')) return parseTokens(part);
+          const [k, rawV] = part.split('>');
+          let cls = '';
+          let v = rawV;
+          if (v.endsWith('*')) { cls = 'ok'; v = v.slice(0, -1); }
+          else if (v.endsWith('!')) { cls = 'bad'; v = v.slice(0, -1); }
+          return `<span class="it ${cls}">${esc(v)}<small>${esc(k)}</small></span>`;
+        }).join('');
+      }
+      return str.split(/ (?![^()\[\]]*[)\]])/).filter(Boolean).map(tok => {
+        let cls = '';
+        let t = tok;
+        if (t.includes('|')) {
+          const parts = t.split('|');
+          t = parts[0];
+          cls = parts[1];
+        } else if (t.endsWith('*')) {
+          cls = 'ok'; t = t.slice(0, -1);
+        } else if (t.endsWith('!')) {
+          cls = 'bad'; t = t.slice(0, -1);
+        }
+        const [val, sub] = t.split('/');
+        return `<span class="it ${cls}">${esc(val)}${sub !== undefined ? `<small>${esc(sub)}</small>` : ''}</span>`;
+      }).join('');
+    }
+
+    function renderNav() {
+      const nav = $('#nav');
+      nav.innerHTML = `
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="navList" aria-label="Содержание">
+          <span class="label">Содержание</span>
+          <span aria-hidden="true">☰</span>
+        </button>
+        <div class="nav-list" id="navList">
+          ${S.map((s, i) => `
+            <button type="button" data-i="${i}">
+              <b aria-hidden="true">${i + 1}</b>
+              <span>${esc(s.navLabel)}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      const toggle = $('#navToggle');
+      toggle.onclick = () => {
+        const navCollapsed = nav.classList.toggle('collapsed');
+        $('#tm').classList.toggle('nav-collapsed', navCollapsed);
+        toggle.setAttribute('aria-expanded', String(!navCollapsed));
+      };
+      $$('#nav .nav-list > button').forEach(b => {
+        b.onclick = () => go(+b.dataset.i);
+      });
+    }
+
+    function renderWidget(type) {
+      if (type === 'create') {
+        return `
+          <div class="lab" id="lab-create">
+            <div class="lab-head"><span>Как Python распознаёт запись</span><span class="lab-tag">конструктор</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="lit">(1, 2, 3)</button>
+              <button type="button" class="btn sm sec" data-op="empty">()</button>
+              <button type="button" class="btn sm sec" data-op="one">(5,)</button>
+              <button type="button" class="btn sm sec" data-op="int">(5)</button>
+              <button type="button" class="btn sm sec" data-op="pack">1, 2, 3</button>
+              <button type="button" class="btn sm sec" data-op="str">tuple("кот")</button>
+            </div>
+            <div class="lab-cells" id="crt-cells"></div>
+            <div class="lab-res" id="crt-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'index') {
+        return `
+          <div class="lab" id="lab-index">
+            <div class="lab-head"><span>Индексы и срезы</span><span class="lab-tag">t = ("а", "б", "в", "г", "д")</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="first">t[0]</button>
+              <button type="button" class="btn sm sec" data-op="last">t[-1]</button>
+              <button type="button" class="btn sm sec" data-op="sl">t[1:4]</button>
+              <button type="button" class="btn sm sec" data-op="step">t[::2]</button>
+              <button type="button" class="btn sm sec" data-op="rev">t[::-1]</button>
+            </div>
+            <div class="lab-cells" id="idx-cells"></div>
+            <div class="lab-res" id="idx-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'immutable') {
+        return `
+          <div class="lab" id="lab-immutable">
+            <div class="lab-head"><span>Проверка неизменяемости</span><span class="lab-tag">эксперимент</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="set">t[0] = 99</button>
+              <button type="button" class="btn sm sec" data-op="app">t.append(4)</button>
+              <button type="button" class="btn sm sec" data-op="plus">t + (4,)</button>
+              <button type="button" class="btn sm sec" data-op="mix">([1, 2], 3)[0].append(9)</button>
+            </div>
+            <div class="lab-cells" id="imm-cells"></div>
+            <div class="lab-res" id="imm-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'methods') {
+        return `
+          <div class="lab" id="lab-methods">
+            <div class="lab-head"><span>Поиск и подсчёт: count() и index()</span><span class="lab-tag">(10, 20, 10, 30, 10)</span></div>
+            <div class="lab-row">
+              <label>Искать число x: <input id="mth-val" value="10" maxlength="6" style="width:80px"></label>
+            </div>
+            <div class="lab-cells" id="mth-cells"></div>
+            <div class="lab-res" id="mth-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'unpack') {
+        return `
+          <div class="lab" id="lab-unpack">
+            <div class="lab-head"><span>Варианты распаковки</span><span class="lab-tag">t = (1, 2, 3, 4)</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="all">a, b, c, d = t</button>
+              <button type="button" class="btn sm sec" data-op="swap">x, y = y, x</button>
+              <button type="button" class="btn sm sec" data-op="head">first, *rest = t</button>
+              <button type="button" class="btn sm sec" data-op="mid">a, *mid, b = t</button>
+            </div>
+            <div class="lab-cells" id="unp-cells"></div>
+            <div class="lab-res" id="unp-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'ops') {
+        return `
+          <div class="lab" id="lab-ops">
+            <div class="lab-head"><span>Операции над кортежами</span><span class="lab-tag">t1 = (1, 2), t2 = (3, 4)</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="add">t1 + t2</button>
+              <button type="button" class="btn sm sec" data-op="mul">t1 * 3</button>
+              <button type="button" class="btn sm sec" data-op="cmp">(1, 5) &lt; (2, 0)</button>
+              <button type="button" class="btn sm sec" data-op="srt">sorted((3, 1, 2))</button>
+            </div>
+            <div class="lab-cells" id="ops-cells"></div>
+            <div class="lab-res" id="ops-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'vslist') {
+        return `
+          <div class="lab" id="lab-vslist">
+            <div class="lab-head"><span>Где кортеж работает, а список — нет</span><span class="lab-tag">tuple vs list</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="dict">Ключ в dict</button>
+              <button type="button" class="btn sm sec" data-op="set">Элемент в set</button>
+              <button type="button" class="btn sm sec" data-op="ret">return x, y</button>
+              <button type="button" class="btn sm sec" data-op="mut">Замена элемента</button>
+            </div>
+            <div class="lab-cells" id="vs-cells"></div>
+            <div class="lab-res" id="vs-res"></div>
+          </div>
+        `;
+      }
+      if (type === 'loop') {
+        return `
+          <div class="lab" id="lab-loop">
+            <div class="lab-head"><span>enumerate, zip и генераторы</span><span class="lab-tag">результаты</span></div>
+            <div class="lab-row">
+              <button type="button" class="btn sm sec on" data-op="enum">enumerate(("а", "б", "в"))</button>
+              <button type="button" class="btn sm sec" data-op="zip">zip(("Аня", "Боря"), (5, 4))</button>
+              <button type="button" class="btn sm sec" data-op="gen">(x*2 for x in (1, 2, 3))</button>
+              <button type="button" class="btn sm sec" data-op="tup">tuple(x*2 for x in (1, 2, 3))</button>
+            </div>
+            <div class="lab-cells" id="lp-cells"></div>
+            <div class="lab-res" id="lp-res"></div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function bindWidget(type) {
+      if (type === 'create') {
+        const box = $('#lab-create');
+        if (!box) return;
+        const cases = {
+          lit: { items: ['1', '2', '3'], badge: 'type: tuple', bad: false, info: 'Обычный кортеж длиной 3.' },
+          empty: { items: [], badge: 'type: tuple', bad: false, info: 'Пустой кортеж длиной 0.' },
+          one: { items: ['5'], badge: 'type: tuple (len=1)', bad: false, info: 'Запятая сделала (5,) кортежем из одного элемента.' },
+          int: { items: ['5 (int!)'], badge: 'type: int', bad: true, info: 'Без запятой (5) — это просто число int, а не кортеж!' },
+          pack: { items: ['1', '2', '3'], badge: 'type: tuple', bad: false, info: 'Упаковка без скобок: запятая автоматически создала кортеж.' },
+          str: { items: ['"к"', '"о"', '"т"'], badge: 'len = 3', bad: false, info: 'tuple("кот") разбил строку на кортеж символов.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#crt-cells').innerHTML = c.items.map((v, i) => `<span class="it ${c.bad ? 'bad' : 'ok'}">${esc(v)}${c.bad ? '' : `<small>${i}</small>`}</span>`).join('') || '<span class="it dim">() (пусто)</span>';
+          $('#crt-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('lit');
+      }
+
+      if (type === 'index') {
+        const box = $('#lab-index');
+        if (!box) return;
+        const base = ['"а"', '"б"', '"в"', '"г"', '"д"'];
+        const cases = {
+          first: { hi: [0], res: '"а" (str)', info: 'Элемент с индексом 0.' },
+          last: { hi: [4], res: '"д" (str)', info: 'Последний элемент: индекс -1 (или 4).' },
+          sl: { hi: [1, 2, 3], res: '("б", "в", "г")', info: 'Срез от 1 до 4 не включая 4.' },
+          step: { hi: [0, 2, 4], res: '("а", "в", "д")', info: 'Каждый второй элемент с шагом 2.' },
+          rev: { hi: [0, 1, 2, 3, 4], res: '("д", "г", "в", "б", "а")', info: 'Шаг -1 разворачивает кортеж в обратном порядке.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#idx-cells').innerHTML = base.map((v, i) => `<span class="it ${c.hi.includes(i) ? 'ok' : ''}">${esc(v)}<small>${i}</small></span>`).join('');
+          $('#idx-res').innerHTML = `<span class="badge ok">${esc(c.res)}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('first');
+      }
+
+      if (type === 'immutable') {
+        const box = $('#lab-immutable');
+        if (!box) return;
+        const cases = {
+          set: { items: ['10', '20', '30'], bad: true, badge: 'TypeError', info: 'Кортеж не поддерживает замену элементов по индексу.' },
+          app: { items: ['10', '20', '30'], bad: true, badge: 'AttributeError', info: 'У tuple нет метода append() — добавлять на месте нельзя.' },
+          plus: { items: ['10', '20', '30', '4'], bad: false, badge: 'новый tuple', info: 'Сложение создаёт новый кортеж (10, 20, 30, 4).' },
+          mix: { items: ['[1, 2, 9]', '3'], bad: false, badge: 'список внутри изменён', info: 'Кортеж по-прежнему держит тот же список по индексу 0, но сам список изменился.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#imm-cells').innerHTML = c.items.map((v, i) => `<span class="it ${c.bad ? 'bad' : 'ok'}">${esc(v)}<small>${i}</small></span>`).join('');
+          $('#imm-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('set');
+      }
+
+      if (type === 'methods') {
+        const inp = $('#mth-val');
+        if (!inp) return;
+        const data = [10, 20, 10, 30, 10];
+        const draw = () => {
+          const raw = inp.value.trim();
+          const num = Number(raw);
+          const valid = raw !== '' && !Number.isNaN(num);
+          const count = valid ? data.filter(x => x === num).length : 0;
+          const idx = valid ? data.indexOf(num) : -1;
+          $('#mth-cells').innerHTML = data.map((v, i) => `<span class="it ${valid && v === num ? 'ok' : ''}">${v}<small>${i}</small></span>`).join('');
+          $('#mth-res').innerHTML = `
+            <span class="badge ${idx !== -1 ? 'ok' : 'or'}">x in t: ${idx !== -1 ? 'True' : 'False'}</span>
+            <span class="badge ok">count(x): ${count}</span>
+            <span class="badge ${idx !== -1 ? 'ok' : 'or'}">index(x): ${idx !== -1 ? idx : 'ValueError!'}</span>
+          `;
+        };
+        inp.oninput = draw;
+        draw();
+      }
+
+      if (type === 'unpack') {
+        const box = $('#lab-unpack');
+        if (!box) return;
+        const cases = {
+          all: { cells: [['a', '1'], ['b', '2'], ['c', '3'], ['d', '4']], info: 'Каждый элемент попал в свою переменную.' },
+          swap: { cells: [['x', '2'], ['y', '1']], info: 'Было x=1, y=2; после x, y = y, x значения поменялись.' },
+          head: { cells: [['first', '1'], ['rest', '[2, 3, 4]']], info: 'rest получил список (list) из оставшихся элементов.' },
+          mid: { cells: [['a', '1'], ['mid', '[2, 3]'], ['b', '4']], info: '*mid забрал середину, а края достались a и b.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#unp-cells').innerHTML = c.cells.map(([k, v]) => `<span class="it ok">${esc(v)}<small>${esc(k)}</small></span>`).join('');
+          $('#unp-res').innerHTML = `<span class="badge ok">распаковано</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('all');
+      }
+
+      if (type === 'ops') {
+        const box = $('#lab-ops');
+        if (!box) return;
+        const cases = {
+          add: { items: ['1', '2', '3', '4'], badge: 'tuple', info: 'Новый кортеж из элементов t1 и t2.' },
+          mul: { items: ['1', '2', '1', '2', '1', '2'], badge: 'tuple', info: 'Повторение (1, 2) три раза.' },
+          cmp: { items: ['True'], badge: 'bool', info: 'Сравниваются первые элементы: 1 < 2 → True.' },
+          srt: { items: ['1', '2', '3'], badge: 'type: list!', info: 'sorted() всегда возвращает список [1, 2, 3], а не кортеж.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#ops-cells').innerHTML = c.items.map((v, i) => `<span class="it ok">${esc(v)}${c.items.length > 1 ? `<small>${i}</small>` : ''}</span>`).join('');
+          $('#ops-res').innerHTML = `<span class="badge ok">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('add');
+      }
+
+      if (type === 'vslist') {
+        const box = $('#lab-vslist');
+        if (!box) return;
+        const cases = {
+          dict: { tOk: true, lOk: false, tTxt: 'tuple: ключ (1, 2) работает', lTxt: 'list: TypeError (unhashable)', info: 'Кортеж подходит в качестве ключа, если все его элементы хешируемы.' },
+          set: { tOk: true, lOk: false, tTxt: 'tuple: {(1, 2)} работает', lTxt: 'list: TypeError (unhashable)', info: 'Во множество можно положить кортеж, но не список.' },
+          ret: { tOk: true, lOk: true, tTxt: 'return x, y → (x, y)', lTxt: 'return [x, y] → [x, y]', info: 'По умолчанию return x, y упаковывает значения именно в кортеж.' },
+          mut: { tOk: false, lOk: true, tTxt: 'tuple: t[0] = 9 → TypeError', lTxt: 'list: a[0] = 9 работает', info: 'Если элементы нужно менять по ходу программы — выбирайте list.' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#vs-cells').innerHTML = `
+            <span class="it ${c.tOk ? 'ok' : 'bad'}">${esc(c.tTxt)}</span>
+            <span class="it ${c.lOk ? 'ok' : 'bad'}">${esc(c.lTxt)}</span>
+          `;
+          $('#vs-res').innerHTML = `<span class="badge ok">сравнение</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('dict');
+      }
+
+      if (type === 'loop') {
+        const box = $('#lab-loop');
+        if (!box) return;
+        const cases = {
+          enum: { items: ['(0, "а")', '(1, "б")', '(2, "в")'], badge: 'пары (i, val)', info: 'enumerate выдаёт кортежи из индекса и элемента.' },
+          zip: { items: ['("Аня", 5)', '("Боря", 4)'], badge: 'пары из 2 наборов', info: 'zip объединяет элементы по позициям в кортежи.' },
+          gen: { items: ['<generator object>'], badge: 'НЕ кортеж!', bad: true, info: 'Круглые скобки с for создают ленивый генератор, который нельзя индексировать.' },
+          tup: { items: ['2', '4', '6'], badge: 'tuple', info: 'tuple(...) вычитывает генератор и создаёт настоящий кортеж (2, 4, 6).' }
+        };
+        const draw = op => {
+          $$('button', box).forEach(b => b.classList.toggle('on', b.dataset.op === op));
+          const c = cases[op];
+          $('#lp-cells').innerHTML = c.items.map(v => `<span class="it ${c.bad ? 'bad' : 'ok'}">${esc(v)}</span>`).join('');
+          $('#lp-res').innerHTML = `<span class="badge ${c.bad ? 'or' : 'ok'}">${c.badge}</span> <span>${c.info}</span>`;
+        };
+        $$('button', box).forEach(b => b.onclick = () => draw(b.dataset.op));
+        draw('enum');
+      }
+    }
+
+    const QUIZ = [
+      {
+        q: 'Какой тип данных создаст выражение <code>x = (5)</code>?',
+        opts: ['Кортеж (tuple)', 'Целое число (int)', 'Список (list)', 'Ошибку SyntaxError'],
+        ans: 1,
+        why: 'Без запятой круглые скобки — это просто математическая группировка, поэтому (5) — это int. Для кортежа из одного элемента нужно писать (5,).'
+      },
+      {
+        q: 'Что произойдёт при выполнении кода <code>t = (1, 2, 3); t[0] = 9</code>?',
+        opts: ['t станет (9, 2, 3)', 'Возникнет ошибка TypeError', 'Ничего не изменится', 'Возникнет ошибка ValueError'],
+        ans: 1,
+        why: 'Кортеж — неизменяемый тип данных. Попытка заменить элемент по индексу всегда вызывает TypeError.'
+      },
+      {
+        q: 'Что вернёт выражение <code>(1, 2, 1, 3).count(1)</code>?',
+        opts: ['0', '1', '2', 'Ошибку TypeError'],
+        ans: 2,
+        why: 'Метод count(1) подсчитывает, сколько раз число 1 встречается в кортеже — 2 раза.'
+      },
+      {
+        q: 'Что окажется в переменной <code>b</code> после выполнения <code>a, *b = (10, 20, 30, 40)</code>?',
+        opts: ['(20, 30, 40)', '[20, 30, 40]', '20', 'Ошибку ValueError'],
+        ans: 1,
+        why: 'При распаковке со звёздочкой (*b) оставшиеся элементы всегда собираются в список (list): [20, 30, 40].'
+      },
+      {
+        q: 'Какой тип вернёт выражение <code>sorted((3, 1, 2))</code>?',
+        opts: ['tuple: (1, 2, 3)', 'list: [1, 2, 3]', 'set: {1, 2, 3}', 'Ошибку AttributeError'],
+        ans: 1,
+        why: 'Встроенная функция sorted() всегда возвращает новый список (list), даже если ей передали кортеж.'
+      },
+      {
+        q: 'Что создаст выражение <code>g = (x * 2 for x in (1, 2, 3))</code>?',
+        opts: ['Кортеж (2, 4, 6)', 'Список [2, 4, 6]', 'Генераторное выражение (generator)', 'Ошибку SyntaxError'],
+        ans: 2,
+        why: 'Круглые скобки с циклом for создают объект-генератор. Чтобы получить кортеж, нужно написать tuple(x * 2 for x in (1, 2, 3)).'
+      },
+      {
+        q: 'Что произойдёт при выполнении <code>t = ([1, 2], 3); t[0].append(9)</code>?',
+        opts: [
+          'Ошибка TypeError: кортеж нельзя менять',
+          't станет ([1, 2, 9], 3)',
+          'Ошибка AttributeError',
+          't станет ([1, 2], 3, 9)'
+        ],
+        ans: 1,
+        why: 'Сам кортеж по-прежнему ссылается на тот же список в нулевой ячейке, но изменяемый список внутри можно дополнить методом append().'
+      }
+    ];
+    let qIdx = 0, qPicked = null, qScore = 0, qDone = false, qHistory = [];
+
+    function renderMethods(rows, title = 'Методы и операции', id = 'methods-title') {
+      return `
+        <h2 id="${id}">${esc(title)}</h2>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="${id}">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Метод / оператор</th>
+                <th scope="col">Что делает</th>
+                <th scope="col">Пример → результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(([method, description, example, result]) => `<tr>
+                <td><code>${esc(method)}</code></td>
+                <td>${esc(description)}</td>
+                <td><code>${esc(example)}</code> → <code>${esc(result)}</code></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (qDone) {
+        const pct = Math.round((qScore / QUIZ.length) * 100);
+        const verdict = qScore === QUIZ.length
+          ? 'Все ответы верны.'
+          : qScore >= Math.ceil(QUIZ.length * 0.7)
+            ? 'Повторите вопросы, в которых были ошибки.'
+            : 'Вернитесь к примерам и попробуйте ответить ещё раз.';
+        return `
+          <div class="quiz-box">
+            <div class="lab-head" tabindex="-1"><span>Результаты проверки</span><span class="lab-tag">${qScore} из ${QUIZ.length} (${pct}%)</span></div>
+            <div class="tip" style="margin:10px 0">${verdict}</div>
+            <div class="lab-cells" style="flex-direction:column;align-items:stretch;gap:6px;padding:12px">
+              ${qHistory.map((ok, i) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:6px;background:var(--sheet);border:1px solid var(--bd)">
+                  <span><b>Вопрос ${i + 1}:</b> ${QUIZ[i].q.replace(/<br>/g, ' ')}</span>
+                  <span class="it ${ok ? 'ok' : 'bad'}" style="min-width:auto;padding:3px 9px">${ok ? 'Верно' : 'Ошибка'}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn sm p" id="qRestart">Пройти проверку заново ↺</button>
+            </div>
+          </div>
+        `;
+      }
+      const q = QUIZ[qIdx];
+      return `
+        <div class="quiz-box">
+          <div class="lab-head"><span>Вопрос ${qIdx + 1} из ${QUIZ.length}</span><span class="lab-tag">самопроверка</span></div>
+          <div class="quiz-q" tabindex="-1">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((opt, i) => {
+              let cls = 'btn sec';
+              if (qPicked !== null) {
+                if (i === q.ans) cls = 'btn p';
+                else if (i === qPicked) cls = 'btn';
+              }
+              return `<button type="button" class="${cls}" data-opt="${i}" ${qPicked === null ? '' : 'disabled'}>${esc(opt)}</button>`;
+            }).join('')}
+          </div>
+          <div id="quiz-feedback" role="status" tabindex="-1" style="min-height:56px">${qPicked !== null ? `<div class="tip" style="margin:8px 0 0">${qPicked === q.ans ? '<b>Верно.</b> ' : '<b>Не совсем.</b> '}${q.why}</div>` : ''}</div>
+          <div style="margin-top:10px">
+            <button type="button" class="btn sm sec" id="qNext" ${qPicked === null ? 'disabled' : ''}>${qIdx === QUIZ.length - 1 ? 'Показать результаты →' : 'Следующий вопрос →'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheat() {
+      return S.map(scene => {
+        const key = scene.methods || scene.widget;
+        return METHODS[key] ? renderMethods(METHODS[key], scene.navLabel, `cheat-${key}`) : '';
+      }).join('');
+    }
+
+    function renderCard() {
+      const s = S[cur];
+      $('#bar').style.width = `${Math.round(((cur + 1) / S.length) * 100)}%`;
+      const rows = METHODS[s.methods || s.widget];
+
+      if (s.quiz) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div id="quiz-root">${renderQuiz()}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const bindQuiz = () => {
+          $$('.quiz-opts button').forEach(b => b.onclick = () => {
+            qPicked = Number(b.dataset.opt);
+            const ok = qPicked === QUIZ[qIdx].ans;
+            if (ok) qScore++;
+            qHistory[qIdx] = ok;
+            $('#quiz-root').innerHTML = renderQuiz();
+            bindQuiz();
+            $('#quiz-feedback').focus();
+          });
+          const qNext = $('#qNext');
+          if (qNext) {
+            qNext.onclick = () => {
+              if (qIdx === QUIZ.length - 1) {
+                qDone = true;
+              } else {
+                qIdx++;
+                qPicked = null;
+              }
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              const target = qDone ? $('.quiz-box .lab-head') : $('.quiz-q');
+              target?.focus?.();
+            };
+          }
+          const qRestart = $('#qRestart');
+          if (qRestart) {
+            qRestart.onclick = () => {
+              qIdx = 0;
+              qPicked = null;
+              qScore = 0;
+              qDone = false;
+              qHistory = [];
+              $('#quiz-root').innerHTML = renderQuiz();
+              bindQuiz();
+              $('.quiz-q').focus();
+            };
+          }
+        };
+        bindQuiz();
+        $('#nextBtn').onclick = () => go(cur + 1);
+      } else if (s.cheat) {
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            ${renderCheat()}
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn">← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
+          </div>
+        `;
+        $('#restartBtn').onclick = () => go(0);
+      } else {
+        const lines = s.code.split('\n');
+        $('#card').innerHTML = `
+          <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
+          <div class="body">
+            <h1 tabindex="-1"><em>${String(cur + 1).padStart(2, '0')}</em>${s.t}</h1>
+            <p class="lead">${s.lead}</p>
+            <div class="like"><b>Аналогия.</b> ${s.like}</div>
+            ${s.about.map(p => `<p>${p}</p>`).join('')}
+            <h2>Синтаксис и примеры</h2>
+            <pre tabindex="0" aria-label="Синтаксис и примеры"><code>${s.create.split('\n').map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+            <h2>Пошаговый разбор</h2>
+            <div class="step-layout">
+              <div>
+                <div class="stage ${s.cls}">
+                  <div class="line" id="stepCells"></div>
+                </div>
+                <p class="say" id="stepSay" role="status"></p>
+              </div>
+              <div>
+                <div class="ctrl">
+                  <button type="button" class="btn sec" id="stepPrev">‹ Шаг назад</button>
+                  <button type="button" class="btn p" id="stepNext">Шаг вперёд ›</button>
+                </div>
+                <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${lines.map(line => `<span>${esc(line)}</span>`).join('')}</code></pre>
+              </div>
+            </div>
+            ${renderWidget(s.widget)}
+            ${rows ? renderMethods(rows) : ''}
+            <div class="tip"><b>Частая ошибка.</b> ${s.trap}</div>
+          </div>
+          <div class="pn">
+            <div class="pn-left"><button type="button" class="btn sec" id="prevBtn" ${cur === 0 ? 'disabled' : ''}>← Назад</button></div>
+            <div class="pn-right"><button type="button" class="btn p" id="nextBtn">Дальше →</button></div>
+          </div>
+        `;
+        const prev = $('#stepPrev');
+        const next = $('#stepNext');
+        function showStep() {
+          const index = stepIdx[cur];
+          const [line, cells, explanation] = s.steps[index];
+          $('#stepCells').innerHTML = parseTokens(cells);
+          $('#stepSay').textContent = `Шаг ${index + 1} из ${s.steps.length}: ${explanation}`;
+          $$('#codeLines span').forEach((element, i) => element.classList.toggle('cur', i === line));
+          prev.disabled = index === 0;
+          next.disabled = index === s.steps.length - 1;
+        }
+        prev.onclick = () => {
+          stepIdx[cur]--;
+          showStep();
+          if (prev.disabled) next.focus();
+        };
+        next.onclick = () => {
+          stepIdx[cur]++;
+          showStep();
+          if (next.disabled) prev.focus();
+        };
+        showStep();
+        $('#nextBtn').onclick = () => go(cur + 1);
+        bindWidget(s.widget);
+      }
+
+      const prevBtn = $('#prevBtn');
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      const full = $('#fullBtn');
+      full.hidden = !document.fullscreenEnabled;
+      syncFullscreenButton();
+      full.onclick = () => {
+        const tm = $('#tm');
+        if (!document.fullscreenElement) tm.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      };
+    }
+
+    function syncFullscreenButton() {
+      const full = $('#fullBtn');
+      const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+      full.textContent = document.fullscreenElement ? '×' : '⛶';
+      full.setAttribute('aria-label', label);
+      full.title = label;
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenButton);
+
+    function go(i, initial = false) {
+      if (i < 0 || i >= S.length) return;
+      cur = i;
+      seen.add(i);
+      $$('#navList button').forEach((button, index) => {
+        button.classList.toggle('on', index === cur);
+        button.classList.toggle('seen', index !== cur && seen.has(index));
+        if (index === cur) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+      });
+      renderCard();
+      history.replaceState(null, '', `#s${cur + 1}`);
+      if (!initial) {
+        const heading = $('#card h1');
+        heading.focus({ preventScroll: true });
+        $('.main').scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    renderNav();
+    const initialScene = /^#s(\d+)$/.exec(location.hash);
+    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
+    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
+  </script>
+</body>
+
+</html>

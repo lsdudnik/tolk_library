@@ -530,6 +530,34 @@
       "order": 16
     },
     {
+      "id": "python-tuple-methods",
+      "title": "Кортежи (tuple)",
+      "coverNote": "Python",
+      "description": "Как создать кортеж в Python, получить срез и распаковать значения. В песочницах можно попробовать count() и index(). Есть самопроверка и шпаргалка.",
+      "subjectId": "informatics",
+      "sectionId": "informatics",
+      "formatId": "reference",
+      "keywords": [
+        "python",
+        "кортеж",
+        "кортежи",
+        "tuple",
+        "распаковка",
+        "неизменяемость",
+        "упаковка",
+        "count",
+        "index",
+        "срезы",
+        "enumerate",
+        "zip",
+        "ключ словаря"
+      ],
+      "url": "shelves/informatics/reference/python-tuple-methods.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 17
+    },
+    {
       "id": "logic-digger",
       "title": "Логический спуск",
       "description": "13 заданий по системам счисления и логике: перевод чисел, диапазоны, логические условия и финальная таблица истинности. Получайте подсказки, сохраняйте прогресс и собирайте награды за правильные ответы.",
