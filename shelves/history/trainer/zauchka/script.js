@@ -46,6 +46,9 @@ function button(parent, label, style, action) {
   return el;
 }
 
+// Без активной тренировки ссылка на задание или отчёт открывает настройки.
+if (/^#s\d+$/.test(location.hash)) history.replaceState(history.state, "", "#s1");
+
 function show(screen, heading) {
   for (const id of ["setup", "study", "result"]) byId(id).hidden = id !== screen;
   for (const step of document.querySelectorAll(".step-line [data-screen]")) {
@@ -54,10 +57,9 @@ function show(screen, heading) {
     if (active) step.setAttribute("aria-current", "step");
     else step.removeAttribute("aria-current");
   }
-  if (heading) byId(heading).focus({ preventScroll: true });
-  const trainer = byId("top");
-  if (document.fullscreenElement === trainer) trainer.scrollTop = 0;
-  else byId("app").scrollIntoView({ block: "start", behavior: "instant" });
+  sceneNavigation.finish(["setup", "study", "result"].indexOf(screen), 'footer', {
+    anchor: byId("app"), heading: byId(heading || "mode-title")
+  });
 }
 
 function setup() {
@@ -186,7 +188,6 @@ function nextRound() {
   }
   byId(type === "flash" ? "date-flash-flip" : "question").focus({ preventScroll: true });
   byId("study").querySelector(".exercise").scrollTop = 0;
-  byId("app").scrollIntoView({ behavior: "instant" });
 }
 
 function flash(card) {

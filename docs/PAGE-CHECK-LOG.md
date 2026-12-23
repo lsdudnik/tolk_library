@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+`/shelves/history/trainer/zauchka-world/` · `/shelves/history/trainer/zauchka/` · 2026-12-23 · Chromium, 1440/1024/768/480/390/320 px, reduced motion. Проверены переход со стартового экрана «Заучки» на следующий шаг и возврат, адрес и отступ 12 px.
+
 `/shelves/mathematics/trainer/zauchka/` · 2026-12-23 · Chromium, 1440/1024/768/480/390/320 px, reduced motion. Проверены переход со стартового экрана «Заучки» на следующий шаг и возврат, адрес и отступ 12 px.
 
 2026-12-22 · `python3 scripts/check_site.py`: успешно проверены 81 HTML-страница. Из обхода исключены служебный `graphify-out/` и черновики `in_process/`; требования к страницам сайта сохранены.
