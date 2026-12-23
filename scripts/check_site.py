@@ -217,7 +217,7 @@ def check_site_chrome(parsed_pages: dict[Path, PageParser], errors: list[str]) -
 
 CRITICAL_FONTS = {
     "/assets/fonts/unbounded-cyrillic-variable.woff2",
-    "/assets/fonts/zen-maru-gothic-cyrillic-400.woff2",
+    "/assets/fonts/geologica-cyrillic-300.woff2",
 }
 LEGACY_FONT_REFERENCE = re.compile(r"\.(?:ttf|otf|woff)(?!2)\b", re.IGNORECASE)
 

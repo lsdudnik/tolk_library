@@ -69,8 +69,8 @@ body.material-page {
 .material label, .note, #status { font-size: var(--fs-hint); line-height: 1.5; }
 .note, #status { color: var(--material-ink-soft); margin: .5rem 0; }
 .filter, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .5rem; }
-.filter label { min-width: 5rem; font-weight: 700; }
-.material button[aria-pressed="true"] { background: var(--material-ink); color: white; font-weight: 700; }
+.filter label { min-width: 5rem; font-weight:600; }
+.material button[aria-pressed="true"] { background: var(--material-ink); color: white; font-weight:600; }
 .filter select, .filter:last-child button, .bar:empty, #status:empty, #actions:not(:has(button:not([hidden]))) { display: none; }
 .filter:last-child select { display: block; }
 #results { max-height: min(14rem, 35svh); overflow: auto; padding: .375rem; }
@@ -84,7 +84,7 @@ body.material-page {
   padding: .5rem;
   min-width: 0;
 }
-.head { position: sticky; top: 0; z-index: 1; font-weight: 700; box-shadow: 0 2px var(--material-ink); }
+.head { position: sticky; top: 0; z-index: 1; font-weight:600; box-shadow: 0 2px var(--material-ink); }
 .cell, .when { display: flex; flex-direction: column; gap: .5rem; }
 .when { align-items: flex-start; padding: .5rem .625rem .5rem 0; border-right: 2px solid; }
 .stack .when { grid-column: 1 / -1; flex-direction: row; align-items: center; border: 0; }
@@ -95,7 +95,7 @@ body.material-page {
 .item-date {
   display: block;
   margin-bottom: .25rem;
-  font: 700 var(--fs-meta)/1.4 var(--material-mono-font);
+  font:600 var(--fs-meta)/1.4 var(--material-mono-font);
   color: var(--material-ink-soft);
 }
 .mark { font-size: var(--fs-meta); }
@@ -128,7 +128,7 @@ body.material-page {
 #map .area { fill: var(--region); fill-opacity: .25; stroke: var(--material-ink); stroke-dasharray: 3 4; }
 #map .pin { fill: var(--material-action); stroke: white; stroke-width: 2; }
 #map text {
-  font: 700 var(--fs-code) var(--material-body-font);
+  font:600 var(--fs-code) var(--material-body-font);
   text-anchor: middle;
   fill: #244e68;
   stroke: #f5fbff;

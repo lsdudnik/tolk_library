@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/graphs-of-functions.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
@@ -46,7 +46,7 @@
       --oi: #A14214;
       --tape: #52555A;
       --ok: #1E8E5A;
-      --body: 'Zen Maru Gothic', sans-serif;
+      --body: 'Geologica', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', sans-serif;
       --fs-title: 28px;
@@ -70,7 +70,7 @@
     body {
       background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
       color: var(--ink);
-      font: var(--fs-body)/1.55 var(--body);
+      font: 300 var(--fs-body)/1.55 var(--body);
       overflow-x: hidden
     }
 
@@ -115,7 +115,7 @@
       border-radius: 6px;
       background: var(--card);
       color: var(--ink);
-      font: 700 var(--fs-hint) var(--body);
+      font:600 var(--fs-hint) var(--body);
       text-align: left;
       cursor: pointer
     }
@@ -127,7 +127,7 @@
 
     .nav-toggle span {
       color: var(--or);
-      font: 700 var(--fs-body) var(--mono)
+      font:600 var(--fs-body) var(--mono)
     }
 
     .nav-toggle .label {
@@ -177,7 +177,7 @@
       border-radius: 50%;
       background: var(--sheet);
       border: 1px solid var(--bd);
-      font: 700 var(--fs-hint) var(--mono);
+      font:600 var(--fs-hint) var(--mono);
       color: var(--ink)
     }
 
@@ -194,7 +194,7 @@
       background: var(--card);
       border-color: var(--bd);
       color: var(--ink);
-      font-weight: 700
+      font-weight:600
     }
 
     #nav .nav-list>button.on b {
@@ -266,7 +266,7 @@
       border-radius: 999px;
       background: #DFDDD3;
       color: var(--ink2);
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       vertical-align: middle
     }
 
@@ -284,7 +284,7 @@
     }
 
     .btn {
-      font: 700 var(--fs-body)/1.55 var(--body);
+      font:600 var(--fs-body)/1.55 var(--body);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -368,7 +368,7 @@
     }
 
     .chip {
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       padding: 7px 13px;
       border-radius: 8px;
       border: 2px solid var(--sub);
@@ -395,7 +395,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 var(--fs-hint)/1.45 var(--body);
+      font:600 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -411,7 +411,7 @@
       text-align: right;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
-      font: 700 var(--fs-code)/1.45 var(--mono)
+      font:600 var(--fs-code)/1.45 var(--mono)
     }
 
     .q {
@@ -454,7 +454,7 @@
     }
 
     .formula-hd {
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       color: var(--or);
       margin-bottom: 8px
     }
@@ -465,11 +465,11 @@
     }
 
     .kv b {
-      font: 700 var(--fs-code)/1.45 var(--mono)
+      font:600 var(--fs-code)/1.45 var(--mono)
     }
 
     .readout {
-      font: 700 var(--fs-hint)/1.45 var(--body);
+      font:600 var(--fs-hint)/1.45 var(--body);
       color: var(--sub);
       margin-top: 6px
     }
@@ -501,7 +501,7 @@
     th {
       background: #DFDDD3;
       color: var(--ink);
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       text-transform: uppercase
     }
 
@@ -512,7 +512,7 @@
 
     summary {
       cursor: pointer;
-      font-weight: 700;
+      font-weight:600;
       color: var(--ink)
     }
 
@@ -670,7 +670,7 @@
           ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(size, py); ctx.stroke();
         }
 
-        ctx.fillStyle = '#52555A'; ctx.font = '700 12px "Anonymous Pro",monospace';
+        ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         for (let gx = -Math.floor(xlim); gx <= Math.floor(xlim); gx++) {
           if (gx === 0 || piMode) continue;
@@ -689,7 +689,7 @@
           const px = toPx(0), py = toPy(gy);
           ctx.fillText(piMode ? fmt(gy) : String(gy), Math.min(size - 34, Math.max(4, px + 6)), py);
         }
-        ctx.fillStyle = '#303236'; ctx.font = '700 14px "Anonymous Pro",monospace';
+        ctx.fillStyle = '#303236'; ctx.font = '600 14px "Anonymous Pro",monospace';
         ctx.fillText('y', toPx(0) + 8, 14);
         ctx.fillText('x', size - 16, toPy(0) - 12);
       }
@@ -720,7 +720,7 @@
         ctx.fillStyle = color; ctx.strokeStyle = '#F5F5F5'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#303236'; ctx.font = '700 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#303236'; ctx.font = '600 12px "Anonymous Pro",monospace';
           ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
           ctx.fillText(label, Math.min(size - 95, px + 8), Math.max(16, py - 6));
         }
@@ -734,7 +734,7 @@
         ctx.strokeStyle = 'rgba(111,115,120,.65)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, size); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#52555A'; ctx.font = '700 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
           ctx.fillText(label, px + 5, 16);
         }
         ctx.restore();
@@ -747,7 +747,7 @@
         ctx.strokeStyle = 'rgba(111,115,120,.65)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(size, py); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#52555A'; ctx.font = '700 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
           ctx.fillText(label, 8, py - 6);
         }
         ctx.restore();

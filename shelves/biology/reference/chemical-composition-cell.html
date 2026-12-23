@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <link rel="stylesheet" href="/assets/css/material.css">
@@ -49,7 +49,7 @@ article,.box{border:1px solid var(--line);background:var(--paper);padding:clamp(
 small{display:block;text-transform:uppercase;margin:0 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
 .tiles+small{margin-top:17px}
-.material .tiles button{min-width:0;padding:14px 0 6px;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:700 var(--fs-body)/1.55 var(--material-body-font)}
+.material .tiles button{min-width:0;padding:14px 0 6px;border-radius:11px;position:relative;background:var(--tile);color:var(--ink);border:2px solid transparent;font:600 var(--fs-body)/1.55 var(--material-body-font)}
 .tiles button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tiles sup{font:400 var(--fs-meta)/1 var(--material-mono-font);position:absolute;left:5px;top:3px}
 #card{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;position:relative;overflow:hidden;isolation:isolate}
@@ -68,25 +68,25 @@ aside{padding:21px 0 8px}
 .answers{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .good{background:#d8efdf!important;color:#14532d}
 .bad{background:#ffe3d5!important;color:#892b0f}
-label{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);align-items:center;gap:8px;margin:12px 0;font-weight:bold}
-select{min-width:0;width:100%;font-weight:400}
+label{display:grid;grid-template-columns:minmax(0,28%) minmax(0,1fr);align-items:center;gap:8px;margin:12px 0;font-weight:500}
+select{min-width:0;width:100%;font-weight:300}
 [hidden]{display:none!important}
 @media(max-width:880px){.grid{grid-template-columns:1fr 1fr}.half,#inorg .grid{grid-template-columns:1fr}.cell-sections{display:grid;grid-template-columns:1fr 1fr}.cell-sections button{text-align:left}.tiles button{min-height:54px}}
 @media(max-width:580px){.grid,.answers{grid-template-columns:1fr}.cell-sections button{padding:8px}.cell-sections button span{display:none}.tiles{gap:5px}.tiles sup{left:3px}.row button{width:100%}label{grid-template-columns:1fr}select{padding:10px 4px}#card:before{right:-72px;top:-107px}.element-sign{right:17px}}
 
 .diagram{margin:15px 0 0;padding:10px 13px 13px;background:#fffdf7b3;border:1px solid #d9d8ce;border-radius:13px}
 .diagram svg{display:block;width:100%;max-height:172px;margin:auto}
-.diagram text{font:700 var(--fs-body) var(--material-body-font);text-anchor:middle;fill:#262b30}
+.diagram text{font:600 var(--fs-body) var(--material-body-font);text-anchor:middle;fill:#262b30}
 .diagram figcaption{margin-top:8px}
 #pair-message{margin:10px 0}
 .curriculum{padding:18px 0 0}
 .lesson{background:var(--paper);border:1px solid var(--line);border-radius:13px;margin:8px 0}
-.lesson summary{cursor:pointer;font-weight:700;padding:12px 16px}
+.lesson summary{cursor:pointer;font-weight:600;padding:12px 16px}
 .lesson div{padding:0 16px 14px}.lesson ul,.lesson ol{padding-left:1.4em;margin:8px 0}.lesson li+li{margin-top:8px}
 .modes{margin:0 0 21px;padding-bottom:17px;border-bottom:1px solid var(--line)}
 #exam input:not([type=checkbox]){width:min(12em,100%);min-height:44px;border:1px solid #74776e;border-radius:9px;padding:6px 10px}
 #exam fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:7px 13px;margin:12px 0}
-#exam .choice{display:flex;align-items:center;gap:12px;padding:7px 2px;font-weight:400}
+#exam .choice{display:flex;align-items:center;gap:12px;padding:7px 2px;font-weight:300}
 #exam input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--material-action)}
 #exam .entry{display:block}
 #exam .entry input,#exam textarea{display:block;margin:7px 0}
@@ -114,9 +114,9 @@ select{min-width:0;width:100%;font-weight:400}
 .material-title{font-size:clamp(1.375rem,5vw,var(--fs-title));line-height:1.16}
 .material-title,h2,h3{text-wrap:balance;hyphens:manual}
 h3{margin-bottom:8px;font:500 var(--fs-body)/1.16 var(--material-heading-font);letter-spacing:-.015em}
-.half article:first-child h2{margin-bottom:16px;font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
+.half article:first-child h2{margin-bottom:16px;font:600 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
 .material article h3{text-wrap:pretty}
-#practice h3{font:700 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
+#practice h3{font:600 var(--fs-body)/1.55 var(--material-body-font);letter-spacing:normal}
 /* Stacked alternatives size the card to the longest text at its current width. */
 .element-info{grid-area:1/1;min-width:0}
 @supports(grid-template-rows:subgrid){
@@ -140,7 +140,7 @@ h3{margin-bottom:8px;font:500 var(--fs-body)/1.16 var(--material-heading-font);l
 #practice #pair-message{margin-top:8px}
 #exam-result .row{flex-wrap:wrap}
 #practice .review-answer{margin-top:8px}
-#practice .review-answer summary{cursor:pointer;font-weight:700}
+#practice .review-answer summary{cursor:pointer;font-weight:600}
 #practice .review-answer p{white-space:pre-wrap}
 #practice:has(#start):has(#exam-start){display:grid;grid-template-columns:minmax(0,1fr)}
 #practice:has(#start):has(#exam-start) :is(#quiz,#exam){grid-area:3/1}
@@ -170,9 +170,9 @@ html{scrollbar-gutter:stable}
 h2{margin-bottom:12px;font:500 clamp(20px,3.4vw,var(--fs-title))/1.16 var(--material-heading-font);letter-spacing:-.035em}
 /* custom: для четырёх подзаголовков используем шкалу «Подзаголовок, название формата или вопрос FAQ». */
 #elements>aside>h2,#inorg>h2,#org>h2,#practice>h2{font-size:var(--material-panel)}
-small{font:700 var(--fs-meta)/1.5 var(--material-body-font);letter-spacing:.06em}
+small{font:600 var(--fs-meta)/1.5 var(--material-body-font);letter-spacing:.06em}
 .diagram figcaption,#number-hint,[role=status]{font-size:var(--fs-hint);line-height:1.5}
-.formula{font:700 var(--fs-code)/1.45 var(--material-mono-font)}
+.formula{font:600 var(--fs-code)/1.45 var(--material-mono-font)}
 button:not(.tiles button),select,input:not([type=checkbox]),#exam input:not([type=checkbox]),#exam textarea{border-color:var(--control-border)}
 .cell-sections button span{margin-right:8px;font:400 var(--fs-meta)/1.4 var(--material-mono-font)}
 button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-ink);color:#fff;border-color:var(--material-ink)}
@@ -222,8 +222,8 @@ button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-
 #mem-feedback{min-height:1.5em;margin-top:10px}
 
 /* custom: retain the original element selector, large symbol and colored corner. */
-.half article:first-child small,#card h2+small,#card p+small,#practice small,label,legend{font:700 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
-.card-jump{display:none;color:var(--rust);font:700 var(--fs-hint)/1.5 var(--material-body-font);min-height:44px;align-items:center;text-underline-offset:.2em}
+.half article:first-child small,#card h2+small,#card p+small,#practice small,label,legend{font:600 var(--fs-hint)/1.5 var(--material-body-font);letter-spacing:normal;text-transform:none}
+.card-jump{display:none;color:var(--rust);font:600 var(--fs-hint)/1.5 var(--material-body-font);min-height:44px;align-items:center;text-underline-offset:.2em}
 .card-jump:focus-visible,#card h2:focus-visible{outline:3px solid var(--material-action);outline-offset:3px}
 #card{scroll-margin-block-start:1rem}
 @media(max-width:880px){.card-jump{display:inline-flex;margin-top:8px}}
@@ -231,7 +231,7 @@ button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-
 @media(max-width:580px){.pair-preview{grid-column:1}}
 .protein-legend,.diagram text.diagram-short{display:none}
 .protein-legend{margin:0 0 8px;padding-inline-start:1.4em}
-#membrane-work .mem-marker{fill:var(--material-ink);font-weight:700}
+#membrane-work .mem-marker{fill:var(--material-ink);font-weight:600}
 #membrane-work .mem-guide{fill:none;stroke:#526674;stroke-width:1.5;stroke-linecap:round}
 .visual-inset .bio-diagram{margin-top:8px}
 /* Keep labels legible when a diagram shrinks inside a card. */
@@ -250,7 +250,7 @@ button:not(.tiles button)[aria-pressed=true],.primary{background:var(--material-
 @container (max-width:320px){#membrane-diagram svg text{font-size:calc(var(--fs-body) * 1.5)}}
 .material{margin-top:16px;max-width:1190px;font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material-lead{font-size:var(--fs-body)}
-.material button{font-weight:700}
+.material button{font-weight:600}
 .material :is(select,input,textarea){font:400 var(--fs-body)/1.6 var(--material-body-font)}
 .material sub,.material sup{font-size:var(--fs-meta)}
 .grid>*{min-width:0}

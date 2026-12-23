@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="/assets/fonts/unbounded-cyrillic-variable.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/geologica-cyrillic-300.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <script src="/assets/js/site-chrome.js" defer></script>
@@ -60,7 +60,7 @@
   --ok:#1E8E5A;
   --warn:#B87400;
   --bad:#C23B4E;
-  --body:'Zen Maru Gothic',sans-serif;
+  --body:'Geologica',sans-serif;
   --mono:'Anonymous Pro',monospace;
   --head:'Unbounded',sans-serif;
 }
@@ -72,7 +72,7 @@ html,body{margin:0;min-height:100%}
 body{
   background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
   color:var(--ink);
-  font:var(--fs-body)/1.55 var(--body);
+  font: 300 var(--fs-body)/1.55 var(--body);
 }
 
 .item-stack{display:flex;flex-direction:column;gap:8px}
@@ -144,7 +144,7 @@ body{
   border-radius:8px;
   background:var(--card);
   color:var(--ink);
-  font:700 var(--fs-hint)/1.45 var(--body);
+  font:600 var(--fs-hint)/1.45 var(--body);
   text-transform:uppercase;
   letter-spacing:.04em;
   cursor:pointer;
@@ -169,7 +169,7 @@ body{
 .nav-group:first-of-type{margin-top:8px}
 
 .nav-group-title{
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   text-transform:uppercase;
   letter-spacing:.03em;
   color:var(--mut);
@@ -206,13 +206,13 @@ body{
   border-radius:50%;
   background:var(--card);
   border:1px solid var(--bd);
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   color:var(--ink);
 }
 
 .nav-item:hover{background:rgba(236,234,226,.9);color:var(--ink)}
 .nav-item.seen b{background:#E3DFD3;border-color:var(--sub)}
-.nav-item.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:700}
+.nav-item.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
 .nav-item.on b{background:var(--or);border-color:var(--or);color:#fff}
 
 .nav-collapsed .nav-item{justify-content:center;padding:4px}
@@ -228,7 +228,7 @@ body{
   gap:12px;
   flex-wrap:wrap;
   margin-bottom:8px;
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   color:var(--mut);
 }
 
@@ -306,7 +306,7 @@ body{
   flex:0 0 44px;
   min-height:44px;
   padding:0;
-  font:700 var(--fs-body)/1 var(--mono);
+  font:600 var(--fs-body)/1 var(--mono);
   background:var(--card);
   border-color:var(--sub);
 }
@@ -354,7 +354,7 @@ body{
 .zone-panel.biocenosis{border-top:3px solid var(--eco)}
 
 .zone-title{
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   text-transform:uppercase;
   letter-spacing:.04em;
   color:var(--mut);
@@ -400,9 +400,9 @@ body{
   margin-bottom:8px;
 }
 
-.info-drawer-title{font-weight:700;font-size:var(--fs-body);color:var(--ink)}
+.info-drawer-title{font-weight:600;font-size:var(--fs-body);color:var(--ink)}
 .info-drawer-badge{
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   padding:3px 9px;
   border-radius:999px;
   background:rgba(249,115,22,.14);
@@ -420,14 +420,14 @@ body{
 
 .stat-box .k{
   display:block;
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   text-transform:uppercase;
   color:var(--mut);
   margin-bottom:4px;
 }
 
 .stat-box .v{
-  font:700 var(--fs-code)/1.45 var(--mono);
+  font:600 var(--fs-code)/1.45 var(--mono);
   color:var(--ink);
   line-height:1.25;
 }
@@ -505,7 +505,7 @@ body{
 .toggle-pill:hover{border-color:var(--sub)}
 
 .toggle-pill .pill-state{
-  font:700 var(--fs-meta) var(--mono);
+  font:600 var(--fs-meta) var(--mono);
   padding:2px 8px;
   border-radius:999px;
   background:rgba(48,50,54,.1);
@@ -569,7 +569,7 @@ body{
 
 table{width:100%;border-collapse:collapse;font-size:var(--fs-code);line-height:1.45}
 th,td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
-th{background:rgba(48,50,54,.06);font:700 var(--fs-meta) var(--mono);color:var(--mut)}
+th{background:rgba(48,50,54,.06);font:600 var(--fs-meta) var(--mono);color:var(--mut)}
 tr:last-child td{border-bottom:none}
 tr.hi td{background:rgba(249,115,22,.12)}
 
@@ -1443,7 +1443,7 @@ const SCENES = [
               <div class="pyr-row">
                 <b>${esc(r.name)}</b>
                 <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${pct}%"></div></div>
-                <span style="font:700 var(--fs-code)/1.45 var(--mono)">${r.val.toLocaleString('ru-RU')} кДж</span>
+                <span style="font:600 var(--fs-code)/1.45 var(--mono)">${r.val.toLocaleString('ru-RU')} кДж</span>
               </div>
             `;
           }).join('');
@@ -1465,7 +1465,7 @@ const SCENES = [
             <div class="pyr-row">
               <b>${esc(r.name)}</b>
               <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${r.w}%"></div></div>
-              <span style="font:700 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
+              <span style="font:600 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
             </div>
           `).join('');
           $('#s6Note', root).innerHTML = `
@@ -1486,7 +1486,7 @@ const SCENES = [
             <div class="pyr-row">
               <b>${esc(r.name)}</b>
               <div class="pyr-bar-wrap"><div class="pyr-bar" style="width:${r.w}%"></div></div>
-              <span style="font:700 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
+              <span style="font:600 var(--fs-code)/1.45 var(--mono)">${esc(r.txt)}</span>
             </div>
           `).join('');
           $('#s6Note', root).innerHTML = `
@@ -2047,7 +2047,7 @@ const SCENES = [
           ctx.stroke();
         });
 
-        ctx.font = '700 12px "Anonymous Pro", monospace';
+        ctx.font = '600 12px "Anonymous Pro", monospace';
         ctx.fillStyle = '#1E7F6B'; ctx.fillText('— растения', 44, 22);
         ctx.fillStyle = '#EA580C'; ctx.fillText('— фитофаги', 142, 22);
         ctx.fillStyle = '#2B6C8A'; ctx.fillText('— хищники', 252, 22);
@@ -2093,7 +2093,7 @@ const SCENES = [
           ctx.fillStyle = z.col;
           ctx.fillRect(xa, 14, xb - xa, h - 38);
           ctx.fillStyle = '#4A4D52';
-          ctx.font = '700 12px "Anonymous Pro", monospace';
+          ctx.font = '600 12px "Anonymous Pro", monospace';
           ctx.fillText(z.lbl, xa + 3, 25);
         });
 

@@ -23,7 +23,7 @@
   padding: 4px;
 }
 #question {
-  font: 700 var(--fs-body)/1.55 var(--body);
+  font:600 var(--fs-body)/1.55 var(--body);
   text-align: left;
   overflow-wrap: anywhere;
   margin: 1rem 0;
@@ -45,7 +45,7 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-#date-flash-question { font: 700 clamp(20px, 3vw, var(--fs-title))/1.35 var(--body); }
+#date-flash-question { font:600 clamp(20px, 3vw, var(--fs-title))/1.35 var(--body); }
 #answer { font: 500 clamp(24px, 4vw, var(--fs-hero))/1.25 var(--heading); }
 #answer .year { color: #a14214; }
 #date-flash-actions { justify-content: center; min-height: 46px; }

@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
@@ -68,7 +68,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Geologica', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
@@ -117,8 +117,8 @@
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-family: 'Zen Maru Gothic', sans-serif;
-      font-weight: 700;
+      font-family: 'Geologica', sans-serif;
+      font-weight:600;
       font-size: 14px;
       padding: 9px 15px;
       border-radius: 10px;
@@ -167,7 +167,7 @@
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      font-family: 'Zen Maru Gothic', sans-serif;
+      font-family: 'Geologica', sans-serif;
       font-size: 13px;
       font-weight: 500;
       padding: 7px 12px;
@@ -305,7 +305,7 @@
     .lattice-tag {
       display: inline-block;
       font-size: 12px;
-      font-weight: 700;
+      font-weight:600;
       padding: 3px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
@@ -331,7 +331,7 @@
     }
 
     .meta-label { color: var(--muted); font-size: 11px; display: block; }
-    .meta-val { font-weight: 700; font-size: 13px; }
+    .meta-val { font-weight:600; font-size: 13px; }
 
     .note-box {
       margin-top: 10px;
@@ -356,9 +356,9 @@
       background: var(--surface);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      font-family: 'Zen Maru Gothic', sans-serif;
+      font-family: 'Geologica', sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight:600;
       cursor: pointer;
       color: var(--muted);
     }
@@ -382,9 +382,9 @@
       color: var(--ink);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      font-family: 'Zen Maru Gothic', sans-serif;
+      font-family: 'Geologica', sans-serif;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight:600;
       cursor: pointer;
       text-align: left;
       transition: all 0.14s ease;
@@ -401,8 +401,8 @@
       border: 0;
       background: var(--accent);
       color: #fff;
-      font-family: 'Zen Maru Gothic', sans-serif;
-      font-weight: 700;
+      font-family: 'Geologica', sans-serif;
+      font-weight:600;
       font-size: 13.5px;
       padding: 9px 15px;
       border-radius: var(--radius-sm);
@@ -416,8 +416,8 @@
       border: 1px solid var(--line-strong);
       background: var(--paper);
       color: var(--ink);
-      font-family: 'Zen Maru Gothic', sans-serif;
-      font-weight: 700;
+      font-family: 'Geologica', sans-serif;
+      font-weight:600;
       font-size: 13px;
       padding: 8px 13px;
       border-radius: var(--radius-sm);
@@ -460,12 +460,12 @@
       flex: 1;
       padding: 7px 8px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight:600;
       border-radius: var(--radius-sm);
       border: 1px solid var(--line);
       background: var(--paper);
       cursor: pointer;
-      font-family: 'Zen Maru Gothic', sans-serif;
+      font-family: 'Geologica', sans-serif;
     }
 
     .cond-stage button.active {
@@ -648,7 +648,7 @@
 
     .q-text {
       font-size: 17px;
-      font-weight: 700;
+      font-weight:600;
       margin: 0 0 16px;
       line-height: 1.45;
     }
@@ -665,7 +665,7 @@
       border: 1.5px solid var(--line);
       border-radius: var(--radius-md);
       padding: 12px 15px;
-      font-family: 'Zen Maru Gothic', sans-serif;
+      font-family: 'Geologica', sans-serif;
       font-size: 14.5px;
       color: var(--ink);
       cursor: pointer;
@@ -682,7 +682,7 @@
       background: var(--olive-soft);
       border-color: var(--olive);
       color: var(--ink);
-      font-weight: 700;
+      font-weight:600;
     }
     .opt-btn.wrong {
       background: var(--err-soft);
@@ -802,9 +802,9 @@
       .app .table-wrap tbody tr:last-child{margin-bottom:0}
       .app .table-wrap td{padding:6px 0;border-bottom:0}
       .app .table-wrap td:first-child{background:transparent;margin-top:0;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:16px}
-      .app .table-wrap td:nth-child(2)::before{content:'В узлах: ';font-weight:700;color:var(--muted)}
-      .app .table-wrap td:nth-child(3)::before{content:'Свойства: ';font-weight:700;color:var(--muted)}
-      .app .table-wrap td:nth-child(4)::before{content:'Примеры: ';font-weight:700;color:var(--muted)}
+      .app .table-wrap td:nth-child(2)::before{content:'В узлах: ';font-weight:600;color:var(--muted)}
+      .app .table-wrap td:nth-child(3)::before{content:'Свойства: ';font-weight:600;color:var(--muted)}
+      .app .table-wrap td:nth-child(4)::before{content:'Примеры: ';font-weight:600;color:var(--muted)}
     }
     @media(max-height:800px){.app .panel,.app .info-card{padding:12px}.app .substance-bar{gap:6px}.app .material-intro{gap:8px;margin-bottom:10px}.app #threeCanvasHost{height:clamp(220px,33vw,300px)}}
     @media(prefers-reduced-motion:reduce){.app *{transition:none!important}}
@@ -814,7 +814,7 @@
  .app .material-intro{padding:0;margin:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;gap:16px}
  .app .nav-tabs,.app .exp-tabs{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #cfcec6;border-radius:0;padding:0;gap:0 12px;background:none;counter-reset:st}
  .app .nav-btn,.app .exp-tab{display:flex;align-items:center;gap:8px;padding:8px 4px;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;box-shadow:none;color:#52555a}
- .app .nav-btn::before{counter-increment:st;content:'0' counter(st);font:700 var(--fs-code)/1 'Anonymous Pro',monospace}
+ .app .nav-btn::before{counter-increment:st;content:'0' counter(st);font:600 var(--fs-code)/1 'Anonymous Pro',monospace}
  .app .nav-btn.active,.app .exp-tab.active{color:#303236;background:none;border-color:#e85416;box-shadow:none}
  .app .nav-btn.active::before,.app .viewer-actions button{color:#a14214}
  .app .lab-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px clamp(20px,3vw,40px)}
@@ -826,7 +826,7 @@
  .app canvas:focus-visible{outline-offset:-3px}
  .app .viewer-legend,.app .hud-pill{background:none;border:0;padding:6px 16px;color:#52555a;justify-content:center;text-align:center}
  .app .viewer-wrap figcaption{padding:0 0 10px}
- .app .model-status{font-weight:700;font-size:var(--fs-hint)}
+ .app .model-status{font-weight:600;font-size:var(--fs-hint)}
  .app .chip-btn,.app .hyp-btn,.app .cond-stage button,.app .btn-secondary,.app .size-switch button,.app .btn-primary{border:0;border-radius:6px;background:#e8e8e3;color:#303236;box-shadow:none}
  .app .chip-btn.active,.app .hyp-btn.selected,.app .cond-stage button.active,.app .size-switch button.active,.app .btn-primary:enabled{background:#ffdfca;color:#84340f}
  .app .btn-primary:disabled{color:#686a6e;background:transparent}
@@ -836,8 +836,8 @@
  .app .note-box,.app .exp-result,.app .explain-box{border-radius:6px;border:0;border-left:3px solid #e85416;background:#fff}
  .app .exp-result.ok,.app .explain-box:not(.bad){border-color:#33754b}
  .app .exp-result.bad{border-color:#a14214}
- .app .opt-btn{display:flex;align-items:center;gap:12px;font-weight:400;background:none;border:0;border-radius:6px}
- .app .opt-btn::before{content:attr(data-letter);display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid #a8a79e;border-radius:50%;font:700 var(--fs-code)/1 'Anonymous Pro',monospace}
+ .app .opt-btn{display:flex;align-items:center;gap:12px;font-weight:300;background:none;border:0;border-radius:6px}
+ .app .opt-btn::before{content:attr(data-letter);display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid #a8a79e;border-radius:50%;font:600 var(--fs-code)/1 'Anonymous Pro',monospace}
  .app .opt-btn.right{background:#e2f0e5}
  .app .opt-btn.wrong{background:#ffe3d6}
  .app .opt-btn.right::before{content:'✓';color:#21603e;border-color:currentColor}
@@ -927,7 +927,7 @@
 
             <!-- Exp 1: Hypothesis + Shift -->
             <div id="exp-shift" class="exp-pane">
-              <div style="font-weight:700;">Что произойдёт, если сдвинуть слои кристалла? Выберите ответ и проверьте его на модели.</div>
+              <div style="font-weight:600;">Что произойдёт, если сдвинуть слои кристалла? Выберите ответ и проверьте его на модели.</div>
               <div class="hyp-grid" id="hypGrid">
                 <button class="hyp-btn" data-hyp="brittle">Расколется</button>
                 <button class="hyp-btn" data-hyp="plastic">Пластично деформируется</button>
@@ -943,7 +943,7 @@
 
             <!-- Exp 2: Temperature -->
             <div id="exp-temp" class="exp-pane" style="display:none;">
-              <div style="font-weight:700;"><label>Температура: <input id="tempNumber" type="number" min="-100" max="2000" step="0.1" value="20"> °C</label></div>
+              <div style="font-weight:600;"><label>Температура: <input id="tempNumber" type="number" min="-100" max="2000" step="0.1" value="20"> °C</label></div>
               <div class="slider-row">
                 <span class="mono" style="">−100°</span>
                 <input type="range" id="tempSlider" min="-100" max="2000" step="0.1" aria-label="Температура, °C" value="20" />
@@ -954,7 +954,7 @@
 
             <!-- Exp 3: Conductivity -->
             <div id="exp-cond" class="exp-pane" style="display:none;">
-              <div style="font-weight:700;">Когда вещество проводит ток?</div>
+              <div style="font-weight:600;">Когда вещество проводит ток?</div>
               <div class="cond-stage" id="condStages">
                 <button class="active" data-cond="solid">Твёрдое</button>
                 <button data-cond="melt">Расплав</button>
@@ -1016,7 +1016,7 @@
       <div class="panel">
         <div class="quiz-header">
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <span style="font-weight:700;">Режим:</span>
+            <span style="font-weight:600;">Режим:</span>
             <button class="chip-btn active" id="mode12Btn">12 случайных вопросов</button>
             <button class="chip-btn" id="mode36Btn">Все 36 вопросов</button>
             <button class="chip-btn" id="retryMistakesBtn" style="display:none;">Работа над ошибками (<span id="mistakesCount">0</span>)</button>
@@ -1791,7 +1791,7 @@
       const cloud=heating&&phase==='gas';
       const hotSolid=heating&&phase==='solid'&&(id==='sio2'&&tempC>=573||id==='nh4cl'&&tempC>=184.4||id==='k2so4'&&tempC>=586.9);
       if(hotSolid||cloud&&['nacl','nh4cl','k2so4'].includes(id)){
-        ctx.fillStyle='#52555a';ctx.font='16px "Zen Maru Gothic", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillStyle='#52555a';ctx.font='16px "Geologica", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
         const message=hotSolid?['При нагреве решётка','перестраивается']:id==='nh4cl'?['При разложении','решётка исчезает']:['В паре нет','кристаллической решётки'];
         message.forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-.5)*22,w-16));
         return;

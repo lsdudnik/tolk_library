@@ -23,14 +23,14 @@
 <meta name="theme-color" content="#D8D6C9">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#A14214;--body:'Zen Maru Gothic',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#A14214;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
+body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
 .scene-bar{display:flex;align-items:center;justify-content:center;padding:10px clamp(16px,3vw,32px) 4px;background:transparent}
 .dots{display:flex;gap:clamp(4px,1vw,6px)}
 .dots i{width:clamp(20px,6vw,28px);height:6px;border-radius:3px;background:rgba(48,50,54,.16)}
@@ -38,8 +38,8 @@ body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1p
 main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:auto;align-items:start;min-width:0}
 main>div{min-width:0}
 .left h1{font:500 clamp(32px,5vw,48px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;hyphens:auto;overflow-wrap:break-word}
-.left .n{font:700 var(--fs-hint)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.left h2{margin:18px 0 8px;font:700 var(--fs-hint) var(--body);color:var(--mut);letter-spacing:0}
+.left .n{font:600 var(--fs-hint)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.left h2{margin:18px 0 8px;font:600 var(--fs-hint) var(--body);color:var(--mut);letter-spacing:0}
 .left p{color:var(--mut);margin:0;max-width:34ch;font-size:var(--fs-body);line-height:1.55}
 .left hr{border:0;border-top:1px solid var(--line);margin:18px 0 0}
 .left ol{margin:0;padding-left:20px;color:var(--mut);font-size:var(--fs-body);line-height:1.55;max-width:34ch}
@@ -91,11 +91,11 @@ code,.mono{font-family:var(--mono)}
 .bits{display:flex;gap:3px}
 .bit{width:34px;padding:3px 0 5px;border:2px solid var(--ink);background:var(--card);border-radius:4px;display:flex;flex-direction:column;align-items:center;font-family:var(--mono)}
 .bit i{font-style:normal;font-size:10px;color:var(--mut)}
-.bit u{text-decoration:none;font-size:20px;font-weight:700}
+.bit u{text-decoration:none;font-size:20px;font-weight:600}
 .bit.on{background:var(--ink);color:var(--card)}.bit.on i{color:var(--netl)}
 .dec.m{color:var(--host)}
-.dec{margin-top:6px;font:700 22px var(--mono)}
-.dot{font:700 var(--fs-title) var(--mono);margin-top:22px}
+.dec{margin-top:6px;font:600 22px var(--mono)}
+.dot{font:600 var(--fs-title) var(--mono);margin-top:22px}
 .cells{display:flex;gap:10px;flex-wrap:wrap}
 .g{display:flex;gap:2px}
 .c{width:22px;height:30px;display:grid;place-items:center;font:600 var(--fs-hint) var(--mono);border-radius:3px}
@@ -105,8 +105,8 @@ code,.mono{font-family:var(--mono)}
 .leg b{padding:1px 8px;border-radius:3px}
 .leg .a{background:var(--netl);color:var(--ink)}.leg .b{background:var(--hostl);color:var(--ink)}
 input[type=range]{width:100%;accent-color:var(--host)}
-.big{font:700 var(--fs-title) var(--mono);line-height:1.2}
-.val{font:700 var(--fs-code) var(--mono);line-height:1.4} /* custom: compact working value */
+.big{font:600 var(--fs-title) var(--mono);line-height:1.2}
+.val{font:600 var(--fs-code) var(--mono);line-height:1.4} /* custom: compact working value */
 .row{display:flex;gap:6px;align-items:center;margin:4px 0;font-family:var(--mono)}
 .row small{width:84px;color:var(--mut);font-family:var(--body);font-size:var(--fs-hint)}
 .ribbon{display:flex;height:70px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
@@ -215,20 +215,20 @@ r(v,ok){const b=Array(32).fill(0),T=[192,168,10,77];let done=0;
 S.push({t:'Маска сети',x:'Маска сети показывает, какая часть IP-адреса относится к номеру сети, а какая — к номеру узла. В двоичной записи маски сначала идут единицы, затем нули: единицы обозначают сетевую часть, нули — часть узла. Префикс /24 означает 24 единицы подряд. Подвигайте ползунок и посмотрите, как меняется граница между сетью и узлом.',
 steps:['Подвигайте ползунок и посмотрите, как меняется граница между сетью и узлом.','Ответьте на вопрос о префиксе маски.'],
 r(v,ok){const A=[192,168,10,77],bt=ipbits(A);
- v.innerHTML=`<div class="mono" style="font-weight:700">192.168.10.77</div>${LEG}<div id="cl"></div><div class="row"><small>Префикс</small><span class="val" id="pp"></span></div><div class="row"><small>Маска</small><span class="val" id="mm"></span></div><input type="range" min="8" max="30" value="24" id="sl"><div class="fb"></div>`;
+ v.innerHTML=`<div class="mono" style="font-weight:600">192.168.10.77</div>${LEG}<div id="cl"></div><div class="row"><small>Префикс</small><span class="val" id="pp"></span></div><div class="row"><small>Маска</small><span class="val" id="mm"></span></div><input type="range" min="8" max="30" value="24" id="sl"><div class="fb"></div>`;
  const up=()=>{const p=+$('#sl',v).value;$('#cl',v).innerHTML=cells(bt,p);$('#pp',v).textContent='/'+p;$('#mm',v).textContent=mo(p).join('.')};up();$('#sl',v).oninput=up;
  quiz(v,'Маска 255.255.255.192. Какой у неё префикс?',['/24','/25','/26','/27'],2,'192 = <code>11000000</code> — две единицы. 24 + 2 = <b>/26</b>.','Переведите последний октет 192 в двоичную запись и посчитайте единицы, затем прибавьте 24.',ok)}});
 
 S.push({t:'Три особых адреса',x:'В каждой сети есть два адреса, которые нельзя назначить обычным устройствам. Первый адрес, где все биты узла равны нулю, обозначает саму сеть. Последний адрес, где все биты узла равны единице, — широковещательный (broadcast): пакет на него получают все устройства сети. Остальные адреса выдаются узлам. Нажмите на блоки, чтобы увидеть пояснения.',
 steps:['Нажмите на блоки адресов и прочитайте пояснения.','Определите широковещательный адрес в сети /24.'],
-r(v,ok){v.innerHTML=`<div class="mono" style="font-weight:700">Сеть 192.168.10.0/24</div><div class="ribbon" style="margin-top:10px"><button data-i="0">.0<br>сеть</button><button data-i="1">.1 … .254<br>узлы</button><button data-i="2">.255<br>broadcast</button></div><div class="fb" id="inf" style="min-height:44px">Нажмите на любой блок.</div>`;
+r(v,ok){v.innerHTML=`<div class="mono" style="font-weight:600">Сеть 192.168.10.0/24</div><div class="ribbon" style="margin-top:10px"><button data-i="0">.0<br>сеть</button><button data-i="1">.1 … .254<br>узлы</button><button data-i="2">.255<br>broadcast</button></div><div class="fb" id="inf" style="min-height:44px">Нажмите на любой блок.</div>`;
  const T=['<b>Адрес сети</b>: в части узла все нули. Им обозначают всю сеть целиком, устройству его не дают.','<b>Адреса узлов</b>: их выдают компьютерам, принтерам, телефонам.','<b>Broadcast</b>: в части узла все единицы. Пакет на этот адрес получают все устройства сети. Устройству его не дают.'];
  v.onclick=e=>{const b=e.target.closest('.ribbon button');if(b)$('#inf',v).innerHTML=T[b.dataset.i]};
  quiz(v,'Какой адрес широковещательный в сети 10.0.5.0/24?',['10.0.5.0','10.0.5.1','10.0.5.254','10.0.5.255'],3,'В части узла (последний октет) все единицы: <code>11111111</code> = 255.','Широковещательный адрес — последний в сети: все биты узла равны 1.',ok)}});
 
 S.push({t:'AND и адрес сети',x:'Чтобы получить адрес сети, нужно выполнить побитовое И (AND) между IP-адресом и маской. Результат равен 1 только тогда, когда оба бита равны 1; во всех остальных случаях получается 0. Поэтому нули маски «гасят» биты узла, а единицы сохраняют сетевую часть. Выберите префикс, посмотрите на вычисление для последнего октета и найдите адрес сети для адреса 192.168.10.150 с префиксом /27.',
 steps:['Выберите префикс и посмотрите, как AND даёт адрес сети.','Вычислите адрес сети для 192.168.10.150/27.'],
-r(v,ok){v.innerHTML=`<div class="mono" style="font-weight:700">Адрес 192.168.10.77</div><div style="color:var(--mut);margin-top:4px">Смотрим последний октет.</div><div class="opts" id="pb"></div><div id="tb" style="margin-top:12px"></div><div class="mono val" id="rs"></div>`;
+r(v,ok){v.innerHTML=`<div class="mono" style="font-weight:600">Адрес 192.168.10.77</div><div style="color:var(--mut);margin-top:4px">Смотрим последний октет.</div><div class="opts" id="pb"></div><div id="tb" style="margin-top:12px"></div><div class="mono val" id="rs"></div>`;
  const m=p=>{const k=mo(p)[3],r=77&k;$('#tb',v).innerHTML=`<div class="row"><small>адрес</small>${bin(77).split('').map(c=>`<span class="c ${c==1?'n':'h'}" style="background:var(--card);border:1px solid var(--soft)">${c}</span>`).join('')}<span>= 77</span></div><div class="row"><small>маска /${p}</small>${bin(k).split('').map(c=>`<span class="c ${c==1?'n':'h'}">${c}</span>`).join('')}<span>= ${k}</span></div><div class="row"><small>AND</small>${bin(r).split('').map(c=>`<span class="c n" style="background:var(--ink);color:var(--card);border-color:var(--ink)">${c}</span>`).join('')}<span>= ${r}</span></div>`;$('#rs',v).textContent='Сеть: 192.168.10.'+r};
  $('#pb',v).innerHTML=[25,26,27,28].map(p=>`<button data-p="${p}">/${p}</button>`).join('');
  $('#pb',v).onclick=e=>{const b=e.target.closest('button');if(b)m(+b.dataset.p)};m(26);

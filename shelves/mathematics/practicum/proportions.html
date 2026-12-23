@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/proportions.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
@@ -46,7 +46,7 @@
       --prog: #6A4FD1;
       --ok: #1E8E5A;
       --bad: #C93C50;
-      --body: 'Zen Maru Gothic', sans-serif;
+      --body: 'Geologica', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', sans-serif;
       --fs-title: 28px;
@@ -70,7 +70,7 @@
     body {
       background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
       color: var(--ink);
-      font: var(--fs-body)/1.55 var(--body);
+      font: 300 var(--fs-body)/1.55 var(--body);
       overflow-x: hidden
     }
 
@@ -115,7 +115,7 @@
       border-radius: 6px;
       background: var(--card);
       color: var(--ink);
-      font: 700 var(--fs-hint) var(--body);
+      font:600 var(--fs-hint) var(--body);
       text-align: left;
       cursor: pointer
     }
@@ -127,7 +127,7 @@
 
     .nav-toggle span {
       color: var(--or);
-      font: 700 var(--fs-body) var(--mono)
+      font:600 var(--fs-body) var(--mono)
     }
 
     .nav-toggle .label {
@@ -177,7 +177,7 @@
       border-radius: 50%;
       background: var(--card);
       border: 1px solid var(--bd);
-      font: 700 var(--fs-hint) var(--mono);
+      font:600 var(--fs-hint) var(--mono);
       color: var(--ink)
     }
 
@@ -194,7 +194,7 @@
       background: var(--card);
       border-color: var(--bd);
       color: var(--ink);
-      font-weight: 700
+      font-weight:600
     }
 
     #nav .nav-list>button.on b {
@@ -269,7 +269,7 @@
     }
 
     .btn {
-      font: 700 var(--fs-body)/1.55 var(--body);
+      font:600 var(--fs-body)/1.55 var(--body);
       padding: 10px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -336,7 +336,7 @@
     }
 
     .chip {
-      font: 700 var(--fs-body) var(--mono);
+      font:600 var(--fs-body) var(--mono);
       padding: 8px 14px;
       border-radius: 8px;
       border: 3px solid var(--tape);
@@ -361,7 +361,7 @@
       gap: 8px 18px;
       align-items: center;
       margin: 6px 0 12px;
-      font: 700 var(--fs-hint)/1.45 var(--body);
+      font:600 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -373,12 +373,12 @@
 
     .ctrl b {
       color: var(--ink);
-      font: 700 var(--fs-code)/1.45 var(--mono)
+      font:600 var(--fs-code)/1.45 var(--mono)
     }
 
     .ctrl input[type=number],
     .ctrl select {
-      font: 700 var(--fs-body)/1.55 var(--body);
+      font:600 var(--fs-body)/1.55 var(--body);
       padding: 6px 10px;
       border: 2px solid var(--bd);
       border-radius: 6px;
@@ -388,7 +388,7 @@
 
     .msg {
       margin: 8px 0;
-      font-weight: 700;
+      font-weight:600;
       font-size: var(--fs-body);
       min-height: 1.5em
     }
@@ -414,7 +414,7 @@
     }
 
     .lab {
-      font: 700 var(--fs-hint)/1.45 var(--body);
+      font:600 var(--fs-hint)/1.45 var(--body);
       color: var(--mut);
       margin: 10px 0 4px
     }
@@ -449,7 +449,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       color: var(--ink)
     }
 
@@ -459,7 +459,7 @@
       align-items: center;
       vertical-align: middle;
       margin: 0 5px;
-      font: 700 var(--fs-code)/1.12 var(--mono)
+      font:600 var(--fs-code)/1.12 var(--mono)
     }
 
     .fr i {
@@ -480,7 +480,7 @@
       flex-wrap: wrap;
       gap: 6px;
       font-family: var(--mono);
-      font-weight: 700
+      font-weight:600
     }
 
     .big .fr {
@@ -515,12 +515,12 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      font: 700 var(--fs-body)/1.55 var(--body)
+      font:600 var(--fs-body)/1.55 var(--body)
     }
 
     .ans-box input {
       width: 110px;
-      font: 700 var(--fs-body)/1.55 var(--mono);
+      font:600 var(--fs-body)/1.55 var(--mono);
       text-align: center;
       padding: 6px 8px;
       border: 2px solid var(--bd);
@@ -531,7 +531,7 @@
 
     .task {
       font-size: var(--fs-body);
-      font-weight: 700;
+      font-weight:600;
       margin: 20px 0 8px;
       max-width: 900px
     }
@@ -555,14 +555,14 @@
       border: 1px solid var(--bd);
       border-top: 5px solid var(--or);
       text-align: center;
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       color: var(--mut);
       text-transform: uppercase
     }
 
     .tile b {
       display: block;
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       color: var(--or)
     }
 
@@ -573,7 +573,7 @@
 
     summary {
       cursor: pointer;
-      font-weight: 700
+      font-weight:600
     }
 
     .tw {
@@ -601,7 +601,7 @@
     th {
       background: #E9E4F8;
       color: var(--prog);
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       text-transform: uppercase
     }
 

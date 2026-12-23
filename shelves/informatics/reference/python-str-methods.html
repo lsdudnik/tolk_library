@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <link rel="stylesheet" href="/assets/css/material.css">
@@ -50,7 +50,7 @@
       --interface-focus: #4B607F;
       --result-accent: #4B607F;
       --tape: #52555A;
-      --body: 'Zen Maru Gothic', sans-serif;
+      --body: 'Geologica', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', system-ui, -apple-system, sans-serif;
       --fs-title: 28px;
@@ -74,7 +74,7 @@
     body {
       background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
       color: var(--ink);
-      font: var(--fs-body)/1.55 var(--body)
+      font: 300 var(--fs-body)/1.55 var(--body)
     }
 
     .tm {
@@ -118,14 +118,14 @@
       border-radius: 6px;
       background: var(--card);
       color: var(--ink);
-      font: 700 var(--fs-body)/1.55 var(--body);
+      font:600 var(--fs-body)/1.55 var(--body);
       text-align: left;
       cursor: pointer
     }
 
     .nav-toggle span {
       color: var(--mut);
-      font: 700 var(--fs-body) var(--mono)
+      font:600 var(--fs-body) var(--mono)
     }
 
     .nav-toggle .label {
@@ -175,12 +175,12 @@
       border-radius: 50%;
       background: var(--sheet);
       border: 1px solid var(--bd);
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       color: var(--ink)
     }
 
     #nav .nav-list>button span strong {
-      font-weight: 700;
+      font-weight:600;
       color: var(--ink)
     }
 
@@ -197,7 +197,7 @@
       background: var(--card);
       border-color: var(--bd);
       color: var(--ink);
-      font-weight: 700
+      font-weight:600
     }
 
     #nav .nav-list>button.on b {
@@ -258,7 +258,7 @@
       border: 1.5px solid var(--sub);
       background: var(--sheet);
       color: var(--ink);
-      font: 700 18px/1 var(--mono);
+      font: 600 18px/1 var(--mono);
       cursor: pointer;
       transition: transform .15s, background .2s
     }
@@ -288,13 +288,13 @@
     .card h1 em {
       font-style: normal;
       color: var(--or);
-      font-weight: 700;
+      font-weight:600;
       margin-right: .4em
     }
 
     .card h2 {
       margin: 18px 0 8px;
-      font: 700 var(--fs-body)/1.55 var(--head);
+      font:600 var(--fs-body)/1.55 var(--head);
       color: var(--ink)
     }
 
@@ -326,11 +326,11 @@
 
     .key-acc {
       color: var(--or);
-      font-weight: 700
+      font-weight:600
     }
 
     .btn {
-      font: 700 var(--fs-body)/1.55 var(--body);
+      font:600 var(--fs-body)/1.55 var(--body);
       padding: 8px 16px;
       margin: 4px 8px 4px 0;
       min-height: 44px;
@@ -449,7 +449,7 @@
       gap: 8px 14px;
       align-items: center;
       margin: 8px 0 12px;
-      font: 700 var(--fs-hint)/1.45 var(--body);
+      font:600 var(--fs-hint)/1.45 var(--body);
       color: var(--mut)
     }
 
@@ -494,7 +494,7 @@
     }
 
     .line>b {
-      font: 700 var(--fs-code) var(--mono);
+      font:600 var(--fs-code) var(--mono);
       margin-right: 6px;
       color: var(--ink)
     }
@@ -506,7 +506,7 @@
       background: var(--mut);
       color: #fff;
       border-radius: 6px;
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       transition: background .28s, transform .28s, box-shadow .28s, opacity .28s
     }
 
@@ -588,12 +588,12 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
-      font: 700 var(--fs-hint)/1.4 var(--head);
+      font:600 var(--fs-hint)/1.4 var(--head);
       color: var(--ink)
     }
 
     .lab-tag {
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       padding: 2px 8px;
       border-radius: 999px;
       background: #E2DFD5;
@@ -614,7 +614,7 @@
       gap: 6px;
       max-width: 100%;
       flex-wrap: wrap;
-      font: 700 var(--fs-hint) var(--body);
+      font:600 var(--fs-hint) var(--body);
       color: var(--mut)
     }
 
@@ -643,7 +643,7 @@
 
     .lab-res {
       margin-top: 10px;
-      font: 700 var(--fs-code)/1.45 var(--mono);
+      font:600 var(--fs-code)/1.45 var(--mono);
       color: var(--ink);
       display: flex;
       flex-wrap: wrap;
@@ -685,7 +685,7 @@
       border-radius: 6px;
       padding: 8px 10px;
       min-height: 44px;
-      font: 700 var(--fs-code)/1.4 var(--mono);
+      font:600 var(--fs-code)/1.4 var(--mono);
       cursor: pointer;
       transition: .2s
     }
@@ -698,12 +698,12 @@
 
     .chain-node small {
       display: block;
-      font: 700 var(--fs-meta) var(--body);
+      font:600 var(--fs-meta) var(--body);
       color: var(--sub)
     }
 
     .chain-arr {
-      font: 700 18px var(--mono);
+      font: 600 18px var(--mono);
       color: var(--or)
     }
 
@@ -716,7 +716,7 @@
     }
 
     .quiz-q {
-      font: 700 var(--fs-body)/1.5 var(--body);
+      font:600 var(--fs-body)/1.5 var(--body);
       margin-bottom: 10px
     }
 
@@ -760,14 +760,14 @@
     .say {
       font-size: var(--fs-hint);
       line-height: 1.5;
-      font-weight: 700;
+      font-weight:600;
       min-height: 44px;
       color: var(--ink)
     }
 
     input, select {
       min-height: 44px;
-      font: var(--fs-body)/1.55 var(--body);
+      font: 300 var(--fs-body)/1.55 var(--body);
       padding: 5px 10px;
       border: 1px solid var(--mut);
       border-radius: 6px;
@@ -818,7 +818,7 @@
     th {
       background: #DFDDD3;
       color: var(--ink);
-      font: 700 var(--fs-meta) var(--mono);
+      font:600 var(--fs-meta) var(--mono);
       text-transform: uppercase
     }
 

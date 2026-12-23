@@ -33,7 +33,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--orange-ink);
-  font: 700 14px var(--mono);
+  font: 600 14px var(--mono);
 }
 .about-section h2 {
   max-width: 320px;
@@ -100,7 +100,7 @@
   font-size: var(--text-body);
   line-height: 1.55;
 }
-.about-scenarios b { display: block; margin-bottom: 4px; color: var(--orange-ink); font-weight: 700; }
+.about-scenarios b { display: block; margin-bottom: 4px; color: var(--orange-ink); font-weight:600; }
 .about-scenarios li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .about-audience {

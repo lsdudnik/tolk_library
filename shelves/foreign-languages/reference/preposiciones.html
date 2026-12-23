@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <link rel="stylesheet" href="/assets/css/material.css">
@@ -28,7 +28,7 @@
 <style>
 :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 html{scrollbar-gutter:stable}
-body{margin:0;background:#D8D6C9;color:#303236;font:var(--fs-body)/1.6 'Zen Maru Gothic',system-ui,sans-serif}
+body{margin:0;background:#D8D6C9;color:#303236;font:var(--fs-body)/1.6 'Geologica',system-ui,sans-serif}
 .w{width:100%;max-width:980px;margin-inline:auto;padding:16px}
 .w :is(h1,h2,h3){font-family:var(--material-heading-font);font-weight:500;line-height:1.16;letter-spacing:-.03em}
 .w :is(h1,h2),.c > b{font-size:clamp(1.375rem,4vw,var(--fs-title))}
@@ -43,13 +43,13 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .scene-header nav{display:none;position:absolute;top:100%;inset-inline:0;max-height:55dvh;overflow:auto;padding:8px;background:#D8D6C9;border-radius:0 0 6px 6px;box-shadow:0 6px 12px #30323626}
   #topics-toggle[aria-expanded=true]+nav{display:flex}
 }
-.w button{font:700 var(--fs-body)/1.55 var(--material-body-font);min-height:44px;min-width:44px;padding:8px 14px;border:2px solid #F68352;border-radius:6px;background:#F5F5F5;color:#303236;cursor:pointer}
+.w button{font:600 var(--fs-body)/1.55 var(--material-body-font);min-height:44px;min-width:44px;padding:8px 14px;border:2px solid #F68352;border-radius:6px;background:#F5F5F5;color:#303236;cursor:pointer}
 button:hover{background:#FBE0D3}button:focus-visible,summary:focus-visible{outline:3px solid #A14214;outline-offset:2px}
 button[aria-pressed=true]{background:#303236;border-color:#303236;color:#fff}
 section{background:#F5F5F5;border-radius:6px;padding:clamp(16px,4vw,32px)}
 .g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:14px 0}
 .c,.q{border:1px solid #30323629;border-radius:6px;padding:12px}.q{margin:10px 0}
-.c > b{color:#A14214;font-weight:700;line-height:1.16;display:block}
+.c > b{color:#A14214;font-weight:600;line-height:1.16;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 #next{margin-inline-start:auto}
 .stage{position:relative;height:240px;overflow:hidden}
@@ -58,14 +58,14 @@ section{background:#F5F5F5;border-radius:6px;padding:clamp(16px,4vw,32px)}
 .stage:has(.b2:not([hidden])) .box{width:min(100px,30%)}
 .stage:has(.b2:not([hidden])) .box:not(.b2){left:auto;right:12px}
 .ball{position:absolute;width:34px;height:34px;border-radius:50%;background:#E85416;transition:.5s}
-.say{font-weight:700;min-height:3.2em}
+.say{font-weight:600;min-height:3.2em}
 #fb,.translation p{font-size:var(--fs-hint);line-height:1.5}
 .ok{color:#176B45}.no{color:#A52A3D}
 .t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--fs-code);line-height:1.45}td,th{border:1px solid #30323640;padding:7px;text-align:left;vertical-align:top}
 .pic{display:block;font-size:var(--fs-hero);line-height:1.3}
 .quiz-progress{font-size:var(--fs-hint)}
 .test-progress{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0 0 .75rem;padding:0}
-.test-progress li{display:grid;place-items:center;inline-size:1.25rem;block-size:1.25rem;border:1px solid #30323640;border-radius:4px;font-weight:700;line-height:1}
+.test-progress li{display:grid;place-items:center;inline-size:1.25rem;block-size:1.25rem;border:1px solid #30323640;border-radius:4px;font-weight:600;line-height:1}
 [hidden]{display:none}
 #quiz #go[hidden]{display:inline-block;visibility:hidden}
 #quiz #fb{min-block-size:3em}
@@ -74,7 +74,7 @@ section{background:#F5F5F5;border-radius:6px;padding:clamp(16px,4vw,32px)}
 .translation{background:#fff;border-radius:6px;padding-inline:12px}
 .translation summary{min-height:44px;padding-block:9px;cursor:pointer}
 .translation p{margin:0 0 9px}
-mark{background:#FBE0D3;font-weight:700}
+mark{background:#FBE0D3;font-weight:600}
 @media print{.s{break-inside:avoid}}
 @media(prefers-reduced-motion:reduce){.ball{transition:none}}
 @media print{nav,.row,.np{display:none}}

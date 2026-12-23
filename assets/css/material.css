@@ -5,7 +5,7 @@
   --material-ink-soft: #52555A;
   --material-accent: #E85416;
   --material-action: var(--interface-focus);
-  --material-body-font: 'Zen Maru Gothic', system-ui, sans-serif;
+  --material-body-font: 'Geologica', system-ui, sans-serif;
   --material-heading-font: 'Unbounded', system-ui, sans-serif;
   --material-mono-font: 'Anonymous Pro', monospace;
   --material-title: clamp(2rem, 5vw, 3rem);
@@ -29,7 +29,7 @@
   margin: 0;
   background: var(--material-paper-warm);
   color: var(--material-ink);
-  font: var(--material-text)/1.55 var(--material-body-font);
+  font: 300 var(--material-text)/1.55 var(--material-body-font);
 }
 
 .material {
@@ -65,6 +65,11 @@
   margin: 0 0 1.5rem;
   color: var(--material-ink-soft);
   font-size: var(--material-lead);
+  font-weight: 400;
+}
+
+.material :is(strong, b) {
+  font-weight: 500;
 }
 
 .material-prose { max-width: 65ch; }

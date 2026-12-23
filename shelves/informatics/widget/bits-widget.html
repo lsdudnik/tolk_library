@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/bits.png">
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
@@ -45,7 +45,7 @@
       --acc2:#F68352;
       --soft:#6F7378;
       --line:rgba(48,50,54,.055);
-      --body:'Zen Maru Gothic',sans-serif;
+      --body:'Geologica',sans-serif;
       --mono:'Anonymous Pro',monospace;
       --heading:'Unbounded',sans-serif;
     }
@@ -61,7 +61,7 @@
       background:var(--bg);
       background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
       color:var(--ink);
-      font:var(--fs-body)/1.5 var(--body);
+      font: 300 var(--fs-body)/1.5 var(--body);
     }
     .bit-tool {
       display:grid;
@@ -100,7 +100,7 @@
     .result-label { color:var(--mut); font-size:var(--fs-hint); }
     .result-value {
       color:var(--host);
-      font:700 clamp(32px,7vw,46px)/1 var(--mono); /* custom: 46px counter */
+      font:600 clamp(32px,7vw,46px)/1 var(--mono); /* custom: 46px counter */
       font-variant-numeric:tabular-nums;
     }
     .result-range { color:var(--soft); font-size:var(--fs-hint); }
@@ -158,7 +158,7 @@
       outline-offset:3px;
     }
     .bit-power { color:var(--soft); font-size:var(--fs-hint); }
-    .bit-digit { font-size:clamp(30px,4vw,46px); font-weight:700; line-height:1.1; }
+    .bit-digit { font-size:clamp(30px,4vw,46px); font-weight:600; line-height:1.1; }
     .bit-weight { color:var(--mut); font-size:var(--fs-hint); }
     .bit-weight sup { font-size:.72em; line-height:0; }
     .bit.on { border-color:var(--ink); background:var(--ink); color:var(--card); }
@@ -171,7 +171,7 @@
       border-radius:6px;
       background:rgba(245,245,245,.72);
       color:var(--mut);
-      font:700 clamp(15px,1.8vw,18px)/1.6 var(--mono);
+      font:600 clamp(15px,1.8vw,18px)/1.6 var(--mono);
       text-align:center;
       overflow-wrap:anywhere;
     }
@@ -201,7 +201,7 @@
       min-width:0;
       border:2px solid var(--ink);
       box-shadow:3px 3px 0 var(--bg);
-      font:700 20px var(--mono);
+      font:600 20px var(--mono);
     }
     .tools input[aria-invalid="true"] { border-color:#B42318; background:#FEF3F2; }
     @media(max-width:900px) {

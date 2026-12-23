@@ -25,7 +25,7 @@ PAGE = r"""<!doctype html>
 <canvas width="1200" height="630"></canvas>
 <script>
 const canvas = document.querySelector('canvas'), c = canvas.getContext('2d');
-const HEAD = 'Unbounded', TEXT = '"Zen Maru Gothic"', MONO = '"Anonymous Pro"';
+const HEAD = 'Unbounded', TEXT = '"Geologica"', MONO = '"Anonymous Pro"';
 const WIDTH = 668;
 const DESC_FONT = `500 24px ${TEXT}`;
 const DESC_STEP = 34;

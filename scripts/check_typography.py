@@ -76,7 +76,7 @@ MEASURE = """async () => {
   }
   const leads = new Set(document.querySelectorAll('.material-lead, .lead, .left > p'));
   for (const el of leads) {
-    if (visible(el)) check(el, 'lead', 16, 16, 'Zen Maru Gothic', 1.54, 1.66);
+    if (visible(el)) check(el, 'lead', 16, 16, 'Geologica', 1.54, 1.66);
   }
   for (const el of document.querySelectorAll('p, button, input, select, textarea, figcaption, pre, code')) {
     if (leads.has(el) || !visible(el) || el.closest('#site-header, #site-footer, #tolk-cookie-banner, svg')) continue;

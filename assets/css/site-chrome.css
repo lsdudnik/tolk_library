@@ -25,6 +25,27 @@ body.has-site-chrome {
   max-width: none !important;
 }
 
+body.has-site-chrome,
+body.has-site-chrome button,
+body.has-site-chrome input,
+body.has-site-chrome select,
+body.has-site-chrome textarea {
+  font-weight: 300;
+}
+
+.material-lead,
+.lead,
+body.has-site-chrome .material-lead,
+body.has-site-chrome .lead {
+  font-weight: 400;
+}
+
+body.has-site-chrome strong,
+body.has-site-chrome b {
+  font-weight: 500;
+}
+
+
 #site-header.site-header,
 #site-footer.site-footer {
   width: min(1360px, calc(100% - 64px));
@@ -51,7 +72,7 @@ body.has-site-chrome {
   align-items: center;
   gap: 10px;
   color: var(--chrome-muted);
-  font: 700 14px var(--chrome-mono);
+  font: 600 14px var(--chrome-mono);
   text-decoration: none;
 }
 
@@ -76,7 +97,7 @@ body.has-site-chrome {
   border-radius: 999px;
   background: transparent;
   color: var(--chrome-ink);
-  font: 700 var(--interface-text-small, .875rem) var(--chrome-mono);
+  font:600 var(--interface-text-small, .875rem) var(--chrome-mono);
   cursor: pointer;
   transition: border-color .18s ease, color .18s ease, background-color .18s ease;
 }
@@ -151,7 +172,7 @@ body.has-site-chrome {
 
 #site-footer .site-footer-right { gap: 28px; margin-left: auto; }
 #site-footer .site-footer-links { gap: 20px; }
-#site-footer .site-footer-mark { color: var(--chrome-ink); font-weight: 700; }
+#site-footer .site-footer-mark { color: var(--chrome-ink); font-weight:600; }
 #site-footer .site-footer-mark span,
 #site-footer .site-footer-links a span { color: var(--chrome-orange); }
 #site-footer .site-footer-links a span { font-family: var(--chrome-mono); }
@@ -209,7 +230,7 @@ body.has-site-chrome {
 .site-channel-dialog-eyebrow {
   margin: 0 0 8px;
   color: var(--chrome-orange-ink);
-  font: 700 13px/1.45 var(--chrome-mono);
+  font: 600 13px/1.45 var(--chrome-mono);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -230,7 +251,7 @@ body.has-site-chrome {
   border-radius: 7px;
   background: transparent;
   color: var(--chrome-orange-ink);
-  font: 400 28px/1 sans-serif;
+  font: 300 28px/1 sans-serif;
   cursor: pointer;
 }
 
@@ -253,7 +274,7 @@ body.has-site-chrome {
   border-radius: 7px;
   background: #fff;
   color: var(--chrome-ink);
-  font-weight: 700;
+  font-weight:600;
   text-decoration: none;
   transition: border-color .18s, transform .18s, background .18s;
 }
@@ -264,7 +285,7 @@ body.has-site-chrome {
   background: #FBE0D3;
 }
 
-.site-channel-options a span { color: var(--chrome-orange); font: 700 15px var(--chrome-mono); }
+.site-channel-options a span { color: var(--chrome-orange); font: 600 15px var(--chrome-mono); }
 
 @media (min-width: 1440px) {
   #site-header.site-header,

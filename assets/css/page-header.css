@@ -64,10 +64,10 @@ html:has(.page-header) { scroll-padding-top: var(--page-header-height, 94px); }
   display: flex;
   align-items: center;
   gap: clamp(8px, 2vw, 24px);
-  font: 14px/1.55 'Zen Maru Gothic', sans-serif;
+  font: 14px/1.55 'Geologica', sans-serif;
 }
 .page-header .main-nav a { min-height: 44px; padding: 9px 10px; border-radius: 9px; }
-.page-header .main-nav a:hover { background: rgba(48, 50, 54, .05); font-weight: 700; }
+.page-header .main-nav a:hover { background: rgba(48, 50, 54, .05); font-weight:600; }
 .page-header .main-nav a:focus-visible { color: #A14214; }
 .page-header :is(a, .page-header-toggle):focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
 .page-header-toggle { display: none; }

@@ -10,6 +10,6 @@
 | --- | --- | --- | --- |
 | Anonymous Pro | Mark Simonson | SIL OFL 1.1 | `fonts/OFL-AnonymousPro.txt` |
 | Unbounded | The Unbounded Project Authors (NaN, Google Fonts) | SIL OFL 1.1 | `fonts/OFL-Unbounded.txt` |
-| Zen Maru Gothic | The Zen Maru Gothic Project Authors (Yoshimichi Ohira, Google Fonts) | SIL OFL 1.1 | `fonts/OFL-ZenMaruGothic.txt` |
+| Geologica | The Geologica Project Authors (Monokrom, Google Fonts) | SIL OFL 1.1 | `fonts/OFL-Geologica.txt` |
 
 При распространении файлов шрифтов необходимо сохранять соответствующее лицензионное уведомление и текст лицензии OFL.

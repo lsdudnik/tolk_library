@@ -24,7 +24,7 @@
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/que-hora-es-ahora.png">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zen-maru-gothic-cyrillic-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
@@ -39,7 +39,7 @@
   --day:#EEE9DB;
   --night:#3D4043;
   --night-ink:#F5F5F5;
-  --body:'Zen Maru Gothic',sans-serif;
+  --body:'Geologica',sans-serif;
   --heading:'Unbounded',var(--body),sans-serif;
   --mono:'Anonymous Pro',ui-monospace,monospace;
 }
@@ -51,11 +51,11 @@ body{
   color:var(--ink);
   background:var(--paper);
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
-  font:var(--fs-body)/1.5 var(--body);
+  font: 300 var(--fs-body)/1.5 var(--body);
 }
 .clock-page{width:min(100%,1080px);margin:0 auto;padding:clamp(24px,4vw,44px) 0}
 .clock-heading{margin:0 0 clamp(22px,4vw,38px);text-align:center}
-.eyebrow{margin:0 0 8px;color:var(--orange-ink,#A14214);font:700 var(--fs-hint)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{margin:0 0 8px;color:var(--orange-ink,#A14214);font:600 var(--fs-hint)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 h1{margin:0;color:var(--ink);font:500 clamp(24px,4vw,var(--fs-title))/1.2 var(--heading);letter-spacing:-.04em}
 .wrap{
   --answer-toggle-height:44px;
@@ -78,11 +78,11 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
 .card{min-width:0;padding:12px clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
 .day{background:var(--day);color:var(--ink)}
 .night{background:var(--night);color:var(--night-ink)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 var(--fs-hint)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:700 var(--fs-body)/1 var(--mono)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 var(--fs-hint)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:600 var(--fs-body)/1 var(--mono)}
 .night .dig{color:var(--orange-light)}
 .es{min-height:2lh;margin:6px 0 8px;font:500 var(--fs-title)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
-.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:700 var(--fs-body) var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:600 var(--fs-body) var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
 .btn:hover{background:var(--orange-ink,#A14214)}
 .answer-toggle{justify-self:start;min-height:var(--answer-toggle-height);border:0}
 .answer-toggle:hover{background:var(--orange);color:var(--ink)}
@@ -167,7 +167,7 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
     <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="6"/>
     <circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>
     <g id="ticks"></g>
-    <g id="nums" font-family="Georgia,serif" font-size="22" font-weight="700" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="nums" font-family="Georgia,serif" font-size="22" font-weight="600" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
     <g id="hh" class="hand" tabindex="0" role="slider" aria-label="Hora" aria-valuemin="1" aria-valuemax="12">
       <line x1="150" y1="150" x2="150" y2="90" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
       <circle cx="150" cy="82" r="15" fill="var(--ink)" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/>
