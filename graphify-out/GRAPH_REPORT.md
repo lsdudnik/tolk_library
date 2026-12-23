@@ -1,18 +1,18 @@
-# Graph Report - tolk_library  (2026-12-22)
+# Graph Report - tolk_library  (2026-12-23)
 
 ## Corpus Check
-- 54 files · ~432,169 words
+- 55 files · ~446,247 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 97 file(s) not represented in the graph (top: (none) 78, .woff2 17, .apng 1)
-- WARNING: 97 of 328 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 103 file(s) not represented in the graph (top: (none) 78, .woff2 23, .apng 1)
+- WARNING: 103 of 339 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 443 nodes · 812 edges · 27 communities (17 shown, 10 thin omitted)
+- 463 nodes · 831 edges · 28 communities (18 shown, 10 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 26 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1c4ec35`
+- Built from commit: `764f0aaf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,6 +40,7 @@
 - images/README.md
 - SECURITY.md
 - make_og_materials.py
+- Кубик. Тексты мини-приложения
 
 ## God Nodes (most connected - your core abstractions)
 1. `main()` - 19 edges
@@ -68,7 +69,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (27 total, 10 thin omitted)
+## Communities (28 total, 10 thin omitted)
 
 ### Community 0 - "mathematics/trainer/zauchka/script.js"
 Cohesion: 0.10
@@ -137,6 +138,10 @@ Nodes (4): P0 — решить до объявления проекта гото
 ### Community 17 - "js/script.js"
 Cohesion: 0.83
 Nodes (3): closeItem(), resetPreview(), sync()
+
+### Community 27 - "Кубик. Тексты мини-приложения"
+Cohesion: 0.10
+Nodes (19): 0. Как говорит Кубик, 10. Администрирование, 11. Атрибуты (aria-label, title, placeholder, data-tip), 12. Сообщения об ошибках, 13. Прочие состояния (JS), 1. Заставка и шапка, 2. Карточка профиля на главной, 3. Привязка аккаунта (+11 more)
 
 ## Knowledge Gaps
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
