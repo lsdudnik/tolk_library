@@ -70,7 +70,7 @@ body{
 #nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
 #nav .nav-list>button.on b{background:var(--or);border-color:var(--oi);color:#fff;animation:pop .4s}
 
-.main{min-width:0}
+.main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .45s}
 .card{min-height:calc(100svh - 90px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(18px,3vw,36px);animation:up .4s both;display:flex;flex-direction:column}
@@ -192,7 +192,7 @@ table.mat td.edit:hover{background:#E3F3F0}
 .check-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#EEE9DA;border-radius:8px;padding:12px 14px;margin-top:12px}
 .check-bar input[type=text],.check-bar input[type=number],.check-bar select{font:500 var(--fs-body)/1.55 var(--body);padding:7px 11px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
 .msg{margin:8px 0 0;font-weight:600;font-size:var(--fs-hint)}.msg:empty{display:none}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
 
 /* Таблица соответствия */
 .map-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -237,8 +237,6 @@ h2,.btn,.panel-head,.msg{overflow-wrap:anywhere;min-width:0}
 @media(max-width:480px){.chip,.check-bar>*{max-width:100%;overflow-wrap:anywhere}.pn{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .tm [role="button"]:focus-visible,.tm input:focus-visible,.tm select:focus-visible{outline:3px solid var(--interface-focus,#4B607F);outline-offset:-2px}
-.tm .main{scroll-margin-top:80px}
-.tm:fullscreen .main{scroll-margin-top:0}
 .tm .chip,.tm input,.tm select{min-height:44px}
 </style>
 </head>
@@ -1286,8 +1284,17 @@ S.forEach((s, k) => {
   navList.appendChild(b);
 });
 
-function go(k, initial = false) {
+let pageTop = 0;
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) {
+    requestAnimationFrame(() => window.scrollTo({ top: pageTop, behavior: 'instant' }));
+  }
+});
+
+function go(k, source = 'navigation') {
+  const initial = source === 'initial';
   k = Math.max(0, Math.min(S.length - 1, k));
+  if (!initial && k === cur) return;
   seen.add(k);
   try { history.replaceState(null, '', '#s' + (k + 1)); } catch (e) {}
   cur = k;
@@ -1297,10 +1304,11 @@ function go(k, initial = false) {
   n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? `<button class="btn fs" id="fs" title="На весь экран">⛶</button>` : ''}</div>
     <div class="body">${s.h}</div>
     <div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+  if (!initial) n.style.animation = 'none';
   card.replaceWith(n);
   card = n;
-  $('#pv', n).onclick = () => go(k - 1);
-  $('#nx', n).onclick = () => go(k + 1);
+  $('#pv', n).onclick = () => go(k - 1, 'footer');
+  $('#nx', n).onclick = () => go(k + 1, 'footer');
   const f = $('#fs', n);
   if (f) {
     const update = () => {
@@ -1310,18 +1318,32 @@ function go(k, initial = false) {
     };
     update();
     document.onfullscreenchange = update;
-    f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
+    f.onclick = () => {
+      if (document.fullscreenElement) return document.exitFullscreen();
+      pageTop = window.scrollY;
+      return $('#tm').requestFullscreen();
+    };
   }
   s.i(n);
   const active = navList.children[k];
   [...navList.children].forEach(b => b.removeAttribute('aria-current'));
   active.setAttribute('aria-current', 'step');
-  if (navList.scrollWidth > navList.clientWidth) navList.scrollLeft = active.offsetLeft - navList.offsetLeft;
+  if (navList.scrollWidth > navList.clientWidth) {
+    const item = active.getBoundingClientRect();
+    const list = navList.getBoundingClientRect();
+    if (item.left < list.left) navList.scrollLeft += item.left - list.left;
+    else if (item.right > list.right) navList.scrollLeft += item.right - list.right;
+  }
   if (!initial) {
-    $('h2', n).tabIndex = -1;
-    $('h2', n).focus({ preventScroll: true });
-    if (k === 0) (document.fullscreenElement || window).scrollTo(0, 0);
-    else $('.main').scrollIntoView({ block: 'start' });
+    const heading = $('h2', n);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    const bounds = heading.getBoundingClientRect();
+    if (document.fullscreenElement) {
+      document.fullscreenElement.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (source === 'footer' || bounds.top < 0 || bounds.bottom > innerHeight) {
+      $('.main').scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }
   const msg = $('.msg', n);
   if (msg) {
@@ -1349,7 +1371,7 @@ document.addEventListener('keydown', e => {
 function openHash() {
   const match = /^#s(\d+)$/.exec(location.hash);
   const index = match ? Number(match[1]) - 1 : 0;
-  go(index >= 0 && index < S.length ? index : 0, true);
+  go(index >= 0 && index < S.length ? index : 0, 'initial');
   (document.fullscreenElement || window).scrollTo(0, 0);
 }
 history.scrollRestoration = 'manual';
