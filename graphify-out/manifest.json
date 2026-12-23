@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1797846274.7077975,
-    "seen": 1797848494.6080241,
-    "ast_hash": "dff7467cc60834bd076ff26f6bdf7f8d",
+    "mtime": 1798026629.2435803,
+    "seen": 1798026643.8165,
+    "ast_hash": "64dfa8001758227b749796916c8fcae4",
     "semantic_hash": ""
   },
   "CONTRIBUTING.md": {
@@ -833,396 +833,6 @@
     "ast_hash": "5728531b2d1726f52e125f8b1edaba7c",
     "semantic_hash": ""
   },
-  "assets/images/og/bits.png": {
-    "mtime": 1797846274.7193758,
-    "seen": 1797848494.6081011,
-    "ast_hash": "1583c4b94141f0e7e30281e7359edeaf",
-    "semantic_hash": ""
-  },
-  "assets/images/og/chemical-composition-cell.png": {
-    "mtime": 1797846274.7197638,
-    "seen": 1797848494.6081011,
-    "ast_hash": "634abb4cd532e7fc4714997c48436d3c",
-    "semantic_hash": ""
-  },
-  "assets/images/og/comma-navigator.png": {
-    "mtime": 1797846274.720504,
-    "seen": 1797848494.6081018,
-    "ast_hash": "99c251d7ec419061301bc1a0fca1af91",
-    "semantic_hash": ""
-  },
-  "assets/images/og/crystal-lattices.png": {
-    "mtime": 1797846274.7209024,
-    "seen": 1797848494.6081028,
-    "ast_hash": "eb5a2022d96d9c2d760e4c83c3ccf0e4",
-    "semantic_hash": ""
-  },
-  "assets/images/og/density.png": {
-    "mtime": 1797846274.721282,
-    "seen": 1797848494.608104,
-    "ast_hash": "3d5430b1562292b21eef37d19fc288dc",
-    "semantic_hash": ""
-  },
-  "assets/images/og/divisors.png": {
-    "mtime": 1797846274.7216408,
-    "seen": 1797848494.608104,
-    "ast_hash": "39a1116f7da905cd208970028b09261a",
-    "semantic_hash": ""
-  },
-  "assets/images/og/ecosystems.png": {
-    "mtime": 1797846274.7220342,
-    "seen": 1797848494.608105,
-    "ast_hash": "9fc8884021d97507f678d06bb0b57f5d",
-    "semantic_hash": ""
-  },
-  "assets/images/og/english-sounds.png": {
-    "mtime": 1797846274.722492,
-    "seen": 1797848494.608106,
-    "ast_hash": "d155baf19abc5de471a64f26cdc2e82a",
-    "semantic_hash": ""
-  },
-  "assets/images/og/fractions.png": {
-    "mtime": 1797846274.7228813,
-    "seen": 1797848494.608106,
-    "ast_hash": "4df2950db1e972ca935c90ba07364ccc",
-    "semantic_hash": ""
-  },
-  "assets/images/og/friction.png": {
-    "mtime": 1797846274.723245,
-    "seen": 1797848494.608107,
-    "ast_hash": "5b3f259b6ffc63f020e1def6a9c3be1b",
-    "semantic_hash": ""
-  },
-  "assets/images/og/fsu.png": {
-    "mtime": 1797846274.723611,
-    "seen": 1797848494.608108,
-    "ast_hash": "45c46c3baa4870ba54e68e6375f49f72",
-    "semantic_hash": ""
-  },
-  "assets/images/og/graphs-of-functions.png": {
-    "mtime": 1797846274.7239544,
-    "seen": 1797848494.608108,
-    "ast_hash": "5a7cfefeec41a0240fc81bb4d695580e",
-    "semantic_hash": ""
-  },
-  "assets/images/og/history-ancient-world.png": {
-    "mtime": 1797846274.7242937,
-    "seen": 1797848494.608109,
-    "ast_hash": "5789192ad442d118ace011ffe862d03f",
-    "semantic_hash": ""
-  },
-  "assets/images/og/history-middle-ages.png": {
-    "mtime": 1797846274.724645,
-    "seen": 1797848494.6081102,
-    "ast_hash": "ecad2f22e2be23581a18debeab197f03",
-    "semantic_hash": ""
-  },
-  "assets/images/og/history-zauchka-world.png": {
-    "mtime": 1797846274.7250135,
-    "seen": 1797848494.6081111,
-    "ast_hash": "2a9cb0f79cae36562adf009f18da20a1",
-    "semantic_hash": ""
-  },
-  "assets/images/og/history-zauchka.png": {
-    "mtime": 1797846274.7253237,
-    "seen": 1797848494.6081111,
-    "ast_hash": "1872f32f8731992036e10c6d88cf2d8c",
-    "semantic_hash": ""
-  },
-  "assets/images/og/inheritance.png": {
-    "mtime": 1797846274.7257006,
-    "seen": 1797848494.608112,
-    "ast_hash": "fade5e8c8068ab7614ef5f2776e53b98",
-    "semantic_hash": ""
-  },
-  "assets/images/og/ip-masks.png": {
-    "mtime": 1797846274.7260852,
-    "seen": 1797848494.6081128,
-    "ast_hash": "3de11b05f6f246ba3026cc0de04e5d84",
-    "semantic_hash": ""
-  },
-  "assets/images/og/lever.png": {
-    "mtime": 1797846274.7264407,
-    "seen": 1797848494.6081128,
-    "ast_hash": "94cd27dee9cabe99426d96fbf84bf40f",
-    "semantic_hash": ""
-  },
-  "assets/images/og/logic-digger.png": {
-    "mtime": 1797846274.7268205,
-    "seen": 1797848494.608114,
-    "ast_hash": "15e4eceefd1ceab1e540edea16356e89",
-    "semantic_hash": ""
-  },
-  "assets/images/og/logic-expressions-graphs.png": {
-    "mtime": 1797846274.7271707,
-    "seen": 1797848494.608115,
-    "ast_hash": "7cb4328bb892b95cc518a28edb2bdf6a",
-    "semantic_hash": ""
-  },
-  "assets/images/og/morphological-analysis.png": {
-    "mtime": 1797846274.7275043,
-    "seen": 1797848494.608115,
-    "ast_hash": "8f64d4b69caf0c9811068de7689dc0b5",
-    "semantic_hash": ""
-  },
-  "assets/images/og/multiplication-zauchka.png": {
-    "mtime": 1797846274.7278538,
-    "seen": 1797848494.608116,
-    "ast_hash": "11a7ac2522ca3947cf30f0b64fe428e5",
-    "semantic_hash": ""
-  },
-  "assets/images/og/newton-laws.png": {
-    "mtime": 1797846274.7281456,
-    "seen": 1797848494.608117,
-    "ast_hash": "9c2410f9e2f29c4f30c809d73bbaa4a0",
-    "semantic_hash": ""
-  },
-  "assets/images/og/ohm-law.png": {
-    "mtime": 1797846274.7285106,
-    "seen": 1797848494.608117,
-    "ast_hash": "18e14e8c8988846ea7cf337903407d64",
-    "semantic_hash": ""
-  },
-  "assets/images/og/paronyms-trainer-ege.png": {
-    "mtime": 1797846274.7288554,
-    "seen": 1797848494.608118,
-    "ast_hash": "a89af6339890f26f44d11b89d742caf1",
-    "semantic_hash": ""
-  },
-  "assets/images/og/pendulum.png": {
-    "mtime": 1797846274.72923,
-    "seen": 1797848494.608119,
-    "ast_hash": "2dc6e5a80597477168862f23e3bd9e43",
-    "semantic_hash": ""
-  },
-  "assets/images/og/percent.png": {
-    "mtime": 1797846274.7295692,
-    "seen": 1797848494.60812,
-    "ast_hash": "04ecce77b86d7c4d0904f2b30677f446",
-    "semantic_hash": ""
-  },
-  "assets/images/og/periodic-table.png": {
-    "mtime": 1797846274.7299676,
-    "seen": 1797848494.60812,
-    "ast_hash": "248e32b1e3b404b2d87a6f807af7e9ad",
-    "semantic_hash": ""
-  },
-  "assets/images/og/preposiciones.png": {
-    "mtime": 1797846274.7303374,
-    "seen": 1797848494.6081212,
-    "ast_hash": "e153566719985b05eab461b251e080c0",
-    "semantic_hash": ""
-  },
-  "assets/images/og/prepositions.png": {
-    "mtime": 1797846274.7306893,
-    "seen": 1797848494.608122,
-    "ast_hash": "a221c582ca7fe51cbb1dfebdc42b0890",
-    "semantic_hash": ""
-  },
-  "assets/images/og/prime-divisors.png": {
-    "mtime": 1797846274.731036,
-    "seen": 1797848494.608124,
-    "ast_hash": "557abc084bf3649fd7d16b4f4c122f2e",
-    "semantic_hash": ""
-  },
-  "assets/images/og/proportions.png": {
-    "mtime": 1797846274.7313616,
-    "seen": 1797848494.608125,
-    "ast_hash": "1e5c5b7ea496330a7dfe00782e040213",
-    "semantic_hash": ""
-  },
-  "assets/images/og/protein-structure.png": {
-    "mtime": 1797846274.7316864,
-    "seen": 1797848494.608125,
-    "ast_hash": "be89e344533e6a8c7c5c4b1c91480e78",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-dict-methods.png": {
-    "mtime": 1797846274.7322142,
-    "seen": 1797848494.608126,
-    "ast_hash": "dbcce2d2f0cdd91979f19d470d408970",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-list-methods.png": {
-    "mtime": 1797846274.7327416,
-    "seen": 1797848494.6081269,
-    "ast_hash": "a609ee96d0b02d8a1a770ecae7f983d9",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-set-methods.png": {
-    "mtime": 1797846274.733154,
-    "seen": 1797848494.6081269,
-    "ast_hash": "cd6bbcac208315473704826cdf935a26",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-str-methods.png": {
-    "mtime": 1797846274.7335346,
-    "seen": 1797848494.608128,
-    "ast_hash": "6b137462bfc91b876c0275e074d205b6",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-types.png": {
-    "mtime": 1797846274.733903,
-    "seen": 1797848494.608129,
-    "ast_hash": "56f278adf981fd4c99b29353b9352975",
-    "semantic_hash": ""
-  },
-  "assets/images/og/quadratic-equations.png": {
-    "mtime": 1797846274.734327,
-    "seen": 1797848494.60813,
-    "ast_hash": "f50005774c65f6984b4d7bd4117d48a4",
-    "semantic_hash": ""
-  },
-  "assets/images/og/que-hora-es-ahora.png": {
-    "mtime": 1797846274.7346745,
-    "seen": 1797848494.60813,
-    "ast_hash": "b5dbce5d04fbd9fde102fa08dbb73319",
-    "semantic_hash": ""
-  },
-  "assets/images/og/recursion.png": {
-    "mtime": 1797846274.735044,
-    "seen": 1797848494.6081312,
-    "ast_hash": "3fe1b47f060c7418065bb66cfaa98deb",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-biology.png": {
-    "mtime": 1797846274.735385,
-    "seen": 1797848494.6081321,
-    "ast_hash": "5e42a31e2f0f95d07389e7e3f073d17e",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-chemistry.png": {
-    "mtime": 1797846274.7357047,
-    "seen": 1797848494.6081321,
-    "ast_hash": "e8113a84c14dacba9377703ef74a07bb",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-chinese.png": {
-    "mtime": 1797846274.7361014,
-    "seen": 1797848494.608133,
-    "ast_hash": "661bdb37e809da5cc42e5cfce173fc49",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-english.png": {
-    "mtime": 1797846274.7365353,
-    "seen": 1797848494.6081338,
-    "ast_hash": "828ac7410c1d8f70fdee9846d6a1858b",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-french.png": {
-    "mtime": 1797846274.736892,
-    "seen": 1797848494.6081338,
-    "ast_hash": "1f577ad0384c6902bf3396f75d5f48a9",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-geography.png": {
-    "mtime": 1797846274.7372162,
-    "seen": 1797848494.608135,
-    "ast_hash": "6dd29da54e57da5914306d53e48056be",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-german.png": {
-    "mtime": 1797846274.7375426,
-    "seen": 1797848494.608136,
-    "ast_hash": "2a8b5eee32a7c6eba6efc6fea4c07044",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-history.png": {
-    "mtime": 1797846274.737853,
-    "seen": 1797848494.608137,
-    "ast_hash": "a86812bfd1cfb9f471816a2d1ec030f1",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-informatics.png": {
-    "mtime": 1797846274.7381988,
-    "seen": 1797848494.608137,
-    "ast_hash": "bde8eb44154420eedf5a7ef9b45167e9",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-literature.png": {
-    "mtime": 1797846274.7385204,
-    "seen": 1797848494.608138,
-    "ast_hash": "2589d41ccdd94f33f910adfe7e05cc96",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-math-base.png": {
-    "mtime": 1797846274.738853,
-    "seen": 1797848494.608139,
-    "ast_hash": "c70f1cc5e34a16be58ee26c43b529752",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-math-prof.png": {
-    "mtime": 1797846274.7394087,
-    "seen": 1797848494.608139,
-    "ast_hash": "c82c3e377a4a15ca463db36dcac990f5",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-physics.png": {
-    "mtime": 1797846274.7398646,
-    "seen": 1797848494.60814,
-    "ast_hash": "af2bfb284cb5707e9a6d8b34eba956e6",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-russian.png": {
-    "mtime": 1797846274.7402894,
-    "seen": 1797848494.608141,
-    "ast_hash": "6d30bc4890b9ffa4aeb34e88935dc9b3",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-social.png": {
-    "mtime": 1797846274.7406845,
-    "seen": 1797848494.6081421,
-    "ast_hash": "99651f308c8066daa31093147efca246",
-    "semantic_hash": ""
-  },
-  "assets/images/og/scale-spanish.png": {
-    "mtime": 1797846274.7410495,
-    "seen": 1797848494.6081421,
-    "ast_hash": "9458239e1ad2159e378b847428513cf3",
-    "semantic_hash": ""
-  },
-  "assets/images/og/server-log.png": {
-    "mtime": 1797846274.7414172,
-    "seen": 1797848494.608143,
-    "ast_hash": "525c6b528b71fdde8aeda6a4108e2641",
-    "semantic_hash": ""
-  },
-  "assets/images/og/sliding-window.png": {
-    "mtime": 1797846274.7418406,
-    "seen": 1797848494.6081438,
-    "ast_hash": "32a408bd637619b82582254340c1dc11",
-    "semantic_hash": ""
-  },
-  "assets/images/og/stress-trainer-ege.png": {
-    "mtime": 1797846274.7421916,
-    "seen": 1797848494.6081438,
-    "ast_hash": "dc63a8afa5163d03a687a5b74b57074d",
-    "semantic_hash": ""
-  },
-  "assets/images/og/string-quest.png": {
-    "mtime": 1797846274.7425802,
-    "seen": 1797848494.608145,
-    "ast_hash": "22b03d0352c9ec6d4f9372b7c69824bb",
-    "semantic_hash": ""
-  },
-  "assets/images/og/turing-machine.png": {
-    "mtime": 1797846274.7432518,
-    "seen": 1797848494.608146,
-    "ast_hash": "7b5994aaddfc42a1129fa6a9c6ee3d31",
-    "semantic_hash": ""
-  },
-  "assets/images/og/verbos-espanoles.png": {
-    "mtime": 1797846274.7436867,
-    "seen": 1797848494.608146,
-    "ast_hash": "992c000769aa37b1bf8c868a5a3d18eb",
-    "semantic_hash": ""
-  },
-  "assets/images/og/zauchka.png": {
-    "mtime": 1797846274.7440014,
-    "seen": 1797848494.608147,
-    "ast_hash": "a282302bec0418cfc14909110b02416a",
-    "semantic_hash": ""
-  },
   "shelves/history/reference/terrain.svg": {
     "mtime": 1797846274.7597399,
     "seen": 1797848494.6081479,
@@ -1281,12 +891,6 @@
     "mtime": 1797850653.875026,
     "seen": 1797854336.990907,
     "ast_hash": "bb5679a3c12acdf9f1af8998b3ecdd25",
-    "semantic_hash": ""
-  },
-  "generated_images/exec-40f822c9-5965-407b-a42e-2b2e605c0631.png": {
-    "mtime": 1797850592.0338144,
-    "seen": 1797854336.9924102,
-    "ast_hash": "94b3b428abb16083fcd30c232c6b920c",
     "semantic_hash": ""
   },
   "shelves/tolkovoe-buro/3112/art/cover-bureau.webp": {
@@ -1361,18 +965,6 @@
     "ast_hash": "5c8ee0890cdb22695019d5459046926d",
     "semantic_hash": ""
   },
-  "assets/images/og/buro-case-3112.png": {
-    "mtime": 1797855374.182585,
-    "seen": 1797878026.677175,
-    "ast_hash": "9abaa3df70757ebbe8ac0d1fbb0d682a",
-    "semantic_hash": ""
-  },
-  "assets/images/og/pronombres-espanoles.png": {
-    "mtime": 1797855374.1665504,
-    "seen": 1797878026.67782,
-    "ast_hash": "29102cab5aa5a9841baa937137636ad4",
-    "semantic_hash": ""
-  },
   "licenses/fonts/OFL-Geologica.txt": {
     "mtime": 1798014752.8945348,
     "seen": 1798025307.4879758,
@@ -1397,28 +989,16 @@
     "ast_hash": "a05fbce9eaab2912029abd576803906e",
     "semantic_hash": ""
   },
-  "assets/images/og/preguntas-espanoles.png": {
-    "mtime": 1797943327.3459084,
-    "seen": 1798025307.48886,
-    "ast_hash": "51f91c68c6dfa0be31e3d301d0d89271",
-    "semantic_hash": ""
-  },
-  "assets/images/og/python-tuple-methods.png": {
-    "mtime": 1798025297.1323996,
-    "seen": 1798025307.489069,
-    "ast_hash": "526f8fbb004d24136d3b5923ac961bc3",
-    "semantic_hash": ""
-  },
   "shelves/informatics/practicum/graphs-practicum.html": {
     "mtime": 1798026390.8459299,
     "seen": 1798026426.386098,
     "ast_hash": "dd5da9dfbfb46e32a616982bd6b34837",
     "semantic_hash": ""
   },
-  "assets/images/og/graphs-practicum.png": {
-    "mtime": 1798026399.5028682,
-    "seen": 1798026426.387923,
-    "ast_hash": "47596f780cfdee0984b104d77dac43cd",
+  "scripts/page_outline.py": {
+    "mtime": 1798026629.2434552,
+    "seen": 1798026643.81603,
+    "ast_hash": "01955ae63b977515874373e6bbe597ba",
     "semantic_hash": ""
   }
 }
