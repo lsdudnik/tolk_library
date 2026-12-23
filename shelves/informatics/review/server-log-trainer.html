@@ -207,6 +207,7 @@ table.t tr.cur td{background:var(--netl);font-weight:600}
 <div class="scene-bar" data-embed-workspace><div class="dots" id="dots" aria-label="Индикаторы сцен"></div><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Прочитайте условие, затем нажмите «Дальше»</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,e=document)=>e.querySelector(s);
 const bin=n=>n.toString(2).padStart(8,'0');
@@ -349,12 +350,16 @@ r(v,ok){const H=['used + size > k','used','client',"copy_time <= '11:59:59'"],f=
 
 let cur=0;const dn=Array(S.length).fill(0);
 const sceneTotal=S.filter(s=>!s.intro).length;
-function go(i){cur=i;const s=S[i];const sceneNo=S.slice(0,i+1).filter(s=>!s.intro).length;
+function go(i, source='footer'){
+ if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
+ cur=i;const s=S[i];const sceneNo=S.slice(0,i+1).filter(s=>!s.intro).length;
  $('#left').innerHTML=`<div class="n">${s.intro?'Задание 26 · Демоверсия 2027':`Сцена ${sceneNo} из ${sceneTotal}`}</div>
   <h1>${s.t}</h1><h2>Объяснение</h2><p>${s.x}</p>
   <hr><h2>Что сделать</h2><ol>${s.steps.map(step=>`<li>${step}</li>`).join('')}</ol>`;
  const v=$('#vis');const nv=v.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');v.replaceWith(nv);
- s.r(nv,()=>{dn[i]=1;upd()});upd()}
+ s.r(nv,()=>{dn[i]=1;upd()});upd();
+ sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left h1, #left h2'),panel:$('#left').parentElement});
+}
 function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
  $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
  $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
@@ -362,5 +367,5 @@ $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
 const fsBtn=$('#fs');
 if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
 else fsBtn.hidden=true;
-go(0);
+go(sceneNavigation.initial(S.length),'initial');
 </script></body></html>

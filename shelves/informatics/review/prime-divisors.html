@@ -197,6 +197,7 @@ pre span{display:block;padding:0 14px;min-height:1.5em}pre .on{background:var(--
 <div class="scene-bar" data-embed-workspace><div class="scene-nav"><div class="dots" id="dots" role="group" aria-label="Переход по сценам" aria-describedby="scene-help"></div><small id="scene-help">Нажмите на полоску, чтобы перейти к сцене</small></div></div>
 <main><div class="left" id="left"></div><div class="scene-frame"><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button><div class="vis" id="vis"></div></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const COMMON=`def is_prime(x):              # простое ли число x
@@ -557,12 +558,16 @@ function prepareCode(v){
   codeSize.observe(pre);
  }
 }
-function go(i){stop();cur=i;const s=S[i];$('#left').innerHTML=s.titleOnly?`<h2>${s.t}</h2>`:`<div class="n">${s.intro?'ЕГЭ · задание 25 · разбор':`Сцена ${i} из ${tot}`}</div><h2>${s.t.replace(/^(Способ \d+)\. /,'$1<br>')}</h2><div class="lb">Объяснение</div>${s.e.startsWith('<')?s.e:`<p>${s.e}</p>`}<hr><div class="lb">Что сделать</div><ol>${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
- const v=$('#vis'),nv=v.cloneNode(false);v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});prepareCode(nv);history.replaceState({...history.state,primeScene:i},'');$('main').scrollTop=0;const pc=$('#site-page-content');if(pc)pc.scrollTop=0;window.scrollTo(0,0);upd()}
 const adminMode=['127.0.0.1','localhost'].includes(location.hostname);
+function go(i, source='footer'){
+ if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
+ stop();cur=i;const s=S[i];$('#left').innerHTML=s.titleOnly?`<h2>${s.t}</h2>`:`<div class="n">${s.intro?'ЕГЭ · задание 25 · разбор':`Сцена ${i} из ${tot}`}</div><h2>${s.t.replace(/^(Способ \d+)\. /,'$1<br>')}</h2><div class="lb">Объяснение</div>${s.e.startsWith('<')?s.e:`<p>${s.e}</p>`}<hr><div class="lb">Что сделать</div><ol>${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+ const v=$('#vis'),nv=v.cloneNode(false);v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});prepareCode(nv);history.replaceState({...history.state,primeScene:i},'');upd();
+ sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left h1, #left h2'),panel:$('#left').parentElement});
+}
 function upd(){const canAdvance=adminMode||dn[cur];$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<button type="button" class="${i===cur?'c':dn[i]?'d':''}" data-scene="${i}" aria-label="Сцена ${i}. ${s.t}" title="Сцена ${i}. ${s.t}"${i===cur?' aria-current="step"':''}></button>`).join('');$('#back').disabled=!cur;$('#next').disabled=!canAdvance||cur===tot;$('#next').hidden=$('#hint').hidden=cur===tot;$('#hint').textContent=cur===tot?'':canAdvance?'Можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
-document.addEventListener('click',e=>{const b=e.target.closest('#dots button');if(!b||+b.dataset.scene===cur)return;const kb=e.detail===0;go(+b.dataset.scene);if(kb){const a=$('#dots button.c');if(a)a.focus()}});
+document.addEventListener('click',e=>{const b=e.target.closest('#dots button');if(!b||+b.dataset.scene===cur)return;go(+b.dataset.scene,'navigation');});
 function paintStep(st){const steps=[...st.querySelectorAll('.step')];const i=+st.dataset.i||0;steps.forEach((x,k)=>{x.hidden=k!==i});st.querySelector('.step-num').textContent=i+1;st.querySelector('.step-prev').disabled=i===0;st.querySelector('.step-next').disabled=i===steps.length-1;const pre=st.closest('.walk').querySelector('pre.pin');if(!pre)return;pre.querySelectorAll('span.on').forEach(x=>x.classList.remove('on'));const key=steps[i].dataset.key;pre.querySelectorAll(`span[data-key="${key}"]`).forEach(x=>x.classList.add('on'));const t=pre.querySelector(`span[data-key="${key}"]`);if(!t)return;const pr=pre.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.top<pr.top||tr.bottom>pr.bottom)pre.scrollTop+=(tr.top-pr.top)-pre.clientHeight/2+tr.height/2}
 document.addEventListener('click',e=>{const b=e.target.closest('.step-prev,.step-next');if(!b)return;const st=b.closest('.steps'),steps=[...st.querySelectorAll('.step')];const i=Math.max(0,Math.min(steps.length-1,(+st.dataset.i||0)+(b.classList.contains('step-next')?1:-1)));if(i===(+st.dataset.i||0))return;st.dataset.i=i;paintStep(st)});
 const fs=$('#fs');
@@ -576,7 +581,7 @@ if(document.fullscreenEnabled&&top===self){
  });
 }else fs.hidden=true;
 const savedScene=history.state?.primeScene;
-go(Number.isInteger(savedScene)&&savedScene>=0&&savedScene<=tot?savedScene:0);
+go(sceneNavigation.initial(S.length, Number.isInteger(savedScene)&&savedScene>=0&&savedScene<=tot?savedScene:0),'initial');
 </script>
 </body>
 </html>

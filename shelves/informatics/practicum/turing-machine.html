@@ -55,7 +55,7 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 #nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
 #nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
 #nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff;animation:pop .5s}
-.main{min-width:0}
+.main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
 .card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
@@ -160,6 +160,11 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{overflow:visible}.tm.nav-collapsed .nav-toggle{width:44px}.dash{gap:6px}.tile{padding:6px 4px}th,td{padding:5px 8px}}
 @media(max-width:680px){.glossary{grid-template-columns:minmax(0,1fr);gap:8px}.glossary summary{min-height:48px;padding:10px 12px}.glossary .definition{padding:0 14px 13px 46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){
+ .top h2{min-width:0;overflow-wrap:anywhere}
+ .card>.body,.tw{min-width:0;max-width:100%}
+ .tw{overflow-x:auto}
+}
 </style>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -206,6 +211,7 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 </nav>
 <div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const show=s=>s==='_'?'λ':s;
@@ -343,18 +349,22 @@ const go=()=>{killAll();const out=$('#m',d),tape=$('#tp',d).value.trim(),st=$('#
 const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
 const navToggle=$('#nav-toggle');navToggle.onclick=()=>{const collapsed=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',collapsed);navToggle.setAttribute('aria-expanded',String(!collapsed));navToggle.setAttribute('aria-label',collapsed?'Развернуть содержание':'Свернуть содержание');$('span[aria-hidden="true"]',navToggle).textContent=collapsed?'▸':'◂'};
 S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
-function go(k){
- k=Math.max(0,Math.min(S.length-1,k));killAll();seen.add(k);try{history.replaceState(null,'','#s'+(k+1))}catch(e){}cur=k;
+function go(k, source='navigation') {
+  if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
+ killAll();seen.add(k);cur=k;
  [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?`<button class="btn fs" id="fs" title="На весь экран">⛶</button>`:''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
- card.replaceWith(n);card=n;
- $('#pv',n).onclick=()=>go(k-1);$('#nx',n).onclick=()=>go(k+1);
+ if(source!=='initial') n.style.animation='none';
+  card.replaceWith(n);card=n;
+ $('#pv',n).onclick=()=>go(k-1,'footer');$('#nx',n).onclick=()=>go(k+1,'footer');
  const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
- s.i(n);n.scrollIntoView({block:'nearest'});$('#nav-list .on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ s.i(n);
+  sceneNavigation.finish(k,source);
+}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=cur;if(e.key=='ArrowRight')go(k+1);if(e.key=='ArrowLeft')go(k-1)});
-let h0=0;try{h0=+location.hash.slice(2)||1}catch(e){h0=1}go(Math.max(0,h0-1));
+go(sceneNavigation.initial(S.length),'initial');
 </script>
 </body>
 </html>

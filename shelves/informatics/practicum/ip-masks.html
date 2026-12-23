@@ -171,6 +171,7 @@ pre.py em{color:var(--acc2);font-style:normal}
 <div class="scene-bar" data-embed-workspace><div class="dots" id="dots" aria-label="Индикаторы сцен"></div></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Выполните задание, чтобы перейти дальше</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,e=document)=>e.querySelector(s);
 const bin=n=>n.toString(2).padStart(8,'0');
@@ -270,16 +271,20 @@ r(v,ok){let n=0;const f=()=>{if(++n===3){$('#end',v).className='fb good';$('#end
  v.insertAdjacentHTML('beforeend','<div class="fb" id="end"></div>')}});
 
 let cur=0;const dn=Array(S.length).fill(0);
-function go(i){cur=i;const s=S[i];
+function go(i, source='footer'){
+ if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
+ cur=i;const s=S[i];
  const steps=(s.steps||[]).map(step=>`<li>${step}</li>`).join('');
  $('#left').innerHTML=`<div class="n">Сцена ${i+1} из ${S.length}</div>
   <h1>${s.t}</h1><h2>Объяснение</h2><p>${s.x}</p>
   <hr><h2>Что сделать</h2><ol>${steps}</ol>`;
  const v=$('#vis');const nv=v.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');v.replaceWith(nv);
- s.r(nv,()=>{dn[i]=1;upd()});upd()}
+ s.r(nv,()=>{dn[i]=1;upd()});upd();
+ sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left h1, #left h2'),panel:$('#left').parentElement});
+}
 function upd(){$('#dots').innerHTML=S.map((_,i)=>`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
  $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
  $('#hint').textContent=dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
-go(0);
+go(sceneNavigation.initial(S.length),'initial');
 </script></body></html>

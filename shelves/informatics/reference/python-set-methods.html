@@ -210,7 +210,10 @@
     }
 
     .main {
-      min-width: 0
+      min-width: 0;
+      /* Запас прокрутки для коротких сцен самопроверки. */
+      min-height: calc(100dvh - 12px);
+      scroll-margin-top: 12px
     }
 
     .pbar {
@@ -870,7 +873,8 @@
     </div>
   </main>
 
-  <script>
+  <script src="/assets/js/scene-navigation.js"></script>
+<script>
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1759,7 +1763,7 @@
           }
         };
         bindQuiz();
-        $('#nextBtn').onclick = () => go(cur + 1);
+        $('#nextBtn').onclick = () => go(cur + 1, 'footer');
       } else if (s.cheat) {
         $('#card').innerHTML = `
           <button class="icon-full" id="fullBtn" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>
@@ -1773,7 +1777,7 @@
             <div class="pn-right"><button type="button" class="btn p" id="restartBtn">В начало справочника ↺</button></div>
           </div>
         `;
-        $('#restartBtn').onclick = () => go(0);
+        $('#restartBtn').onclick = () => go(0, 'footer');
       } else {
         const lines = s.code.split('\n');
         $('#card').innerHTML = `
@@ -1832,12 +1836,12 @@
           if (next.disabled) prev.focus();
         };
         showStep();
-        $('#nextBtn').onclick = () => go(cur + 1);
+        $('#nextBtn').onclick = () => go(cur + 1, 'footer');
         bindWidget(s.widget);
       }
 
       const prevBtn = $('#prevBtn');
-      if (prevBtn) prevBtn.onclick = () => go(cur - 1);
+      if (prevBtn) prevBtn.onclick = () => go(cur - 1, 'footer');
       const full = $('#fullBtn');
       full.hidden = !document.fullscreenEnabled;
       syncFullscreenButton();
@@ -1857,7 +1861,8 @@
     }
     document.addEventListener('fullscreenchange', syncFullscreenButton);
 
-    function go(i, initial = false) {
+    function go(i, source = 'navigation') {
+      if (source !== 'initial' && i === cur) return;
       if (i < 0 || i >= S.length) return;
       cur = i;
       seen.add(i);
@@ -1868,18 +1873,11 @@
         else button.removeAttribute('aria-current');
       });
       renderCard();
-      history.replaceState(null, '', `#s${cur + 1}`);
-      if (!initial) {
-        const heading = $('#card h1');
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-      }
+      sceneNavigation.finish(cur, source);
     }
 
     renderNav();
-    const initialScene = /^#s(\d+)$/.exec(location.hash);
-    const initialIndex = initialScene ? Number(initialScene[1]) - 1 : 0;
-    go(initialIndex >= 0 && initialIndex < S.length ? initialIndex : 0, true);
+    go(sceneNavigation.initial(S.length), 'initial');
   </script>
 </body>
 

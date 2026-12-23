@@ -207,7 +207,10 @@
     }
 
     .main {
-      min-width: 0
+      min-width: 0;
+      /* Запас прокрутки для коротких сцен самопроверки. */
+      min-height: calc(100dvh - 12px);
+      scroll-margin-top: 12px
     }
 
     .pbar {
@@ -726,7 +729,8 @@
     </div>
   </main>
 
-  <script>
+  <script src="/assets/js/scene-navigation.js"></script>
+<script>
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1147,7 +1151,7 @@
       btn.type = 'button';
       btn.setAttribute('aria-label', item.t);
       btn.innerHTML = `<b>${idx + 1}</b><span>${item.navLabel}</span>`;
-      btn.onclick = () => go(idx, true);
+      btn.onclick = () => go(idx);
       navListEl.append(btn);
     });
 
@@ -1254,7 +1258,8 @@
       btn.setAttribute('title', isFull ? 'Выйти из полноэкранного режима' : 'На весь экран');
     }
 
-    function go(idx, focusTopic = false) {
+    function go(idx, source = 'navigation') {
+      if (source !== 'initial' && idx === cur) return;
       stopPlay();
       cur = Math.max(0, Math.min(idx, S.length - 1));
       stepIdx = 0;
@@ -1287,10 +1292,6 @@
           </div>
           <div id="playground"></div>
         `;
-
-      cardEl.style.animation = 'none';
-      void cardEl.offsetWidth;
-      cardEl.style.animation = '';
 
       cardEl.innerHTML = `
         <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран"${document.fullscreenEnabled ? '' : ' hidden'}>⛶</button>
@@ -1331,8 +1332,8 @@
         mountPlayground(item.t);
       }
 
-      $('#prevTopic', cardEl).onclick = () => go(cur - 1, true);
-      $('#nextTopic', cardEl).onclick = () => go(item.cheatTable ? 0 : cur + 1, true);
+      $('#prevTopic', cardEl).onclick = () => go(cur - 1, 'footer');
+      $('#nextTopic', cardEl).onclick = () => go(item.cheatTable ? 0 : cur + 1, 'footer');
       $('#fullBtn', cardEl).onclick = () => {
         if (document.fullscreenElement) document.exitFullscreen();
         else tmEl.requestFullscreen?.();
@@ -1347,12 +1348,7 @@
         else btn.removeAttribute('aria-current');
       });
 
-      history.replaceState(null, '', `#s${cur + 1}`);
-      if (focusTopic) {
-        const heading = $('h1', cardEl);
-        heading.focus({ preventScroll: true });
-        heading.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      }
+      sceneNavigation.finish(cur, source);
     }
 
     function codeLinesHtml(codeStr) {
@@ -1369,12 +1365,11 @@
 
     document.addEventListener('keydown', e => {
       if (e.target.closest('input, textarea, pre, .tw')) return;
-      if (e.key === 'ArrowRight') go(cur + 1);
-      if (e.key === 'ArrowLeft') go(cur - 1);
+      if (e.key === 'ArrowRight' && cur < S.length - 1) go(cur + 1);
+      if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
     });
 
-    const initial = Number.parseInt(location.hash.replace(/^#s/, ''), 10);
-    go(Number.isFinite(initial) && initial >= 1 && initial <= S.length ? initial - 1 : 0);
+    go(sceneNavigation.initial(S.length), 'initial');
   </script>
 </body>
 
