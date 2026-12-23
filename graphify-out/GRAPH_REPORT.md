@@ -1,10 +1,10 @@
 # Graph Report - tolk_library  (2026-12-23)
 
 ## Corpus Check
-- 55 files · ~446,247 words
+- 55 files · ~455,130 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 103 file(s) not represented in the graph (top: (none) 78, .woff2 23, .apng 1)
-- WARNING: 103 of 339 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- WARNING: 103 of 341 files seen (30%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
 - 463 nodes · 831 edges · 28 communities (18 shown, 10 thin omitted)
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `764f0aaf`
+- Built from commit: `8b0f6c14`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,11 +59,11 @@
   shelves/tolkovoe-buro/3112/fx.js → assets/js/catalog.js
 - `affected_pages()` --calls--> `PageParser`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
+- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
+  scripts/check_typography.py → scripts/check_site.py
 - `affected_pages()` --calls--> `resolve_target()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 - `serve()` --calls--> `resolve_target()`  [EXTRACTED]
-  scripts/check_typography.py → scripts/check_site.py
-- `affected_pages()` --calls--> `material_stylesheets()`  [EXTRACTED]
   scripts/check_typography.py → scripts/check_site.py
 
 ## Import Cycles

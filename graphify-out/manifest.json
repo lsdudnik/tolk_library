@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1798025282.721573,
-    "seen": 1798025307.487457,
-    "ast_hash": "5da092b69a613e75e8d812abb8ab0157",
+    "mtime": 1798026390.84658,
+    "seen": 1798026426.384695,
+    "ast_hash": "c6fbff28ea353e72fa91bc1327acd46a",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798025306.154132,
-    "seen": 1798025307.487913,
-    "ast_hash": "65fcd51c57111fe5474d6c71664bf8c8",
+    "mtime": 1798026425.5800877,
+    "seen": 1798026426.3854148,
+    "ast_hash": "39b5bf4fab29e79a816224563383784c",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -1407,6 +1407,18 @@
     "mtime": 1798025297.1323996,
     "seen": 1798025307.489069,
     "ast_hash": "526f8fbb004d24136d3b5923ac961bc3",
+    "semantic_hash": ""
+  },
+  "shelves/informatics/practicum/graphs-practicum.html": {
+    "mtime": 1798026390.8459299,
+    "seen": 1798026426.386098,
+    "ast_hash": "dd5da9dfbfb46e32a616982bd6b34837",
+    "semantic_hash": ""
+  },
+  "assets/images/og/graphs-practicum.png": {
+    "mtime": 1798026399.5028682,
+    "seen": 1798026426.387923,
+    "ast_hash": "47596f780cfdee0984b104d77dac43cd",
     "semantic_hash": ""
   }
 }
