@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1798026824.9529912,
-    "seen": 1798027009.8865259,
-    "ast_hash": "5d2e282d592c2da414b7513e15cc65ab",
+    "mtime": 1798103081.157858,
+    "seen": 1798103141.013951,
+    "ast_hash": "3110c319488d60898aad2d0df1410a2d",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798100293.843296,
-    "seen": 1798101347.0988119,
-    "ast_hash": "3c9f3fbd294e27ed48dfdd0a4ca2d8ad",
+    "mtime": 1798103164.8330622,
+    "seen": 1798103172.6693661,
+    "ast_hash": "cdf4b3ed1188ee83f4abdd10cbb45987",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/index.html": {
-    "mtime": 1798015251.0110114,
-    "seen": 1798025307.4880471,
-    "ast_hash": "f7823637817b0ecf8c9443f9beab0f20",
+    "mtime": 1798103156.7447422,
+    "seen": 1798103172.670645,
+    "ast_hash": "bd6b1a7355ce7f73a047e2d0d847d571",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/fractions.html": {
@@ -1005,6 +1005,18 @@
     "mtime": 1798030049.491206,
     "seen": 1798030602.404192,
     "ast_hash": "a87432a92b1d2655a00199642643ea44",
+    "semantic_hash": ""
+  },
+  "docs/PRACTICUM-OLIVE-DRAFT.md": {
+    "mtime": 1798103081.1584752,
+    "seen": 1798103141.014783,
+    "ast_hash": "c44f8c0a987f6a85de83d5e457493bb0",
+    "semantic_hash": ""
+  },
+  "shelves/mathematics/practicum/logarithms.html": {
+    "mtime": 1798103125.9418213,
+    "seen": 1798103141.015947,
+    "ast_hash": "5eb9ae8dabaf17719a19a8410eea12fa",
     "semantic_hash": ""
   }
 }
