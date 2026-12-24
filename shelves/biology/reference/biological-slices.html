@@ -71,7 +71,7 @@
     }
     .material {
       width: min(90rem, calc(100% - 2 * var(--material-gutter)));
-      margin: clamp(1rem, 4vw, 3rem) auto;
+      margin: 0 auto clamp(1rem, 4vw, 3rem);
       padding: clamp(1rem, 3vw, 2.5rem);
       border: 1px solid rgba(48, 50, 54, .16);
       border-radius: .5rem;
@@ -189,7 +189,11 @@
     .toc-title { margin: 0 0 6px; font:600 var(--fs-hint)/1.4 var(--body); }
     .ref-toc ul { margin: 0; padding: 0 0 0 10px; list-style: none; border-left: 2px solid var(--bd); }
     .ref-toc li + li { margin-top: 4px; }
-    .toc-link {
+    .ref-toc .toc-link {
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+      width: 100%;
       padding: 0;
       border: 0;
       background: transparent;
@@ -198,7 +202,7 @@
       text-align: left;
       cursor: pointer;
     }
-    .toc-link:hover { color: var(--or); }
+    .ref-toc .toc-link:hover { color: var(--or); }
 
     /* Студия 3D */
     .ref-section { padding: 26px 0; border-bottom: 1px solid var(--bd); }
@@ -215,13 +219,15 @@
       font: 500 var(--fs-panel)/1.25 var(--head);
       letter-spacing: -.03em;
     }
-    .scene-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .scene-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+    @media (max-width: 1200px) { .scene-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 840px) { .scene-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .material :is(.scene-tab, .ctl-btn, .sub-btn) { font:600 var(--fs-body)/1.4 var(--body); }
     .scene-tab, .ctl-btn, .sub-btn {
       border: 1px solid var(--bd);
       border-radius: 8px;
       background: var(--sheet);
       color: var(--ink);
-      font:600 var(--fs-body)/1.4 var(--body);
       cursor: pointer;
       transition: border-color .15s, background .15s, color .15s;
     }
@@ -324,7 +330,12 @@
 
     /* На узком экране оставляем место для вращения модели. */
     @media (max-width: 600px) {
-      .scene-tabs, .sub-modes { flex-wrap: nowrap; overflow-x: auto; padding: 4px; max-width: 100%; }
+      .scene-tabs, .sub-modes { display: flex; flex-wrap: nowrap; overflow-x: auto; padding: 4px; max-width: 100%; }
+      .search-bar { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+      .search-field { grid-column: 1 / -1; max-width: none; min-width: 0; }
+      .search-bar .ctl-btn { padding-inline: 4px; font-size: var(--fs-hint); }
+      .ctl-bar .ctl-btn { flex: 1 1 44%; font-size: var(--fs-hint); }
+      .ref-toc .toc-link { min-height: 40px; }
       .scene-tab, .sub-btn { flex: none; }
       #viewportHost { height: clamp(310px, 100vw, 425px); }
       #viewHint, .ctl-hint { display: none; }
