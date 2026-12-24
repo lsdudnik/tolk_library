@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1798103081.157858,
-    "seen": 1798103141.013951,
-    "ast_hash": "3110c319488d60898aad2d0df1410a2d",
+    "mtime": 1798108536.7317238,
+    "seen": 1798108574.271777,
+    "ast_hash": "9501662dd6449f4873337e4e809c4edd",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798108347.389096,
-    "seen": 1798108362.004452,
-    "ast_hash": "2ec1b3bad3ce99d57cea1e39688c01a2",
+    "mtime": 1798109256.3767729,
+    "seen": 1798109398.958215,
+    "ast_hash": "a508fe6cede7a469b021bd37a2368f44",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798016818.782443,
-    "seen": 1798025307.487953,
-    "ast_hash": "7b52464c794181f8edb804f7d0d7ee7a",
+    "mtime": 1798108561.3893583,
+    "seen": 1798108574.27264,
+    "ast_hash": "9668cdb1f4856201dc85fd3f48b379ea",
     "semantic_hash": ""
   },
   "licenses/README.md": {
@@ -1017,6 +1017,12 @@
     "mtime": 1798106073.6009085,
     "seen": 1798107736.1960971,
     "ast_hash": "0d4707f342761c4db9fcccd1c010d892",
+    "semantic_hash": ""
+  },
+  "shelves/biology/reference/biological-slices.html": {
+    "mtime": 1798109390.5607653,
+    "seen": 1798109398.958516,
+    "ast_hash": "d8588e61caa0fa3e458e0cd94edd1448",
     "semantic_hash": ""
   }
 }
