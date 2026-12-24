@@ -237,9 +237,9 @@ body.material-page{margin:0}
 </head>
 <body class="material-page">
 <main class="tm" id="tm" data-embed-workspace>
-  <nav id="nav" aria-label="Содержание практикума">
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание">
-      <span class="label">Темы</span><span aria-hidden="true">◂</span>
+  <nav id="nav" aria-label="Содержание">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть меню разделов" title="Свернуть меню разделов">
+      <span class="label">Содержание</span><span aria-hidden="true">‹</span>
     </button>
     <div class="nav-list" id="nav-list"></div>
   </nav>
@@ -887,9 +887,11 @@ const navToggle = $('#nav-toggle');
 navToggle.onclick = () => {
   const collapsed = nav.classList.toggle('collapsed');
   $('#tm').classList.toggle('nav-collapsed', collapsed);
+  const label = collapsed ? 'Развернуть меню разделов' : 'Свернуть меню разделов';
   navToggle.setAttribute('aria-expanded', String(!collapsed));
-  navToggle.setAttribute('aria-label', collapsed ? 'Развернуть содержание' : 'Свернуть содержание');
-  $('span[aria-hidden="true"]', navToggle).textContent = collapsed ? '▸' : '◂';
+  navToggle.setAttribute('aria-label', label);
+  navToggle.title = label;
+  $('span[aria-hidden="true"]', navToggle).textContent = collapsed ? '›' : '‹';
 };
 
 SCENES.forEach((s, k) => {
