@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "assets/js/site-chrome.js": {
-    "mtime": 1797846274.7458017,
-    "seen": 1797848494.608008,
-    "ast_hash": "209e94e5ece1bc0abc542dd3e049e037",
+    "mtime": 1798106755.5613399,
+    "seen": 1798107736.194149,
+    "ast_hash": "23281d92a99f94be99f6a4823560bcd8",
     "semantic_hash": ""
   },
   "data/catalog.json": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798103164.8330622,
-    "seen": 1798103172.6693661,
-    "ast_hash": "cdf4b3ed1188ee83f4abdd10cbb45987",
+    "mtime": 1798107728.449626,
+    "seen": 1798107736.194905,
+    "ast_hash": "c588bfc1d651c820225ece5b08a8e417",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -588,21 +588,21 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/fractions.html": {
-    "mtime": 1798100118.8045316,
-    "seen": 1798100131.71197,
-    "ast_hash": "bd1ed6da592892343f182b773554c02e",
+    "mtime": 1798104723.7588189,
+    "seen": 1798107736.196096,
+    "ast_hash": "315ddf020b179cfa3169f56054b91249",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/percent.html": {
-    "mtime": 1798100118.8047733,
-    "seen": 1798100131.711972,
-    "ast_hash": "6d900521601b03175d95270c11f1b574",
+    "mtime": 1798106046.252072,
+    "seen": 1798107736.196098,
+    "ast_hash": "9a4da0e5fc4c7c520a24cd55cfed4484",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/proportions.html": {
-    "mtime": 1798100118.8048995,
-    "seen": 1798100131.7119732,
-    "ast_hash": "512809719bf94d190c2b0fb0473b8094",
+    "mtime": 1798106057.625492,
+    "seen": 1798107736.196099,
+    "ast_hash": "f6d8ba06cd749423fa6a050753eb1e38",
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/graphs_of_functions.html": {
@@ -660,9 +660,9 @@
     "semantic_hash": ""
   },
   "shelves/physics/practicum/pendulum.html": {
-    "mtime": 1798030260.074372,
-    "seen": 1798030602.4072618,
-    "ast_hash": "d4ed893429175b12b65b28a134809c73",
+    "mtime": 1798107761.2931094,
+    "seen": 1798107765.4026601,
+    "ast_hash": "4cd764e57da4123fc92e2d072943cc46",
     "semantic_hash": ""
   },
   "shelves/physics/reference/newton-laws.html": {
@@ -1008,15 +1008,15 @@
     "semantic_hash": ""
   },
   "docs/PRACTICUM-OLIVE-DRAFT.md": {
-    "mtime": 1798103081.1584752,
-    "seen": 1798103141.014783,
-    "ast_hash": "c44f8c0a987f6a85de83d5e457493bb0",
+    "mtime": 1798104255.2689333,
+    "seen": 1798107736.1949272,
+    "ast_hash": "9d8a5af2b9c1066b36787695d13953db",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/logarithms.html": {
-    "mtime": 1798103125.9418213,
-    "seen": 1798103141.015947,
-    "ast_hash": "5eb9ae8dabaf17719a19a8410eea12fa",
+    "mtime": 1798106073.6009085,
+    "seen": 1798107736.1960971,
+    "ast_hash": "0d4707f342761c4db9fcccd1c010d892",
     "semantic_hash": ""
   }
 }
