@@ -60,6 +60,10 @@ h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .btn{font:600 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}.fs{flex:0 0 auto}
 .btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn.p{background:var(--or);color:#fff}.btn:disabled{opacity:.35;pointer-events:none}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:680px){
+  .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pn>.btn{margin-inline:0;padding-inline:8px}
+}
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-bottom:0;border-radius:6px;padding:10px 14px;margin:14px 0}
 code{font:600 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 .tape{padding:8px 8px 52px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape);margin:10px 0}

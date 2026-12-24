@@ -226,6 +226,8 @@ table.mat td.edit:hover{background:#E3F3F0}
   .split{grid-template-columns:1fr}
 }
 @media(max-width:680px){
+  .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pn>.btn{margin-inline:0;padding-inline:8px}
   .tm{width:calc(100% - 20px);margin:10px auto 24px}
   .glossary{grid-template-columns:1fr}
 }
