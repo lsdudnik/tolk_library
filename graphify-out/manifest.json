@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798107979.9137423,
-    "seen": 1798107993.541934,
-    "ast_hash": "2c45d371c48bdf751f7e3eb770b19814",
+    "mtime": 1798108347.389096,
+    "seen": 1798108362.004452,
+    "ast_hash": "2ec1b3bad3ce99d57cea1e39688c01a2",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -636,21 +636,21 @@
     "semantic_hash": ""
   },
   "shelves/physics/practicum/density.html": {
-    "mtime": 1798030260.074764,
-    "seen": 1798030602.407258,
-    "ast_hash": "deb6872663b03905c31e99af8a0f33d5",
+    "mtime": 1798108154.4373448,
+    "seen": 1798108362.005813,
+    "ast_hash": "847b54aa75fbe704c577fff93a1e34cb",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/friction.html": {
-    "mtime": 1798030260.106404,
-    "seen": 1798030602.407259,
-    "ast_hash": "80bdb50487080e26c3d2bf38fce3c96d",
+    "mtime": 1798108197.8587866,
+    "seen": 1798108362.005814,
+    "ast_hash": "a81b938997f03702626cbe439479e8f8",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/lever.html": {
-    "mtime": 1798030260.106937,
-    "seen": 1798030602.40726,
-    "ast_hash": "50ee06d7279d61eb552b6e48b3834460",
+    "mtime": 1798108183.1172965,
+    "seen": 1798108362.005814,
+    "ast_hash": "f23effb2395d3af91a49af4ac73cf06c",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/ohm-law.html": {
