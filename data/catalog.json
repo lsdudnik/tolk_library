@@ -1117,6 +1117,33 @@
       "homeOrder": 14
     },
     {
+      "id": "biological-slices",
+      "title": "Биологические срезы",
+      "coverNote": "3D",
+      "description": "Сравните ткани растений и животных на 3D-моделях. Поверните модель, разъедините слои и выберите часть органа, чтобы узнать, как она устроена.",
+      "subjectId": "biology",
+      "sectionId": "biology",
+      "formatId": "reference",
+      "keywords": [
+        "биология",
+        "срезы",
+        "анатомия",
+        "ткани",
+        "лист",
+        "стебель",
+        "корень",
+        "сердце",
+        "почка",
+        "мозг",
+        "3D"
+      ],
+      "url": "shelves/biology/reference/biological-slices.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 5,
+      "homeOrder": 44
+    },
+    {
       "id": "chemical-composition-cell",
       "title": "Химический состав клетки",
       "description": "Какие элементы и вещества входят в состав клетки? Сравните функции воды, солей, белков, липидов, углеводов, ДНК, РНК и АТФ. Проверьте себя на заданиях в формате ЕГЭ.",
