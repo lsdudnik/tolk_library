@@ -393,6 +393,10 @@
     table.ref-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     table.ref-table tr:last-child td { border-bottom: 0; }
     table.ref-table tbody tr:hover { background: var(--card); }
+    @media (min-width: 681px) {
+      table.ref-table { table-layout: fixed; overflow-wrap: anywhere; }
+      table.ref-table th:first-child { width: 30%; }
+    }
     @media (max-width: 680px) {
       table.ref-table { min-width: 0; }
       .ref-table tr { display: grid; }
