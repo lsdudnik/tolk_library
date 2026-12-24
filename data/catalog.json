@@ -954,6 +954,19 @@
       "order": 7
     },
     {
+      "id": "logarithms",
+      "title": "Логарифмы",
+      "description": "Узнайте, как связаны логарифмы и степени. Разберите 11 формул на примерах, меняйте числа ползунками и проверьте себя в 33 заданиях с подсказками.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "practicum",
+      "keywords": ["логарифмы", "основание логарифма", "свойства логарифмов", "степень", "ОДЗ", "переход к новому основанию"],
+      "url": "shelves/mathematics/practicum/logarithms.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 8
+    },
+    {
       "id": "stress-trainer-ege",
       "title": "Ударения",
       "coverNote": "ЕГЭ",

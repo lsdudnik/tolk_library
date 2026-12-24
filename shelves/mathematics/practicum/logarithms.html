@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="description" content="Узнайте, как связаны логарифмы и степени. Разберите 11 формул на примерах, меняйте числа ползунками и проверьте себя в 33 заданиях с подсказками.">
+  <meta name="theme-color" content="#D8D6C9">
+  <title>Логарифмы — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/mathematics/practicum/logarithms.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Логарифмы — Толковая методичка">
+  <meta property="og:description" content="Узнайте, как связаны логарифмы и степени. Разберите 11 формул на примерах, меняйте числа ползунками и проверьте себя в 33 заданиях с подсказками.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/mathematics/practicum/logarithms.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/logarithms.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Логарифмы — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Логарифмы — Толковая методичка">
+  <meta name="twitter:description" content="Узнайте, как связаны логарифмы и степени. Разберите 11 формул на примерах, меняйте числа ползунками и проверьте себя в 33 заданиях с подсказками.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/logarithms.png">
+<link rel="icon" href="/assets/images/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<link rel="stylesheet" href="/assets/css/material.css">
+<script src="/assets/js/site-chrome.js" defer></script>
+<script src="/assets/js/metrika.js" defer></script>
+<style>
+:root{
+  --bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+  --or:#E85416;--warm-hover:#F68352;--warm-press:#F06B33;--hover:#4D4F54;--control:#6F7378;
+  --paper:rgba(216,214,201,.42);--sage:#8A9A6B;--wash:rgba(138,154,107,.15);--bad:#C54412;
+  --body:'Geologica',system-ui,-apple-system,sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',system-ui,sans-serif;
+  --fs-hero:36px;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
+  color:var(--ink);font:400 var(--fs-body)/1.58 var(--body)
+}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tm{width:min(1440px,calc(100% - 48px));margin:16px auto 36px;display:grid;grid-template-columns:275px minmax(0,1fr);gap:24px;align-items:start;transition:grid-template-columns .25s,gap .25s}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+
+#nav{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
+.nav-toggle span{color:var(--ink);font:600 var(--fs-body) var(--body)}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:3px;max-height:calc(100svh - 90px);overflow-y:auto;padding-right:2px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:9px;align-items:center;text-align:left;padding:6px 9px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:.2s}
+#nav .nav-list>button b{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:600 var(--fs-hint) var(--body);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.75)}
+#nav .nav-list>button.seen b{background:var(--paper);border-color:var(--mut)}
+#nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
+#nav .nav-list>button.on b{background:var(--ink);border-color:var(--ink);color:var(--card);animation:pop .4s}
+
+.main{min-width:0}
+.bar{height:6px;border-radius:6px;background:var(--card);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--or);transition:width .45s}
+.card{min-height:calc(100svh - 90px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(18px,3vw,34px);animation:up .35s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{margin:0 0 14px;font:500 clamp(20px,2.8vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;font-weight:700;color:var(--or);margin-right:.45em}
+h3{margin:0 0 6px;font:500 var(--fs-body) var(--head);letter-spacing:-.02em}
+.lead{font-size:var(--fs-body);font-weight:400;max-width:960px;margin:0 0 14px;line-height:1.65}
+p{margin:0 0 10px}
+
+.btn{font:600 var(--fs-body)/1.55 var(--body);letter-spacing:.02em;padding:8px 14px;margin:3px 6px 3px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:var(--paper);transform:translateY(-2px);box-shadow:0 4px 0 var(--bd)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.p{background:var(--ink);border-color:var(--ink);color:var(--card)}.btn.p:hover{background:var(--hover);border-color:var(--hover)}
+.btn:not(.p):hover{border-color:var(--ink)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--bd);flex-wrap:wrap}
+
+/* Интерактивный блок формулы */
+.formula-stage{background:var(--wash);border:2px solid var(--sage);border-radius:10px;padding:16px 18px;margin:10px 0 14px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stage-badge{font:600 var(--fs-meta) var(--body);text-transform:uppercase;letter-spacing:.06em;background:transparent;color:var(--mut);padding:3px 9px;border-radius:4px}
+.mode-switch{display:flex;flex-wrap:wrap;gap:6px}
+.mode-btn{font:600 var(--fs-hint) var(--body);padding:6px 11px;border-radius:6px;border:1.5px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.15s}
+.mode-btn.on,.step-pill.on{background:var(--bg);border-color:var(--ink);color:var(--ink)}
+
+.formula-canvas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 var(--fs-body)/1.4 var(--mono);padding:10px 4px}
+.ftok{display:inline-flex;align-items:baseline;padding:3px 8px;border-radius:6px;border:2px dashed transparent;cursor:pointer;transition:.15s;background:transparent}
+.ftok[data-ti]{border-bottom:3px solid var(--bd)}
+.ftok:hover{background:var(--paper);border-color:var(--mut)}
+.ftok.on{background:var(--card);border-style:solid;border-color:var(--ink);color:var(--ink);transform:translateY(-2px)}
+.inspector{background:var(--card);border-radius:6px;padding:11px 14px 11px 19px;margin-top:10px;font-size:var(--fs-body)}
+.inspector b{color:var(--ink)}
+
+/* Пошаговая сборка примера */
+.stepper-box{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.step-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.step-pill{font:600 var(--fs-hint) var(--body);padding:5px 10px;border-radius:20px;border:1.5px solid var(--control);background:var(--card);color:var(--mut);cursor:pointer}
+.step-pill.done{background:var(--paper);border-color:var(--mut);color:var(--ink)}
+.step-view{background:var(--wash);border-radius:8px;padding:13px 15px;font-size:var(--fs-body)}
+.step-math{font:700 var(--fs-body) var(--mono);margin-bottom:6px;color:var(--ink)}
+
+/* Сетка объяснения и ловушек */
+.cycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.box{background:var(--card);border:2px solid var(--bd);border-radius:8px;padding:13px 15px}
+.box .tag{display:inline-block;font:600 var(--fs-meta) var(--body);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:4px;margin-bottom:7px;background:var(--wash);color:var(--mut)}
+
+/* Дроби и логарифмы */
+.log{display:inline-block;font-family:var(--mono);font-weight:700;white-space:nowrap}
+.log sub{font-size:.66em;line-height:0;margin:0 .12em 0 .06em;color:inherit}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .18em;font-size:.82em}
+.frac>span:first-child{border-bottom:1.8px solid currentColor;padding:0 4px 2px}
+.frac>span:last-child{padding:2px 4px 0}
+.abs{border-left:1.8px solid currentColor;border-right:1.8px solid currentColor;padding:0 4px;border-radius:2px}
+.cond{font:500 var(--fs-hint) var(--mono);color:var(--mut)}
+code{font:600 var(--fs-code) var(--mono);background:var(--bg);padding:2px 6px;border-radius:5px}
+
+/* Лаборатория */
+.lab{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:14px 16px;margin:12px 0}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font:600 var(--fs-meta) var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.lab-head b{color:var(--ink)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px;margin-bottom:10px}
+.sl{background:var(--paper);border-radius:6px;padding:8px 10px}
+.sl label{display:flex;justify-content:space-between;font:600 var(--fs-hint) var(--mono);margin-bottom:4px}
+.sl input[type=range]{width:100%;accent-color:var(--ink)}
+.lab-out{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--wash);border-radius:6px;padding:10px 14px}
+.lab-note{font-size:var(--fs-hint);color:var(--mut)}
+.lab-val{font:700 var(--fs-body) var(--mono)}
+.fb.ok,.fb.bad{color:var(--ink)}
+.fb.ok:not(:empty)::before{content:"✓";display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-right:.4em;border-radius:50%;background:var(--wash);color:var(--ink);font-weight:700}
+.fb.bad:not(:empty)::before{content:"! "}
+
+/* Задания */
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:12px 0}
+.task{background:var(--card);border:2px solid var(--bd);border-radius:8px;padding:12px 14px;transition:.2s}
+.task.ok{background:var(--wash)}
+.task.bad{border-color:var(--bad)}
+.task-q{font:600 var(--fs-body) var(--body);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-q b{font-family:var(--mono);color:var(--ink)}
+.task-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.task input{font:700 var(--fs-body) var(--mono);padding:6px 10px;border:2px solid var(--control);border-radius:6px;background:var(--card);color:var(--ink);width:125px}
+.task .fb{font:600 var(--fs-hint) var(--body);margin-top:6px;min-height:18px}
+.hint-txt{font-size:var(--fs-hint);color:var(--mut);margin-top:6px;background:var(--paper);padding:6px 10px;border-radius:5px;display:none}
+.hint-txt.on{display:block}
+
+/* Шпаргалка и обзор */
+.cheat{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--bd);border-radius:8px;overflow:hidden;font-size:var(--fs-hint)}
+.cheat th,.cheat td{border:1px solid var(--bd);padding:9px 11px;text-align:left;vertical-align:middle}
+.cheat th{background:var(--wash);color:var(--ink);font:600 var(--fs-hint) var(--mono)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:12px 0}
+.part{padding:15px;border-radius:6px;background:var(--wash)}
+.tip{background:var(--paper);border-radius:6px;padding:11px 15px 11px 20px;margin:12px 0}
+
+/* Режим «На доске» */
+.board-mode .cycle-grid,
+.board-mode .lab,
+.board-mode .tasks,
+.board-mode .tasks-head{display:none!important}
+.board-mode .ftok>.expression{font-size:clamp(22px,4vw,var(--fs-hero))}
+
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{40%{transform:scale(1.22)}}
+@media(max-width:1050px){
+  .tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+  #nav{position:static;flex-direction:row;align-items:flex-start;padding-bottom:6px}
+  .nav-toggle{width:auto;flex:0 0 auto}
+  .nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;max-height:none}
+  .nav-list>button span{display:none}
+  #nav .nav-list>button{flex:0 0 auto;padding:4px}
+  .cycle-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){.tm{width:calc(100% - 20px);margin:10px auto 24px}}
+body.material-page{margin:0}
+.intro{width:min(1440px,calc(100% - 48px));margin:24px auto 0}
+.intro h1{margin:0 0 12px;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--head)}
+.tm{overflow-wrap:anywhere}
+.tm :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ftok{font:inherit;color:inherit;display:inline-block}
+.ftok,.mode-btn,.step-pill,.task input,#nav .nav-list>button{min-height:44px}
+.ftok[aria-pressed=true]{box-shadow:inset 0 -4px var(--sage)}
+@media(hover:hover){
+  .ftok:hover,.step-pill:hover,.mode-btn:hover{box-shadow:inset 0 -4px var(--warm-hover)}
+}
+.ftok:active,.step-pill:active,.mode-btn:active{box-shadow:inset 0 -4px var(--warm-press)}
+.lab-head{flex-wrap:wrap;font:600 var(--fs-hint) var(--body);text-transform:none;letter-spacing:normal}
+.task-q{display:block}.task input{width:100%;min-width:0}
+.task-row .btn{flex:1 1 auto;margin:0}
+.table-wrap{overflow:auto}
+.cheat{min-width:720px}
+.cheat tr>:first-child{width:1%;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.cheat td:nth-child(2){min-width:200px}
+@media(max-width:680px){
+  .intro{width:calc(100% - 20px)}
+  .tm:fullscreen{padding:10px}
+  .card,.formula-stage,.stepper-box,.lab{padding:12px}
+  .top h2{min-width:0}
+  .pn,.step-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .pn>.btn,.step-controls>.btn{margin-inline:0;padding-inline:4px}
+  .mode-switch{display:grid;width:100%}
+  .formula-canvas{gap:4px;padding-inline:0}
+  .ftok{padding-inline:4px}
+}
+@media print{body{background:var(--card)}#nav,.bar,.pn,.lab,.btn,.mode-switch{display:none!important}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:none;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Логарифмы",
+  "description": "Узнайте, как связаны логарифмы и степени. Разберите 11 формул на примерах, меняйте числа ползунками и проверьте себя в 33 заданиях с подсказками.",
+  "url": "https://tolk.ldudnik.ru/shelves/mathematics/practicum/logarithms.html",
+  "inLanguage": "ru",
+  "learningResourceType": "Практикум",
+  "keywords": "логарифмы, основание логарифма, свойства логарифмов, степень, ОДЗ, переход к новому основанию",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tolk.ldudnik.ru/#website",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://tolk.ldudnik.ru/#organization",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  }
+}
+</script>
+</head>
+<body class="material-page">
+<header class="intro">
+  <h1 class="material-title">Логарифмы</h1>
+</header>
+<main class="tm" id="tm" data-embed-workspace>
+  <nav id="nav" aria-label="Содержание практикума">
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание">
+      <span class="label">Темы</span><span aria-hidden="true">◂</span>
+    </button>
+    <div class="nav-list" id="nav-list"></div>
+  </nav>
+  <div class="main">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="card" id="card"></div>
+  </div>
+</main>
+
+<script src="/assets/js/scene-navigation.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const E = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+
+const logF = (a, b) => `<span class="log">log<sub>${a}</sub>${b}</span>`;
+const fracF = (top, bot) => `<span class="frac"><span>${top}</span><span>${bot}</span></span>`;
+
+
+function checkTask(input, expectedList, hintEl, fbEl, cardEl, explanation) {
+  const raw = input.value.trim().toLowerCase().replace(/−/g, '-').replace(/х/g, 'x')
+    .replace(/к/g, 'k').replace(/\s+/g, '').replace(',', '.')
+    .replace(/lg\((\d+)\)/g, 'lg$1').replace(/(\d)[·*]log/g, '$1log');
+  input.setAttribute('aria-invalid', 'true');
+  if (!raw) {
+    fbEl.className = 'fb bad'; fbEl.textContent = 'Введите ответ.';
+    cardEl.classList.remove('ok'); cardEl.classList.add('bad'); return;
+  }
+  const ok = !/\d\s+\d/.test(input.value) && expectedList.some(exp => {
+    if (typeof exp === 'number') {
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?\d+)?$/.test(raw)) return false;
+      const [num, den = 1] = raw.split('/').map(Number);
+      return Number.isFinite(num) && Number.isFinite(den) && den !== 0 && Math.abs(num / den - exp) < 1e-6;
+    }
+    return raw === exp.toLowerCase().replace(/\s+/g, '').replace(',', '.');
+  });
+  if (ok) {
+    input.removeAttribute('aria-invalid');
+    cardEl.classList.remove('bad'); cardEl.classList.add('ok');
+    fbEl.className = 'fb ok'; fbEl.textContent = `Верно. ${explanation}`;
+  } else {
+    cardEl.classList.remove('ok'); cardEl.classList.add('bad');
+    fbEl.className = 'fb bad'; fbEl.textContent = 'Ответ неверный. Проверьте решение по подсказке.';
+    hintEl.classList.add('on');
+    cardEl.querySelector('[aria-controls]').setAttribute('aria-expanded', 'true');
+  }
+}
+
+function renderFormulaStage(f, d) {
+  const modes = [
+    { id: 'parts', label: 'Части формулы' },
+    { id: 'reverse', label: 'Обратное чтение' },
+    { id: 'board', label: 'Режим «На доске»' }
+  ];
+  const stage = $('#formula-stage', d);
+  let activeMode = 'parts';
+  let activeTok = 0;
+
+  const paint = () => {
+    const isBoard = activeMode === 'board';
+    d.classList.toggle('board-mode', isBoard);
+
+    const toksHtml = f.tokens.map((t, i) => `
+      <button type="button" class="ftok role-${t.role} ${i === activeTok ? 'on' : ''}" aria-pressed="${i === activeTok}" data-ti="${i}" title="${t.name}"><span class="expression">${t.html}</span></button>
+    `).join('');
+
+    const cur = f.tokens[activeTok] || f.tokens[0];
+    const inspText = activeMode === 'reverse'
+      ? `<b>Обратное чтение:</b> ${f.reverseNote}`
+      : `<b>${cur.name}:</b> ${cur.desc}`;
+
+    const focused = stage.contains(document.activeElement) ? document.activeElement.dataset : null;
+    stage.innerHTML = `
+      <div class="stage-top">
+        <span class="stage-badge">Формула</span>
+        <div class="mode-switch">
+          ${modes.map(m => `<button type="button" class="mode-btn ${m.id === activeMode ? 'on' : ''}" aria-pressed="${m.id === activeMode}" data-m="${m.id}">${m.label}</button>`).join('')}
+        </div>
+      </div>
+      <div class="formula-canvas">${toksHtml}</div>
+      <div class="cond">${f.cond}</div>
+      <div class="inspector" aria-live="polite">${inspText}</div>
+    `;
+
+    if (focused) $(focused.m ? `[data-m="${focused.m}"]` : `[data-ti="${focused.ti}"]`, stage)?.focus({preventScroll:true});
+    stage.querySelectorAll('.ftok').forEach(btn => {
+      btn.onclick = () => { activeTok = +btn.dataset.ti; activeMode = activeMode === 'board' ? 'board' : 'parts'; paint(); };
+    });
+    stage.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.onclick = () => { activeMode = btn.dataset.m; paint(); };
+    });
+  };
+  paint();
+}
+
+function renderStepper(f, d) {
+  const box = $('#stepper-box', d);
+  let idx = 0;
+
+  const paint = () => {
+    const s = f.steps[idx];
+    const focused = box.contains(document.activeElement) ? document.activeElement.id : null;
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <h3 style="margin:0">Разбор примера по шагам</h3>
+        <div class="step-controls">
+          <button type="button" class="btn s" aria-label="Предыдущий шаг" id="st-prev" ${idx === 0 ? 'disabled' : ''}>← Шаг</button>
+          <button type="button" class="btn p" aria-label="Следующий шаг" id="st-next" ${idx === f.steps.length - 1 ? 'disabled' : ''}>Шаг →</button>
+        </div>
+      </div>
+      <div class="step-pills">
+        ${f.steps.map((st, i) => `<button type="button" class="step-pill ${i === idx ? 'on' : i < idx ? 'done' : ''}" aria-pressed="${i === idx}" data-si="${i}">${i + 1}. ${st.short}</button>`).join('')}
+      </div>
+      <div class="step-view" aria-live="polite">
+        <div class="step-math">${s.math}</div>
+        <div>${s.why}</div>
+      </div>
+    `;
+    if (focused !== null) {
+      const button = focused && $('#' + focused, box);
+      (button && !button.disabled ? button : $('.step-pill.on', box)).focus({preventScroll:true});
+    }
+    box.querySelectorAll('.step-pill').forEach(b => b.onclick = () => { idx = +b.dataset.si; paint(); });
+    $('#st-prev', box).onclick = () => { if (idx > 0) { idx--; paint(); } };
+    $('#st-next', box).onclick = () => { if (idx < f.steps.length - 1) { idx++; paint(); } };
+  };
+  paint();
+}
+
+function formulaCardHtml(f) {
+  const tasksHtml = f.tasks.map((t, i) => `
+    <div class="task" id="tk-${i}">
+      <div class="task-q" id="tq-${i}"><b>${i + 1}.</b> ${t.q}</div>
+      <div class="task-row">
+        <input type="text" id="ti-${i}" aria-labelledby="tq-${i}" aria-describedby="thx-${i} tfb-${i}" placeholder="${t.ph || 'ответ'}" autocomplete="off">
+        <button class="btn p" type="button" id="tb-${i}">Проверить</button>
+        <button class="btn t" type="button" aria-expanded="false" aria-controls="thx-${i}" id="th-${i}">Подсказка</button>
+      </div>
+      <div class="hint-txt" id="thx-${i}">${t.hint}</div>
+      <div class="fb" role="status" id="tfb-${i}"></div>
+    </div>`).join('');
+
+  return `
+    <div id="formula-stage" class="formula-stage"></div>
+
+    <div class="cycle-grid">
+      <div class="box exp">
+        <span class="tag">Как это работает</span>
+        <p style="margin:0">${f.exp}</p>
+      </div>
+      <div class="box trap">
+        <span class="tag">На что обратить внимание</span>
+        <p style="margin:0">${f.trap}</p>
+      </div>
+    </div>
+
+    <div id="stepper-box" class="stepper-box"></div>
+
+    <div class="lab">
+      <div class="lab-head"><span>Проверьте на числах</span><b id="lab-tag"></b></div>
+      <div id="lab-body"></div>
+    </div>
+
+    <div class="tasks-head" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px">
+      <h3 style="margin:0">Самопроверка</h3>
+      <div>
+        <button class="btn t" type="button" id="chk-all">Проверить все</button>
+        <button class="btn" type="button" id="clr-all">Очистить</button>
+      </div>
+    </div>
+    <p>Вычислите значения или запишите ответ по условию. Дроби вводите через косую черту, например 3/4.</p>
+    <div class="tasks">${tasksHtml}</div>
+  `;
+}
+
+const FORMULAS = [
+  {
+    title: 'Определение логарифма',
+    exp: 'Логарифм числа b по основанию a показывает, в какую степень нужно возвести a, чтобы получить b. Например, 2⁵ = 32, поэтому log₂ 32 = 5.',
+    trap: 'ОДЗ — область допустимых значений. Основание должно быть положительным и отличным от 1. Аргумент тоже должен быть положительным.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, b > 0; c ∈ ℝ',
+    reverseNote: 'Если a<sup>c</sup> = b, то logₐ b = c. Например, из 2⁵ = 32 следует log₂ 32 = 5.',
+    tokens: [
+      { html: logF('a', 'b'), role: 'arg', name: 'Логарифм', desc: 'Показатель степени, в который нужно возвести a, чтобы получить b.' },
+      { html: '=', role: 'res', name: 'Равенство', desc: 'Значение логарифма равно c.' },
+      { html: 'c', role: 'pow', name: 'Значение c', desc: 'Может быть положительным, отрицательным или нулём.' },
+      { html: '⇔', role: 'res', name: 'В обе стороны', desc: 'Можно переходить от логарифма к степени и обратно.' },
+      { html: 'a<sup>c</sup> = b', role: 'base', name: 'Степенная форма', desc: 'Быстрая проверка ответа: подставьте найденное c и сверьте с b.' }
+    ],
+    steps: [
+      { short: 'Вопрос', math: `${logF('2', '32')} = ?`, why: 'В какую степень нужно возвести 2, чтобы получить 32?' },
+      { short: 'Подбор', math: '2<sup>5</sup> = 32', why: 'Произведение пяти двоек равно 32.' },
+      { short: 'Ответ', math: `${logF('2', '32')} = 5`, why: 'Показатель степени и есть значение логарифма.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">2</b></label><input id="ls-a" type="range" min="2" max="5" value="2"></div>
+          <div class="sl"><label for="ls-c"><span>c</span><b id="lv-c">5</b></label><input id="ls-c" type="range" min="-2" max="5" value="5"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span id="l-note" class="lab-note"></span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value, c = +$('#ls-c', host).value;
+        $('#lv-a', host).textContent = a; $('#lv-c', host).textContent = c;
+        const bStr = c < 0 ? fracF('1', Math.pow(a, -c)) : String(Math.pow(a, c));
+        $('#l-res', host).innerHTML = `${logF(a, bStr)} = ${c}`;
+        tag.textContent = 'Степенная форма';
+        $('#l-note', host).innerHTML = `${a}<sup>${c}</sup> = ${bStr}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `Вычислите ${logF('3', '81')}`, ans: [4], hint: 'Представьте 81 как степень тройки.', exp: '3⁴ = 81, поэтому ответ равен 4.' },
+      { q: `Вычислите ${logF('5', fracF('1', '25'))}`, ans: [-2], hint: 'Запишите 25 как степень пятёрки. У дроби с единицей в числителе показатель меняет знак.', exp: '5⁻² = 1/25.' },
+      { q: `При каких x определён ${logF('4', '(x − 3)')}?`, ans: ['x>3', '>3'], hint: 'Аргумент логарифма должен быть положительным.', exp: 'Из x − 3 > 0 следует x > 3.' }
+    ]
+  },
+  {
+    title: 'Основное логарифмическое тождество',
+    exp: 'По определению логарифма, если возвести a в степень logₐ b, получится b.',
+    trap: 'Если перед логарифмом стоит множитель, сначала внесите его в показатель степени аргумента.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, b > 0',
+    reverseNote: 'Любое b > 0 можно представить как степень числа a с показателем logₐ b.',
+    tokens: [
+      { html: `a<sup>${logF('a', 'b')}</sup>`, role: 'pow', name: 'Степень', desc: 'Основание степени a совпадает с основанием логарифма в показателе.' },
+      { html: '=', role: 'res', name: 'Равенство', desc: 'Обратные операции снимают друг друга.' },
+      { html: 'b', role: 'arg', name: 'Аргумент b', desc: 'Итоговое значение выражения.' }
+    ],
+    steps: [
+      { short: 'Исходное', math: `3<sup>2·${logF('3', '5')}</sup>`, why: 'Перед логарифмом стоит множитель 2.' },
+      { short: 'Вносим 2', math: `3<sup>${logF('3', '5<sup>2</sup>')}</sup> = 3<sup>${logF('3', '25')}</sup>`, why: 'Поднимаем множитель в степень аргумента.' },
+      { short: 'Ответ', math: '25', why: 'Основание степени и основание логарифма равны 3. По тождеству получаем 25.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">7</b></label><input id="ls-a" type="range" min="2" max="10" value="7"></div>
+          <div class="sl"><label for="ls-b"><span>b</span><b id="lv-b">11</b></label><input id="ls-b" type="range" min="1" max="30" value="11"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">совпадение оснований</span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value, b = +$('#ls-b', host).value;
+        $('#lv-a', host).textContent = a; $('#lv-b', host).textContent = b;
+        $('#l-res', host).innerHTML = `${a}<sup>${logF(a, b)}</sup> = ${b}`;
+        tag.textContent = `ответ: ${b}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `6<sup>${logF('6', '19')}</sup>`, ans: [19], hint: 'Сравните основания степени и логарифма.', exp: 'Основания равны 6. По тождеству получаем 19.' },
+      { q: `3<sup>2·${logF('3', '5')}</sup>`, ans: [25], hint: 'Внесите множитель 2 в показатель степени пятёрки.', exp: 'По тождеству получаем 5² = 25.' },
+      { q: `4<sup>${logF('2', '5')}</sup>`, ans: [25], hint: 'Запишите 4 как степень двойки.', exp: '4 = 2². По тождеству получаем 5² = 25.' }
+    ]
+  },
+  {
+    title: 'Логарифм единицы',
+    exp: 'Для любого допустимого основания a верно равенство a⁰ = 1.',
+    trap: 'Сравните: log₂ 1 = 0, а log₂ 2 = 1.',
+    cond: 'ОДЗ: a > 0, a ≠ 1',
+    reverseNote: 'Ноль можно записать как logₐ 1.',
+    tokens: [
+      { html: logF('a', '1'), role: 'arg', name: 'Логарифм единицы', desc: 'Аргумент равен 1 при любом допустимом основании a.' },
+      { html: '=', role: 'res', name: 'Равно', desc: 'Связывает выражение с нулём.' },
+      { html: '0', role: 'pow', name: 'Ноль', desc: 'Потому что a⁰ = 1.' }
+    ],
+    steps: [
+      { short: 'Выражение', math: `4·${logF('13', '1')} + 9`, why: 'Сначала вычисляем логарифм единицы.' },
+      { short: 'Подстановка', math: '4·0 + 9', why: 'log₁₃ 1 = 0.' },
+      { short: 'Ответ', math: '9', why: '0 + 9 = 9.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">8</b></label><input id="ls-a" type="range" min="2" max="20" value="8"></div>
+          <div class="sl"><label for="ls-k"><span>k</span><b id="lv-k">5</b></label><input id="ls-k" type="range" min="1" max="10" value="5"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">k · 0 = 0</span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value, k = +$('#ls-k', host).value;
+        $('#lv-a', host).textContent = a; $('#lv-k', host).textContent = k;
+        $('#l-res', host).innerHTML = `${k}·${logF(a, '1')} = 0`;
+        tag.textContent = 'всегда 0';
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('8', '1')}`, ans: [0], hint: 'В какую степень нужно возвести 8, чтобы получить 1?', exp: '8⁰ = 1, поэтому логарифм равен нулю.' },
+      { q: `5·${logF('0,3', '1')} − 2`, ans: [-2], hint: 'Сначала найдите логарифм единицы.', exp: '5 · 0 − 2 = −2.' },
+      { q: `${logF('7', '(5 − 4)')}`, ans: [0], hint: 'Вычислите выражение в скобках.', exp: '5 − 4 = 1, а log₇ 1 = 0.' }
+    ]
+  },
+  {
+    title: 'Логарифм основания',
+    exp: 'При любом допустимом основании a верно равенство a¹ = a.',
+    trap: 'Чтобы записать единицу в виде логарифма, возьмите одинаковые основание и аргумент. Например, 1 = log₂ 2.',
+    cond: 'ОДЗ: a > 0, a ≠ 1',
+    reverseNote: 'Единицу можно записать как logₐ a, выбрав нужное основание.',
+    tokens: [
+      { html: logF('a', 'a'), role: 'base', name: 'Совпадение', desc: 'Основание и аргумент одинаковы.' },
+      { html: '=', role: 'res', name: 'Равно', desc: 'Переход к значению.' },
+      { html: '1', role: 'pow', name: 'Единица', desc: 'Потому что a¹ = a.' }
+    ],
+    steps: [
+      { short: 'Сумма', math: `${logF('9', '9')} + ${logF('9', '81')}`, why: 'Оба логарифма имеют основание 9.' },
+      { short: 'Значения', math: '1 + 2', why: 'log₉ 9 = 1, а 9² = 81.' },
+      { short: 'Ответ', math: '3', why: 'Складываем результаты.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">17</b></label><input id="ls-a" type="range" min="2" max="30" value="17"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">a¹ = a</span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value; $('#lv-a', host).textContent = a;
+        $('#l-res', host).innerHTML = `${logF(a, a)} = 1`; tag.textContent = 'всегда 1';
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('17', '17')}`, ans: [1], hint: 'Сравните основание и аргумент.', exp: '17¹ = 17, поэтому ответ равен 1.' },
+      { q: `3·${logF('2', '2')} + ${logF('2', '8')}`, ans: [6], hint: 'Запишите 8 как степень двойки.', exp: '3 · 1 + 3 = 6.' },
+      { q: `${logF('5', '125')} − ${logF('5', '5')}`, ans: [2], hint: 'Запишите 125 как степень пятёрки.', exp: '5³ = 125, поэтому разность равна 3 − 1 = 2.' }
+    ]
+  },
+  {
+    title: 'Логарифм произведения',
+    exp: 'При умножении степеней с одинаковым основанием их показатели складываются. Поэтому логарифм произведения равен сумме логарифмов множителей.',
+    trap: 'Для суммы такого правила нет. Например, log₂(4 + 4) = 3, а log₂ 4 + log₂ 4 = 4.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, x > 0, y > 0',
+    reverseNote: 'Сумму логарифмов с общим основанием можно записать как логарифм произведения.',
+    tokens: [
+      { html: logF('a', 'xy'), role: 'arg', name: 'Произведение', desc: 'Множители внутри аргумента.' },
+      { html: '=', role: 'res', name: 'Раскрытие', desc: 'Переход от умножения к сложению.' },
+      { html: logF('a', 'x'), role: 'base', name: 'Первый логарифм', desc: 'Относится к x.' },
+      { html: '+', role: 'pow', name: 'Плюс', desc: 'Сумма вместо произведения.' },
+      { html: logF('a', 'y'), role: 'base', name: 'Второй логарифм', desc: 'Относится к y.' }
+    ],
+    steps: [
+      { short: 'Сумма', math: `${logF('6', '12')} + ${logF('6', '18')}`, why: 'Основания совпадают. Применяем правило произведения.' },
+      { short: 'Произведение', math: `${logF('6', '12·18')} = ${logF('6', '216')}`, why: '12 · 18 = 216.' },
+      { short: 'Ответ', math: '3', why: '6³ = 216.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-x"><span>x</span><b id="lv-x">3</b></label><input id="ls-x" type="range" min="1" max="12" value="3"></div>
+          <div class="sl"><label for="ls-y"><span>y</span><b id="lv-y">4</b></label><input id="ls-y" type="range" min="1" max="12" value="4"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span id="l-note" class="lab-note"></span></div>`;
+      const upd = () => {
+        const x = +$('#ls-x', host).value, y = +$('#ls-y', host).value;
+        $('#lv-x', host).textContent = x; $('#lv-y', host).textContent = y;
+        $('#l-res', host).innerHTML = `lg(${x}·${y}) = lg(${x}) + lg(${y})`;
+        tag.textContent = `xy = ${x * y}`;
+        $('#l-note', host).textContent = `lg(xy) ≈ ${(Math.log10(x*y)).toFixed(3).replace('.', ',')}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('12', '3')} + ${logF('12', '4')}`, ans: [1], hint: 'Перемножьте аргументы.', exp: '3 · 4 = 12, а log₁₂ 12 = 1.' },
+      { q: `${logF('2', '6')} + ${logF('2', fracF('2', '3'))}`, ans: [2], hint: 'Умножьте 6 на дробь и сократите результат.', exp: '6 · (2/3) = 4, а log₂ 4 = 2.' },
+      { q: `lg 25 + lg 4`, ans: [2], hint: 'Используйте правило произведения и вспомните, что основание lg равно 10.', exp: '25 · 4 = 100, а 10² = 100.' }
+    ]
+  },
+  {
+    title: 'Логарифм частного',
+    exp: 'При делении степеней с одинаковым основанием из показателя числителя вычитают показатель знаменателя.',
+    trap: 'Порядок важен: из логарифма числителя вычитают логарифм знаменателя.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, x > 0, y > 0',
+    reverseNote: 'Разность логарифмов с общим основанием можно записать как логарифм частного.',
+    tokens: [
+      { html: logF('a', fracF('x', 'y')), role: 'arg', name: 'Частное', desc: 'Деление x на y внутри логарифма.' },
+      { html: '=', role: 'res', name: 'Переход', desc: 'Замена деления на разность.' },
+      { html: logF('a', 'x'), role: 'base', name: 'Числитель', desc: 'Идёт с плюсом.' },
+      { html: '−', role: 'pow', name: 'Минус', desc: 'Разность вместо частного.' },
+      { html: logF('a', 'y'), role: 'base', name: 'Знаменатель', desc: 'Идёт с минусом.' }
+    ],
+    steps: [
+      { short: 'Разность', math: `${logF('3', '162')} − ${logF('3', '6')}`, why: 'Основания 3 совпадают.' },
+      { short: 'Деление', math: `${logF('3', fracF('162', '6'))} = ${logF('3', '27')}`, why: '162 / 6 = 27.' },
+      { short: 'Ответ', math: '3', why: '3³ = 27.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-x"><span>x</span><b id="lv-x">75</b></label><input id="ls-x" type="range" min="10" max="150" value="75"></div>
+          <div class="sl"><label for="ls-y"><span>y</span><b id="lv-y">3</b></label><input id="ls-y" type="range" min="1" max="30" value="3"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span id="l-note" class="lab-note"></span></div>`;
+      const upd = () => {
+        const x = +$('#ls-x', host).value, y = +$('#ls-y', host).value;
+        $('#lv-x', host).textContent = x; $('#lv-y', host).textContent = y;
+        $('#l-res', host).innerHTML = `lg(${x}/${y}) = lg(${x}) − lg(${y})`;
+        tag.textContent = `x/y ≈ ${(x / y).toFixed(2).replace('.', ',')}`;
+        $('#l-note', host).textContent = `lg(x/y) ≈ ${(Math.log10(x/y)).toFixed(3).replace('.', ',')}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('5', '75')} − ${logF('5', '3')}`, ans: [2], hint: 'Разделите 75 на 3.', exp: '75 / 3 = 25, а 5² = 25.' },
+      { q: `${logF('2', '56')} − ${logF('2', '7')}`, ans: [3], hint: 'Разделите 56 на 7.', exp: '56 / 7 = 8, а 2³ = 8.' },
+      { q: `lg 300 − lg 3`, ans: [2], hint: 'Найдите частное аргументов.', exp: '300 / 3 = 100, а lg 100 = 2.' }
+    ]
+  },
+  {
+    title: 'Логарифм степени',
+    exp: 'При x > 0 показатель p можно вынести за знак логарифма как множитель.',
+    trap: 'Для x ≠ 0 верно logₐ(x²) = 2 · logₐ|x|. При x < 0 модуль равен −x. При x = 0 логарифм не определён.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, x > 0, p ∈ ℝ',
+    reverseNote: 'Множитель перед логарифмом можно внести в показатель степени аргумента.',
+    tokens: [
+      { html: logF('a', 'x<sup>p</sup>'), role: 'arg', name: 'Степень внутри', desc: 'Аргумент логарифма — число x в степени p.' },
+      { html: '=', role: 'res', name: 'Вынос', desc: 'Показатель становится множителем.' },
+      { html: 'p', role: 'pow', name: 'Множитель p', desc: 'При чётном показателе проверяйте знак x.' },
+      { html: '·', role: 'res', name: 'Умножение', desc: 'Связь с оставшимся логарифмом.' },
+      { html: logF('a', 'x'), role: 'base', name: 'Базовый логарифм', desc: 'Остаётся после выноса.' }
+    ],
+    steps: [
+      { short: 'Исходное', math: `${logF('2', '8<sup>4</sup>')}`, why: 'Выносим 4 вперёд.' },
+      { short: 'Вынос', math: `4·${logF('2', '8')}`, why: 'log₂ 8 = 3.' },
+      { short: 'Ответ', math: '12', why: '4 · 3 = 12.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-p"><span>p</span><b id="lv-p">4</b></label><input id="ls-p" type="range" min="1" max="6" value="4"></div>
+          <div class="sl"><label for="ls-l"><span>log₂ x</span><b id="lv-l">3</b></label><input id="ls-l" type="range" min="-2" max="5" value="3"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">p · log₂ x</span></div>`;
+      const upd = () => {
+        const p = +$('#ls-p', host).value, l = +$('#ls-l', host).value;
+        $('#lv-p', host).textContent = p; $('#lv-l', host).textContent = l;
+        $('#l-res', host).textContent = `${p} · ${l < 0 ? `(${l})` : l} = ${p*l}`; tag.textContent = `= ${p*l}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('3', '9<sup>5</sup>')}`, ans: [10], hint: 'Вынесите показатель 5 и запишите 9 как степень тройки.', exp: '5 · log₃ 9 = 5 · 2 = 10.' },
+      { q: `${fracF('1', '2')}·${logF('7', '49')}`, ans: [1], hint: 'Запишите 49 как степень семёрки.', exp: 'Половина от log₇ 49 равна 2 / 2 = 1.' },
+      { q: `Вынесите показатель степени: log₅(x²), если x < 0. Запишите логарифм в виде log_5(...).`, ans: ['2log_5(-x)', '2log5(-x)'], hint: 'При x < 0 число −x положительно, а его квадрат равен x².', exp: 'При x < 0 модуль x равен −x. Получаем 2 · log₅(−x).' }
+    ]
+  },
+  {
+    title: 'Степень в основании логарифма',
+    exp: 'Если основание равно a<sup>k</sup>, разделите логарифм по основанию a на k.',
+    trap: 'В формуле для log<sub>aᵏ</sub>(xᵐ) коэффициент равен m/k. При k = 0 основание равно 1.',
+    cond: 'ОДЗ: a > 0, a ≠ 1, k ≠ 0, x > 0',
+    reverseNote: 'Деление на k можно заменить возведением основания логарифма в степень k.',
+    tokens: [
+      { html: logF('a<sup>k</sup>', 'x'), role: 'base', name: 'Степень в основании', desc: 'Основание записано как a<sup>k</sup>.' },
+      { html: '=', role: 'res', name: 'Переход', desc: 'Показатель уходит в знаменатель.' },
+      { html: fracF('1', 'k'), role: 'pow', name: 'Дробь 1/k', desc: 'Множитель перед логарифмом.' },
+      { html: '·', role: 'res', name: 'Умножение', desc: 'Умножаем логарифм на 1/k.' },
+      { html: logF('a', 'x'), role: 'arg', name: 'Упрощённый логарифм', desc: 'Основание стало a.' }
+    ],
+    steps: [
+      { short: 'Степени', math: `${logF('3<sup>3</sup>', '3<sup>2</sup>')}`, why: '27 = 3³, 9 = 3².' },
+      { short: 'Дробь', math: `${fracF('2', '3')}·${logF('3', '3')}`, why: 'Степень аргумента в числитель, основания — в знаменатель.' },
+      { short: 'Ответ', math: fracF('2', '3'), why: 'log₃ 3 = 1.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-m"><span>m</span><b id="lv-m">2</b></label><input id="ls-m" type="range" min="1" max="6" value="2"></div>
+          <div class="sl"><label for="ls-k"><span>k</span><b id="lv-k">3</b></label><input id="ls-k" type="range" min="1" max="6" value="3"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">m/k</span></div>`;
+      const upd = () => {
+        const m = +$('#ls-m', host).value, k = +$('#ls-k', host).value;
+        $('#lv-m', host).textContent = m; $('#lv-k', host).textContent = k;
+        $('#l-res', host).innerHTML = `${logF(`2<sup>${k}</sup>`, `2<sup>${m}</sup>`)} = ${fracF(m, k)} ≈ ${(m/k).toFixed(2).replace('.', ',')}`; tag.textContent = `${m}/${k}`;
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('16', '4')}`, ans: [0.5, '1/2'], hint: 'Запишите 16 как степень четвёрки.', exp: '16 = 4², поэтому log₁₆ 4 = 1/2.' },
+      { q: `${logF('125', '25')}`, ans: [2/3], hint: 'Представьте оба числа как степени пятёрки.', exp: '25 = 5², 125 = 5³. Отношение показателей равно 2/3.' },
+      { q: `${logF('32', '16')}`, ans: ['4/5', 0.8], hint: 'Представьте оба числа как степени двойки.', exp: '16 = 2⁴, 32 = 2⁵. Отношение показателей равно 4/5.' }
+    ]
+  },
+  {
+    title: 'Переход к новому основанию',
+    exp: 'Чтобы перейти к основанию c, разделите логарифм аргумента b на логарифм основания a. Оба логарифма берутся по основанию c.',
+    trap: 'В знаменателе стоит логарифм исходного основания a. Он отличен от нуля, поскольку a ≠ 1.',
+    cond: 'ОДЗ: a, b, c > 0; a ≠ 1, c ≠ 1',
+    reverseNote: 'Частное двух логарифмов с основанием c можно записать как один логарифм. Аргумент знаменателя станет новым основанием.',
+    tokens: [
+      { html: logF('a', 'b'), role: 'arg', name: 'Исходный логарифм', desc: 'Нужно перевести в основание c.' },
+      { html: '=', role: 'res', name: 'Переход', desc: 'Замена на отношение логарифмов.' },
+      { html: fracF(logF('c', 'b'), logF('c', 'a')), role: 'base', name: 'Отношение', desc: 'Вверху — аргумент b, внизу — основание a.' }
+    ],
+    steps: [
+      { short: 'Частное', math: fracF(logF('3', '32'), logF('3', '2')), why: 'Одинаковое основание 3.' },
+      { short: 'Свёртка', math: logF('2', '32'), why: 'Аргумент логарифма в знаменателе равен 2. Это новое основание.' },
+      { short: 'Ответ', math: '5', why: '2⁵ = 32.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">7</b></label><input id="ls-a" type="range" min="2" max="12" value="7"></div>
+          <div class="sl"><label for="ls-b"><span>b</span><b id="lv-b">11</b></label><input id="ls-b" type="range" min="2" max="20" value="11"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">lg(b) / lg(a)</span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value, b = +$('#ls-b', host).value;
+        $('#lv-a', host).textContent = a; $('#lv-b', host).textContent = b;
+        const v = Math.log(b) / Math.log(a);
+        $('#l-res', host).innerHTML = `${logF(a,b)} ≈ ${v.toFixed(3).replace('.', ',')}`; tag.textContent = 'Основание 10';
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${fracF(logF('3', '32'), logF('3', '2'))}`, ans: [5], hint: 'Используйте формулу перехода к новому основанию справа налево.', exp: 'Частное равно log₂ 32 = 5.' },
+      { q: `${logF('4', '9')} · ${logF('3', '2')}`, ans: [1], hint: 'Представьте 4 и 9 как квадраты. Затем поменяйте основание и аргумент одного из логарифмов.', exp: 'log₄ 9 = log₂ 3. Его произведение с log₃ 2 равно 1.' },
+      { q: `Выразите log₇ 11 через десятичные логарифмы (lg). Используйте знак /.`, ans: ['lg11/lg7'], hint: 'В числителе запишите десятичный логарифм аргумента.', exp: 'По формуле перехода получаем lg 11 / lg 7.' }
+    ]
+  },
+  {
+    title: 'Взаимно обратные логарифмы',
+    exp: 'Если поменять местами основание и аргумент, получится число, обратное исходному логарифму.',
+    trap: 'При b = 1 исходный логарифм равен нулю. Делить на него нельзя, и основанием логарифма единица быть не может.',
+    cond: 'ОДЗ: a, b > 0; a ≠ 1, b ≠ 1',
+    reverseNote: 'Если разделить единицу на log<sub>b</sub> a, получится logₐ b.',
+    tokens: [
+      { html: logF('a', 'b'), role: 'arg', name: 'Прямой', desc: 'Основание a, аргумент b.' },
+      { html: '=', role: 'res', name: 'Равно', desc: 'Переворот дроби.' },
+      { html: fracF('1', logF('b', 'a')), role: 'base', name: 'Обратный', desc: 'Основание и аргумент поменялись местами.' }
+    ],
+    steps: [
+      { short: 'Произведение', math: `${logF('9', '4')} · ${logF('4', '9')}`, why: 'Второй множитель равен 1 / log₉ 4.' },
+      { short: 'Сокращение', math: fracF(logF('9', '4'), logF('9', '4')), why: 'Числитель равен знаменателю и отличен от нуля.' },
+      { short: 'Ответ', math: '1', why: 'Произведение равно 1.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-k"><span>k = log₂ x</span><b id="lv-k">2.81</b></label><input id="ls-k" type="range" min="1.5" max="5" step="0.01" value="2.81"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">x = 2<sup>k</sup></span></div>`;
+      const upd = () => {
+        const k = +$('#ls-k', host).value; $('#lv-k', host).textContent = k.toFixed(2).replace('.', ',');
+        $('#l-res', host).textContent = `logₓ 2 = 1 / k ≈ ${(1/k).toFixed(3).replace('.', ',')}`; tag.textContent = '1/k';
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `${logF('9', '4')} · ${logF('4', '9')}`, ans: [1], hint: 'Сравните основания и аргументы двух логарифмов.', exp: 'Логарифмы взаимно обратны, поэтому произведение равно 1.' },
+      { q: `Если log₂ 7 = k, то log₇ 2 = ?`, ans: ['1/k'], hint: 'При перестановке основания и аргумента произведение двух логарифмов равно единице.', exp: 'Разделите единицу на k. Получится 1/k.' },
+      { q: `${logF('3', '5')} · ${logF('5', '27')}`, ans: [3], hint: 'Перейдите во втором множителе к основанию 3.', exp: 'После сокращения остаётся log₃ 27 = 3.' }
+    ]
+  },
+  {
+    title: 'Перестановка основания степени и аргумента',
+    exp: 'Запишите a и b как степени числа c. В обеих частях получится степень с основанием c и показателем log<sub>c</sub> a · log<sub>c</sub> b.',
+    trap: 'Меняются местами только a и b. Основание логарифма c сохраняется.',
+    cond: 'ОДЗ: a, b, c > 0; c ≠ 1',
+    reverseNote: 'Поменяйте местами основание степени и аргумент логарифма. Это удобно, если новый логарифм легко вычислить.',
+    tokens: [
+      { html: 'a<sup>' + logF('c', 'b') + '</sup>', role: 'arg', name: 'Левая часть', desc: 'Основание a, в показателе log<sub>c</sub> b.' },
+      { html: '=', role: 'res', name: 'Инвариант', desc: 'Значение не меняется.' },
+      { html: 'b<sup>' + logF('c', 'a') + '</sup>', role: 'base', name: 'Правая часть', desc: 'a и b поменялись местами.' }
+    ],
+    steps: [
+      { short: 'Исходное', math: `2<sup>${logF('4', '81')}</sup>`, why: 'Меняем 2 и 81 местами.' },
+      { short: 'Перестановка', math: `81<sup>${logF('4', '2')}</sup> = 81<sup>1/2</sup>`, why: 'log₄ 2 = 1/2.' },
+      { short: 'Ответ', math: '9', why: 'Корень из 81 равен 9.' }
+    ],
+    lab(host, tag) {
+      host.innerHTML = `
+        <div class="sliders">
+          <div class="sl"><label for="ls-a"><span>a</span><b id="lv-a">2</b></label><input id="ls-a" type="range" min="2" max="6" value="2"></div>
+          <div class="sl"><label for="ls-b"><span>b</span><b id="lv-b">81</b></label><input id="ls-b" type="range" min="4" max="100" value="81"></div>
+        </div>
+        <div class="lab-out" role="status"><div class="lab-val" id="l-res"></div><span class="lab-note">c = 4</span></div>`;
+      const upd = () => {
+        const a = +$('#ls-a', host).value, b = +$('#ls-b', host).value;
+        $('#lv-a', host).textContent = a; $('#lv-b', host).textContent = b;
+        const v1 = Math.pow(a, Math.log(b)/Math.log(4));
+        $('#l-res', host).innerHTML = `${a}<sup>${logF(4,b)}</sup> = ${b}<sup>${logF(4,a)}</sup> ≈ ${v1.toFixed(2).replace('.', ',')}`; tag.textContent = 'Основание 4';
+      };
+      host.querySelectorAll('input').forEach(i => i.oninput = upd); upd();
+    },
+    tasks: [
+      { q: `13<sup>${logF('5', '25')}</sup>`, ans: [169], hint: 'Сначала найдите показатель степени. Представьте 25 как степень пятёрки.', exp: 'log₅ 25 = 2, поэтому получаем 13² = 169.' },
+      { q: `2<sup>${logF('4', '81')}</sup>`, ans: [9], hint: 'Поменяйте местами 2 и 81, сохранив основание 4.', exp: 'log₄ 2 = 1/2, а квадратный корень из 81 равен 9.' },
+      { q: `4<sup>${logF('5', '25')}</sup>`, ans: [16], hint: 'Представьте 25 как степень пятёрки.', exp: 'log₅ 25 = 2, поэтому получаем 4² = 16.' }
+    ]
+  }
+];
+
+const SCENES = [
+  {
+    t: 'Как устроен практикум',
+    h: `<p class="lead">Выберите тему и нажмите на часть формулы, чтобы увидеть пояснение. В режиме «Обратное чтение» разберите переход справа налево. Режим «На доске» оставляет формулу и пошаговый пример.</p>
+    <div class="trio">
+      <div class="part t"><h3>02–05. Основы</h3><p>Определение, тождество, logₐ 1 и logₐ a.</p></div>
+      <div class="part h"><h3>06–09. Свойства</h3><p>Произведение, частное, степень, степень в основании.</p></div>
+      <div class="part p"><h3>10–12. Преобразования</h3><p>Смена основания, взаимно обратные логарифмы и перестановка.</p></div>
+    </div>
+    <div class="tip t">В формулах lg — логарифм по основанию 10. Для перехода между темами используйте содержание, кнопки под карточкой или клавиши <code>←</code> / <code>→</code>.</div>`,
+    i() {}
+  },
+  ...FORMULAS.map(f => ({
+    t: f.title,
+    h: formulaCardHtml(f),
+    i(d) {
+      renderFormulaStage(f, d);
+      renderStepper(f, d);
+      f.lab($('#lab-body', d), $('#lab-tag', d));
+      f.tasks.forEach((t, i) => {
+        const inp = $(`#ti-${i}`, d), fb = $(`#tfb-${i}`, d), hint = $(`#thx-${i}`, d), card = $(`#tk-${i}`, d);
+        $(`#tb-${i}`, d).onclick = () => checkTask(inp, t.ans, hint, fb, card, t.exp);
+        const toggle = $(`#th-${i}`, d);
+        toggle.onclick = () => toggle.setAttribute('aria-expanded', String(hint.classList.toggle('on')));
+        inp.oninput = () => {
+          inp.removeAttribute('aria-invalid');
+          fb.textContent = '';
+          card.classList.remove('ok', 'bad');
+        };
+        inp.onkeydown = e => { if (e.key === 'Enter') checkTask(inp, t.ans, hint, fb, card, t.exp); };
+      });
+      $('#chk-all', d).onclick = () => f.tasks.forEach((_, i) => $(`#tb-${i}`, d).click());
+      $('#clr-all', d).onclick = () => f.tasks.forEach((_, i) => {
+        const input = $(`#ti-${i}`, d);
+        input.value = ''; input.oninput();
+        $(`#th-${i}`, d).setAttribute('aria-expanded', 'false');
+        $(`#thx-${i}`, d).classList.remove('on'); $(`#tk-${i}`, d).classList.remove('ok', 'bad');
+      });
+    }
+  })),
+  {
+    t: 'Таблица формул',
+    h: `<p class="lead">ОДЗ — область допустимых значений. В таблице указаны условия, при которых верны обе части каждого равенства.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Таблица формул с горизонтальной прокруткой"><table class="cheat">
+      <thead><tr><th>№</th><th>Правило</th><th>ОДЗ</th><th>Комментарий</th></tr></thead>
+      <tbody>${FORMULAS.map((f, i) => `<tr><td><b>${i+1}</b></td><td><b>${f.title}</b><br>${f.tokens.map(t => t.html).join('')}</td><td>${f.cond}</td><td>${f.trap}</td></tr>`).join('')}</tbody>
+    </table></div>`,
+    i() {}
+  }
+];
+
+const nav = $('#nav'), navList = $('#nav-list'), seen = new Set();
+let card = $('#card'), cur = 0;
+const navToggle = $('#nav-toggle');
+navToggle.onclick = () => {
+  const collapsed = nav.classList.toggle('collapsed');
+  $('#tm').classList.toggle('nav-collapsed', collapsed);
+  navToggle.setAttribute('aria-expanded', String(!collapsed));
+  navToggle.setAttribute('aria-label', collapsed ? 'Развернуть содержание' : 'Свернуть содержание');
+  $('span[aria-hidden="true"]', navToggle).textContent = collapsed ? '▸' : '◂';
+};
+
+SCENES.forEach((s, k) => {
+  const b = E('button', '', `<b>${k+1}</b><span>${s.t}</span>`);
+  b.setAttribute('aria-label', `${k + 1}. ${s.t}`);
+  b.title = s.t; b.onclick = () => go(k); navList.appendChild(b);
+});
+
+function go(k, source = 'navigation') {
+  if (k < 0 || k >= SCENES.length || (source !== 'initial' && k === cur)) return;
+  seen.add(k);
+  cur = k;
+  [...navList.children].forEach((b, j) => { b.className = j === k ? 'on' : seen.has(j) ? 'seen' : ''; });
+  $('#bar').style.width = ((k + 1) / SCENES.length * 100) + '%';
+  const s = SCENES[k], n = card.cloneNode(false);
+  n.innerHTML = `<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? `<button class="btn fs" id="fs" type="button" title="На весь экран">⛶</button>` : ''}</div>
+    <div class="body">${s.h}</div>
+    <div class="pn"><button class="btn" id="pv" type="button" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" type="button" ${k < SCENES.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+  n.classList.remove('board-mode');
+  if (source !== 'initial') n.style.animation = 'none';
+  card.replaceWith(n); card = n;
+  $('#pv', n).onclick = () => go(k - 1, 'footer');
+  $('#nx', n).onclick = () => go(k + 1, 'footer');
+  const f = $('#fs', n);
+  if (f) {
+    f.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen()).catch(() => {});
+    updateFullscreen();
+  }
+  s.i(n);
+  sceneNavigation.finish(k, source);
+}
+
+function updateFullscreen() {
+  const button = $('#fs');
+  if (!button) return;
+  button.title = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+  button.setAttribute('aria-label', button.title);
+  button.textContent = document.fullscreenElement ? '×' : '⛶';
+}
+document.addEventListener('fullscreenchange', updateFullscreen);
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest('.table-wrap')) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') go(cur + 1);
+  if (e.key === 'ArrowLeft') go(cur - 1);
+});
+
+go(sceneNavigation.initial(SCENES.length), 'initial');
+</script>
+</body>
+</html>
