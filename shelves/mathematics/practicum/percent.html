@@ -40,12 +40,18 @@
       --bd: rgba(48, 50, 54, .16);
       --or: #E85416;
       --or2: #F68352;
+      --or3: #F06B33;
       --oi: #A14214;
+      --hover: #4D4F54;
+      --control: #6F7378;
+      --paper: rgba(216, 214, 201, .42);
+      --sage: #8A9A6B;
+      --wash: rgba(138, 154, 107, .15);
       --tape: #1E8E7E;
       --state: #C98A00;
       --prog: #6A4FD1;
       --ok: #1E8E5A;
-      --bad: #C93C50;
+      --bad: #C54412;
       --body: 'Geologica', sans-serif;
       --mono: 'Anonymous Pro', monospace;
       --head: 'Unbounded', sans-serif;
@@ -121,12 +127,12 @@
     }
 
     .nav-toggle:focus-visible {
-      outline: 3px solid var(--or2);
+      outline: 3px solid var(--ink);
       outline-offset: 3px
     }
 
     .nav-toggle span {
-      color: var(--or);
+      color: var(--ink);
       font:600 var(--fs-body) var(--mono)
     }
 
@@ -186,8 +192,8 @@
     }
 
     #nav .nav-list>button.seen b {
-      background: #FBE0D3;
-      border-color: var(--or2)
+      background: var(--paper);
+      border-color: var(--mut)
     }
 
     #nav .nav-list>button.on {
@@ -198,9 +204,9 @@
     }
 
     #nav .nav-list>button.on b {
-      background: var(--or);
-      border-color: var(--or);
-      color: #fff
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card)
     }
 
     .main {
@@ -275,25 +281,28 @@
       margin: 4px 8px 4px 0;
       min-height: 44px;
       border-radius: 6px;
-      border: 2px solid var(--or);
+      border: 2px solid var(--control);
       background: var(--card);
-      color: var(--oi);
+      color: var(--ink);
       cursor: pointer;
       transition: transform .15s, background .2s
     }
 
     .btn:hover {
-      background: #FBE0D3;
+      background: var(--paper);
+      border-color: var(--ink);
       transform: translateY(-2px)
     }
 
     .btn.p {
-      background: var(--or);
-      color: #fff
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card)
     }
 
     .btn.p:hover {
-      background: var(--or2)
+      background: var(--hover);
+      border-color: var(--hover)
     }
 
     .btn:disabled {
@@ -308,7 +317,7 @@
     summary:focus-visible,
     input:focus-visible,
     select:focus-visible {
-      outline: 3px solid var(--or2);
+      outline: 3px solid var(--ink);
       outline-offset: 3px
     }
 
@@ -321,8 +330,8 @@
     }
 
     .tip {
-      background: #EEE9DA;
-      border-left: 5px solid var(--or);
+      background: var(--paper);
+      border-left: 5px solid var(--control);
       border-radius: 6px;
       padding: 10px 14px;
       margin: 14px 0
@@ -340,20 +349,27 @@
       font:600 var(--fs-body)/1.55 var(--body);
       padding: 8px 14px;
       border-radius: 8px;
-      border: 3px solid var(--tape);
-      background: #fff;
+      border: 3px solid var(--control);
+      background: var(--card);
       color: var(--ink);
       cursor: pointer;
       transition: .2s
     }
 
+    .chip.on {
+      background: var(--card);
+      border-color: var(--ink);
+      border-bottom-color: var(--sage);
+      color: var(--ink)
+    }
+
     .chip:hover {
+      border-bottom-color: var(--or2);
       transform: translateY(-3px)
     }
 
-    .chip.on {
-      background: var(--tape);
-      color: #fff
+    .chip:active {
+      border-bottom-color: var(--or3)
     }
 
     .ctrl {
@@ -367,7 +383,7 @@
     }
 
     .ctrl input[type=range] {
-      accent-color: var(--or);
+      accent-color: var(--ink);
       width: 170px;
       vertical-align: middle
     }
@@ -381,9 +397,9 @@
     .ctrl select {
       font:600 var(--fs-body)/1.55 var(--body);
       padding: 6px 10px;
-      border: 2px solid var(--bd);
+      border: 2px solid var(--control);
       border-radius: 6px;
-      background: #fff;
+      background: var(--card);
       color: var(--ink)
     }
 
@@ -403,7 +419,7 @@
     }
 
     .q {
-      background: #EEE9DA;
+      background: var(--wash);
       border-radius: 6px;
       padding: 12px 14px;
       margin: 8px 0;
@@ -444,16 +460,16 @@
       gap: 3px;
       max-width: 420px;
       padding: 8px;
-      border: 2px dashed var(--tape);
+      border: 2px dashed var(--control);
       border-radius: 10px;
-      background: rgba(30, 142, 126, .08)
+      background: var(--paper)
     }
 
     .cell100 {
       aspect-ratio: 1;
       border: 1.5px solid var(--tape);
       border-radius: 4px;
-      background: #fff;
+      background: var(--card);
       cursor: pointer;
       transition: transform .15s, background .2s;
       padding: 0
@@ -461,7 +477,7 @@
 
     .cell100:hover {
       transform: scale(1.08);
-      background: #E3F3F0
+      background: var(--wash)
     }
 
     .cell100.on {
@@ -478,7 +494,7 @@
       height: 36px;
       border-radius: 8px;
       border: 2px solid var(--tape);
-      background: #fff;
+      background: var(--card);
       overflow: hidden;
       max-width: 680px;
       margin: 6px 0 10px
@@ -529,7 +545,7 @@
     .big {
       font-size: clamp(26px, 4.2vw, var(--fs-hero));
       margin: 10px 0;
-      color: var(--or);
+      color: var(--ink);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -547,7 +563,7 @@
     }
 
     .big .op {
-      color: var(--ink);
+      color: var(--mut);
       margin: 0 4px
     }
 
@@ -564,9 +580,9 @@
       font:600 var(--fs-body)/1.55 var(--mono);
       text-align: center;
       padding: 6px 8px;
-      border: 2px solid var(--bd);
+      border: 2px solid var(--control);
       border-radius: 6px;
-      background: #fff;
+      background: var(--card);
       color: var(--ink)
     }
 
@@ -592,7 +608,7 @@
     .tile {
       padding: 6px 16px;
       border-radius: 6px;
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--bd);
       border-top: 5px solid var(--or);
       text-align: center;
@@ -601,10 +617,18 @@
       text-transform: uppercase
     }
 
+    .tile:nth-child(2) {
+      border-top-color: var(--tape)
+    }
+
+    .tile:nth-child(3) {
+      border-top-color: var(--prog)
+    }
+
     .tile b {
       display: block;
       font:600 var(--fs-code)/1.45 var(--mono);
-      color: var(--or)
+      color: var(--ink)
     }
 
     .cards3 {
@@ -615,7 +639,7 @@
     }
 
     .pcard {
-      background: #fff;
+      background: var(--card);
       border: 2px solid var(--bd);
       border-top: 5px solid var(--tape);
       border-radius: 8px;
@@ -632,7 +656,7 @@
 
     .pcard .v {
       font:600 var(--fs-code)/1.45 var(--mono);
-      color: var(--or)
+      color: var(--ink)
     }
 
     details {
@@ -664,8 +688,8 @@
     }
 
     th {
-      background: #E9E4F8;
-      color: var(--prog);
+      background: var(--wash);
+      color: var(--ink);
       font:600 var(--fs-meta) var(--mono);
       text-transform: uppercase
     }
