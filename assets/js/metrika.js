@@ -21,9 +21,32 @@
     }
   }
 
+  function trackActivity() {
+    var lastSent = performance.now();
+    function onActivity(event) {
+      if (!event.isTrusted || document.hidden || event.repeat) return;
+      var now = performance.now();
+      if (now - lastSent < 30000) return;
+      lastSent = now;
+      // Не накапливаем события в очереди, если загрузку тега заблокировали.
+      if (!hasConsent() || !window['yaCounter' + COUNTER_ID]) return;
+      try {
+        window.ym(COUNTER_ID, 'reachGoal', 'tolk_activity');
+      } catch (error) {
+        // Сбой аналитики не должен мешать работе страницы.
+      }
+    }
+    ['pointerdown', 'keydown', 'wheel', 'touchmove', 'click'].forEach(function (type) {
+      window.addEventListener(type, onActivity, { capture: true, passive: true });
+    });
+  }
+
   function loadMetrika() {
-    if (loaded) return;
+    if (loaded || !hasConsent()) return;
     loaded = true;
+    trackActivity();
+    // В «Бюро» встроенный загрузчик может запустить тот же счётчик до defer.
+    if (document.querySelector('script[data-buro-metrika]')) return;
 
     (function (m, e, t, r, i, k, a) {
       m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
