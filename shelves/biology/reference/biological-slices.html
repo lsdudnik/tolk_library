@@ -236,6 +236,7 @@
     .scene-tab.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
     .studio-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .studio-head h2 { margin: 0; font: 500 var(--fs-title-fluid)/1.16 var(--head); letter-spacing: -.035em; }
+    .scene-number { color: var(--oi); }
     .sub-modes:empty { display: none; }
     .studio-head p { max-width: none; flex: 0 0 100%; width: 100%; margin: 4px 0 0; color: var(--ink2); font-size: var(--fs-body); }
     .sub-modes { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -3243,8 +3244,10 @@ THE SOFTWARE.
         if (active) tabsWrap.scrollLeft = b.offsetLeft - tabsWrap.offsetLeft - (tabsWrap.clientWidth - b.offsetWidth) / 2;
       });
       const sceneTitleEl = document.getElementById('sceneTitle');
-      sceneTitleEl.textContent = def.title;
-      sceneTitleEl.classList.toggle('panel-heading', sceneId === 'planes');
+      const number = document.createElement('span');
+      number.className = 'scene-number';
+      number.textContent = def.title.split(' ', 1)[0];
+      sceneTitleEl.replaceChildren(number, def.title.slice(number.textContent.length));
       const captions = {
         anther: 'На поперечном срезе пыльника видны четыре пыльцевых гнезда. Между половинками пыльника проходит связник.',
         seed: 'У фасоли запас питательных веществ находится в семядолях, а у зерновки пшеницы основная его часть хранится в эндосперме.',
