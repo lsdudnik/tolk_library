@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798107728.449626,
-    "seen": 1798107736.194905,
-    "ast_hash": "c588bfc1d651c820225ece5b08a8e417",
+    "mtime": 1798107979.9137423,
+    "seen": 1798107993.541934,
+    "ast_hash": "2c45d371c48bdf751f7e3eb770b19814",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -654,15 +654,15 @@
     "semantic_hash": ""
   },
   "shelves/physics/practicum/ohm-law.html": {
-    "mtime": 1798030260.0750568,
-    "seen": 1798030602.407261,
-    "ast_hash": "5c8dc446f69fc5d627888261a02a2a59",
+    "mtime": 1798107920.256977,
+    "seen": 1798107993.543316,
+    "ast_hash": "8a17318b3b1e381d2a2357ce3f588071",
     "semantic_hash": ""
   },
   "shelves/physics/practicum/pendulum.html": {
-    "mtime": 1798107761.2931094,
-    "seen": 1798107765.4026601,
-    "ast_hash": "4cd764e57da4123fc92e2d072943cc46",
+    "mtime": 1798107904.6283689,
+    "seen": 1798107993.543317,
+    "ast_hash": "d7c4b0e95999106ba82dadf1201fedd7",
     "semantic_hash": ""
   },
   "shelves/physics/reference/newton-laws.html": {
