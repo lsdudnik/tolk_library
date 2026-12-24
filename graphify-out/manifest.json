@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798099887.5522397,
-    "seen": 1798099893.977777,
-    "ast_hash": "8a702930b7d48eaef2d27c1a48d52a34",
+    "mtime": 1798100140.0395389,
+    "seen": 1798100268.971519,
+    "ast_hash": "48503e5d9b32a240e57dae7230a64f2b",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -486,27 +486,27 @@
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/ip-masks.html": {
-    "mtime": 1798030160.6020002,
-    "seen": 1798030602.406961,
-    "ast_hash": "6199ecde9616d92d0314fbb7b2fd41a1",
+    "mtime": 1798100254.5041347,
+    "seen": 1798100268.972419,
+    "ast_hash": "14984631a92b7c0fec294d4831258487",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/recursion.html": {
-    "mtime": 1798030160.601683,
-    "seen": 1798030602.4069629,
-    "ast_hash": "c1992631295a3c5b0b6cec03a8299594",
+    "mtime": 1798100254.504873,
+    "seen": 1798100268.97242,
+    "ast_hash": "3a3238f30c9f9fb96715e03f1d43018a",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/sliding-window.html": {
-    "mtime": 1798030160.6012406,
-    "seen": 1798030602.406965,
-    "ast_hash": "f0c7ed3b0431be623a741c506e885fa7",
+    "mtime": 1798100254.505126,
+    "seen": 1798100268.972422,
+    "ast_hash": "4d70617dc6aaa1d773869e67a6422063",
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/turing-machine.html": {
-    "mtime": 1798030160.600869,
-    "seen": 1798030602.406967,
-    "ast_hash": "ba0731f342dd31671029382c5de9a503",
+    "mtime": 1798100254.5053773,
+    "seen": 1798100268.9724228,
+    "ast_hash": "dd2e2fcadf24bce990ffc52a9ee73f92",
     "semantic_hash": ""
   },
   "shelves/informatics/quest/logic_digger.html": {
@@ -588,21 +588,21 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/fractions.html": {
-    "mtime": 1798030233.1401641,
-    "seen": 1798030602.407219,
-    "ast_hash": "0e07362ce39301664464536ff7a271a8",
+    "mtime": 1798100118.8045316,
+    "seen": 1798100131.71197,
+    "ast_hash": "bd1ed6da592892343f182b773554c02e",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/percent.html": {
-    "mtime": 1798030233.1398509,
-    "seen": 1798030602.407221,
-    "ast_hash": "4d6ee1082605e7fe99858b008f58b3a1",
+    "mtime": 1798100118.8047733,
+    "seen": 1798100131.711972,
+    "ast_hash": "6d900521601b03175d95270c11f1b574",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/proportions.html": {
-    "mtime": 1798030233.1403785,
-    "seen": 1798030602.407223,
-    "ast_hash": "c425318cc77609ec4b2c0a0773535dea",
+    "mtime": 1798100118.8048995,
+    "seen": 1798100131.7119732,
+    "ast_hash": "512809719bf94d190c2b0fb0473b8094",
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/graphs_of_functions.html": {
@@ -990,9 +990,9 @@
     "semantic_hash": ""
   },
   "shelves/informatics/practicum/graphs-practicum.html": {
-    "mtime": 1798029741.9191885,
-    "seen": 1798029753.432852,
-    "ast_hash": "1b5206c7b2498a817ee79201711b5798",
+    "mtime": 1798100254.504539,
+    "seen": 1798100268.972418,
+    "ast_hash": "3b96c09f79db6d22b4fc099b74aa5ace",
     "semantic_hash": ""
   },
   "scripts/page_outline.py": {

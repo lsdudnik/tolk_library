@@ -1,7 +1,7 @@
 # Graph Report - tolk_library  (2026-12-24)
 
 ## Corpus Check
-- 57 files · ~457,900 words
+- 57 files · ~457,994 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 104 file(s) not represented in the graph (top: (none) 79, .woff2 23, .apng 1)
 - WARNING: 104 of 273 files seen (38%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cd50987a`
+- Built from commit: `fe1f1ac6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
