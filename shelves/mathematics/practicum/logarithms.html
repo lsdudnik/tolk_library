@@ -67,8 +67,8 @@ body{
 #nav .nav-list>button.on b{background:var(--ink);border-color:var(--ink);color:var(--card);animation:pop .4s}
 
 .main{min-width:0}
-.bar{height:6px;border-radius:6px;background:var(--card);overflow:hidden;margin-bottom:12px}
-.bar i{display:block;height:100%;background:var(--or);transition:width .45s}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--warm-hover));transition:width .5s}
 .card{min-height:calc(100svh - 90px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(18px,3vw,34px);animation:up .35s both;display:flex;flex-direction:column}
 .card>.body{flex:1}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -181,8 +181,6 @@ code{font:600 var(--fs-code) var(--mono);background:var(--bg);padding:2px 6px;bo
 }
 @media(max-width:680px){.tm{width:calc(100% - 20px);margin:10px auto 24px}}
 body.material-page{margin:0}
-.intro{width:min(1440px,calc(100% - 48px));margin:24px auto 0}
-.intro h1{margin:0 0 12px;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--head)}
 .tm{overflow-wrap:anywhere}
 .tm :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .ftok{font:inherit;color:inherit;display:inline-block}
@@ -200,7 +198,6 @@ body.material-page{margin:0}
 .cheat tr>:first-child{width:1%;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
 .cheat td:nth-child(2){min-width:200px}
 @media(max-width:680px){
-  .intro{width:calc(100% - 20px)}
   .tm:fullscreen{padding:10px}
   .card,.formula-stage,.stepper-box,.lab{padding:12px}
   .top h2{min-width:0}
@@ -239,9 +236,6 @@ body.material-page{margin:0}
 </script>
 </head>
 <body class="material-page">
-<header class="intro">
-  <h1 class="material-title">Логарифмы</h1>
-</header>
 <main class="tm" id="tm" data-embed-workspace>
   <nav id="nav" aria-label="Содержание практикума">
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="nav-list" aria-label="Свернуть содержание">
