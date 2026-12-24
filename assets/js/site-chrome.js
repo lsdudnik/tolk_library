@@ -107,7 +107,9 @@
       : isLanguagesPage
         ? `${rootIndexPath}#languages`
         : isMathPage
-          ? `${rootIndexPath}#math`
+          ? (cameFromHome
+            ? `${rootIndexPath}#math`
+            : new URL('shelves/mathematics/index.html', siteRoot).pathname)
           : isRussianPage
             ? `${rootIndexPath}#russian`
             : isBiologyPage
@@ -126,7 +128,7 @@
       : isLanguagesPage
         ? 'К языкам'
         : isMathPage
-          ? 'К математике'
+          ? (cameFromHome ? 'К математике' : 'На полку')
           : isRussianPage
             ? 'К русскому языку'
             : isBiologyPage
