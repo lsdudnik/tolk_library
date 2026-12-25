@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/graphs_of_functions.html": {
-    "mtime": 1798204837.0373046,
-    "seen": 1798204843.432909,
-    "ast_hash": "2d666157f5f2793cbdbbe8c7e6f051b3",
+    "mtime": 1798205247.929114,
+    "seen": 1798205255.229501,
+    "ast_hash": "a41f5cd16c72e8240c2d369bb182e137",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/fsu.html": {
@@ -1026,21 +1026,21 @@
     "semantic_hash": ""
   },
   "docs/MATH_REFERENCE_STYLE.md": {
-    "mtime": 1798189642.8991175,
-    "seen": 1798204843.430408,
-    "ast_hash": "a329ff25175632de8dcb6a4c6f997639",
+    "mtime": 1798204916.082136,
+    "seen": 1798205255.227714,
+    "ast_hash": "88ba5f990a33cc360dffa3d8800699c4",
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/areas-of-figures.html": {
-    "mtime": 1798204795.038281,
-    "seen": 1798204843.432789,
-    "ast_hash": "6e9458c146a2fa13af243f3d7d8470a0",
+    "mtime": 1798205178.6102912,
+    "seen": 1798205255.2294989,
+    "ast_hash": "52c554479bdfc69ec8f44b92e2ee7dce",
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/reduction-formulas.html": {
-    "mtime": 1798204795.0390456,
-    "seen": 1798204843.4330041,
-    "ast_hash": "1b542516ec8ea921f64c74294fcae572",
+    "mtime": 1798205203.0999873,
+    "seen": 1798205255.229502,
+    "ast_hash": "914b600e9d95212b009ef9c173c42ed5",
     "semantic_hash": ""
   }
 }

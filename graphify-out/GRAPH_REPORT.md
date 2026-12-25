@@ -1,18 +1,18 @@
 # Graph Report - tolk_library  (2026-12-25)
 
 ## Corpus Check
-- 59 files · ~510,981 words
+- 59 files · ~511,438 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 104 file(s) not represented in the graph (top: (none) 79, .woff2 23, .apng 1)
 - WARNING: 104 of 279 files seen (37%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 487 nodes · 867 edges · 34 communities (25 shown, 9 thin omitted)
+- 492 nodes · 872 edges · 35 communities (25 shown, 10 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 27 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bef29b40`
+- Built from commit: `02423264`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,6 +40,7 @@
 - Сторонние лицензии
 - images/README.md
 - SECURITY.md
+- Стиль математических справочников
 - Кубик. Тексты мини-приложения
 - MATERIAL-RULES.md
 - Материалы
@@ -75,7 +76,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (34 total, 9 thin omitted)
+## Communities (35 total, 10 thin omitted)
 
 ### Community 0 - "mathematics/trainer/zauchka/script.js"
 Cohesion: 0.10
@@ -149,13 +150,13 @@ Nodes (3): closeItem(), resetPreview(), sync()
 Cohesion: 0.70
 Nodes (4): hasConsent(), loadMetrika(), trackActivity(), onActivity()
 
+### Community 26 - "Стиль математических справочников"
+Cohesion: 0.29
+Nodes (6): Оформление темы, Переходы между темами, Реализация и проверка, Содержание и начало страницы, Стиль математических справочников, Текст
+
 ### Community 27 - "Кубик. Тексты мини-приложения"
 Cohesion: 0.10
 Nodes (19): 0. Как говорит Кубик, 10. Администрирование, 11. Атрибуты (aria-label, title, placeholder, data-tip), 12. Сообщения об ошибках, 13. Прочие состояния (JS), 1. Заставка и шапка, 2. Карточка профиля на главной, 3. Привязка аккаунта (+11 more)
-
-### Community 29 - "MATERIAL-RULES.md"
-Cohesion: 0.24
-Nodes (3): Шрифты сайта, Математические справочники: предложение к единому оформлению, Общая шапка и футер
 
 ### Community 30 - "Материалы"
 Cohesion: 0.25
@@ -178,7 +179,7 @@ Cohesion: 0.50
 Nodes (4): Где применена, Как расставить акценты, Оливковая схема оформления практикума, Палитра и назначение цветов
 
 ## Knowledge Gaps
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
