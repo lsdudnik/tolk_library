@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="description" content="Меняйте размеры фигур и смотрите, как выводятся формулы площади: от прямоугольника и треугольника до круга и эллипса.">
+  <meta name="theme-color" content="#D8D6C9">
+  <title>Площади фигур — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/mathematics/reference/areas-of-figures.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Площади фигур — Толковая методичка">
+  <meta property="og:description" content="Меняйте размеры фигур и смотрите, как выводятся формулы площади: от прямоугольника и треугольника до круга и эллипса.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/mathematics/reference/areas-of-figures.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/areas-of-figures.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Площади фигур — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Площади фигур — Толковая методичка">
+  <meta name="twitter:description" content="Меняйте размеры фигур и смотрите, как выводятся формулы площади: от прямоугольника и треугольника до круга и эллипса.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/areas-of-figures.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Площади фигур",
+  "description": "Меняйте размеры фигур и смотрите, как выводятся формулы площади: от прямоугольника и треугольника до круга и эллипса.",
+  "url": "https://tolk.ldudnik.ru/shelves/mathematics/reference/areas-of-figures.html",
+  "inLanguage": "ru",
+  "learningResourceType": "Справочник",
+  "keywords": "площадь, площади фигур, формулы площади, прямоугольник, треугольник, трапеция, круг, эллипс, геометрия, математика",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tolk.ldudnik.ru/#website",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://tolk.ldudnik.ru/#organization",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  }
+}
+</script>
+<style>/* Предложение для математических справочников: общие семантические роли */
+:root{--bg:#d8d6c9;--ref-paper:#f5f5f5;--ink:#303236;--mut:#52555a;--ref-line:rgba(48,50,54,.18);--olive:#4b607f;--sage:#4b607f;--ref-tint:rgba(75,96,127,.11);--cool:#315e74;--ref-orange:#E85416;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--body:Geologica,system-ui,sans-serif;--mono:"Anonymous Pro",monospace;--head:Unbounded,sans-serif}
+body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var(--ink);overflow-x:visible}
+.ref .ref-page{width:min(1260px,calc(100% - 48px));margin:0 auto;padding:24px 0 36px}
+.ref .ref-intro{margin-bottom:24px}
+.ref .ref-intro h1{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:6px 0 10px}
+.ref .ref-intro p{font-size:var(--fs-body);font-weight:400;color:var(--mut);max-width:78ch;margin:0}
+.ref .ref-kicker{font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.085em;color:var(--ref-orange)}
+.ref .ref-spread,.ref .ref-spread.nav-collapsed{width:100%;margin:0;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;transition:none}
+.ref .ref-spread.nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
+.ref .ref-nav{position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto;scrollbar-width:thin;display:block;border-top:1px solid var(--ink);padding-top:12px}
+.ref .nav-desktop .nav-toggle,.ref .ref-toc{background:none;border:0;border-radius:0;padding:0 4px 7px;text-align:left;font:700 var(--fs-body)/1.4 var(--body);width:100%;color:var(--ink)}
+.ref .nav-toggle span{color:var(--ink)}
+.ref .ref-group{display:block;margin:16px 0 5px;padding:0 7px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list{display:flex;flex-direction:column;gap:2px;overflow:visible}
+.ref .ref-nav .ref-list>button{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 7px;background:transparent;border:1px solid transparent;border-radius:6px;font:400 var(--fs-hint)/1.35 var(--body);text-align:left;color:var(--ink);box-shadow:none}
+.ref .ref-list>button .num,.ref .ref-list>button b{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:transparent;border:1px solid var(--ref-line);border-radius:50%;font:700 var(--fs-meta) var(--mono);color:var(--ink);box-sizing:border-box}
+.ref .ref-nav .ref-list>button:hover{background:rgba(245,245,245,.45)}
+.ref .ref-nav .ref-list>button[aria-current=true],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
+.ref .ref-list>button[aria-current=true] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-list>button[data-group]{margin-top:24px}
+.ref .ref-list>button[data-group]:before{content:attr(data-group);position:absolute;left:7px;right:0;top:-24px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list>button[data-group]:first-child{margin-top:24px}
+.ref .ref-compact{display:none}
+.ref .ref-sheet{min-width:0;padding:24px;background:var(--ref-paper);border:1px solid var(--ref-line);border-radius:8px;box-shadow:none;animation:none;min-height:0;overflow:visible}
+.ref .ref-top{padding:0;margin:0 0 14px}
+.ref .ref-top h2{font:500 clamp(22px,2.8vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:0 0 10px;overflow-wrap:break-word}
+.ref .ref-top h2 em{color:var(--ref-orange);font-style:normal;margin-right:.35em}
+.ref .ref-top p,.ref .body .lead{font:400 var(--fs-body)/1.55 var(--body);color:var(--mut);max-width:80ch;margin-bottom:14px}
+.ref .ref-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:20px;margin:14px 0;min-width:0}
+.ref .ref-visual{min-width:0}
+.ref .ref-panel{min-width:0;border:0;border-radius:0;padding:0;background:none}
+.ref .ref-formula{background:var(--ref-tint);border:2px solid var(--sage);border-radius:6px;padding:10px 12px;color:var(--ink);font:700 var(--fs-code)/1.45 var(--mono);margin:0 0 12px;overflow-wrap:anywhere}
+.ref .ref-formula-label{display:block;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em;margin-bottom:4px;color:var(--olive)}
+.ref .ref-formula p{margin:0}
+.ref .ref-formula .grade{display:block;margin:3px 0 0;padding:0;background:none;color:var(--mut)}
+.ref .ref-stage,.ref canvas.plot{background:#f5f5f5;border:1px solid var(--ref-line);border-radius:6px;display:block;width:100%;margin:0;overflow:hidden}
+.ref .ref-note,.ref .tip,.ref .q{border:0;border-left:2px solid var(--sage);border-radius:0;background:var(--ref-tint);padding:10px 12px;color:var(--ink);margin:12px 0;font-size:var(--fs-body)}
+.ref .ref-stage svg{display:block;width:100%;height:auto;max-height:none;overflow:hidden}
+.ref .readout{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut);min-height:3em;margin:8px 0}
+.ref .kv{font:400 var(--fs-body)/1.55 var(--body);margin:0 0 10px}
+.ref .ref-controls,.ref .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:10px 0;border:0;border-bottom:1px solid var(--ref-line)}
+.ref .ctrl label,.ref .ref-controls label{font:400 var(--fs-body)/1.45 var(--body);display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;flex-wrap:wrap}
+.ref input[type=range]{accent-color:var(--olive);min-height:44px;max-width:100%;width:clamp(92px,13vw,180px)}
+.ref .btn,.ref .steps button,.ref .chip,.ref .footnav button{min-height:44px;border:1px solid #6f7378;border-radius:6px;background:var(--ref-paper);color:var(--ink);font:400 var(--fs-body)/1.4 var(--body);padding:8px 12px;margin:0;transition:none}
+.ref .chip{font-family:var(--mono);font-size:var(--fs-body);overflow-wrap:anywhere;max-width:100%}
+.ref .btn:hover,.ref .steps button:hover,.ref .chip:hover,.ref .footnav button:hover{background:var(--ref-tint);transform:none}
+.ref .btn.p,.ref .steps .primary,.ref .chip.on,.ref .btn.sec.on{background:#4b607f;color:white;border-color:#4b607f}
+.ref .btn.p:hover,.ref .steps .primary:hover,.ref .chip.on:hover,.ref .btn.sec.on:hover{background:#3b4c66}
+.ref button:disabled{opacity:.45;cursor:default}
+.ref :is(button,select,input,summary,a):focus-visible{outline:3px solid var(--ref-orange);outline-offset:2px}
+.ref .ref-footer,.ref .pn,.ref .footnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--ref-line);padding:12px 0 0;margin:18px 0 0}
+.ref .ref-footer button:first-child,.ref .pn button:first-child,.ref .footnav button:first-child{text-align:left}
+.ref .ref-footer button:last-child,.ref .pn button:last-child,.ref .footnav button:last-child{text-align:right}
+.ref .steps{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ref .extra,.ref details{margin:12px 0 0;border:0;border-top:1px solid var(--ref-line);padding:9px 0 0}
+.ref details summary{font:500 var(--fs-body)/1.45 var(--body)}
+.ref table{background:none;font:400 var(--fs-code)/1.45 var(--body)}
+.ref th{background:var(--ref-tint);color:var(--ink)}
+.ref th,.ref td{border-bottom:1px solid var(--ref-line);padding:9px 12px}
+.ref .pbar{margin:0 0 8px;height:4px;background:rgba(48,50,54,.12);border-radius:2px}
+.ref .pbar i{background:var(--sage)}
+.ref .track{color:var(--ref-orange);font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em}
+.ref .caption{padding:0;margin-top:16px}
+.ref .caption h3{font:500 var(--fs-body)/1.4 var(--body)}
+.ref .caption p{font:400 var(--fs-body)/1.55 var(--body);margin-top:6px;min-height:0}
+.ref .ref-legend{font:400 var(--fs-hint)/1.45 var(--body);display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;color:var(--mut)}
+.ref .ref-legend span{display:flex;gap:6px;align-items:center}
+.ref .ref-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #526945}
+.ref .ref-legend .base{border-top:2px dashed var(--cool)}
+.ref .ref-legend .point{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
+.ref .ref-legend .fill{height:10px;border:1px solid #526945;background:#d4dfba}
+.ref .ref-legend .copy{height:10px;border:1px solid #39677d;background:#c1dce7}
+.ref .ref-legend .dash{border-top:2px dashed #39677d}
+.ref .ref-formula-info{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
+@media(max-width:1024px){.ref .ref-spread,.ref .ref-spread.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-nav{position:static;max-height:none;overflow:visible;border:0;padding:0}.ref .ref-nav .nav-desktop{display:none}.ref .ref-compact{display:block}.ref .ref-compact label{display:block;font:500 var(--fs-hint)/1.45 var(--body);margin:0 0 5px}.ref .ref-compact select{width:100%;min-height:44px;background:var(--ref-paper);border:1px solid #6f7378;border-radius:6px;padding:7px 9px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}}
+@media(max-width:720px){.ref .ref-page{width:calc(100% - 24px);padding:16px 0 24px}.ref .ref-intro{margin-bottom:18px}.ref .ref-sheet{padding:14px}.ref .ref-layout{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-top h2{margin-bottom:8px}.ref .ref-controls,.ref .ctrl{gap:6px 10px}.ref .ref-footer button,.ref .footnav button,.ref .pn button{font-size:var(--fs-body);overflow-wrap:anywhere}}
+@media(max-height:800px){.ref .ref-page{padding-top:16px}.ref .ref-intro{margin-bottom:16px}.ref .ref-sheet{padding:clamp(12px,2vw,20px)}}
+@media(prefers-reduced-motion:reduce){.ref *{animation:none!important;transition:none!important}}
+
+.ref .ref-stage svg{view-transition-name:none}
+.ref .ref-layout .ref-visual{align-self:center}
+.ref .ref-stage svg{aspect-ratio:380/244}
+.ref .ref-formula .formula{font:700 var(--fs-code)/1.45 var(--mono);margin:2px 0 6px}
+.ref .ref-controls[hidden]{display:none}
+.ref .caption{min-height:195px}
+.ref .ref-top #key{margin-bottom:5px}
+.ref footer{margin-top:16px}
+.ref .ref-stage svg text{font-family:Geologica,Arial,sans-serif;font-size:var(--svg-label,13px)}
+.ref .ref-top p{margin-bottom:0}
+@media(max-width:720px){.ref .caption{min-height:175px}}
+</style>
+<style>
+.ref #nav.ref-nav{display:block}
+.ref #nav .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-top h2{min-width:0;overflow-wrap:anywhere}
+.ref .ref-top .btn{flex-shrink:0}
+.ref .ref-top{min-width:0}
+.ref .ref-legend{font-weight:400}
+.ref .ref-nav .ref-list>button b{font-size:var(--fs-meta)}
+.ref .ref-visual .chips{margin:10px 0;display:flex;gap:6px}
+.ref .ref-visual .chip{font-size:var(--fs-hint)}
+.ref .pbar{margin-bottom:8px}
+.ref .ref-intro p{max-width:none}
+@media(max-width:720px){.ref .ref-visual .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ref .ref-visual .chip{padding:7px;white-space:normal}.ref .ref-top h2{overflow-wrap:anywhere}.ref .ref-top{gap:8px}}
+</style>
+<style>
+/* Акцент справочников: яркий оранжевый на крупных номерах и контурных индикаторах; короткие подписи графитовые для контраста. */
+.ref .ref-kicker,.ref .track{color:var(--ink)}
+.ref .ref-kicker:before,.ref .track:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E85416;margin-right:7px;vertical-align:1px}
+.ref .ref-top h2 em{color:#E85416;font-weight:700}
+.ref :is(button,select,input,summary,a):focus-visible{outline-color:#E85416}
+.ref .ref-intro p{font-size:var(--fs-body)}
+</style>
+<style>.ref .ref-work{min-width:0}
+/* Содержание: то же сворачивание, что в справочнике графиков функций. */
+.ref .nav-desktop .nav-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;cursor:pointer}
+.ref .nav-desktop .nav-toggle:hover{background:var(--ref-tint)}
+.ref .nav-collapsed .nav-toggle .label{display:none}
+.ref .nav-collapsed .nav-toggle{justify-content:center;padding-inline:4px}
+.ref .ref-nav.collapsed .ref-list{display:none}
+</style>
+</head>
+<body class="ref"><a href="#material" class="skip">К чертежу</a><main class="ref-page"><h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Площади фигур</h1><div class="spread ref-spread" data-embed-workspace><nav class="ref-nav" aria-label="Содержание"><div class="desktop nav-desktop"><button type="button" class="nav-toggle" id="navToggle" aria-controls="list" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button><div class="list ref-list" id="list"></div></div><div class="compact ref-compact"><label for="choose">Содержание</label><select id="choose"></select></div></nav><div class="ref-work" id="sceneStart"><div class="pbar"><i id="refProgress" style="display:block;height:100%;background:#4b607f"></i></div><article id="material" class="sheet ref-sheet" tabindex="-1"><div class="top ref-top"><div class="ref-kicker" id="key"></div><h2 id="title"></h2><p id="question"></p></div><div class="ref-layout"><div class="ref-visual"><figure class="stage ref-stage"><svg viewBox="0 -12 380 244" id="picture" role="img" aria-labelledby="desc"><title id="desc">Чертёж</title><g id="drawing"></g></svg></figure><div class="ref-legend" id="visualLegend"></div><div class="tool ref-controls" id="tool" hidden><label for="range" id="rangeLabel"></label><input type="range" id="range"><output for="range" id="value"></output></div></div><div class="ref-panel"><div class="ref-formula"><span class="ref-formula-label">ФОРМУЛА</span><p class="formula" id="formula"></p></div><p class="ref-formula-info" id="legend"></p><div class="caption" aria-live="polite" aria-atomic="true"><div class="track" id="track"></div><h3 id="action"></h3><p id="words"></p></div><div class="steps"><button id="back" aria-label="Предыдущий шаг">← Назад</button><button id="next" class="primary">Дальше →</button><button id="play">Проиграть</button><button id="reset" aria-label="К первому шагу">Сначала</button></div></div></div><details class="extra" id="more"><summary id="moreTitle">Подробнее</summary><div id="detail"></div></details><div class="footnav"><button id="prevScene"></button><button id="nextScene"></button></div></article></div></div><footer><details><summary>О содержании и обозначениях</summary><p>Основные темы: <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_ugl.pdf#page=71">федеральная рабочая программа по математике, раздел «Геометрия»</a>. Разборы формул можно сверить с открытыми учебниками OpenStax: <a href="https://openstax.org/books/contemporary-mathematics/pages/10-6-area">площади фигур</a>, <a href="https://openstax.org/books/algebra-and-trigonometry/pages/10-2-non-right-triangles-law-of-cosines">формула Герона</a>. Эллипс дан как расширение школьной темы. Все чертежи работают без подключения к интернету.</p><p>S обозначает площадь. Если длины даны в сантиметрах, площадь выражают в см². Цвет дополняет буквенные подписи: одни и те же буквы на чертеже и в формуле обозначают одну и ту же величину.</p></details></footer></main><noscript>Для пошаговых чертежей нужен JavaScript.</noscript><script>'use strict';
+const groups=['I. От клетки к высоте','II. Диагонали и разбиения','III. Кривые границы','IV. Другие способы'];
+const book=[];function scene(g,id,n,q,f,l,steps,more,ctrl){book.push({g,id,n,q,f,l,steps,more,ctrl})}
+scene(0,'rect','Прямоугольник и квадрат','Сколько места занимает прямоугольник, если мерить его квадратами со стороной 1?','S = [a] · {b}','a и b — длины соседних сторон в одних и тех же единицах.',[
+['Выберите единицу площади','Один маленький квадрат покрывает одну квадратную единицу. Отложите такие квадраты вдоль основания.'],['Посчитайте один ряд','В каждом ряду столько единичных квадратов, сколько единиц длины укладывается вдоль стороны a.'],['Сложите одинаковые ряды','Умножьте число квадратов в ряду на число рядов. Поставьте длину 4: стороны сравняются и получится квадрат со стороной 4.']],['А если стороны дробные?','Для сторон 2,5 и 1,5 удобно взять клетку 0,5 × 0,5. В прямоугольнике 5 × 3 клетки по 0,25 ед²: всего 3,75 ед². Если длина не выражается конечной дробью, берут всё более мелкую сетку. Для квадрата b = a, поэтому S = a².'],['Длина a',2,8,6,' ед.']);
+scene(0,'para','Параллелограмм','Как превратить параллелограмм в прямоугольник?','S = [a] · {h}','a — основание, h — расстояние между прямыми, на которых лежат основания.',[
+['Найдите высоту','Опустите перпендикуляр из верхней левой вершины. Высота проходит вертикально, хотя боковая сторона наклонена.'],['Отделите треугольник','Слева от высоты получился прямоугольный треугольник. Остальную часть параллелограмма оставьте на месте.'],['Переместите треугольник','Сдвиньте треугольник ровно на длину основания. Получился прямоугольник с теми же основанием и высотой.']],['Почему наклон можно менять?','Обе прямые оснований остаются на прежнем расстоянии. При сдвиге верхнего основания на отрезок короче нижнего меняется ширина отрезаемого треугольника, но не площадь собранного прямоугольника. При большем сдвиге фигуру можно разрезать на несколько горизонтальных полос и применить тот же приём к каждой.'],['Сдвиг верхней стороны',15,75,45,'']);
+scene(0,'tri','Треугольник','Откуда берётся деление на два, даже когда высота оказывается снаружи?','S = [a] · {h} / 2','a — выбранное основание. Высота h перпендикулярна прямой основания.',[
+['Проведите высоту','Сдвигайте вершину. При нулевом сдвиге треугольник прямоугольный, при отрицательном высота падает на продолжение основания.'],['Сделайте копию','Нужен второй такой же треугольник. Центр поворота — середина стороны между верхней и правой вершинами.'],['Поверните копию на пол-оборота','Вместе треугольники заняли параллелограмм с основанием a и высотой h. При нулевом сдвиге это прямоугольник. Исходный треугольник занимает ровно половину.']],['Почему годится любая сторона?','Ту же операцию можно повторить, поставив треугольник на другую сторону. Длина основания изменится, но соответствующая высота изменится вместе с ней. Нельзя брать основание от одной стороны, а высоту от другой.'],['Сдвиг вершины',-45,52,0,'']);
+scene(0,'equi','Равносторонний треугольник','Можно ли вычислить площадь, зная всего одну сторону?','S = [a]²√3 / 4','Все три стороны равны a; высота равна a√3 / 2.',[
+['Опустите высоту','Треугольник симметричен относительно высоты. Слева и справа получились одинаковые прямоугольные треугольники.'],['Найдите неизвестный катет','Гипотенуза равна a, короткий катет равен a / 2. По теореме Пифагора h² = a² − (a / 2)² = 3a² / 4.'],['Подставьте высоту','Высота положительна, поэтому h = a√3 / 2. Умножьте её на половину основания a / 2: так получатся и √3, и знаменатель 4.']],['Проверка на стороне 2','Половина основания равна 1, высота равна √3. Площадь равна 2 · √3 / 2 = √3 ед². Если сторону увеличить вдвое, высота тоже удвоится, а площадь вырастет в четыре раза.']);
+scene(1,'quad','Ромб и дельтоид','Что меняется, если удобнее измерить диагонали, чем высоту?','S = [d₁] · {d₂} / 2','Диагонали d₁ и d₂ перпендикулярны. Формула верна для любого выпуклого четырёхугольника с такими диагоналями.',[
+['Соедините противоположные вершины','Вертикальная диагональ служит общей стороной двух треугольников. Передвиньте горизонтальную диагональ: в середине получится ромб.'],['Отметьте две высоты','У левого и правого треугольника одно основание d₂. Их высоты лежат на другой диагонали и вместе составляют d₁.'],['Сложите площади двух треугольников','Слева площадь равна d₂ · x / 2, справа d₂ · y / 2. В сумме получается d₂ · (x + y) / 2. Отдельно измерять x и y не нужно.']],['А если диагонали не перпендикулярны?','Тогда высоты не равны частям второй диагонали. Для выпуклого четырёхугольника общий результат: S = d₁d₂ sin φ / 2, где φ — угол между диагоналями. При φ = 90° множитель sin φ равен 1.'],['Положение пересечения',25,75,35,'%']);
+scene(1,'cross','Произвольный четырёхугольник','Как найти площадь четырёхугольника, если его диагонали не перпендикулярны?','S = ½[d₁]{d₂} · sin φ','Здесь четырёхугольник выпуклый. φ — угол между выбранными лучами диагоналей; для смежного угла синус тот же.',[
+['Выберите диагональ как основание','Горизонтальная диагональ d₁ делит фигуру на два треугольника. Угол φ между диагоналями можно менять, не меняя их длины.'],['Проведите обе высоты','От верхней и нижней вершины опустите перпендикуляры к прямой d₁. Вместе высоты равны вертикальной составляющей диагонали d₂: это d₂ sin φ.'],['Сложите площади двух треугольников','Общее основание равно d₁. Умножьте его на половину суммы высот: получится ½d₁d₂ sin φ. При прямом угле sin φ = 1, как у ромба.']],['Когда площадь наибольшая?','Если длины диагоналей закреплены, площадь зависит только от синуса угла между ними. При φ = 90° этот синус равен 1. Угол 45° даёт такую же площадь, как 135°.'],['Угол φ',30,150,65,'°']);
+scene(1,'trap','Трапеция','Почему из двух оснований берут именно среднее?','S = ([a] + [b]) · {h} / 2','a и b — основания трапеции, h — высота. Средняя линия m = (a + b) / 2.',[
+['Сравните основания','У трапеции две параллельные стороны разной длины. Произведение нижнего основания на высоту больше площади этой трапеции, произведение верхнего на высоту — меньше.'],['Отметьте середину боковой стороны','Сделайте вторую такую же трапецию. Точка на её правой боковой стороне станет центром поворота.'],['Соедините две трапеции','После поворота на 180° копия примыкает к первой. Основание общего параллелограмма равно a + b, высота прежняя. Одна трапеция занимает половину.']],['Площадь через среднюю линию','Отрезок между серединами боковых сторон параллелен основаниям и равен их полусумме. Поэтому площадь удобно записывать короче: S = mh.'],['Верхнее основание b',35,98,66,'']);
+scene(1,'poly','Многоугольник','Как найти площадь фигуры с выступом и внутренним углом больше 180°?','S = S₁ + S₂ + S₃ + S₄','Внутренние диагонали делят многоугольник на треугольники, которые не перекрываются.',[
+['Найдите невыпуклый угол','Один из внутренних углов фигуры больше 180°. Если соединять вершины наугад, некоторые отрезки выйдут за границу.'],['Проведите внутренние диагонали','Из вершины с внутренним углом больше 180° проведите три диагонали. Каждый отрезок остаётся внутри фигуры.'],['Сложите четыре треугольника','Треугольники покрывают весь многоугольник и не перекрываются. Для каждого треугольника найдите половину произведения основания на его высоту.']],['Сколько частей получится?','Любой простой многоугольник с n вершинами можно разбить непересекающимися внутренними диагоналями на n − 2 треугольника (без отверстий и вырожденных сторон). В невыпуклом многоугольнике для разбиения не всегда годится одна общая вершина.']);
+scene(1,'reg','Правильный многоугольник','Можно ли заменить основания всех маленьких треугольников одной длиной?','S = [P] · {r} / 2','P — периметр. Апофема r идёт из центра перпендикулярно стороне, а не к вершине.',[
+['Соедините центр с вершинами','У правильного многоугольника все стороны и углы равны. Радиусы к вершинам делят фигуру на одинаковые треугольники.'],['Проведите апофему','В одном треугольнике высота на сторону многоугольника равна r. Такая же высота есть в каждом из остальных треугольников.'],['Сложите площади треугольников','Сумма оснований всех треугольников равна P. Общую высоту r и множитель ½ достаточно взять один раз.']],['Почему важно слово «правильный»?','Здесь центр равноудалён от всех сторон. Тот же вывод годится для выпуклого многоугольника, в который вписана окружность: её радиус даёт общую высоту. Для произвольного многоугольника такой общей высоты обычно нет.'],['Число сторон',3,12,6,'']);
+scene(2,'disk','Круг','Как вывести формулу площади круга из площади прямоугольника?','S = π{r}²','r — радиус. Длина окружности равна 2πr, её половина равна πr.',[
+['Разрежьте круг на равные секторы','У каждого сектора две прямые стороны длины r и короткая дуга. Половина секторов оливковая, половина голубая.'],['Положите секторы в ряд','Поверните секторы по очереди вершиной вверх и вниз. Площадь не изменилась: все секторы сохранились.'],['Увеличьте число секторов','Верхняя и нижняя границы пока состоят из дуг. Чем мельче секторы, тем ближе высота ряда к r, а длина основания к половине окружности, πr. В пределе площадь равна πr · r.']],['Почему ряд ещё не прямоугольник?','У конечного числа секторов дуги не стали прямыми, а крайние стороны наклонены. При делении на всё большее число равных частей прогиб каждой дуги и наклон края стремятся к нулю. Равенство S = πr² получается при предельном переходе.'],['Число секторов',0,4,1,'', [6,12,24,48,96]]);
+scene(2,'sector','Сектор','Какую часть площади круга отсекают два радиуса?','S = (α / 360°) · π{r}²','α — центральный угол в градусах. При угле в радианах S = αr² / 2.',[
+['Доля полного оборота','Полный оборот составляет 360°. Равные углы при одном и том же радиусе отсекают равные площади.'],['Отмерьте угол α','Тёмная дуга и два радиуса ограничивают сектор. Измените угол ползунком: вместе с ним меняется площадь сектора.'],['Возьмите ту же долю площади','При 90° сектор занимает четверть круга, при 180° половину. Для любого α доля площади равна доле полного оборота.']],['Если известна длина дуги','При радиусе r дуга длины l составляет долю l / (2πr) от длины окружности. Умножение этой доли на πr² даёт S = lr / 2. Длина дуги и радиус должны быть в одинаковых единицах.'],['Центральный угол',15,345,90,'°']);
+scene(2,'ring','Кольцо','Что останется, если из большого круга вырезать малый?','S = π([R]² − {r}²)','R — внешний радиус, r — внутренний; 0 < r < R.',[
+['Очертите большой круг','Пока отверстия нет, вся площадь равна πR².'],['Наметьте внутренний круг','Внутри лежит меньший круг с тем же центром. Его площадь πr². Изменяйте внутренний радиус r, оставляя внешний R прежним.'],['Вычтите площадь внутреннего круга','Осталось кольцо: из площади большого круга вычли площадь малого. Вычитаются квадраты двух радиусов.']],['Почему не π(R − r)²?','При R = 5 и r = 3 кольцо занимает (25 − 9)π = 16π ед². Площадь круга радиуса 2 равна 4π. Толщина кольца сама по себе не определяет площадь.'],['Внутренний радиус r',1,4,3,' при R = 5']);
+scene(2,'segment','Сегмент','Как найти площадь части круга, ограниченной хордой и дугой?','S = S сектора − S треугольника','Для малого сегмента и 0° < α ≤ 180°: S = (α / 360°)πr² − ½r² sin α.',[
+['Выделите сектор','Два радиуса и дуга задают сектор с центральным углом α.'],['Проведите хорду','Соедините концы дуги прямым отрезком. Внутри сектора получился треугольник со сторонами r, r и углом α между ними.'],['Оставьте участок за хордой','Малый сегмент ограничен дугой и хордой. Вычтите треугольник из сектора. При 180° треугольник вырождается, а сегмент занимает полкруга.']],['Как найти большой сегмент?','Одна хорда делит круг на две части. Если нужна большая часть, вычтите площадь малого сегмента из πr². Угол в дроби α / 360° берут в градусах.'],['Центральный угол',30,180,100,'°']);
+scene(3,'sin','Треугольник по двум сторонам','Что делать, если измерен угол, а высота не дана?','S = ½[a]b · sin γ','γ — угол именно между данными сторонами a и b; высота h = b sin γ.',[
+['Выберите основание a','Другая известная сторона b образует с ним угол γ. Меняйте угол и следите за положением вершины.'],['Опустите перпендикуляр','Высота — вертикальная составляющая стороны b. В прямоугольном треугольнике h / b = sin γ; для тупого γ берут дополнительный до 180° угол с тем же синусом.'],['Подставьте высоту','В формуле ½ah замените h на b sin γ. При одинаковых сторонах площадь наибольшая, когда угол между ними прямой.']],['Проверка на двух углах','Для 30° и 150° синус равен ½. При одних и тех же a и b вершины разные, но высота совпадает. Поэтому совпадают и площади.'],['Угол γ',25,150,55,'°']);
+scene(3,'inc','Треугольник и вписанная окружность','Почему в формуле оказывается полупериметр?','S = [p] · {r}','p = (a + b + c) / 2 — полупериметр; r — радиус вписанной окружности.',[
+['Найдите центр окружности','Окружность касается всех трёх сторон. Перпендикуляр от её центра к любой из них равен r.'],['Соедините центр с вершинами','Получились три треугольника. У них разные основания a, b и c, но одна и та же высота r.'],['Сложите три площади','Сумма ½ar + ½br + ½cr равна ½(a + b + c)r. Половина периметра и есть p.']],['Проверьте на треугольнике 3, 4, 5','Его площадь по катетам: 3 · 4 / 2 = 6. Полупериметр равен 6, значит, радиус вписанной окружности r = S / p = 1. На чертеже показан именно этот треугольник.']);
+scene(3,'circ','Треугольник и описанная окружность','Как связаны три стороны и радиус окружности через вершины?','S = abc / (4{R})','a = BC, b = CA, c = AB; R — радиус описанной окружности.',[
+['Проведите диаметр AD','Точка D лежит напротив A на окружности. Угол ABD опирается на диаметр, поэтому треугольник ABD прямоугольный.'],['Сравните углы при C и D','Оба угла опираются на хорду AB с одной стороны от неё. В прямоугольном треугольнике sin D = AB / AD = c / (2R), значит, таков и sin C.'],['Замените синус в формуле площади','Стороны a и b встречаются в точке C. Подставьте c / (2R) вместо sin C в формулу ½ab sin C. Получим S = abc / (4R).']],['Если C и D по разные стороны хорды','Вписанные углы, опирающиеся на хорду с разных сторон, в сумме дают 180°. Их синусы всё равно равны. Это та же связь, что и в расширенной теореме синусов: c / sin C = 2R.']);
+scene(3,'heron','Треугольник по трём сторонам','Можно ли исключить из формулы высоту и углы сразу?','S = √(p(p − a)(p − b)(p − c))','Формула Герона. p = (a + b + c) / 2; сумма любых двух сторон должна быть больше третьей.',[
+['Разделите основание c','На чертеже a = 4, b = 3, c = 5. Высота h делит основание на x и c − x. Рассмотрите два прямоугольных треугольника.'],['Исключите высоту','По теореме Пифагора b² = x² + h² и a² = (c − x)² + h². Вычтите равенства: x = (b² + c² − a²) / (2c). Значит, h можно вычислить по сторонам.'],['Разложите выражение на множители','Подставьте h² = b² − x² в 16S² = 4c²h². После разложения на множители останется формула Герона. Для сторон 3, 4, 5 она даёт √(6 · 3 · 2 · 1) = 6.']],['Показать разложение по строкам','16S² = 4b²c² − (b² + c² − a²)².','По разности квадратов это [a² − (b − c)²] · [(b + c)² − a²].','После ещё одного разложения: (a + b + c)(b + c − a)(a + c − b)(a + b − c).','Каждая скобка равна удвоенному p, p − a, p − b или p − c. Разделите обе части на 16 и возьмите положительный корень. Сам вывод верен и для тупоугольного треугольника: основанием можно выбрать его самую длинную сторону.']);
+scene(3,'scale','Подобные фигуры','Почему увеличение в два раза даёт в четыре раза больше площади?','S₂ = k² · S₁','k — отношение соответствующих длин второй и первой фигур.',[
+['Сравните стороны','На исходном прямоугольнике показана одна мерка по ширине и одна по высоте.'],['Увеличьте обе длины в k раз','Получилась подобная фигура: по горизонтали помещается k исходных длин, по вертикали k исходных высот.'],['Сосчитайте копии','В увеличенном прямоугольнике k рядов по k исходных прямоугольников. То же отношение площадей даёт любой треугольник: в ½ah оба множителя увеличиваются в k раз.']],['Только для целого k?','Нет. Умножение основания и высоты на k даёт множитель k² при любом положительном k. Разбиение на треугольники переносит результат на многоугольники. Для круга это видно прямо из π(kr)².'],['Коэффициент k',2,4,3,'']);
+scene(3,'compose','Составная фигура','Как найти площадь Г-образной детали двумя способами?','S = AB − xy','A и B — размеры целого прямоугольника; x и y — размеры выреза.',[
+['Достройте внешний прямоугольник','В углу детали вырезан прямоугольник 3 × 2. Вся деталь помещается в прямоугольник 7 × 4.'],['Вычтите недостающий угол','Целый прямоугольник занимает 28 ед², вырез 6 ед². Остаётся 22 ед².'],['Проверьте сложением','По вертикальному разрезу получаются прямоугольники 4 × 4 и 3 × 2. Их площади 16 и 6 тоже дают 22 ед².']],['Как выбирать разрез?','Отмечайте размеры до вычислений. Внешний прямоугольник удобен при небольшом вырезе, а разбиение на полосы — когда известны размеры каждой части. Части не должны перекрываться.']);
+scene(3,'ellipse','Эллипс','Что станет с площадью круга, если растянуть его только по горизонтали?','S = π[a]{b}','a и b — полуоси эллипса.',[
+['Начните с круга радиуса b','Разобьём круг на тонкие горизонтальные полосы.'],['Растяните каждую полосу','Все горизонтальные размеры увеличиваются в a / b раз. Высота полос при этом остаётся прежней.'],['Умножьте площадь на тот же коэффициент','При горизонтальном растяжении площадь умножается на a / b. Вместо πb² получается (a / b) · πb² = πab.']],['Почему можно говорить о тонких полосах?','Впишем в круг тонкие горизонтальные прямоугольники. При растяжении ширина каждого прямоугольника и его площадь умножаются на a / b. По мере измельчения разбиения приближение переходит в точный результат.'],['Горизонтальная полуось a',3,7,5,' при b = 3']);
+const O='#526945',B='#39677d',W='#924823',I='#303236',D='#727667',P='#f2f2e8',G='#d4dfba',C='#c1dce7',T='#efcdb7';
+const cl=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v)),op=(x,s)=>`<g opacity="${cl(x)}">${s}</g>`,tr=(x,s)=>`<g transform="${x}">${s}</g>`;
+function lin(a,b,c,d,col=D,w=1.6,dash=''){return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`}
+function path(d,fill='none',stroke=I,w=1.7){return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`}
+function poly(a,fill=G,stroke=I,w=1.7){return path('M'+a.map(p=>p.join(' ')).join(' L')+' Z',fill,stroke,w)}
+function box(x,y,w,h,f=G,s=I){return poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,s)}
+function circle(x,y,r,f='none',s=I,w=1.7){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`}
+function txt(x,y,v,c=I,anc='middle'){return `<text x="${x}" y="${y}" text-anchor="${anc}" fill="${c}">${v}</text>`}
+function elbow(x,y,d=7){return path(`M${x} ${y-d} h${d} v${d}`, 'none',B,1.3)}
+const rad=x=>x*Math.PI/180,pt=(x,y,r,ang)=>[x+r*Math.cos(rad(ang)),y+r*Math.sin(rad(ang))],li=(a,b,col=I,w=1.7,dash='')=>lin(...a,...b,col,w,dash),cp=(a,text,col=I)=>txt(...a,text,col),seg=(a,b,per)=>[a[0]+(b[0]-a[0])*per,a[1]+(b[1]-a[1])*per];
+function arc(x,y,r,a,b){return `M${pt(x,y,r,a)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${pt(x,y,r,b)}`}
+function wedge(x,y,r,a,b){return `M${x} ${y} L${pt(x,y,r,a)} A${r} ${r} 0 ${b-a>180?1:0} 1 ${pt(x,y,r,b)} Z`}
+function drawing(id,t,v){
+let s='',u=cl(t),z=cl(t-1);const fade=(p,body)=>s+=op(p,body);
+if(id==='rect'){
+const h=4,k=26,x=190-v*k/2,y=55;
+s+=box(x,y,v*k,h*k,'#e9ecdf');
+for(let j=0;j<h;j++)for(let i=0;i<v;i++){const prog=j===h-1?(i===0?1:cl(u*v-i+1)):cl(z*4-(h-2-j));s+=op(prog,box(x+i*k,y+j*k,k,k,j===h-1?C:G,'#738368'))}
+s+=txt(190,185,'a = '+v,O)+txt(x+v*k+8,110,'b = 4',B,'start');if(t<.5)s+=txt(x+k/2,y+3.65*k,'1');
+fade(z,txt(190,28,v+' × 4 = '+v*4+' ед²'));
+}
+if(id==='para'){
+const x=65,y=163,h=85,a=172,k=v;const p1=[x,y],p2=[x+a,y],p3=[x+a+k,y-h],p4=[x+k,y-h],foot=[x+k,y];s+=poly([foot,p2,p3,p4],G)+tr(`translate(${z*a} 0)`,poly([p1,foot,p4],u>.02?C:G));s+=li(p4,foot,B,1.7,'4 3')+elbow(...foot)+txt(x+k+10,118,'h',B,'start');s+=lin(x+z*k,183,x+a+z*k,183,O)+txt(x+a/2+z*k,201,'a',O);
+fade(z,lin(x+k,63,x+k+a,63,O)+txt(x+k+a/2,54,'a',O));}
+if(id==='tri'){
+const x=92,b=130,y=166,h=85,c=x+v,A=[x,y],V=[c,y-h],E=[x+b,y],M=seg(V,E,.5);s+=poly([A,E,V],G);
+fade(u,tr(`rotate(${-180*z} ${M.join(' ')})`,poly([A,E,V],C,B,1.7))); // restore trace of the original while the copy departs
+if(u>.01)s+=path('M'+[A,E,V,A].map(p=>p.join(' ')).join(' L'),'none',O,1.7);
+s+=lin(Math.min(x,c)-8,y,Math.max(c,x+b)+6,y,D,1.15,'3 2')+lin(c,y-h,c,y,B,1.8,'4 3')+elbow(c,y)+txt(c-7,125,'h',B,'end')+txt(x+b/2,188,'a',O);fade(u,circle(...M,3,W,W)+txt(M[0]+8,M[1]-6,'M',W));}
+if(id==='equi'){const a=146,h=a*Math.sqrt(3)/2,x=112,y=172,top=[x+a/2,y-h],M=[x+a/2,y],E=[x+a,y],A=[x,y];s+=poly([A,E,top],G)+li(top,M,B,2,'4 3')+elbow(...M);fade(u,poly([A,M,top],C,B));s+=li(top,M,B,2,'4 3')+txt(148,182,'a / 2',O)+txt(222,182,'a / 2',O)+txt(134,108,'a',O)+txt(195,108,'h',B);fade(z,txt(186,24,'h = a√3 / 2',B));}
+if(id==='cross'){const H=[183,106],A=[78,106],E=[264,106],V=pt(...H,65,-v),F=pt(...H,76,180-v);s+=poly([A,V,E,F],G);fade(u,poly([A,E,F],C,B));s+=li(A,E,O,2)+li(F,V,B,2)+path(arc(...H,23,-v,0),'none',W,1.55)+txt(210,99,'φ',W)+txt(80,98,'d₁',O)+txt(V[0],V[1]-6,'d₂',B);fade(u,li(V,[V[0],106],W,1.6,'4 3')+li(F,[F[0],106],W,1.6,'4 3')+txt(V[0]+8,(V[1]+106)/2,'h₁',W,'start')+txt(F[0]-8,(F[1]+106)/2,'h₂',W,'end')+elbow(V[0],106)+elbow(F[0],106));fade(z,txt(180,204,'h₁ + h₂ = d₂ sin φ',W));}
+if(id==='quad'){
+const top=[190,30],bot=[190,177],y=30+1.47*v,L=[81,y],R=[299,y],ctr=[190,y];s+=poly([top,R,bot,L],G);fade(u,poly([top,R,bot],C));s+=li(top,bot,B,1.9)+li(L,R,O,1.9)+elbow(190,y)+txt(205,29,'d₂',B);s+=lin(81,192,299,192,O)+txt(190,208,'d₁',O);fade(u,txt(136,y-6,'x',O)+txt(246,y-6,'y',O));}
+if(id==='trap'){
+const A=[48,154],E=[177,154],H=[68,74],J=[68+v,74],M=seg(E,J,.5);s+=poly([A,E,J,H],G);fade(u,tr(`rotate(${-180*z} ${M.join(' ')})`,poly([A,E,J,H],C,B)));s+=path('M'+[A,E,J,H,A].map(p=>p.join(' ')).join(' L'),'none',O);
+s+=li(H,[68,154],B,1.4,'4 3')+elbow(68,154)+txt(77,120,'h',B)+txt(110,177,'a',O)+txt(68+v/2,63,'b',O);fade(u,circle(...M,3,W,W));fade(z,txt(177+v/2,177,'b',O)+txt(68+v+64,63,'a',O));}
+if(id==='poly'){
+const A=[78,49],B1=[290,49],D1=[290,103],V=[168,103],E=[168,169],F=[78,169];s+=poly([A,B1,D1,V,E,F],G);const tris=[[V,A,B1],[V,B1,D1],[V,E,F],[V,F,A]];tris.forEach((q,i)=>{fade(u,poly(q,[G,C,T,'#e1dda7'][i]));const ctr=q.reduce((a,p)=>[a[0]+p[0]/3,a[1]+p[1]/3],[0,0]);fade(z,cp(ctr,'S'+['₁','₂','₃','₄'][i]))});s+=circle(...V,3,W,W);}
+if(id==='reg'){
+const n=v,r=78,cx=190,cy=107,pts=Array.from({length:n},(_,i)=>pt(cx,cy,r,90-180/n+i*360/n));s+=poly(pts,G);const M=seg(pts[0],pts[1],.5);
+for(let i=0;i<n;i++)s+=li([cx,cy],pts[i],D,1);fade(u,poly([[cx,cy],pts[0],pts[1]],C,B)+li([cx,cy],M,B,2,'4 3')+txt(M[0]+12,(cy+M[1])/2,'r',B));fade(z,poly(pts,'none',O,3)+txt(190,205,'P = сумма всех сторон',O));s+=circle(cx,cy,2.5,I,I);}
+if(id==='disk'){
+const n=[6,12,24,48,96][v],r=70,half=180/n,h=r*Math.cos(rad(half)),d=r*Math.sin(rad(half));const rx=190-(n-1)*d/2;let m=u;
+for(let j=0;j<n;j++){const start=90+360*j/n,end=j%2?270:90,target=start+(((end-start+540)%360)-180);const x=190+(rx+j*d-190)*m,y=106+((j%2?66+h:66)-106)*m,angle=start+(target-start)*m;s+=tr(`translate(${x} ${y}) rotate(${angle-90})`,path(wedge(0,0,r,90-half,90+half),j%2?C:G,j%2?B:O,n>48?.38:n>30?.65:1.15));}
+if(u<.03)s+=txt(190,200,n+' равных секторов');fade(z,lin(rx,171,rx+(n-1)*d,171,O,1.5)+txt(190,190,'основание → πr',O)+lin(321,66,321,66+h,B,1.5)+lin(317,66,325,66,B)+lin(317,66+h,325,66+h,B)+txt(332,66+h/2+4,'r',B));}
+if(id==='sector'||id==='segment'){
+const cx=187,cy=107,r=72,vang=v;const a=-90-vang/2,b=a+vang,Pt=pt(cx,cy,r,a),Qt=pt(cx,cy,r,b);
+s+=circle(cx,cy,r,'#e3e8d9',D);
+if(id==='sector'){s+=op(.22+.78*u,path(wedge(cx,cy,r,a,b),C,B,2))+li([cx,cy],Pt,O)+li([cx,cy],Qt,O)+path(arc(cx,cy,18,a,b),'none',W,1.5)+txt(cx,cy+20,v+'°',W);fade(z,txt(187,201,'доля круга: '+v+' / 360'));}
+else{s+=path(wedge(cx,cy,r,a,b),G,O)+op(u,poly([[cx,cy],Pt,Qt],C,B));fade(z,path(`M${Pt} A${r} ${r} 0 0 1 ${Qt} Z`,T,W,2));s+=txt(187,197,v+'°');if(z>.8)s+=txt(187,26,'сегмент',W);}
+s+=circle(cx,cy,2.5,I,I);}
+if(id==='ring'){
+const x=174,y=106,r=15*v;s+=circle(x,y,75,G,O);fade(u,circle(x,y,r,C,B));fade(z,circle(x,y,r,P,B));s+=lin(x,y,x+75,y,O,2)+txt(x+56,y-5,'R',O);fade(u,lin(x,y,x,y-r,B,2)+txt(x-8,y-r/2,'r',B));s+=circle(x,y,2.5,I,I);fade(z,txt(174,202,'S = '+(25-v*v)+'π ед²'));}
+if(id==='sin'){
+const A=[115,171],E=[280,171],V=pt(...A,98,-v),K=[V[0],171];s+=poly([A,E,V],G);s+=li(A,E,O,2.3)+li(A,V,W,2.2)+cp(seg(A,E,.62), 'a',O)+txt((A[0]+V[0])/2-9,(A[1]+V[1])/2,'b',W)+path(arc(...A,24,-v,0),'none',W,1.4)+txt(A[0]+29,A[1]-5,'γ',W);
+fade(u,lin(Math.min(A[0],K[0])-5,171,280,171,D,1,'4 3')+li(V,K,B,2,'4 3')+elbow(...K)+txt(K[0]+10,(171+V[1])/2,'h',B));fade(z,txt(190,30,'h = b · sin '+v+'°',B));}
+if(id==='inc'||id==='heron'){
+const A=[70,170],V=[142,74],E=[270,170],Q=[150,130];s+=poly([A,E,V],G);
+if(id==='inc'){s+=circle(...Q,40,'none',B,1.8);[[A,V],[V,E],[E,A]].forEach(([x,y])=>{const dx=y[0]-x[0],dy=y[1]-x[1],p=((Q[0]-x[0])*dx+(Q[1]-x[1])*dy)/(dx*dx+dy*dy);s+=li(Q,seg(x,y,p),B,1.8,'4 3')});[A,V,E].forEach(x=>fade(u,li(Q,x,O,1.8)));s+=txt(160,156,'r',B)+circle(...Q,3,B,B);fade(z,txt(190,36,'½ar + ½br + ½cr'));}
+else{s+=li(V,[142,170],B,2,'4 3')+elbow(142,170)+txt(151,128,'h',B)+txt(107,162,'x',O)+txt(207,162,'c − x',O);fade(u,txt(190,32,'h² = b² − x²',B));}s+=txt(95,117,'b = 3',O)+txt(223,111,'a = 4',O)+txt(171,192,'c = 5',O);}
+if(id==='circ'){
+const cx=179,cy=103,r=72,A=pt(cx,cy,r,-152),V=pt(cx,cy,r,118),E=pt(cx,cy,r,-30),D1=pt(cx,cy,r,28);s+=circle(cx,cy,r,'none',D)+poly([A,V,E],G,O)+li(A,D1,B,1.8,'4 3')+li(D1,E,B,1.8)+txt(cx+9,cy-6,'2R',B);fade(u,path('M'+[seg(V,A,.18),V,seg(V,E,.16)].map(p=>p.join(' ')).join(' L'),'none',W,2.6)+path('M'+[seg(D1,A,.13),D1,seg(D1,E,.20)].map(p=>p.join(' ')).join(' L'),'none',W,2.6)+li(A,E,W,2.4));
+[[A,'A',-9,-3],[E,'B',9,-4],[V,'C',-5,16],[D1,'D',12,5]].forEach(([q,k,dx,dy])=>s+=txt(q[0]+dx,q[1]+dy,k));fade(z,txt(179,205,'sin C = c / (2R)',B));}
+if(id==='scale'){
+const k=v,w=47,h=31,X=190-k*w/2,Y=110-k*h/2;s+=box(X,Y,w,h,C,B)+lin(X,Y-9,X+w,Y-9,O)+lin(X,Y-12,X,Y-6,O)+lin(X+w,Y-12,X+w,Y-6,O)+lin(X-9,Y,X-9,Y+h,B)+lin(X-12,Y,X-6,Y,B)+lin(X-12,Y+h,X-6,Y+h,B);const m=1+u*(k-1);s+=box(X,Y,w*m,h*m,'none',O);for(let i=1;i<k;i++)fade(z,lin(X+w*i,Y,X+w*i,Y+k*h,D,1)+lin(X,Y+h*i,X+k*w,Y+h*i,D,1));fade(z,txt(190,200,k+' × '+k+' = '+k*k+' исходных площадей',O));}
+if(id==='compose'){
+const a=84,b=54,k=30;s+=poly([[a,b],[a+4*k,b],[a+4*k,b+2*k],[a+7*k,b+2*k],[a+7*k,b+4*k],[a,b+4*k]],G);s+=op(1-z,box(a+4*k,b,3*k,2*k,u>.4?T:'none',W));s+=txt(a+3.5*k,194,'7',O)+txt(74,b+2*k,'4',O);if(z<.5)s+=txt(a+5.5*k,b+32,'3 × 2',W);fade(z,box(a+4*k,b+2*k,3*k,2*k,C,B)+lin(a+4*k,b+2*k,a+4*k,b+4*k,O,2)+txt(a+2*k,b+2*k,'4 × 4')+txt(a+5.5*k,b+3*k,'3 × 2'));}
+if(id==='ellipse'){
+const r=53,m=1+(v/3-1)*u,rx=r*m; s+=`<ellipse cx="190" cy="108" rx="${rx}" ry="${r}" fill="${G}" stroke="${O}" stroke-width="1.8"/>`;for(let y=-40;y<50;y+=10){let w=Math.sqrt(r*r-y*y)*m;s+=lin(190-w,108+y,190+w,108+y,'#97a88d',1);}
+s+=lin(190,108,190+rx,108,O,2.1)+lin(190,108,190,108-r,B,2.1)+txt(190+rx/2,102,u<.01?'b':'a',O)+txt(181,86,'b',B);fade(z,txt(190,193,'S = '+3*v+'π ед²'));}
+return id==='trap' ? tr(`translate(190 108) scale(${1-.17*Math.sin(Math.PI*z)}) translate(-190 -108)`,s) : s;}
+const $=id=>document.getElementById(id);let pos=0,step=0,now=0,values=book.map(x=>x.ctrl?.[3]??0),frame=0,timer=0,playing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const two=n=>String(n+1).padStart(2,'0');
+function ink(f){return f.replace(/\[([^\]]+)\]/g,'<span class="olive">$1</span>').replace(/\{([^}]+)\}/g,'<span class="blue">$1</span>')}
+function draw(){const d=book[pos];$('picture').style.setProperty('--svg-label',Math.max(13,12*380/Math.max(1,$('picture').clientWidth))+'px');$('drawing').innerHTML=drawing(d.id,now,values[pos]);$('desc').textContent=d.n+'. '+d.steps[step].join('. ')+(d.ctrl?' '+d.ctrl[0]+': '+$('value').textContent:'');}
+function update(){const d=book[pos];$('track').textContent='ШАГ '+(step+1)+' / '+d.steps.length;$('action').textContent=d.steps[step][0];$('words').textContent=d.steps[step][1];$('back').disabled=step===0;$('next').disabled=step===d.steps.length-1;$('reset').disabled=step===0&&!playing;$('play').textContent=playing?'Пауза':step===d.steps.length-1?'Повторить':'Проиграть';}
+function stop(){clearTimeout(timer);playing=false;update();}
+function move(k){cancelAnimationFrame(frame);k=cl(k,0,book[pos].steps.length-1);const a=now;step=k;update();if(reduced.matches||Math.abs(k-a)<.001){now=k;draw();return}const st=performance.now(),duration=850*Math.min(1.4,Math.abs(k-a));function tick(tm){const p=cl((tm-st)/duration);now=a+(k-a)*(p*p*(3-2*p));draw();if(p<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick);}
+function auto(delay=3500){timer=setTimeout(()=>{if(!playing)return;if(step>=book[pos].steps.length-1){stop();return}move(step+1);auto(step===book[pos].steps.length-1?1000:3500)},delay)}
+// Переходы между сценами: docs/MATERIAL-RULES.md, раздел 6; адаптация assets/js/scene-navigation.js для автономного файла.
+history.scrollRestoration='manual';
+const sceneGap=12,embed=new URLSearchParams(location.search).get('embed')==='1';
+let pageTop=0;
+document.addEventListener('click',()=>{if(!document.fullscreenElement)pageTop=window.scrollY},true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)requestAnimationFrame(()=>window.scrollTo({top:pageTop,behavior:'instant'}))});
+function initialScene(){
+ const m=/^#s(\d+)$/.exec(location.hash);
+ const i=m?Number(m[1])-1:book.findIndex(d=>d.id===location.hash.slice(1));
+ return i>=0&&i<book.length?i:0;
+}
+function alignInitial(){
+ const target=embed?document.querySelector('[data-embed-workspace]'):null;
+ const top=target?Math.max(0,Math.round(target.getBoundingClientRect().top+window.scrollY)):0;
+ if(target&&top>0)document.documentElement.style.minHeight='calc(100dvh + '+top+'px)';
+ window.scrollTo({top,behavior:'instant'});
+}
+function finishScene(i,source){
+ const hash='#s'+(i+1);if(location.hash!==hash)history.replaceState(history.state,'',hash);
+ if(source==='initial')return;
+ const heading=$('title'),anchor=$('sceneStart');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+ const bounds=heading.getBoundingClientRect(),full=document.fullscreenElement;
+ if(!full&&source!=='footer'&&bounds.top>=0&&bounds.bottom<=innerHeight)return;
+ if(full){full.scrollTo({top:0,behavior:'instant'});return}
+ const top=Math.max(0,anchor.getBoundingClientRect().top+window.scrollY-sceneGap);
+ anchor.style.minHeight='calc(100dvh - '+sceneGap+'px)';
+ window.scrollTo({top,behavior:'instant'});
+}
+function sceneAt(i,source='navigation'){if(i<0||i>=book.length||(source!=='initial'&&i===pos))return;clearTimeout(timer);cancelAnimationFrame(frame);playing=false;pos=i;step=now=0;const d=book[i];$('title').innerHTML='<em>'+two(i)+'</em>'+d.n;$('refProgress').style.width=((i+1)/book.length*100)+'%';$('question').textContent=d.q;$('key').textContent=groups[d.g].split('. ')[1].toUpperCase();$('formula').innerHTML=ink(d.f);$('legend').textContent=d.l; const lg=$('visualLegend');lg.innerHTML='<span><i class="fill"></i>Исходная фигура</span>'+(['para','tri','equi','quad','cross','trap','poly','reg','disk','sector','ring','segment','compose','rect','scale'].includes(d.id)?'<span><i class="copy"></i>Выделенная часть</span>':'')+(['para','tri','equi','cross','trap','reg','sin','inc','circ','heron'].includes(d.id)?'<span><i class="dash"></i>Построение</span>':'');const [head,...rows]=d.more;$('more').open=false;$('moreTitle').textContent=head;$('detail').replaceChildren(...rows.map(s=>Object.assign(document.createElement('p'),{textContent:s})));$('choose').value=i;document.querySelectorAll('[data-scene]').forEach(e=>e.setAttribute('aria-current',e.dataset.scene==i?'true':'false'));$('tool').hidden=!d.ctrl;if(d.ctrl){const [lab,lo,hi,def,suff,labels]=d.ctrl;$('rangeLabel').textContent=lab;$('range').min=lo;$('range').max=hi;$('range').value=values[i];$('value').textContent=(labels?labels[values[i]]:values[i])+suff;$('range').setAttribute('aria-valuetext',$('value').textContent)}$('prevScene').disabled=!i;$('prevScene').textContent=i?'← '+book[i-1].n:'Начало справочника';$('nextScene').disabled=i===book.length-1;$('nextScene').textContent=i===book.length-1?'Конец справочника':book[i+1].n+' →';update();draw();finishScene(i,source)}
+new ResizeObserver(()=>draw()).observe($('picture'));groups.forEach((name,i)=>{const group=document.createElement('div');group.className='ref-group';group.textContent=name;$('list').append(group);const og=document.createElement('optgroup');og.label=name;$('choose').append(og);book.forEach((d,j)=>{if(d.g!==i)return;const b=document.createElement('button');b.dataset.scene=j;b.innerHTML='<span class="num">'+two(j)+'</span><span>'+d.n+'</span>';b.onclick=()=>sceneAt(j);$('list').append(b);og.append(new Option(two(j)+'. '+d.n,j))})});
+$('choose').onchange=e=>sceneAt(+e.target.value);$('back').onclick=()=>{stop();move(step-1)};$('next').onclick=()=>{stop();move(step+1)};$('reset').onclick=()=>{stop();move(0)};$('play').onclick=()=>{if(playing){stop();cancelAnimationFrame(frame);return}playing=true;if(Math.abs(step-now)>.005){move(step);auto()}else if(step===book[pos].steps.length-1){cancelAnimationFrame(frame);step=now=0;draw();update();auto(1100)}else{move(step+1);auto(step===book[pos].steps.length-1?1000:3500)}};$('prevScene').onclick=()=>sceneAt(pos-1,'footer');$('nextScene').onclick=()=>sceneAt(pos+1,'footer');
+$('range').oninput=e=>{stop();values[pos]=+e.target.value;const d=book[pos].ctrl;$('value').textContent=(d[5]?d[5][values[pos]]:values[pos])+d[4];e.target.setAttribute('aria-valuetext',$('value').textContent);draw()};
+$('material').addEventListener('keydown',e=>{if(e.target.id==='title'||e.target.closest('input,select,summary,a')||e.altKey||e.metaKey||e.ctrlKey)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();stop();move(e.key==='Home'?0:e.key==='End'?2:step+(e.key==='ArrowRight'?1:-1))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});const NAV_KEY='tolk_areas_nav_collapsed';
+const nav=$('navToggle').closest('nav'),spread=nav.closest('.ref-spread'),toggleBtn=$('navToggle');
+function setNavCollapsed(collapsed,save=true){
+ nav.classList.toggle('collapsed',collapsed);spread.classList.toggle('nav-collapsed',collapsed);
+ toggleBtn.setAttribute('aria-expanded',String(!collapsed));toggleBtn.setAttribute('aria-label',collapsed?'Развернуть меню разделов':'Свернуть меню разделов');
+ toggleBtn.title=toggleBtn.getAttribute('aria-label');toggleBtn.lastElementChild.textContent=collapsed?'›':'‹';
+ if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch{}}
+}
+let savedNav=false;try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch{}
+setNavCollapsed(savedNav,false);toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,summary,a,table'))return;
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(e.target.closest('#material')&&e.target.id!=='title')return;
+ if(e.target.closest('button')&&!e.target.closest('#list'))return;
+ e.preventDefault();sceneAt(pos+(e.key==='ArrowRight'?1:-1));
+});
+sceneAt(initialScene(),'initial');
+document.fonts.ready.then(()=>requestAnimationFrame(alignInitial));
+window.addEventListener('hashchange',()=>{const index=initialScene();if(index!==pos)sceneAt(index,'initial');else finishScene(index,'initial');alignInitial()});</script></body></html>

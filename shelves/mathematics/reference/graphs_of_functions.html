@@ -27,6 +27,7 @@
   <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-400.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
@@ -614,9 +615,125 @@
   }
 }
 </script>
-</head>
 
-<body>
+<style>/* Предложение для математических справочников: общие семантические роли */
+.ref{--bg:#d8d6c9;--ref-paper:#f5f5f5;--ink:#303236;--mut:#52555a;--ref-line:rgba(48,50,54,.18);--olive:#4b607f;--sage:#4b607f;--ref-tint:rgba(75,96,127,.11);--cool:#315e74;--ref-orange:#E85416;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--body:Geologica,system-ui,sans-serif;--mono:"Anonymous Pro",monospace;--head:Unbounded,sans-serif}
+body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var(--ink);overflow-x:visible}
+.ref.ref-page{width:min(1260px,calc(100% - 48px));margin:0 auto;padding:24px 0 36px}
+.ref .ref-intro{margin-bottom:24px}
+.ref .ref-intro h1{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:6px 0 10px}
+.ref .ref-intro p{font-size:var(--fs-body);font-weight:400;color:var(--mut);max-width:78ch;margin:0}
+.ref .ref-kicker{font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.085em;color:var(--ref-orange)}
+.ref .ref-spread,.ref .ref-spread.nav-collapsed{width:100%;margin:0;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;transition:none}
+.ref .ref-spread.nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
+.ref .ref-nav{position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto;scrollbar-width:thin;display:block;border-top:1px solid var(--ink);padding-top:12px}
+.ref .nav-desktop .nav-toggle,.ref .ref-toc{background:none;border:0;border-radius:0;padding:0 4px 7px;text-align:left;font:700 var(--fs-body)/1.4 var(--body);width:100%;color:var(--ink)}
+.ref .nav-toggle span{color:var(--ink)}
+.ref .ref-group{display:block;margin:16px 0 5px;padding:0 7px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list{display:flex;flex-direction:column;gap:2px;overflow:visible}
+.ref .ref-nav .ref-list>button{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 7px;background:transparent;border:1px solid transparent;border-radius:6px;font:400 var(--fs-hint)/1.35 var(--body);text-align:left;color:var(--ink);box-shadow:none}
+.ref .ref-list>button .num,.ref .ref-list>button b{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:transparent;border:1px solid var(--ref-line);border-radius:50%;font:700 var(--fs-meta) var(--mono);color:var(--ink);box-sizing:border-box}
+.ref .ref-nav .ref-list>button:hover{background:rgba(245,245,245,.45)}
+.ref .ref-nav .ref-list>button[aria-current=true],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
+.ref .ref-list>button[aria-current=true] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-list>button[data-group]{margin-top:24px}
+.ref .ref-list>button[data-group]:before{content:attr(data-group);position:absolute;left:7px;right:0;top:-24px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list>button[data-group]:first-child{margin-top:24px}
+.ref .ref-compact{display:none}
+.ref .ref-sheet{min-width:0;padding:24px;background:var(--ref-paper);border:1px solid var(--ref-line);border-radius:8px;box-shadow:none;animation:none;min-height:0;overflow:visible}
+.ref .ref-top{padding:0;margin:0 0 14px}
+.ref .ref-top h2{font:500 clamp(22px,2.8vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:0 0 10px;overflow-wrap:break-word}
+.ref .ref-top h2 em{color:var(--ref-orange);font-style:normal;margin-right:.35em}
+.ref .ref-top p,.ref .body .lead{font:400 var(--fs-body)/1.55 var(--body);color:var(--mut);max-width:80ch;margin-bottom:14px}
+.ref .ref-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:20px;margin:14px 0;min-width:0}
+.ref .ref-visual{min-width:0}
+.ref .ref-panel{min-width:0;border:0;border-radius:0;padding:0;background:none}
+.ref .ref-formula{background:var(--ref-tint);border:2px solid var(--sage);border-radius:6px;padding:10px 12px;color:var(--ink);font:700 var(--fs-code)/1.45 var(--mono);margin:0 0 12px;overflow-wrap:anywhere}
+.ref .ref-formula-label{display:block;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em;margin-bottom:4px;color:var(--olive)}
+.ref .ref-formula p{margin:0}
+.ref .ref-formula .grade{display:block;margin:3px 0 0;padding:0;background:none;color:var(--mut)}
+.ref .ref-stage,.ref canvas.plot{background:#f5f5f5;border:1px solid var(--ref-line);border-radius:6px;display:block;width:100%;margin:0;overflow:hidden}
+.ref .ref-note,.ref .tip,.ref .q{border:0;border-left:2px solid var(--sage);border-radius:0;background:var(--ref-tint);padding:10px 12px;color:var(--ink);margin:12px 0;font-size:var(--fs-body)}
+.ref .ref-stage svg{display:block;width:100%;height:auto;max-height:none;overflow:hidden}
+.ref .readout{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut);min-height:3em;margin:8px 0}
+.ref .kv{font:400 var(--fs-body)/1.55 var(--body);margin:0 0 10px}
+.ref .ref-controls,.ref .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:10px 0;border:0;border-bottom:1px solid var(--ref-line)}
+.ref .ctrl label,.ref .ref-controls label{font:400 var(--fs-body)/1.45 var(--body);display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;flex-wrap:wrap}
+.ref input[type=range]{accent-color:var(--olive);min-height:44px;max-width:100%;width:clamp(92px,13vw,180px)}
+.ref .btn,.ref .steps button,.ref .chip,.ref .footnav button{min-height:44px;border:1px solid #6f7378;border-radius:6px;background:var(--ref-paper);color:var(--ink);font:400 var(--fs-body)/1.4 var(--body);padding:8px 12px;margin:0;transition:none}
+.ref .chip{font-family:var(--mono);font-size:var(--fs-body);overflow-wrap:anywhere;max-width:100%}
+.ref .btn:hover,.ref .steps button:hover,.ref .chip:hover,.ref .footnav button:hover{background:var(--ref-tint);transform:none}
+.ref .btn.p,.ref .steps .primary,.ref .chip.on,.ref .btn.sec.on{background:#4b607f;color:white;border-color:#4b607f}
+.ref .btn.p:hover,.ref .steps .primary:hover,.ref .chip.on:hover,.ref .btn.sec.on:hover{background:#3b4c66}
+.ref button:disabled{opacity:.45;cursor:default}
+.ref :is(button,select,input,summary,a):focus-visible{outline:3px solid var(--ref-orange);outline-offset:2px}
+.ref .ref-footer,.ref .pn,.ref .footnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--ref-line);padding:12px 0 0;margin:18px 0 0}
+.ref .ref-footer button:first-child,.ref .pn button:first-child,.ref .footnav button:first-child{text-align:left}
+.ref .ref-footer button:last-child,.ref .pn button:last-child,.ref .footnav button:last-child{text-align:right}
+.ref .steps{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ref .extra,.ref details{margin:12px 0 0;border:0;border-top:1px solid var(--ref-line);padding:9px 0 0}
+.ref details summary{font:500 var(--fs-body)/1.45 var(--body)}
+.ref table{background:none;font:400 var(--fs-code)/1.45 var(--body)}
+.ref th{background:var(--ref-tint);color:var(--ink)}
+.ref th,.ref td{border-bottom:1px solid var(--ref-line);padding:9px 12px}
+.ref .pbar{margin:0 0 8px;height:4px;background:rgba(48,50,54,.12);border-radius:2px}
+.ref .pbar i{background:var(--sage)}
+.ref .track{color:var(--ref-orange);font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em}
+.ref .caption{padding:0;margin-top:16px}
+.ref .caption h3{font:500 var(--fs-body)/1.4 var(--body)}
+.ref .caption p{font:400 var(--fs-body)/1.55 var(--body);margin-top:6px;min-height:0}
+.ref .ref-legend{font:400 var(--fs-hint)/1.45 var(--body);display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;color:var(--mut)}
+.ref .ref-legend span{display:flex;gap:6px;align-items:center}
+.ref .ref-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #526945}
+.ref .ref-legend .base{border-top:2px dashed var(--cool)}
+.ref .ref-legend .point{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
+.ref .ref-legend .fill{height:10px;border:1px solid #526945;background:#d4dfba}
+.ref .ref-legend .copy{height:10px;border:1px solid #39677d;background:#c1dce7}
+.ref .ref-legend .dash{border-top:2px dashed #39677d}
+.ref .ref-formula-info{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
+@media(max-width:1024px){.ref .ref-spread,.ref .ref-spread.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-nav{position:static;max-height:none;overflow:visible;border:0;padding:0}.ref .ref-nav .nav-desktop{display:none}.ref .ref-compact{display:block}.ref .ref-compact label{display:block;font:500 var(--fs-hint)/1.45 var(--body);margin:0 0 5px}.ref .ref-compact select{width:100%;min-height:44px;background:var(--ref-paper);border:1px solid #6f7378;border-radius:6px;padding:7px 9px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}}
+@media(max-width:720px){.ref.ref-page{width:calc(100% - 24px);padding:16px 0 24px}.ref .ref-intro{margin-bottom:18px}.ref .ref-sheet{padding:14px}.ref .ref-layout{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-top h2{margin-bottom:8px}.ref .ref-controls,.ref .ctrl{gap:6px 10px}.ref .ref-footer button,.ref .footnav button,.ref .pn button{font-size:var(--fs-body);overflow-wrap:anywhere}}
+@media(max-height:800px){.ref.ref-page{padding-top:16px}.ref .ref-intro{margin-bottom:16px}.ref .ref-sheet{padding:clamp(12px,2vw,20px)}}
+@media(prefers-reduced-motion:reduce){.ref *{animation:none!important;transition:none!important}}
+
+.ref .ref-spread:fullscreen{height:100%;width:100%;padding:20px;overflow:auto}
+.ref .nav-collapsed .nav-toggle .label{display:none}
+.ref .nav-collapsed .nav-toggle{justify-content:center}
+.ref .ref-nav.collapsed .ref-list{display:none}
+.ref .ref-layout canvas.plot{max-width:100%;aspect-ratio:1/1}
+.ref #fs{flex:none;width:44px;padding:4px}
+.ref .ref-formula{min-height:52px}
+.ref .ctrl input{flex:1}
+.ref .side-box{min-height:280px}
+.ref .ref-visual .ctrl{margin-top:12px}
+@media(max-width:720px){.ref .side-box{min-height:0}}
+
+
+.ref #nav.ref-nav{display:block}
+.ref #nav .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-top h2{min-width:0;overflow-wrap:anywhere}
+.ref .ref-top .btn{flex-shrink:0}
+.ref .ref-top{min-width:0}
+.ref .ref-legend{font-weight:400}
+.ref .ref-nav .ref-list>button b{font-size:var(--fs-meta)}
+.ref .ref-visual .chips{margin:10px 0;display:flex;gap:6px}
+.ref .ref-visual .chip{font-size:var(--fs-hint)}
+.ref .pbar{margin-bottom:8px}
+.ref .ref-intro p{max-width:none}
+@media(max-width:720px){.ref .ref-visual .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ref .ref-visual .chip{padding:7px;white-space:normal}.ref .ref-top h2{overflow-wrap:anywhere}.ref .ref-top{gap:8px}}
+
+
+/* Акцент справочников: яркий оранжевый на крупных номерах и контурных индикаторах; короткие подписи графитовые для контраста. */
+.ref .ref-kicker,.ref .track{color:var(--ink)}
+.ref .ref-kicker:before,.ref .track:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E85416;margin-right:7px;vertical-align:1px}
+.ref .ref-top h2 em{color:#E85416;font-weight:700}
+.ref :is(button,select,input,summary,a):focus-visible{outline-color:#E85416}
+.ref .ref-intro p{font-size:var(--fs-body)}
+
+body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-page{padding-top:10px}</style>
+</head>
+<body class="ref-body">
 <noscript>
 <section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
 <p><strong>Графики функций</strong></p>
@@ -624,14 +741,14 @@
 <p><a href="/#shelves">Вся библиотека</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
-  <h1 style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Графики функций</h1>
-  <div class="tm" id="tm" data-embed-workspace>
-    <nav id="nav" aria-label="Содержание"></nav>
+  <main class="ref-page ref"><h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Графики функций</h1>
+  <div class="tm ref-spread" id="tm" data-embed-workspace>
+    <nav class="ref-nav" id="nav" aria-label="Содержание"></nav>
     <div class="main">
       <div class="pbar"><i id="bar"></i></div>
-      <div class="card" id="card"></div>
+      <div class="card ref-sheet" id="card"></div>
     </div>
-  </div>
+  </div></main>
   <script src="/assets/js/scene-navigation.js"></script>
 <script>
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -653,6 +770,7 @@
       const toX = px => ((px - size / 2) / (size / 2)) * xlim;
       const toY = py => -((py - size / 2) / (size / 2)) * ylim;
 
+      const labelSize = (px=12)=>Math.max(px,Math.round(px*size/Math.max(1,canvas.clientWidth)));
       function drawGrid() {
         ctx.clearRect(0, 0, size, size);
         ctx.fillStyle = '#F5F5F5'; ctx.fillRect(0, 0, size, size);
@@ -671,33 +789,33 @@
           ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(size, py); ctx.stroke();
         }
 
-        ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
+        ctx.fillStyle = '#52555A'; ctx.font = '600 '+labelSize()+'px "Anonymous Pro",monospace';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         for (let gx = -Math.floor(xlim); gx <= Math.floor(xlim); gx++) {
-          if (gx === 0 || piMode) continue;
+          if (gx === 0 || piMode || (canvas.clientWidth<350 && gx%2) || Math.abs(gx)>=xlim) continue;
           const px = toPx(gx), py = toPy(0);
           ctx.fillText(String(gx), px, Math.min(size - 18, Math.max(4, py + 4)));
         }
         if (piMode) {
           [[-2, '−2π'], [-1, '−π'], [1, 'π'], [2, '2π']].forEach(([m, lbl]) => {
             const px = toPx(m * Math.PI), py = toPy(0);
-            ctx.fillText(lbl, px, Math.min(size - 18, Math.max(4, py + 4)));
+            if(px>labelSize()&&px<size-labelSize())ctx.fillText(lbl, px, Math.min(size - 18, Math.max(4, py + 4)));
           });
         }
         ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
         for (let gy = -Math.floor(ylim); gy <= Math.floor(ylim); gy++) {
-          if (gy === 0) continue;
+          if (gy === 0 || (canvas.clientWidth<350 && gy%2) || Math.abs(gy)>=ylim) continue;
           const px = toPx(0), py = toPy(gy);
           ctx.fillText(piMode ? fmt(gy) : String(gy), Math.min(size - 34, Math.max(4, px + 6)), py);
         }
-        ctx.fillStyle = '#303236'; ctx.font = '600 14px "Anonymous Pro",monospace';
+        ctx.fillStyle = '#303236'; ctx.font = '600 '+labelSize(14)+'px "Anonymous Pro",monospace';
         ctx.fillText('y', toPx(0) + 8, 14);
         ctx.fillText('x', size - 16, toPy(0) - 12);
       }
 
       function traceFn(fn, color, dashed = false, width = 3, step = 0.025) {
         ctx.save();
-        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.strokeStyle = color; ctx.lineWidth = Math.max(width, width*size/Math.max(360,canvas.clientWidth));
         if (dashed) ctx.setLineDash([7, 6]);
         let penDown = false, prevY = null;
         ctx.beginPath();
@@ -721,9 +839,9 @@
         ctx.fillStyle = color; ctx.strokeStyle = '#F5F5F5'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#303236'; ctx.font = '600 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#303236'; ctx.font = '600 '+labelSize()+'px "Anonymous Pro",monospace';
           ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-          ctx.fillText(label, Math.min(size - 95, px + 8), Math.max(16, py - 6));
+          ctx.fillText(label, Math.max(5,Math.min(size - ctx.measureText(label).width - 5, px + 8)), Math.max(labelSize()+4, py - 6));
         }
         ctx.restore();
       }
@@ -735,7 +853,7 @@
         ctx.strokeStyle = 'rgba(111,115,120,.65)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, size); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#52555A'; ctx.font = '600 '+labelSize()+'px "Anonymous Pro",monospace';
           ctx.fillText(label, px + 5, 16);
         }
         ctx.restore();
@@ -748,7 +866,7 @@
         ctx.strokeStyle = 'rgba(111,115,120,.65)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(size, py); ctx.stroke();
         if (label) {
-          ctx.fillStyle = '#52555A'; ctx.font = '600 12px "Anonymous Pro",monospace';
+          ctx.fillStyle = '#52555A'; ctx.font = '600 '+labelSize()+'px "Anonymous Pro",monospace';
           ctx.fillText(label, 8, py - 6);
         }
         ctx.restore();
@@ -778,6 +896,7 @@
       });
       canvas.addEventListener('pointerleave', () => { hover = null; redraw(); if (opts.onLeave) opts.onLeave(); });
 
+      const resize=new ResizeObserver(()=>{if(canvas.isConnected)redraw();else resize.disconnect()});resize.observe(canvas);
       return {
         setRenderer(fn) { renderCallback = fn; redraw(); },
         setExtra(fn) { extraDraw = fn; redraw(); },
@@ -803,7 +922,7 @@
 
     const S = [
 /* 1 */{
-        t: 'Координаты и график', h: `<p class="lead">График функции — это все точки плоскости с координатами <code>(x; y)</code>, которые подчиняются заданному правилу.</p>
+        t: 'Координаты и график', h: `<p class="lead">График функции — множество точек плоскости с координатами <code>(x; f(x))</code>.</p>
 <div id="c"></div>
 <div class="plot-wrap">
   <div>
@@ -814,10 +933,10 @@
     <div class="formula-hd" id="fhd">y = 2x <span class="grade">5–6 кл.</span></div>
     <p class="kv">Выбранная точка: <b id="pt">(2; 4)</b></p>
     <p class="kv" id="chk">Подставим x = 2: 2 · 2 = <b>4</b>. Значение совпало с ординатой точки, поэтому точка лежит на графике.</p>
-    <div class="q" id="hint">Кликните по сетке, чтобы проверить, лежит ли точка на линии.</div>
+    <div class="q" id="hint">Нажмите на точку сетки, чтобы проверить, принадлежит ли она графику.</div>
   </div>
 </div>
-<div class="tip">💡 Если при подстановке <code>x</code> в правило получается число <code>y</code> — точка принадлежит графику. Если нет — лежит в стороне от него.</div>`,
+<div class="tip">💡 Если при подстановке <code>x</code> в правило получается число <code>y</code> — точка принадлежит графику. В противном случае точка не принадлежит графику.</div>`,
         i(n) {
           const rules = [
             { lbl: 'y = 2x', fn: x => 2 * x },
@@ -834,9 +953,9 @@
             $('#fhd', n).innerHTML = `${r.lbl} <span class="grade">5–6 кл.</span>`;
             $('#pt', n).textContent = `(${sel.x}; ${sel.y})`;
             $('#chk', n).innerHTML = `По правилу при x = ${sel.x} должно быть y = <b>${fmt(expected)}</b>. У точки y = <b>${sel.y}</b>.`;
-            $('#hint', n).innerHTML = onLine ? 'Точка лежит на графике.' : '↔ Точка вне графика: чтобы попасть на линию, нужен y = ' + fmt(expected) + '.';
+            $('#hint', n).innerHTML = onLine ? 'Точка лежит на графике.' : 'Точка не принадлежит графику: при выбранном x значение функции равно ' + fmt(expected) + '.';
             plt.setRenderer(({ traceFn, drawPoint }) => {
-              traceFn(r.fn, '#6F7378', false, 3);
+              traceFn(r.fn, '#526945', false, 3);
               drawPoint(sel.x, sel.y, `(${sel.x}; ${sel.y})`, onLine ? '#1E8E5A' : '#E85416');
             })
           };
@@ -883,8 +1002,8 @@
             $('#inter', n).innerHTML = `Пересечение с осью y: точка <b>(0; ${fmt(b)})</b>.` + (k !== 0 ? ` С осью x: <b>(${fmt(-b / k)}; 0)</b>.` : '');
             $('#sp', n).innerHTML = b === 0 ? 'Частный случай: <b>прямая пропорциональность</b> (проходит через начало координат).' : 'Сдвиг от y = kx на <b>' + fmt(b) + '</b> вверх/вниз.';
             plt.setRenderer(({ traceFn, drawPoint, showBase, showPts }) => {
-              if (showBase) traceFn(x => x, 'rgba(82,85,90,.4)', true, 2);
-              traceFn(x => k * x + b, '#E85416', false, 3);
+              if (showBase) traceFn(x => x, '#315e74', true, 2);
+              traceFn(x => k * x + b, '#526945', false, 3);
               if (showPts) drawPoint(0, b, `(0; ${fmt(b)})`, '#303236');
             })
           };
@@ -897,7 +1016,7 @@
       },
 
 /* 3 */{
-        t: 'Квадратичная (парабола)', h: `<p class="lead">График квадратичной функции — <b>парабола</b>. Знак <b>a</b> задаёт направление ветвей, а <code>(x₀; y₀)</code> — положение вершины.</p>
+        t: 'Квадратичная функция', h: `<p class="lead">График квадратичной функции — <b>парабола</b>. Знак <b>a</b> задаёт направление ветвей, а <code>(x₀; y₀)</code> — положение вершины.</p>
 <div id="c"></div>
 <div class="ctrl">
   <label>a = <input type="range" id="a" min="-2" max="2" step="0.5" value="1"> <b id="av">1</b></label>
@@ -915,14 +1034,14 @@
   <li><b>c</b> — значение функции при <code>x = 0</code>, поэтому парабола пересекает ось <b>y</b> в точке <code>(0; c)</code>. При неизменных <b>a</b> и <b>b</b> изменение <b>c</b> сдвигает весь график вверх или вниз.</li>
 </ul>
 <p>Например, <code>y = x² − 4x + 3 = (x − 2)² − 1</code>: ось симметрии — <code>x = 2</code>, вершина — <code>(2; −1)</code>, пересечение с осью <b>y</b> — <code>(0; 3)</code>.</p>`,
-          note: '💡 При <b>|a| &gt; 1</b> парабола кажется более «узкой», при <b>0 &lt; |a| &lt; 1</b> — более «широкой». Вершина всегда в точке <code>(x₀; y₀)</code>.'
+          note: '💡 При <b>|a| &gt; 1</b> парабола уже, чем y = x², при <b>0 &lt; |a| &lt; 1</b> — шире. Вершина всегда в точке <code>(x₀; y₀)</code>.'
         }),
         i(n) {
           const presets = [
             { lbl: 'Базовая y = x²', a: 1, x0: 0, y0: 0 },
             { lbl: 'Ветви вниз', a: -1, x0: 0, y0: 0 },
             { lbl: 'Сдвиг вершины', a: 1, x0: 2, y0: -1 },
-            { lbl: 'Широкая ветвями вниз', a: -0.5, x0: -1, y0: 2 }
+            { lbl: 'Широкая, ветви вниз', a: -0.5, x0: -1, y0: 2 }
           ];
           $('#c', n).innerHTML = chips(presets.map(p => p.lbl), -1, 'ch');
           const plt = createPlot($('#cv', n), {
@@ -933,11 +1052,11 @@
             const a = +($('#a', n).value), x0 = +($('#x0', n).value), y0 = +($('#y0', n).value);
             $('#av', n).textContent = fmt(a); $('#x0v', n).textContent = fmt(x0); $('#y0v', n).textContent = fmt(y0);
             $('#br', n).innerHTML = a > 0 ? 'Ветви направлены <b>вверх</b>.' : a < 0 ? 'Ветви направлены <b>вниз</b>.' : 'При a = 0 квадратичная часть исчезает.';
-            $('#vr', n).innerHTML = `Вершина параболы: <b>(${fmt(x0)}; ${fmt(y0)})</b>, ось симметрии: <code>x = ${fmt(x0)}</code>.`;
-            $('#wid', n).innerHTML = Math.abs(a) > 1 ? '|a| &gt; 1 — ветви круче (у́же базовой).' : Math.abs(a) < 1 && a !== 0 ? '|a| &lt; 1 — ветви положе (шире базовой).' : 'Ширина как у базовой параболы.';
+            $('#vr', n).innerHTML = a === 0 ? 'Вершины и единственной оси симметрии нет.' : `Вершина параболы: <b>(${fmt(x0)}; ${fmt(y0)})</b>, ось симметрии: <code>x = ${fmt(x0)}</code>.`;
+            $('#wid', n).innerHTML = Math.abs(a) > 1 ? '|a| &gt; 1 — ветви круче (у́же базовой).' : Math.abs(a) < 1 && a !== 0 ? '|a| &lt; 1 — ветви положе (шире базовой).' : a === 0 ? 'При a = 0 график является горизонтальной прямой.' : 'При |a| = 1 ширина совпадает с базовой параболой.';
             plt.setRenderer(({ traceFn, drawPoint, drawAsymptoteX, showBase, showPts }) => {
-              if (showBase) traceFn(x => x * x, 'rgba(82,85,90,.4)', true, 2);
-              traceFn(x => a * (x - x0) * (x - x0) + y0, '#E85416', false, 3);
+              if (showBase) traceFn(x => x * x, '#315e74', true, 2);
+              traceFn(x => a * (x - x0) * (x - x0) + y0, '#526945', false, 3);
               if (showPts) { drawAsymptoteX(x0, ''); drawPoint(x0, y0, `(${fmt(x0)}; ${fmt(y0)})`, '#303236'); }
             })
           };
@@ -950,7 +1069,7 @@
       },
 
 /* 4 */{
-        t: 'Обратная (гипербола)', h: `<p class="lead">График обратной пропорциональности — <b>гипербола</b>. На ноль делить нельзя, поэтому при <code>x = 0</code> есть разрыв.</p>
+        t: 'Обратная (гипербола)', h: `<p class="lead">График обратной пропорциональности — <b>гипербола</b>. При k ≠ 0 функция не определена в точке <code>x = 0</code>; ось y — вертикальная асимптота.</p>
 <div id="c"></div>
 <div class="ctrl">
   <label>k = <input type="range" id="k" min="-6" max="6" step="1" value="4"> <b id="kv">4</b></label>
@@ -960,7 +1079,7 @@
           grade: '7–8 кл.',
           formula: 'y = k / x',
           bodyHtml: `<p class="kv" id="qdr"></p><p class="kv" id="asym"></p><div class="q" id="prop"></div>`,
-          note: '💡 При <b>k &gt; 0</b> ветви лежат в I и III четвертях, при <b>k &lt; 0</b> — во II и IV. Ветви бесконечно приближаются к осям, но не касаются их.'
+          note: '💡 При <b>k &gt; 0</b> ветви лежат в I и III четвертях, при <b>k &lt; 0</b> — во II и IV. Оси служат асимптотами гиперболы.'
         }),
         i(n) {
           const presets = [
@@ -977,12 +1096,12 @@
           const upd = () => {
             const k = +($('#k', n).value);
             $('#kv', n).textContent = fmt(k);
-            $('#qdr', n).innerHTML = k > 0 ? 'Ветви в <b>I и III четвертях</b>.' : k < 0 ? 'Ветви в <b>II и IV четвертях</b>.' : 'При k = 0 график вырождается.';
-            $('#asym', n).innerHTML = 'Горизонтальная асимптота: <code>y = 0</code>, вертикальная: <code>x = 0</code>.';
+            $('#qdr', n).innerHTML = k > 0 ? 'Ветви в <b>I и III четвертях</b>.' : k < 0 ? 'Ветви в <b>II и IV четвертях</b>.' : 'При k = 0 получаем y = 0 при x ≠ 0.';
+            $('#asym', n).innerHTML = k === 0 ? 'График совпадает с осью x, кроме точки (0; 0).' : 'Горизонтальная асимптота: <code>y = 0</code>, вертикальная: <code>x = 0</code>.';
             $('#prop', n).innerHTML = `Произведение координат любой точки ветви постоянно: <code>x · y = ${fmt(k)}</code>.`;
             plt.setRenderer(({ traceFn, drawAsymptoteX, drawAsymptoteY, showBase, showPts }) => {
-              if (showBase) traceFn(x => Math.abs(x) < 0.03 ? NaN : 1 / x, 'rgba(82,85,90,.4)', true, 2);
-              traceFn(x => Math.abs(x) < 0.03 ? NaN : k / x, '#E85416', false, 3, 0.015);
+              if (showBase) traceFn(x => Math.abs(x) < 0.03 ? NaN : 1 / x, '#315e74', true, 2);
+              traceFn(x => Math.abs(x) < 0.03 ? NaN : k / x, '#526945', false, 3, 0.015);
               if (showPts) { drawAsymptoteX(0, 'x = 0'); drawAsymptoteY(0, 'y = 0'); }
             })
           };
@@ -995,7 +1114,7 @@
       },
 
 /* 5 */{
-        t: 'Корень и модуль', h: `<p class="lead">Две частые формы в курсе алгебры: «лежачая полупарабола» <code>y = √x</code> и «галочка» <code>y = |x|</code>.</p>
+        t: 'Корень и модуль', h: `<p class="lead">График <code>y = √x</code> — верхняя ветвь параболы x = y², график <code>y = |x|</code> состоит из двух лучей.</p>
 <div id="c"></div>
 <div class="ctrl">
   <label>Сдвиг x₀ = <input type="range" id="x0" min="-3" max="3" step="1" value="0"> <b id="x0v">0</b></label>
@@ -1024,11 +1143,11 @@
             if (m === 0) {
               $('#dom', n).innerHTML = `Область определения: <b>x ≥ ${fmt(x0)}</b>.`;
               $('#rng', n).innerHTML = `Значения y: <b>y ≥ ${fmt(y0)}</b>.`;
-              $('#sh', n).innerHTML = 'Начинается в вершине и плавно загибается вправо.';
+              $('#sh', n).innerHTML = 'Возрастает при x ≥ x₀.';
             } else {
               $('#dom', n).innerHTML = 'Область определения: <b>любые x</b>.';
               $('#rng', n).innerHTML = `Значения y: <b>y ≥ ${fmt(y0)}</b>.`;
-              $('#sh', n).innerHTML = 'Два луча под углом образуют «галочку» с изломом в вершине.';
+              $('#sh', n).innerHTML = 'Два луча симметричны относительно прямой x = x₀.';
             }
             plt.setRenderer(({ traceFn, drawPoint, showPts }) => {
               traceFn(x => {
@@ -1055,13 +1174,13 @@
           grade: '9–10 кл.',
           formula: 'y = xⁿ',
           bodyHtml: `<p class="kv" id="par"></p><p class="kv" id="beh"></p><div class="q" id="cmp"></div>`,
-          note: '💡 При <code>|x| &lt; 1</code> более высокая положительная степень лежит ниже (<code>0,5³ = 0,125 &lt; 0,5² = 0,25</code>), а при <code>|x| &gt; 1</code> — выше.'
+          note: '💡 При <code>0 &lt; |x| &lt; 1</code> с увеличением положительной целой степени уменьшается модуль значения (<code>0,5³ = 0,125 &lt; 0,5² = 0,25</code>), а при <code>|x| &gt; 1</code> — увеличивается.'
         }),
         i(n) {
           const list = [
             { lbl: 'n = 2', fn: x => x * x, par: 'чётная', beh: 'ветви вверх, симметрия по оси y' },
-            { lbl: 'n = 3', fn: x => x * x * x, par: 'нечётная', beh: 'возрастает всюду, симметрия через (0; 0)' },
-            { lbl: 'n = 4', fn: x => x ** 4, par: 'чётная', beh: 'более плоское дно у нуля, круче при |x| > 1' },
+            { lbl: 'n = 3', fn: x => x * x * x, par: 'нечётная', beh: 'возрастает всюду, симметрия относительно начала координат' },
+            { lbl: 'n = 4', fn: x => x ** 4, par: 'чётная', beh: 'возле нуля график ближе к оси x, при |x| > 1 — выше y = x²' },
             { lbl: 'n = −1', fn: x => Math.abs(x) < 0.04 ? NaN : 1 / x, par: 'нечётная', beh: 'гипербола, разрыв при x = 0' },
             { lbl: 'n = −2', fn: x => Math.abs(x) < 0.05 ? NaN : 1 / (x * x), par: 'чётная', beh: 'обе ветви выше оси x, симметрия по y' }
           ]; let cur = 0;
@@ -1076,8 +1195,8 @@
             $('#beh', n).innerHTML = `Поведение: <b>${it.beh}</b>.`;
             $('#cmp', n).innerHTML = `В точке x = 1 значение всегда равно <b>1</b>, в x = −1 равно <b>${fmt(it.fn(-1))}</b>.`;
             plt.setRenderer(({ traceFn, drawPoint, showBase, showPts }) => {
-              if (showBase) traceFn(x => x * x, 'rgba(82,85,90,.4)', true, 2);
-              traceFn(it.fn, '#E85416', false, 3, 0.02);
+              if (showBase) traceFn(x => x * x, '#315e74', true, 2);
+              traceFn(it.fn, '#526945', false, 3, 0.02);
               if (showPts) {
                 drawPoint(1, it.fn(1), '(1; 1)', '#303236');
                 if (Number.isFinite(it.fn(-1))) drawPoint(-1, it.fn(-1), `(−1; ${fmt(it.fn(-1))})`, '#303236');
@@ -1122,12 +1241,12 @@
           const upd = () => {
             const a = +($('#base', n).value);
             $('#bv', n).textContent = fmt(a);
-            $('#mon', n).innerHTML = a > 1 ? 'Основание <b>a &gt; 1</b>: обе функции <b>возрастают</b>.' : a < 1 ? 'Основание <b>0 &lt; a &lt; 1</b>: обе функции <b>убывают</b>.' : 'При a = 1 функции вырождаются.';
-            $('#pts', n).innerHTML = `Для показательной важна точка <b>(0; 1)</b>, для логарифмической — <b>(1; 0)</b>.`;
+            $('#mon', n).innerHTML = a > 1 ? 'Основание <b>a &gt; 1</b>: обе функции <b>возрастают</b>.' : a < 1 ? 'Основание <b>0 &lt; a &lt; 1</b>: обе функции <b>убывают</b>.' : 'При a = 1 выражение aˣ равно 1, логарифм по основанию 1 не определён.';
+            $('#pts', n).innerHTML = `Показательная проходит через точку <b>(0; 1)</b>, для логарифмической — <b>(1; 0)</b>.`;
             $('#as', n).innerHTML = 'Горизонтальная асимптота <code>y = aˣ</code> — ось <code>x</code>; вертикальная асимптота <code>y = logₐx</code> — ось <code>y</code>.';
             plt.setRenderer(({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY, showBase, showPts }) => {
-              if (showBase) traceFn(x => x, 'rgba(82,85,90,.35)', true, 1.8);
-              traceFn(x => Math.pow(a, x), '#E85416', false, 3, 0.03);
+              if (showBase) traceFn(x => x, '#315e74', true, 1.8);
+              traceFn(x => Math.pow(a, x), '#526945', false, 3, 0.03);
               traceFn(x => x <= 0 ? NaN : Math.log(x) / Math.log(a), '#4D4F54', false, 3, 0.03);
               if (showPts) {
                 drawAsymptoteY(0, ''); drawAsymptoteX(0, '');
@@ -1150,19 +1269,19 @@
 
 <div id="c"></div>
 <div class="ctrl">
-  <label>Амплитуда / множитель k = <input type="range" id="amp" min="0.5" max="2.5" step="0.5" value="1"> <b id="av">1</b></label>
+  <label>Множитель k = <input type="range" id="amp" min="0.5" max="2.5" step="0.5" value="1"> <b id="av">1</b></label>
   <button class="btn sec on" id="tPts">Ключевые точки</button>
 </div>`+ shellHtml({
           grade: '10–11 кл.',
           formula: 'sin x, cos x, tg x',
           bodyHtml: `<p class="kv" id="per"></p><p class="kv" id="rng"></p><div class="q" id="sym"></div>`,
-          note: '💡 У <code>sin x</code> и <code>cos x</code> период <code>2π</code>; <code>cos x</code> — чётная функция (<code>cos(−x) = cos x</code>), а <code>sin x</code> и <code>tg x</code> — нечётные.'
+          note: '💡 Наименьший положительный период <code>sin x</code> и <code>cos x</code> равен <code>2π</code>; <code>cos x</code> — чётная функция (<code>cos(−x) = cos x</code>), а <code>sin x</code> и <code>tg x</code> — нечётные.'
         }),
         i(n) {
           const fns = [
-            { lbl: 'y = k·sin x', fn: k => x => k * Math.sin(x), per: '2π', rng: k => `[−${fmt(k)}; ${fmt(k)}]`, sym: 'Синусоида: в 0 равна 0, максимум π/2.' },
+            { lbl: 'y = k·sin x', fn: k => x => k * Math.sin(x), per: '2π', rng: k => `[−${fmt(k)}; ${fmt(k)}]`, sym: 'Синусоида: в 0 равна 0, первый положительный аргумент максимума — π/2.' },
             { lbl: 'y = k·cos x', fn: k => x => k * Math.cos(x), per: '2π', rng: k => `[−${fmt(k)}; ${fmt(k)}]`, sym: 'Косинусоида: сдвиг синусоиды на π/2 влево; в 0 равна k.' },
-            { lbl: 'y = k·tg x', fn: k => x => k * Math.tan(x), per: 'π', rng: () => '(−∞; +∞)', sym: 'Тангенсоида: разрывы в ±π/2, ±3π/2 (там где cos x = 0).' }
+            { lbl: 'y = k·tg x', fn: k => x => k * Math.tan(x), per: 'π', rng: () => '(−∞; +∞)', sym: 'Тангенсоида: разрывы в ±π/2, ±3π/2 (там, где cos x = 0).' }
           ]; let cur = 0;
           $('#c', n).innerHTML = chips(fns.map(f => f.lbl), 0, 'ch');
           const plt = createPlot($('#cv', n), {
@@ -1176,7 +1295,7 @@
             $('#rng', n).innerHTML = `Множество значений: <b>${it.rng(k)}</b>.`;
             $('#sym', n).innerHTML = it.sym;
             plt.setRenderer(({ traceFn, drawPoint, drawAsymptoteX, showPts }) => {
-              traceFn(it.fn(k), '#E85416', false, 3, 0.02);
+              traceFn(it.fn(k), '#526945', false, 3, 0.02);
               if (showPts) {
                 if (cur === 0) drawPoint(0, 0, '(0; 0)', '#303236');
                 if (cur === 1) drawPoint(0, k, `(0; ${fmt(k)})`, '#303236');
@@ -1195,17 +1314,17 @@
       },
 
 /* 9 */{
-        t: 'Как узнать график по формуле', h: `<p class="lead">Сводная таблица школьных функций: посмотрите на вид формулы и вспомните форму графика и главный ориентир.</p>
-<div class="tw"><table><thead><tr><th>Класс</th><th>Формула</th><th>Форма графика</th><th>Главный ориентир</th></tr></thead><tbody>
+        t: 'Как узнать график по формуле', h: `<p class="lead">Основные школьные функции: формулы, вид графиков и их свойства.</p>
+<div class="tw"><table><thead><tr><th>Класс</th><th>Формула</th><th>Форма графика</th><th>Свойства</th></tr></thead><tbody>
 <tr><td>7 кл.</td><td><code>y = kx + b</code></td><td>Прямая</td><td><b>k</b> — наклон, <b>b</b> — пересечение с осью y</td></tr>
-<tr><td>7–8 кл.</td><td><code>y = k / x</code></td><td>Гипербола (2 ветви)</td><td>Разрыв при <b>x = 0</b>; ветви в I–III или II–IV четв.</td></tr>
-<tr><td>8–9 кл.</td><td><code>y = a(x − x₀)² + y₀</code></td><td>Парабола</td><td>Знак <b>a</b> — ветви вверх/вниз, <b>(x₀; y₀)</b> — вершина</td></tr>
+<tr><td>7–8 кл.</td><td><code>y = k / x</code></td><td>Гипербола (2 ветви)</td><td>Разрыв при <b>x = 0</b>; ветви в I и III или II и IV четвертях</td></tr>
+<tr><td>8–9 кл.</td><td><code>y = a(x − x₀)² + y₀</code></td><td>Парабола</td><td>При <b>a &gt; 0</b> ветви вверх, при <b>a &lt; 0</b> — вниз, <b>(x₀; y₀)</b> — вершина</td></tr>
 <tr><td>8–9 кл.</td><td><code>y = √x</code></td><td>Ветвь параболы вправо</td><td>Начинается в <b>(0; 0)</b>, только <b>x ≥ 0</b></td></tr>
 <tr><td>8–9 кл.</td><td><code>y = |x|</code></td><td>«Галочка»</td><td>Излом в вершине, симметрия по оси <b>y</b></td></tr>
 <tr><td>10–11 кл.</td><td><code>y = aˣ</code></td><td>Экспонента</td><td>Проходит через <b>(0; 1)</b>, всегда выше оси <b>x</b></td></tr>
 <tr><td>10–11 кл.</td><td><code>y = logₐx</code></td><td>Логарифмическая кривая</td><td>Проходит через <b>(1; 0)</b>, только <b>x &gt; 0</b></td></tr>
-<tr><td>10–11 кл.</td><td><code>sin x, cos x, tg x</code></td><td>Волна / тангенсоида</td><td>Период <b>2π</b> для sin/cos и <b>π</b> для tg</td></tr></tbody></table></div>
-<details open><summary>Как быстро опознать график</summary>Сначала посмотрите на степень <code>x</code> и наличие знаменателя/корня/логарифма/тригонометрии, затем проверьте одну-две целые точки на рисунке.</details>
+<tr><td>10–11 кл.</td><td><code>sin x, cos x, tg x</code></td><td>Синусоида, косинусоида, тангенсоида</td><td>Период <b>2π</b> для sin/cos и <b>π</b> для tg</td></tr></tbody></table></div>
+<details open><summary>Как определить вид графика</summary>Сначала посмотрите на степень <code>x</code> и наличие знаменателя/корня/логарифма/тригонометрии, затем проверьте одну-две целые точки на рисунке.</details>
 <details><summary>Как пользоваться справочником на уроке или доске</summary>Нажмите кнопку <b>⛶</b> в правом верхнем углу карточки, чтобы развернуть график на весь экран, а левое меню при необходимости сверните кнопкой <b>‹</b>.</details>`, i() { }
       }
     ];
@@ -1214,7 +1333,7 @@
     const table = (head, rows) => `<div class="tw"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     // сцена с графиком: v = [кнопка, функция, пояснение, точки, x-асимптота, y-асимптота]
     const lab = (t, lead, grade, v, extra) => ({
-      t, h: `<p class="lead">${lead}</p><div id="c"></div>` + shellHtml({ grade, formula: '<span id="fh"></span>', bodyHtml: '<div class="q" id="ex"></div>', note: '💡 Переключайте случаи и перед каждым пробуйте предсказать, как изменится график.' }) + extra,
+      t, h: `<p class="lead">${lead}</p><div id="c"></div>` + shellHtml({ grade, formula: '<span id="fh"></span>', bodyHtml: '<div class="q" id="ex"></div>', note: 'Сравните графики при разных формулах.' }) + extra,
       i(n) {
         $('#c', n).innerHTML = chips(v.map(a => a[0]), 0, 'ch');
         let cur = 0;
@@ -1225,7 +1344,7 @@
           plt.setRenderer(({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY }) => {
             if (ax !== undefined && ax !== null) drawAsymptoteX(ax, 'x = ' + ax);
             if (ay !== undefined) drawAsymptoteY(ay, 'y = ' + ay);
-            traceFn(f, '#E85416', false, 3, 0.01);
+            traceFn(f, '#526945', false, 3, 0.01);
             pts.forEach(([x, y]) => drawPoint(x, y, `(${fmt(x)}; ${fmt(y)})`, '#303236'));
           });
         };
@@ -1235,37 +1354,37 @@
     const after = (title, ...sc) => { const k = S.findIndex(a => a.t === title); if (k < 0) throw new Error(title); S.splice(k + 1, 0, ...sc) };
     const addTo = (title, html) => { S.find(a => a.t === title).h += html };
 
-    after('Координаты и график', lab('Как читать график', 'По графику можно, не считая, узнать почти всё о функции: где она определена, где равна нулю, где растёт и где убывает.', '7–9 кл.', [
+    after('Координаты и график', lab('Как читать график', 'По графику находят область определения, нули и промежутки возрастания и убывания функции.', '7–9 кл.', [
       ['y = x² − 4', x => x * x - 4, '<b>Нули:</b> x = −2 и x = 2.<br><b>y &lt; 0</b> при −2 &lt; x &lt; 2.<br><b>Убывает</b> при x ≤ 0, <b>возрастает</b> при x ≥ 0.<br><b>Наименьшее значение:</b> −4.', [[-2, 0], [2, 0], [0, -4]]],
       ['y = x³ − 4x', x => x ** 3 - 4 * x, '<b>Три нуля:</b> −2, 0, 2. Между соседними нулями знак не меняется. Функция нечётная: график симметричен относительно начала координат.', [[-2, 0], [0, 0], [2, 0]]]
     ], table(['Термин', 'Вопрос к графику'], [
-      ['Область определения', 'Над какими x есть график?'], ['Множество значений', 'На каких высотах y он бывает?'], ['Нули', 'Где пересекает ось x или касается её?'], ['Знакопостоянство', 'Где выше оси x, а где ниже?'], ['Монотонность', 'Идя слева направо, поднимаемся или спускаемся?'], ['Чётность', 'Есть ли симметрия: ось y (чётная) или начало координат (нечётная)?']])
-      + box('Из жизни: график температуры за сутки', 'Самая высокая точка — самое тёплое время дня, переход через ноль — момент, когда лужи замерзают или тают, подъём — потепление.')));
+      ['Область определения', 'При каких x функция определена?'], ['Множество значений', 'Какие значения принимает y?'], ['Нули', 'Где пересекает ось x или касается её?'], ['Знакопостоянство', 'Где выше оси x, а где ниже?'], ['Монотонность', 'На каких промежутках функция возрастает или убывает?'], ['Чётность', 'Есть ли симметрия: ось y (чётная) или начало координат (нечётная)?']])
+      + box('Из жизни: график температуры за сутки', 'Самая высокая точка — самое тёплое время дня, пересечение уровня 0 °C показывает момент достижения нулевой температуры, подъём — потепление.')));
 
-    after('Линейная функция', lab('Прямая: частные случаи', 'Коэффициент <code>k</code> отвечает за наклон, <code>b</code> — за точку на оси y. Особые значения дают особые прямые.', '7 кл.', [
-      ['y = 2x', x => 2 * x, '<b>b = 0</b> — прямая пропорциональность, проходит через (0; 0). Во сколько раз вырос x, во столько же вырос y.', [[0, 0], [1, 2]]],
+    after('Линейная функция', lab('Прямая: частные случаи', 'Коэффициент <code>k</code> отвечает за наклон, <code>b</code> — за точку на оси y. На отдельных примерах видны свойства коэффициентов.', '7 кл.', [
+      ['y = 2x', x => 2 * x, '<b>b = 0</b> — прямая пропорциональность, проходит через (0; 0). Если умножить x на число, значение y умножится на то же число.', [[0, 0], [1, 2]]],
       ['y = 3', x => 3, '<b>k = 0</b> — горизонтальная прямая: значение не зависит от x.', [[0, 3]]],
       ['y = −x + 2', x => -x + 2, '<b>k &lt; 0</b> — функция убывает.', [[0, 2], [2, 0]]],
-      ['y = x + 2', x => x + 2, '<b>k = 1</b>: на шаг вправо — шаг вверх, угол с осью x равен 45°.', [[0, 2], [-2, 0]]]
+      ['y = x + 2', x => x + 2, '<b>k = 1</b>: при увеличении x на 1 значение y увеличивается на 1, угол с осью x равен 45°.', [[0, 2], [-2, 0]]]
     ], box('Две прямые: когда параллельны, пересекаются, перпендикулярны', '<b>Параллельны:</b> k₁ = k₂, b₁ ≠ b₂. <b>Совпадают:</b> k₁ = k₂ и b₁ = b₂. <b>Пересекаются:</b> k₁ ≠ k₂. <b>Перпендикулярны:</b> k₁ · k₂ = −1.')
       + box('А вертикальная прямая?', 'Прямая <code>x = a</code> — не график функции: одному x соответствует бесконечно много y.')
-      + box('Из жизни', '<b>Такси:</b> цена = 150 + 25 · км, где 150 — это b (посадка), а 25 — это k.<br><b>Градусы:</b> F = 1,8C + 32.<br><b>Равномерное движение:</b> s = vt, чем круче прямая, тем больше скорость.')));
+      + box('Из жизни', '<b>Такси:</b> цена = 150 + 25 · км, где 150 — это b (посадка), а 25 — это k.<br><b>Температура:</b> F = 1,8C + 32.<br><b>Равномерное движение:</b> s = vt, чем круче прямая, тем больше скорость.')));
 
-    after('Квадратичная (парабола)', lab('Парабола: частные случаи', 'Знак <code>a</code> задаёт направление ветвей, а дискриминант <code>D = b² − 4ac</code> — число общих точек с осью x.', '8–9 кл.', [
-      ['y = x² − 2x − 3', x => x * x - 2 * x - 3, '<b>D &gt; 0</b>: два нуля. Вершина x₀ = −b/(2a) = 1 лежит ровно посередине между ними.', [[-1, 0], [3, 0], [1, -4]]],
+    after('Квадратичная функция', lab('Парабола: частные случаи', 'Знак <code>a</code> задаёт направление ветвей, а дискриминант <code>D = b² − 4ac</code> — число общих точек с осью x.', '8–9 кл.', [
+      ['y = x² − 2x − 3', x => x * x - 2 * x - 3, '<b>D &gt; 0</b>: два нуля. Абсцисса вершины x₀ = −b/(2a) = 1 равна полусумме корней.', [[-1, 0], [3, 0], [1, -4]]],
       ['y = (x − 1)²', x => (x - 1) ** 2, '<b>D = 0</b>: парабола касается оси x в вершине.', [[1, 0]]],
       ['y = x² + 2', x => x * x + 2, '<b>D &lt; 0</b>: нулей нет, весь график выше оси x.', [[0, 2]]],
       ['y = −0,5x² + 4', x => -0.5 * x * x + 4, '<b>a &lt; 0</b>: ветви вниз, в вершине наибольшее значение. |a| &lt; 1 — парабола шире, чем y = x².', [[0, 4]]]
-    ], table(['Запись', 'Что видно сразу'], [['<code>ax² + bx + c</code>', 'точка (0; c) на оси y'], ['<code>a(x − x₀)² + y₀</code>', 'вершина (x₀; y₀)'], ['<code>a(x − x₁)(x − x₂)</code>', 'нули x₁ и x₂']])
+    ], table(['Запись', 'Свойства'], [['<code>ax² + bx + c</code>', 'точка (0; c) на оси y'], ['<code>a(x − x₀)² + y₀</code>', 'вершина (x₀; y₀)'], ['<code>a(x − x₁)(x − x₂)</code>', 'нули x₁ и x₂']])
       + box('Из жизни', '<b>Брошенный мяч:</b> h = 20t − 5t² (без учёта сопротивления воздуха). Наибольшая высота 20 м через 2 с, падение через 4 с.<br><b>Тормозной путь</b> растёт примерно как квадрат скорости: скорость вдвое больше — путь вчетверо длиннее.<br><b>Спутниковая антенна</b> в разрезе — парабола: она собирает сигнал в фокус.')));
 
     after('Обратная (гипербола)', lab('Гипербола: сдвиг и асимптоты', 'Формула <code>y = k/(x − a) + b</code> переносит гиперболу так, что асимптотами становятся прямые <code>x = a</code> и <code>y = b</code>.', '8–9 кл.', [
       ['y = 4/x', x => x === 0 ? NaN : 4 / x, '<b>k &gt; 0</b>: ветви в I и III четвертях. Произведение x · y всегда равно 4.', [[1, 4], [2, 2], [4, 1]], 0, 0],
       ['y = −4/x', x => x === 0 ? NaN : -4 / x, '<b>k &lt; 0</b>: ветви во II и IV четвертях.', [[-2, 2], [2, -2]], 0, 0],
       ['y = 3/(x − 1) + 2', x => Math.abs(x - 1) < 1e-6 ? NaN : 3 / (x - 1) + 2, 'Сдвиг на 1 вправо и на 2 вверх. Это та же функция, что y = (2x + 1)/(x − 1): выделите целую часть и проверьте.', [[2, 5], [4, 3]], 1, 2]
-    ], box('Из жизни', 'Дорога 120 км: время t = 120/v. Фиксированная сумма на всех: чем больше участников, тем меньше платит каждый. Но до нуля значение не доходит — это и есть асимптота.')));
+    ], box('Из жизни', 'Дорога 120 км: время t = 120/v. Фиксированная сумма на всех: чем больше участников, тем меньше платит каждый. При увеличении числа участников доля каждого стремится к нулю. Прямая y = 0 — горизонтальная асимптота графика.')));
 
-    after('Корень и модуль', lab('Корни и модуль: особые случаи', 'Знак под корнем или перед ним отражает график, а модуль «складывает» его отрицательную часть вверх.', '9–10 кл.', [
+    after('Корень и модуль', lab('Корни и модуль: особые случаи', 'Замена x на −x отражает график относительно оси y, умножение функции на −1 — относительно оси x. Модуль функции отражает часть графика ниже оси x.', '9–10 кл.', [
       ['y = √(−x)', x => x > 0 ? NaN : Math.sqrt(-x), 'Отражение √x относительно оси y: теперь x ≤ 0.', [[-4, 2]]],
       ['y = −√x', x => x < 0 ? NaN : -Math.sqrt(x), 'Отражение относительно оси x.', [[4, -2]]],
       ['y = ∛x', x => Math.cbrt(x), 'Кубический корень определён при любых x, график симметричен относительно (0; 0).', [[-1, -1], [1, 1]]],
@@ -1280,24 +1399,24 @@
         ['y = 2|x|', x => 2 * Math.abs(x), '<b>k · f(x)</b> при k &gt; 1: растяжение от оси x.', [[1, 2]]],
         ['y = −|x|', x => -Math.abs(x), '<b>−f(x)</b>: отражение относительно оси x.', [[0, 0]]]
       ], box('Порядок построения для y = −2|x − 1| + 4', '1) y = |x|; 2) на 1 вправо; 3) растянуть в 2 раза; 4) отразить относительно оси x; 5) поднять на 4. Проверка: вершина (1; 4).')),
-      lab('Кусочные функции', 'На разных участках действуют разные правила. Важно смотреть, какой участок включает граничную точку.', '9–11 кл.', [
-        ['x при x < 1; −x + 2 при x ≥ 1', x => x < 1 ? x : -x + 2, 'Куски встречаются в точке (1; 1): функция непрерывна.', [[1, 1]]],
-        ['y = ⌈x⌉ при x > 0', x => x <= 0 || x % 1 < 0.011 ? NaN : Math.ceil(x), '«Лесенка»: оплата за каждый начатый час. Левый конец ступеньки не входит, правый входит.', [[1, 1], [2, 2], [3, 3]]]
+      lab('Кусочные функции', 'На разных промежутках функция задана разными формулами. Важно смотреть, какой участок включает граничную точку.', '9–11 кл.', [
+        ['x при x < 1; −x + 2 при x ≥ 1', x => x < 1 ? x : -x + 2, 'Две части графика соединяются в точке (1; 1), функция непрерывна.', [[1, 1]]],
+        ['y = ⌈x⌉ при x > 0', x => x <= 0 || x % 1 < 0.011 ? NaN : Math.ceil(x), 'Ступенчатый график: оплата за каждый начатый час. Левый конец ступеньки не входит, правый входит.', [[1, 1], [2, 2], [3, 3]]]
       ], box('Из жизни', 'Тариф «до порога одна цена, сверх порога другая», плата за парковку по часам, стоимость посылки по весу.')));
 
     after('Кусочные функции', {
-      t: 'Графики в жизни', h: `<p class="lead">Вид зависимости подсказывает, как поведёт себя величина дальше.</p>` + table(['Ситуация', 'Модель', 'Что это значит'], [
-        ['Такси, равномерное движение', 'линейная', 'равные шаги дают равные прибавки'], ['Полёт мяча, струя фонтана', 'квадратичная', 'подъём, вершина, спуск'], ['Время в пути при разной скорости', 'обратная', 'вдвое быстрее — вдвое меньше времени'], ['Маятник: T ≈ 2√l (T в секундах, l в метрах)', 'корень', 'чтобы период вырос вдвое, нить удлиняют вчетверо'], ['Вклад с процентами, деление бактерий', 'показательная', 'за равное время — рост в одно и то же число раз'], ['Децибелы, pH, магнитуда землетрясений', 'логарифм', 'огромный разброс сжимается в удобную шкалу'], ['Приливы, переменный ток, колебания', 'синусоида', 'всё повторяется через период']])
+      t: 'Графики в жизни', h: `<p class="lead">Примеры зависимостей из физики, экономики и повседневной жизни.</p>` + table(['Ситуация', 'Модель', 'Что это значит'], [
+        ['Такси, равномерное движение', 'линейная', 'равные шаги дают равные прибавки'], ['Полёт мяча, струя фонтана', 'квадратичная', 'подъём, вершина, спуск'], ['Время в пути при разной скорости', 'обратная', 'вдвое быстрее — вдвое меньше времени'], ['Маятник: T ≈ 2√l (T в секундах, l в метрах)', 'корень', 'чтобы период вырос вдвое, нить удлиняют вчетверо'], ['Вклад с процентами, деление бактерий', 'показательная', 'за равное время — рост в одно и то же число раз'], ['Децибелы, pH, магнитуда землетрясений', 'логарифм', 'умножению исходной величины соответствует прибавление к логарифму'], ['Приливы, переменный ток, колебания', 'синусоида', 'значения повторяются через равные промежутки']])
         + `<div class="tip">💡 Модель всегда упрощает: рост бактерий не бывает показательным вечно — кончается пища.</div>`, i() { }
     }, {
       t: 'Типичные ошибки', h: `<p class="lead">Проверьте себя перед контрольной и экзаменом.</p>` + table(['Ошибка', 'Как правильно'], [
         ['y = (x + 3)² сдвигают вправо', 'влево: вершина там, где x + 3 = 0'], ['Гиперболу ведут сплошной линией через x = 0', 'две отдельные ветви'], ['«y = k/x убывает всюду» (k &gt; 0)', 'убывает на каждом из двух промежутков по отдельности'], ['Путают нули и (0; f(0))', 'нули — на оси x, f(0) — на оси y'], ['√(x²) = x', '√(x²) = |x|'], ['Строят прямую «на глаз»', 'две точки по формуле и третья для проверки']]), i() { }
     });
 
-    addTo('Степенные функции', box('Частные случаи и жизнь', 'n = 0: y = 1 при x ≠ 0. n = 1: прямая. n = −1: гипербола. Площадь квадрата растёт как a², объём куба — как a³: увеличили ребро вдвое — объём вырос в 8 раз.'));
+    addTo('Степенные функции', box('Частные случаи и примеры', 'n = 0: y = 1 при x ≠ 0. n = 1: прямая. n = −1: гипербола. Площадь квадрата растёт как a², объём куба — как a³: при увеличении ребра вдвое объём увеличивается в 8 раз.'));
     addTo('Показательная и логарифм', box('Частные случаи', 'При a &gt; 1 обе функции возрастают, при 0 &lt; a &lt; 1 убывают. Основание a = 1 не берут: получилась бы константа, и обратной функции нет. Графики aˣ и logₐx симметричны относительно прямой y = x.')
       + box('Из жизни', 'Период полураспада углерода-14 около 5700 лет: через два периода остаётся четверть. Прибавка 10 дБ означает, что интенсивность звука выросла в 10 раз.'));
-    addTo('Тригонометрические', box('Частные случаи', '<code>y = A·sin(ωx + φ) + c</code>: |A| — амплитуда, период 2π/|ω|, φ отвечает за сдвиг по x (на −φ/ω), c — средняя линия.')
+    addTo('Тригонометрические', box('Частные случаи', '<code>y = A·sin(ωx + φ) + c</code>: при A ≠ 0 и ω ≠ 0: |A| — амплитуда, наименьший положительный период 2π/|ω|, при ω ≠ 0 сдвиг по x равен −φ/ω, средняя линия — y = c.')
       + box('Из жизни', 'Высота кабинки колеса обозрения, длина светового дня в течение года, напряжение в розетке — всё это близко к синусоиде.'));
 
     const tm = $('#tm'), nav = $('#nav'), seen = new Set(); let card = $('#card'), cur = 0;
@@ -1306,11 +1425,15 @@
     toggleBtn.type = 'button';
     toggleBtn.className = 'nav-toggle';
     toggleBtn.innerHTML = '<span class="label">Содержание</span><span>‹</span>';
-    nav.appendChild(toggleBtn);
+    const desktopNav = document.createElement("div"); desktopNav.className="nav-desktop"; nav.appendChild(desktopNav); desktopNav.appendChild(toggleBtn);
     const navList = document.createElement('div');
-    navList.className = 'nav-list';
-    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b><span>${s.t}</span>`; b.title = s.t; b.onclick = () => go(k); navList.appendChild(b) });
-    nav.appendChild(navList);
+    navList.className = 'nav-list ref-list';
+    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${String(k + 1).padStart(2,"0")}</b><span>${s.t}</span>`; b.title = s.t; if([0,2,8,13,15].includes(k)){b.dataset.group=({0:'Чтение графика',2:'Основные функции',8:'Другие функции',13:'Преобразования',15:'Сводный справочник'})[k]} b.onclick = () => go(k); navList.appendChild(b) });
+    desktopNav.appendChild(navList);
+    const compactNav=document.createElement('div'); compactNav.className='ref-compact'; compactNav.innerHTML='<label for="refChoose">Содержание</label><select id="refChoose"></select>'; nav.appendChild(compactNav);
+    const refChoose=$('#refChoose'); let group;
+    S.forEach((s,k)=>{let key=navList.children[k].dataset.group;if(key){group=document.createElement('optgroup');group.label=key;refChoose.appendChild(group)}group.appendChild(new Option(String(k+1).padStart(2,'0')+'. '+s.t,k))}); refChoose.onchange=()=>go(+refChoose.value);
+
     function setNavCollapsed(collapsed, save = true) {
       nav.classList.toggle('collapsed', collapsed);
       tm.classList.toggle('nav-collapsed', collapsed);
@@ -1327,15 +1450,19 @@
     toggleBtn.onclick = () => setNavCollapsed(!nav.classList.contains('collapsed'));
     function go(k, source='navigation') {
       if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
-      seen.add(k); cur = k;
+      seen.add(k); cur = k; refChoose.value=k;
       [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
       $('#bar').style.width = (k + 1) / S.length * 100 + '%';
       const s = S[k], n = card.cloneNode(false);
-      n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+      n.innerHTML = `<div class="top ref-top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
       if(source!=='initial') n.style.animation='none';
       card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1,'footer'); $('#nx', n).onclick = () => go(k + 1,'footer');
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
       s.i(n);
+      const plot = $('.plot-wrap',n);
+      if(plot){plot.classList.add('ref-layout');const vis=plot.firstElementChild,side=$('.side-box',plot);vis.classList.add('ref-visual'); side.classList.add('ref-panel');const form=$('.formula-hd',side);form.classList.add('ref-formula');form.insertAdjacentHTML('afterbegin','<span class="ref-formula-label">ФОРМУЛА</span>');const cv=$('canvas',vis); cv.insertAdjacentHTML('afterend','<div class="ref-legend"><span><i></i>График</span><span><i class="base"></i>Базовый график</span><span><i class="point"></i>Отмеченные точки</span></div>');const presets=$('#c',n);if(presets)vis.appendChild(presets);const controls=$('.ctrl',n);if(controls)vis.appendChild(controls)}
+      $$('.tw',n).forEach(t=>{t.tabIndex=0;t.setAttribute('aria-label','Таблица');});
+      $$('.tip',n).forEach(t=>{if(t.firstChild?.nodeType===3)t.firstChild.textContent=t.firstChild.textContent.replace(/^💡\s*/,'')});
       sceneNavigation.finish(k, source, { nav: navList });
     }
     document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });

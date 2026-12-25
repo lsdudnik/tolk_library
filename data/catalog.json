@@ -904,6 +904,53 @@
       "homeOrder": 11
     },
     {
+      "id": "areas-of-figures",
+      "title": "Площади фигур",
+      "description": "Меняйте размеры фигур и смотрите, как выводятся формулы площади: от прямоугольника и треугольника до круга и эллипса.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "reference",
+      "keywords": [
+        "площадь",
+        "площади фигур",
+        "формулы площади",
+        "прямоугольник",
+        "треугольник",
+        "трапеция",
+        "круг",
+        "эллипс",
+        "геометрия",
+        "математика"
+      ],
+      "url": "shelves/mathematics/reference/areas-of-figures.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 11
+    },
+    {
+      "id": "reduction-formulas",
+      "title": "Формулы приведения",
+      "description": "Поворачивайте точку на единичной окружности и смотрите, как выводятся формулы приведения для синуса, косинуса, тангенса и котангенса.",
+      "subjectId": "mathematics",
+      "sectionId": "math",
+      "formatId": "reference",
+      "keywords": [
+        "формулы приведения",
+        "единичная окружность",
+        "синус",
+        "косинус",
+        "тангенс",
+        "котангенс",
+        "тригонометрия",
+        "алгебра",
+        "математика"
+      ],
+      "url": "shelves/mathematics/reference/reduction-formulas.html",
+      "status": "published",
+      "showOnHome": false,
+      "order": 12
+    },
+    {
       "id": "quadratic-equations",
       "title": "Квадратные уравнения",
       "description": "Разберите дискриминант и теорему Виета, выберите удобный метод и решите квадратные уравнения с рациональными корнями — с подсказками, разбором и отчётом.",

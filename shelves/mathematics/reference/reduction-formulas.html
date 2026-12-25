@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="description" content="Поворачивайте точку на единичной окружности и смотрите, как выводятся формулы приведения для синуса, косинуса, тангенса и котангенса.">
+  <meta name="theme-color" content="#D8D6C9">
+  <title>Формулы приведения — Толковая методичка</title>
+  <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/mathematics/reference/reduction-formulas.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Толковая методичка">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Формулы приведения — Толковая методичка">
+  <meta property="og:description" content="Поворачивайте точку на единичной окружности и смотрите, как выводятся формулы приведения для синуса, косинуса, тангенса и котангенса.">
+  <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/mathematics/reference/reduction-formulas.html">
+  <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/reduction-formulas.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Формулы приведения — Толковая методичка">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Формулы приведения — Толковая методичка">
+  <meta name="twitter:description" content="Поворачивайте точку на единичной окружности и смотрите, как выводятся формулы приведения для синуса, косинуса, тангенса и котангенса.">
+  <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/reduction-formulas.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <script src="/assets/js/site-chrome.js" defer></script>
+  <script src="/assets/js/metrika.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Формулы приведения",
+  "description": "Поворачивайте точку на единичной окружности и смотрите, как выводятся формулы приведения для синуса, косинуса, тангенса и котангенса.",
+  "url": "https://tolk.ldudnik.ru/shelves/mathematics/reference/reduction-formulas.html",
+  "inLanguage": "ru",
+  "learningResourceType": "Справочник",
+  "keywords": "формулы приведения, единичная окружность, синус, косинус, тангенс, котангенс, тригонометрия, алгебра, математика",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://tolk.ldudnik.ru/#website",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  },
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://tolk.ldudnik.ru/#organization",
+    "name": "Толковая методичка",
+    "url": "https://tolk.ldudnik.ru/"
+  }
+}
+</script>
+<style>/* Предложение для математических справочников: общие семантические роли */
+:root{--bg:#d8d6c9;--ref-paper:#f5f5f5;--ink:#303236;--mut:#52555a;--ref-line:rgba(48,50,54,.18);--olive:#4b607f;--sage:#4b607f;--ref-tint:rgba(75,96,127,.11);--cool:#315e74;--ref-orange:#E85416;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--body:Geologica,system-ui,sans-serif;--mono:"Anonymous Pro",monospace;--head:Unbounded,sans-serif}
+body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var(--ink);overflow-x:visible}
+.ref .ref-page{width:min(1260px,calc(100% - 48px));margin:0 auto;padding:24px 0 36px}
+.ref .ref-intro{margin-bottom:24px}
+.ref .ref-intro h1{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:6px 0 10px}
+.ref .ref-intro p{font-size:var(--fs-body);font-weight:400;color:var(--mut);max-width:78ch;margin:0}
+.ref .ref-kicker{font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.085em;color:var(--ref-orange)}
+.ref .ref-spread,.ref .ref-spread.nav-collapsed{width:100%;margin:0;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;transition:none}
+.ref .ref-spread.nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
+.ref .ref-nav{position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto;scrollbar-width:thin;display:block;border-top:1px solid var(--ink);padding-top:12px}
+.ref .nav-desktop .nav-toggle,.ref .ref-toc{background:none;border:0;border-radius:0;padding:0 4px 7px;text-align:left;font:700 var(--fs-body)/1.4 var(--body);width:100%;color:var(--ink)}
+.ref .nav-toggle span{color:var(--ink)}
+.ref .ref-group{display:block;margin:16px 0 5px;padding:0 7px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list{display:flex;flex-direction:column;gap:2px;overflow:visible}
+.ref .ref-nav .ref-list>button{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 7px;background:transparent;border:1px solid transparent;border-radius:6px;font:400 var(--fs-hint)/1.35 var(--body);text-align:left;color:var(--ink);box-shadow:none}
+.ref .ref-list>button .num,.ref .ref-list>button b{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:transparent;border:1px solid var(--ref-line);border-radius:50%;font:700 var(--fs-meta) var(--mono);color:var(--ink);box-sizing:border-box}
+.ref .ref-nav .ref-list>button:hover{background:rgba(245,245,245,.45)}
+.ref .ref-nav .ref-list>button[aria-current=true],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
+.ref .ref-list>button[aria-current=true] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-list>button[data-group]{margin-top:24px}
+.ref .ref-list>button[data-group]:before{content:attr(data-group);position:absolute;left:7px;right:0;top:-24px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
+.ref .ref-list>button[data-group]:first-child{margin-top:24px}
+.ref .ref-compact{display:none}
+.ref .ref-sheet{min-width:0;padding:24px;background:var(--ref-paper);border:1px solid var(--ref-line);border-radius:8px;box-shadow:none;animation:none;min-height:0;overflow:visible}
+.ref .ref-top{padding:0;margin:0 0 14px}
+.ref .ref-top h2{font:500 clamp(22px,2.8vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:0 0 10px;overflow-wrap:break-word}
+.ref .ref-top h2 em{color:var(--ref-orange);font-style:normal;margin-right:.35em}
+.ref .ref-top p,.ref .body .lead{font:400 var(--fs-body)/1.55 var(--body);color:var(--mut);max-width:80ch;margin-bottom:14px}
+.ref .ref-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:20px;margin:14px 0;min-width:0}
+.ref .ref-visual{min-width:0}
+.ref .ref-panel{min-width:0;border:0;border-radius:0;padding:0;background:none}
+.ref .ref-formula{background:var(--ref-tint);border:2px solid var(--sage);border-radius:6px;padding:10px 12px;color:var(--ink);font:700 var(--fs-code)/1.45 var(--mono);margin:0 0 12px;overflow-wrap:anywhere}
+.ref .ref-formula-label{display:block;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em;margin-bottom:4px;color:var(--olive)}
+.ref .ref-formula p{margin:0}
+.ref .ref-formula .grade{display:block;margin:3px 0 0;padding:0;background:none;color:var(--mut)}
+.ref .ref-stage,.ref canvas.plot{background:#f5f5f5;border:1px solid var(--ref-line);border-radius:6px;display:block;width:100%;margin:0;overflow:hidden}
+.ref .ref-note,.ref .tip,.ref .q{border:0;border-left:2px solid var(--sage);border-radius:0;background:var(--ref-tint);padding:10px 12px;color:var(--ink);margin:12px 0;font-size:var(--fs-body)}
+.ref .ref-stage svg{display:block;width:100%;height:auto;max-height:none;overflow:hidden}
+.ref .readout{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut);min-height:3em;margin:8px 0}
+.ref .kv{font:400 var(--fs-body)/1.55 var(--body);margin:0 0 10px}
+.ref .ref-controls,.ref .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0;padding:10px 0;border:0;border-bottom:1px solid var(--ref-line)}
+.ref .ctrl label,.ref .ref-controls label{font:400 var(--fs-body)/1.45 var(--body);display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;flex-wrap:wrap}
+.ref input[type=range]{accent-color:var(--olive);min-height:44px;max-width:100%;width:clamp(92px,13vw,180px)}
+.ref .btn,.ref .steps button,.ref .chip,.ref .footnav button{min-height:44px;border:1px solid #6f7378;border-radius:6px;background:var(--ref-paper);color:var(--ink);font:400 var(--fs-body)/1.4 var(--body);padding:8px 12px;margin:0;transition:none}
+.ref .chip{font-family:var(--mono);font-size:var(--fs-body);overflow-wrap:anywhere;max-width:100%}
+.ref .btn:hover,.ref .steps button:hover,.ref .chip:hover,.ref .footnav button:hover{background:var(--ref-tint);transform:none}
+.ref .btn.p,.ref .steps .primary,.ref .chip.on,.ref .btn.sec.on{background:#4b607f;color:white;border-color:#4b607f}
+.ref .btn.p:hover,.ref .steps .primary:hover,.ref .chip.on:hover,.ref .btn.sec.on:hover{background:#3b4c66}
+.ref button:disabled{opacity:.45;cursor:default}
+.ref :is(button,select,input,summary,a):focus-visible{outline:3px solid var(--ref-orange);outline-offset:2px}
+.ref .ref-footer,.ref .pn,.ref .footnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--ref-line);padding:12px 0 0;margin:18px 0 0}
+.ref .ref-footer button:first-child,.ref .pn button:first-child,.ref .footnav button:first-child{text-align:left}
+.ref .ref-footer button:last-child,.ref .pn button:last-child,.ref .footnav button:last-child{text-align:right}
+.ref .steps{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ref .extra,.ref details{margin:12px 0 0;border:0;border-top:1px solid var(--ref-line);padding:9px 0 0}
+.ref details summary{font:500 var(--fs-body)/1.45 var(--body)}
+.ref table{background:none;font:400 var(--fs-code)/1.45 var(--body)}
+.ref th{background:var(--ref-tint);color:var(--ink)}
+.ref th,.ref td{border-bottom:1px solid var(--ref-line);padding:9px 12px}
+.ref .pbar{margin:0 0 8px;height:4px;background:rgba(48,50,54,.12);border-radius:2px}
+.ref .pbar i{background:var(--sage)}
+.ref .track{color:var(--ref-orange);font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.075em}
+.ref .caption{padding:0;margin-top:16px}
+.ref .caption h3{font:500 var(--fs-body)/1.4 var(--body)}
+.ref .caption p{font:400 var(--fs-body)/1.55 var(--body);margin-top:6px;min-height:0}
+.ref .ref-legend{font:400 var(--fs-hint)/1.45 var(--body);display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;color:var(--mut)}
+.ref .ref-legend span{display:flex;gap:6px;align-items:center}
+.ref .ref-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #526945}
+.ref .ref-legend .base{border-top:2px dashed var(--cool)}
+.ref .ref-legend .point{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
+.ref .ref-legend .fill{height:10px;border:1px solid #526945;background:#d4dfba}
+.ref .ref-legend .copy{height:10px;border:1px solid #39677d;background:#c1dce7}
+.ref .ref-legend .dash{border-top:2px dashed #39677d}
+.ref .ref-formula-info{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
+@media(max-width:1024px){.ref .ref-spread,.ref .ref-spread.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-nav{position:static;max-height:none;overflow:visible;border:0;padding:0}.ref .ref-nav .nav-desktop{display:none}.ref .ref-compact{display:block}.ref .ref-compact label{display:block;font:500 var(--fs-hint)/1.45 var(--body);margin:0 0 5px}.ref .ref-compact select{width:100%;min-height:44px;background:var(--ref-paper);border:1px solid #6f7378;border-radius:6px;padding:7px 9px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}}
+@media(max-width:720px){.ref .ref-page{width:calc(100% - 24px);padding:16px 0 24px}.ref .ref-intro{margin-bottom:18px}.ref .ref-sheet{padding:14px}.ref .ref-layout{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-top h2{margin-bottom:8px}.ref .ref-controls,.ref .ctrl{gap:6px 10px}.ref .ref-footer button,.ref .footnav button,.ref .pn button{font-size:var(--fs-body);overflow-wrap:anywhere}}
+@media(max-height:800px){.ref .ref-page{padding-top:16px}.ref .ref-intro{margin-bottom:16px}.ref .ref-sheet{padding:clamp(12px,2vw,20px)}}
+@media(prefers-reduced-motion:reduce){.ref *{animation:none!important;transition:none!important}}
+
+
+.ref #nav.ref-nav{display:block}
+.ref #nav .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-top h2{min-width:0;overflow-wrap:anywhere}
+.ref .ref-top .btn{flex-shrink:0}
+.ref .ref-top{min-width:0}
+.ref .ref-legend{font-weight:400}
+.ref .ref-nav .ref-list>button b{font-size:var(--fs-meta)}
+.ref .ref-visual .chips{margin:10px 0;display:flex;gap:6px}
+.ref .ref-visual .chip{font-size:var(--fs-hint)}
+.ref .pbar{margin-bottom:8px}
+.ref .ref-intro p{max-width:none}
+@media(max-width:720px){.ref .ref-visual .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ref .ref-visual .chip{padding:7px;white-space:normal}.ref .ref-top h2{overflow-wrap:anywhere}.ref .ref-top{gap:8px}}
+
+/* Акцент справочников: яркий оранжевый на крупных номерах и контурных индикаторах; короткие подписи графитовые для контраста. */
+.ref .ref-kicker,.ref .track{color:var(--ink)}
+.ref .ref-kicker:before,.ref .track:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E85416;margin-right:7px;vertical-align:1px}
+.ref .ref-top h2 em{color:#E85416;font-weight:700}
+.ref :is(button,select,input,summary,a):focus-visible{outline-color:#E85416}
+.ref .ref-intro p{font-size:var(--fs-body)}
+
+.ref .ref-work{min-width:0}
+.ref .ref-pbar i{display:block;height:100%;background:#4B607F}
+.ref .ref-top #key{margin-bottom:5px}
+.ref .ref-top p{margin-bottom:0}
+.ref .ref-top h2 em{font-weight:700;margin-right:.35em}
+.ref .ref-layout .ref-visual{align-self:center;display:block}
+.ref .ref-stage svg{aspect-ratio:380/244;max-height:none}
+.ref .ref-stage svg text{font-family:Geologica,Arial,sans-serif;font-size:var(--svg-label,13px);stroke:#f5f5f5}
+.ref .ref-stage svg .angle{font-family:var(--mono);font-size:var(--svg-label,13px)}
+.ref .ref-stage svg .axis-label{font-family:var(--body);font-size:var(--svg-label,13px)}
+.ref .ref-legend{padding:0}
+.ref .ref-legend .swatch{width:12px;height:12px;border:2px solid #415435;border-radius:50%;background:transparent;margin:0}
+.ref .ref-legend .swatch.new{border-color:#315e74;background:#315e74}
+.ref .ref-controls.alpha-line{margin:10px 0 0}
+.ref .ref-controls .control-line label,.ref .controls .control-line label{font:400 var(--fs-hint)/1.45 var(--body)}
+.ref .control-line select{font:400 var(--fs-body)/1.45 var(--body);border:1px solid #6f7378;border-radius:6px;background:var(--ref-paper);min-height:44px}
+.ref .control-line output{font:700 var(--fs-body)/1.45 var(--mono);color:#4b607f}
+.ref .controls{padding:0 0 12px;border-bottom:1px solid var(--ref-line);margin-top:12px;gap:10px}
+.ref .ref-panel.explain{display:block}
+.ref .ref-formula p{font:700 var(--fs-code)/1.45 var(--mono);margin:2px 0 6px}
+.ref .ref-formula .small{font:400 var(--fs-hint)/1.45 var(--body)}
+.ref .caption{min-height:195px}
+.ref .values{margin:8px 0}
+.ref .steps{gap:8px}
+.ref .stepbuttons button{min-width:0;padding:8px 12px}
+.ref .table-scroll th{font:700 var(--fs-meta)/1.4 var(--mono)}
+.ref .table-scroll td{font:400 var(--fs-code)/1.45 var(--mono)}
+.ref .review button{min-height:44px}
+.ref footer{margin-top:16px}
+@media(max-width:720px){
+.ref .ref-stage svg{aspect-ratio:1/1}
+.ref .ref-layout .ref-visual,.ref .ref-layout .ref-panel{display:contents}
+.ref .ref-layout .ref-stage{order:0}
+.ref .ref-layout .ref-legend{order:1}
+.ref .ref-layout .alpha-line{order:2;margin-top:10px}
+.ref .ref-layout .ref-formula{order:3;margin-bottom:0}
+.ref .ref-layout .controls{order:4;gap:7px;margin-top:0}
+.ref .ref-layout .values{order:5}
+.ref .ref-layout .caption{order:6;min-height:175px;margin-top:0}
+.ref .ref-layout .steps{order:7}
+}
+</style>
+<style>
+/* Содержание: то же сворачивание, что в справочнике графиков функций. */
+.ref .nav-desktop .nav-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;cursor:pointer}
+.ref .nav-desktop .nav-toggle:hover{background:var(--ref-tint)}
+.ref .nav-collapsed .nav-toggle .label{display:none}
+.ref .nav-collapsed .nav-toggle{justify-content:center;padding-inline:4px}
+.ref .ref-nav.collapsed .ref-list{display:none}
+</style>
+</head>
+<body class="ref"><main class="page ref-page"><h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Формулы приведения</h1><div class="spread ref-spread" data-embed-workspace><nav class="nav ref-nav" aria-label="Содержание"><div class="desktop-select nav-desktop"><button type="button" class="nav-toggle" id="navToggle" aria-controls="navList" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button><div class="ref-list" id="navList"></div></div><div class="mobile-select ref-compact"><label for="navSelect">Содержание</label><select id="navSelect"></select></div></nav><div class="ref-work" id="sceneStart"><div class="pbar ref-pbar"><i id="refProgress"></i></div><article class="sheet ref-sheet" id="sheet" tabindex="-1"><div class="ref-top"><div class="ref-kicker" id="key"></div><h2 id="sceneHeading"><em id="index"></em><span id="title"></span></h2><p class="question" id="question"></p></div><div class="workspace ref-layout" id="workspace"><div class="stage ref-visual"><figure class="chart ref-stage"><svg id="diagram" viewBox="0 0 310 310" role="img" aria-labelledby="svgTitle"><title id="svgTitle"></title><g id="draw"></g></svg></figure><div class="legend ref-legend"><span><i class="swatch"></i>Исходная точка P</span><span><i class="swatch new"></i>Новая точка Q</span><span>Горизонталь — cos, вертикаль — sin</span></div><div class="control-line alpha-line ref-controls"><label for="alpha">α</label><input id="alpha" type="range" min="1" max="89" value="30" step="1"><output id="alphaOut" for="alpha"></output></div><div class="controls" id="controls"><div class="control-line"><label for="domain">Угол α</label><select id="domain"><option value="acute">Острый</option><option value="all">Произвольный</option></select></div><div class="control-line" id="presets" hidden><label for="axisPreset">Точные углы</label><select id="axisPreset"><option value="">Выбрать угол</option></select></div><div class="control-line"><label for="unit">Запись угла</label><select id="unit"><option value="deg">Градусы</option><option value="rad">Радианы</option></select></div><div class="control-line" id="turnLine"><label for="turn">Поворот</label><select id="turn"></select></div><div class="control-line" id="signLine"><label for="sgn">Перед α</label><select id="sgn"><option value="1">+ α</option><option value="-1">− α</option></select></div><div class="control-line"><label for="func">Функция</label><select id="func"><option>sin</option><option>cos</option><option>tg</option><option>ctg</option></select></div></div></div><section class="explain ref-panel"><div class="formula ref-formula"><div class="ref-formula-label" id="formulaLabel">ФОРМУЛА</div><p id="formula"></p><p id="subFormula"></p><div class="small" id="domainHint"></div></div><div class="values" id="values"></div><div class="steptext caption" role="status" aria-live="polite"><div class="track" id="track"></div><h3 id="stepTitle"></h3><p id="stepText"></p></div><div class="stepbuttons steps"><button id="back">← Назад</button><button class="primary" id="next">Дальше →</button><button id="play">Проиграть</button><button id="reset">Сначала</button></div></section></div><section id="tableArea" hidden><div class="formula ref-formula"><div class="ref-formula-label">ОБЩИЙ ПРИЗНАК</div><p>n чётное: функция сохраняется. n нечётное: sin ↔ cos, tg ↔ ctg.</p><div class="small">При остром α знак определяется четвертью угла β. Для произвольного α воспользуйтесь формулами из таблицы.</div></div><div class="control-line" style="margin-top:14px"><label for="tableUnit">Запись углов</label><select id="tableUnit"><option value="rad">Радианы</option><option value="deg">Градусы</option></select></div><div class="table-scroll" tabindex="0" aria-label="Таблица формул приведения"><table id="formulaTable"><thead><tr><th scope="col">Угол β</th><th scope="col">sin β</th><th scope="col">cos β</th><th scope="col">tg β</th><th scope="col">ctg β</th></tr></thead><tbody></tbody></table></div><h3 style="margin-top:16px">Знаки значений в четвертях</h3><div class="table-scroll" tabindex="0" aria-label="Знаки тригонометрических функций"><table><thead><tr><th scope="col">Четверть</th><th scope="col">sin</th><th scope="col">cos</th><th scope="col">tg</th><th scope="col">ctg</th></tr></thead><tbody><tr><th scope="row">I</th><td>+</td><td>+</td><td>+</td><td>+</td></tr><tr><th scope="row">II</th><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><th scope="row">III</th><td>−</td><td>−</td><td>+</td><td>+</td></tr><tr><th scope="row">IV</th><td>−</td><td>+</td><td>−</td><td>−</td></tr></tbody></table></div><p class="table-note">На осях эта таблица не применяется. Равенства справедливы при всех α, для которых соответствующее выражение определено. У tg(β) знаменатель cos β, у ctg(β) — sin β. При нулевом знаменателе функция не определена.</p><div class="review"><h3>Проверка на примере</h3><p id="example"></p><button id="answer">Показать объяснение</button><p id="exampleAnswer" hidden></p> <button id="another">Другой пример</button></div></section><details class="deets extra" id="details"><summary id="detailTitle"></summary><div id="detailText"></div></details><div class="footnav"><button id="prevScene"></button><button id="nextScene"></button></div></article></div></div><footer><details><summary>Источники и обозначения</summary><p>Единичная окружность, тригонометрические функции и четверти: <a href="https://openstax.org/books/precalculus/pages/5-2-unit-circle-sine-and-cosine-functions">OpenStax Precalculus, 5.2</a>; <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf#page=82">федеральная рабочая программа по математике, геометрия</a>. Тождества получены из координатных преобразований. Обозначения tg, ctg соответствуют русской школьной записи.</p></details></footer></main><script>'use strict';
+const $=id=>document.getElementById(id),groups=['Как устроены формулы','Повороты окружности','Применение'],scenes=[
+{g:0,id:'circle',title:'Угол и координаты',q:'Как найти синус и косинус на единичной окружности?',k:0,s:1,detail:'Тангенс и котангенс',more:['Радиус единичной окружности равен 1. Для точки под углом α координаты равны x = cos α и y = sin α.','Тангенс равен y / x при x ≠ 0, котангенс — x / y при y ≠ 0. Каждое отношение имеет собственную область определения.','Положительный угол отсчитывают против часовой стрелки от положительного направления оси x, отрицательный — по часовой стрелке. Один оборот равен 360° = 2π.']},
+{g:0,id:'mirror',title:'Отрицательный угол',q:'Какая координата меняет знак при движении от α к −α?',k:0,s:-1,detail:'Чётность и нечётность функций',more:['Отражение относительно горизонтальной оси переводит (x, y) в (x, −y). Абсцисса остаётся прежней, ордината меняет знак.','Поэтому cos(−α) = cos α, sin(−α) = −sin α, tg(−α) = −tg α, ctg(−α) = −ctg α (на их областях определения).']},
+{g:1,id:'quarter',title:'Четверть оборота',q:'Почему при повороте на ±90° синус и косинус меняются местами?',k:1,s:-1,turns:[1,-1],detail:'Как меняются координаты',more:['При повороте на +90° положительное направление оси x переходит в положительное направление оси y, а положительное направление оси y — в отрицательное направление оси x: (x, y) → (−y, x). При −90° получаем (y, −x).','Отсюда правило: после нечётного числа четвертей координаты меняются местами (с учётом направления и знаков), а вместе с ними sin ↔ cos и tg ↔ ctg.']},
+{g:1,id:'half',title:'Половина оборота',q:'Куда попадает точка после ±180°?',k:2,s:-1,turns:[2,-2],detail:'Тангенс и котангенс при повороте на 180°',more:['Поворот на пол-оборота переводит (x, y) в противоположную точку (−x, −y).','У отношений y/x и x/y числитель и знаменатель одновременно меняют знак. Значение каждого отношения сохраняется, если знаменатель не равен нулю.']},
+{g:1,id:'three',title:'Три четверти оборота',q:'Чем отличаются повороты на 270° и −90°?',k:3,s:1,turns:[3,-3],detail:'Связь с четвертью оборота',more:['Положительный поворот на 270° заканчивается там же, где −90°. Отрицательный поворот на 270° заканчивается там же, где +90°.','Значения sin, cos, tg и ctg зависят от координат конечной точки. Полный оборот их не меняет.']},
+{g:1,id:'full',title:'Полный оборот и период',q:'Почему 360° можно прибавлять сколько угодно раз, а для tg достаточно 180°?',k:4,s:1,turns:[4,-4],detail:'Периодичность',more:['Для любого целого m значения sin(α + 2πm) и cos(α + 2πm) равны соответственно sin α и cos α.','У tg и ctg период π: при повороте на 180° обе координаты меняют знак, а их отношение сохраняется. Эти равенства действуют там, где функции определены.']},
+{g:2,id:'build',title:'Составляем формулу',q:'Выберите n, знак перед α и функцию. Разберите выражение nπ/2 ± α по координатам.',k:3,s:-1,turns:[-4,-3,-2,-1,0,1,2,3,4],detail:'Алгоритм для острого и произвольного α',more:['Если α острый: найдите четверть угла β, определите знак исходной функции в этой четверти; при чётном n оставьте её название, при нечётном замените на парную.','Это только способ получить тождество с помощью острого α. Если подставить произвольный α, нельзя дополнительно ставить знак по четверти β: значение функции α само может быть отрицательным. Координатное преобразование даёт формулу независимо от α.','На осях знак по четверти определять нельзя. Подставьте точные координаты 0, 1 или −1, исключая ноль знаменателя. Для любого целого n достаточно учитывать остаток от деления n на 4.']},
+{g:2,id:'table',title:'Таблица и самопроверка',q:'Формулы для отрицательного угла и поворотов на 90°, 180°, 270° и 360°.',detail:'Как пользоваться таблицей',more:['Выберите строку по углу β, затем столбец нужной функции. Прибавление или вычитание полного оборота можно отбросить для всех четырёх функций.','Если n отрицательно, замените n на остаток 0, 1, 2 или 3 по модулю 4. Например, −π/2 + α и 3π/2 + α задают одну точку.']}
+];
+const rad=d=>Math.PI*d/180,mod=(x,m)=>((x%m)+m)%m,cl=x=>Math.max(0,Math.min(1,x)),gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function radText(d){if(d===0)return '0';const g=gcd(Math.abs(d),180),n=d/g,k=180/g;return (n<0?'−':'')+(Math.abs(n)===1?'':Math.abs(n))+'π'+(k===1?'':'/'+k)}
+let pos=0,step=0,t=0,timer=0,frame=0,playing=false,settings=scenes.map(d=>({a:30,k:d.k??0,s:d.s??1,f:'sin',unit:'deg',domain:'acute'})),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const state=()=>settings[pos],alphaText=d=>state().unit==='rad'?radText(d):(d<0?'−'+Math.abs(d):d)+'°';
+function expr(k,s,unit){const a=k===0?'':unit==='rad'?radText(90*k):((k<0?'−':'')+Math.abs(k*90)+'°');return a?(a+(s===1?' + α':' − α')):(s===1?'α':'−α')}
+function matrix(k,s){let x={i:0,z:1},y={i:1,z:s};for(let j=0;j<mod(k,4);j++){[x,y]=[{i:y.i,z:-y.z},{i:x.i,z:x.z}]}return [x,y]}
+function symbol(m){return (m.z<0?'−':'')+(m.i===0?'cos α':'sin α')}
+function identity(k,s,f){const [x,y]=matrix(k,s),single=f==='cos'?x:f==='sin'?y:null;if(single)return symbol(single);const a=f==='tg'?y:x,b=f==='tg'?x:y;return (a.z*b.z<0?'−':'')+(a.i===1?'tg α':'ctg α')}
+function coord(d){const n=mod(d,360);if(n===0)return [1,0];if(n===90)return [0,1];if(n===180)return [-1,0];if(n===270)return [0,-1];return [Math.cos(rad(n)),Math.sin(rad(n))]}
+function evaluated(d,f){const [x,y]=coord(d);if(f==='cos')return x;if(f==='sin')return y;if(f==='tg')return x===0?null:y/x;return y===0?null:x/y}
+function round(x){if(x===null)return 'не определено';const v=Math.round(x*10000)/10000;return String(Object.is(v,-0)?0:v).replace('.',',').replace('-','−')}
+function region(d){const n=mod(d,360);if(n%90===0)return ['ось +x','ось +y','ось −x','ось −y'][n/90];return ['I четверть','II четверть','III четверть','IV четверть'][Math.floor(n/90)]}
+const sign=x=>x===null?'не определён':x>0?'+':x<0?'−':'0';
+const O='#415435',B='#315e74',I='#303236',A='#e85416',M='#6b7076',cx=155,cy=155,r=104;
+const pt=(angle,radius=r)=>[cx+radius*Math.cos(rad(angle)),cy-radius*Math.sin(rad(angle))];
+const line=(p,q,c=I,w=1.5,d='')=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+'/>';
+const circ=(p,rr,f,c,w=1.5)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+rr+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const txt=(x,y,v,c=I,cl='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" class="'+cl+'">'+v+'</text>';
+function arc(from,to,radius,color,width,arrow=true,dashed=false){if(Math.abs(to-from)<.03)return '';let d='M'+pt(from,radius).join(' '),n=Math.ceil(Math.abs(to-from)/120);for(let j=1;j<=n;j++)d+=' A'+radius+' '+radius+' 0 0 '+(to>from?0:1)+' '+pt(from+(to-from)*j/n,radius).join(' ');return '<path d="'+d+'" stroke="'+color+'" stroke-width="'+width+'" fill="none" '+(dashed?'stroke-dasharray="4 4" ':'')+(arrow?'marker-end="url(#'+(color===B?'arrowB':'arrowO')+')"':'')+'/>'}
+function draw(){$('diagram').style.setProperty('--svg-label',Math.max(13,12*310/Math.max(1,Math.min($('diagram').clientWidth,$('diagram').clientHeight)))+'px');const {a,k,s}=state(),unit=scenes[pos].id==='circle',base=s*a,beta=k*90+base,isFinal=t>2.98;
+ let out='<defs><marker id="arrowB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="'+B+'"/></marker><marker id="arrowO" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="'+O+'"/></marker></defs>';
+ out+=circ([cx,cy],r,'none','#a4a7a9',1.4)+line([22,cy],[289,cy])+line([cx,288],[cx,22])+line([281,151],[289,155])+line([281,159],[289,155])+line([151,30],[155,22])+line([159,30],[155,22]);
+ out+=txt(282,143,'x',I,'axis-label')+txt(165,16,'y',I,'axis-label')+txt(145,169,'0',I,'axis-label');
+ out+=txt(259,171,'1',I,'axis-label')+txt(51,171,'−1',I,'axis-label')+txt(143,56,'1',I,'axis-label')+txt(142,263,'−1',I,'axis-label');
+ out+=txt(281,30,'I',M)+txt(29,30,'II',M)+txt(29,286,'III',M)+txt(281,286,'IV',M);
+ let movingAngle=unit?a*cl(t):t<=1?a+(base-a)*cl(t):base+k*90*cl(t-1);
+ if(unit&&t<.01)movingAngle=a; // chosen point visible immediately; the arc is revealed in step 2
+ const p=pt(a),q=pt(unit?a:movingAngle),showQ=!unit&&t>.01;
+ if(unit||!showQ){out+=line([cx,cy],p,O,2.2)+circ(p,5,O,'white',1.6)}
+ else{out+=line([cx,cy],p,O,1.6,'5 4')+circ(p,5,'white',O,2)+line([cx,cy],q,B,2.3)+circ(q,5,B,'white',1.5)}
+ if(unit){if(t>.01)out+=arc(0,a,37,O,2)}
+ else{out+=arc(0,a,33,O,1.6,true);
+ if(s<0&&t>.01){const mirror=pt(-a);out+=line(p,mirror,B,1.2,'4 4')+arc(0,base,46,B,1.7,true)}
+ if(t>1.01&&k!==0)out+=arc(base,movingAngle,76,B,2.2,true)}
+ const projected=unit?t>1.01:t>2.01;
+ if(projected){const v=unit?p:q,x=[v[0],cy],y=[cx,v[1]];out+=line(v,x,B,1.7,'3 3')+line(v,y,B,1.7,'3 3')+line([cx,cy],x,O,3.5)+line([cx,cy],y,B,3.5)+circ(x,3,O,'white',1)+circ(y,3,B,'white',1)}
+ // Keep point label away from the fixed axis annotations. When two points are near, distinguish them through the keyed marker styles and coordinate panel.
+ const near=showQ&&Math.hypot(p[0]-q[0],p[1]-q[1])<25;
+ function markerLabel(v,label,col){let dx=v[0]-cx,dy=v[1]-cy;const xx=cl((v[0]+18*dx/r)/310)*310,yy=v[1]+18*dy/r+5;if(Math.abs(dx)>94&&Math.abs(dy)<27||Math.abs(dy)>94&&Math.abs(dx)<27)return '';return txt(xx,yy,label,col)}
+ if(showQ){out+=circ(p,5,'white',O,1.8)+circ(q,5,B,'white',1.2)}else out+=circ(p,5,O,'white',1.6);if(!showQ)out+=markerLabel(p,'P',O);else if(!near){out+=markerLabel(p,'P',O)+markerLabel(q,'Q',B)}
+ $('draw').innerHTML=out;$('svgTitle').textContent='Единичная окружность. P при угле '+alphaText(a)+'. '+(showQ?'Q после преобразования. ':'')+(projected?'Показаны проекции на оси.':'');
+}
+function currentSteps(){const {a,k,s,f}=state(),d=scenes[pos],beta=k*90+s*a,[x,y]=matrix(k,s),v=evaluated(beta,f);
+if(d.id==='circle')return [
+['Положение точки на окружности','Точка P лежит на окружности радиуса 1. Меняйте α ползунком и следите за точкой.'],
+['Отсчитайте угол','От положительного направления оси x: против часовой стрелки для α > 0, по часовой при α < 0. Цветная дуга показывает этот отсчёт.'],
+['Опустите перпендикуляры','Горизонтальная координата x = cos α, вертикальная y = sin α. Выберите tg или ctg: значение получится делением соответствующих координат.']
+];
+return [
+['Возьмите исходную точку','P = (cos α, sin α). Для сравнения исходный радиус и точка останутся на схеме.'],
+[s===-1?'Отразите точку':'Сохраните исходный угол',s===-1?'Заменяем α на −α. Отражение относительно оси x сохраняет x и меняет знак y. Дуга показывает направление нового угла.':'При +α отражения не требуется. Точка остаётся на исходном радиусе.'],
+[k===0?'Оставьте точку на месте':'Поверните на '+alphaText(k*90),k===0?'Поворот равен нулю. Координаты полученной точки уже соответствуют β.':(k>0?'Против часовой стрелки':'По часовой стрелке')+'. '+(mod(k,2)===1?'Горизонтальная и вертикальная составляющие меняются местами с учётом направления поворота.':mod(k,4)===2?'Точка переходит в противоположную: обе координаты меняют знак после отражения, если оно было.':'Полный оборот возвращает точку в прежнее положение.')],
+['Найдите значение функции','β = '+expr(k,s,state().unit)+'. Q = ('+symbol(x)+'; '+symbol(y)+'). '+(f==='cos'?'Косинус — первая координата.':f==='sin'?'Синус — вторая координата.':f==='tg'?'Тангенс — отношение y/x.':'Котангенс — отношение x/y.')+' '+(v===null?'Знаменатель равен нулю, поэтому функция здесь не определена.':(region(beta)+'. Знак значения: '+sign(v)+'.'))]
+]}
+function values(){
+ const d=scenes[pos],{a,k,s,f}=state(),beta=k*90+s*a,base=coord(a),newc=coord(beta),tgt=step===0?a:step===1?s*a:beta,cur=coord(tgt),unit=d.id==='circle';
+ $('alphaOut').textContent=alphaText(a);$('alpha').setAttribute('aria-valuetext',alphaText(a));$('axisPreset').value=[-360,-270,-180,-90,0,90,180,270,360].includes(a)?String(a):'';
+ const fstr=f+'('+expr(k,s,state().unit)+')';
+ $('formulaLabel').textContent=unit?'КООРДИНАТЫ':'ПРЕОБРАЗОВАНИЕ';
+ $('formula').textContent=unit?(f==='cos'?'cos α = x':f==='sin'?'sin α = y':f==='tg'?'tg α = y / x':'ctg α = x / y'):(step===0?'P = (cos α; sin α)':step===1?'Q₀ = (cos α; '+(s===1?'sin α':'−sin α')+')':step===2?'Q = ('+matrix(k,s).map(symbol).join('; ')+')':fstr+' = '+identity(k,s,f));
+ $('subFormula').textContent=unit?(alphaText(a)+' → '+round(evaluated(a,f))):step===3?f+'('+alphaText(beta)+') = '+round(evaluated(beta,f)):'β = '+expr(k,s,state().unit);
+ $('domainHint').textContent=f==='tg'?'ОДЗ: cos '+(unit?'α':'β')+' ≠ 0.':f==='ctg'?'ОДЗ: sin '+(unit?'α':'β')+' ≠ 0.':'Определено при любом действительном угле.';
+ const rows=unit?[['x = cos α',round(base[0])],['y = sin α',round(base[1])],['Положение',region(a)],['Знак '+f,sign(evaluated(a,f))]]:[['P = (x; y)','('+base.map(round).join('; ')+')'],[step===0?'Текущий угол':'Угол точки Q',alphaText(tgt)],['x = cos '+(step<3?'угла':'β'),round(cur[0])],['y = sin '+(step<3?'угла':'β'),round(cur[1])]];
+ $('values').replaceChildren(...rows.map(([a,b])=>{let v=document.createElement('div'),l=document.createElement('span'),m=document.createElement('strong');l.textContent=a;m.textContent=b;v.append(l,m);return v}));
+}
+function update(){const list=currentSteps(),count=list.length;$('track').textContent='ШАГ '+(step+1)+' / '+count;$('stepTitle').textContent=list[step][0];$('stepText').textContent=list[step][1];$('back').disabled=step===0;$('next').disabled=step===count-1;$('reset').disabled=step===0&&!playing;$('play').textContent=playing?'Пауза':step===count-1?'Повторить':'Проиграть';values()}
+function stop(){clearTimeout(timer);playing=false;update()}
+function move(i){cancelAnimationFrame(frame);const from=t;step=Math.max(0,Math.min(currentSteps().length-1,i));update();if(reduced.matches||Math.abs(from-step)<.001||scenes[pos].id==='circle'){t=step;draw();return}const start=performance.now(),duration=850*Math.min(1.4,Math.abs(from-step));function tick(tm){const p=cl((tm-start)/duration);t=from+(step-from)*(p*p*(3-2*p));draw();if(p<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)}
+function auto(){timer=setTimeout(()=>{if(!playing)return;if(step===currentSteps().length-1){stop();return}move(step+1);auto()},3300)}
+function sync(){
+ const d=scenes[pos],s=state();$('domain').value=s.domain;$('alpha').min=s.domain==='acute'?1:-360;$('alpha').max=s.domain==='acute'?89:360;$('alpha').value=s.a;$('presets').hidden=s.domain==='acute';$('unit').value=s.unit;Array.from($('axisPreset').options).slice(1).forEach(o=>o.textContent=alphaText(+o.value));$('turnLine').hidden=!d.turns;$('signLine').hidden=!d.turns||d.id==='full';$('func').value=s.f;$('sgn').value=s.s;
+ if(d.turns){$('turn').replaceChildren(...d.turns.map(n=>new Option(alphaText(n*90),n)));$('turn').value=s.k} 
+}
+// Переходы между сценами: docs/MATERIAL-RULES.md, раздел 6; адаптация assets/js/scene-navigation.js для автономного файла.
+history.scrollRestoration='manual';
+const sceneGap=12,embed=new URLSearchParams(location.search).get('embed')==='1';
+let pageTop=0;
+document.addEventListener('click',()=>{if(!document.fullscreenElement)pageTop=window.scrollY},true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)requestAnimationFrame(()=>window.scrollTo({top:pageTop,behavior:'instant'}))});
+function initialScene(){
+ const m=/^#s(\d+)$/.exec(location.hash);
+ const i=m?Number(m[1])-1:scenes.findIndex(d=>d.id===location.hash.slice(1));
+ return i>=0&&i<scenes.length?i:0;
+}
+function alignInitial(){
+ const target=embed?document.querySelector('[data-embed-workspace]'):null;
+ const top=target?Math.max(0,Math.round(target.getBoundingClientRect().top+window.scrollY)):0;
+ if(target&&top>0)document.documentElement.style.minHeight='calc(100dvh + '+top+'px)';
+ window.scrollTo({top,behavior:'instant'});
+}
+function finishScene(i,source){
+ const hash='#s'+(i+1);if(location.hash!==hash)history.replaceState(history.state,'',hash);
+ if(source==='initial')return;
+ const heading=$('sceneHeading'),anchor=$('sceneStart');
+ heading.tabIndex=-1;heading.focus({preventScroll:true});
+ const bounds=heading.getBoundingClientRect(),full=document.fullscreenElement;
+ if(!full&&source!=='footer'&&bounds.top>=0&&bounds.bottom<=innerHeight)return;
+ if(full){full.scrollTo({top:0,behavior:'instant'});return}
+ const top=Math.max(0,anchor.getBoundingClientRect().top+window.scrollY-sceneGap);
+ anchor.style.minHeight='calc(100dvh - '+sceneGap+'px)';
+ window.scrollTo({top,behavior:'instant'});
+}
+function sceneAt(i,source='navigation'){if(i<0||i>=scenes.length||(source!=='initial'&&i===pos))return;clearTimeout(timer);cancelAnimationFrame(frame);playing=false;pos=i;step=t=0;const d=scenes[i],table=d.id==='table';$('index').textContent=String(i+1).padStart(2,'0');$('refProgress').style.width=((i+1)/scenes.length*100)+'%';$('key').textContent=groups[d.g].toUpperCase();$('title').textContent=d.title;$('question').textContent=d.q;$('workspace').hidden=table;$('tableArea').hidden=!table;$('navSelect').value=i;document.querySelectorAll('[data-scene]').forEach(e=>e.setAttribute('aria-current',e.dataset.scene==i?'true':'false'));$('details').open=false;$('detailTitle').textContent=d.detail;$('detailText').replaceChildren(...d.more.map(s=>Object.assign(document.createElement('p'),{textContent:s})));$('prevScene').disabled=i===0;$('prevScene').textContent=i?'← '+scenes[i-1].title:'Начало справочника';$('nextScene').disabled=i===scenes.length-1;$('nextScene').textContent=i===scenes.length-1?'Конец справочника':scenes[i+1].title+' →';if(table){makeTable();newExample()}else{sync();update();draw()}finishScene(i,source)}
+function makeTable(){let rows=[];for(let k=0;k<=4;k++)for(const s of [-1,1]){const tr=document.createElement('tr');const a=expr(k,s,$('tableUnit').value);const h=document.createElement('th');h.scope='row';h.textContent=a;tr.append(h);for(const f of ['sin','cos','tg','ctg']){const td=document.createElement('td');td.textContent=identity(k,s,f);tr.append(td)}rows.push(tr)}$('formulaTable').tBodies[0].replaceChildren(...rows)}
+let ex=-1;const examples=[[1,-1,30,'sin'],[2,1,60,'cos'],[3,-1,45,'tg'],[-1,1,90,'ctg'],[3,1,-30,'sin'],[2,-1,0,'tg']];
+function newExample(){ex=(ex+1)%examples.length;const [k,s,a,f]=examples[ex],b=k*90+s*a;$('example').textContent=f+'('+expr(k,s,'rad')+'), α = '+(a<0?'−'+Math.abs(a):a)+'°. Определите название функции, знак и значение.';$('exampleAnswer').textContent=f+'('+expr(k,s,'rad')+') = '+identity(k,s,f)+'. β = '+b+'° ('+region(b)+'), значение: '+round(evaluated(b,f))+'.';$('exampleAnswer').hidden=true;$('answer').textContent='Показать объяснение'}
+groups.forEach((g,i)=>{const group=document.createElement('div');group.className='ref-group';group.textContent=g;$('navList').append(group);const og=document.createElement('optgroup');og.label=g;scenes.forEach((d,j)=>{if(d.g!==i)return;const b=document.createElement('button');b.className='item';b.dataset.scene=j;const n=document.createElement('span');n.className='num';n.textContent=String(j+1).padStart(2,'0');const title=document.createElement('span');title.textContent=d.title;b.append(n,title);b.onclick=()=>sceneAt(j);$('navList').append(b);og.append(new Option(n.textContent+'. '+d.title,j))});$('navSelect').append(og)});
+[-360,-270,-180,-90,0,90,180,270,360].forEach(n=>$('axisPreset').append(new Option(n+'°',n)));
+$('navSelect').onchange=()=>sceneAt(+$('navSelect').value);$('back').onclick=()=>{stop();move(step-1)};$('next').onclick=()=>{stop();move(step+1)};$('reset').onclick=()=>{stop();move(0)};$('play').onclick=()=>{if(playing){stop();cancelAnimationFrame(frame);return}playing=true;if(step===currentSteps().length-1){step=t=0;draw();update()}else if(Math.abs(step-t)>.01)move(step);else move(step+1);auto()};$('prevScene').onclick=()=>sceneAt(pos-1,'footer');$('nextScene').onclick=()=>sceneAt(pos+1,'footer');
+function changed(){stop();cancelAnimationFrame(frame);t=step;update();draw()}
+$('alpha').oninput=e=>{state().a=+e.target.value;changed()};$('domain').onchange=e=>{state().domain=e.target.value;if(e.target.value==='acute'&&(state().a<1||state().a>89))state().a=30;sync();changed()};$('axisPreset').onchange=e=>{if(e.target.value!==''){state().a=+e.target.value;sync();changed()}};$('unit').onchange=e=>{state().unit=e.target.value;sync();changed()};$('turn').onchange=e=>{state().k=+e.target.value;changed()};$('sgn').onchange=e=>{state().s=+e.target.value;changed()};$('func').onchange=e=>{state().f=e.target.value;changed()};$('tableUnit').onchange=makeTable;$('answer').onclick=()=>{$('exampleAnswer').hidden=!$('exampleAnswer').hidden;$('answer').textContent=$('exampleAnswer').hidden?'Показать объяснение':'Скрыть объяснение'};$('another').onclick=newExample;
+$('sheet').addEventListener('keydown',e=>{if(scenes[pos].id==='table'||e.target.id==='sceneHeading'||e.target.closest('input,select,summary,a,table')||e.ctrlKey||e.metaKey||e.altKey)return;if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();stop();move(e.key==='Home'?0:e.key==='End'?currentSteps().length-1:step+(e.key==='ArrowRight'?1:-1))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&scenes[pos].id!=='table')stop()});
+const NAV_KEY='tolk_reduction_nav_collapsed';
+const nav=$('navToggle').closest('nav'),spread=nav.closest('.ref-spread'),toggleBtn=$('navToggle');
+function setNavCollapsed(collapsed,save=true){
+ nav.classList.toggle('collapsed',collapsed);spread.classList.toggle('nav-collapsed',collapsed);
+ toggleBtn.setAttribute('aria-expanded',String(!collapsed));toggleBtn.setAttribute('aria-label',collapsed?'Развернуть меню разделов':'Свернуть меню разделов');
+ toggleBtn.title=toggleBtn.getAttribute('aria-label');toggleBtn.lastElementChild.textContent=collapsed?'›':'‹';
+ if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch{}}
+}
+let savedNav=false;try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch{}
+setNavCollapsed(savedNav,false);toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
+new ResizeObserver(()=>{if(scenes[pos].id!=='table')draw()}).observe($('diagram'));document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,summary,a,table'))return;
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(e.target.closest('#sheet')&&e.target.id!=='sceneHeading')return;
+ if(e.target.closest('button')&&!e.target.closest('#navList'))return;
+ e.preventDefault();sceneAt(pos+(e.key==='ArrowRight'?1:-1));
+});
+sceneAt(initialScene(),'initial');
+document.fonts.ready.then(()=>requestAnimationFrame(alignInitial));
+window.addEventListener('hashchange',()=>{const index=initialScene();if(index!==pos)sceneAt(index,'initial');else finishScene(index,'initial');alignInitial()});</script><noscript>Для работы с единичной окружностью нужен JavaScript.</noscript></body></html>
