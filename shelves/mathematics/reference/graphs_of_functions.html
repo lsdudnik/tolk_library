@@ -627,7 +627,7 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-kicker{font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.085em;color:var(--ref-orange)}
 .ref .ref-spread,.ref .ref-spread.nav-collapsed{width:100%;margin:0;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;transition:none}
 .ref .ref-spread.nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
-.ref .ref-nav{position:sticky;top:12px;max-height:calc(100svh - 24px);overflow:auto;scrollbar-width:thin;display:block;border-top:1px solid var(--ink);padding-top:12px}
+.ref .ref-nav{position:sticky;top:12px;display:block;border-top:1px solid var(--ink);padding-top:12px}
 .ref .nav-desktop .nav-toggle,.ref .ref-toc{background:none;border:0;border-radius:0;padding:0 4px 7px;text-align:left;font:700 var(--fs-body)/1.4 var(--body);width:100%;color:var(--ink)}
 .ref .nav-toggle span{color:var(--ink)}
 .ref .ref-group{display:block;margin:16px 0 5px;padding:0 7px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
@@ -637,7 +637,7 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-nav .ref-list>button:hover{background:rgba(245,245,245,.45)}
 .ref .ref-nav .ref-list>button[aria-current=true],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
 .ref .ref-list>button[aria-current=true] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
-.ref .ref-list>button[data-group]{margin-top:24px}
+.ref .ref-list>button[data-group]{margin-top:40px}
 .ref .ref-list>button[data-group]:before{content:attr(data-group);position:absolute;left:7px;right:0;top:-24px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
 .ref .ref-list>button[data-group]:first-child{margin-top:24px}
 .ref .ref-compact{display:none}
@@ -669,6 +669,7 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref button:disabled{opacity:.45;cursor:default}
 .ref :is(button,select,input,summary,a):focus-visible{outline:3px solid var(--ref-orange);outline-offset:2px}
 .ref .ref-footer,.ref .pn,.ref .footnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--ref-line);padding:12px 0 0;margin:18px 0 0}
+@media(max-width:540px){.ref .ref-sheet :is(.footnav,.pn){grid-template-columns:minmax(0,1fr)}}
 .ref .ref-footer button:first-child,.ref .pn button:first-child,.ref .footnav button:first-child{text-align:left}
 .ref .ref-footer button:last-child,.ref .pn button:last-child,.ref .footnav button:last-child{text-align:right}
 .ref .steps{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
@@ -710,7 +711,9 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 @media(max-width:720px){.ref .side-box{min-height:0}}
 
 
-.ref #nav.ref-nav{display:block}
+.ref #nav.ref-nav{display:block;overflow:visible;padding-bottom:0}
+.ref .nav-desktop .nav-toggle{min-height:44px;gap:6px}
+.ref .nav-desktop .nav-toggle:hover{background:var(--ref-tint)}
 .ref #nav .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
 .ref .ref-top h2{min-width:0;overflow-wrap:anywhere}
 .ref .ref-top .btn{flex-shrink:0}
@@ -1324,7 +1327,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
 <tr><td>10–11 кл.</td><td><code>y = aˣ</code></td><td>Экспонента</td><td>Проходит через <b>(0; 1)</b>, всегда выше оси <b>x</b></td></tr>
 <tr><td>10–11 кл.</td><td><code>y = logₐx</code></td><td>Логарифмическая кривая</td><td>Проходит через <b>(1; 0)</b>, только <b>x &gt; 0</b></td></tr>
 <tr><td>10–11 кл.</td><td><code>sin x, cos x, tg x</code></td><td>Синусоида, косинусоида, тангенсоида</td><td>Период <b>2π</b> для sin/cos и <b>π</b> для tg</td></tr></tbody></table></div>
-<details open><summary>Как определить вид графика</summary>Сначала посмотрите на степень <code>x</code> и наличие знаменателя/корня/логарифма/тригонометрии, затем проверьте одну-две целые точки на рисунке.</details>
+<details open><summary>Как определить вид графика</summary>Определите, где стоит <code>x</code>: в знаменателе, под корнем, в показателе степени или в аргументе функции. Подставьте в формулу координаты двух точек графика.</details>
 <details><summary>Как пользоваться справочником на уроке или доске</summary>Нажмите кнопку <b>⛶</b> в правом верхнем углу карточки, чтобы развернуть график на весь экран, а левое меню при необходимости сверните кнопкой <b>‹</b>.</details>`, i() { }
       }
     ];
@@ -1359,7 +1362,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       ['y = x³ − 4x', x => x ** 3 - 4 * x, '<b>Три нуля:</b> −2, 0, 2. Между соседними нулями знак не меняется. Функция нечётная: график симметричен относительно начала координат.', [[-2, 0], [0, 0], [2, 0]]]
     ], table(['Термин', 'Вопрос к графику'], [
       ['Область определения', 'При каких x функция определена?'], ['Множество значений', 'Какие значения принимает y?'], ['Нули', 'Где пересекает ось x или касается её?'], ['Знакопостоянство', 'Где выше оси x, а где ниже?'], ['Монотонность', 'На каких промежутках функция возрастает или убывает?'], ['Чётность', 'Есть ли симметрия: ось y (чётная) или начало координат (нечётная)?']])
-      + box('Из жизни: график температуры за сутки', 'Самая высокая точка — самое тёплое время дня, пересечение уровня 0 °C показывает момент достижения нулевой температуры, подъём — потепление.')));
+      + box('Температура за сутки', 'По горизонтальной оси отложено время, по вертикальной — температура. Чтобы узнать, когда было теплее всего, найдите самую высокую точку и прочитайте время под ней.')));
 
     after('Линейная функция', lab('Прямая: частные случаи', 'Коэффициент <code>k</code> отвечает за наклон, <code>b</code> — за точку на оси y. На отдельных примерах видны свойства коэффициентов.', '7 кл.', [
       ['y = 2x', x => 2 * x, '<b>b = 0</b> — прямая пропорциональность, проходит через (0; 0). Если умножить x на число, значение y умножится на то же число.', [[0, 0], [1, 2]]],
@@ -1368,7 +1371,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       ['y = x + 2', x => x + 2, '<b>k = 1</b>: при увеличении x на 1 значение y увеличивается на 1, угол с осью x равен 45°.', [[0, 2], [-2, 0]]]
     ], box('Две прямые: когда параллельны, пересекаются, перпендикулярны', '<b>Параллельны:</b> k₁ = k₂, b₁ ≠ b₂. <b>Совпадают:</b> k₁ = k₂ и b₁ = b₂. <b>Пересекаются:</b> k₁ ≠ k₂. <b>Перпендикулярны:</b> k₁ · k₂ = −1.')
       + box('А вертикальная прямая?', 'Прямая <code>x = a</code> — не график функции: одному x соответствует бесконечно много y.')
-      + box('Из жизни', '<b>Такси:</b> цена = 150 + 25 · км, где 150 — это b (посадка), а 25 — это k.<br><b>Температура:</b> F = 1,8C + 32.<br><b>Равномерное движение:</b> s = vt, чем круче прямая, тем больше скорость.')));
+      + box('Примеры', '<b>Такси:</b> цена = 150 + 25 · км, где 150 — это b (посадка), а 25 — это k.<br><b>Температура:</b> F = 1,8C + 32.<br><b>Равномерное движение:</b> s = vt, чем круче прямая, тем больше скорость.')));
 
     after('Квадратичная функция', lab('Парабола: частные случаи', 'Знак <code>a</code> задаёт направление ветвей, а дискриминант <code>D = b² − 4ac</code> — число общих точек с осью x.', '8–9 кл.', [
       ['y = x² − 2x − 3', x => x * x - 2 * x - 3, '<b>D &gt; 0</b>: два нуля. Абсцисса вершины x₀ = −b/(2a) = 1 равна полусумме корней.', [[-1, 0], [3, 0], [1, -4]]],
@@ -1376,13 +1379,13 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       ['y = x² + 2', x => x * x + 2, '<b>D &lt; 0</b>: нулей нет, весь график выше оси x.', [[0, 2]]],
       ['y = −0,5x² + 4', x => -0.5 * x * x + 4, '<b>a &lt; 0</b>: ветви вниз, в вершине наибольшее значение. |a| &lt; 1 — парабола шире, чем y = x².', [[0, 4]]]
     ], table(['Запись', 'Свойства'], [['<code>ax² + bx + c</code>', 'точка (0; c) на оси y'], ['<code>a(x − x₀)² + y₀</code>', 'вершина (x₀; y₀)'], ['<code>a(x − x₁)(x − x₂)</code>', 'нули x₁ и x₂']])
-      + box('Из жизни', '<b>Брошенный мяч:</b> h = 20t − 5t² (без учёта сопротивления воздуха). Наибольшая высота 20 м через 2 с, падение через 4 с.<br><b>Тормозной путь</b> растёт примерно как квадрат скорости: скорость вдвое больше — путь вчетверо длиннее.<br><b>Спутниковая антенна</b> в разрезе — парабола: она собирает сигнал в фокус.')));
+      + box('Примеры', '<b>Брошенный мяч:</b> h = 20t − 5t² (без учёта сопротивления воздуха). Наибольшая высота 20 м через 2 с, падение через 4 с.<br><b>Тормозной путь</b> растёт примерно как квадрат скорости: скорость вдвое больше — путь вчетверо длиннее.<br><b>Спутниковая антенна</b> в разрезе — парабола: она собирает сигнал в фокус.')));
 
     after('Обратная (гипербола)', lab('Гипербола: сдвиг и асимптоты', 'Формула <code>y = k/(x − a) + b</code> переносит гиперболу так, что асимптотами становятся прямые <code>x = a</code> и <code>y = b</code>.', '8–9 кл.', [
       ['y = 4/x', x => x === 0 ? NaN : 4 / x, '<b>k &gt; 0</b>: ветви в I и III четвертях. Произведение x · y всегда равно 4.', [[1, 4], [2, 2], [4, 1]], 0, 0],
       ['y = −4/x', x => x === 0 ? NaN : -4 / x, '<b>k &lt; 0</b>: ветви во II и IV четвертях.', [[-2, 2], [2, -2]], 0, 0],
       ['y = 3/(x − 1) + 2', x => Math.abs(x - 1) < 1e-6 ? NaN : 3 / (x - 1) + 2, 'Сдвиг на 1 вправо и на 2 вверх. Это та же функция, что y = (2x + 1)/(x − 1): выделите целую часть и проверьте.', [[2, 5], [4, 3]], 1, 2]
-    ], box('Из жизни', 'Дорога 120 км: время t = 120/v. Фиксированная сумма на всех: чем больше участников, тем меньше платит каждый. При увеличении числа участников доля каждого стремится к нулю. Прямая y = 0 — горизонтальная асимптота графика.')));
+    ], box('Примеры', 'Дорога 120 км: время t = 120/v. Фиксированная сумма на всех: чем больше участников, тем меньше платит каждый. При увеличении числа участников доля каждого стремится к нулю. Прямая y = 0 — горизонтальная асимптота графика.')));
 
     after('Корень и модуль', lab('Корни и модуль: особые случаи', 'Замена x на −x отражает график относительно оси y, умножение функции на −1 — относительно оси x. Модуль функции отражает часть графика ниже оси x.', '9–10 кл.', [
       ['y = √(−x)', x => x > 0 ? NaN : Math.sqrt(-x), 'Отражение √x относительно оси y: теперь x ≤ 0.', [[-4, 2]]],
@@ -1390,36 +1393,36 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       ['y = ∛x', x => Math.cbrt(x), 'Кубический корень определён при любых x, график симметричен относительно (0; 0).', [[-1, -1], [1, 1]]],
       ['y = |x² − 4|', x => Math.abs(x * x - 4), 'Часть параболы ниже оси x отразилась вверх.', [[-2, 0], [2, 0], [0, 4]]],
       ['y = x² − 4|x| + 3', x => x * x - 4 * Math.abs(x) + 3, '<b>f(|x|)</b>: берём правую часть (x ≥ 0) и отражаем её влево.', [[-3, 0], [-1, 0], [1, 0], [3, 0]]]
-    ], box('Из жизни', '<b>Модуль</b> — это расстояние: |x − 3| показывает, как далеко вы от третьего километра. <b>Корень:</b> время падения t ≈ √(h/5), с высоты вчетверо больше падать лишь вдвое дольше.')));
+    ], box('Примеры', '<b>Модуль</b> — это расстояние: |x − 3| показывает, как далеко вы от третьего километра. <b>Корень:</b> время падения t ≈ √(h/5), с высоты вчетверо больше падать лишь вдвое дольше.')));
 
     after('Тригонометрические',
-      lab('Преобразования графиков', 'Один набор правил работает для любой функции. Здесь исходная — <code>y = |x|</code>.', '9–11 кл.', [
+      lab('Преобразования графиков', 'Сравните каждый график с графиком <code>y = |x|</code>.', '9–11 кл.', [
         ['y = |x − 2|', x => Math.abs(x - 2), '<b>f(x − a)</b>: сдвиг <b>вправо</b> на a. Частая ошибка — сдвинуть влево.', [[2, 0]]],
         ['y = |x| − 3', x => Math.abs(x) - 3, '<b>f(x) + b</b>: сдвиг вверх на b (при b &lt; 0 — вниз).', [[0, -3]]],
         ['y = 2|x|', x => 2 * Math.abs(x), '<b>k · f(x)</b> при k &gt; 1: растяжение от оси x.', [[1, 2]]],
         ['y = −|x|', x => -Math.abs(x), '<b>−f(x)</b>: отражение относительно оси x.', [[0, 0]]]
       ], box('Порядок построения для y = −2|x − 1| + 4', '1) y = |x|; 2) на 1 вправо; 3) растянуть в 2 раза; 4) отразить относительно оси x; 5) поднять на 4. Проверка: вершина (1; 4).')),
-      lab('Кусочные функции', 'На разных промежутках функция задана разными формулами. Важно смотреть, какой участок включает граничную точку.', '9–11 кл.', [
+      lab('Кусочные функции', 'На разных промежутках функция задана разными формулами. Знак ≤ или ≥ указывает, по какой формуле вычислить значение на границе участков.', '9–11 кл.', [
         ['x при x < 1; −x + 2 при x ≥ 1', x => x < 1 ? x : -x + 2, 'Две части графика соединяются в точке (1; 1), функция непрерывна.', [[1, 1]]],
         ['y = ⌈x⌉ при x > 0', x => x <= 0 || x % 1 < 0.011 ? NaN : Math.ceil(x), 'Ступенчатый график: оплата за каждый начатый час. Левый конец ступеньки не входит, правый входит.', [[1, 1], [2, 2], [3, 3]]]
-      ], box('Из жизни', 'Тариф «до порога одна цена, сверх порога другая», плата за парковку по часам, стоимость посылки по весу.')));
+      ], box('Стоимость парковки', 'Первый час стоит 100 ₽, каждый следующий — 60 ₽. За два часа вы заплатите 160 ₽, за три — 220 ₽.')));
 
     after('Кусочные функции', {
       t: 'Графики в жизни', h: `<p class="lead">Примеры зависимостей из физики, экономики и повседневной жизни.</p>` + table(['Ситуация', 'Модель', 'Что это значит'], [
         ['Такси, равномерное движение', 'линейная', 'равные шаги дают равные прибавки'], ['Полёт мяча, струя фонтана', 'квадратичная', 'подъём, вершина, спуск'], ['Время в пути при разной скорости', 'обратная', 'вдвое быстрее — вдвое меньше времени'], ['Маятник: T ≈ 2√l (T в секундах, l в метрах)', 'корень', 'чтобы период вырос вдвое, нить удлиняют вчетверо'], ['Вклад с процентами, деление бактерий', 'показательная', 'за равное время — рост в одно и то же число раз'], ['Децибелы, pH, магнитуда землетрясений', 'логарифм', 'умножению исходной величины соответствует прибавление к логарифму'], ['Приливы, переменный ток, колебания', 'синусоида', 'значения повторяются через равные промежутки']])
         + `<div class="tip">💡 Модель всегда упрощает: рост бактерий не бывает показательным вечно — кончается пища.</div>`, i() { }
     }, {
-      t: 'Типичные ошибки', h: `<p class="lead">Проверьте себя перед контрольной и экзаменом.</p>` + table(['Ошибка', 'Как правильно'], [
+      t: 'Типичные ошибки', h: table(['Ошибка', 'Как правильно'], [
         ['y = (x + 3)² сдвигают вправо', 'влево: вершина там, где x + 3 = 0'], ['Гиперболу ведут сплошной линией через x = 0', 'две отдельные ветви'], ['«y = k/x убывает всюду» (k &gt; 0)', 'убывает на каждом из двух промежутков по отдельности'], ['Путают нули и (0; f(0))', 'нули — на оси x, f(0) — на оси y'], ['√(x²) = x', '√(x²) = |x|'], ['Строят прямую «на глаз»', 'две точки по формуле и третья для проверки']]), i() { }
     });
 
     addTo('Степенные функции', box('Частные случаи и примеры', 'n = 0: y = 1 при x ≠ 0. n = 1: прямая. n = −1: гипербола. Площадь квадрата растёт как a², объём куба — как a³: при увеличении ребра вдвое объём увеличивается в 8 раз.'));
     addTo('Показательная и логарифм', box('Частные случаи', 'При a &gt; 1 обе функции возрастают, при 0 &lt; a &lt; 1 убывают. Основание a = 1 не берут: получилась бы константа, и обратной функции нет. Графики aˣ и logₐx симметричны относительно прямой y = x.')
-      + box('Из жизни', 'Период полураспада углерода-14 около 5700 лет: через два периода остаётся четверть. Прибавка 10 дБ означает, что интенсивность звука выросла в 10 раз.'));
+      + box('Примеры', 'Период полураспада углерода-14 около 5700 лет: через два периода остаётся четверть. Прибавка 10 дБ означает, что интенсивность звука выросла в 10 раз.'));
     addTo('Тригонометрические', box('Частные случаи', '<code>y = A·sin(ωx + φ) + c</code>: при A ≠ 0 и ω ≠ 0: |A| — амплитуда, наименьший положительный период 2π/|ω|, при ω ≠ 0 сдвиг по x равен −φ/ω, средняя линия — y = c.')
-      + box('Из жизни', 'Высота кабинки колеса обозрения, длина светового дня в течение года, напряжение в розетке — всё это близко к синусоиде.'));
+      + box('Примеры', 'Если колесо обозрения вращается равномерно, высота кабинки меняется по синусоиде. Период равен времени одного оборота.'));
 
-    const tm = $('#tm'), nav = $('#nav'), seen = new Set(); let card = $('#card'), cur = 0;
+    const tm = $('#tm'), nav = $('#nav'); let card = $('#card'), cur = 0;
     const NAV_KEY = 'tolk_graphs_nav_collapsed';
     const toggleBtn = document.createElement('button');
     toggleBtn.type = 'button';
@@ -1427,7 +1430,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
     toggleBtn.innerHTML = '<span class="label">Содержание</span><span>‹</span>';
     const desktopNav = document.createElement("div"); desktopNav.className="nav-desktop"; nav.appendChild(desktopNav); desktopNav.appendChild(toggleBtn);
     const navList = document.createElement('div');
-    navList.className = 'nav-list ref-list';
+    navList.className = 'ref-list';
     S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${String(k + 1).padStart(2,"0")}</b><span>${s.t}</span>`; b.title = s.t; if([0,2,8,13,15].includes(k)){b.dataset.group=({0:'Чтение графика',2:'Основные функции',8:'Другие функции',13:'Преобразования',15:'Сводный справочник'})[k]} b.onclick = () => go(k); navList.appendChild(b) });
     desktopNav.appendChild(navList);
     const compactNav=document.createElement('div'); compactNav.className='ref-compact'; compactNav.innerHTML='<label for="refChoose">Содержание</label><select id="refChoose"></select>'; nav.appendChild(compactNav);
@@ -1450,11 +1453,11 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
     toggleBtn.onclick = () => setNavCollapsed(!nav.classList.contains('collapsed'));
     function go(k, source='navigation') {
       if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
-      seen.add(k); cur = k; refChoose.value=k;
-      [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
+      cur = k; refChoose.value=k;
+      [...navList.children].forEach((b, j) => b.classList.toggle('on', j === k));
       $('#bar').style.width = (k + 1) / S.length * 100 + '%';
       const s = S[k], n = card.cloneNode(false);
-      n.innerHTML = `<div class="top ref-top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+      n.innerHTML = `<div class="top ref-top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>${k ? '← ' + S[k-1].t : 'Начало справочника'}</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>${k < S.length-1 ? S[k+1].t + ' →' : 'Конец справочника'}</button></div>`;
       if(source!=='initial') n.style.animation='none';
       card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1,'footer'); $('#nx', n).onclick = () => go(k + 1,'footer');
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();

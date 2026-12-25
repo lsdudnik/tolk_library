@@ -4,6 +4,8 @@
 
 ## Текущее состояние
 
+2026-12-25 · `/shelves/mathematics/reference/areas-of-figures.html`, `/shelves/mathematics/reference/graphs_of_functions.html`, `/shelves/mathematics/reference/reduction-formulas.html` · Chrome, 1440/1100/1024/768/480/390/320 × 720, reduced motion: все 46 тем без горизонтального переполнения страницы и внутренней прокрутки содержания. Проверены сворачивание и раскрытие списка, выбор последней темы, переходы нижними кнопками и якоря. Ошибок JS и типографики нет.
+
 2026-12-25 · `/shelves/mathematics/reference/areas-of-figures.html` · Chromium 1440 px, якорь `#s1`: ссылка «К чертежу» скрыта визуально и появляется при фокусе; горизонтального переполнения нет, `check_typography.py`: 0 ошибок.
 
 2026-12-25 · `/shelves/mathematics/reference/areas-of-figures.html`, `/shelves/mathematics/reference/reduction-formulas.html` · Chromium 1440/390/320 px: общая шапка и футер на месте, горизонтального переполнения и ошибок JS нет; в embed-режиме оболочка скрыта, переключение сцен стрелкой работает. `check_site.py` и `check_typography.py`: 0 ошибок.
