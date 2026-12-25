@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "data/catalog.json": {
-    "mtime": 1798109895.4781706,
-    "seen": 1798136715.325071,
-    "ast_hash": "b1c5fd8947a248cf08ec0467d3b865de",
+    "mtime": 1798202951.6853492,
+    "seen": 1798204843.42875,
+    "ast_hash": "24241052e12b22846ee4e10e3a4bb4d9",
     "semantic_hash": ""
   },
   "scripts/check_site.py": {
@@ -282,15 +282,15 @@
     "semantic_hash": ""
   },
   "docs/MATERIAL-RULES.md": {
-    "mtime": 1798029741.919423,
-    "seen": 1798029753.431925,
-    "ast_hash": "09512aa1d8cc95daa8b6220dcbca1b2f",
+    "mtime": 1798189472.5067182,
+    "seen": 1798204843.4304059,
+    "ast_hash": "9e2bf47ca6cc36cc0e5711f7321e039d",
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798109910.5019648,
-    "seen": 1798136715.3258398,
-    "ast_hash": "8184cc19185954179737ea9186a993bf",
+    "mtime": 1798204837.0380557,
+    "seen": 1798204843.430409,
+    "ast_hash": "721b1e941266aeb2e3294db7b91a63b7",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1798108561.3893583,
-    "seen": 1798108574.27264,
-    "ast_hash": "9668cdb1f4856201dc85fd3f48b379ea",
+    "mtime": 1798204176.558691,
+    "seen": 1798204843.4306262,
+    "ast_hash": "d1cbeb8add69527fce8a93902d1026c3",
     "semantic_hash": ""
   },
   "licenses/README.md": {
@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/index.html": {
-    "mtime": 1798103156.7447422,
-    "seen": 1798103172.670645,
-    "ast_hash": "bd6b1a7355ce7f73a047e2d0d847d571",
+    "mtime": 1798204169.0025444,
+    "seen": 1798204843.432469,
+    "ast_hash": "522ddb98c1ba79b5adacbf4c785247d6",
     "semantic_hash": ""
   },
   "shelves/mathematics/practicum/fractions.html": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "shelves/mathematics/reference/graphs_of_functions.html": {
-    "mtime": 1798030233.1407106,
-    "seen": 1798030602.4072242,
-    "ast_hash": "2bf346ae9461bc3716764e9cbc4c05aa",
+    "mtime": 1798204837.0373046,
+    "seen": 1798204843.432909,
+    "ast_hash": "2d666157f5f2793cbdbbe8c7e6f051b3",
     "semantic_hash": ""
   },
   "shelves/mathematics/trainer/fsu.html": {
@@ -1023,6 +1023,24 @@
     "mtime": 1798109390.5607653,
     "seen": 1798109398.958516,
     "ast_hash": "d8588e61caa0fa3e458e0cd94edd1448",
+    "semantic_hash": ""
+  },
+  "docs/MATH_REFERENCE_STYLE.md": {
+    "mtime": 1798189642.8991175,
+    "seen": 1798204843.430408,
+    "ast_hash": "a329ff25175632de8dcb6a4c6f997639",
+    "semantic_hash": ""
+  },
+  "shelves/mathematics/reference/areas-of-figures.html": {
+    "mtime": 1798204795.038281,
+    "seen": 1798204843.432789,
+    "ast_hash": "6e9458c146a2fa13af243f3d7d8470a0",
+    "semantic_hash": ""
+  },
+  "shelves/mathematics/reference/reduction-formulas.html": {
+    "mtime": 1798204795.0390456,
+    "seen": 1798204843.4330041,
+    "ast_hash": "1b542516ec8ea921f64c74294fcae572",
     "semantic_hash": ""
   }
 }
