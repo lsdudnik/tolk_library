@@ -65,7 +65,6 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 .ref .ref-intro{margin-bottom:24px}
 .ref .ref-intro h1{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.035em;margin:6px 0 10px}
 .ref .ref-intro p{font-size:var(--fs-body);font-weight:400;color:var(--mut);max-width:78ch;margin:0}
-.ref .ref-kicker{font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.085em;color:var(--ref-orange)}
 .ref .ref-spread,.ref .ref-spread.nav-collapsed{width:100%;margin:0;display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start;gap:24px;transition:none}
 .ref .ref-spread.nav-collapsed{grid-template-columns:48px minmax(0,1fr)}
 .ref .ref-nav{position:sticky;top:12px;display:block;border-top:1px solid var(--ink);padding-top:12px}
@@ -76,8 +75,8 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 .ref .ref-nav .ref-list>button{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 7px;background:transparent;border:1px solid transparent;border-radius:6px;font:400 var(--fs-hint)/1.35 var(--body);text-align:left;color:var(--ink);box-shadow:none}
 .ref .ref-list>button .num,.ref .ref-list>button b{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;background:transparent;border:1px solid var(--ref-line);border-radius:50%;font:700 var(--fs-meta) var(--mono);color:var(--ink);box-sizing:border-box}
 .ref .ref-nav .ref-list>button:hover{background:rgba(245,245,245,.45)}
-.ref .ref-nav .ref-list>button[aria-current=true],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
-.ref .ref-list>button[aria-current=true] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
+.ref .ref-nav .ref-list>button[aria-current=step],.ref .ref-nav .ref-list>button.on{font-weight:500;background:var(--ref-paper);border:1px solid var(--ref-line)}
+.ref .ref-list>button[aria-current=step] .num,.ref .ref-list>button.on b{background:#4b607f;border-color:#4b607f;color:white}
 .ref .ref-list>button[data-group]{margin-top:24px}
 .ref .ref-list>button[data-group]:before{content:attr(data-group);position:absolute;left:7px;right:0;top:-24px;font:700 var(--fs-meta)/1.4 var(--mono);letter-spacing:.045em;color:var(--mut)}
 .ref .ref-list>button[data-group]:first-child{margin-top:24px}
@@ -130,9 +129,9 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 .ref .ref-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #526945}
 .ref .ref-legend .base{border-top:2px dashed var(--cool)}
 .ref .ref-legend .point{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
-.ref .ref-legend .fill{height:10px;border:1px solid #526945;background:#d4dfba}
-.ref .ref-legend .copy{height:10px;border:1px solid #39677d;background:#c1dce7}
-.ref .ref-legend .dash{border-top:2px dashed #39677d}
+.ref .ref-legend .fill{height:10px;border:1px solid #415435;background:#d4dfba}
+.ref .ref-legend .copy{height:10px;border:1px solid var(--cool);background:#c1dce7}
+.ref .ref-legend .dash{border-top:2px dashed var(--cool)}
 .ref .ref-formula-info{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
 @media(max-width:1024px){.ref .ref-spread,.ref .ref-spread.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-nav{position:static;max-height:none;overflow:visible;border:0;padding:0}.ref .ref-nav .nav-desktop{display:none}.ref .ref-compact{display:block}.ref .ref-compact label{display:block;font:500 var(--fs-hint)/1.45 var(--body);margin:0 0 5px}.ref .ref-compact select{width:100%;min-height:44px;background:var(--ref-paper);border:1px solid #6f7378;border-radius:6px;padding:7px 9px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}}
 @media(max-width:720px){.ref .ref-page{width:calc(100% - 24px);padding:16px 0 24px}.ref .ref-intro{margin-bottom:18px}.ref .ref-sheet{padding:14px}.ref .ref-layout{grid-template-columns:minmax(0,1fr);gap:12px}.ref .ref-top h2{margin-bottom:8px}.ref .ref-controls,.ref .ctrl{gap:6px 10px}.ref .ref-footer button,.ref .footnav button,.ref .pn button{font-size:var(--fs-body);overflow-wrap:anywhere}}
@@ -140,16 +139,49 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 @media(prefers-reduced-motion:reduce){.ref *{animation:none!important;transition:none!important}}
 
 .ref .ref-stage svg{view-transition-name:none}
-.ref .ref-layout .ref-visual{align-self:center}
+.ref .ref-stage,.ref .ref-spread:fullscreen{box-sizing:border-box}
+.ref .scene-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ref #fs{flex:none;width:44px;padding:4px}
+.ref .ref-spread:fullscreen{background:var(--bg);width:100%;height:100%;overflow:auto;padding:20px}
+.ref .ref-legend{row-gap:4px;margin-bottom:0}
+.ref .ref-legend .pending{visibility:hidden;order:1}
+.ref .ref-visual .steps{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;margin-bottom:0}
+.ref .steps button{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+.ref .ref-panel{container-type:inline-size}
+.ref .ref-panel .ref-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px;margin:0 0 12px;padding-top:0}
+.ref #range{width:100%;min-width:0;margin:0}
+.ref #value{font:600 var(--fs-code)/1.45 var(--mono);min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+.ref #rangeLabel{max-width:12em}
+.ref #tool.long-label #range{grid-column:1/-1}
+.ref #tool.long-label #value{grid-area:1/3}
+@container(max-width:320px){
+  .ref #range{grid-column:1/-1}
+  .ref #value{grid-area:1/3}
+}
+.ref .step-text{display:grid;grid-template-columns:minmax(0,1fr)}
+.ref .step-text>div{grid-area:1/1}
+.ref .step-text>div[aria-hidden]{visibility:hidden}
+.ref .caption h3{margin:6px 0 0}
+.ref .caption p,.ref .ref-formula-info{margin-bottom:0}
+.ref .ref-formula .formula{overflow-wrap:anywhere}
+.ref .ref-formula .olive{color:#415435}
+.ref .ref-formula .blue{color:var(--cool)}
+.ref #refProgress{transform-origin:left}
+@media(max-width:720px){
+  .ref .scene-heading{gap:8px}
+  .ref .ref-spread:fullscreen{padding:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ref #refProgress{transition:transform .22s ease-out}
+  .ref :is(.steps,.footnav) button:enabled{transition:transform .12s ease-out}
+  .ref :is(.steps,.footnav) button:enabled:active{transform:scale(.98)}
+}
 .ref .ref-stage svg{aspect-ratio:380/244}
 .ref .ref-formula .formula{font:700 var(--fs-code)/1.45 var(--mono);margin:2px 0 6px}
-.ref .ref-controls[hidden]{display:none}
-.ref .caption{min-height:195px}
-.ref .ref-top #key{margin-bottom:5px}
+.ref .ref-panel .ref-controls[hidden]{display:none}
 .ref footer{margin-top:16px}
 .ref .ref-stage svg text{font-family:Geologica,Arial,sans-serif;font-size:var(--svg-label,13px)}
 .ref .ref-top p{margin-bottom:0}
-@media(max-width:720px){.ref .caption{min-height:175px}}
 </style>
 <style>
 .ref #nav.ref-nav{display:block}
@@ -167,8 +199,8 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 </style>
 <style>
 /* Акцент справочников: яркий оранжевый на крупных номерах и контурных индикаторах; короткие подписи графитовые для контраста. */
-.ref .ref-kicker,.ref .track{color:var(--ink)}
-.ref .ref-kicker:before,.ref .track:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E85416;margin-right:7px;vertical-align:1px}
+.ref .track{color:var(--ink)}
+.ref .track:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#E85416;margin-right:7px;vertical-align:1px}
 .ref .ref-top h2 em{color:#E85416;font-weight:700}
 .ref :is(button,select,input,summary,a):focus-visible{outline-color:#E85416}
 .ref .ref-intro p{font-size:var(--fs-body)}
@@ -185,7 +217,7 @@ body.ref{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);color:var
 .ref .ref-page{padding-top:10px}
 </style>
 </head>
-<body class="ref"><a href="#material" class="skip">К чертежу</a><main class="ref-page"><h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Площади фигур</h1><div class="spread ref-spread" data-embed-workspace><nav class="ref-nav" aria-label="Содержание"><div class="desktop nav-desktop"><button type="button" class="nav-toggle" id="navToggle" aria-controls="list" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button><div class="list ref-list" id="list"></div></div><div class="compact ref-compact"><label for="choose">Содержание</label><select id="choose"></select></div></nav><div class="ref-work" id="sceneStart"><div class="pbar"><i id="refProgress" style="display:block;height:100%;background:#4b607f"></i></div><article id="material" class="sheet ref-sheet" tabindex="-1"><div class="top ref-top"><div class="ref-kicker" id="key"></div><h2 id="title"></h2><p id="question"></p></div><div class="ref-layout"><div class="ref-visual"><figure class="stage ref-stage"><svg viewBox="0 -12 380 244" id="picture" role="img" aria-labelledby="desc"><title id="desc">Чертёж</title><g id="drawing"></g></svg></figure><div class="ref-legend" id="visualLegend"></div><div class="tool ref-controls" id="tool" hidden><label for="range" id="rangeLabel"></label><input type="range" id="range"><output for="range" id="value"></output></div></div><div class="ref-panel"><div class="ref-formula"><span class="ref-formula-label">ФОРМУЛА</span><p class="formula" id="formula"></p></div><p class="ref-formula-info" id="legend"></p><div class="caption" aria-live="polite" aria-atomic="true"><div class="track" id="track"></div><h3 id="action"></h3><p id="words"></p></div><div class="steps"><button id="back" aria-label="Предыдущий шаг">← Назад</button><button id="next" class="primary">Дальше →</button><button id="play">Проиграть</button><button id="reset" aria-label="К первому шагу">Сначала</button></div></div></div><details class="extra" id="more"><summary id="moreTitle">Подробнее</summary><div id="detail"></div></details><div class="footnav"><button id="prevScene"></button><button class="btn p" id="nextScene"></button></div></article></div></div><footer><details><summary>Источники и обозначения</summary><p>Основные темы: <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_ugl.pdf#page=71">федеральная рабочая программа по математике, раздел «Геометрия»</a>. Разборы формул можно сверить с открытыми учебниками OpenStax: <a href="https://openstax.org/books/contemporary-mathematics/pages/10-6-area">площади фигур</a>, <a href="https://openstax.org/books/algebra-and-trigonometry/pages/10-2-non-right-triangles-law-of-cosines">формула Герона</a>.</p><p>S обозначает площадь. Если длины даны в сантиметрах, площадь выражают в см². Буквы на чертеже соответствуют обозначениям в формуле.</p></details></footer></main><noscript>Для пошаговых чертежей нужен JavaScript.</noscript><script>'use strict';
+<body class="ref"><a href="#material" class="skip">К чертежу</a><main class="ref-page"><h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Площади фигур</h1><div class="spread ref-spread" data-embed-workspace><nav class="ref-nav" aria-label="Содержание"><div class="desktop nav-desktop"><button type="button" class="nav-toggle" id="navToggle" aria-controls="list" aria-expanded="true" aria-label="Свернуть меню разделов"><span class="label">Содержание</span><span aria-hidden="true">‹</span></button><div class="list ref-list" id="list"></div></div><div class="compact ref-compact"><label for="choose">Содержание</label><select id="choose"></select></div></nav><div class="ref-work" id="sceneStart"><div class="pbar"><i id="refProgress" style="display:block;height:100%;background:#4b607f"></i></div><article id="material" class="sheet ref-sheet" tabindex="-1"><div class="top ref-top"><div class="scene-heading"><h2 id="title"></h2><button type="button" class="btn" id="fs" aria-label="На весь экран" title="На весь экран" hidden>⛶</button></div><p id="question"></p></div><div class="ref-layout"><div class="ref-visual"><figure class="stage ref-stage"><svg viewBox="0 -12 380 244" id="picture" role="img" aria-labelledby="desc"><title id="desc">Чертёж</title><g id="drawing"></g></svg></figure><div class="ref-legend" id="visualLegend"></div><div class="steps"><button id="back" aria-label="Предыдущий шаг">← Назад</button><button id="next" class="primary">Дальше →</button><button id="play">Проиграть</button><button id="reset" aria-label="К первому шагу">Сначала</button></div></div><div class="ref-panel"><div class="tool ref-controls" id="tool" hidden><label for="range" id="rangeLabel"></label><input type="range" id="range"><output for="range" id="value"></output></div><div class="ref-formula"><span class="ref-formula-label">ФОРМУЛА</span><p class="formula" id="formula"></p></div><p class="ref-formula-info" id="legend"></p><div class="caption" aria-live="polite" aria-atomic="true"><div class="track" id="track"></div><div class="step-text" id="stepText"></div></div></div></div><details class="extra" id="more"><summary id="moreTitle">Подробнее</summary><div id="detail"></div></details><div class="footnav"><button id="prevScene"></button><button class="btn p" id="nextScene"></button></div></article></div></div><footer><details><summary>Источники и обозначения</summary><p>Основные темы: <a href="https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_ugl.pdf#page=71">федеральная рабочая программа по математике, раздел «Геометрия»</a>. Разборы формул можно сверить с открытыми учебниками OpenStax: <a href="https://openstax.org/books/contemporary-mathematics/pages/10-6-area">площади фигур</a>, <a href="https://openstax.org/books/algebra-and-trigonometry/pages/10-2-non-right-triangles-law-of-cosines">формула Герона</a>.</p><p>S обозначает площадь. Если длины даны в сантиметрах, площадь выражают в см². Буквы на чертеже соответствуют обозначениям в формуле.</p></details></footer></main><noscript>Для пошаговых чертежей нужен JavaScript.</noscript><script>'use strict';
 const groups=['I. От клетки к высоте','II. Диагонали и разбиения','III. Кривые границы','IV. Другие способы'];
 const book=[];function scene(g,id,n,q,f,l,steps,more,ctrl){book.push({g,id,n,q,f,l,steps,more,ctrl})}
 scene(0,'rect','Прямоугольник и квадрат','Сколько единичных квадратов помещается в прямоугольнике?','S = [a] · {b}','a и b — длины соседних сторон в одних и тех же единицах.',[
@@ -228,7 +260,7 @@ scene(3,'compose','Составная фигура','Как найти площ�
 ['Достройте внешний прямоугольник','В углу детали вырезан прямоугольник 3 × 2. Вся деталь помещается в прямоугольник 7 × 4.'],['Вычтите недостающий угол','Площадь детали равна разности площадей: 7 · 4 − 3 · 2 = 28 − 6 = 22 ед².'],['Проверьте сложением','По вертикальному разрезу получаются прямоугольники 4 × 4 и 3 × 2. Их площади 16 и 6 тоже дают 22 ед².']],['Как выбирать разрез?','Отмечайте размеры до вычислений. Внешний прямоугольник удобен при небольшом вырезе, а разбиение на полосы — когда известны размеры каждой части. Части не должны перекрываться.']);
 scene(3,'ellipse','Эллипс','Что станет с площадью круга, если растянуть его только по горизонтали?','S = π[a]{b}','a и b — полуоси эллипса.',[
 ['Начните с круга радиуса b','Разделите круг на узкие горизонтальные полосы.'],['Растяните каждую полосу','Все горизонтальные размеры увеличиваются в a / b раз. Высота полос при этом остаётся прежней.'],['Умножьте площадь на тот же коэффициент','При горизонтальном растяжении площадь умножается на a / b. Вместо πb² получается (a / b) · πb² = πab.']],['Почему можно говорить о тонких полосах?','Впишем в круг тонкие горизонтальные прямоугольники. При растяжении ширина каждого прямоугольника и его площадь умножаются на a / b. Чем тоньше полосы, тем ближе сумма площадей прямоугольников к площади круга. После растяжения эта сумма стремится к площади эллипса πab.'],['Горизонтальная полуось a',3,7,5,' при b = 3']);
-const O='#526945',B='#39677d',W='#924823',I='#303236',D='#727667',P='#f2f2e8',G='#d4dfba',C='#c1dce7',T='#efcdb7';
+const O='#415435',B='#315e74',W='#924823',I='#303236',D='#727667',P='#f2f2e8',G='#d4dfba',C='#c1dce7',T='#efcdb7';
 const cl=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v)),op=(x,s)=>`<g opacity="${cl(x)}">${s}</g>`,tr=(x,s)=>`<g transform="${x}">${s}</g>`;
 function lin(a,b,c,d,col=D,w=1.6,dash=''){return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''}/>`}
 function path(d,fill='none',stroke=I,w=1.7){return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round"/>`}
@@ -302,8 +334,26 @@ return id==='trap' ? tr(`translate(190 108) scale(${1-.17*Math.sin(Math.PI*z)}) 
 const $=id=>document.getElementById(id);let pos=0,step=0,now=0,values=book.map(x=>x.ctrl?.[3]??0),frame=0,timer=0,playing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const two=n=>String(n+1).padStart(2,'0');
 function ink(f){return f.replace(/\[([^\]]+)\]/g,'<span class="olive">$1</span>').replace(/\{([^}]+)\}/g,'<span class="blue">$1</span>')}
-function draw(){const d=book[pos];$('picture').style.setProperty('--svg-label',Math.max(13,12*380/Math.max(1,$('picture').clientWidth))+'px');$('drawing').innerHTML=drawing(d.id,now,values[pos]);$('desc').textContent=d.n+'. '+d.steps[step].join('. ')+(d.ctrl?' '+d.ctrl[0]+': '+$('value').textContent:'');}
-function update(){const d=book[pos];$('track').textContent='ШАГ '+(step+1)+' / '+d.steps.length;$('action').textContent=d.steps[step][0];$('words').textContent=d.steps[step][1];$('back').disabled=step===0;$('next').disabled=step===d.steps.length-1;$('reset').disabled=step===0&&!playing;$('play').textContent=playing?'Пауза':step===d.steps.length-1?'Повторить':'Проиграть';}
+function syncLegend(){
+ const drawing=$('drawing');
+ const visible=selector=>Array.from(drawing.querySelectorAll(selector)).some(el=>!el.closest('[opacity="0"]'));
+ const copy=$('visualLegend').querySelector('.copy'),dash=$('visualLegend').querySelector('.dash');
+ if(copy)copy.parentElement.classList.toggle('pending',!visible('[fill="'+C+'"]'));
+ if(dash)dash.parentElement.classList.toggle('pending',!visible('[stroke-dasharray]'));
+}
+function draw(){const d=book[pos];$('picture').style.setProperty('--svg-label',Math.max(13,13*380/Math.max(1,$('picture').clientWidth))+'px');$('drawing').innerHTML=drawing(d.id,now,values[pos]);syncLegend();$('desc').textContent=d.n+'. '+d.steps[step].join('. ')+(d.ctrl?' '+d.ctrl[0]+': '+$('value').textContent:'');}
+function prepareSteps(steps){
+ const panels=steps.map(([title,text])=>{
+  const panel=document.createElement('div');
+  const heading=document.createElement('h3'),words=document.createElement('p');
+  heading.textContent=title;
+  words.textContent=text;
+  panel.append(heading,words);
+  return panel;
+ });
+ $('stepText').replaceChildren(...panels);
+}
+function update(){const d=book[pos];$('track').textContent='ШАГ '+(step+1)+' / '+d.steps.length;Array.from($('stepText').children).forEach((panel,i)=>{if(i===step)panel.removeAttribute('aria-hidden');else panel.setAttribute('aria-hidden','true')});$('back').disabled=step===0;$('next').disabled=step===d.steps.length-1;$('reset').disabled=step===0&&!playing;$('play').textContent=playing?'Пауза':step===d.steps.length-1?'Повторить':'Проиграть';}
 function stop(){clearTimeout(timer);playing=false;update();}
 function move(k){cancelAnimationFrame(frame);k=cl(k,0,book[pos].steps.length-1);const a=now;step=k;update();if(reduced.matches||Math.abs(k-a)<.001){now=k;draw();return}const st=performance.now(),duration=850*Math.min(1.4,Math.abs(k-a));function tick(tm){const p=cl((tm-st)/duration);now=a+(k-a)*(p*p*(3-2*p));draw();if(p<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick);}
 function auto(delay=3500){timer=setTimeout(()=>{if(!playing)return;if(step>=book[pos].steps.length-1){stop();return}move(step+1);auto(step===book[pos].steps.length-1?1000:3500)},delay)}
@@ -336,7 +386,13 @@ function finishScene(i,source){
  anchor.style.minHeight='calc(100dvh - '+sceneGap+'px)';
  window.scrollTo({top,behavior:'instant'});
 }
-function sceneAt(i,source='navigation'){if(i<0||i>=book.length||(source!=='initial'&&i===pos))return;clearTimeout(timer);cancelAnimationFrame(frame);playing=false;pos=i;step=now=0;const d=book[i];$('title').innerHTML='<em>'+two(i)+'</em>'+d.n;$('refProgress').style.width=((i+1)/book.length*100)+'%';$('question').textContent=d.q;$('key').textContent=groups[d.g].split('. ')[1].toUpperCase();$('formula').innerHTML=ink(d.f);$('legend').textContent=d.l; const lg=$('visualLegend');lg.innerHTML='<span><i class="fill"></i>Исходная фигура</span>'+(['para','tri','equi','quad','cross','trap','poly','reg','disk','sector','ring','segment','compose','rect','scale'].includes(d.id)?'<span><i class="copy"></i>Выделенная часть</span>':'')+(['para','tri','equi','cross','trap','reg','sin','inc','circ','heron'].includes(d.id)?'<span><i class="dash"></i>Построение</span>':'');const [head,...rows]=d.more;$('more').open=false;$('moreTitle').textContent=head;$('detail').replaceChildren(...rows.map(s=>Object.assign(document.createElement('p'),{textContent:s})));$('choose').value=i;document.querySelectorAll('[data-scene]').forEach(e=>e.setAttribute('aria-current',e.dataset.scene==i?'true':'false'));$('tool').hidden=!d.ctrl;if(d.ctrl){const [lab,lo,hi,def,suff,labels]=d.ctrl;$('rangeLabel').textContent=lab;$('range').min=lo;$('range').max=hi;$('range').value=values[i];$('value').textContent=(labels?labels[values[i]]:values[i])+suff;$('range').setAttribute('aria-valuetext',$('value').textContent)}$('prevScene').disabled=!i;$('prevScene').textContent=i?'← '+book[i-1].n:'Начало справочника';$('nextScene').disabled=i===book.length-1;$('nextScene').textContent=i===book.length-1?'Конец справочника':book[i+1].n+' →';update();draw();finishScene(i,source)}
+function sceneAt(i,source='navigation'){if(i<0||i>=book.length||(source!=='initial'&&i===pos))return;clearTimeout(timer);cancelAnimationFrame(frame);playing=false;pos=i;step=now=0;const d=book[i];$('title').innerHTML='<em>'+two(i)+'</em>'+d.n;$('refProgress').style.transform='scaleX('+((i+1)/book.length)+')';$('question').textContent=d.q;$('formula').innerHTML=ink(d.f);$('legend').textContent=d.l; const lg=$('visualLegend');lg.innerHTML='<span><i class="fill"></i>Исходная фигура</span>'+(['para','tri','equi','quad','cross','trap','poly','reg','disk','sector','ring','segment','compose','rect','scale'].includes(d.id)?'<span><i class="copy"></i>Выделенная часть</span>':'')+(['para','tri','equi','cross','trap','reg','sin','inc','circ','heron'].includes(d.id)?'<span><i class="dash"></i>Построение</span>':'');const [head,...rows]=d.more;$('more').open=false;$('moreTitle').textContent=head;$('detail').replaceChildren(...rows.map(s=>Object.assign(document.createElement('p'),{textContent:s})));$('choose').value=i;$('list').querySelector('[aria-current]')?.removeAttribute('aria-current');$('list').querySelector('[data-scene="'+i+'"]').setAttribute('aria-current','step');$('tool').hidden=!d.ctrl;if(d.ctrl){const [lab,lo,hi,def,suff,labels]=d.ctrl;$('rangeLabel').textContent=lab;$('tool').classList.toggle('long-label',lab.length>15);$('range').min=lo;$('range').max=hi;$('range').value=values[i];$('value').textContent=(labels?labels[values[i]]:values[i])+suff;$('range').setAttribute('aria-valuetext',$('value').textContent)}$('prevScene').disabled=!i;$('prevScene').textContent=i?'← '+book[i-1].n:'Начало справочника';$('nextScene').disabled=i===book.length-1;$('nextScene').textContent=i===book.length-1?'Конец справочника':book[i+1].n+' →';prepareSteps(d.steps);update();draw();finishScene(i,source);
+ if(source!=='initial'&&!reduced.matches){
+  const layout=document.querySelector('.ref-layout');
+  layout.getAnimations().forEach(animation=>animation.cancel());
+  layout.animate([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:160,easing:'ease-out'});
+ }
+}
 new ResizeObserver(()=>draw()).observe($('picture'));groups.forEach((name,i)=>{const group=document.createElement('div');group.className='ref-group';group.textContent=name;$('list').append(group);const og=document.createElement('optgroup');og.label=name;$('choose').append(og);book.forEach((d,j)=>{if(d.g!==i)return;const b=document.createElement('button');b.dataset.scene=j;b.innerHTML='<span class="num">'+two(j)+'</span><span>'+d.n+'</span>';b.onclick=()=>sceneAt(j);$('list').append(b);og.append(new Option(two(j)+'. '+d.n,j))})});
 $('choose').onchange=e=>sceneAt(+e.target.value);$('back').onclick=()=>{stop();move(step-1)};$('next').onclick=()=>{stop();move(step+1)};$('reset').onclick=()=>{stop();move(0)};$('play').onclick=()=>{if(playing){stop();cancelAnimationFrame(frame);return}playing=true;if(Math.abs(step-now)>.005){move(step);auto()}else if(step===book[pos].steps.length-1){cancelAnimationFrame(frame);step=now=0;draw();update();auto(1100)}else{move(step+1);auto(step===book[pos].steps.length-1?1000:3500)}};$('prevScene').onclick=()=>sceneAt(pos-1,'footer');$('nextScene').onclick=()=>sceneAt(pos+1,'footer');
 $('range').oninput=e=>{stop();values[pos]=+e.target.value;const d=book[pos].ctrl;$('value').textContent=(d[5]?d[5][values[pos]]:values[pos])+d[4];e.target.setAttribute('aria-valuetext',$('value').textContent);draw()};
@@ -349,6 +405,13 @@ function setNavCollapsed(collapsed,save=true){
  toggleBtn.title=toggleBtn.getAttribute('aria-label');toggleBtn.lastElementChild.textContent=collapsed?'›':'‹';
  if(save){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0')}catch{}}
 }
+const fs=$('fs');
+fs.hidden=!document.fullscreenEnabled||window.top!==window.self;
+fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():spread.requestFullscreen();
+document.addEventListener('fullscreenchange',()=>{
+ fs.title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';
+ fs.setAttribute('aria-label',fs.title);
+});
 let savedNav=false;try{savedNav=localStorage.getItem(NAV_KEY)==='1'}catch{}
 setNavCollapsed(savedNav,false);toggleBtn.onclick=()=>setNavCollapsed(!nav.classList.contains('collapsed'));
 document.addEventListener('keydown',e=>{

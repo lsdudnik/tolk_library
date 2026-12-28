@@ -144,7 +144,8 @@
       display: block;
       height: 100%;
       background: linear-gradient(90deg, var(--sub), var(--or));
-      transition: width .5s
+      transform-origin: left;
+      transition: transform .22s ease-out
     }
 
     .card {
@@ -601,6 +602,32 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-layout canvas.plot{max-width:100%;aspect-ratio:1/1}
 .ref #fs{flex:none;width:44px;padding:4px}
 .ref .ref-formula{min-height:52px}
+@media(prefers-reduced-motion:no-preference){
+  .ref .scene-change .body{animation:scene-in .16s ease-out}
+  .ref :is(.chip,.ctrl button,.pn button):enabled{transition:transform .12s ease-out}
+  .ref :is(.chip,.ctrl button,.pn button):enabled:active{transform:scale(.98)}
+}
+@keyframes scene-in{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.ref .ref-visual{container-type:inline-size}
+.ref .point-check{min-height:2lh;margin-top:8px;font:400 var(--fs-hint)/1.45 var(--body)}
+@container (max-width:350px){
+  .ref .point-check{min-height:3lh}
+  .ref .ref-layout:has(#tBase) .ref-legend{min-height:calc(2lh + 4px);align-content:start}
+}
+.ref .ref-layout:has(#base) .point-check{min-height:4lh}
+@container (max-width:350px){
+  .ref .ref-layout:has(#base) .point-check{min-height:5lh}
+}
+@media(max-width:360px){.ref .tw:not(.summary-table) :is(th,td){padding-inline:8px}}
+@media(max-width:540px){
+  .ref .summary-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .ref .summary-table :is(table,tbody,tr){display:block}
+  .ref .summary-table tr{padding:8px 0;border-bottom:1px solid var(--ref-line)}
+  .ref .summary-table td{display:grid;grid-template-columns:32% minmax(0,1fr);gap:10px;padding:4px 0;border:0;overflow-wrap:anywhere}
+  .ref .summary-table td::before{content:attr(data-title);color:var(--mut)}
+}
+.ref .quadratic-explanation ul{padding-left:1.3em;margin:12px 0}
+.ref .quadratic-explanation li+li{margin-top:8px}
 .ref .ref-panel{container-type:inline-size}
 .ref .ref-panel .ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;margin:0 0 12px;padding-top:0}
 .ref .ctrl label,.ref .ctrl button:only-of-type{grid-column:1/-1}
@@ -628,6 +655,9 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-panel:not(:has(#fhd)) .chip:last-child:nth-child(odd){grid-column:1/-1}
 .ref .ref-panel:has(#fhd) .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ref .ref-panel:has(#fhd) .chip{padding-inline:2px}
+@container (min-width:260px) and (max-width:320px){
+  .ref .ref-panel:has(#wid) .chips,.ref .ref-panel:has(#wid) .ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @container (max-width:320px){
   .ref .ref-panel .ctrl,.ref .ref-panel .chips{grid-template-columns:minmax(0,1fr)}
 }
@@ -732,7 +762,37 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         ctx.fillText('x', size - 16, toPy(0) - 12);
       }
 
-      function traceFn(fn, color, dashed = false, width = 3, step = 0.025) {
+      const check = canvas.parentElement.querySelector('.point-check');
+      let selected = null;
+      const values = [];
+      const piLabels = ['0', 'π/2', 'π', '3π/2', '2π'];
+      function checkPoint() {
+        const { x, y } = selected;
+        const label = piMode ? (x < 0 ? '−' : '') + piLabels[Math.round(Math.abs(x) * 2 / Math.PI)] : fmt(x);
+        const coords = `(${label}; ${fmt(y)})`;
+        const matches = values.findIndex(v => Math.abs(v - y) < 1e-9);
+        const names = values.length === 2 ? ['показательной', 'логарифмической'] : [];
+        let result;
+        if (matches >= 0) {
+          result = names.length ? `лежит на графике ${names[matches]} функции.` : 'лежит на графике.';
+        } else if (!values.some(Number.isFinite)) {
+          result = 'не лежит на графике. При этом x функция не определена.';
+        } else {
+          const expected = values.map((v, i) => {
+            const prefix = names.length ? `Для ${names[i]} функции ` : '';
+            if (!Number.isFinite(v)) return prefix + 'значение не определено.';
+            const rounded = Math.abs(v) < 1e-12 ? 0 : Number(v.toPrecision(6));
+            return prefix + 'y ' + (Math.abs(rounded - v) < 1e-9 ? '=' : '≈') + ' ' + String(rounded).replace('.', ',') + '.';
+          });
+          result = (names.length ? 'не лежит ни на одном из двух графиков. ' : 'не лежит на графике. ') + expected.join(' ');
+        }
+        const message = `Точка ${coords} ${result}`;
+        if (check.textContent !== message) check.textContent = message;
+        drawPoint(x, y, coords, matches >= 0 ? '#1E8E5A' : '#E85416', true);
+      }
+
+      function traceFn(fn, color, dashed = false, width = 3, step = 0.025, evaluate = fn) {
+        if (selected && !dashed) values.push(evaluate(selected.x));
         ctx.save();
         ctx.strokeStyle = color; ctx.lineWidth = Math.max(width, width*size/Math.max(360,canvas.clientWidth));
         if (dashed) { hasBase = true; ctx.setLineDash([7, 6]); }
@@ -751,8 +811,10 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         ctx.restore();
       }
 
-      function drawPoint(x, y, label = '', color = '#E85416') {
+      const labelBoxes = [];
+      function drawPoint(x, y, label = '', color = '#E85416', isSelection = false) {
         if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > xlim || Math.abs(y) > ylim) return;
+        if (selected && x === selected.x && y === selected.y && !isSelection) return;
         pointColors.add(color);
         const px = toPx(x), py = toPy(y);
         ctx.save();
@@ -761,7 +823,16 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         if (label) {
           ctx.fillStyle = '#303236'; ctx.font = '600 '+labelSize()+'px "Anonymous Pro",monospace';
           ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-          ctx.fillText(label, Math.max(5,Math.min(size - ctx.measureText(label).width - 5, px + 8)), Math.max(labelSize()+4, py - 6));
+          const w = ctx.measureText(label).width, h = labelSize();
+          for (const top of [py - 8 - h, py + 8, py - 12 - 2*h, py + 12 + h]) {
+            if (top < 3 || top + h > size - 3) continue;
+            const left = [px + 8, px - 8 - w].find(x => x >= 3 && x + w <= size - 3 &&
+              !labelBoxes.some(b => x < b.right && x + w > b.left && top < b.bottom && top + h > b.top));
+            if (left === undefined) continue;
+            labelBoxes.push({left:left-4, right:left+w+4, top:top-3, bottom:top+h+3});
+            ctx.fillText(label, left, top + h);
+            break;
+          }
         }
         ctx.restore();
       }
@@ -796,13 +867,20 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       function redraw() {
         hasBase = false;
         pointColors.clear();
+        labelBoxes.length = 0;
+        values.length = 0;
         drawGrid();
         if (renderCallback) renderCallback({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY, showBase, showPts, toPx, toPy });
         if (extraDraw) extraDraw({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY, toPx, toPy });
+        if (selected) checkPoint();
         if (baseKey.hidden === hasBase) baseKey.hidden = !hasBase;
         const colors = [...pointColors];
         pointKey.parentElement.hidden = !colors.length;
-        if (colors.length) pointKey.style.background = colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors[0]} 50%, ${colors[1]} 50%)`;
+        if (colors.length === 1) pointKey.style.background = colors[0];
+        if (colors.length > 1) {
+          const stops = colors.map((color, i) => `${color} ${100 * i / colors.length}% ${100 * (i + 1) / colors.length}%`);
+          pointKey.style.background = `linear-gradient(90deg, ${stops.join(', ')})`;
+        }
         if (hover) {
           const px = toPx(hover.x), py = toPy(hover.y);
           ctx.save();
@@ -812,6 +890,14 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         }
       }
 
+      if (check) canvas.addEventListener('click', e => {
+        const rect = canvas.getBoundingClientRect();
+        const x = toX((e.clientX - rect.left) * size / rect.width);
+        const y = toY((e.clientY - rect.top) * size / rect.height);
+        const step = piMode ? Math.PI / 2 : 1;
+        selected = { x: Math.round(x / step) * step, y: piMode ? Math.round(y * 2) / 2 : Math.round(y) };
+        redraw();
+      });
       canvas.addEventListener('pointermove', e => {
         const rect = canvas.getBoundingClientRect();
         const px = (e.clientX - rect.left) * (size / rect.width);
@@ -832,17 +918,19 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       };
     }
 
-    function shellHtml({ grade, formula, bodyHtml, note }) {
+    function shellHtml({ grade, formula, bodyHtml, note, explanation = '' }) {
       return `<div class="plot-wrap">
     <div>
       <canvas class="plot" id="cv"></canvas>
       <div class="readout" id="rd">Наведите на график, чтобы посмотреть координаты</div>
+      <div class="point-check" role="status">Нажмите на узел сетки, чтобы проверить точку.</div>
     </div>
     <div class="side-box">
       <div class="formula-hd">${formula} <span class="grade">${grade}</span></div>
       ${bodyHtml}
     </div>
   </div>
+  ${explanation}
   <div class="tip">${note}</div>`;
     }
 
@@ -953,13 +1041,15 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
 </div>`+ shellHtml({
           grade: '8–9 кл.',
           formula: 'y = a(x − x₀)² + y₀',
-          bodyHtml: `<p class="kv" id="br"></p><p class="kv" id="vr"></p><div class="q" id="wid"></div>
+          bodyHtml: `<p class="kv" id="br"></p><p class="kv" id="vr"></p><div class="q" id="wid"></div>`,
+          explanation: `<div class="quadratic-explanation">
 <p>Эту же функцию можно записать в виде <code>y = ax² + bx + c</code>, где <code>a ≠ 0</code>.</p>
 <ul>
   <li><b>b</b> вместе с <b>a</b> определяет положение оси симметрии: <code>x₀ = −b/(2a)</code>. Если <code>b = 0</code>, ось симметрии совпадает с осью <b>y</b>. Высоту вершины <code>y₀</code> находят, подставляя <code>x₀</code> в формулу функции.</li>
   <li><b>c</b> — значение функции при <code>x = 0</code>, поэтому парабола пересекает ось <b>y</b> в точке <code>(0; c)</code>. При неизменных <b>a</b> и <b>b</b> изменение <b>c</b> сдвигает весь график вверх или вниз.</li>
 </ul>
-<p>Например, <code>y = x² − 4x + 3 = (x − 2)² − 1</code>: ось симметрии — <code>x = 2</code>, вершина — <code>(2; −1)</code>, пересечение с осью <b>y</b> — <code>(0; 3)</code>.</p>`,
+<p>Например, <code>y = x² − 4x + 3 = (x − 2)² − 1</code>: ось симметрии — <code>x = 2</code>, вершина — <code>(2; −1)</code>, пересечение с осью <b>y</b> — <code>(0; 3)</code>.</p>
+</div>`,
           note: 'При <b>|a| &gt; 1</b> парабола уже, чем y = x², при <b>0 &lt; |a| &lt; 1</b> — шире. При <b>|a| = 1</b> ширина такая же, как у <code>y = x²</code>.'
         }),
         i(n) {
@@ -1209,7 +1299,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
           const fns = [
             { lbl: 'y = k·sin x', fn: k => x => k * Math.sin(x), per: '2π', rng: k => `[−${fmt(k)}; ${fmt(k)}]`, sym: 'При x = 0 синусоида проходит через начало координат. Первый максимум справа от нуля — в точке (π/2; k).' },
             { lbl: 'y = k·cos x', fn: k => x => k * Math.cos(x), per: '2π', rng: k => `[−${fmt(k)}; ${fmt(k)}]`, sym: 'Сдвиньте график y = k·sin x на π/2 влево. Получится график y = k·cos x, проходящий через точку (0; k).' },
-            { lbl: 'y = k·tg x', fn: k => x => k * Math.tan(x), per: 'π', rng: () => '(−∞; +∞)', sym: 'Тангенс не определён там, где cos x = 0: при x = π/2 + πn для любого целого n.' }
+            { lbl: 'y = k·tg x', fn: k => x => Math.abs(Math.cos(x)) < 1e-12 ? NaN : k * Math.tan(x), per: 'π', rng: () => '(−∞; +∞)', sym: 'Тангенс не определён там, где cos x = 0: при x = π/2 + πn для любого целого n.' }
           ]; let cur = 0;
           $('#c', n).innerHTML = chips(fns.map(f => f.lbl), 0, 'ch');
           const plt = createPlot($('#cv', n), {
@@ -1267,12 +1357,12 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         let cur = 0;
         const plt = createPlot($('#cv', n), { xlim: 6, ylim: 6, onHover: x => { $('#rd', n).textContent = `x = ${fmt(x)} · y(x) = ${fmt(v[cur][1](x))}` } });
         const upd = () => {
-          const [name, f, text, pts = [], ax, ay] = v[cur];
+          const [name, f, text, pts = [], ax, ay, plotFn = f] = v[cur];
           $('#fh', n).textContent = name; $('#ex', n).innerHTML = text;
           plt.setRenderer(({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY }) => {
             if (ax !== undefined && ax !== null) drawAsymptoteX(ax, 'x = ' + ax);
             if (ay !== undefined) drawAsymptoteY(ay, 'y = ' + ay);
-            traceFn(f, '#526945', false, 3, 0.01);
+            traceFn(plotFn, '#526945', false, 3, 0.01, f);
             pts.forEach(([x, y]) => drawPoint(x, y, `(${fmt(x)}; ${fmt(y)})`, '#303236'));
           });
         };
@@ -1329,7 +1419,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       ], box('Порядок построения для y = −2|x − 1| + 4', '1) y = |x|; 2) на 1 вправо; 3) растянуть в 2 раза; 4) отразить относительно оси x; 5) поднять на 4. Проверка: вершина (1; 4).')),
       lab('Кусочные функции', 'На разных промежутках функция задана разными формулами. Знак ≤ или ≥ указывает, по какой формуле вычислить значение на границе участков.', '9–11 кл.', [
         ['x при x < 1; −x + 2 при x ≥ 1', x => x < 1 ? x : -x + 2, 'Две части графика соединяются в точке (1; 1), функция непрерывна.', [[1, 1]]],
-        ['y = ⌈x⌉ при x > 0', x => x <= 0 || x % 1 < 0.011 ? NaN : Math.ceil(x), 'Если x — время в часах, то ⌈x⌉ — число начатых часов. При 1 &lt; x ≤ 2 оплачивают два часа.', [[1, 1], [2, 2], [3, 3]]]
+        ['y = ⌈x⌉ при x > 0', x => x <= 0 ? NaN : Math.ceil(x), 'Если x — время в часах, то ⌈x⌉ — число начатых часов. При 1 &lt; x ≤ 2 оплачивают два часа.', [[1, 1], [2, 2], [3, 3]], null, undefined, x => x <= 0 || x % 1 < 0.011 ? NaN : Math.ceil(x)]
       ], box('Стоимость парковки', 'Каждый начатый час стоит 100 ₽. За 1 час вы заплатите 100 ₽, за 1 час 5 минут — 200 ₽. Стоимость в рублях равна 100 · ⌈x⌉.')));
 
     after('Кусочные функции', {
@@ -1380,10 +1470,10 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
       cur = k; refChoose.value=k;
       [...navList.children].forEach((b, j) => b.classList.toggle('on', j === k));
-      $('#bar').style.width = (k + 1) / S.length * 100 + '%';
+      $('#bar').style.transform = `scaleX(${(k + 1) / S.length})`;
       const s = S[k], n = card.cloneNode(false);
       n.innerHTML = `<div class="top ref-top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>${k ? '← ' + S[k-1].t : 'Начало справочника'}</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>${k < S.length-1 ? S[k+1].t + ' →' : 'Конец справочника'}</button></div>`;
-      if(source!=='initial') n.style.animation='none';
+      n.classList.toggle('scene-change', source !== 'initial');
       card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1,'footer'); $('#nx', n).onclick = () => go(k + 1,'footer');
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
       s.i(n);
@@ -1392,8 +1482,23 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
         const presets = $('#c', n), controls = $('.ctrl', n);
         if (presets) form.before(presets);
         if (controls) form.before(controls);
+        if ($('#ex', side)) {
+          side.append($('.tip', n), ...$$('.body > details', n));
+        }
       }
-      $$('.tw',n).forEach(t=>{t.tabIndex=0;t.setAttribute('aria-label','Таблица');});
+      $$('.tw', n).forEach(t => {
+        t.tabIndex = 0;
+        t.setAttribute('aria-label', 'Таблица');
+        const headings = $$('th', t);
+        if (plot || headings.length < 3) return;
+        t.classList.add('summary-table');
+        $$('tbody td', t).forEach(cell => {
+          cell.dataset.title = headings[cell.cellIndex].textContent;
+          const content = document.createElement('div');
+          content.append(...cell.childNodes);
+          cell.append(content);
+        });
+      });
       sceneNavigation.finish(k, source, { nav: navList });
     }
     document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });
