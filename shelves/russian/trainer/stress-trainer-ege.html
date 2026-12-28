@@ -89,17 +89,17 @@
 
     h1 {
       font: 600 clamp(22px, 4.6vw, var(--fs-title))/1.16 var(--h);
-      margin: 0 0 2px
+      margin: 0
     }
 
     h2 {
       font: 600 clamp(20px, 4vw, var(--fs-title))/1.16 var(--h);
-      margin: 0 0 8px
+      margin: 0
     }
 
     .sub {
       color: var(--ink2);
-      margin: 0 0 clamp(8px, 2.5vw, 16px);
+      margin: 0;
       font-size: var(--fs-hint)
     }
 
@@ -108,7 +108,7 @@
       border: var(--bw) solid var(--line);
       border-radius: var(--r);
       padding: var(--pad);
-      margin-bottom: clamp(8px, 2.5vw, 14px)
+      margin: 0
     }
 
     .row {
@@ -183,7 +183,7 @@
       width: 100%;
       font-size: var(--fs-body);
       padding: 12px 20px;
-      margin-top: 4px
+      margin: 0
     }
 
     .prog {
@@ -199,15 +199,17 @@
       border: 1px solid var(--line);
       border-radius: 6px;
       overflow: hidden;
-      margin: 4px 0 clamp(8px, 3vw, 16px)
+      margin: 0
     }
 
     .bar i {
       display: block;
       height: 100%;
-      width: 0;
+      width: 100%;
       background: var(--ink2);
-      transition: width .3s
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 240ms cubic-bezier(.2,.8,.2,1)
     }
 
     .ctx {
@@ -266,7 +268,7 @@
       border: var(--bw) solid;
       border-radius: clamp(7px, 2vw, 10px);
       padding: 8px clamp(10px, 3vw, 14px);
-      margin: 8px 0;
+      margin: 0;
       font-size: var(--fs-body)
     }
 
@@ -287,7 +289,7 @@
 
     .form {
       font:600 var(--fs-body)/1.55 var(--t);
-      margin: 2px 0;
+      margin: 0;
       word-break: break-word
     }
 
@@ -309,7 +311,7 @@
     .score {
       font: 600 clamp(28px, 9vw, var(--fs-hero))/1.16 var(--h);
       text-align: center;
-      margin: 4px 0 0
+      margin: 0
     }
 
     .pct {
@@ -330,7 +332,7 @@
       border: var(--bw) solid var(--line);
       border-radius: 8px;
       padding: 8px 12px;
-      margin: 6px 0
+      margin: 0
     }
 
     li.err b {
@@ -350,7 +352,7 @@
     }
 
     .notes li {
-      margin: 5px 0;
+      margin: 0;
       font-size: var(--fs-hint)
     }
 
@@ -365,7 +367,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin-top: 12px
+      margin: 0
     }
 
     .stack button {
@@ -412,6 +414,217 @@
         animation: none !important
       }
     }
+
+    /* Единый стиль русских тренажёров — docs/RUSSIAN_TRAINER_STYLE.md. */
+    :root {
+      --bg: #F0F0F0;
+      --surface: #FFFFFF;
+      --card: #FFFFFF;
+      --ink: #303236;
+      --ink2: #52555A;
+      --line: rgba(48,50,54,.12);
+      --btn: #F5F5F5;
+      --btnh: #E9EAEB;
+      --trainer: #52555A;
+      --trainer-soft: #E5E7E9;
+      --ok: #E4F5E9;
+      --okb: #328353;
+      --bad: #FCE9E7;
+      --badb: #BF5248;
+      --hint: #FFF3DA;
+      --hintb: #D99A38;
+      --notebook-margin: #E85416;
+      --notebook-rule: rgba(119, 177, 220, .12);
+      --r: 16px;
+      --bw: 1px;
+    }
+    /* Линовка теперь на фоне страницы; рабочая поверхность остаётся чистой. */
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(232,84,22,.20), rgba(232,84,22,.20)),
+        repeating-linear-gradient(to bottom, transparent 0 29px, var(--notebook-rule) 29px 30px);
+      background-size: 1px 100%, 100% 30px;
+      background-position: max(24px, calc(50% - 688px)) 0, 0 8px;
+      background-repeat: no-repeat, repeat;
+    }
+    @media (min-width: 1440px) {
+      body { background-position: max(40px, calc(50% - 728px)) 0, 0 8px; }
+    }
+    @media (max-width: 680px) {
+      body { background-position: max(8px, calc(50% - 308px)) 0, 0 8px; }
+    }
+    .panel { border-color: transparent; box-shadow: 0 8px 24px rgba(48,50,54,.09), 0 2px 5px rgba(48,50,54,.04); }
+    main button { min-height: 44px; border-radius: 10px; border-color: transparent; font-family: var(--t); transition: transform 150ms cubic-bezier(.2,.8,.2,1), background-color 120ms ease-out; }
+    main button:hover:not(:disabled) { background: var(--btnh); }
+    main button:active:not(:disabled) { transform: scale(.98); transition-duration: 90ms; box-shadow: none; }
+    .notebook-writing .word > button:active { transform: none; }
+    @media (prefers-reduced-motion:reduce) { main button:active:not(:disabled) { transform: none; } }
+    .size { font-family: var(--t); transition-property: transform; }
+    #sizes .size[aria-pressed="true"] { background: var(--trainer); color: #FFFFFF; border-color: transparent; }
+    .prog, .pct { font: 400 var(--fs-hint)/1.45 var(--t); font-variant-numeric: tabular-nums; }
+    .bar { height: 4px; border: 0; border-radius: 4px; background: #E5E7E9; }
+    .box, .box.hint, .box.res.ok, .box.res.bad { border-color: transparent; border-radius: 12px; }
+    li.err { border-color: transparent; background: var(--btn); border-radius: 10px; }
+    .bar i { background: var(--trainer); }
+    .prim { background: var(--trainer); border-color: var(--trainer); color: var(--surface); }
+    .prim:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); }
+
+    #scene1 > .panel:first-child { padding: 0; background: transparent; box-shadow: none; border: 0; }
+    #scene1 > .panel:first-child button { background: var(--surface); }
+    #scene1 > .panel:first-child button:hover:not(:disabled) { background: var(--btnh); }
+    #scene0 .session-subheading { font: 600 clamp(18px, 2vw, 20px)/1.3 var(--h); } /* custom: подзаголовок выбора размера тренировки */
+    .notebook-writing {
+      position: relative;
+      isolation: isolate;
+      min-height: 142px;
+      margin: 0;
+      padding: 16px 16px 10px;
+      border: 0;
+      background: var(--surface);
+    }
+    .notebook-writing .ctx { font-style: normal; color: #6F7378; }
+    .notebook-writing .word {
+      --word-size: clamp(24px, 8vw, var(--fs-hero));
+      font-family: var(--t);
+      font-weight: 500;
+      letter-spacing: -.015em;
+      margin: 8px 0;
+    }
+    /* Буквы одного слова должны иметь единую типографику: общий chrome
+       назначает кнопкам weight 300, поэтому явно наследуем все свойства. */
+    .notebook-writing .word > span,
+    .notebook-writing .word > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      font: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      line-height: inherit;
+      color: inherit;
+      padding: 0 .075em;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .notebook-writing .word > button {
+      appearance: none;
+      -webkit-appearance: none;
+      border-bottom-color: var(--ink2);
+    }
+    .notebook-writing .word > button:hover:not(:disabled) { border-radius: 6px; background: var(--trainer-soft); border-bottom-color: var(--trainer); }
+    .notebook-writing .word > button.right { border-radius: 6px; background: var(--ok); border-bottom-color: var(--okb); }
+    .notebook-writing .word > button.wrong { border-radius: 6px; background: var(--bad); border-bottom-color: var(--badb); }
+    #scene1 .row { gap: 8px; }
+    #scene1 #hintBtn { background: var(--btn); display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+    #scene1 #hintBtn:hover:not(:disabled) { background: var(--btnh); }
+    #hintBtn svg { flex: none; width: 18px; height: 18px; }
+    /* Стабильная геометрия сцены: размеры рассчитаны по самой длинной
+       подсказке и ответу из текущего банка. Слоты не схлопываются. */
+    #scene1 {
+      --notebook-block: 144px;
+      --notebook-context-slot: 22px;
+      --notebook-word-slot: 52px;
+      --notebook-feedback-slot: 144px;
+      --notebook-action-slot: 48px;
+      overflow-anchor: none;
+    }
+    #exercise-panel .notebook-writing {
+      display: grid;
+      grid-template-rows: var(--notebook-context-slot) var(--notebook-word-slot);
+      align-content: center;
+      gap: 12px;
+      min-height: var(--notebook-block);
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    #exercise-panel .notebook-writing .ctx {
+      min-height: var(--notebook-context-slot);
+      margin: 0;
+    }
+    #exercise-panel .notebook-writing .word {
+      min-height: var(--notebook-word-slot);
+      margin: 0;
+    }
+    #scene1 > .feedback {
+      display: flow-root;
+      min-height: var(--notebook-feedback-slot);
+    }
+    .trainer-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 160px));
+      justify-content: space-between;
+      gap: 8px;
+      min-height: var(--notebook-action-slot);
+    }
+    .trainer-actions > button { width: 100%; min-height: var(--notebook-action-slot); margin: 0; }
+    .trainer-actions #next[hidden] { display: inline-block !important; visibility: hidden; }
+    html.trainer-embedded main:has(#scene1:not([hidden])) {
+      padding-top: clamp(16px, calc(48svh - 210px), 160px);
+    }
+    @media (max-width:719px) {
+      #scene1 { --notebook-feedback-slot: 176px; }
+    }
+    @media (max-width:600px) {
+      #scene1 { --notebook-block: 144px; --notebook-context-slot: 44px; --notebook-feedback-slot: 200px; }
+      .notebook-writing { padding-inline: 8px; }
+      .trainer-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .notebook-writing .word { --word-size: clamp(24px, 8vw, var(--fs-hero)); }
+      .notebook-writing .word > span, .notebook-writing .word > button { padding-inline: .045em; }
+    }
+    @media (max-width:360px) {
+      #scene1 { --notebook-feedback-slot: 224px; }
+    }
+    @media (max-height:800px) {
+      #scene1 { --notebook-block: 128px; }
+      html.trainer-embedded main:has(#scene1:not([hidden])) { padding-top: clamp(12px, calc(100svh - 640px), 80px); }
+    }
+    @media (max-height:800px) and (max-width:600px) {
+      #scene1 { --notebook-block: 136px; }
+    }
+
+    /* Сетка отступов: контейнер управляет промежутками, последний элемент
+       не добавляет внешнего отступа. Размеры слотов упражнения сохранены. */
+    :root {
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --panel-pad: clamp(16px, 3vw, 24px);
+    }
+    main > h1 { margin-block-end: var(--space-1); }
+    main > .sub { margin-block-end: var(--space-6); }
+    main > section { display: grid; gap: var(--space-4); }
+    main .panel { padding: var(--panel-pad); }
+    #scene1 > .panel:first-child { padding: 0; }
+    #scene0 > .panel:first-child {
+      display: grid;
+      gap: var(--space-3);
+      justify-items: stretch;
+    }
+    #scene0 #avail { margin: 0; }
+    #scene0 #start { justify-self: start; margin: 0; }
+    .notes summary { padding: 0; }
+    .notes ul { display: grid; gap: var(--space-2); padding-block-start: var(--space-3); }
+    #exercise-panel { display: grid; grid-template-columns: minmax(0, 1fr); }
+    #exercise-panel .prog { margin-block-end: var(--space-1); }
+    #exercise-panel .bar { margin-block-end: var(--space-4); }
+    #exercise-panel .notebook-writing { margin: 0 0 var(--space-4); padding-block: 0; gap: var(--space-3); }
+    #scene1 > .feedback .box { margin: 0; padding: var(--space-3) var(--space-4); }
+    #res { display: grid; gap: var(--space-1); }
+    #scene2 > .panel { display: grid; gap: 0; }
+    #scene2 h2 { margin-block-end: var(--space-4); }
+    #scene2 #fin { margin-block-end: var(--space-1); }
+    #scene2 #pct, #scene2 #errs { margin-block-end: var(--space-4); }
+    #scene2 #errs p { margin: 0; }
+    #scene2 #errs ul, #hist { display: grid; gap: var(--space-2); }
+    #scene2 #errs li.err { display: grid; gap: var(--space-1); padding: var(--space-3); }
+    #scene2 > .panel:last-child .row { margin-block-end: var(--space-3); }
+
   </style>
 <script type="application/ld+json">
 {
@@ -454,7 +667,7 @@
     <!-- Сцена 0: старт -->
     <section id="scene0" data-embed-workspace>
       <div class="panel">
-        <h2>Сколько слов включить в тренировку?</h2>
+        <h2 class="session-subheading">Сколько слов включить в тренировку?</h2>
         <div role="group" aria-label="Размер сессии" id="sizes"></div>
         <p class="small" id="avail"></p>
         <button id="start" class="prim big" type="button">Начать</button>
@@ -485,20 +698,22 @@
           <button id="restart" type="button">↻ Заново</button>
         </div>
       </div>
-      <div class="panel" id="exercise-panel" aria-live="polite">
+      <div class="panel" id="exercise-panel">
         <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
         <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
             id="bar"></i></div>
+        <div class="notebook-writing">
         <div class="ctx" id="ctx"></div>
         <div class="word" id="word" role="group" aria-label="Слово: выберите ударную гласную"></div>
-        <div class="row" style="justify-content:center">
-          <button id="hintBtn" type="button">💡 Подсказка</button>
         </div>
-        <div class="feedback">
-          <div class="box hint" id="hint" hidden></div>
-          <div class="box res" id="res" hidden></div>
+        <div class="trainer-actions">
+          <button id="hintBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 3h4M8.5 15.5c0-1.3-.6-2-1.3-2.8A6 6 0 1 1 16.8 12.7c-.7.8-1.3 1.5-1.3 2.8V16h-7v-.5Z"/></svg>Подсказка</button>
+          <button id="next" class="prim" type="button" hidden>Дальше →</button>
         </div>
-        <div class="act"><button id="next" class="prim" type="button" hidden>Дальше →</button></div>
+      </div>
+      <div class="feedback" role="status">
+        <div class="box hint" id="hint" hidden></div>
+        <div class="box res" id="res" hidden></div>
       </div>
     </section>
 
@@ -749,14 +964,14 @@
       const word = s.toLowerCase();
       DICT.push({
         word, idx, form: word.slice(0, idx) + word[idx].toUpperCase() + word.slice(idx + 1),
-        shown: word.replace(/ё/g, "е"), ctx, hint, why: why || "Норма: " + s + "."
+        shown: word.replace(/ё/g, "е"), ctx, hint, why: why || ""
       });
     }
     CATS.forEach(c => c.data.split(/[\n;,]+/).forEach(raw => {
       const m = raw.match(/^(.*?)\s*\((.*)\)\s*$/);
       const s = (m ? m[1] : raw).trim(), extra = m ? m[2] : "";
       if (!s) return;
-      add(s, c.name, extra ? c.name + ": " + extra : c.name, c.hint, "Норма: " + s + "." + (OVER[s] ? " " + OVER[s] : ""));
+      add(s, c.name, extra ? c.name + ": " + extra : c.name, c.hint, OVER[s] || "");
     }));
     MANUAL.forEach(o => add(o.s, "", o.ctx, o.hint, o.why));
 
@@ -770,19 +985,15 @@
     };
     const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a };
     const embedded = new URLSearchParams(location.search).get("embed") === "1";
+    document.documentElement.classList.toggle("trainer-embedded", embedded);
+    // В короткой тренировке сохраняем видимую рабочую область.
     function scene(n, source = 'footer') {
       [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
       const section = $("scene" + n);
-      sceneNavigation.finish(n, source, {
+      sceneNavigation.finish(n, source === 'initial' ? 'initial' : n === 2 ? 'footer' : 'settings', {
         anchor: section,
         heading: section.querySelector('h2, .prog')
       });
-      if (!embedded) return;
-      const anchor = n === 1 ? $("exercise-panel") : $("scene" + n);
-      const top = Math.round(anchor.getBoundingClientRect().top + window.scrollY);
-      document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
-      document.documentElement.classList.add("site-embed-aligned");
-      window.scrollTo({ top, behavior: "instant" });
     }
     const qLen = () => size === 0 ? DICT.length : Math.min(size, DICT.length);
 
@@ -815,12 +1026,15 @@
         el.style.fontSize = fs + "px";
       }
     }
+    function updateProgress(done) {
+      const pr = Math.round(done / queue.length * 100);
+      $("bar").style.transform = "scaleX(" + (done / queue.length) + ")"; $("barw").setAttribute("aria-valuenow", pr);
+    }
     function show() {
       const w = queue[pos]; answered = false;
       $("cnt").textContent = (pos + 1) + " / " + queue.length;
       $("sc").textContent = "верно: " + score;
-      const pr = Math.round(pos / queue.length * 100);
-      $("bar").style.width = pr + "%"; $("barw").setAttribute("aria-valuenow", pr);
+      updateProgress(pos);
       $("ctx").textContent = w.ctx;
       const wd = $("word"); wd.innerHTML = "";
       [...w.shown].forEach((c, i) => {
@@ -846,13 +1060,15 @@
       });
       if (!ok) { btn.classList.add("wrong"); errors.push({ w, pick: i }) } else score++;
       $("sc").textContent = "верно: " + score;
+      updateProgress(pos + 1);
       const r = $("res"); r.className = "box res " + (ok ? "ok" : "bad"); r.innerHTML = "";
       const h = document.createElement("div"); h.textContent = ok ? "Верно." : "Не совсем. Вы выбрали «" + w.shown[i] + "».";
       const f = document.createElement("div"); f.className = "form"; f.textContent = w.form;
-      const e = document.createElement("div"); e.textContent = w.why;
-      r.append(h, f, e); r.hidden = false;
+      r.append(h, f);
+      if (w.why) { const e = document.createElement("div"); e.textContent = w.why; r.appendChild(e); }
+      r.hidden = false;
       $("hint").hidden = true; $("hintBtn").disabled = true;
-      const nx = $("next"); nx.textContent = pos === queue.length - 1 ? "Завершить" : "Дальше →"; nx.hidden = false; nx.focus();
+      const nx = $("next"); nx.textContent = pos === queue.length - 1 ? "Завершить" : "Дальше →"; nx.hidden = false; nx.focus({ preventScroll: true });
     }
     function finish() {
       const n = queue.length, p = Math.round(score / n * 100);
@@ -867,7 +1083,7 @@
           const li = document.createElement("li"); li.className = "err";
           const b = document.createElement("b"); b.textContent = w.form;
           const t = document.createElement("div"); t.className = "small";
-          t.textContent = "Вы выбрали: «" + w.shown[pick] + "». " + w.why;
+          t.textContent = "Вы выбрали: «" + w.shown[pick] + "»." + (w.why ? " " + w.why : "");
           li.append(b, t); ul.appendChild(li);
         });
         box.appendChild(ul);
@@ -887,7 +1103,7 @@
     $("restart").addEventListener("click", () => begin());
     $("toStart").addEventListener("click", () => { markSizes(); scene(0) });
     $("hintBtn").addEventListener("click", () => {
-      if (answered) return; const h = $("hint"); h.textContent = "Подсказка: " + queue[pos].hint; h.hidden = false;
+      if (answered) return; const h = $("hint"); h.textContent = queue[pos].hint; h.hidden = false;
     });
     $("next").addEventListener("click", () => { pos++; pos >= queue.length ? finish() : show() });
     $("again").addEventListener("click", () => { markSizes(); scene(0) });
@@ -896,7 +1112,6 @@
     const refit = () => { if (!$("scene1").hidden) fit() };
     window.addEventListener("resize", refit);
     document.fonts.ready.then(refit);
-    if (window.innerWidth >= 600) $("notes").open = true;
     buildSizes(); renderHist(); scene(0, 'initial');
   </script>
 </body>
