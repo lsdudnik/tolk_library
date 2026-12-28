@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#993F12;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#E85416;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}html{overflow-anchor:none}body{height:auto;min-height:100vh}
 body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
@@ -38,8 +38,8 @@ body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1p
 .fs:hover{border-color:var(--ink);color:var(--ink)}
 #site-page-content:fullscreen{background:var(--bg);overflow:auto}
 .dots{display:flex;gap:clamp(4px,1vw,6px);max-width:100%;min-width:0}
-.dots i{width:clamp(12px,5vw,28px);height:6px;flex-shrink:1;border-radius:3px;background:rgba(48,50,54,.16)}
-.dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
+.dots button{appearance:none;position:relative;display:block;border:0;padding:0;min-width:0;min-height:0;width:clamp(12px,5vw,28px);height:6px;flex-shrink:1;border-radius:3px;background:rgba(48,50,54,.16)}
+.dots button:disabled{opacity:1;cursor:default}.dots button::after{content:"";position:absolute;inset:-12px -2px -26px}.dots button:focus-visible{outline-offset:3px}.dots button.d{background:var(--ink)}.dots button.c{background:var(--host)}
 main{flex:none;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr);gap:24px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:16px 0;overflow:visible;align-items:start;min-width:0}
 main>div{min-width:0}
 .left h2.scene-title{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.035em;margin:0 0 12px;hyphens:auto;overflow-wrap:break-word}.left h2.scene-title:focus{outline:none}
@@ -59,30 +59,36 @@ button{font:inherit;cursor:pointer}
 .nav:hover{border-color:var(--host)}
 .nav.go:hover{background:var(--orange-ink)}
 .trainer-footer .nav{background:transparent;color:var(--ink)}
-.trainer-footer .nav.go{background:transparent;border-color:var(--host);color:var(--orange-ink)}
-.trainer-footer .nav:hover{background:transparent;border-color:var(--host);color:var(--orange-ink)}
-.trainer-footer .nav.go:hover{background:transparent;border-color:var(--orange-ink);color:var(--orange-ink)}
+.trainer-footer .nav.go{background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav.go:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange-ink);outline-offset:3px}
 .nav:disabled{opacity:.35;cursor:not-allowed}
 .trainer-footer .nav:disabled{border-color:var(--soft);color:var(--soft);opacity:1}
+.trainer-footer .nav.complete:disabled{border-color:transparent;color:var(--ink)}
+@media(prefers-contrast:more){.left h3,.pl span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--host);text-underline-offset:3px}.trainer-footer .nav:disabled{color:var(--mut)}}
 code,.mono{font-family:var(--mono)}
 .task{margin:18px 0 8px;font-weight:600}
 .task-sheet{max-width:none;margin-inline:0}
 .task-sheet p{margin:0 0 12px;color:var(--mut);font-size:var(--fs-body);line-height:1.6}
 .task-sheet .lead{color:var(--ink)}
 .task-sheet h3{margin:16px 0 4px;font:600 var(--fs-body)/1.55 var(--body);color:var(--net)}
-.task-sheet pre.task-data{margin:0 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
+.task-sheet pre.task-data{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
+.task-example{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px}
+.task-example pre.task-data{flex:0 1 auto;max-width:100%;min-width:0;margin:0}
+.task-example p{flex:1 1 280px;min-width:0;margin:0}
 .fb{margin-top:8px;padding:0;min-height:0;font-size:var(--fs-hint);line-height:1.5}.fb:empty{display:none}
+.feedback-slot{display:grid;min-width:0}.feedback-slot>.fb{grid-area:1/1}.feedback-slot>.fb:empty{display:block}.feedback-slot>.fb[data-reserve]{visibility:hidden;pointer-events:none}
 .fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
 .fb.good{background:var(--bg);border-color:var(--ink)}
-.fb.badm{background:var(--hostl);border-color:var(--host)}
+.fb.badm{background:rgba(246,131,82,.13);border-color:var(--host);color:var(--ink)}
 .opts{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}.opts:empty{display:none}
 .opts button{max-width:100%;min-width:44px;min-height:44px;overflow-wrap:anywhere;padding:8px 12px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}main[data-scene="7"] .opts button{font:400 var(--fs-code)/1.45 var(--mono)}
 .opts button:hover{border-color:var(--ink)}
 #bt:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,160px));gap:8px}#bt:has(>button:only-child){grid-template-columns:minmax(0,220px)}
 @media(max-width:560px){#bt:not(:empty){grid-template-columns:repeat(2,minmax(0,1fr))}#bt:has(>button:only-child){grid-template-columns:minmax(0,1fr)}}
 .opts button.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.opts button.bad{background:var(--orange-ink);color:var(--card);border-color:var(--orange-ink)}
+.opts button.bad{background:rgba(82,85,90,.14);color:var(--mut);border-color:var(--soft)}
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:stretch}
 .ask input,.inp{font:var(--fs-body)/1.45 var(--mono);min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 180px}
 .ask button{min-height:44px;padding:8px 14px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
@@ -90,7 +96,7 @@ code,.mono{font-family:var(--mono)}
 .q>b{display:block}
 /* сцена 1 */
 .pcs{display:flex;gap:14px;flex-wrap:wrap;margin-top:50px}
-.pc{flex:1 1 130px;padding:14px;border:2px solid var(--ink);border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:4px;transition:.25s}
+.pc{flex:1 1 130px;padding:14px;border:2px solid var(--ink);border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .18s ease-out,background-color .12s ease-out}
 .pc span{font-size:34px}
 .pc.ok{background:var(--bg);border-color:var(--ink);transform:translateY(-8px)}
 .pc.bad{animation:sh .35s;background:var(--hostl)}
@@ -135,11 +141,11 @@ pre.py em{color:var(--acc2);font-style:normal}
 @media(min-width:1440px){main,.trainer-footer,.scene-bar{width:min(1440px,calc(100% - 96px))}}
 @media(max-width:1024px){main{gap:16px}.vis{padding:16px}}
 @media(max-width:680px){main,.trainer-footer,.scene-bar{width:min(600px,calc(100% - 32px))}main{padding:12px 0;gap:16px}.vis{padding:12px}.left p,.left ol,.left hr{max-width:none}}
-@media(max-width:560px){.trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trainer-footer span{grid-column:1/-1;grid-row:1}.trainer-footer .nav{padding:8px 10px;white-space:normal;min-height:44px}.ask{grid-template-columns:minmax(0,1fr)}.ask button{width:100%}.opts button{flex:1 1 auto}}
+@media(max-width:560px){.trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trainer-footer span{grid-column:1/-1;grid-row:1;min-height:3em}.trainer-footer .nav{padding:8px 10px;white-space:normal;min-height:44px}.ask{grid-template-columns:minmax(0,1fr)}.ask button{width:100%}.opts button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .mem{position:relative;display:flex;height:42px;border:2px solid var(--ink);background:var(--card);margin-top:10px}
-.mem i{display:block;height:100%;transition:width .3s}
+.mem i{display:block;height:100%}
 .mem .lim{position:absolute;top:-9px;bottom:-9px;width:4px;background:var(--ink)}
 .memt{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:var(--fs-hint);color:var(--mut)}
 table.t{border-collapse:collapse;font-family:var(--mono);font-size:var(--fs-hint);width:100%}
@@ -170,6 +176,17 @@ table.t tr.cur td{background:var(--netl);font-weight:600}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 @media(max-width:480px){table.t td,table.t th{padding:4px 6px}}
 @media(max-width:360px){.tl{margin-inline:20px}.pl.in{margin-left:12px}.scene-bar{padding-inline:48px}}
+@media(prefers-reduced-motion:no-preference){.nav,.opts button,.chips button,.ask button,.stp,.fs,.dots button{transition:transform 120ms ease-out}.nav:active:not(:disabled),.opts button:active,.chips button:active,.ask button:active,.stp:active,.fs:active,.dots button:active:not(:disabled){transform:scale(.98)}}
+.dynamic-copy{display:grid;min-width:0}.dynamic-copy>div{grid-area:1/1;min-width:0}.dynamic-copy>[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.journal-placeholder{color:var(--mut)}
+.client-bar{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;gap:8px;min-height:24px}.client-bar small{width:auto}.client-track{height:18px;background:rgba(48,50,54,.08)}.client-track i{display:block;height:100%;background:var(--host)}.client-bar>span{text-align:right}
+#pool,#seq{display:grid;gap:8px}#pool .stp,#seq .pl{margin:0}.hole.current{box-shadow:0 0 0 2px var(--acc2);background:rgba(246,131,82,.24)}
+.code-frame,.code-questions{display:grid;min-width:0;align-items:start}
+.code-frame>pre,.code-questions>.q{grid-area:1/1;min-width:0}
+.code-reserve,.code-questions>.q:not(.is-current){visibility:hidden;pointer-events:none}
+.code-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.code-actions .nav{min-height:44px}
+pre.py .py-kw{color:#F68352}pre.py .py-fn{color:#A8CBE7}pre.py .py-string{color:#D8D6C9}pre.py .py-num{color:#CDE0A8}pre.py .hole.fill{color:#F5F5F5}
 </style><script src="/assets/js/site-chrome.js" defer></script>  <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -207,7 +224,7 @@ table.t tr.cur td{background:var(--netl);font-weight:600}
 <p><a href="/shelves/informatics/">Все материалы по информатике</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
-<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" role="progressbar" aria-label="Индикаторы сцен" aria-valuemin="0" aria-valuenow="0" aria-valuemax="7"></div><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+<div class="scene-bar" data-embed-workspace><nav class="dots" id="dots" aria-label="Переход по сценам"></nav><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Прочитайте условие, затем нажмите «Дальше»</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
 <script src="/assets/js/scene-navigation.js"></script>
@@ -219,15 +236,27 @@ const D=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
 const mo=p=>[0,1,2,3].map(i=>256-(2**(8-Math.max(0,Math.min(8,p-8*i)))));
 function P(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(s.trim());if(!m)return null;const o=m.slice(1,5).map(Number),p=+m[5];if(o.some(x=>x>255)||p>32)return null;return{o,p,ip:((o[0]<<24)|(o[1]<<16)|(o[2]<<8)|o[3])>>>0}}
 function setfb(el,ok,html){el.className='fb '+(ok?'good':'badm');el.innerHTML=(ok?'✔ ':'✖ ')+html}
+function reserveFeedback(fb,correct,incorrect){
+ const slot=document.createElement('div');slot.className='feedback-slot';fb.before(slot);
+ for(const [ok,msg] of [[true,correct],[false,incorrect]]){
+  const dummy=document.createElement('div');dummy.dataset.reserve='';dummy.setAttribute('aria-hidden','true');setfb(dummy,ok,msg);slot.append(dummy);
+ }
+ slot.prepend(fb);
+}
+function stableCopy(el,messages){
+ el.classList.add('dynamic-copy');const live=document.createElement('div');live.innerHTML=el.innerHTML;el.replaceChildren(live);
+ for(const html of messages){const reserve=document.createElement('div');reserve.setAttribute('aria-hidden','true');reserve.innerHTML=html;el.append(reserve)}
+ return live;
+}
 function quiz(el,q,opts,c,ex,hint,ok){
  el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="fb"></div></div>`);
- const box=el.lastElementChild,fb=$('.fb',box);
+ const box=el.lastElementChild,fb=$('.fb',box);reserveFeedback(fb,ex,'Не совсем. '+hint);
  box.onclick=e=>{const b=e.target.closest('button');if(!b||box.dataset.d)return;
   if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);ok()}
   else{b.classList.add('bad');setfb(fb,0,'Не совсем. '+hint)}}}
 function ask(el,q,ans,ex,hint,ok,ph){
  el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="ask"><input placeholder="${ph||'ответ'}"><button>Проверить</button></div><div class="fb"></div></div>`);
- const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);
+ const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);reserveFeedback(fb,ex,hint);
  const chk=()=>{if(box.dataset.d)return;if(inp.value.replace(/\s/g,'')===ans){box.dataset.d=1;inp.disabled=true;setfb(fb,1,ex);ok()}else setfb(fb,0,hint)};
  $('button',box).onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
 function cells(bits,p){let h='';for(let g=0;g<4;g++){h+='<div class="g">';for(let i=0;i<8;i++){const k=g*8+i;h+=`<div class="c ${k<p?'n':'h'}">${bits[k]}</div>`}h+='</div>'}return `<div class="cells">${h}</div>`}
@@ -252,6 +281,7 @@ r(v,ok){v.innerHTML=`<div class="task-sheet">
  <h3>Выходные данные</h3>
  <p>В ответе запишите два числа: сначала идентификатор устройства, с которого был передан наибольший суммарный объём данных, а затем сумму объёмов (в Кбайт) двух наибольших резервных копий специального раздела, выполненных не позднее 11:59:59.</p>
  <h3>Типовой пример</h3>
+ <div class="task-example">
  <pre class="task-data">8 140000
 01:01:01 101 20000
 03:03:03 202 110000
@@ -262,6 +292,7 @@ r(v,ok){v.innerHTML=`<div class="task-sheet">
 21:21:21 303 120000
 23:23:23 404 134000</pre>
  <p>При таких исходных данных резервное копирование специального раздела выполняется четыре раза: в 05:05:05 (в объёме 130 000 Кбайт), в 07:07:07 (в объёме 90 000 Кбайт), в 21:21:21 (в объёме 122 000 Кбайт) и в 23:23:23 (в объёме 120 000 Кбайт). Всего на сервер передано 596 000 Кбайт данных: 158 000, 122 000, 182 000 и 134 000 Кбайт от клиентов с идентификаторами 101, 202, 303 и 404 соответственно. Ответ для приведённого примера: <b>303&nbsp;&nbsp;&nbsp;220&nbsp;000</b>.</p>
+ </div>
 </div>`;
  ok()}});
 
@@ -285,90 +316,224 @@ r(v,ok){const f=cnt(2,ok);
 
 S.push({t:'Прокручиваем журнал',x:'Проследите, когда очищается память и как меняются суммы по клиентам.',
 steps:['Для каждого запроса выберите «Поместится» или «Нужна копия».', 'Сверьтесь с таблицами копий и итогов, затем нажмите «Следующий запрос».', 'После последнего запроса ответьте на вопрос об остатке в памяти.'],
-r(v,ok){const st={i:0,buf:0,nb:0,cp:[],tot:{},w:0};
+r(v,ok,measure=false){const st={i:0,buf:0,nb:0,cp:[],tot:{},w:0};
  v.innerHTML='<div id="cur" class="mono"></div><div id="mm"></div><div class="opts" id="bt"></div><div class="fb" id="f3"></div><div class="two"><div><b>Резервные копии</b><table class="t" id="tc"></table></div><div><b>Итоги клиентов</b><table class="t" id="tt"></table></div></div><div id="qz"></div>';
- const draw=()=>{const tc=st.cp.length?st.cp.map(c=>`<tr><td>${c.t}</td><td>${fmt(c.v)}</td></tr>`).join(''):'<tr><td colspan="2">пока нет</td></tr>';
+ const draw=()=>{const blank='<tr class="journal-placeholder"><td>—</td><td>—</td></tr>';
+  const tc=Array.from({length:sim().cp.length},(_,i)=>st.cp[i]?`<tr><td>${st.cp[i].t}</td><td>${fmt(st.cp[i].v)}</td></tr>`:blank).join('');
   $('#tc',v).innerHTML='<tr><th>время</th><th>Кбайт</th></tr>'+tc;
-  $('#tt',v).innerHTML='<tr><th>C</th><th>всего, Кбайт</th></tr>'+Object.keys(st.tot).sort().map(c=>`<tr><td>${c}</td><td>${fmt(st.tot[c])}</td></tr>`).join('');
+  $('#tt',v).innerHTML='<tr><th>C</th><th>всего, Кбайт</th></tr>'+Array.from({length:Object.keys(sim().tot).length},(_,i)=>{const c=Object.keys(st.tot).sort()[i];return c?`<tr><td>${c}</td><td>${fmt(st.tot[c])}</td></tr>`:blank}).join('');
   if(st.i<8){const[t,c,s]=LOG[st.i];$('#cur',v).innerHTML=`Запрос ${st.i+1} из 8: <b>${t} · клиент ${c} · ${fmt(s)} Кбайт</b>`;$('#mm',v).innerHTML=mem(st.buf,s,K);
    $('#bt',v).innerHTML=st.w?'<button data-n="1">Следующий запрос →</button>':'<button data-v="0">Поместится</button><button data-v="1">Нужна копия</button>'}
   else{$('#cur',v).textContent='Журнал обработан.';$('#mm',v).innerHTML=mem(st.buf,0,K);$('#bt',v).innerHTML='';$('#f3',v).className='fb good';$('#f3',v).textContent='В памяти осталось '+fmt(st.buf)+' Кбайт. Всего копий: '+st.cp.length+'.';
    quiz($('#qz',v),'Оставшиеся 134 000 Кбайт в памяти — это резервная копия?',['да','нет'],1,'Копия создаётся только тогда, когда не хватило места. После последнего запроса ничего не пришло, поэтому копии нет. Это совпадает с условием: копий четыре.','Посмотрите условие: копию делают «каждый раз, когда остаётся недостаточно свободной памяти».',ok)}};
+ reserveFeedback($('#f3',v),'130 000 + 134 000 = 264 000 &gt; 140 000. Не помещается: копия на 130 000, память очищена, затем записан запрос.','Посчитайте: 130 000 + 134 000 = 264 000. Сравните результат с K = 140 000.');
  draw();
- $('#bt',v).onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=$('#f3',v);
+ const respond=b=>{const f=$('#f3',v);
   if(b.dataset.n){st.buf=st.nb;st.i++;st.w=0;f.className='fb';f.textContent='';draw();return}
   const[t,c,s]=LOG[st.i],n=st.buf+s>K;
   if(+b.dataset.v!==+n){setfb(f,0,`Посчитайте: ${fmt(st.buf)} + ${fmt(s)} = ${fmt(st.buf+s)}. Сравните результат с K = ${fmt(K)}.`);return}
   setfb(f,1,`${fmt(st.buf)} + ${fmt(s)} = ${fmt(st.buf+s)} ${n?'&gt;':'≤'} ${fmt(K)}. `+(n?`Не помещается: копия на ${fmt(st.buf)}, память очищена, затем записан запрос.`:'Помещается: просто добавляем к памяти.'));
-  if(n){st.cp.push({t,v:st.buf});st.nb=s}else st.nb=st.buf+s;st.tot[c]=(st.tot[c]||0)+s;st.w=1;draw()}}});
+  if(n){st.cp.push({t,v:st.buf});st.nb=s}else st.nb=st.buf+s;st.tot[c]=(st.tot[c]||0)+s;st.w=1;draw()};
+ $('#bt',v).onclick=e=>{const b=e.target.closest('button');if(!b)return;const focused=document.activeElement===b;respond(b);
+  if(focused&&!b.isConnected){const next=$('#bt button',v)||$('#qz .q>b',v);if(next){if(next.tagName!=='BUTTON')next.tabIndex=-1;next.focus({preventScroll:true})}}
+ };
+ // Высота сцены равна максимальной реальной высоте её состояний при текущей ширине.
+ // Сами таблицы, сообщения и навигация остаются в обычном потоке документа.
+ if(measure){
+  let height=v.getBoundingClientRect().height;
+  const record=()=>{height=Math.max(height,v.getBoundingClientRect().height)};
+  for(let i=0;i<LOG.length;i++){
+   const need=+(st.buf+LOG[i][2]>K);
+   respond({dataset:{v:String(1-need)}});record();
+   respond({dataset:{v:String(need)}});record();
+   respond({dataset:{n:'1'}});record();
+  }
+  return height;
+ }
+ let measuredWidth=0;
+ const reserve=()=>{
+  if(!v.isConnected)return;
+  const width=v.getBoundingClientRect().width;
+  if(!width || width===measuredWidth)return;
+  measuredWidth=width;
+  const sample=v.cloneNode(false);sample.removeAttribute('id');sample.setAttribute('aria-hidden','true');sample.inert=true;
+  Object.assign(sample.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:width+'px',minHeight:'0',margin:'0'});
+  v.parentElement.append(sample);
+  try{v.style.minHeight=Math.ceil(S[3].r(sample,()=>{},true))+'px'}finally{sample.remove()}
+ };
+ reserve();
+ const ro=new ResizeObserver(reserve);ro.observe(v);
+ document.fonts.ready.then(()=>{measuredWidth=0;reserve()});
+ }});
 
 S.push({t:'Сумма по клиентам',x:'Итог клиента складывается из объёмов всех его запросов в журнале.',
 steps:['Нажмите номера клиентов и проследите, какие строки входят в каждую сумму.', 'Сравните итоги четырёх клиентов и выберите клиента с наибольшим объёмом.'],
 r(v,ok){const seen=new Set();
  v.innerHTML=`<div class="chips" id="ch">${[101,202,303,404].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><div id="tb">${rows(()=> '')}</div><div class="mono" id="ex" style="margin:10px 0;min-height:24px">Выберите клиента.</div><div id="bars"></div><div class="fb" style="min-height:0"></div>`;
- const tt=sim().tot;
+ const tt=sim().tot,clients=Object.keys(tt).map(Number).sort((a,b)=>a-b);
+ const expression=c=>`${LOG.filter(r=>r[1]===c).map(r=>fmt(r[2])).join(' + ')} = <b>${fmt(tt[c])}</b>`;
+ const ex=stableCopy($('#ex',v),clients.map(expression));
+ const renderBars=()=>{$('#bars',v).innerHTML=clients.map(k=>`<div class="row client-bar"><small>${k}</small><div class="client-track"><i style="width:${seen.has(k)?tt[k]/200000*100:0}%"></i></div><span>${seen.has(k)?fmt(tt[k]):'—'}</span></div>`).join('')};renderBars();
  $('#ch',v).onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=+b.dataset.c;seen.add(c);
   [...$('#ch',v).children].forEach(x=>x.classList.toggle('on',x===b));
   $('#tb',v).innerHTML=rows(x=>x===c?'a':'');
-  const vs=LOG.filter(r=>r[1]===c).map(r=>fmt(r[2]));$('#ex',v).innerHTML=`${vs.join(' + ')} = <b>${fmt(tt[c])}</b>`;
-  $('#bars',v).innerHTML=[...seen].sort().map(k=>`<div class="row"><small>${k}</small><div style="height:18px;background:var(--host);width:${tt[k]/200000*70}%"></div><span>${fmt(tt[k])}</span></div>`).join('')};
+  ex.innerHTML=expression(c);renderBars()};
  v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:var(--fs-hint)">Зависимость: для каждого клиента нужен свой «счётчик». Приходит запрос от C с объёмом S — прибавляем S к счётчику клиента C.</p>');
  quiz(v,'Какой клиент передал больше всех данных?',['101','202','303','404'],2,'У 303: 62 000 + 120 000 = 182 000 — больше, чем у остальных.','Сначала посчитайте итоги всех четырёх клиентов (нажмите на каждый номер) и сравните.',ok)}});
 
 S.push({t:'Время «не позднее»',x:'Для ответа подходят резервные копии, созданные до 11:59:59 включительно.',
 steps:['Подвигайте ползунок и посмотрите, какие копии подсвечиваются.', 'Установите 11:59:59, найдите две наибольшие подходящие копии и введите сумму их объёмов.'],
 r(v,ok){const cp=sim().cp,sec=t=>t.split(':').reduce((a,x)=>a*60+ +x,0),T=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
- v.innerHTML='<div class="mono">Крайнее время: <span class="big" id="dl"></span></div><div class="tl" id="tl"></div><input type="range" id="sd" min="0" max="86399" value="43199"><div class="mono" id="ls" style="margin-top:12px"></div>';
+ v.innerHTML='<div class="mono">Крайнее время: <span class="big" id="dl"></span></div><div class="tl" id="tl"></div><input type="range" id="sd" min="0" max="86399" value="43199" aria-label="Крайнее время"><div class="mono" id="ls" style="margin-top:12px"></div>';
+ const describe=d=>{const ok2=cp.filter(c=>sec(c.t)<=d).sort((a,b)=>b.v-a.v);
+  return ok2.length?'Подходят: '+ok2.map(c=>fmt(c.v)).join(', ')+(ok2.length>1?`<br>Две наибольшие: ${fmt(ok2[0].v)} + ${fmt(ok2[1].v)} = <b>${fmt(ok2[0].v+ok2[1].v)}</b>`:'<br>Нужно минимум две копии'):'Подходящих копий нет'};
+ const ls=stableCopy($('#ls',v),[0,...cp.map(c=>sec(c.t))].map(describe));
  const up=()=>{const d=+$('#sd',v).value,p=x=>x/86400*100+'%';$('#dl',v).textContent=T(d);
   $('#tl',v).innerHTML=[0,6,12,18,24].map(h=>`<span class="tk" style="left:${h/24*100}%">${h}:00</span>`).join('')+cp.map((c,i)=>`<div class="mk ${sec(c.t)<=d?'c':''}${i%2?' alt':''}" style="left:${p(sec(c.t))}"><span>${c.t}<br>${fmt(c.v)}</span><u></u></div>`).join('')+`<div class="dl" style="left:${p(d)}"></div>`;
-  const ok2=cp.filter(c=>sec(c.t)<=d).sort((a,b)=>b.v-a.v);
-  $('#ls',v).innerHTML=ok2.length?'Подходят: '+ok2.map(c=>fmt(c.v)).join(', ')+(ok2.length>1?`<br>Две наибольшие: ${fmt(ok2[0].v)} + ${fmt(ok2[1].v)} = <b>${fmt(ok2[0].v+ok2[1].v)}</b>`:'<br>Нужно минимум две копии'):'Подходящих копий нет'};
+  ls.innerHTML=describe(d)};
  up();$('#sd',v).oninput=up;
  v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:var(--fs-hint)">Время вида ЧЧ:ММ:СС с нулями можно сравнивать как строки: «05:05:05» ≤ «11:59:59».</p>');
  ask(v,'Чему равна сумма двух наибольших копий не позднее 11:59:59?','220000','Подходят копии 05:05:05 (130 000) и 07:07:07 (90 000). 130 000 + 90 000 = 220 000. Копии вечером уже не считаются.','Поставьте ползунок на 11:59:59 и сложите две наибольшие из подходящих копий.',ok,'число')}});
 
 S.push({t:'Собираем алгоритм',x:'Порядок шагов важен. Например, свободное место проверяют до записи нового запроса.',
 steps:['Выбирайте шаги в том порядке, в котором их выполняет программа.', 'Если шаг выбран не вовремя, прочитайте подсказку и выберите следующий подходящий шаг.'],
-r(v,ok){const ST=['Прочитать n и k','used = 0 · sums = [0] * 1000000 · copies = []','Для каждой строки: прочитать time, client, size','Если used + size > k: copies.append((time, used)); used = 0','used += size','sums[client] += size','Найти client с максимальным sums[client]','Из copies не позднее 11:59:59 взять две наибольшие и сложить'];
+r:function algorithm(v,ok,measure=false){const ST=['Прочитать n и k','used = 0 · sums = [0] * 1000000 · copies = []','Для каждой строки: прочитать time, client, size','Если used + size > k: copies.append((time, used)); used = 0','used += size','sums[client] += size','Найти client с максимальным sums[client]','Из copies не позднее 11:59:59 взять две наибольшие и сложить'];
  const HT=['Сначала нужно узнать, сколько строк и какая вместимость.','Перед обработкой нужны начальные значения: память пуста, итоги нулевые.','Здесь начинается цикл: сперва нужно прочитать строку журнала.','Проверку делают ДО записи запроса: если он не помещается, сначала нужна копия.','Запрос записывают в память после проверки.','Итог клиента обновляется при обработке строки, внутри цикла.','Итоги подводят только после обработки всего журнала.','Копии нужны полностью готовыми — это делается после цикла.'];
  const G=[[0,1],[2],[3],[4,5],[6,7]],ord=[5,2,7,0,6,3,1,4];let gi=0,left=new Set(G[0]);const placed=[];
  v.innerHTML='<div class="two"><div><b>Шаги вперемешку</b><div id="pool"></div></div><div><b>Порядок выполнения</b><div id="seq"></div></div></div><div class="fb"></div>';
  const draw=()=>{$('#pool',v).innerHTML=ord.filter(i=>!placed.includes(i)).map(i=>`<button class="stp" data-i="${i}">${ST[i]}</button>`).join('');$('#seq',v).innerHTML=placed.map((i,n)=>`<div class="pl ${[3,4,5].includes(i)?'in':''}"><span>${n+1}</span>${ST[i]}</div>`).join('')};draw();
  v.onclick=e=>{const b=e.target.closest('.stp');if(!b)return;const i=+b.dataset.i,fb=$('.fb',v);
   if(!left.has(i)){setfb(fb,0,HT[i]);return}
+  const from=b.getBoundingClientRect(),focused=document.activeElement===b;
   left.delete(i);placed.push(i);draw();fb.className='fb';fb.textContent='';
-  if(!left.size){gi++;if(G[gi])left=new Set(G[gi]);else{setfb(fb,1,'Главное в алгоритме: сначала проверка «поместится ли», и только потом запись запроса в память. Шаги внутри цикла сдвинуты вправо.');ok()}}}}});
+  if(!left.size){gi++;if(G[gi])left=new Set(G[gi]);else{setfb(fb,1,'Главное в алгоритме: сначала проверка «поместится ли», и только потом запись запроса в память. Шаги внутри цикла сдвинуты вправо.');ok()}}
+  if(focused){const next=$('#pool button',v)||$('#next');next?.focus({preventScroll:true})}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const target=$('#seq',v).lastElementChild,to=target.getBoundingClientRect(),dx=from.left-to.left,dy=from.top-to.top;
+   const near=Math.hypot(dx,dy)<600&&to.top>=0&&to.bottom<=innerHeight;
+   target.animate(near?[{transform:`translate(${dx}px,${dy}px)`,opacity:.65},{transform:'none',opacity:1}]:[{opacity:.55},{opacity:1}],{duration:180,easing:'cubic-bezier(.2,.7,.3,1)'});
+  }
+ };
+ // Замеряем допустимые раскладки и подсказки без изменения видимой сцены.
+ if(measure){
+  const fb=$('.fb',v);let height=0;
+  const record=()=>{height=Math.max(height,v.getBoundingClientRect().height)};
+  const walk=(g,remaining)=>{
+   draw();fb.className='fb';fb.textContent='';record();
+   if(g===G.length){
+    setfb(fb,1,'Главное в алгоритме: сначала проверка «поместится ли», и только потом запись запроса в память. Шаги внутри цикла сдвинуты вправо.');record();return;
+   }
+   for(const i of ord.filter(i=>!placed.includes(i)&&!remaining.includes(i))){setfb(fb,0,HT[i]);record()}
+   for(const i of remaining){
+    placed.push(i);const rest=remaining.filter(j=>j!==i);
+    if(rest.length)walk(g,rest);else walk(g+1,G[g+1]||[]);
+    placed.pop();
+   }
+  };
+  walk(0,G[0]);return height;
+ }
+ let measuredWidth=0;
+ const reserve=()=>{
+  if(!v.isConnected)return;
+  const width=v.getBoundingClientRect().width;
+  if(!width || width===measuredWidth)return;
+  measuredWidth=width;
+  const sample=v.cloneNode(false);sample.removeAttribute('id');sample.setAttribute('aria-hidden','true');sample.inert=true;
+  Object.assign(sample.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:width+'px',minHeight:'0',margin:'0'});
+  v.parentElement.append(sample);
+  try{v.style.minHeight=Math.ceil(algorithm(sample,()=>{},true))+'px'}finally{sample.remove()}
+ };
+ reserve();
+ const ro=new ResizeObserver(reserve);ro.observe(v);
+ document.fonts.ready.then(()=>{measuredWidth=0;reserve()});
+ }});
 
 S.push({t:'Части кода',x:'Переведём алгоритм на Python. В программе четыре пропуска: условие создания копии, содержимое копии, счётчик клиента и отбор копий по времени.',
 steps:['Выберите подходящий вариант для каждого пропуска.', 'Сверьте результат запуска с ответом в типовом примере.'],
-r(v,ok){const H=['used + size > k','used','client',"copy_time <= '11:59:59'"],f=cnt(4,()=>{const R=sim(),b=+Object.keys(R.tot).sort((x,y)=>R.tot[y]-R.tot[x])[0],big=R.cp.filter(c=>c.t<='11:59:59').map(c=>c.v).sort((x,y)=>y-x);
-  v.insertAdjacentHTML('beforeend',`<div class="q"><b>Запуск на типовом примере</b><pre class="py">>>> ${b} ${big[0]+big[1]}</pre><div class="fb good">Совпало с ответом из условия: <b>303&nbsp;&nbsp;&nbsp;220&nbsp;000</b>.</div></div>`);ok()});
+r(v,ok){const H=['used + size > k','used','client',"copy_time <= '11:59:59'"];
  const h=i=>`<span class="hole" id="h${i}">???</span>`;
  v.innerHTML=`<pre class="py">f = open('26.txt')\nn, k = map(int, f.readline().split())\nused = 0\nsums = [0] * 1000000\ncopies = []\nfor _ in range(n):\n    time, client, size = f.readline().split()\n    client = int(client)\n    size = int(size)\n    if ${h(0)}:\n        copies.append((time, ${h(1)}))\n        used = 0\n    used += size\n    sums[${h(2)}] += size\ntop_client = sums.index(max(sums))\nlargest = sorted(\n    (amount for copy_time, amount in copies if ${h(3)}),\n    reverse=True)\nprint(top_client, largest[0] + largest[1])</pre>`;
- const fill=i=>{const e=$('#h'+i,v);e.textContent=H[i];e.classList.add('fill');f()};
- quiz(v,'Условие создания копии (пропуск 1):',['used &gt; k','used + size &gt; k','size &gt; k','used + size &gt;= k'],1,'Копия нужна, когда занятая память вместе с размером запроса превышает k.','Проверяем, поместится ли запрос: к занятой памяти used прибавьте size. Равенство с k ещё допустимо.',()=>fill(0));
- quiz(v,'Что записываем в копию (пропуск 2)?',['size','used','used + size','k'],1,'В копию уходит содержимое памяти ДО нового запроса — переменная used.','Вспомните сцену 2: копия содержит то, что было до запроса.',()=>fill(1));
- quiz(v,'Чей счётчик увеличиваем (пропуск 3): sums[…] += size',['size','client','used','time'],1,'Индекс — идентификатор клиента client. Так у каждого клиента свой счётчик.','Итоги ведут по клиентам, значит индексом должен быть client.',()=>fill(2));
- quiz(v,'Условие «не позднее 11:59:59» (пропуск 4):',["copy_time &lt; '11:59:59'","copy_time &lt;= '11:59:59'","copy_time &gt;= '11:59:59'"],1,'«Не позднее» включает и само время 11:59:59, поэтому ≤.','«Не позднее» значит «раньше или ровно в это время».',()=>fill(3))}});
+ const pre=$('pre.py',v),frame=document.createElement('div');frame.className='code-frame';pre.before(frame);frame.append(pre);
+ const reserve=pre.cloneNode(true);reserve.setAttribute('aria-hidden','true');reserve.classList.add('code-reserve');
+ reserve.querySelectorAll('.hole').forEach((hole,i)=>{hole.removeAttribute('id');hole.textContent=H[i];hole.classList.add('fill')});frame.append(reserve);
+ v.insertAdjacentHTML('beforeend','<div class="code-questions"></div><div class="code-actions"><button type="button" class="nav" disabled>Следующий пропуск →</button></div>');
+ const questions=$('.code-questions',v),advance=$('.code-actions button',v);
+ let step=0;
+ const fill=i=>{const e=$('#h'+i,v);e.textContent=H[i];e.classList.add('fill');advance.disabled=false;if(i===H.length-1)advance.textContent='Посмотреть результат →'};
+ quiz(questions,'Условие создания копии (пропуск 1):',['used &gt; k','used + size &gt; k','size &gt; k','used + size &gt;= k'],1,'Копия нужна, когда занятая память вместе с размером запроса превышает k.','Проверяем, поместится ли запрос: к занятой памяти used прибавьте size. Равенство с k ещё допустимо.',()=>fill(0));
+ quiz(questions,'Что записываем в копию (пропуск 2)?',['size','used','used + size','k'],1,'В копию уходит содержимое памяти ДО нового запроса — переменная used.','Вспомните сцену 2: копия содержит то, что было до запроса.',()=>fill(1));
+ quiz(questions,'Чей счётчик увеличиваем (пропуск 3): sums[…] += size',['size','client','used','time'],1,'Индекс — идентификатор клиента client. Так у каждого клиента свой счётчик.','Итоги ведут по клиентам, значит индексом должен быть client.',()=>fill(2));
+ quiz(questions,'Условие «не позднее 11:59:59» (пропуск 4):',["copy_time &lt; '11:59:59'","copy_time &lt;= '11:59:59'","copy_time &gt;= '11:59:59'"],1,'«Не позднее» включает и само время 11:59:59, поэтому ≤.','«Не позднее» значит «раньше или ровно в это время».',()=>fill(3));
+ const R=sim(),b=+Object.keys(R.tot).sort((x,y)=>R.tot[y]-R.tot[x])[0],big=R.cp.filter(c=>c.t<='11:59:59').map(c=>c.v).sort((x,y)=>y-x);
+ questions.insertAdjacentHTML('beforeend',`<div class="q"><b>Запуск на типовом примере</b><pre class="py">>>> ${b} ${big[0]+big[1]}</pre><div class="fb good">Совпало с ответом из условия: <b>303&nbsp;&nbsp;&nbsp;220&nbsp;000</b>.</div></div>`);
+ const show=(focus=false)=>{
+  pre.querySelectorAll('.hole').forEach((hole,i)=>hole.classList.toggle('current',i===step&&step<H.length));
+  Array.from(questions.children).forEach((q,i)=>{q.classList.toggle('is-current',i===step);q.inert=i!==step;q.setAttribute('aria-hidden',String(i!==step))});
+  advance.disabled=true;
+  if(step===H.length){advance.style.visibility='hidden';ok()}
+  if(focus){const title=questions.children[step].querySelector('b');title.tabIndex=-1;title.focus({preventScroll:true})}
+ };
+ advance.onclick=()=>{if(advance.disabled||step>=H.length)return;step++;show(true)};
+ show()
+ }});
 
-let cur=0;const dn=Array(S.length).fill(0);
-const sceneTotal=S.filter(s=>!s.intro).length;
+let cur=0,unlocked=0;const dn=Array(S.length).fill(0),cachedViews=[];
+const dots=$('#dots');
+S.forEach((scene,i)=>{
+ const button=document.createElement('button');button.type='button';
+ button.dataset.scene=i;button.title=scene.t;button.setAttribute('aria-label',scene.t);
+ button.onclick=()=>go(i,'navigation');dots.append(button);
+});
+function highlightPython(pre){
+ if(!pre)return;
+ const tokens=/(?:'[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*")|\b(?:for|in|if|else|True|False|None)\b|\b(?:open|map|int|range|print|max|sorted|readline|split|append|index)(?=\s*\()|\b\d+(?:\.\d+)?\b/g;
+ const sources=[...pre.childNodes,...Array.from(pre.querySelectorAll('.hole.fill')).flatMap(el=>Array.from(el.childNodes))];
+ for(const node of sources){
+  if(node.nodeType!==Node.TEXT_NODE)continue;
+  const value=node.textContent,fragment=document.createDocumentFragment();let last=0;
+  for(const match of value.matchAll(tokens)){
+   fragment.append(value.slice(last,match.index));const part=document.createElement('span');part.textContent=match[0];
+   part.className=/^['"]/.test(match[0])?'py-string':/^\d/.test(match[0])?'py-num':/^(for|in|if|else|True|False|None)$/.test(match[0])?'py-kw':'py-fn';
+   fragment.append(part);last=match.index+match[0].length;
+  }
+  if(last){fragment.append(value.slice(last));node.replaceWith(fragment)}
+ }
+}
 function go(i, source='footer'){
- if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
- cur=i;$('main').dataset.scene=i;const s=S[i];const sceneNo=S.slice(0,i+1).filter(s=>!s.intro).length;
- $('#left').innerHTML=`<div class="n">${s.intro?'Задание 26 · Демоверсия 2027':`Сцена ${sceneNo} из ${sceneTotal}`}</div>
+ if(i<0 || i>=S.length || (source!=='initial' && (i===cur || i>unlocked))) return;
+ if(source==='initial')unlocked=i;
+ cur=i;$('main').dataset.scene=i;const s=S[i];
+ $('#left').innerHTML=`${s.intro?'<div class="n">Задание 26 · Демоверсия 2027</div>':''}
   <h2 class="scene-title">${s.t}</h2><h3>Объяснение</h3><p>${s.x}</p>
   <hr><h3>Что сделать</h3><ol>${s.steps.map(step=>`<li>${step}</li>`).join('')}</ol>`;
- const v=$('#vis');const nv=v.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');v.replaceWith(nv);
- s.r(nv,()=>{dn[i]=1;upd()});upd();
- sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left .scene-title'),panel:$('#left').parentElement});
+ const current=$('#vis');
+ if(cachedViews[i]){
+  if(current!==cachedViews[i])current.replaceWith(cachedViews[i]);
+ }else{
+  const nv=current.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');current.replaceWith(nv);cachedViews[i]=nv;
+  s.r(nv,()=>{dn[i]=1;upd()});
+  if(i===S.length-1){highlightPython(nv.querySelector('pre.py'));nv.addEventListener('click',()=>highlightPython(nv.querySelector('pre.py')));}
+ }
+ upd();
+ sceneNavigation.finish(i,source,{anchor:dots,heading:$('#left .scene-title'),panel:$('#left').parentElement,nav:null});
 }
-function upd(){$('#dots').setAttribute('aria-valuenow',cur);$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
- $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
- $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
+function upd(){
+ if(dn[cur])unlocked=Math.max(unlocked,Math.min(cur+1,S.length-1));
+ Array.from(dots.children).forEach(button=>{
+  const i=Number(button.dataset.scene);
+  button.disabled=i>unlocked;
+  button.classList.toggle('c',i===cur);button.classList.toggle('d',!!dn[i]&&i!==cur);
+  if(i===cur)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  button.setAttribute('aria-label',S[i].t+(dn[i]?' — выполнено':button.disabled?' — пока недоступно':''));
+ });
+ const last=cur===S.length-1,complete=last&&!!dn[cur];
+ $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||last;$('#next').textContent=complete?'✓ Завершено':last?'Конец':'Дальше →';$('#next').classList.toggle('complete',complete);
+ $('#hint').textContent=complete?'Разбор завершён':S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'
+}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
 const fsBtn=$('#fs');
 if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
 else fsBtn.hidden=true;
+document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';fsBtn.title=label;fsBtn.setAttribute('aria-label',label)});
 go(sceneNavigation.initial(S.length),'initial');
 </script></body></html>
