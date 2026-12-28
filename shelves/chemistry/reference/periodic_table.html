@@ -311,16 +311,18 @@
       @media(prefers-reduced-motion:reduce){.t:active{transform:none}}
       .t[aria-pressed="true"]{border-width:1px;box-shadow:inset 0 0 0 2px var(--act)}
       @media(min-width:88rem){
-        .layout{grid-template-columns:minmax(0,1fr) clamp(20rem,calc(100% - 58.9rem),24rem);row-gap:0}
+        .layout{grid-template-columns:minmax(0,1fr) clamp(20rem,calc(100% - 58.9rem),24rem);row-gap:0;grid-template-rows:minmax(var(--max-card-height,0px),auto) auto auto}
         .layout>.table-col{grid-column:1;grid-row:1}
         .layout>#print-settings{grid-column:1/-1;grid-row:2}
         .layout>#status{grid-column:1/-1;grid-row:3}
         .layout>#status:empty{display:none}
-        /* The print strip spans both columns. Only long card contents scroll. */
-        .layout>#card{grid-column:2;grid-row:1;max-height:var(--table-col-height,32rem);flex-direction:column;flex-wrap:nowrap;overflow:hidden}
-        #card .ch{flex:0 0 auto}
-        #card .cbody:not([hidden]){flex:0 1 auto;min-height:0;display:block;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-        #card .cbody:focus-visible{outline-offset:-3px}
+        /* Reserve the tallest element card, with no internal vertical scrolling. */
+        .layout>#card{grid-column:2;grid-row:1}
+        .layout>#card,.card-measure .card{flex-direction:column;flex-wrap:nowrap;margin:0}
+        :is(#card,.card-measure .card) .ch{flex:0 0 auto}
+        :is(#card,.card-measure .card) .cbody:not([hidden]){flex:0 0 auto;display:block}
+        .card-measure .ca .btn{width:44px;height:44px}
+        .card-measure{position:absolute;top:0;left:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;box-sizing:border-box}
         #card.empty{display:flex;min-height:8rem;border-left-color:var(--line-strong);align-content:start}
         #card.empty h2{font-size:var(--fs-body)}
         #to-card,#back-table{display:none}
@@ -844,7 +846,6 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
       <button class="btn" id="cfold" type="button" aria-expanded="${!folded}" aria-controls="cbody" title="${foldLabel}" aria-label="${foldLabel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
       <button class="btn btn-ghost" id="cclose" type="button" aria-label="Закрыть карточку" title="Закрыть карточку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div></div><div class="cbody" id="cbody" role="region" aria-label="Свойства элемента" ${folded?"hidden":""}><div class="cb">${gh}${NOTE[z]?`<p class="hint">${NOTE[z]}</p>`:""}</div></div><button type="button" class="btn btn-ghost" id="back-table">К таблице ↑</button>`;
-    fitCard();
     say(`Выбран элемент: ${e.n}, ${e.s}, номер ${z}.`);
   }
   function cardFields(e,more,brief=false){
@@ -975,14 +976,24 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     if(ownFullscreen&&document.fullscreenElement)document.exitFullscreen();
     ownFullscreen=false;$("fullscreen").focus();
   });
-  const tableCol=document.querySelector(".table-col"),layout=document.querySelector(".layout");
-  const fitCard=()=>{
-    layout.style.setProperty("--table-col-height",tableCol.getBoundingClientRect().height+"px");
-    const body=$("cbody");
-    if(body)body.tabIndex=!body.hidden&&body.scrollHeight>body.clientHeight+1?0:-1;
-  };
-  const cardObserver=new ResizeObserver(fitCard);cardObserver.observe(tableCol);cardObserver.observe($("card"));
-  window.addEventListener("resize",fitCard);fitCard();
+  const layout=document.querySelector(".layout"),wideCard=matchMedia("(min-width:88rem)");
+  let measuredCardWidth=0;
+  function reserveCardSpace(force=false){
+    if(!wideCard.matches){layout.style.removeProperty("--max-card-height");measuredCardWidth=0;return}
+    const width=$("card").getBoundingClientRect().width;
+    if(!width||(!force&&Math.abs(width-measuredCardWidth)<.1))return;
+    measuredCardWidth=width;
+    const probe=document.createElement("div");
+    probe.className="card-measure";probe.style.width=width+"px";probe.inert=true;probe.setAttribute("aria-hidden","true");
+    // Use the same detailed fields and header geometry as the live card.
+    probe.innerHTML=D.map(e=>`<div class="card ${e.cat}"><div class="ch"><h2><span class="symbol">${e.z} ${e.s}</span>${e.n}</h2><div class="ca"><button class="btn" type="button"></button><button class="btn btn-ghost" type="button"></button></div></div><div class="cbody"><div class="cb">${cardFields(e,true)}${NOTE[e.z]?`<p class="hint">${NOTE[e.z]}</p>`:""}</div></div></div>`).join("");
+    layout.append(probe);
+    const height=Math.ceil(Math.max(...[...probe.children].map(card=>card.getBoundingClientRect().height)));
+    probe.remove();layout.style.setProperty("--max-card-height",height+"px");
+  }
+  const cardObserver=new ResizeObserver(()=>reserveCardSpace());cardObserver.observe($("card"));
+  wideCard.addEventListener("change",()=>reserveCardSpace());
+  document.fonts.ready.then(()=>reserveCardSpace(true));
   pt.addEventListener("click",ev=>{
     const b=ev.target.closest(".t");if(!b)return;
     b.focus();
@@ -1000,7 +1011,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   $("more").addEventListener("click",()=>{
     more=!more;$("more").setAttribute("aria-pressed",more);
     $("more").textContent="Подробнее: "+(more?"вкл.":"выкл.");
-    document.querySelectorAll("#card [data-detail]").forEach(r=>r.hidden=!more);renderCmp();fitCard();
+    document.querySelectorAll("#card [data-detail]").forEach(r=>r.hidden=!more);renderCmp();
     say(more?"Показаны электронная конфигурация, степени окисления и электроотрицательность.":"Подробные сведения скрыты.");
   });
   const query=$("q"),list=$("dl");
@@ -1099,7 +1110,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   $("card").addEventListener("click",ev=>{
     if(ev.target.closest("#back-table")){const tile=pt.querySelector(`.t[data-z="${sel}"]`);goTo(document.querySelector(".table-tools"),tile||$("fullscreen"))}
     else if(ev.target.closest("#cclose"))closeCard();
-    else if(ev.target.closest("#cfold")){folded=!folded;const b=$("cfold");b.setAttribute("aria-expanded",!folded);b.title=folded?"Развернуть карточку":"Свернуть карточку";b.setAttribute("aria-label",b.title);$("cbody").hidden=folded;fitCard();say(folded?"Карточка свёрнута.":"Карточка развёрнута.")}
+    else if(ev.target.closest("#cfold")){folded=!folded;const b=$("cfold");b.setAttribute("aria-expanded",!folded);b.title=folded?"Развернуть карточку":"Свернуть карточку";b.setAttribute("aria-label",b.title);$("cbody").hidden=folded;say(folded?"Карточка свёрнута.":"Карточка развёрнута.")}
   });
   document.addEventListener("keydown",ev=>{if(ev.key=="Escape"&&!screenView.open&&sel&&(pt.contains(ev.target)||$("card").contains(ev.target)))closeCard()});
   let cmpMode=false;
