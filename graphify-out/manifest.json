@@ -36,15 +36,15 @@
     "semantic_hash": ""
   },
   "assets/css/site-chrome.css": {
-    "mtime": 1798459458.9011784,
-    "seen": 1798459472.6596968,
-    "ast_hash": "c4b0f23e003ae365a113d8ff4d3974f5",
+    "mtime": 1798459715.778935,
+    "seen": 1798460836.87661,
+    "ast_hash": "e26c4a32b2fea20785cdef136732f6df",
     "semantic_hash": ""
   },
   "assets/css/styles.css": {
-    "mtime": 1798459458.900921,
-    "seen": 1798459472.659698,
-    "ast_hash": "702ce2eee91ea5b23bb6694a52a3a72e",
+    "mtime": 1798459715.7794065,
+    "seen": 1798460836.876611,
+    "ast_hash": "f81b78a5cbd46b3b4a3af0a511bbe163",
     "semantic_hash": ""
   },
   "assets/js/catalog.js": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "scripts/check_typography.py": {
-    "mtime": 1798014745.97684,
-    "seen": 1798025307.4874592,
-    "ast_hash": "8b5ed4ff418d36522cfd4c88f387e3bc",
+    "mtime": 1798460828.0861678,
+    "seen": 1798460836.877096,
+    "ast_hash": "f36099462013af5f3e0c694a6cfb797b",
     "semantic_hash": ""
   },
   "scripts/create_shelf.py": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798459193.876552,
-    "seen": 1798459381.607658,
-    "ast_hash": "5891c5a28fae66960c85ff06a489d8c4",
+    "mtime": 1798459487.646041,
+    "seen": 1798460836.878224,
+    "ast_hash": "8b9e99db662d6d1a7cb843aaa26f9a2f",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {
