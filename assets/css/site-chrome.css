@@ -221,13 +221,13 @@ body.has-site-chrome b {
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .site-channel-dialog::backdrop {
-    background: var(--chrome-paper);
+    background: rgba(35, 36, 38, .85);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @media (prefers-contrast: more) {
-  .site-channel-dialog, .site-channel-dialog::backdrop { border: 1px solid rgba(48, 50, 54, .45); }
+  .site-channel-dialog { border: 1px solid rgba(48, 50, 54, .45); }
 }
 
 .site-channel-dialog-inner { padding: clamp(20px, 5vw, 30px); }
