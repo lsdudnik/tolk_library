@@ -90,6 +90,23 @@
     .toggles{display:flex;flex-wrap:wrap;gap:.5rem .625rem;align-items:center}
     .toggles .btn{font-size:var(--fs-hint);min-height:44px;padding:.45rem .8rem}
 
+    /* Раскрывающиеся списки: образец фильтров библиотеки и тренажёра приставок. */
+    .trainer-filter{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+    .trainer-filter>select{grid-area:1/1;visibility:hidden;pointer-events:none}
+    .trainer-filter>.filter-trigger{grid-area:1/1;position:relative;width:100%;min-width:0;min-height:46px;height:46px;text-align:start;padding:2px 36px 2px 14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;contain:inline-size}
+    .filter-trigger::after{content:"";position:absolute;inset-inline-end:16px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg);pointer-events:none}
+    .filter-trigger[aria-expanded="true"]::after{transform:translateY(-25%) rotate(225deg)}
+    .filter-trigger:disabled{opacity:.55;cursor:default}
+    .filter-options{position:absolute;z-index:12;inset:calc(100% + 4px) 0 auto;max-height:min(42dvh,20rem);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);padding:4px;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(48,50,54,.15)}
+    .filter-options[data-up]{inset:auto 0 calc(100% + 4px)}
+    .filter-options[hidden]{display:none}
+    .filter-options .btn{position:relative;display:block;text-align:start;width:100%;min-height:44px;padding:8px 30px 8px 10px;background:transparent;border-color:transparent;white-space:normal;overflow-wrap:anywhere}
+    .filter-options .btn:hover:not(:disabled){background:#F5F5F5}
+    .filter-options .btn[aria-selected="true"]{background:#ECECEC;font-weight:600}
+    .filter-options .btn[aria-selected="true"]::after{content:"✓";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:var(--ink)}
+    .filter-options .btn:focus-visible{outline-offset:-3px}
+    .filter-options .btn:disabled{opacity:.55;cursor:default}
+
     /* легенда */
     .legend{display:flex;flex-wrap:wrap;gap:.5rem .625rem;margin:0;padding:0;list-style:none}
     /* custom: заголовок «Семейства элементов» — максимум 24 px. */
@@ -409,7 +426,6 @@
   <main class="material material--wide">
     <div class="print-brand table-brand"><img src="/assets/images/favicon.svg" alt=""><span>Толковая<br>методичка</span></div>
     <h1 class="material-title">Периодическая таблица</h1>
-    <p class="material-lead material-prose">Интерактивная таблица 118 элементов: поиск, свойства, сравнение и печать карточек.</p>
 
     <div data-embed-workspace>
       <details class="panel search-panel" open>
@@ -677,6 +693,52 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   const CORE=z=>z<3?"":z<11?"[He]":z<19?"[Ne]":z<37?"[Ar]":z<55?"[Kr]":z<87?"[Xe]":"[Rn]";
   const FILL={2:"2s2",3:"3s2",4:"3d10 4s2",5:"4d10 5s2",6:"4f14 5d10 6s2",7:"5f14 6d10 7s2"};
   const $=id=>document.getElementById(id);
+  const filterSyncs=new Map();
+  let activeFilter=null;
+  function mountFilter(select){
+    const field=select.parentElement,label=field.querySelector(`label[for="${select.id}"]`),wrap=document.createElement("div");
+    wrap.className="trainer-filter";label.id=select.id+"-label";
+    const trigger=document.createElement("button"),list=document.createElement("div");
+    trigger.type="button";trigger.id=select.id+"-trigger";trigger.className="btn filter-trigger";
+    label.htmlFor=trigger.id;
+    trigger.setAttribute("aria-labelledby",label.id+" "+trigger.id);trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+    list.id=select.id+"-options";list.className="filter-options";list.hidden=true;list.setAttribute("role","listbox");list.setAttribute("aria-labelledby",label.id);trigger.setAttribute("aria-controls",list.id);
+    select.setAttribute("aria-hidden","true");select.tabIndex=-1;
+    select.replaceWith(wrap);wrap.append(select,trigger,list);
+    function close(focus=false){list.hidden=true;trigger.setAttribute("aria-expanded","false");if(activeFilter===close)activeFilter=null;if(focus&&!trigger.disabled)trigger.focus({preventScroll:true})}
+    const enabled=()=>Array.from(list.children).filter(b=>!b.disabled);
+    function focusOption(b){if(!b)return;b.focus({preventScroll:true});const r=b.getBoundingClientRect(),l=list.getBoundingClientRect();if(r.top<l.top)list.scrollTop+=r.top-l.top;else if(r.bottom>l.bottom)list.scrollTop+=r.bottom-l.bottom}
+    function sync(){
+      close();trigger.textContent=select.selectedOptions[0]?.label||"";trigger.disabled=select.disabled;list.replaceChildren();
+      for(const option of select.options){
+        if(option.hidden)continue;
+        const b=document.createElement("button");b.type="button";b.className="btn";b.tabIndex=-1;b.textContent=option.label;b.disabled=option.disabled;
+        b.setAttribute("role","option");b.setAttribute("aria-selected",String(option.selected));
+        b.onclick=()=>{select.value=option.value;close(true);select.dispatchEvent(new Event("change",{bubbles:true}));sync()};list.append(b)
+      }
+    }
+    function open(){
+      if(trigger.disabled||!enabled().length)return;if(activeFilter)activeFilter();activeFilter=close;
+      list.hidden=false;trigger.setAttribute("aria-expanded","true");
+      const r=wrap.getBoundingClientRect(),below=innerHeight-r.bottom-4,above=r.top-4,up=below<Math.min(list.scrollHeight,160)&&above>below;
+      list.toggleAttribute("data-up",up);list.style.maxHeight="min(20rem,42dvh,"+Math.max(44,up?above:below)+"px)";
+      focusOption(enabled().find(b=>b.getAttribute("aria-selected")==="true")||enabled()[0])
+    }
+    trigger.onclick=()=>list.hidden?open():close(true);
+    wrap.addEventListener("keydown",e=>{
+      if(e.key==="Escape"&&!list.hidden){e.preventDefault();e.stopPropagation();close(true);return}
+      if(e.key==="Tab"&&!list.hidden){close(true);return}
+      if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+      e.preventDefault();if(list.hidden){open();return}
+      const buttons=enabled(),i=buttons.indexOf(document.activeElement),last=buttons.length-1;
+      focusOption(buttons[Math.max(0,Math.min(last,({ArrowDown:i+1,ArrowUp:i-1,Home:0,End:last})[e.key]))])
+    });
+    wrap.addEventListener("focusout",e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+    document.addEventListener("pointerdown",e=>{if(!wrap.contains(e.target))close()});
+    select.addEventListener("change",sync);
+    filterSyncs.set(select.id,sync);sync()
+  }
+  function syncFilters(...ids){ids.forEach(id=>filterSyncs.get(id)?.())}
   const rm=matchMedia("(prefers-reduced-motion: reduce)");
   const norm=s=>s.trim().toLowerCase().replace(/ё/g,"е").replace(/^йод$/,"иод");
 
@@ -798,6 +860,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     $("print-table").disabled=settings.open&&!count;
     $("print-total").textContent=count?`Карточек: ${n} · Листов А4: ${count}`:"Выберите элементы или включите печать таблицы.";
     $("pick-count").textContent=`Для печати: ${picked.size}`;
+    syncFilters("pick-group","per-sheet","print-detail","print-color");
     $("picked").innerHTML=selectedCards().map(e=>`<button class="btn" type="button" data-z="${e.z}" title="${e.n}" aria-label="Убрать из подборки: ${e.n}">${e.s} ×</button>`).join("");
     tiles.forEach(b=>b.setAttribute("aria-pressed",picking?picked.has(+b.dataset.z):+b.dataset.z===sel));
   }
@@ -1052,12 +1115,13 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
       if(m&&v)b.style.setProperty("--bg",`hsl(24 85% ${96-(v-.7)/3.3*34}%)`);else if(m)b.style.setProperty("--bg","#E8E8E8");else b.style.removeProperty("--bg");
       b.querySelector(".n").textContent=m?(e.e||"—"):e.z;b.setAttribute("aria-label",`${e.z}, ${e.n}, ${e.s}`+(m?`, электроотрицательность ${e.e||"нет данных"}`:""))});
     $("legend").hidden=!!m;$("famtools").hidden=!!m;$("scale").hidden=!m;$("sh").textContent=m?"Электроотрицательность":"Семейства элементов";
-    $("fam-help").hidden=!!m;applyFilter();
+    $("fam-help").hidden=!!m;applyFilter();syncFilters("mode");
     say(m?"Чем темнее ячейка, тем выше электроотрицательность. Как правило, она растёт слева направо по периоду и снизу вверх по группе.":"Ячейки раскрашены по семействам.");
   }
   $("mode").addEventListener("change",paint);
   $("exam").addEventListener("click",()=>{exam=!exam;$("exam").setAttribute("aria-pressed",exam);$("exam").textContent="Массы для ОГЭ: "+(exam?"вкл.":"выкл.");if(sel)show(sel);renderCmp();say(exam?"Массы округлены как в ОГЭ: хлор 35,5, остальные до целых.":"Показаны точные массы.")});
   $("big").addEventListener("click",()=>{const on=document.body.classList.toggle("big");$("big").setAttribute("aria-pressed",on);$("big").textContent="Крупно: "+(on?"вкл.":"выкл.")});
+  document.querySelectorAll(".field>select.btn").forEach(mountFilter);
 
 
   </script>
