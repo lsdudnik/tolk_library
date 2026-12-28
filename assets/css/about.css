@@ -46,6 +46,7 @@
 .about-section-body > p:last-child { margin-bottom: 0; }
 .about-section-body a { color: var(--orange-ink); text-underline-offset: 3px; }
 .about-section-body a:focus-visible { outline: 2px solid var(--orange-light); outline-offset: 3px; }
+.about-section-body a:active { opacity: .7; }
 
 .about-formats {
   display: grid;

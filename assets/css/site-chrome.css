@@ -99,7 +99,7 @@ body.has-site-chrome b {
   color: var(--chrome-ink);
   font:600 var(--interface-text-small, .875rem) var(--chrome-mono);
   cursor: pointer;
-  transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+  transition: border-color .18s ease, color .18s ease, background-color .18s ease, transform 100ms ease-out;
 }
 
 #site-header .site-copy-link:hover,
@@ -112,6 +112,8 @@ body.has-site-chrome b {
   outline: 3px solid var(--chrome-orange-ink);
   outline-offset: 4px;
 }
+
+#site-header .site-copy-link:active { transform: scale(.97); }
 
 #site-header .site-brand {
   display: inline-flex;
@@ -253,9 +255,11 @@ body.has-site-chrome b {
   color: var(--chrome-orange-ink);
   font: 300 28px/1 sans-serif;
   cursor: pointer;
+  transition: transform 100ms ease-out;
 }
 
 .site-channel-dialog-close:hover { background: #FBE0D3; }
+.site-channel-dialog-close:active { transform: scale(.97); }
 .site-channel-dialog-close:focus-visible,
 .site-channel-options a:focus-visible { outline: 3px solid var(--chrome-orange-ink); outline-offset: 3px; }
 
@@ -284,6 +288,8 @@ body.has-site-chrome b {
   border-color: #F68352;
   background: #FBE0D3;
 }
+
+.site-channel-options a:active { transform: scale(.97); transition-duration: 100ms; }
 
 .site-channel-options a span { color: var(--chrome-orange); font: 600 15px var(--chrome-mono); }
 

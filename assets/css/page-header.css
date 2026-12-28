@@ -66,9 +66,10 @@ html:has(.page-header) { scroll-padding-top: var(--page-header-height, 94px); }
   gap: clamp(8px, 2vw, 24px);
   font: 14px/1.55 'Geologica', sans-serif;
 }
-.page-header .main-nav a { min-height: 44px; padding: 9px 10px; border-radius: 9px; }
+.page-header .main-nav a { min-height: 44px; padding: 9px 10px; border-radius: 9px; transition: transform 100ms ease-out; }
 .page-header .main-nav a:hover { background: rgba(48, 50, 54, .05); font-weight:600; }
 .page-header .main-nav a:focus-visible { color: #A14214; }
+.page-header .main-nav a:active, .page-header-toggle:active { transform: scale(.97); }
 .page-header :is(a, .page-header-toggle):focus-visible { outline: 3px solid #F68352; outline-offset: 4px; }
 .page-header-toggle { display: none; }
 
@@ -95,6 +96,7 @@ html:has(.page-header) { scroll-padding-top: var(--page-header-height, 94px); }
     background: transparent;
     color: inherit;
     cursor: pointer;
+    transition: transform 100ms ease-out;
   }
   .page-header-toggle[aria-expanded="true"] { background: rgba(48, 50, 54, .05); }
   .page-header .main-nav {
