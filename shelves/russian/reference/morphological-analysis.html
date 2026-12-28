@@ -151,11 +151,12 @@
   --accent:#E85416;--soft-accent:#F68352;--rule:#E5E7E9;--radius:10px;
   --gap-1:.25rem;--gap-2:.5rem;--gap-3:.75rem;--gap-4:1rem;--gap-6:1.5rem
 }
-.material{width:min(85rem,calc(100% - 64px));margin-block:1rem;padding:clamp(12px,2.2vw,24px);padding-block-start:1.5rem;border-color:transparent;border-radius:12px}
+.material{width:min(85rem,calc(100% - 64px));margin-block:1rem;padding:24px;border-color:transparent;border-radius:12px}
 @media(min-width:1440px){.material{width:min(90rem,calc(100% - 96px))}}
+@media(max-width:1049px){.material{padding:24px 16px 16px}}
 @media(max-width:680px){.material{width:calc(100% - 16px)}}
 .material-title{font:500 clamp(22px,5vw,var(--fs-title))/1.16 var(--material-heading-font);text-wrap:balance;margin:0 0 var(--gap-2)}
-.material-lead.material-prose{max-width:65ch;font-size:var(--fs-body);line-height:1.6;margin:0 0 var(--gap-4)}
+.material-lead.material-prose{max-width:none;font-size:var(--fs-body);line-height:1.6;margin:0 0 var(--gap-4)}
 html{overflow-anchor:none}
 #scene-start{display:grid;gap:var(--gap-3);align-content:start;min-width:0}
 .scene-progress{height:4px;border-radius:4px;overflow:hidden;background:#E5E7E9}
@@ -166,7 +167,7 @@ html{overflow-anchor:none}
 #bar button{width:100%;max-width:160px}#bar button:first-child{justify-self:start}#bar button:last-child{justify-self:end}#bar .how{white-space:nowrap}
 #card{scroll-margin-top:12px;min-width:0}
 #card .scene{display:grid;gap:var(--gap-2);align-content:start}
-#card .scene:has(.toc-group){gap:var(--gap-1)}
+#card .scene:has(.toc-group){gap:0}
 #card .scene>p,#card .scene>ol,#card .scene>section{margin:0}
 #card h2{font:500 var(--material-panel)/1.16 var(--material-heading-font);margin:0 0 var(--gap-1);letter-spacing:-.03em} /* custom: H2 сцен используют шкалу подзаголовка */
 #card h3{font:500 var(--fs-body)/1.6 var(--material-heading-font);letter-spacing:-.02em;margin:0 0 var(--gap-2)}
@@ -218,7 +219,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 .head::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rule);color:var(--ink);font-size:var(--fs-hint)}
 .head::after{content:"+";font-size:var(--fs-body);color:var(--muted);justify-self:center}
 .open .head::before{background:#FFE8DC;color:#A14214}.open .head::after{content:"✓";color:#A14214}
-.steps div{padding:0 12px 10px 48px;display:grid;gap:var(--gap-1)}
+.steps div{padding:0 12px 12px 48px;display:grid;gap:var(--gap-1)}
 .steps div p{margin:0}
 .steps div[hidden]{display:none}
 .pos{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--gap-2);margin:0}
@@ -243,6 +244,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 .own-panel .pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .own-panel .pos button{min-width:0;overflow-wrap:anywhere;min-height:48px}
 .own-panel p{margin:0}
+.own-panel p[role=status]:empty{display:none}
 .own-panel>.chip{justify-self:start}
 .own-start{justify-self:start}
 [data-embed-workspace]:fullscreen{overflow:auto;background:var(--material-paper);padding:clamp(1rem,4vw,2.5rem)}
@@ -263,7 +265,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
  .own-panel .pos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .own-panel>.chip{width:100%}
  #card .scene>.how[role=status]{min-height:1.5em}
- .steps div{padding-inline:14px}
+ .steps div{padding-inline:12px}
  .answers{grid-template-columns:minmax(0,1fr)}
  .sample{padding:8px 12px}
  .quiz-next,.own-start{width:100%}
@@ -287,7 +289,8 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 .material .answers button.no:disabled{background:#FCE9E7}
 #card .scene.own-scene>:not(h2){width:min(100%,64rem)}
 #card .scene.own-scene>p:not(.sample){max-width:68ch}
-#card .scene.own-scene>#own{width:min(100%,48rem);margin:0;min-height:76px}
+#card .scene.own-scene>label[for=own]{width:min(100%,48rem)}
+#card .scene.own-scene #own{width:100%;margin:var(--gap-1) 0 0;min-height:76px}
 #card .scene.own-scene>.own-start{width:auto;min-width:min(100%,12rem)}
 .own-panel .pos{width:min(100%,42rem)}
 .own-panel .pos button{min-height:48px}
@@ -296,7 +299,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 .notebook ol{max-width:90ch}
 @media(min-width:1050px){
  .toc{grid-template-columns:repeat(4,minmax(0,1fr))}
- .scene:has(.steps){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .scene:has(.steps){grid-template-columns:repeat(2,minmax(0,1fr))}
  .scene:has(.steps)>h2,.scene:has(.steps)>.steps,.scene:has(.steps)>.notebook{grid-column:1/-1}
  .scene:has(.steps)>.sample{grid-column:1;align-content:center}
  .scene:has(.steps)>.sample-tools{grid-column:2;align-self:center;grid-template-columns:minmax(0,1fr) auto}
@@ -314,7 +317,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
  .part-actions,.own-panel .pos{width:100%}
  #card .scene.quiz-scene .chip,#card .scene.own-scene>.own-start{width:100%}
  .own-panel label:has(select){max-width:none}
- #card .scene.own-scene>#own{min-height:76px}
+ #card .scene.own-scene #own{min-height:76px}
 }
 @media(prefers-reduced-motion:reduce){.material button,.w::after{transition:none!important}.material button:active:not(:disabled){transform:none!important}}
   </style>
@@ -493,7 +496,8 @@ function own() {
   }
   const start = btn('Разобрать', () => { text = area.value.trim(); words = [...text.matchAll(/([\p{L}\d]+(?:-[\p{L}\d]+)*)([^\p{L}\d\s]*)/gu)].map(m => ({ w: m[1], tail: m[2], r: '', pos: '', f: [] })); cur = words.length ? 0 : -1; draw(); if (!words.length) area.focus(); else line.querySelector('button').focus({preventScroll:true}); }, 'chip main own-start');
   draw();
-  return [el('p', 'Введите предложение и выберите слово. Укажите, каким членом предложения оно является: под словом появится подчёркивание. Затем выберите часть речи и заполните разбор по подсказкам.'), label, area, start, line, panel];
+  label.append(area);
+  return [el('p', 'Введите предложение и выберите слово. Укажите, каким членом предложения оно является: под словом появится подчёркивание. Затем выберите часть речи и заполните разбор по подсказкам.'), label, start, line, panel];
 }
 
 function render() {
