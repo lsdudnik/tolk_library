@@ -30,68 +30,101 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#E85416;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{min-height:100%;margin:0}html{overflow-anchor:none}body{height:auto;min-height:100vh}
 body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
-.scene-bar{position:relative;display:flex;justify-content:center;padding:10px 16px 4px}
-.fs{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;min-height:0;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:600 18px/1 var(--mono)}
+.scene-bar{position:relative;display:flex;align-items:flex-start;justify-content:center;width:min(1360px,calc(100% - 64px));min-height:44px;margin:0 auto;padding:12px 52px 4px;background:transparent}
+.fs{position:absolute;right:0;top:0;width:44px;height:44px;min-height:44px;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:600 18px/1 var(--mono)}
 .fs:hover{border-color:var(--ink);color:var(--ink)}
 #site-page-content:fullscreen{background:var(--bg);overflow:auto}
-.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
-.dots i{width:clamp(16px,4vw,26px);height:6px;border-radius:3px;background:var(--line)}
-.dots i.d{background:var(--ink)}.dots i.c{background:var(--host)}
-main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:auto;align-items:start;min-width:0}
+.dots{display:flex;gap:clamp(4px,1vw,6px);max-width:100%;min-width:0}
+.dots button{appearance:none;position:relative;display:block;border:0;padding:0;min-width:0;min-height:0;width:clamp(12px,5vw,28px);height:6px;flex-shrink:1;border-radius:3px;background:rgba(48,50,54,.16)}
+.dots button:disabled{opacity:1;cursor:default}.dots button::after{content:"";position:absolute;inset:-12px -2px -26px}.dots button:focus-visible{outline-offset:3px}.dots button.d{background:var(--ink)}.dots button.c{background:var(--host)}
+main{flex:none;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr);gap:24px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:16px 0;overflow:visible;align-items:start;min-width:0}
 main>div{min-width:0}
-.left h1{font:500 clamp(26px,3vw,42px)/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;overflow-wrap:break-word}
-.left .n{font:600 13px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.left p{color:var(--mut);margin:0 0 10px;max-width:40ch;font-size:17px}
-.left .lb{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--oi);margin:0 0 6px}
-.left hr{border:0;border-top:3px solid var(--ink);margin:18px 0 14px;max-width:40ch}
-.left ol{margin:0;padding-left:22px;max-width:40ch;color:var(--ink);font-size:16px}.left li{margin:0 0 6px}
-.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
-.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);margin-right:auto}
+.left h2.scene-title{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.035em;margin:0 0 12px;hyphens:auto;overflow-wrap:break-word}.left h2.scene-title:focus{outline:none}
+.left .n{font:600 var(--fs-meta)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.left p{color:var(--mut);margin:0;max-width:40ch;font-size:17px;line-height:1.55} /* custom: исходный лид разбора, существующее исключение проверки review */
+.left h3{font:600 var(--fs-body)/1.55 var(--body);color:var(--orange-ink);margin:0 0 4px}
+.left hr{border:0;border-top:3px solid var(--ink);margin:16px 0 12px;max-width:40ch}
+.left ol{margin:0;padding-left:20px;max-width:40ch;color:var(--mut);font-size:var(--fs-body)}
+.left li{margin:0 0 4px}.left li:last-child{margin-bottom:0}
+.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:20px;box-shadow:6px 6px 0 var(--ink);min-width:0;overflow-wrap:anywhere}
+
+.trainer-footer{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) minmax(0,160px);align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:8px 0 16px}.trainer-footer .nav{width:100%;min-width:0;text-align:center}
+.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);line-height:1.5;min-width:0;text-align:center}
 button{font:inherit;cursor:pointer}
-.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-weight:600}
-.nav.go{border-color:var(--host);color:var(--oi)}
-.nav:hover{border-color:var(--host);color:var(--oi)}
-.nav:disabled{border-color:var(--soft);color:var(--soft);cursor:not-allowed}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.mono,code{font-family:var(--mono)}
-.big{font:600 clamp(18px,2.6vw,26px)/1.4 var(--mono);margin-bottom:10px}
-.pa{background:var(--hostl);padding:0 6px;border-radius:4px}.pb{background:var(--bg);padding:0 6px;border-radius:4px}
-.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:var(--fs-body)}
-.stx{margin:14px 0 4px;font-weight:600}
-.fb{margin-top:10px;font-size:var(--fs-hint)}
+.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:var(--card);border-radius:6px;font-weight:600}
+.nav.go{background:var(--host);border-color:var(--ink);color:var(--card)}
+.nav:hover{border-color:var(--host)}
+.nav.go:hover{background:var(--orange-ink)}
+.trainer-footer .nav{background:transparent;color:var(--ink)}
+.trainer-footer .nav.go{background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav.go:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange-ink);outline-offset:3px}
+.nav:disabled{opacity:.35;cursor:not-allowed}
+.trainer-footer .nav:disabled{border-color:var(--soft);color:var(--soft);opacity:1}
+.trainer-footer .nav.complete:disabled{border-color:transparent;color:var(--ink)}
+@media(prefers-contrast:more){.left h3,.pl span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--host);text-underline-offset:3px}.trainer-footer .nav:disabled{color:var(--mut)}}
+code,.mono{font-family:var(--mono)}
+ .big{font:600 clamp(22px,2vw,var(--fs-hero))/1.25 var(--mono);margin:0 0 12px;overflow-wrap:anywhere}
+.pa{background:var(--hostl);padding:0 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.pb{background:var(--bg);padding:0 6px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.task-sheet{max-width:none;margin-inline:0}.task-sheet p{margin:0 0 12px;color:var(--mut);font-size:var(--fs-body);line-height:1.6}.task-sheet .lead{color:var(--ink)}.task-sheet .big{font:600 clamp(18px,2.6vw,26px)/1.4 var(--mono);color:var(--ink)} /* custom: формула условия, существующее исключение review */.task-sheet p:last-child{margin-bottom:0}
+.stx{margin:12px 0 4px;font:600 var(--fs-body)/1.55 var(--body)}
+.vis>p{margin:8px 0 12px}.vis>p:last-child{margin-bottom:0}
+.fb{margin-top:8px;padding:0;min-height:0;font-size:var(--fs-hint);line-height:1.5}.fb:empty{display:none}
+.feedback-slot{display:grid;min-width:0}.feedback-slot>.fb{grid-area:1/1}.feedback-slot>.fb:empty{display:block}.feedback-slot>.fb[data-reserve]{visibility:hidden;pointer-events:none}
 .fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
-.fb.good{background:var(--bg);border-color:var(--ink)}.fb.badm{background:var(--hostl);border-color:var(--host)}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.opts button{max-width:100%;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:14px/1.4 var(--mono)}
+.fb.good{background:var(--bg);border-color:var(--ink)}
+.fb.badm{background:rgba(246,131,82,.13);border-color:var(--host);color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}.opts:empty{display:none}
+.opts button{max-width:100%;min-width:44px;min-height:44px;overflow-wrap:anywhere;padding:8px 12px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}
 .opts button:hover{border-color:var(--ink)}
-.opts button.ok{background:var(--ink);color:var(--card)}.opts button.bad{background:var(--host);color:var(--card);border-color:var(--host)}
-.ask{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.ask input,.inp{font:16px var(--mono);padding:9px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 140px;width:100%;max-width:200px}
-.ask button{padding:9px 18px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
-.q{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}.q>b{display:block}
-.row{display:flex;gap:10px;align-items:center;margin:6px 0;font-family:var(--mono);flex-wrap:wrap}
-.row label{display:flex;gap:6px;align-items:center}
-input[type=range]{width:100%;accent-color:var(--host)}
-table.t{border-collapse:collapse;font:14px var(--mono);width:100%}
-table.t td,table.t th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
-table.t th{color:var(--mut);font-family:var(--body)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
-.two h3{margin:0 0 6px;font:600 var(--fs-hint) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
-.two ol{margin:0;padding-left:20px}.two li{margin:0 0 8px}
-.cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:14px var(--mono);margin:3px}
+.opts button.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.opts button.bad{background:rgba(82,85,90,.14);color:var(--mut);border-color:var(--soft)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:stretch}
+.ask input,.inp{font:var(--fs-body)/1.45 var(--mono);min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 180px}
+.ask button{min-height:44px;padding:8px 14px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
+.q{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.q>b{display:block}
+ .row{display:flex;gap:8px;align-items:center;margin:4px 0;font-family:var(--mono);min-width:0;flex-wrap:wrap}
+.row label{display:flex;gap:8px;align-items:center;min-width:0}
+main[data-scene="1"] .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+main[data-scene="1"] .row label{display:grid;grid-template-columns:auto minmax(0,1fr)}
+main[data-scene="1"] .row input{max-width:100%}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--host);margin:0}
+table.t{border-collapse:collapse;font-family:var(--mono);font-size:var(--fs-hint);width:100%;table-layout:fixed}
+table.t td,table.t th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+table.t td:first-child,table.t th:first-child{width:44%}
+table.t th{color:var(--mut);font-weight:600;font-family:var(--body)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.two>div{min-width:0}
+.two h3{margin:0 0 4px;font:600 var(--fs-body)/1.55 var(--body);color:var(--ink)}
+.two ol{margin:0;padding-left:20px}.two li{margin:0 0 4px}
+.cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:var(--fs-code)/1.45 var(--mono);margin:3px}
 .cl.in{background:var(--ink);color:var(--card)}.cl.pt{border-color:var(--host);box-shadow:0 0 0 3px var(--hostl)}
-pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:var(--fs-code)/1.6 var(--mono)}
-svg{display:block;width:100%;max-width:420px;height:auto}
-svg text{font:10px var(--mono);fill:var(--ink)}
-@media(max-width:760px){main{grid-template-columns:1fr;width:min(600px,calc(100% - 32px))}.two{grid-template-columns:1fr}.trainer-footer{width:min(600px,calc(100% - 32px))}}
-@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;text-align:center}.trainer-footer .nav{flex:1 1 0;padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font:var(--fs-code)/1.6 var(--mono)}
+pre.py .py-kw{color:#F68352}pre.py .py-fn{color:#A8CBE7}pre.py .py-num{color:#CDE0A8}
+.vis svg{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto}.vis svg text{font:12px var(--mono);fill:var(--ink)}
+#tb .row{display:grid;grid-template-columns:max-content minmax(0,90px) 16px;gap:8px}#tb input{max-width:100%!important}
+#tb .row>b{min-width:16px}
+.dynamic-copy,.seq-steps{display:grid;min-width:0;align-items:start}.dynamic-copy>div,.seq-steps>section{grid-area:1/1;min-width:0}.dynamic-copy>[aria-hidden="true"],.seq-steps>section:not(.is-current){visibility:hidden;pointer-events:none}
+#qq[data-locked]{pointer-events:none}#qq[data-locked] .opts button{color:var(--soft);border-color:var(--line);cursor:default}
+@media(min-width:1024px){main[data-scene="4"] .vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-content:start;align-items:start}main[data-scene="4"] .vis>#gr{grid-column:1;grid-row:1/span 4}main[data-scene="4"] .vis>.row,main[data-scene="4"] .vis>.feedback-slot,main[data-scene="4"] .vis>p,main[data-scene="4"] .vis>.q{grid-column:2;margin-top:0;margin-bottom:0}main[data-scene="4"] .vis>.q{align-self:start}}
+.seq-actions{display:flex;justify-content:flex-end;margin-top:8px}.seq-actions .nav{min-height:44px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:560px){main[data-scene="1"] .row label{grid-template-columns:1fr}table.t td,table.t th{padding:4px 6px}}
+@media(max-width:360px){.scene-bar{padding-inline:48px}}
+@media(prefers-reduced-motion:no-preference){.nav,.opts button,.ask button,.fs,.dots button{transition:transform 120ms ease-out}.nav:active:not(:disabled),.opts button:active,.ask button:active,.fs:active,.dots button:active:not(:disabled){transform:scale(.98)}}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+@media(min-width:1440px){main,.trainer-footer,.scene-bar{width:min(1440px,calc(100% - 96px))}}
+@media(max-width:1024px){main{gap:16px}.vis{padding:16px}}
+@media(max-width:680px){main,.trainer-footer,.scene-bar{width:min(600px,calc(100% - 32px))}main{padding:12px 0;gap:16px}.vis{padding:12px}.left p,.left ol,.left hr{max-width:none}}
+@media(max-width:560px){.trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trainer-footer span{grid-column:1/-1;grid-row:1;min-height:3em}.trainer-footer .nav{padding:8px 10px;white-space:normal;min-height:44px}.ask{grid-template-columns:minmax(0,1fr)}.ask button{width:100%}.opts button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+ .nav:active:not(:disabled),.opts button:active:not(:disabled),.ask button:active:not(:disabled),.fs:active,.dots button:active:not(:disabled){opacity:.82}}
 </style>
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
@@ -127,25 +160,46 @@ svg text{font:10px var(--mono);fill:var(--ink)}
 </section>
 </noscript>
 <h1 class="visually-hidden">Логические выражения. Графики</h1>
-<div class="scene-bar" data-embed-workspace><div class="dots" id="dots" role="group" aria-label="Индикаторы сцен"></div><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+<div class="scene-bar" data-embed-workspace><nav class="dots" id="dots" aria-label="Переход по сценам"></nav><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 <main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,e=document)=>e.querySelector(s),fmt=n=>n.toLocaleString('ru'),M=78125;
 function setfb(el,ok,h){el.className='fb '+(ok?'good':'badm');el.innerHTML=(ok?'✔ ':'✖ ')+h}
+function reserveFeedback(fb,correct,incorrect){
+ const slot=document.createElement('div');slot.className='feedback-slot';fb.before(slot);
+ for(const [ok,msg] of [[true,correct],[false,incorrect]]){
+  const dummy=document.createElement('div');dummy.dataset.reserve='';dummy.setAttribute('aria-hidden','true');setfb(dummy,ok,msg);slot.append(dummy);
+ }
+ slot.prepend(fb);
+}
 function quiz(el,q,o,c,ex,hint,ok){
  el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="opts">${o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div><div class="fb"></div></div>`);
- const box=el.lastElementChild,fb=$('.fb',box);
+ const box=el.lastElementChild,fb=$('.fb',box);fb.setAttribute('role','status');reserveFeedback(fb,ex,'Не совсем. '+hint);
  box.onclick=e=>{const b=e.target.closest('button');if(!b||box.dataset.d)return;
-  if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);ok()}else{b.classList.add('bad');setfb(fb,0,'Не совсем. '+hint)}}}
+  if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);box.querySelectorAll('.opts button').forEach(option=>{option.setAttribute('aria-disabled','true');option.tabIndex=-1});ok()}
+  else{b.classList.add('bad');b.setAttribute('aria-label',b.textContent+' — неверно');setfb(fb,0,'Не совсем. '+hint)}}}
 function ask(el,q,ans,ex,hint,ok,ph){
  el.insertAdjacentHTML('beforeend',`<div class="q"><b>${q}</b><div class="ask"><input inputmode="numeric" aria-label="Ответ" placeholder="${ph||'ответ'}"><button>Проверить</button></div><div class="fb"></div></div>`);
- const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);
- const chk=()=>{if(box.dataset.d)return;if(inp.value.replace(/\s/g,'')===ans){box.dataset.d=1;inp.disabled=true;setfb(fb,1,ex);ok()}else setfb(fb,0,hint)};
- $('button',box).onclick=chk;inp.onkeydown=e=>{if(e.key==='Enter')chk()}}
+ const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);fb.setAttribute('role','status');reserveFeedback(fb,ex,hint);
+ const chk=()=>{if(box.dataset.d)return;if(inp.value.replace(/\s/g,'')===ans){const focused=document.activeElement===inp;box.dataset.d=1;inp.disabled=true;inp.removeAttribute('aria-invalid');setfb(fb,1,ex);ok();
+  if(focused){const next=el.closest('.vis')?.querySelector('.seq-actions button:not(:disabled)')||$('#next:not(:disabled)')||$('button',box);next?.focus({preventScroll:true})}}
+  else{inp.setAttribute('aria-invalid','true');setfb(fb,0,hint)}};
+ $('button',box).onclick=chk;inp.oninput=()=>inp.removeAttribute('aria-invalid');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();chk()}}}
 const cnt=(n,f)=>{let c=0;return()=>{if(++c===n)f()}};
-function seq(v,st,ok){let i=0;const nx=()=>{if(i>=st.length){ok();return}const s=st[i++];v.insertAdjacentHTML('beforeend',`<p class="stx">${s.t}</p>`);s.a!==undefined?ask(v,s.q,s.a,s.e,s.h,nx):quiz(v,s.q,s.o,s.c,s.e,s.h,nx)};nx()}
+function seq(v,st,ok){
+ v.insertAdjacentHTML('beforeend','<div class="seq-steps"></div><div class="seq-actions"><button type="button" class="nav" disabled>Следующий шаг →</button></div>');
+ const steps=$('.seq-steps',v),advance=$('.seq-actions button',v);let i=0;
+ const show=(focus=false)=>{Array.from(steps.children).forEach((p,k)=>{p.classList.toggle('is-current',k===i);p.inert=k!==i;p.setAttribute('aria-hidden',String(k!==i))});advance.disabled=true;if(focus){const title=steps.children[i].querySelector('.stx');title.tabIndex=-1;title.focus({preventScroll:true})}};
+ st.forEach((step,k)=>{const panel=document.createElement('section');panel.innerHTML=`<p class="stx">${step.t}</p>`;steps.append(panel);const done=()=>{if(k===st.length-1){advance.style.visibility='hidden';ok()}else advance.disabled=false};step.a!==undefined?ask(panel,step.q,step.a,step.e,step.h,done):quiz(panel,step.q,step.o,step.c,step.e,step.h,done)});
+ advance.onclick=()=>{if(!advance.disabled&&i<st.length-1){i++;show(true)}};show();
+}
+function stableCopy(el,messages){
+ el.classList.add('dynamic-copy');const live=document.createElement('div');live.innerHTML=el.innerHTML;el.replaceChildren(live);
+ for(const html of messages){const reserve=document.createElement('div');reserve.setAttribute('aria-hidden','true');reserve.innerHTML=html;el.append(reserve)}
+ return live;
+}
 /* учебная модель: y+4x=25 */
 const X=x=>24+x*10,Y=y=>276-y*10,MP=[1,2,3,4,5,6].map(k=>[k,25-4*k]);
 function G(o){let s=`<svg viewBox="0 0 300 300" role="img" aria-label="${o.al}">`;
@@ -167,7 +221,7 @@ r(v,ok){v.innerHTML=`<div class="task-sheet"><p class="lead">Для какого
 S.push({t:'Читаем выражение',x:'Выражение — это две части, соединённые «или». Подставьте свои числа и посмотрите, как считается каждая часть. Попробуйте x = 1, y = 78121 и разные A.',
 r(v,ok){v.innerHTML=`<div class="big"><span class="pa">(78125 ≠ y+4x)</span> ∨ <span class="pb">(A>x) ∧ (A>y)</span></div><p>Операция ∧ («и») выполняется раньше ∨ («или»), поэтому вторая часть — это два условия сразу.</p><div class="row"><label>x<input class="inp" id="cx" type="number" value="1"></label><label>y<input class="inp" id="cy" type="number" value="78121"></label><label>A<input class="inp" id="ca" type="number" value="10"></label></div><div id="cr"></div>`;
  const up=()=>{const x=+$('#cx',v).value,y=+$('#cy',v).value,a=+$('#ca',v).value,p=M!==y+4*x,q=a>x&&a>y,r=$('#cr',v);r.className='fb '+(p||q?'good':'badm');r.innerHTML=`78125 ≠ ${y+4*x}: <b>${+p}</b> · (A>x)∧(A>y): <b>${+q}</b> · итог: <b>${p||q?'1 — истинно':'0 — ложно'}</b>`};
- v.oninput=up;up();
+ reserveFeedback($('#cr',v),'78125 ≠ 78125: <b>0</b> · (A>x)∧(A>y): <b>1</b> · итог: <b>1 — истинно</b>','78125 ≠ 78125: <b>0</b> · (A>x)∧(A>y): <b>0</b> · итог: <b>0 — ложно</b>');v.oninput=up;up();
  quiz(v,'Когда выражение с «или» ложно?',['когда обе части ложны','когда хотя бы одна часть ложна','когда обе части истинны'],0,'«Или» ложно только если ложны обе части: y+4x = 78125, и при этом A не больше x или не больше y. Именно такие пары (x; y) нам нужно «обезвредить».','Выражение с «или» истинно, если истинна хотя бы одна часть. Значит, ложным оно бывает в единственном случае.',ok)}});
 
 S.push({t:'Почему не перебором',x:'Можно написать три вложенных цикла: по A, по x и по y. Двигайте ползунок: смотрите, сколько шагов потребуется и сколько времени это займёт.',
@@ -175,7 +229,9 @@ r(v,ok){v.innerHTML=`<div class="row"><label>Диапазон чисел N = <b 
  const E=n=>n<1e7?fmt(Math.round(n)):(n/10**Math.floor(Math.log10(n))).toFixed(1)+'·10<sup>'+Math.floor(Math.log10(n))+'</sup>',
  T=s=>s<1?'меньше секунды':s<60?Math.round(s)+' с':s<3600?Math.round(s/60)+' мин':s<86400?Math.round(s/3600)+' ч':s<3.15e7?Math.round(s/86400)+' суток':(s/3.15e7).toFixed(1)+' лет',
  L=[['Один цикл (по x)',n=>n,'O(N)'],['Два цикла (x, y)',n=>n*n,'O(N²)'],['Три цикла (A, x, y)',n=>n**3,'O(N³)']];
- const up=()=>{const n=+$('#nn',v).value;$('#nv',v).textContent=fmt(n);$('#nt',v).innerHTML=`<table class="t"><tr><th>Способ</th><th>Шагов</th><th>Время</th></tr>${L.map(([a,f,o])=>`<tr><td>${a}<br>${o}</td><td>${E(f(n))}</td><td>${T(f(n)/1e8)}</td></tr>`).join('')}</table><p style="font-size:var(--fs-hint);color:var(--mut)">Считаем 100 млн шагов в секунду — это быстрее, чем Python.</p>`};
+ const table=n=>`<table class="t"><tr><th>Способ</th><th>Шагов</th><th>Время</th></tr>${L.map(([a,f,o])=>`<tr><td>${a}<br>${o}</td><td>${E(f(n))}</td><td>${T(f(n)/1e8)}</td></tr>`).join('')}</table><p style="font-size:var(--fs-hint);color:var(--mut)">Считаем 100 млн шагов в секунду — это быстрее, чем Python.</p>`;
+ const nt=stableCopy($('#nt',v),[1,10,100,1000,1800,10000,78125].map(table));
+ const up=()=>{const n=+$('#nn',v).value;$('#nv',v).textContent=fmt(n);nt.innerHTML=table(n)};
  $('#nn',v).oninput=up;up();
  quiz(v,'N увеличили в 2 раза. Во сколько раз дольше работает тройной цикл?',['в 2 раза','в 6 раз','в 8 раз'],2,'2·2·2 = 8. Для N = 78 125 получается около 4,8·10<sup>14</sup> шагов — это примерно 55 суток работы. Есть и хорошая новость: один цикл по x справится мгновенно, но чтобы его написать, нужно уже знать идею решения. Её мы и найдём.','Три цикла, и в каждом чисел стало вдвое больше: 2·2·2.',ok)}});
 
@@ -183,12 +239,18 @@ S.push({t:'График: строим точки',x:'Возьмём учебно
 r(v,ok){const got=[];v.innerHTML=`<p class="stx">Опасны только пары с y + 4x = 25. Для каждого x найдите y.</p><div class="two"><div id="tb"></div><div id="gr"></div></div><div id="qq"></div>`;
  $('#tb',v).innerHTML=[1,2,3,4,5,6].map(k=>`<label class="row">x = ${k}, y = <input class="inp" data-k="${k}" inputmode="numeric" aria-label="y при x = ${k}" style="max-width:90px"><b></b></label>`).join('');
  const draw=()=>$('#gr',v).innerHTML=G({pts:got.map(k=>[k,25-4*k]),line:got.length===6,al:'Точки, для которых y + 4x = 25'});draw();
- $('#tb',v).oninput=e=>{const i=e.target,k=+i.dataset.k;if(!k||got.includes(k)||i.value.trim()!==String(25-4*k))return;i.disabled=true;i.nextElementSibling.textContent=' ✔';got.push(k);draw();
-  if(got.length===6)quiz($('#qq',v),'Почему нельзя взять x = 7?',['тогда y = −3, а y должен быть положительным','x должен быть чётным','тогда y — дробное'],0,'Точки лежат на отрезке прямой y = 25 − 4x, только там, где x ≥ 1 и y ≥ 1. Целые точки — это ровно шесть найденных.','Подставьте x = 7 в y = 25 − 4x.',ok)}}});
+ const qq=$('#qq',v);qq.dataset.locked='';qq.inert=true;qq.setAttribute('aria-hidden','true');
+ quiz(qq,'Почему нельзя взять x = 7?',['тогда y = −3, а y должен быть положительным','x должен быть чётным','тогда y — дробное'],0,'Точки лежат на отрезке прямой y = 25 − 4x, только там, где x ≥ 1 и y ≥ 1. Целые точки — это ровно шесть найденных.','Подставьте x = 7 в y = 25 − 4x.',ok);
+ $('#tb',v).oninput=e=>{const i=e.target,k=+i.dataset.k;if(!k||got.includes(k)||i.value.trim()!==String(25-4*k))return;
+  const focused=document.activeElement===i;i.disabled=true;i.nextElementSibling.textContent=' ✔';got.push(k);draw();
+  if(got.length===6){delete qq.dataset.locked;qq.inert=false;qq.removeAttribute('aria-hidden');if(focused){const title=qq.querySelector('.q>b');title.tabIndex=-1;title.focus({preventScroll:true})}}
+  else if(focused){const next=$('#tb input:not(:disabled)',v);next?.focus({preventScroll:true})}
+ }}});
 
 S.push({t:'График: квадрат',x:'Условия A>x и A>y задают квадрат со стороной A. Точка внутри квадрата — выражение для неё истинно. Точка на границе или снаружи — ложно. Двигайте A.',
 r(v,ok){v.innerHTML=`<div class="row"><label>A = <b id="av">10</b></label><input type="range" id="as" min="0" max="26" value="10" aria-label="A"></div><div id="gr"></div><div class="fb" id="cc"></div><p style="font-size:var(--fs-hint);color:var(--mut)">Тёмные точки — внутри квадрата, оранжевые — вне его. Пунктир — диагональ y = x: прямая пересекает её в точке (5; 5), левее неё точек выше диагонали, их ограничивает y.</p>`;
  const up=()=>{const a=+$('#as',v).value,out=MP.filter(([x,y])=>!(x<a&&y<a)).length;$('#av',v).textContent=a;$('#gr',v).innerHTML=G({pts:MP,line:1,A:a,diag:1,al:'Квадрат со стороной A и точки прямой'});const c=$('#cc',v);c.className='fb '+(out?'badm':'good');c.innerHTML=out?`Точек вне квадрата: <b>${out}</b> — для них выражение ложно`:'Все точки внутри квадрата — выражение истинно'};
+ reserveFeedback($('#cc',v),'Все точки внутри квадрата — выражение истинно','Точек вне квадрата: <b>6</b> — для них выражение ложно');
  $('#as',v).oninput=up;up();
  ask(v,'Наименьшее целое A, при котором все 6 точек внутри (для числа 25):','22','Самая «высокая» точка — (1; 21). Нужно A > 21, значит A = 22.','Найдите точку с наибольшей координатой: чтобы она оказалась строго внутри, A должно быть больше этой координаты.',ok)}});
 
@@ -196,6 +258,7 @@ S.push({t:'График: настоящие числа',x:'Теперь наст
 r(v,ok){v.innerHTML=`<div class="two"><div id="gr"></div><div><div class="row"><label>A = <b id="av"></b></label><input type="range" id="as" min="78116" max="78128" value="78120" aria-label="A"></div><div id="ln"></div><div class="fb" id="cc"></div></div></div>`;
  const up=()=>{const a=+$('#as',v).value;$('#av',v).textContent=a;$('#gr',v).innerHTML=R(a);let h='';for(let n=78116;n<=78128;n++)h+=`<span class="cl ${n<a?'in':''} ${n===78121?'pt':''}">${n}</span>`;$('#ln',v).innerHTML=h+'<p style="font-size:var(--fs-hint);color:var(--mut)">Тёмные — значения y строго ниже верхней стороны квадрата. Оранжевая рамка — y точки (1; 78121).</p>';
   const c=$('#cc',v),good=a>78121;c.className='fb '+(good?'good':'badm');c.innerHTML=good?'78121 < A: точка (1; 78121) внутри. Остальные точки прямой ближе к началу, выражение истинно при всех x, y.':'78121 ≥ A: при x = 1, y = 78121 выражение ложно (A>y не выполнено).'};
+ reserveFeedback($('#cc',v),'78121 < A: точка (1; 78121) внутри. Остальные точки прямой ближе к началу, выражение истинно при всех x, y.','78121 ≥ A: при x = 1, y = 78121 выражение ложно (A>y не выполнено).');
  $('#as',v).oninput=up;up();
  ask(v,'Наименьшее целое A:','78122','A = 78122: при A = 78121 точка (1; 78121) оказывается на границе, а неравенство A>y строгое.','Нужно A строго больше 78121.',ok)}});
 
@@ -216,6 +279,7 @@ r(v,ok){v.innerHTML=`<pre class="py">def works(a):
         if not (a > x and a > y):
             return False, (x, y)
     return True, None</pre><div class="ask"><input id="ci" inputmode="numeric" aria-label="A" placeholder="A, например 78121"><button>Проверить</button></div><div class="fb" id="cr"></div>`;
+ $('#cr',v).setAttribute('role','status');reserveFeedback($('#cr',v),'A = 100 000: выражение истинно при всех x, y. Но не наименьшее: попробуйте меньше.','A = 78 121: контрпример x = 1, y = 78 121.');
  const run=()=>{const a=+$('#ci',v).value.replace(/\s/g,'');if($('#ci',v).value.trim()===''||!Number.isInteger(a)||a<0){setfb($('#cr',v),0,'Введите целое неотрицательное число.');return}
   for(let x=1;x<=19531;x++){const y=M-4*x;if(!(a>x&&a>y)){setfb($('#cr',v),0,`A = ${fmt(a)}: контрпример x = ${x}, y = ${fmt(y)}.`);return}}
   setfb($('#cr',v),1,`A = ${fmt(a)}: выражение истинно при всех x, y.`+(a===78122?' Это наименьшее из таких A.':' Но не наименьшее: попробуйте меньше.'));ok()};
@@ -225,20 +289,63 @@ S.push({t:'Шпаргалка',x:'Два способа в коротком ви
 r(v,ok){v.innerHTML=`<div class="two"><div><h3>Графический способ</h3><ol><li>Выражение ложно только при y + 4x = 78125 вне квадрата.</li><li>Нарисуйте прямую y = 78125 − 4x при x ≥ 1, y ≥ 1.</li><li>A>x и A>y — квадрат со стороной A от начала координат; граница не входит.</li><li>Все точки прямой должны быть внутри квадрата.</li><li>Найдите точку с наибольшей координатой: (1; 78121).</li><li>A > 78121, значит A = 78122.</li></ol></div><div><h3>Аналитический способ</h3><ol><li>Запишите: если y + 4x = 78125, то A>x и A>y.</li><li>y = 78125 − 4x; из y ≥ 1 следует x ≤ 19531.</li><li>Наибольшее y — при x = 1: 78121, то есть A > 78121.</li><li>Наибольшее x = 19531, то есть A > 19531 (слабее).</li><li>Берём более строгое: A > 78121, A = 78122.</li></ol></div></div><p class="stx">Типичные ошибки</p><p>Взять x = 0 (тогда y = 78125 и получится 78126). Заменить строгое неравенство нестрогим (получится 78121). Решать перебором — это 55 суток вместо одной формулы.</p>`;ok()}});
 
 const E=["Нужно найти наименьшее A, при котором выражение истинно для всех целых положительных x и y сразу. Таких пар бесконечно много. Чтобы сузить поиск, определите, когда выражение может быть ложным.", "Выражение состоит из двух частей, соединённых «или» (∨). Первая: 78125 ≠ y+4x. Вторая: (A>x) ∧ (A>y); «и» связывает сильнее «или». «Или» ложно только тогда, когда ложны обе части. Значит, опасны лишь пары, где y+4x = 78125: у них первая часть ложна, и всё решает вторая.", "Идея «в лоб»: перебирать A = 0, 1, 2…, а для каждого A проверять все пары x и y. Это три вложенных цикла, и шаги перемножаются: N·N·N = N³. O(N) значит «шагов столько же, сколько N», O(N³) — «в N² раз больше». Компьютер делает около 100 миллионов простых шагов в секунду, и этого не хватает.", "Каждая пара (x; y) — точка на плоскости. Нас интересуют точки, где y+4x равно числу из условия. Чтобы видеть всю картину, берём учебное число 25 вместо 78125. Из y + 4x = 25 получаем y = 25 − 4x, а x и y должны быть целыми и не меньше 1.", "Условия A>x и A>y вместе означают: точка лежит внутри квадрата со стороной A. Граница не входит, ведь неравенства строгие. Выражение ложно у тех опасных точек, что остались вне квадрата. Пунктир y = x — диагональ: выше неё точку ограничивает y, ниже — x.", "Те же рассуждения для числа 78125. Прямая y = 78125 − 4x идёт от (1; 78121) до (19531; 1) и пересекает диагональ в точке (15625; 15625). Левее неё точки выше диагонали, их ограничивает y, правее — x, но x не больше 19531. Самая «дальняя» точка — (1; 78121). Справа лупа около этого значения.", "Аналитический способ даёт тот же вывод, но формулами. Выражение ложно только при y+4x = 78125 вне квадрата, значит, нужно, чтобы из этого равенства следовали оба неравенства. Выразим y и найдём, в каких пределах меняется x.", "Теперь сравним A с самыми большими x и y на прямой. Если A больше них, то оно больше и всех остальных. Функция y = 78125 − 4x убывает с ростом x, поэтому наибольшее y достигается при наименьшем x.", "Когда идея понятна, код получается простым: y вычисляется по формуле, остаётся один цикл по x — около 19 тысяч шагов, то есть мгновенно. Функция ищет контрпример: пару, для которой A>x и A>y не выполнено.", "Два способа в сжатом виде. Графический показывает, почему ответ именно такой, аналитический быстрее на экзамене. Общее правило для строгих неравенств: A = (наибольшая координата точки прямой) + 1."],I=[["Прочитайте условие.", "Обратите внимание на слова «наименьшее», «целое неотрицательное», «при любых положительных».", "Нажмите «Дальше»."], ["Оставьте x = 1, y = 78121 и меняйте A: при каком A итог станет 1?", "Поставьте y = 5: итог всегда 1? Почему?", "Ответьте на вопрос под калькулятором."], ["Поставьте N = 1 000, затем N = 78 125 и сравните время в трёх строках.", "Найдите N, при котором тройной цикл ещё укладывается в минуту (около 1 800).", "Ответьте на вопрос про удвоение N."], ["В каждой строке введите y по формуле y = 25 − 4x.", "Следите, как точки появляются на графике и выстраиваются в прямую.", "Ответьте на вопрос про x = 7."], ["Двигайте ползунок A и следите за числом точек вне квадрата.", "Найдите наименьшее A, при котором таких точек нет.", "Определите, какая точка входит в квадрат последней, и введите A."], ["Поставьте A = 78121 и прочитайте сообщение под лупой.", "Увеличьте A на 1 и сравните сообщения.", "Введите наименьшее целое A."], ["Отвечайте на вопросы по порядку: следующий шаг появится после верного ответа.", "В шаге 2 решите 4x ≤ 78124 и введите наибольшее целое x."], ["Подставьте x = 1 в y = 78125 − 4x.", "Сравните два условия и выберите более строгое.", "Запишите наименьшее целое A."], ["Введите A = 78121 и найдите контрпример.", "Введите A = 78122: контрпримеров быть не должно.", "Введите A = 20000 и посмотрите, какая пара не подошла."], ["Прочитайте оба списка и сравните шаги.", "Проверьте правило на числе 81 вместо 78125: должно получиться 78."]];
-let cur=0;const dn=Array(S.length).fill(0),tot=S.filter(s=>!s.intro).length;
-function go(i, source='footer'){
- if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
- cur=i;const s=S[i],no=S.slice(0,i+1).filter(s=>!s.intro).length;
- $('#left').innerHTML=`<div class="n">${s.intro?'Задание 15 ЕГЭ · разбор':`Сцена ${no} из ${tot}`}</div><h1>${s.t}</h1><div class="lb">Объяснение</div><p>${E[i]}</p><hr><div class="lb">Что сделать</div><ol>${I[i].map(t=>`<li>${t}</li>`).join('')}</ol>`;
- const v=$('#vis'),nv=v.cloneNode(false);nv.innerHTML='';v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});upd();
- sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left h1, #left h2'),panel:$('#left').parentElement});
+let cur=0,unlocked=0;const dn=Array(S.length).fill(0),cachedViews=[];
+const dots=$('#dots');
+S.forEach((scene,i)=>{
+ const button=document.createElement('button');button.type='button';
+ button.dataset.scene=i;button.title=scene.t;button.setAttribute('aria-label',scene.t);
+ button.onclick=()=>go(i,'navigation');dots.append(button);
+});
+function highlightPython(pre){
+ if(!pre)return;
+ const tokens=/(?:'[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*")|\b(?:def|for|in|if|else|not|and|or|return|True|False|None)\b|\b(?:works|open|map|int|range|print|max|sorted|readline|split|append|index)(?=\s*\()|\b\d+(?:\.\d+)?\b/g;
+ const sources=[...pre.childNodes,...Array.from(pre.querySelectorAll('.hole.fill')).flatMap(el=>Array.from(el.childNodes))];
+ for(const node of sources){
+  if(node.nodeType!==Node.TEXT_NODE)continue;
+  const value=node.textContent,fragment=document.createDocumentFragment();let last=0;
+  for(const match of value.matchAll(tokens)){
+   fragment.append(value.slice(last,match.index));const part=document.createElement('span');part.textContent=match[0];
+   part.className=/^['"]/.test(match[0])?'py-string':/^\d/.test(match[0])?'py-num':/^(def|for|in|if|else|not|and|or|return|True|False|None)$/.test(match[0])?'py-kw':'py-fn';
+   fragment.append(part);last=match.index+match[0].length;
+  }
+  if(last){fragment.append(value.slice(last));node.replaceWith(fragment)}
+ }
 }
-function upd(){$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<i class="${i===cur?'c':dn[i]?'d':''}"></i>`).join('');
- $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||cur===S.length-1;$('#next').textContent=cur===S.length-1?'Конец':'Дальше →';
- $('#hint').textContent=S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
+function go(i, source='footer'){
+ if(i<0 || i>=S.length || (source!=='initial' && (i===cur || i>unlocked))) return;
+ if(source==='initial')unlocked=i;
+ cur=i;$('main').dataset.scene=i;const s=S[i];
+ $('#left').innerHTML=`${s.intro?'<div class="n">Задание 15 ЕГЭ · разбор</div>':''}
+  <h2 class="scene-title">${s.t}</h2><h3>Объяснение</h3><p>${E[i]}</p>
+  <hr><h3>Что сделать</h3><ol>${I[i].map(step=>`<li>${step}</li>`).join('')}</ol>`;
+ const current=$('#vis');
+ if(cachedViews[i]){
+  if(current!==cachedViews[i])current.replaceWith(cachedViews[i]);
+ }else{
+  const nv=current.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');current.replaceWith(nv);cachedViews[i]=nv;
+  s.r(nv,()=>{dn[i]=1;upd()});
+  if(i===8)highlightPython(nv.querySelector('pre.py'));
+ }
+ upd();
+ sceneNavigation.finish(i,source,{anchor:dots,heading:$('#left .scene-title'),panel:$('#left').parentElement,nav:null});
+}
+function upd(){
+ if(dn[cur])unlocked=Math.max(unlocked,Math.min(cur+1,S.length-1));
+ Array.from(dots.children).forEach(button=>{
+  const i=Number(button.dataset.scene);
+  button.disabled=i>unlocked;
+  button.classList.toggle('c',i===cur);button.classList.toggle('d',!!dn[i]&&i!==cur);
+  if(i===cur)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+  button.setAttribute('aria-label',S[i].t+(dn[i]?' — выполнено':button.disabled?' — пока недоступно':''));
+ });
+ const last=cur===S.length-1,complete=last&&!!dn[cur];
+ $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||last;$('#next').textContent=complete?'✓ Завершено':last?'Конец':'Дальше →';$('#next').classList.toggle('complete',complete);
+ $('#hint').textContent=complete?'Разбор завершён':S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'
+}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
 const fsBtn=$('#fs');
 if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
 else fsBtn.hidden=true;
+document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';fsBtn.title=label;fsBtn.setAttribute('aria-label',label)});
 go(sceneNavigation.initial(S.length),'initial');
 </script></body></html>

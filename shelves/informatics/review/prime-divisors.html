@@ -30,73 +30,66 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--host:#E85416;--hostl:rgba(246,131,82,.3);--line:rgba(48,50,54,.16);--soft:#6F7378;--acc2:#F68352;--oi:#A14214;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#E85416;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{min-height:100%;margin:0}html{overflow-anchor:none}body{height:auto;min-height:100vh}
 body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
-.scene-bar{position:relative;display:flex;justify-content:center;align-items:center;gap:12px;padding:7px 16px 1px}
-.scene-frame{position:relative}
-.scene-frame:has(.fs:not([hidden])){margin-right:clamp(0px,calc(734px - 50vw),22px)}
-.fs{position:absolute;top:0;left:calc(100% + 12px);width:34px;height:34px;min-height:0;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:600 18px/1 var(--mono)}
-@media(max-width:760px){.scene-frame:has(.fs:not([hidden])){margin-right:clamp(0px,calc(354px - 50vw),38px)}}
+.scene-bar{position:relative;display:flex;align-items:flex-start;justify-content:center;width:min(1360px,calc(100% - 64px));min-height:44px;margin:0 auto;padding:12px 52px 4px;background:transparent}
+.fs{position:absolute;right:0;top:0;width:44px;height:44px;min-height:44px;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:600 18px/1 var(--mono)}
 .fs:hover{border-color:var(--ink);color:var(--ink)}
-.scene-nav{flex:1;max-width:490px;min-width:0;text-align:center}
-.scene-nav small,.scroll-tip,.copy-status{font-size:var(--fs-hint);color:var(--mut)}
-.scroll-tip{margin:0 0 6px}
-.copy-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.copy-tools .nav{font-size:var(--fs-hint);padding:8px 12px}
 #site-page-content:fullscreen{background:var(--bg);overflow:auto}
-.dots{display:flex;gap:3px;flex-wrap:nowrap;justify-content:center;width:100%;max-width:490px}
-.dots button{position:relative;flex:1 1 0;min-width:0;max-width:26px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
-.dots button::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:var(--line)}
-.dots button.d::before{background:var(--ink)}.dots button.c::before{background:var(--host)}
-.dots button:hover::before{background:var(--soft)}
-.dots button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:4px}
-main{flex:1;display:grid;grid-template-columns:minmax(240px,.8fr) 1.7fr;gap:28px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:24px 0;overflow:visible;align-items:start;min-width:0}
+.dots{display:flex;gap:clamp(4px,1vw,6px);max-width:100%;min-width:0}
+.dots button{appearance:none;position:relative;display:block;border:0;padding:0;min-width:0;min-height:0;width:clamp(12px,5vw,28px);height:6px;flex-shrink:1;border-radius:3px;background:rgba(48,50,54,.16)}
+.dots button:disabled{opacity:1;cursor:default}.dots button::after{content:"";position:absolute;inset:-12px -2px -26px}.dots button:focus-visible{outline-offset:3px}.dots button.d{background:var(--ink)}.dots button.c{background:var(--host)}
+main{flex:none;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr);gap:24px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:16px 0;overflow:visible;align-items:start;min-width:0}
 main>div{min-width:0}
-.left h1{font:500 clamp(1.25rem,3vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.04em;margin:0 0 14px;overflow-wrap:break-word}
+.left h2.scene-title{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.035em;margin:0 0 12px;hyphens:auto;overflow-wrap:break-word}.left h2.scene-title:focus{outline:none}
 .left .n{font:600 var(--fs-meta)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.left p{color:var(--mut);margin:0 0 10px;max-width:40ch;font-size:var(--fs-body)}
-.left .lb{font:600 var(--fs-meta)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--oi);margin:0 0 6px}
-.left hr{border:0;border-top:3px solid var(--ink);margin:18px 0 14px;max-width:40ch}
-.left ol{margin:0;padding-left:22px;max-width:40ch;color:var(--ink);font-size:var(--fs-body)}.left li{margin:0 0 6px}
-.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px;box-shadow:6px 6px 0 var(--ink);animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.trainer-footer{display:flex;align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:14px 0}
-.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);margin-right:auto}
+.left p{color:var(--mut);margin:0;max-width:40ch;font-size:var(--fs-body);line-height:1.55}
+.left h3{font:600 var(--fs-body)/1.55 var(--body);color:var(--orange-ink);margin:0 0 4px}
+.left hr{border:0;border-top:3px solid var(--ink);margin:16px 0 12px;max-width:40ch}
+.left ol{margin:0;padding-left:20px;max-width:40ch;color:var(--mut);font-size:var(--fs-body)}
+.left li{margin:0 0 4px}.left li:last-child{margin-bottom:0}
+.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:20px;box-shadow:6px 6px 0 var(--ink);min-width:0;overflow-wrap:anywhere}
+
+.trainer-footer{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) minmax(0,160px);align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:8px 0 16px}.trainer-footer .nav{width:100%;min-width:0;text-align:center}
+.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);line-height:1.5;min-width:0;text-align:center}
 button{font:inherit;cursor:pointer}
-.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;font-weight:600}
-.nav.go{border-color:var(--host);color:var(--oi)}
-.nav:hover{border-color:var(--host);color:var(--oi)}
-.nav:disabled{border-color:var(--soft);color:var(--soft);cursor:not-allowed}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.mono,code{font-family:var(--mono)}
-.big{font:600 clamp(1.125rem,2.6vw,var(--fs-hero))/1.4 var(--mono);margin-bottom:10px}
-.pa{background:var(--hostl);padding:0 6px;border-radius:4px}.pb{background:var(--bg);padding:0 6px;border-radius:4px}
-.task-sheet{max-width:74ch}.task-sheet p{margin:0 0 12px;color:var(--mut)}.task-sheet .lead{color:var(--ink);font-size:var(--fs-body)}
-.stx{margin:14px 0 4px;font-weight:600}
-.fb{margin-top:10px;font-size:var(--fs-hint)}
+.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:var(--card);border-radius:6px;font-weight:600}
+.nav.go{background:var(--host);border-color:var(--ink);color:var(--card)}
+.nav:hover{border-color:var(--host)}
+.nav.go:hover{background:var(--orange-ink)}
+.trainer-footer .nav{background:transparent;color:var(--ink)}
+.trainer-footer .nav.go{background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
+.trainer-footer .nav.go:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange-ink);outline-offset:3px}
+.nav:disabled{opacity:.35;cursor:not-allowed}
+.trainer-footer .nav:disabled{border-color:var(--soft);color:var(--soft);opacity:1}
+.trainer-footer .nav.complete:disabled{border-color:transparent;color:var(--ink)}
+@media(prefers-contrast:more){.left h3,.pl span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--host);text-underline-offset:3px}.trainer-footer .nav:disabled{color:var(--mut)}}
+code,.mono{font-family:var(--mono)}
+.fb{margin-top:8px;padding:0;min-height:0;font-size:var(--fs-hint);line-height:1.5}.fb:empty{display:none}
+.feedback-slot{display:grid;min-width:0}.feedback-slot>.fb{grid-area:1/1}.feedback-slot>.fb:empty{display:block}.feedback-slot>.fb[data-reserve]{visibility:hidden;pointer-events:none}
 .fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
-.fb.good{background:var(--bg);border-color:var(--ink)}.fb.badm{background:var(--hostl);border-color:var(--host)}
-.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.opts button{max-width:100%;padding:9px 16px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:var(--fs-code)/1.45 var(--mono)}
+.fb.good{background:var(--bg);border-color:var(--ink)}
+.fb.badm{background:rgba(246,131,82,.13);border-color:var(--host);color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}.opts:empty{display:none}
+.opts button{max-width:100%;min-width:44px;min-height:44px;overflow-wrap:anywhere;padding:8px 12px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}
 .opts button:hover{border-color:var(--ink)}
-.opts button.ok{background:var(--ink);color:var(--card)}.opts button.bad{background:var(--host);color:var(--card);border-color:var(--host)}
-.ask{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.ask input,.inp{font:var(--fs-body)/1.55 var(--mono);padding:9px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 140px;width:100%;max-width:200px}
-.ask button{padding:9px 18px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
-.q{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}.q>b{display:block}
-.row{display:flex;gap:10px;align-items:center;margin:6px 0;font-family:var(--mono);flex-wrap:wrap}
-.row label{display:flex;gap:6px;align-items:center}
-input[type=range]{width:100%;accent-color:var(--host)}
-table.t{border-collapse:collapse;font:var(--fs-code)/1.45 var(--mono);width:100%}
-table.t td,table.t th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
-table.t th{color:var(--mut);font-family:var(--body)}
+.opts button.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.opts button.bad{background:rgba(82,85,90,.14);color:var(--mut);border-color:var(--soft)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:stretch}
+.ask input,.inp{font:var(--fs-body)/1.45 var(--mono);min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 180px}
+.ask button{min-height:44px;padding:8px 14px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
+.q{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
+.q>b{display:block}
 .conclusion h2{font-size:var(--fs-body)}
 @media(min-width:761px){.conclusion .two{grid-template-columns:2fr 3fr}}
 .conclusion pre{width:fit-content;max-width:100%;padding:8px 12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
-.two h3{margin:0 0 6px;font:600 var(--fs-hint) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--oi)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}.two>div{min-width:0}
+.two h3{margin:0 0 4px;font:600 var(--fs-body)/1.55 var(--body);color:var(--ink)}
 .two ol{margin:0;padding-left:20px}.two li{margin:0 0 8px}
 .cheat.two{margin:0;gap:14px}
 .cheat>div{min-width:0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
@@ -109,13 +102,10 @@ table.t th{color:var(--mut);font-family:var(--body)}
 .cl{display:inline-block;padding:6px 8px;border:2px solid var(--soft);border-radius:6px;font:var(--fs-code)/1.45 var(--mono);margin:3px}
 .cl.in{background:var(--ink);color:var(--card)}.cl.pt{border-color:var(--host);box-shadow:0 0 0 3px var(--hostl)}
 pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:8px 0;overflow:auto;font:var(--fs-code)/1.45 var(--mono)}
-svg{display:block;width:100%;max-width:420px;height:auto}
-svg text{font:10px var(--mono);fill:var(--ink)}
-@media(max-width:760px){main{grid-template-columns:1fr;width:min(600px,calc(100% - 32px))}.two{grid-template-columns:1fr}.trainer-footer{width:min(600px,calc(100% - 32px))}}
-@media(max-width:560px){.trainer-footer{flex-wrap:wrap;row-gap:10px}.trainer-footer span{order:-1;flex:1 0 100%;text-align:center}.trainer-footer .nav{flex:1 1 0;padding:10px 14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-h2{font:500 clamp(20px,2.4vw,var(--fs-title))/1.16 var(--heading);margin:0 0 12px}h3{font:500 var(--fs-body)/1.16 var(--heading);letter-spacing:-.02em}
-.vis section{margin-bottom:22px}dd{margin:0 0 8px}
+ .vis svg{display:block;width:100%;max-width:420px;height:auto}
+ .vis svg text{font:12px var(--mono);fill:var(--ink)}
+.vis h2,.vis h3{font:600 var(--fs-body)/1.55 var(--body);margin:0 0 8px}
+.vis section{margin:0 0 16px}.vis section:last-child{margin-bottom:0}.vis p{margin:8px 0 12px}.vis p:last-child{margin-bottom:0}dd{margin:0 0 8px}
 .lines{margin:0;display:grid;gap:0}
 .code-note summary{display:flex;align-items:center;gap:.5em;cursor:pointer;list-style:none;font:600 var(--fs-body)/1.55 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .code-note summary::-webkit-details-marker{display:none}
@@ -126,7 +116,7 @@ h2{font:500 clamp(20px,2.4vw,var(--fs-title))/1.16 var(--heading);margin:0 0 12p
 .lines dt{margin:0 0 4px}
 .lines dt code{font:600 var(--fs-code)/1.4 var(--mono);background:transparent;padding:0}
 .lines dd{margin:0;color:var(--mut);font-size:var(--fs-hint);line-height:1.55}
-.walk{margin:10px 0 18px;display:grid;gap:14px}
+.walk{margin:10px 0 18px;display:grid;gap:12px}
 .method-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .method-cards>div{overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
 .method-cards b,.method-cards small{display:block}
@@ -137,15 +127,14 @@ h2{font:500 clamp(20px,2.4vw,var(--fs-title))/1.16 var(--heading);margin:0 0 12p
 }
 .steps{border:2px solid var(--ink);border-radius:6px;padding:14px 16px;background:var(--bg);box-shadow:4px 4px 0 var(--line)}
 .steps h3{margin:0 0 6px}
-.steps .lead{margin:0 0 10px;color:var(--mut);font-size:var(--fs-hint)}
-.step-meta{margin:0 0 8px;font:600 var(--fs-meta)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--oi)}
-.step{min-height:104px}
-.step[hidden]{display:none}
+.steps .lead{margin:0 0 8px;color:var(--mut);font:400 var(--fs-body)/1.55 var(--body)}
+.step-meta{margin:0 0 8px;font:600 var(--fs-meta)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
+.step-panels{display:grid;min-width:0;align-items:start}.step-panels>.step{grid-area:1/1;min-width:0}.step-panels>.step:not(.current){visibility:hidden;pointer-events:none}.step{min-height:0}
 .step .lines>div{border-left-color:var(--host);background:var(--card)}
 .step .lines dt code{font-size:var(--fs-code)}
-.step-nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.step-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
 .step-nav .nav{min-height:44px;padding:8px 14px;font-size:var(--fs-hint)}
-.step-nav .step-next:disabled{display:none}
+.step-nav .nav:disabled{opacity:1;color:var(--soft);border-color:var(--soft)}.step-nav .nav.go{background:transparent;border-color:var(--host);color:var(--ink)}.step-nav .nav.go:disabled{border-color:var(--soft);color:var(--soft)}
 pre.pin{max-height:58vh}
 @media(max-width:760px){pre.pin{max-height:42vh}}
 .dict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
@@ -154,10 +143,36 @@ pre.pin{max-height:58vh}
 .dict summary{font:600 var(--fs-body)/1.4 var(--mono);padding:12px 14px;cursor:pointer}
 .dict details>div{padding:0 14px 12px;font-size:var(--fs-hint);color:var(--mut)}
 pre{background:var(--ink);color:var(--card);padding:12px 0;border-radius:6px;overflow:auto;font:var(--fs-code)/1.5 var(--mono);margin:10px 0}
-pre span{display:block;padding:0 14px;min-height:1.5em}pre .on{background:var(--acc2);color:var(--ink)}
-.cells{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.c{min-width:40px;padding:4px 8px;text-align:center;border:2px solid var(--soft);border-radius:6px;font:var(--fs-code)/1.45 var(--mono);transition:transform .25s,background .25s}
-.c.now{background:var(--acc2);transform:scale(1.12)}.c.yes{background:var(--ink);color:var(--card)}.c.no{text-decoration:line-through;border-style:dashed}
-.say{min-height:5em}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+pre>.code-line{display:block;padding:0 14px;min-height:1.5em;width:max-content;min-width:100%}pre>.code-line.on{background:var(--acc2);color:var(--ink)}pre>.code-line.on .py-kw,pre>.code-line.on .py-fn,pre>.code-line.on .py-num,pre>.code-line.on .py-string,pre>.code-line.on .py-comment{color:var(--ink)}
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.c{min-width:40px;padding:4px 8px;text-align:center;border:2px solid var(--soft);border-radius:6px;font:var(--fs-code)/1.45 var(--mono);}
+.c.now{background:var(--acc2)}.c.yes{background:var(--ink);color:var(--card)}.c.no{text-decoration:line-through;border-style:dashed}
+.say{margin:8px 0 12px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+@media(min-width:1440px){main,.trainer-footer,.scene-bar{width:min(1440px,calc(100% - 96px))}}
+@media(max-width:1024px){main{gap:16px}.vis{padding:16px}}
+@media(max-width:680px){main,.trainer-footer,.scene-bar{width:min(600px,calc(100% - 32px))}main{padding:12px 0;gap:16px}.vis{padding:12px}.left p,.left ol,.left hr{max-width:none}}
+@media(max-width:560px){.trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trainer-footer span{grid-column:1/-1;grid-row:1;min-height:3em}.trainer-footer .nav{padding:8px 10px;white-space:normal;min-height:44px}.ask{grid-template-columns:minmax(0,1fr)}.ask button{width:100%}.opts button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.scene-bar .dots{max-width:100%}
+@media(max-width:680px){.dots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:16px 4px;width:100%}.dots button{width:100%;max-width:28px;height:6px}.dots button::after{inset:-8px -2px}.scene-bar{align-items:center}}
+@media(max-width:360px){.scene-bar{padding-inline:48px}}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+@media(max-width:560px){table.t td,table.t th{padding:4px 6px}.method-cards{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;align-items:center;margin:4px 0;font-family:var(--body);flex-wrap:wrap;min-width:0}.row .inp{max-width:140px;min-height:44px}
+.scroll-tip,.copy-status{font-size:var(--fs-hint);color:var(--mut)}.scroll-tip{margin:0 0 4px}
+.copy-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.copy-tools .nav{font-size:var(--fs-hint);padding:8px 12px}
+.copy-tools .nav{min-width:min(100%,240px)}.copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.copy-tools .nav{width:100%}}
+@media(min-width:1366px){.walk{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-items:start;gap:4px 16px}.walk>.copy-tools{grid-column:1;grid-row:1}.walk>.scroll-tip{grid-column:1;grid-row:2}.walk>pre.pin{grid-column:1;grid-row:3;min-width:0;margin:0}.walk>.steps{grid-column:2;grid-row:1/span 3;margin:0}}
+@media(max-width:1023px){.method-cards{grid-template-columns:1fr}}
+pre .py-kw{color:#F68352}pre .py-fn{color:#A8CBE7}pre .py-num{color:#CDE0A8}pre .py-string{color:#D8D6C9}pre .py-comment{color:#F68352}
+.frame-stack{display:grid;min-width:0;align-items:start}.frame-stack>div{grid-area:1/1;min-width:0}.frame-stack>[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.error-slot{display:grid;min-width:0}.error-slot>*{grid-area:1/1}.error-slot>[aria-hidden="true"]{visibility:hidden;pointer-events:none}.error-slot>.fb:empty{display:block}
+.idea-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.idea-controls button:disabled{opacity:.6;cursor:default}
+@media(max-width:560px){.idea-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.nav,.opts button,.ask button,.fs,.dots button,.code-note summary,.dict summary{transition:transform 120ms ease-out}.nav:active:not(:disabled),.opts button:active:not(:disabled),.ask button:active,.fs:active,.dots button:active:not(:disabled),.code-note summary:active,.dict summary:active{transform:scale(.98)}}
+@media(prefers-reduced-motion:reduce){.nav:active:not(:disabled),.opts button:active:not(:disabled),.ask button:active,.fs:active,.dots button:active:not(:disabled){opacity:.82}}
 </style>
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
@@ -194,12 +209,12 @@ pre span{display:block;padding:0 14px;min-height:1.5em}pre .on{background:var(--
 </section>
 </noscript>
 <h1 class="visually-hidden">Простые делители: пять способов</h1>
-<div class="scene-bar" data-embed-workspace><div class="scene-nav"><div class="dots" id="dots" role="group" aria-label="Переход по сценам" aria-describedby="scene-help"></div><small id="scene-help">Нажмите на полоску, чтобы перейти к сцене</small></div></div>
-<main><div class="left" id="left"></div><div class="scene-frame"><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button><div class="vis" id="vis"></div></div></main>
+<div class="scene-bar" data-embed-workspace><nav class="dots" id="dots" aria-label="Переход по сценам"></nav><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+<main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
 <footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint"></span><button class="nav go" id="next" disabled>Дальше →</button></footer>
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
-const $=s=>document.querySelector(s);
+const $=(s,e=document)=>e.querySelector(s);
 const COMMON=`def is_prime(x):              # простое ли число x
     if x < 2:
         return False
@@ -325,7 +340,13 @@ def M(n):
     if x > 1:
         found.append(x)
     return found[0] + found[-1] if len(found) > 1 else 0`,'Самый быстрый.','Кода больше. При маленьком LIMIT ответы будут неверными без сообщения об ошибке.','0,7–1,5 с']];
-const code=(c,marks={},cls='',on=null)=>`<pre${cls?` class="${cls}"`:''} tabindex="0" aria-label="Код на Python">${c.split('\n').map((l,i)=>`<span${marks[i]!==undefined?` data-key="${marks[i]}"`:''}${marks[i]===on?' class="on"':''}>${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('')}</pre>`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function pythonLine(line){
+ const token=/#.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:def|return|for|while|if|else|elif|in|and|or|not|True|False|None|break|continue)\b|\b(?:range|int|min|max|len|print|str|is_prime|M|factors|max_prime|append|count)(?=\s*\()|\b\d[\d_]*(?:\.\d+)?\b/g;
+ let out='',i=0;for(const m of line.matchAll(token)){const v=m[0];out+=esc(line.slice(i,m.index));const cls=v.startsWith('#')?'comment':/^['"]/.test(v)?'string':/^\d/.test(v)?'num':/^(def|return|for|while|if|else|elif|in|and|or|not|True|False|None|break|continue)$/.test(v)?'kw':'fn';out+=`<span class="py-${cls}">${esc(v)}</span>`;i=m.index+v.length}return out+esc(line.slice(i))
+}
+const code=(c,marks={},cls='',on=null)=>`<pre${cls?` class="${cls}"`:''} tabindex="0" aria-label="Код на Python">${c.split('\n').map((l,i)=>`<span class="code-line${marks[i]===on?' on':''}"${marks[i]!==undefined?` data-key="${marks[i]}"`:''}>${pythonLine(l)}</span>`).join('')}</pre>`;
+
 const COM=`<section><p>Эти части одинаковы во всех пяти способах. Ниже они разобраны по строкам. В сценах способов эти же строки входят в полное решение, поэтому программу можно скопировать и запустить сразу.</p>${code(COMMON)}<details class="code-note"><summary>Что здесь происходит</summary><dl class="lines"><div><dt><code>is_prime(x)</code></dt><dd>Проверяет, простое ли число. Перебирает делители от 2 до корня из x. Нашёлся делитель — число составное, ответ <code>False</code>. Числа меньше 2 простыми не считаются.</dd></div><div><dt><code>START</code></dt><dd>Число из условия. Знаки <code>_</code> только разделяют разряды и на значение не влияют.</dd></div></dl></details><h3>Общий цикл</h3><p>Ниже базовый цикл для способов 1, 2 и 4. В способе 3 перебираются только чётные числа, а в способе 5 перед перебором строится решето.</p>${code(LOOP)}<details class="code-note"><summary>Что здесь происходит</summary><dl class="lines"><div><dt><code>n, k = START + 1, 0</code></dt><dd><code>n</code> — очередное число, начинаем со следующего после START. <code>k</code> — сколько подходящих чисел уже нашли.</dd></div><div><dt><code>while k &lt; 5</code></dt><dd>Повторяем, пока не наберём пять чисел.</dd></div><div><dt><code>m = M(n)</code></dt><dd>Считаем M для очередного числа. В способах 1, 2 и 4 эта строка и цикл не меняются: меняется только код, который считает M. В способе 5 перед ней строится решето.</dd></div><div><dt><code>if m &gt; 85000 and str(m).count('67') == 1 and is_prime(m):</code></dt><dd>Три проверки из условия. <code>and</code> идёт слева направо: сначала сравнение с 85 000, потом подсчёт «67», последней — проверка на простоту. Если хотя бы одна проверка ложна, число пропускается.</dd></div><div><dt><code>print(n, m)</code> и <code>k += 1</code></dt><dd>Нашли подходящее число: печатаем пару и увеличиваем счётчик.</dd></div><div><dt><code>n += 1</code></dt><dd>Переходим к следующему числу.</dd></div></dl></details><p>В способе 3 цикл свой: там перебираются только чётные числа.</p></section>`;
 const END=()=>`<section class="conclusion"><h2>Ответ</h2><pre>11780293482 106783
 11780294278 167779
@@ -414,20 +435,33 @@ const CHEAT=`<div class="cheat two">
  </ul></div>
 </div>`;
 
-const q=(v,done,text,ans,why,hint)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<b>${text}</b><div class="ask"><input aria-label="Ваш ответ"><button type="button">Проверить</button></div><div class="fb" role="status"></div>`;v.append(d);
- const i=d.querySelector('input'),f=d.querySelector('.fb'),go=()=>{const ok=i.value.trim().toLowerCase()===ans;f.className='fb '+(ok?'good':'badm');f.textContent=ok?'Верно. '+why:'Подсказка: '+hint;if(ok)done()};
- d.querySelector('button').onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()}};
-let timer;const stop=()=>{clearInterval(timer);timer=0;const b=$('#play');if(b)b.textContent='Пуск'};
+const q=(v,done,text,ans,why,hint)=>{
+ const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<b>${text}</b><div class="ask"><input aria-label="Ваш ответ"><button type="button">Проверить</button></div><div class="feedback-slot"><div class="fb" role="status"></div><div class="fb good" data-reserve aria-hidden="true"></div><div class="fb badm" data-reserve aria-hidden="true"></div></div>`;v.append(d);
+ const i=d.querySelector('input'),f=d.querySelector('.fb'),check=d.querySelector('button');
+ d.querySelector('.fb.good').textContent='Верно. '+why;d.querySelector('.fb.badm').textContent='Подсказка: '+hint;
+ const answer=()=>{if(d.dataset.done)return;const good=i.value.trim().toLowerCase()===ans;f.className='fb '+(good?'good':'badm');f.textContent=good?'Верно. '+why:'Подсказка: '+hint;if(good){const focused=document.activeElement===i;d.dataset.done=1;i.disabled=true;i.removeAttribute('aria-invalid');done();if(focused)$('#next:not(:disabled)')?.focus({preventScroll:true})}else i.setAttribute('aria-invalid','true')};
+ check.onclick=answer;i.oninput=()=>i.removeAttribute('aria-invalid');i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();answer()}}
+};
+let timer;const stop=()=>{clearInterval(timer);timer=0;const b=$('#play');if(b){b.textContent='Пуск';b.setAttribute('aria-pressed','false')}};
 const quiz=(html,...a)=>(v,done)=>{v.innerHTML=html();q(v,done,...a)};
 function idea(m,i){const [t,ex,run,text]=m;return{t:t+': идея',e:text,a:['Прочитайте пример.','Нажимайте «Шаг →» или включите «Пуск».','Досмотрите анимацию до конца.'],r(v,done){
- v.innerHTML=easy(...EASY[i],i)+`<label class="row">Ваше число от 4 до 400 <input class="inp" id="n" type="number" min="4" max="400" value="${ex}"></label><p class="fb" id="err" role="alert"></p><div id="rows"></div><p class="say" id="say" role="status"></p><div class="opts"><button type="button" id="prev">← Шаг</button><button type="button" id="step">Шаг →</button><button type="button" id="play">Пуск</button><button type="button" id="end">В конец</button></div>`;
+ v.innerHTML=easy(...EASY[i],i)+`<label class="row">Ваше число от 4 до 400 <input class="inp" id="n" type="number" min="4" max="400" value="${ex}"></label><div class="error-slot"><p class="fb" id="err" role="alert"></p><p class="fb" aria-hidden="true">Введите целое число от 4 до 400.</p></div><div class="frame-stack"><div class="frame-live"><div id="rows"></div><p class="say" id="say" role="status"></p></div></div><div class="opts idea-controls"><button type="button" id="prev">← Шаг</button><button type="button" id="step">Шаг →</button><button type="button" id="play" aria-pressed="false">Пуск</button><button type="button" id="end">В конец</button></div>`;
  let fr,k;
- const draw=()=>{const f=fr[k];$('#rows').innerHTML=f.rows.map(([h,a])=>`<b>${h}</b><div class="cells">${a.map(([x,cl])=>`<span class="c ${cl}">${x}</span>`).join('')||'пока пусто'}</div>`).join('');$('#say').textContent=`Шаг ${k+1} из ${fr.length}. ${f.s}`;
-  if(k==fr.length-1)done()};
- const move=d=>{k=Math.min(fr.length-1,Math.max(0,k+d));draw()};
- const reset=()=>{stop();const n=+$('#n').value,ok=Number.isInteger(n)&&n>=4&&n<=400;$('#err').textContent=ok?'':'Введите целое число от 4 до 400.';if(ok){fr=run(n);k=0;draw()}};
- $('#n').oninput=reset;$('#prev').onclick=()=>{stop();move(-1)};$('#step').onclick=()=>{stop();move(1)};$('#end').onclick=()=>{stop();move(fr.length)};
- $('#play').onclick=()=>{if(timer)return stop();if(k==fr.length-1){k=0;draw()}$('#play').textContent='Пауза';timer=setInterval(()=>{move(1);if(k==fr.length-1)stop()},2500)};reset()}}}
+ const rows=f=>f.rows.map(([h,a])=>`<b>${h}</b><div class="cells">${a.map(([x,cl])=>`<span class="c ${cl}">${x}</span>`).join('')||'пока пусто'}</div>`).join('');
+ const say=(f,j)=>`Шаг ${j+1} из ${fr.length}. ${f.s}`;
+ const controls=valid=>{for(const id of ['prev','step','play','end'])$('#'+id,v).disabled=!valid;if(valid){$('#prev',v).disabled=k===0;$('#step',v).disabled=$('#end',v).disabled=k===fr.length-1}};
+ const draw=()=>{const f=fr[k];$('#rows',v).innerHTML=rows(f);$('#say',v).textContent=say(f,k);controls(true);if(k===fr.length-1)done()};
+ const move=d=>{if(!fr)return;const focused=document.activeElement;k=Math.min(fr.length-1,Math.max(0,k+d));draw();if(focused?.disabled&&v.contains(focused)){const next=k===fr.length-1?$('#next:not(:disabled)'):$('#step',v);next?.focus({preventScroll:true})}};
+ const reset=()=>{stop();const n=+$('#n',v).value,valid=Number.isInteger(n)&&n>=4&&n<=400;$('#err',v).textContent=valid?'':'Введите целое число от 4 до 400.';controls(false);if(!valid)return;
+  fr=run(n);k=0;
+  const stack=$('.frame-stack',v);stack.querySelectorAll('[data-reserve]').forEach(x=>x.remove());
+  const fragment=document.createDocumentFragment();fr.forEach((f,j)=>{const reserve=document.createElement('div');reserve.dataset.reserve='';reserve.setAttribute('aria-hidden','true');reserve.inert=true;reserve.innerHTML=`<div>${rows(f)}</div><p class="say">${say(f,j)}</p>`;fragment.append(reserve)});stack.append(fragment);
+  draw()
+ };
+ $('#n',v).oninput=reset;$('#prev',v).onclick=()=>{stop();move(-1)};$('#step',v).onclick=()=>{stop();move(1)};$('#end',v).onclick=()=>{stop();move(fr.length)};
+ $('#play',v).onclick=()=>{if(timer)return stop();if(k===fr.length-1){k=0;draw()}$('#play',v).textContent='Пауза';$('#play',v).setAttribute('aria-pressed','true');timer=setInterval(()=>{move(1);if(k===fr.length-1)stop()},2500)};reset()
+ }}}
 const NOTE=[
 '<p><b>Полное решение:</b> общий код, функция <code>M(n)</code> и цикл. Можно копировать и запускать целиком.</p>',
 '<p><b>Полное решение:</b> общий код, функция <code>M(n)</code> и цикл. Можно копировать и запускать целиком.</p>',
@@ -508,13 +542,13 @@ const guides=[
  `<h3>Проследите за вызовами функции по шагам</h3><p>Оставьте 84 и нажмите «Шаг →». Вместо 84 функция теперь разбирает 42. В записи factors(42, 2) первое число — что разбираем, второе — с какого делителя начинаем.</p><p>Подсвечен текущий вызов. Когда дойдёте до простого числа, следите за списком: к нему по одному вернутся отложенные множители.</p>`,
  `<h3>Отберите простые числа по шагам</h3><p>Оставьте 143. В таблице уже вычеркнуты составные числа, кратные 2. Нажмите «Шаг →», чтобы вычеркнуть кратные 3. Затем проверьте, на какие из оставшихся чисел делится 143.</p>`];
 const easy=(t,l,i)=>`<section><h3>Разбор идеи на простом примере</h3><p>${t}</p><h3>Решаем вручную</h3><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>${guides[i]}</section>`;
-const byLine=a=>`<section class="steps" data-i="0"><h3>Разбор кода по шагам</h3><p class="lead">Общий код разобран в сцене «Общий код». Здесь — строки способа. Нажимайте «Далее»: нужная строка подсветится.</p><div class="step-meta" aria-live="polite" aria-atomic="true"><span>Шаг <b class="step-num">1</b> из ${a.length}</span></div>${a.map(([c,t],k)=>`<div class="step" data-key="${k}"${k?' hidden':''}><dl class="lines"><div><dt><code>${c.replace(/</g,'&lt;')}</code></dt><dd>${t}</dd></div></dl></div>`).join('')}<div class="step-nav"><button type="button" class="nav step-prev" disabled>← Назад</button><button type="button" class="nav go step-next">Далее →</button></div></section>`;
-const TASK=`<section><h2>Условие задачи</h2><p>Пусть M — сумма минимального и максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение M считается равным нулю.</p><p>Напишите программу, которая перебирает целые числа, большие 11 780 293 334, в порядке возрастания и ищет среди них такие, для которых M больше 85 000, является простым числом и в своём написании содержит последовательность 67 (идущие подряд друг за другом в указанном порядке цифры 6 и 7) ровно один раз.</p><p>В ответе запишите в первом столбце таблицы первые 5 найденных чисел в порядке возрастания, а во втором столбце — соответствующие им значения M.</p><p>Например, для числа 49 M = 14; для числа 42 M = 9.</p><p>Количество строк в таблице для ответа избыточно.</p></section>`;
-const PARSE=`<section><h2>Разбор условия</h2><ol><li><b>Что считать.</b> Находим простые делители числа, кроме самого числа.</li><li><b>Что такое M.</b> Складываем самый маленький и самый большой простые делители. 42 = 2 · 3 · 7: M = 2 + 7 = 9. 49 = 7 · 7: простой делитель один — 7, он же меньший и больший, M = 14.</li><li><b>Если делителей нет</b> (число простое), M = 0.</li><li><b>Где искать.</b> Числа строго больше 11 780 293 334, по возрастанию.</li><li><b>Три проверки M:</b> больше 85 000, простое, «67» ровно один раз.</li><li><b>Что в ответ.</b> Пять пар «число и M». Лишние строки таблицы остаются пустыми.</li></ol><h3>Пробуем на одном числе</h3><p>Возьмём настоящее число из ответа: 11 780 293 482.</p><ol><li>Оно чётное, значит, меньший простой делитель — 2.</li><li>Больший простой делитель равен 106 781.</li><li>M = 2 + 106 781 = 106 783.</li><li>106 783 больше 85 000? Да.</li><li>Простое? Да.</li><li>«67» есть один раз: 10<b>67</b>83. Число идёт в ответ.</li></ol></section>`;
+const byLine=a=>`<section class="steps" data-i="0"><h3>Разбор кода по шагам</h3><p class="lead">Общий код разобран в сцене «Общий код». Здесь — строки способа. Нажимайте «Далее»: нужная строка подсветится.</p><div class="step-meta" aria-live="polite" aria-atomic="true"><span>Шаг <b class="step-num">1</b> из ${a.length}</span></div><div class="step-panels">${a.map(([c,t],k)=>`<div class="step${k?'':' current'}" data-key="${k}"><dl class="lines"><div><dt><code>${c.replace(/</g,'&lt;')}</code></dt><dd>${t}</dd></div></dl></div>`).join('')}</div><div class="step-nav"><button type="button" class="nav step-prev" disabled>← Назад</button><button type="button" class="nav go step-next">Далее →</button></div></section>`;
+const TASK=`<section><p>Пусть M — сумма минимального и максимального простых натуральных делителей целого числа, не считая самого числа. Если таких делителей у числа нет, то значение M считается равным нулю.</p><p>Напишите программу, которая перебирает целые числа, большие 11 780 293 334, в порядке возрастания и ищет среди них такие, для которых M больше 85 000, является простым числом и в своём написании содержит последовательность 67 (идущие подряд друг за другом в указанном порядке цифры 6 и 7) ровно один раз.</p><p>В ответе запишите в первом столбце таблицы первые 5 найденных чисел в порядке возрастания, а во втором столбце — соответствующие им значения M.</p><p>Например, для числа 49 M = 14; для числа 42 M = 9.</p><p>Количество строк в таблице для ответа избыточно.</p></section>`;
+const PARSE=`<section><ol><li><b>Что считать.</b> Находим простые делители числа, кроме самого числа.</li><li><b>Что такое M.</b> Складываем самый маленький и самый большой простые делители. 42 = 2 · 3 · 7: M = 2 + 7 = 9. 49 = 7 · 7: простой делитель один — 7, он же меньший и больший, M = 14.</li><li><b>Если делителей нет</b> (число простое), M = 0.</li><li><b>Где искать.</b> Числа строго больше 11 780 293 334, по возрастанию.</li><li><b>Три проверки M:</b> больше 85 000, простое, «67» ровно один раз.</li><li><b>Что в ответ.</b> Пять пар «число и M». Лишние строки таблицы остаются пустыми.</li></ol><h3>Пробуем на одном числе</h3><p>Возьмём настоящее число из ответа: 11 780 293 482.</p><ol><li>Оно чётное, значит, меньший простой делитель — 2.</li><li>Больший простой делитель равен 106 781.</li><li>M = 2 + 106 781 = 106 783.</li><li>106 783 больше 85 000? Да.</li><li>Простое? Да.</li><li>«67» есть один раз: 10<b>67</b>83. Число идёт в ответ.</li></ol></section>`;
 const DICT=()=>`<div class="dict">${Object.values(W).map(([a,b])=>`<details><summary>${a}</summary><div>${b}</div></details>`).join('')}</div>`;
 const plain=(t,e,a,html,init)=>({t,e,a,r(v,done){v.innerHTML=html();if(init)init(v);done()}});
 const S=[
-{intro:1,...plain('Простые делители: пять способов','Перед вами условие задачи без подсказок.',['Прочитайте его целиком.','Нажмите «Дальше».'],()=>TASK)},
+{intro:1,...plain('Условие задачи','Перед вами условие задачи без подсказок.',['Прочитайте его целиком.','Нажмите «Дальше».'],()=>TASK)},
 {t:'Разбор условия',e:'Разделим задачу на маленькие шаги.',a:['Прочитайте шесть пунктов.','Посчитайте M для числа 30.'],r:quiz(()=>PARSE,'Чему равно M для 30?','7','30 = 2 · 3 · 5, значит, 2 + 5 = 7.','разложите 30 на простые множители: 2 × 3 × 5. Сложите крайние числа.')},
 plain('Словарик','Все термины собраны здесь. Вернуться сюда можно кнопкой «Назад».',['Прочитайте незнакомые слова.'],DICT),
 {t:'Как не надо: неверный ответ',e:'Эти программы работают, но считают не то.',a:['Прочитайте три ошибки.','Ответьте на вопрос внизу.'],r:quiz(()=>WRONG+how(['Сравните каждую ошибку с условием: нужны именно простые делители, самый большой может быть больше корня, а «67» должно встречаться ровно один раз.','Проверяйте программу на маленьком числе: для 42 должно получиться 9, для 22 получается 13.'],'Разбор'),'Какой простой делитель числа 22 потеряется при поиске до корня?','11','Корень из 22 около 4,7.','разделите 22 на 2. Второе число в этой паре больше корня из 22.')},
@@ -523,7 +557,8 @@ plain('Словарик','Все термины собраны здесь. Ве�
 ...M.flatMap((m,i)=>[idea(m,i),write(m,i)]),
 {t:'Заключение',e:'Все пять способов дают одну и ту же таблицу.',a:['Сравните время.','Ответьте на вопрос внизу.'],r:quiz(END,'Номер самого быстрого способа?','5','Решето проверяет только простые делители.','сравните время всех пяти способов. У какого из них нижняя граница меньше секунды?')},
 {t:'Шпаргалка',titleOnly:true,r(v,done){v.innerHTML=CHEAT;done()}}];
-let cur=0;const dn=S.map(()=>0),tot=S.length-1;
+let cur=0,unlocked=0;const dn=S.map(()=>0),tot=S.length-1,cachedViews=[];
+const dots=$('#dots');S.forEach((scene,i)=>{const b=document.createElement('button');b.type='button';b.dataset.scene=i;b.title=scene.t;b.setAttribute('aria-label',scene.t);b.onclick=()=>go(i,'navigation');dots.append(b)});
 const codeSize=new ResizeObserver(entries=>{
  for(const {target:pre} of entries){
   pre.previousElementSibling.hidden=pre.scrollWidth<=pre.clientWidth+1;
@@ -532,44 +567,51 @@ const codeSize=new ResizeObserver(entries=>{
 function prepareCode(v){
  codeSize.disconnect();
  for(const pre of v.querySelectorAll('pre[aria-label="Код на Python"]')){
-  if(pre.classList.contains('pin')){
+  if(pre.classList.contains('pin')&&!pre.previousElementSibling?.classList.contains('scroll-tip')){
    const tools=document.createElement('div');
    tools.className='copy-tools';
    tools.innerHTML='<button type="button" class="nav">Копировать код</button><span class="copy-status" role="status"></span>';
    pre.before(tools);
    tools.querySelector('button').onclick=async()=>{
-    const status=tools.querySelector('.copy-status');
+    const status=tools.querySelector('.copy-status'),button=tools.querySelector('button');
     const source=Array.from(pre.children,line=>line.textContent).join('\n');
     try{
      await navigator.clipboard.writeText(source);
-     status.textContent='Код скопирован';
+     status.textContent='Код скопирован';button.textContent='✓ Код скопирован';
     }catch{
      const selection=window.getSelection();
      selection.selectAllChildren(pre);
-     status.textContent='Код выделен. Скопируйте его вручную.';
+     status.textContent='Код выделен. Скопируйте его вручную.';button.textContent='Код выделен · скопируйте';
     }
    };
   }
-  const tip=document.createElement('div');
-  tip.className='scroll-tip';
-  tip.hidden=true;
-  tip.textContent='↔ Код можно прокручивать по горизонтали';
-  pre.before(tip);
-  codeSize.observe(pre);
+  if(!pre.previousElementSibling?.classList.contains('scroll-tip')){
+   const tip=document.createElement('div');tip.className='scroll-tip';tip.hidden=true;
+   tip.textContent='↔ Код можно прокручивать по горизонтали';pre.before(tip);
+  }
+  pre.previousElementSibling.hidden=pre.scrollWidth<=pre.clientWidth+1;codeSize.observe(pre);
  }
 }
-const adminMode=['127.0.0.1','localhost'].includes(location.hostname);
-function go(i, source='footer'){
- if(i<0 || i>=S.length || (source!=='initial' && i===cur)) return;
- stop();cur=i;const s=S[i];$('#left').innerHTML=s.titleOnly?`<h2>${s.t}</h2>`:`<div class="n">${s.intro?'ЕГЭ · задание 25 · разбор':`Сцена ${i} из ${tot}`}</div><h2>${s.t.replace(/^(Способ \d+)\. /,'$1<br>')}</h2><div class="lb">Объяснение</div>${s.e.startsWith('<')?s.e:`<p>${s.e}</p>`}<hr><div class="lb">Что сделать</div><ol>${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
- const v=$('#vis'),nv=v.cloneNode(false);v.replaceWith(nv);s.r(nv,()=>{dn[i]=1;upd()});prepareCode(nv);history.replaceState({...history.state,primeScene:i},'');upd();
- sceneNavigation.finish(i,source,{anchor:$('#dots'),heading:$('#left h1, #left h2'),panel:$('#left').parentElement});
+function go(i,source='footer'){
+ if(i<0||i>=S.length||(source!=='initial'&&(i===cur||i>unlocked)))return;
+ if(source==='initial')unlocked=i;
+ stop();cur=i;$('main').dataset.scene=i;const s=S[i];
+ $('#left').innerHTML=s.titleOnly?`<h2 class="scene-title">${s.t}</h2>`:`${s.intro?'<div class="n">ЕГЭ · задание 25 · разбор</div>':''}<h2 class="scene-title">${s.t.replace(/^(Способ \d+)\. /,'$1<br>')}</h2><h3>Объяснение</h3>${s.e.startsWith('<')?s.e:`<p>${s.e}</p>`}<hr><h3>Что сделать</h3>${s.a.length===1?`<p>${s.a[0]}</p>`:`<ol>${s.a.map(x=>`<li>${x}</li>`).join('')}</ol>`}`;
+ const v=$('#vis');
+ if(cachedViews[i]){if(v!==cachedViews[i])v.replaceWith(cachedViews[i]);prepareCode(cachedViews[i])}
+ else{const nv=v.cloneNode(false);nv.innerHTML='';v.replaceWith(nv);cachedViews[i]=nv;s.r(nv,()=>{dn[i]=1;upd()});prepareCode(nv)}
+ const hash=`#s${i+1}`;history.replaceState({...history.state,primeScene:i},'',hash);upd();
+ if(source!=='initial'){const title=$('#left .scene-title');title.tabIndex=-1;title.focus({preventScroll:true})}
 }
-function upd(){const canAdvance=adminMode||dn[cur];$('#dots').innerHTML=S.map((s,i)=>s.intro?'':`<button type="button" class="${i===cur?'c':dn[i]?'d':''}" data-scene="${i}" aria-label="Сцена ${i}. ${s.t}" title="Сцена ${i}. ${s.t}"${i===cur?' aria-current="step"':''}></button>`).join('');$('#back').disabled=!cur;$('#next').disabled=!canAdvance||cur===tot;$('#next').hidden=$('#hint').hidden=cur===tot;$('#hint').textContent=cur===tot?'':canAdvance?'Можно двигаться дальше':'Выполните задание, чтобы перейти дальше'}
+function upd(){
+ if(dn[cur])unlocked=Math.max(unlocked,Math.min(cur+1,tot));
+ Array.from(dots.children).forEach((b,i)=>{b.disabled=i>unlocked;b.classList.toggle('c',i===cur);b.classList.toggle('d',!!dn[i]&&i!==cur);if(i===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.setAttribute('aria-label',S[i].t+(dn[i]?' — выполнено':b.disabled?' — пока недоступно':''))});
+ const complete=cur===tot&&!!dn[cur];$('#back').disabled=!cur;$('#next').disabled=!dn[cur]||cur===tot;$('#next').textContent=complete?'✓ Завершено':cur===tot?'Конец':'Дальше →';$('#next').classList.toggle('complete',complete);
+ $('#hint').textContent=complete?'Разбор завершён':S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'
+}
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
-document.addEventListener('click',e=>{const b=e.target.closest('#dots button');if(!b||+b.dataset.scene===cur)return;go(+b.dataset.scene,'navigation');});
-function paintStep(st){const steps=[...st.querySelectorAll('.step')];const i=+st.dataset.i||0;steps.forEach((x,k)=>{x.hidden=k!==i});st.querySelector('.step-num').textContent=i+1;st.querySelector('.step-prev').disabled=i===0;st.querySelector('.step-next').disabled=i===steps.length-1;const pre=st.closest('.walk').querySelector('pre.pin');if(!pre)return;pre.querySelectorAll('span.on').forEach(x=>x.classList.remove('on'));const key=steps[i].dataset.key;pre.querySelectorAll(`span[data-key="${key}"]`).forEach(x=>x.classList.add('on'));const t=pre.querySelector(`span[data-key="${key}"]`);if(!t)return;const pr=pre.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.top<pr.top||tr.bottom>pr.bottom)pre.scrollTop+=(tr.top-pr.top)-pre.clientHeight/2+tr.height/2}
-document.addEventListener('click',e=>{const b=e.target.closest('.step-prev,.step-next');if(!b)return;const st=b.closest('.steps'),steps=[...st.querySelectorAll('.step')];const i=Math.max(0,Math.min(steps.length-1,(+st.dataset.i||0)+(b.classList.contains('step-next')?1:-1)));if(i===(+st.dataset.i||0))return;st.dataset.i=i;paintStep(st)});
+function paintStep(st){const steps=[...st.querySelectorAll('.step')];const i=+st.dataset.i||0;steps.forEach((x,k)=>{x.classList.toggle("current",k===i);x.inert=k!==i;x.setAttribute("aria-hidden",String(k!==i))});st.querySelector('.step-num').textContent=i+1;st.querySelector('.step-prev').disabled=i===0;st.querySelector('.step-next').disabled=i===steps.length-1;const pre=st.closest('.walk').querySelector('pre.pin');if(!pre)return;pre.querySelectorAll('.code-line.on').forEach(x=>x.classList.remove('on'));const key=steps[i].dataset.key;pre.querySelectorAll(`.code-line[data-key="${key}"]`).forEach(x=>x.classList.add('on'));const t=pre.querySelector(`.code-line[data-key="${key}"]`);if(!t)return;const pr=pre.getBoundingClientRect(),tr=t.getBoundingClientRect();if(tr.top<pr.top||tr.bottom>pr.bottom)pre.scrollTop+=(tr.top-pr.top)-pre.clientHeight/2+tr.height/2}
+document.addEventListener('click',e=>{const b=e.target.closest('.step-prev,.step-next');if(!b)return;const st=b.closest('.steps'),steps=[...st.querySelectorAll('.step')];const i=Math.max(0,Math.min(steps.length-1,(+st.dataset.i||0)+(b.classList.contains('step-next')?1:-1)));if(i===(+st.dataset.i||0))return;const focused=document.activeElement===b;st.dataset.i=i;paintStep(st);if(b.disabled&&focused){const other=st.querySelector(".step-nav button:not(:disabled)");other?.focus({preventScroll:true})}});
 const fs=$('#fs');
 if(document.fullscreenEnabled&&top===self){
  fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
