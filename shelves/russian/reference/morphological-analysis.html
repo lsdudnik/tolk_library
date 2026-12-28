@@ -225,8 +225,11 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 .pos{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--gap-2);margin:0}
 .part-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-2)}
 .part-actions button{min-width:0;min-height:48px}
-.notebook{background:#FFF1E9;padding:12px;border-radius:var(--radius);border-inline-start:3px solid var(--soft-accent)}
+.notebook{--notebook-accent:#8A9A6B;background:#F1F3EB;padding:12px;border-radius:var(--radius);border-inline-start:3px solid var(--notebook-accent)}
 .notebook ol{margin:0;padding-inline-start:1.5rem;display:grid;gap:var(--gap-1)}
+.notebook li{padding-block:2px 6px;border-bottom:1px solid rgba(138,154,107,.32)}
+.notebook li:last-child{border-bottom:0;padding-block-end:0}
+.step-done{display:grid;place-items:center;min-height:48px;padding:8px 12px;text-align:center;border-radius:var(--radius);background:#E4EDDB;color:var(--ink);font:500 var(--fs-hint)/1.5 var(--material-body-font)}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-2)}
 .answers .tile{opacity:1;text-align:center}
 .answers .tile:disabled{transform:none;background:var(--surface);color:var(--ink)}
@@ -319,6 +322,7 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
  .own-panel label:has(select){max-width:none}
  #card .scene.own-scene #own{min-height:76px}
 }
+@media(max-width:379px){.material .part-actions>button,.material .part-actions>.step-done{min-height:64px}}
 @media(prefers-reduced-motion:reduce){.material button,.w::after{transition:none!important}.material button:active:not(:disabled){transform:none!important}}
   </style>
 </head>
@@ -434,15 +438,19 @@ function part(i) {
     card.b.setAttribute('aria-expanded', 'true');
     open = cards.filter(card => !card.body.hidden).length;
     meter.value = open; progressLabel.textContent = 'Открыто шагов: ' + open + ' из ' + cards.length;
-    nextStep.disabled = open === cards.length;
-    notebook.hidden = open < cards.length;
+    const complete=open===cards.length;
+    const wasFocused=document.activeElement===nextStep;
+    nextStep.hidden=complete; stepDone.hidden=!complete;
+    notebook.hidden = !complete;
+    if(complete&&wasFocused){stepDone.tabIndex=-1;stepDone.focus({preventScroll:true})}
   }
   const meter = el('progress'); meter.max = 4; meter.value = 0; meter.setAttribute('aria-label', 'Открыто шагов разбора');
   const progressLabel = el('p', 'Открыто шагов: 0 из 4', 'how');
   const progress = el('div', '', 'step-progress'); progress.append(progressLabel,meter);
   const tools = el('div', '', 'part-actions');
   const nextStep = btn('Следующий шаг', () => { const n = cards.findIndex(c => c.body.hidden); if (n >= 0) reveal(n); }, 'chip main');
-  tools.append(nextStep, btn('Сначала', () => {render();stage.querySelector('.part-actions button').focus({preventScroll:true})}));
+  const stepDone=el('span','Все шаги открыты','step-done'); stepDone.hidden=true; stepDone.setAttribute('role','status');
+  tools.append(nextStep,stepDone,btn('Сначала', () => {render();stage.querySelector('.part-actions button').focus({preventScroll:true})}));
   const sampleTools=el('div','','sample-tools');
   sampleTools.append(status,btn('Подчеркнуть всё', () => {sample.querySelectorAll('.w').forEach(w => {w.classList.add('on');w.setAttribute('aria-pressed','true')});status.textContent='Члены предложения подчёркнуты.'}));
   return [sample, sampleTools, progress, tools, steps, notebook];
@@ -468,6 +476,22 @@ function traps() {
 
 let text = '', words = [], cur = -1;
 const MEMBERS = [['s','Подлежащее'],['p','Сказуемое'],['d','Дополнение'],['o','Определение'],['c','Обстоятельство'],['n','Не член']];
+// Подсказки для самостоятельного разбора не содержат слов из готовых примеров.
+const OWN_GUIDE = {
+  'Существительное': ['Именительный падеж единственного числа; если слово имеет только множественное число, запишите именительный падеж множественного числа.','Нарицательное или собственное, одушевлённое или неодушевлённое, род (если определяется), склонение.','Определите падеж по вопросу и связи с другими словами, затем число.'],
+  'Прилагательное': ['Именительный падеж мужского рода единственного числа (полная форма).','Определите разряд: качественное, относительное или притяжательное.','Укажите только признаки данной формы: полная или краткая, степень сравнения, число, род в единственном числе, падеж у полной формы. Простая сравнительная форма неизменяема.'],
+  'Числительное': ['Именительный падеж; у порядкового – мужской род единственного числа.','Количественное или порядковое; простое, сложное или составное. У количественного определите разряд: целое, дробное или собирательное.','Определите падеж. Укажите род и число, если у этого числительного есть соответствующие формы.'],
+  'Местоимение': ['Начальная форма зависит от разряда: обычно именительный падеж; при наличии рода и числа – мужской род единственного числа. У «себя» именительного падежа нет.','Определите разряд; у личных укажите лицо.','Укажите падеж, число и род, если эти признаки определяются у выбранного местоимения.'],
+  'Глагол': ['Инфинитив: что делать? что сделать?','Определите вид, переходность, возвратность и спряжение, если оно определяется.','Укажите наклонение. В изъявительном наклонении определите время; укажите лицо, число и род там, где эти признаки выражены.'],
+  'Причастие': ['Именительный падеж мужского рода единственного числа полной формы; укажите глагол, от которого образовано причастие.','Определите залог (действительное или страдательное), время, вид и возвратность.','Укажите полную или краткую форму (у страдательных), число, род в единственном числе и падеж у полной формы.'],
+  'Деепричастие': ['Запишите деепричастие; если школьная схема требует, укажите инфинитив исходного глагола.','Вид, переходность, возвратность; деепричастие неизменяемое.','Непостоянных признаков нет.'],
+  'Наречие': ['Запишите само наречие. Если оно в сравнительной степени, укажите исходную форму.','Определите разряд по значению. Если школьная схема предусматривает степень сравнения, укажите её там, где она возможна.','Наречие неизменяемое: непостоянных признаков нет.'],
+  'Категория состояния': ['Запишите слово в исходной форме; если есть сравнительная степень, приведите исходную форму.','Укажите, какое состояние выражено, и неизменяемость. Степень сравнения – если она имеется и предусмотрена школьной схемой.','Непостоянных признаков нет.'],
+  'Предлог': ['Производный или непроизводный, простой или составной, неизменяемый.','Укажите, какие слова связывает предлог и с каким падежом употреблён.'],
+  'Союз': ['Сочинительный или подчинительный, разряд по значению, простой или составной, неизменяемый.','Укажите, что связывает союз: однородные члены или части предложения.'],
+  'Частица': ['Формообразующая или смысловая; у смысловой определите разряд. Частица неизменяема.','Укажите, какой оттенок значения она вносит или какую форму помогает образовать.'],
+  'Междометие': ['Производное или непроизводное; укажите, что выражает (чувство, побуждение, этикет). Междометие неизменяемое.','Укажите значение в данном контексте и способ выделения на письме.']
+};
 function own() {
   const label = el('label', 'Ваше предложение'); label.htmlFor = 'own';
   const area = el('textarea'); area.id = 'own'; area.rows = 2; area.value = text; area.placeholder = 'Например: Тёплый ветер тихо качает ветки.';
@@ -485,8 +509,10 @@ function own() {
     posLabel.append(select); panel.append(el('p', `Слово «${w.w}». Какой это член предложения?`), members, posLabel);
     if (w.pos === '') return;
     const p = POS[w.pos];
-    const fields = [['Начальная форма', 'Какая форма слова стоит в словаре?'], ['Постоянные признаки', p[7]], ['Непостоянные признаки', p[9]]];
-    if (p[2] !== 'Вопроса нет') fields.unshift(['Вопрос к слову', `Возможные вопросы: ${p[2]}`]);
+    const guide=OWN_GUIDE[p[0]];
+    const fields=p[2]==='Вопроса нет'
+      ? [['Морфологические признаки',guide[0]],['Употребление в предложении',guide[1]]]
+      : [['Вопрос к слову',`Задайте вопрос в данном предложении. Возможные вопросы: ${p[2]}`],['Начальная форма',guide[0]],['Постоянные признаки',guide[1]],['Непостоянные признаки',guide[2]]];
     fields.forEach(([name, hint], n) => { const l = el('label', name), input = el('input'); input.value = w.f[n] || ''; input.oninput = () => w.f[n] = input.value; l.append(input, el('span', hint, 'how')); panel.append(l); });
     panel.append(btn('Скопировать разбор', async () => {
       const role = MEMBERS.find(m => m[0] === w.r);
