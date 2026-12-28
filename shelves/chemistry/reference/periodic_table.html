@@ -500,6 +500,45 @@
             <div class="pt" id="pt" role="grid" aria-label="Периодическая таблица элементов, стрелки перемещают между ячейками" aria-rowcount="10" aria-colcount="19"></div>
           </div>
           <p class="hint">Лантаноиды и актиноиды вынесены в нижние ряды, лантан и актиний стоят в третьей группе.</p>
+          <details class="panel" id="print-settings">
+            <summary>Распечатать материал</summary>
+            <p class="hint">Пока блок открыт, печать использует эти настройки. Сверните его, чтобы вернуться к обычной печати. Подборка сохранится до перезагрузки страницы.</p>
+            <div class="controls">
+              <label><input type="checkbox" id="with-table" checked> Таблица</label>
+              <label><input type="checkbox" id="with-cards" checked> Карточки элементов</label>
+            </div>
+            <div id="card-options">
+              <div class="controls">
+                <button class="btn" type="button" id="start-pick">Выбрать в таблице</button>
+                <div class="field"><label for="pick-group">Добавить в подборку</label>
+                  <select class="btn" id="pick-group"><option value="">Семейство или период</option></select>
+                </div>
+                <button class="btn" type="button" id="pick-all">Выбрать все</button>
+                <button class="btn btn-ghost" type="button" id="pick-clear">Очистить</button>
+              </div>
+              <p class="hint">В режиме выбора нажмите на ячейку или найдите элемент через поиск. Повторное нажатие на ячейку снимает выбор. Карточки печатаются по атомному номеру.</p>
+              <div id="picked" aria-label="Выбранные элементы"></div>
+              <div class="controls">
+                <div class="field"><label for="per-sheet">Карточек на листе А4</label>
+                  <select class="btn" id="per-sheet"><option>1</option><option>2</option><option>4</option></select>
+                </div>
+                <div class="field"><label for="print-detail">Содержание</label>
+                  <select class="btn" id="print-detail"><option value="basic">Основное</option><option value="full">Подробное</option><option value="brief" hidden>Краткое для вырезания</option></select>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <div class="field"><label for="print-color">Оформление</label>
+                <select class="btn" id="print-color"><option value="color">Цветное</option><option value="mono">Чёрно-белое</option></select>
+              </div>
+              <strong id="print-total" role="status"></strong>
+            </div>
+            <div class="print-tools">
+              <p class="hint" id="print-help">При цветной печати сохраняется выбранная раскраска таблицы. Карточки печатаются отдельно от таблицы. Чтобы сравнить элементы в двух столбцах, выберите 2 карточки на листе.</p>
+              <button class="btn main" type="button" id="print-table" aria-describedby="print-help">Распечатать</button>
+            </div>
+            <p class="hint">Данные: относительные атомные массы по таблице ИЮПАК, электроотрицательность по шкале Полинга. Для расчётов в ОГЭ массы округляют до целых, для хлора используют 35,5 (демоверсия ФИПИ 2027 года, задания 18 и 19). Формулы по номеру группы могут быть условными. Классификация элементов и форма таблицы в учебниках могут отличаться.</p>
+          </details>
           <p id="status" role="status"></p>
         </div>
 
@@ -525,45 +564,6 @@
       </section>
     </div>
 
-    <details class="panel" id="print-settings">
-      <summary>Распечатать материал</summary>
-      <p class="hint">Пока блок открыт, печать использует эти настройки. Сверните его, чтобы вернуться к обычной печати. Подборка сохранится до перезагрузки страницы.</p>
-      <div class="controls">
-        <label><input type="checkbox" id="with-table" checked> Таблица</label>
-        <label><input type="checkbox" id="with-cards" checked> Карточки элементов</label>
-      </div>
-      <div id="card-options">
-        <div class="controls">
-          <button class="btn" type="button" id="start-pick">Выбрать в таблице</button>
-          <div class="field"><label for="pick-group">Добавить в подборку</label>
-            <select class="btn" id="pick-group"><option value="">Семейство или период</option></select>
-          </div>
-          <button class="btn" type="button" id="pick-all">Выбрать все</button>
-          <button class="btn btn-ghost" type="button" id="pick-clear">Очистить</button>
-        </div>
-        <p class="hint">В режиме выбора нажмите на ячейку или найдите элемент через поиск. Повторное нажатие на ячейку снимает выбор. Карточки печатаются по атомному номеру.</p>
-        <div id="picked" aria-label="Выбранные элементы"></div>
-        <div class="controls">
-          <div class="field"><label for="per-sheet">Карточек на листе А4</label>
-            <select class="btn" id="per-sheet"><option>1</option><option>2</option><option>4</option></select>
-          </div>
-          <div class="field"><label for="print-detail">Содержание</label>
-            <select class="btn" id="print-detail"><option value="basic">Основное</option><option value="full">Подробное</option><option value="brief" hidden>Краткое для вырезания</option></select>
-          </div>
-        </div>
-      </div>
-      <div class="controls">
-        <div class="field"><label for="print-color">Оформление</label>
-          <select class="btn" id="print-color"><option value="color">Цветное</option><option value="mono">Чёрно-белое</option></select>
-        </div>
-        <strong id="print-total" role="status"></strong>
-      </div>
-      <div class="print-tools">
-        <p class="hint" id="print-help">При цветной печати сохраняется выбранная раскраска таблицы. Карточки печатаются отдельно от таблицы. Чтобы сравнить элементы в двух столбцах, выберите 2 карточки на листе.</p>
-        <button class="btn main" type="button" id="print-table" aria-describedby="print-help">Распечатать</button>
-      </div>
-      <p class="hint">Данные: относительные атомные массы по таблице ИЮПАК, электроотрицательность по шкале Полинга. Для расчётов в ОГЭ массы округляют до целых, для хлора используют 35,5 (демоверсия ФИПИ 2027 года, задания 18 и 19). Формулы по номеру группы могут быть условными. Классификация элементов и форма таблицы в учебниках могут отличаться.</p>
-    </details>
     <div id="print-pages"></div>
   </main>
 
