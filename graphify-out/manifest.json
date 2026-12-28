@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "assets/css/about.css": {
-    "mtime": 1798016236.8324013,
-    "seen": 1798025307.4873118,
-    "ast_hash": "63ea3af042353a2b7253e8b9a2c88746",
+    "mtime": 1798458653.228933,
+    "seen": 1798459381.606313,
+    "ast_hash": "95389b50264383faab304980f716ab64",
     "semantic_hash": ""
   },
   "assets/css/fonts.css": {
@@ -30,21 +30,21 @@
     "semantic_hash": ""
   },
   "assets/css/page-header.css": {
-    "mtime": 1798016236.8328664,
-    "seen": 1798025307.487318,
-    "ast_hash": "e09e70716be48e9f04ceacc71547b853",
+    "mtime": 1798459458.9010549,
+    "seen": 1798459472.659696,
+    "ast_hash": "3fec6e2602c30d3b29edad7f9d6b17d2",
     "semantic_hash": ""
   },
   "assets/css/site-chrome.css": {
-    "mtime": 1798017937.4724913,
-    "seen": 1798025307.487319,
-    "ast_hash": "616093ec7ef2211580014c561b72ed7c",
+    "mtime": 1798459458.9011784,
+    "seen": 1798459472.6596968,
+    "ast_hash": "c4b0f23e003ae365a113d8ff4d3974f5",
     "semantic_hash": ""
   },
   "assets/css/styles.css": {
-    "mtime": 1798017682.6412253,
-    "seen": 1798025307.48732,
-    "ast_hash": "72e29fdb1b9581dc69e21e49b25588f6",
+    "mtime": 1798459458.900921,
+    "seen": 1798459472.659698,
+    "ast_hash": "702ce2eee91ea5b23bb6694a52a3a72e",
     "semantic_hash": ""
   },
   "assets/js/catalog.js": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "assets/js/page-header.js": {
-    "mtime": 1797849926.3099897,
-    "seen": 1797854336.988224,
-    "ast_hash": "d1589f6fae50d096e712b6a2277fbf93",
+    "mtime": 1798459458.9005358,
+    "seen": 1798459472.6597881,
+    "ast_hash": "5b80a4ba4538d3d50cc7edcc9d8ffae3",
     "semantic_hash": ""
   },
   "assets/js/script.js": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "assets/js/site-chrome.js": {
-    "mtime": 1798106755.5613399,
-    "seen": 1798107736.194149,
-    "ast_hash": "23281d92a99f94be99f6a4823560bcd8",
+    "mtime": 1798459458.9007668,
+    "seen": 1798459472.659829,
+    "ast_hash": "4de51242783c48f1f27015e85392f3c0",
     "semantic_hash": ""
   },
   "data/catalog.json": {
@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "docs/PAGE-CHECK-LOG.md": {
-    "mtime": 1798204837.0380557,
-    "seen": 1798204843.430409,
-    "ast_hash": "721b1e941266aeb2e3294db7b91a63b7",
+    "mtime": 1798459193.876552,
+    "seen": 1798459381.607658,
+    "ast_hash": "5891c5a28fae66960c85ff06a489d8c4",
     "semantic_hash": ""
   },
   "docs/PAGE-SHELL.md": {

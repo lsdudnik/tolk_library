@@ -210,6 +210,13 @@
   });
 
   const copyBtn = header.querySelector('.site-copy-link');
+  for (const control of [copyBtn, ...channelDialog.querySelectorAll('.site-channel-options a, .site-channel-dialog-close')]) {
+    control.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      control.classList.add('is-touch-pressed');
+      event.target.addEventListener('lostpointercapture', () => control.classList.remove('is-touch-pressed'), { once: true });
+    }, { passive: true });
+  }
   let copyTimer = null;
   const showCopyHint = (text) => {
     copyHint.textContent = text;

@@ -2,6 +2,15 @@
   if (document.querySelector("script[data-site-chrome-page]") &&
       new URLSearchParams(location.search).get("embed") === "1") return;
 
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
+    const control = event.target.closest(".scroll-cue, .home-like, .shelf-more a, .intro-block-more, .author-more, .catalog-library-link, .arrival-open, .channel-options a, .channel-dialog-close, .page-header .main-nav a, .page-header-toggle, .book-cover, .exam-spine:not(.is-pending)");
+    if (!control || control.matches(":disabled")) return;
+    control.classList.add("is-touch-pressed");
+    // Touch pointers have implicit capture until release or scroll cancellation.
+    event.target.addEventListener("lostpointercapture", () => control.classList.remove("is-touch-pressed"), { once: true });
+  }, { passive: true });
+
   const home = location.pathname === "/" || location.pathname === "/index.html";
   const homePath = home ? "" : "/";
   const header = document.createElement("header");
@@ -112,7 +121,7 @@
       const drift = Math.random() * 80 - 40;
       const duration = 13000 + Math.random() * 13000;
       flake.style.cssText = `position:absolute;left:${Math.random() * 100}%;width:${size}px;height:${size}px;
-        filter:drop-shadow(0 0 1px #83b1d6b3) drop-shadow(0 0 2px #a5d1f380);opacity:${size / 24};rotate:${Math.random() * 60}deg`;
+        opacity:${size / 24};rotate:${Math.random() * 60}deg`;
       snow.append(flake);
       flake.animate([
         { transform: "translateY(-24px)" },

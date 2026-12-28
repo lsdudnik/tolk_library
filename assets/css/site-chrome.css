@@ -113,7 +113,7 @@ body.has-site-chrome b {
   outline-offset: 4px;
 }
 
-#site-header .site-copy-link:active { transform: scale(.97); }
+#site-header .site-copy-link:is(:active, .is-touch-pressed) { transform: scale(.97); }
 
 #site-header .site-brand {
   display: inline-flex;
@@ -135,7 +135,7 @@ body.has-site-chrome b {
 #site-header .site-brand-name {
   color: var(--chrome-ink);
   font: 500 13px/1.35 var(--chrome-heading);
-  letter-spacing: -.04em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -219,6 +219,16 @@ body.has-site-chrome b {
   background: rgba(35, 36, 38, .56);
   backdrop-filter: blur(3px);
 }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-channel-dialog::backdrop {
+    background: var(--chrome-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .site-channel-dialog, .site-channel-dialog::backdrop { border: 1px solid rgba(48, 50, 54, .45); }
+}
 
 .site-channel-dialog-inner { padding: clamp(20px, 5vw, 30px); }
 
@@ -259,7 +269,7 @@ body.has-site-chrome b {
 }
 
 .site-channel-dialog-close:hover { background: #FBE0D3; }
-.site-channel-dialog-close:active { transform: scale(.97); }
+.site-channel-dialog-close:is(:active, .is-touch-pressed) { transform: scale(.97); }
 .site-channel-dialog-close:focus-visible,
 .site-channel-options a:focus-visible { outline: 3px solid var(--chrome-orange-ink); outline-offset: 3px; }
 
@@ -289,7 +299,12 @@ body.has-site-chrome b {
   background: #FBE0D3;
 }
 
-.site-channel-options a:active { transform: scale(.97); transition-duration: 100ms; }
+.site-channel-options a:is(:active, .is-touch-pressed) { transform: scale(.97); transition: border-color .18s, transform 100ms ease-out, background .18s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #site-header .site-copy-link, .site-channel-dialog-close, .site-channel-options a,
+  .site-channel-options a:is(:active, .is-touch-pressed) { transition: none; }
+}
 
 .site-channel-options a span { color: var(--chrome-orange); font: 600 15px var(--chrome-mono); }
 
