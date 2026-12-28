@@ -272,6 +272,50 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 }
 @media(min-width:380px){.toc-group:first-of-type .tile:only-child{grid-column:span 2}}
 @media(max-width:379px){.toc{grid-template-columns:minmax(0,1fr)}}
+/* Размеры рабочих блоков: широкая сцена, но не растянутые действия и поля. */
+.material button.chip{min-height:44px;padding:8px 14px}
+.material button.chip.main,.material .part-actions>button{min-height:48px}
+#pos .fullscreen{width:44px;padding:0}
+.part-actions{width:min(100%,26rem);justify-self:start}
+.part-actions>button{width:100%}
+#card .scene:has(.answers)>:not(h2),#card .scene.quiz-scene>:not(h2){width:min(100%,48rem)}
+#card .scene.quiz-scene .chip{width:auto;min-width:min(100%,12rem);justify-self:start}
+#card .scene.quiz-scene .quiz-next{justify-self:start}
+#card .scene.quiz-scene .sample{min-height:48px;align-content:center}
+.material .answers button.tile:disabled{opacity:1;text-align:center;background:var(--surface);color:var(--ink)}
+.material .answers button.yes:disabled{background:#E4F5E9}
+.material .answers button.no:disabled{background:#FCE9E7}
+#card .scene.own-scene>:not(h2){width:min(100%,64rem)}
+#card .scene.own-scene>p:not(.sample){max-width:68ch}
+#card .scene.own-scene>#own{width:min(100%,48rem);margin:0;min-height:76px}
+#card .scene.own-scene>.own-start{width:auto;min-width:min(100%,12rem)}
+.own-panel .pos{width:min(100%,42rem)}
+.own-panel .pos button{min-height:48px}
+.own-panel label:has(select){max-width:26rem}
+.own-panel>.chip{min-width:min(100%,12rem)}
+.notebook ol{max-width:90ch}
+@media(min-width:1050px){
+ .toc{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .scene:has(.steps){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .scene:has(.steps)>h2,.scene:has(.steps)>.steps,.scene:has(.steps)>.notebook{grid-column:1/-1}
+ .scene:has(.steps)>.sample{grid-column:1;align-content:center}
+ .scene:has(.steps)>.sample-tools{grid-column:2;align-self:center;grid-template-columns:minmax(0,1fr) auto}
+ .scene:has(.steps)>.step-progress{grid-column:1;align-self:center}
+ .scene:has(.steps)>.part-actions{grid-column:2;grid-row:3;justify-self:end}
+ .scene:has(.steps)>.steps{grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+}
+@media(min-width:780px){
+ .own-panel{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap-4)}
+ .own-panel>p,.own-panel>.pos,.own-panel>label:has(select),.own-panel>.chip{grid-column:1/-1}
+ .own-panel>label{min-width:0}
+ .own-panel label:has(select){width:calc((100% - var(--gap-4))/2);max-width:none}
+}
+@media(max-width:600px){
+ .part-actions,.own-panel .pos{width:100%}
+ #card .scene.quiz-scene .chip,#card .scene.own-scene>.own-start{width:100%}
+ .own-panel label:has(select){max-width:none}
+ #card .scene.own-scene>#own{min-height:76px}
+}
 @media(prefers-reduced-motion:reduce){.material button,.w::after{transition:none!important}.material button:active:not(:disabled){transform:none!important}}
   </style>
 </head>
@@ -398,7 +442,7 @@ function part(i) {
   tools.append(nextStep, btn('Сначала', () => {render();stage.querySelector('.part-actions button').focus({preventScroll:true})}));
   const sampleTools=el('div','','sample-tools');
   sampleTools.append(status,btn('Подчеркнуть всё', () => {sample.querySelectorAll('.w').forEach(w => {w.classList.add('on');w.setAttribute('aria-pressed','true')});status.textContent='Члены предложения подчёркнуты.'}));
-  return [sample, sampleTools, progress, steps, tools, notebook];
+  return [sample, sampleTools, progress, tools, steps, notebook];
 }
 
 let quiz = 0, score = 0, picked = null;
@@ -455,7 +499,7 @@ function own() {
 function render() {
   const h = el('h2', titles[now]); h.tabIndex = -1;
   const body = now === 0 ? contents() : now === 1 ? legend() : now === titles.length - 2 ? traps() : now === titles.length - 1 ? own() : part(now - 2);
-  const scene = el('div', '', 'scene'); scene.append(h, ...body); stage.replaceChildren(scene);
+  const scene = el('div', '', 'scene'+(now===titles.length-2?' quiz-scene':now===titles.length-1?' own-scene':'')); scene.append(h, ...body); stage.replaceChildren(scene);
   count.textContent = now ? `${now} из ${titles.length - 1}` : '';
   const indicator=document.getElementById('scene-progress');
   indicator.setAttribute('aria-valuenow',now);
