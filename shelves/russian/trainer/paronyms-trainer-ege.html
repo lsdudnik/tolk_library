@@ -789,7 +789,7 @@
     function scene(n, source = 'footer') {
       [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
       const section = $("scene" + n);
-      sceneNavigation.finish(n, source, {
+      sceneNavigation.finish(n, n === 2 && source !== 'initial' ? 'settings' : source, {
         anchor: section,
         heading: section.querySelector('h2, .prog')
       });

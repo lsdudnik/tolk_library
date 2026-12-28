@@ -73,6 +73,16 @@
     .filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-3)}
     .filters label{display:grid;gap:var(--space-1);font-size:var(--fs-hint);min-width:0;color:var(--ink2)}
     main select{width:100%;min-width:0;padding:8px}
+    .trainer-filter{position:relative;display:grid;gap:var(--space-1);min-width:0;color:var(--ink2);font-size:var(--fs-hint)}
+    main .filter-trigger{position:relative;width:100%;min-width:0;text-align:start;padding:8px 36px 8px 14px;overflow-wrap:anywhere}
+    .filter-trigger::after{content:"";position:absolute;inset-inline-end:16px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg);pointer-events:none}
+    .filter-trigger[aria-expanded="true"]::after{transform:translateY(-25%) rotate(225deg)}
+    .filter-options{position:absolute;z-index:5;inset:calc(100% + 4px) 0 auto;max-height:min(42dvh,20rem);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);padding:var(--space-1);border-radius:10px;box-shadow:0 8px 24px rgba(48,50,54,.15)}
+    .filter-options[data-up]{inset:auto 0 calc(100% + 4px)}
+    main .filter-options button{position:relative;display:block;text-align:start;width:100%;padding:8px 30px 8px 10px;background:transparent;overflow-wrap:anywhere}
+    main .filter-options button[aria-selected="true"]{background:var(--trainer-soft);font-weight:600}
+    .filter-options button[aria-selected="true"]::after{content:"✓";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:var(--trainer)}
+    main .filter-options button:focus-visible{outline-offset:-3px}
     #sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-2)}
     #sizes .size{padding:6px 0;min-width:0;font-variant-numeric:tabular-nums;transition-property:transform}
     #sizes .size:disabled{opacity:.5}
@@ -110,13 +120,17 @@
     #answer-feedback .box{display:grid;gap:var(--space-1)}
     .score{text-align:center;font:600 clamp(28px,9vw,var(--fs-hero))/1.16 var(--h);margin:0}
     .pct{justify-content:center}
-    #scene2>.panel{display:grid;gap:var(--space-3)}
-    #scene2 h2{text-align:center}#scene2>.panel:last-child>.row{justify-content:space-between}
+    #scene2>.panel{display:grid;gap:0}
+    #scene2 #score{margin-block-end:var(--space-1)}
+    #scene2 #pct,#scene2 #errors{margin-block-end:var(--space-4)}
+    #scene2 #errors p{text-align:center}
+    #scene2 .stack{align-items:stretch}
+    #scene2 h2{text-align:center;margin-block-end:var(--space-4)}#scene2>.panel:last-child>.row{justify-content:space-between;margin-block-end:var(--space-3)}
     #scene2 h3{font-size:var(--fs-body)}
     ul,ol{margin:0;padding:0;list-style:none}
     #error-list,#history{display:grid;gap:var(--space-2)}
-    li.err{background:var(--btn);border-radius:10px;padding:var(--space-3);overflow-wrap:anywhere}
-    #errors[open] #error-list{margin-block-start:var(--space-2)}
+    li.err{display:grid;gap:var(--space-1);background:var(--btn);border-radius:10px;padding:var(--space-3);overflow-wrap:anywhere}
+    li.err b{font-weight:600;font-size:var(--fs-body)}
     #scene3>.panel:nth-child(2){display:grid;gap:var(--space-4)}
     #exam-form{display:grid;gap:var(--space-4)}
     #exam-rows{display:grid;gap:var(--space-2)}
@@ -132,7 +146,10 @@
     .exam-row-label{font-size:var(--fs-hint);grid-column:2;min-height:1.45em}
     .exam-row-label[hidden]{display:block!important;visibility:hidden}
     .act{display:flex;justify-content:flex-end}.act button{min-height:48px}
-    #exam-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2)}
+    #exam-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);align-items:stretch}
+    #exam-actions>button{width:100%;min-width:0;min-height:48px}
+    #exam-actions:has(#exam-redo[hidden]){grid-template-columns:minmax(0,1fr)}
+    #exam-form:has(#exam-check[hidden])>.act{display:none}
     #exam-actions>details{grid-column:1/-1}
     #exam-explanations{display:grid;gap:var(--space-2)}
     #exam-explanations h3{font:600 var(--fs-body)/1.55 var(--t);margin-block-start:var(--space-2)}
@@ -232,10 +249,10 @@
     </section>
     <section id="scene2" hidden>
       <div class="panel"><h2 id="result-title" tabindex="-1">Результат</h2><p class="score" id="score"></p><p class="pct" id="pct"></p>
-        <div class="stack"><button type="button" class="prim" id="redo" hidden>Повторить ошибки</button><button type="button" id="again">К настройкам</button></div>
-        <details id="errors" hidden><summary id="error-count"></summary><ol id="error-list"></ol></details>
+        <div id="errors"></div>
+        <div class="stack"><button type="button" class="prim" id="again">Новая сессия</button><button type="button" id="redo" hidden>Повторить ошибки</button></div>
       </div>
-      <div class="panel"><div class="row"><h3>История сессий</h3><button id="clear" type="button">Очистить</button></div><ul class="small" id="history"></ul></div>
+      <div class="panel"><div class="row"><strong>История сессий</strong><button id="clear" type="button">Очистить</button></div><ul class="small" id="history"></ul></div>
     </section>
     <section id="scene3" hidden>
       <div class="panel row"><button id="exam-back" type="button">← К настройкам</button><button id="exam-new" type="button">Новый вариант</button></div>
@@ -249,7 +266,7 @@
         <div id="exam-feedback" role="status" hidden></div>
         <div class="stack" id="exam-actions" hidden>
           <button class="prim" type="button" id="exam-next">Следующий вариант</button>
-          <button type="button" id="exam-redo">Повторить слова из ошибочных рядов</button>
+          <button type="button" id="exam-redo">Повторить ошибки</button>
           <details id="exam-explain"><summary>Разбор всех рядов</summary><div id="exam-explanations"></div></details>
         </div>
       </div>
@@ -667,6 +684,32 @@
   function pool(){return bank.filter(q=>(group.value==='all'||q.group===group.value)&&(!vowel.value||q.options.includes(vowel.value)))}
   function mixed(data,n){const sets=groups.map(g=>shuffle(data.filter(q=>q.group===g.id))).filter(a=>a.length);const out=[];n=Math.min(n,data.length);while(out.length<n){for(const set of shuffle(sets)){if(set.length && out.length<n)out.push(set.pop())}}return shuffle(out)}
   group.add(new Option('Все правила','all'));groups.forEach(g=>group.add(new Option(g.title,g.id)));
+  // Видимый список повторяет управление фильтрами библиотеки, сохраняя select источником значения.
+  let activeFilter=null;
+  function mountFilter(select){
+    const label=select.parentElement,wrap=document.createElement('div'),name=document.createElement('span');
+    wrap.className='trainer-filter';name.id=select.id+'-label';name.textContent=label.firstChild.textContent.trim();
+    const trigger=document.createElement('button'),list=document.createElement('div');
+    trigger.type='button';trigger.id=select.id+'-trigger';trigger.className='filter-trigger';
+    trigger.setAttribute('aria-labelledby',name.id+' '+trigger.id);trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    if(select.hasAttribute('aria-describedby'))trigger.setAttribute('aria-describedby',select.getAttribute('aria-describedby'));
+    list.id=select.id+'-options';list.className='filter-options';list.hidden=true;list.setAttribute('role','listbox');list.setAttribute('aria-labelledby',name.id);trigger.setAttribute('aria-controls',list.id);
+    select.hidden=true;label.replaceWith(wrap);wrap.append(name,select,trigger,list);
+    function close(focus=false){list.hidden=true;trigger.setAttribute('aria-expanded','false');if(activeFilter===close)activeFilter=null;if(focus)trigger.focus({preventScroll:true})}
+    function focusOption(i){const b=list.children[i];if(!b)return;b.focus({preventScroll:true});const r=b.getBoundingClientRect(),l=list.getBoundingClientRect();if(r.top<l.top)list.scrollTop+=r.top-l.top;else if(r.bottom>l.bottom)list.scrollTop+=r.bottom-l.bottom}
+    function sync(){close();trigger.textContent=select.selectedOptions[0]?.label||'Все';trigger.disabled=select.disabled;list.replaceChildren();
+      for(const option of select.options){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=option.label;b.setAttribute('role','option');b.setAttribute('aria-selected',String(option.selected));b.onclick=()=>{select.value=option.value;close(true);select.dispatchEvent(new Event('change',{bubbles:true}))};list.append(b)}}
+    function open(){if(trigger.disabled||!list.children.length)return;if(activeFilter)activeFilter();activeFilter=close;list.hidden=false;trigger.setAttribute('aria-expanded','true');
+      const r=wrap.getBoundingClientRect(),below=innerHeight-r.bottom-4,above=r.top-4,up=below<Math.min(list.scrollHeight,160)&&above>below;
+      list.toggleAttribute('data-up',up);list.style.maxHeight='min(20rem,42dvh,'+Math.max(44,up?above:below)+'px)';focusOption(Math.max(0,select.selectedIndex))}
+    trigger.onclick=()=>list.hidden?open():close(true);
+    wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();close(true);return}if(e.key==='Tab'&&!list.hidden){close(true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();if(list.hidden){open();return}
+      const i=Array.from(list.children).indexOf(document.activeElement),last=list.children.length-1;focusOption(Math.max(0,Math.min(last,({ArrowDown:i+1,ArrowUp:i-1,Home:0,End:last})[e.key])))});
+    wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+    document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))close()});return sync
+  }
+  const syncGroup=mountFilter(group),syncVowel=mountFilter(vowel);
   function refresh(){
     const old=vowel.value, subset=bank.filter(q=>group.value==='all'||q.group===group.value);
     const vowels=[...'аеиоы'].filter(v=>subset.some(q=>q.options.includes(v)));
@@ -674,7 +717,7 @@
     vowel.disabled=!vowels.length;$('vowel-note').textContent=vowels.length?'Если выбрать гласную, останутся слова, в которых её нужно отличить от другой буквы.':'В этой группе выбирают разделительный знак или пишут слово без него.';
     const len=pool().length;if(size>len)size=0;
     $('sizes').replaceChildren();for(const s of [10,15,20,30,0]){const b=document.createElement('button');b.type='button';b.className='size';b.textContent=s||'Все';b.disabled=s>len;b.setAttribute('aria-pressed',s===size);b.onclick=()=>{size=s;for(const other of $('sizes').children)other.setAttribute('aria-pressed',other===b);availability()};$('sizes').append(b)}
-    availability();
+    syncGroup();syncVowel();availability();
   }
   function availability(){const n=pool().length, k=size||n;$('start').disabled=!n;$('avail').textContent='В подборке: '+n+' '+plural(n)+'. В тренировке: '+k+'.'}
   group.onchange=refresh;vowel.onchange=refresh;
@@ -712,10 +755,12 @@
     $('hint').hidden=true;$('hintBtn').disabled=true;$('hintBtn').setAttribute('aria-expanded','false');const box=document.createElement('div');box.className='box res '+(ok?'ok':'bad');const b=document.createElement('b');b.textContent=ok?'Верно.':'Не совсем.';box.append(b,q.why);$('answer-feedback').replaceChildren(box);
     $('sc').textContent='верно: '+score;progress(pos+1);$('next').textContent=pos+1===queue.length?'Завершить':'Дальше →';$('next').hidden=false;$('next').focus({preventScroll:true})
   }
-  function historyList(){const ul=$('history');ul.replaceChildren();for(const [d,s,n] of historyRows){const li=document.createElement('li');li.textContent=d+': '+s+' из '+n;ul.append(li)}if(!historyRows.length)ul.textContent='Пока нет записей.';$('clear').disabled=!historyRows.length}
-  function finish(){const n=queue.length;$('score').textContent=score+' из '+n;$('pct').textContent=Math.round(100*score/n)+' % правильных ответов';$('redo').hidden=!mistakes.length;$('errors').hidden=!mistakes.length;$('errors').open=false;$('error-count').textContent='Разбор ошибок: '+mistakes.length;
-    $('error-list').replaceChildren();for(const {q,v} of mistakes){const li=document.createElement('li');li.className='err';const b=document.createElement('b');b.textContent=word(q);li.append(b,document.createElement('br'), 'Ваш ответ: '+label(v)+'. '+q.why);$('error-list').append(li)}
-    historyRows.unshift([new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),score,n]);historyRows=historyRows.slice(0,20);save();historyList();scene(2,'footer');
+  function historyList(){const ul=$('history');ul.replaceChildren();for(const [d,s,n] of historyRows){const li=document.createElement('li');li.textContent=d+': '+s+' из '+n;ul.append(li)}if(!historyRows.length){const li=document.createElement('li');li.textContent='Пока пусто.';ul.append(li)}$('clear').disabled=!historyRows.length}
+  function finish(){const n=queue.length;$('score').textContent=score+' из '+n;$('pct').textContent=Math.round(100*score/n)+'%';$('redo').hidden=!mistakes.length;
+    const errors=$('errors');errors.replaceChildren();
+    if(!mistakes.length){const p=document.createElement('p');p.className='small';p.textContent='Все ответы верны.';errors.append(p)}
+    else{const ul=document.createElement('ul');ul.id='error-list';for(const {q,v} of mistakes){const li=document.createElement('li');li.className='err';const b=document.createElement('b');b.textContent=word(q);const desc=document.createElement('div');desc.className='small';desc.textContent='Вы выбрали: «'+label(v)+'». '+q.why;li.append(b,desc);ul.append(li)}errors.append(ul)}
+    historyRows.unshift([new Date().toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),score,n]);historyRows=historyRows.slice(0,20);save();historyList();scene(2,'settings');
   }
   $('hintBtn').onclick=()=>{if(answered)return;const h=$('hint');h.hidden=!h.hidden;$('hintBtn').setAttribute('aria-expanded',String(!h.hidden))};
   $('start').onclick=()=>begin();$('next').onclick=()=>{if(!answered)return;if(++pos===queue.length){finish();return}show();$('instruction').focus({preventScroll:true})};
