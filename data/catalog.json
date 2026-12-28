@@ -1063,6 +1063,31 @@
       "homeOrder": 2
     },
     {
+      "id": "prefix-trainer-ege",
+      "title": "Приставки",
+      "coverNote": "ЕГЭ",
+      "description": "Тренажёр по заданию 10 ЕГЭ: 388 слов по пяти правилам, выбор пропущенной буквы или знака, авторские варианты в экзаменационном формате и повтор ошибок.",
+      "subjectId": "russian",
+      "sectionId": "russian",
+      "formatId": "trainer",
+      "examId": "ege",
+      "keywords": [
+        "приставки",
+        "правописание приставок",
+        "пре и при",
+        "разделительные знаки",
+        "и и ы после приставок",
+        "егэ",
+        "задание 10",
+        "тренажёр"
+      ],
+      "url": "shelves/russian/trainer/prefix-trainer-ege.html",
+      "status": "published",
+      "showOnHome": true,
+      "order": 3,
+      "homeOrder": 3
+    },
+    {
       "id": "morphological-analysis",
       "title": "Морфологический разбор слова",
       "description": "Выберите часть речи и посмотрите, как определить начальную форму, признаки и роль слова в предложении. Есть образцы разбора.",
@@ -1081,8 +1106,8 @@
       "url": "shelves/russian/reference/morphological-analysis.html",
       "status": "published",
       "showOnHome": true,
-      "order": 3,
-      "homeOrder": 3
+      "order": 4,
+      "homeOrder": 4
     },
     {
       "id": "comma-navigator",
@@ -1101,8 +1126,8 @@
       "url": "shelves/russian/reference/comma-navigator.html",
       "status": "published",
       "showOnHome": true,
-      "order": 4,
-      "homeOrder": 4
+      "order": 5,
+      "homeOrder": 5
     },
     {
       "id": "inheritance",
