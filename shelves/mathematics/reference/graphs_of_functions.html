@@ -583,7 +583,7 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-legend{font:400 var(--fs-hint)/1.45 var(--body);display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;color:var(--mut)}
 .ref .ref-legend span{display:flex;gap:6px;align-items:center}
 .ref .ref-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #526945}
-.ref .ref-legend .base{border-top:2px dashed var(--cool)}
+.ref .ref-legend .base{border-top:2px dashed #315e74}
 .ref .ref-legend .point{width:8px;height:8px;border:0;border-radius:50%;background:var(--ink)}
 .ref .ref-legend .fill{height:10px;border:1px solid #526945;background:#d4dfba}
 .ref .ref-legend .copy{height:10px;border:1px solid #39677d;background:#c1dce7}
@@ -602,9 +602,14 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref #fs{flex:none;width:44px;padding:4px}
 .ref .ref-formula{min-height:52px}
 .ref .ctrl input{flex:1}
-.ref .side-box{min-height:280px}
-.ref .ref-visual .ctrl{margin-top:12px}
-@media(max-width:720px){.ref .side-box{min-height:0}}
+.ref .ref-panel .ctrl{margin:0 0 12px;padding-top:0}
+.ref .ref-panel>:last-child,.ref .ref-panel .q:last-child,.ref .readout{margin-bottom:0}
+.ref .ref-panel #c:has(+ .ctrl) .chips{margin-bottom:8px}
+.ref .ref-panel:has(#fhd) .chips{display:grid;grid-template-columns:1fr auto 1fr}
+.ref .ref-panel:has(#fhd) .chip{padding-inline:5px;white-space:nowrap}
+.ref .ref-legend{row-gap:4px}
+.ref .ref-legend [hidden]{display:none}
+.ref .body code{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 
 
 .ref .nav-desktop .nav-toggle{min-height:44px;gap:6px}
@@ -614,11 +619,11 @@ body.ref-body{background:var(--bg);font:400 var(--fs-body)/1.55 var(--body);colo
 .ref .ref-top{min-width:0}
 .ref .ref-legend{font-weight:400}
 .ref .ref-nav .ref-list>button b{font-size:var(--fs-meta)}
-.ref .ref-visual .chips{margin:10px 0;display:flex;gap:6px}
-.ref .ref-visual .chip{font-size:var(--fs-hint)}
+.ref .ref-panel .chips{margin:0 0 12px;display:flex;gap:6px}
+.ref .ref-panel .chip{font-size:var(--fs-hint)}
 .ref .pbar{margin-bottom:8px}
 .ref .ref-intro p{max-width:none}
-@media(max-width:720px){.ref .ref-visual .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ref .ref-visual .chip{padding:7px;white-space:normal}.ref .ref-top h2{overflow-wrap:anywhere}.ref .ref-top{gap:8px}}
+@media(max-width:720px){.ref .ref-panel .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ref .ref-panel .chip{padding:7px;white-space:normal}.ref .ref-top h2{overflow-wrap:anywhere}.ref .ref-top{gap:8px}}
 
 
 /* Акцент справочников: яркий оранжевый на крупных номерах и контурных индикаторах; короткие подписи графитовые для контраста. */
@@ -657,7 +662,14 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       const xlim = opts.xlim || 6, ylim = opts.ylim || xlim, piMode = !!opts.piMode;
       let hover = null, showBase = true, showPts = true, extraDraw = null;
       const ctx = canvas.getContext('2d');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const legend = document.createElement('div');
+      legend.className = 'ref-legend';
+      legend.innerHTML = '<span><i></i>График</span><span hidden><i class="base"></i>Базовый график</span><span hidden><i class="point"></i>Отмеченные точки</span>';
+      canvas.after(legend);
+      const baseKey = $('.base', legend).parentElement, pointKey = $('.point', legend);
+      const pointColors = new Set();
+      let hasBase = false;
+      const dpr = 2;
       const size = 560;
       canvas.width = size * dpr; canvas.height = size * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -667,7 +679,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       const toX = px => ((px - size / 2) / (size / 2)) * xlim;
       const toY = py => -((py - size / 2) / (size / 2)) * ylim;
 
-      const labelSize = (px=12)=>Math.max(px,Math.round(px*size/Math.max(1,canvas.clientWidth)));
+      const labelSize = (px=13)=>Math.max(px,Math.round(px*size/Math.max(1,canvas.clientWidth)));
       function drawGrid() {
         ctx.clearRect(0, 0, size, size);
         ctx.fillStyle = '#F5F5F5'; ctx.fillRect(0, 0, size, size);
@@ -713,7 +725,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       function traceFn(fn, color, dashed = false, width = 3, step = 0.025) {
         ctx.save();
         ctx.strokeStyle = color; ctx.lineWidth = Math.max(width, width*size/Math.max(360,canvas.clientWidth));
-        if (dashed) ctx.setLineDash([7, 6]);
+        if (dashed) { hasBase = true; ctx.setLineDash([7, 6]); }
         let penDown = false, prevY = null;
         ctx.beginPath();
         for (let x = -xlim; x <= xlim + step; x += step) {
@@ -731,6 +743,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
 
       function drawPoint(x, y, label = '', color = '#E85416') {
         if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > xlim || Math.abs(y) > ylim) return;
+        pointColors.add(color);
         const px = toPx(x), py = toPy(y);
         ctx.save();
         ctx.fillStyle = color; ctx.strokeStyle = '#F5F5F5'; ctx.lineWidth = 2;
@@ -771,9 +784,15 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
 
       let renderCallback = null;
       function redraw() {
+        hasBase = false;
+        pointColors.clear();
         drawGrid();
         if (renderCallback) renderCallback({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY, showBase, showPts, toPx, toPy });
         if (extraDraw) extraDraw({ traceFn, drawPoint, drawAsymptoteX, drawAsymptoteY, toPx, toPy });
+        if (baseKey.hidden === hasBase) baseKey.hidden = !hasBase;
+        const colors = [...pointColors];
+        pointKey.parentElement.hidden = !colors.length;
+        if (colors.length) pointKey.style.background = colors.length === 1 ? colors[0] : `linear-gradient(90deg, ${colors[0]} 50%, ${colors[1]} 50%)`;
         if (hover) {
           const px = toPx(hover.x), py = toPy(hover.y);
           ctx.save();
@@ -827,7 +846,7 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
     <div class="readout" id="rd">Нажмите на любую точку сетки или проведите курсором</div>
   </div>
   <div class="side-box">
-    <div class="formula-hd" id="fhd">y = 2x <span class="grade">5–6 кл.</span></div>
+    <div class="formula-hd"><span id="fhd">y = 2x</span> <span class="grade">5–6 кл.</span></div>
     <p class="kv">Выбранная точка: <b id="pt">(2; 4)</b></p>
     <p class="kv" id="chk">Подставим x = 2: 2 · 2 = <b>4</b>. Значение совпало с ординатой точки, поэтому точка лежит на графике.</p>
     <div class="q" id="hint">Нажмите на точку сетки, чтобы проверить, принадлежит ли она графику.</div>
@@ -847,9 +866,9 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
           });
           const upd = () => {
             const r = rules[cur], expected = r.fn(sel.x), onLine = Math.abs(sel.y - expected) < 0.25;
-            $('#fhd', n).innerHTML = `${r.lbl} <span class="grade">5–6 кл.</span>`;
+            $('#fhd', n).textContent = r.lbl;
             $('#pt', n).textContent = `(${sel.x}; ${sel.y})`;
-            $('#chk', n).innerHTML = `По правилу при x = ${sel.x} должно быть y = <b>${fmt(expected)}</b>. У точки y = <b>${sel.y}</b>.`;
+            $('#chk', n).innerHTML = `По правилу при x = ${sel.x} должно быть y = <b>${fmt(expected)}</b>. У точки y = <b>${sel.y}</b>.`;
             $('#hint', n).innerHTML = onLine ? 'Точка лежит на графике.' : 'Точка не принадлежит графику: при выбранном x значение функции равно ' + fmt(expected) + '.';
             plt.setRenderer(({ traceFn, drawPoint }) => {
               traceFn(r.fn, '#526945', false, 3);
@@ -1359,7 +1378,11 @@ body.ref-body{background:#D8D6C9}/* site chrome remains standard */ .ref.ref-pag
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
       s.i(n);
       const plot = $('.plot-wrap',n);
-      if(plot){plot.classList.add('ref-layout');const vis=plot.firstElementChild,side=$('.side-box',plot);vis.classList.add('ref-visual'); side.classList.add('ref-panel');const form=$('.formula-hd',side);form.classList.add('ref-formula');form.insertAdjacentHTML('afterbegin','<span class="ref-formula-label">ФОРМУЛА</span>');const cv=$('canvas',vis); cv.insertAdjacentHTML('afterend','<div class="ref-legend"><span><i></i>График</span><span><i class="base"></i>Базовый график</span><span><i class="point"></i>Отмеченные точки</span></div>');const presets=$('#c',n);if(presets)vis.appendChild(presets);const controls=$('.ctrl',n);if(controls)vis.appendChild(controls)}
+      if(plot){plot.classList.add('ref-layout');const vis=plot.firstElementChild,side=$('.side-box',plot);vis.classList.add('ref-visual'); side.classList.add('ref-panel');const form=$('.formula-hd',side);form.classList.add('ref-formula');form.insertAdjacentHTML('afterbegin','<span class="ref-formula-label">ФОРМУЛА</span>');
+        const presets = $('#c', n), controls = $('.ctrl', n);
+        if (presets) form.before(presets);
+        if (controls) form.before(controls);
+      }
       $$('.tw',n).forEach(t=>{t.tabIndex=0;t.setAttribute('aria-label','Таблица');});
       sceneNavigation.finish(k, source, { nav: navList });
     }
