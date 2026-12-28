@@ -35,7 +35,7 @@
   <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <style>
-    :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--ink:#303236;--soft:#52555A;--act:#A14214;--line:#D2D5D9;--line-strong:#AEB4BB;--surface:#F5F5F5;--paper:#FFFFFF}
+    :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--ink:#303236;--soft:#52555A;--act:#E85416;--act-soft:#F68352;--line:#D2D5D9;--line-strong:#AEB4BB;--surface:#F5F5F5;--paper:#FFFFFF}
     .material{margin-top:1rem}
     .material-title{font-size:clamp(1.375rem,5vw,var(--fs-title));line-height:1.16}
     .material-lead{font-size:var(--fs-body)}
@@ -81,8 +81,8 @@
     .btn{cursor:pointer;white-space:nowrap;min-height:44px;transition:background-color .15s,border-color .15s,color .15s}
     .btn:hover{border-color:#7A7F86;background:#F2F2F2}
     .btn:active{background:#EAEAEA}
-    .btn.main{background:var(--act);border-color:var(--act);color:#fff;font-weight:600}
-    .btn.main:hover{background:#8A3911;border-color:#8A3911;color:#fff}
+    .btn.main{background:var(--act-soft);border-color:var(--act);color:var(--ink);font-weight:600}
+    .btn.main:hover{background:var(--act-soft);border-color:var(--ink);color:var(--ink)}
     .btn[aria-pressed="true"]{background:#ECE7E2;border-color:var(--act);color:var(--ink);box-shadow:inset 0 0 0 1px var(--act)}
     .btn-ghost{background:transparent;border-color:transparent;color:var(--soft);padding-inline:.5rem}
     .btn-ghost:hover{background:#F0F0F0;border-color:transparent;color:var(--ink)}
@@ -118,8 +118,8 @@
     .t .s{font-size:var(--fs-body);font-weight:600;line-height:1.2}
     .t[aria-pressed="true"]{border:2px solid var(--act);box-shadow:inset 0 0 0 1px var(--act)}
     .t[aria-pressed="true"]::after{content:"●";position:absolute;top:2px;right:4px;font-size:10px;line-height:1;color:var(--act)}
-    .t.dim{background:#ECECEC!important;border-color:#D5D5D5;color:#6A6D72}
-    .t.dim .n,.t.dim .s{opacity:.7}
+    .t.dim{background:#ECECEC!important;border-color:#D5D5D5;color:#52555A}
+    .t.dim .n,.t.dim .s{opacity:1}
     .t:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,.scroll:focus-visible,a:focus-visible{outline:3px solid var(--interface-focus,#A14214);outline-offset:2px}
 
     /* карточка */
@@ -243,6 +243,106 @@
       #screen .t .s{font-size:14px;line-height:1}
       #screen .t .n{font-size:11px}
     }
+    /* Compact, stable screen controls; print dimensions remain independent. */
+    @media screen{
+      .material-lead{margin-bottom:1rem}
+      .search-panel{padding:.75rem 1rem}
+      #fbody{margin-top:.5rem}
+      .controls{gap:.5rem .75rem}
+      .controls+.controls{margin-top:.5rem;padding-top:.5rem}
+      .field label{margin-bottom:.25rem}
+      #mode{height:46px}
+      .toggles .btn,.fam-actions .btn,.legend .btn,.cmp-actions .btn{min-height:44px}
+      #gform{min-width:8.5rem}
+      #more{min-width:9rem} #exam{min-width:11.25rem} #cmpmode{min-width:8.5rem} #big{min-width:8rem}
+      .family-panel{margin-top:.75rem}
+      .family-panel .panel-head{margin-bottom:.35rem;gap:.25rem .75rem}
+      #sh{flex:1 1 13rem;overflow-wrap:normal}
+      #ssum{display:none}
+      #sbody:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)}
+      .family-content,#scale{grid-area:1/1}
+      .family-content:has(#legend[hidden]){visibility:hidden;pointer-events:none}
+      #sbody .legend[hidden],#sbody #famtools[hidden]{display:flex}
+      #sbody #fam-help[hidden]{display:block}
+      .fam-actions{margin:0 0 .35rem;gap:.35rem}
+      .legend{gap:.35rem .5rem}
+      .legend li{margin:0;padding:0}
+      #scale{margin:0;align-self:start;min-height:44px}
+      .table-tools{margin-top:.75rem;gap:.5rem .75rem}
+      .table-tools .mobile-help{display:none}
+      .table-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+      .table-actions .btn{min-height:44px}
+      #tocmp:disabled,#to-card:disabled{opacity:.55;cursor:default}
+      #fullscreen{margin-left:0}
+      .layout{margin-top:.5rem}
+      #scroll{margin-top:0;scroll-padding-inline:.5rem}
+      #status{margin:.35rem 0 0;min-height:0}
+      #status:empty{margin:0}
+      #card{scroll-margin-top:.75rem}
+      #card .ca .btn{width:44px;height:44px}
+      #card .ph{font-size:var(--fs-hint)}
+      #back-table{margin-top:.25rem}
+      #cmp{scroll-margin-top:.75rem}
+      .material .cmp-actions a.btn{color:var(--ink)}
+      .table-tools,#scroll{scroll-margin-top:.75rem}
+      .t,.btn{touch-action:manipulation}
+      .t{transition:transform .12s ease-out,background-color .12s,border-color .12s}
+      .t:active{transform:scale(.97);outline:2px solid var(--ink);outline-offset:-2px}
+      .btn:not(:disabled):active{filter:brightness(.94)}
+      @media(prefers-reduced-motion:reduce){.t:active{transform:none}}
+      .t[aria-pressed="true"]{border-width:1px;box-shadow:inset 0 0 0 2px var(--act)}
+      @media(min-width:88rem){
+        .layout{grid-template-columns:minmax(0,1fr) clamp(20rem,calc(100% - 58.9rem),24rem)}
+        #card.empty{display:flex;min-height:8rem;border-left-color:var(--line-strong);align-content:start}
+        #card.empty h2{font-size:var(--fs-body)}
+        #to-card,#back-table{display:none}
+      }
+      @media(max-width:48rem){
+        .search-panel{padding:.75rem 1rem}
+        .toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+        .toggles .btn,.toggles :is(#more,#exam,#gform,#cmpmode,#big){min-width:0;max-width:100%;min-height:52px;padding:.35rem .5rem;white-space:normal;line-height:1.35}
+        .toggles #reset{min-height:44px;justify-self:start}
+        .table-tools .desktop-help{display:none}
+        .table-tools .mobile-help{display:inline}
+        .toggles #big{display:none}
+        .field:not(.field-search){flex:1 1 100%}
+        .table-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+        .table-actions .btn{white-space:normal;padding:.4rem .5rem}
+        #fullscreen{grid-column:1/-1}
+        .family-panel .panel-head{flex-wrap:nowrap}
+        #sh{flex:1;min-width:0;overflow-wrap:anywhere}
+        #sfold{margin-left:auto}
+        .family-content:has(#legend[hidden]){visibility:hidden}
+        .legend{gap:.35rem}
+        .legend .btn{white-space:normal;text-align:left}
+        .table-tools>.hint{font-size:var(--fs-hint)}
+        #cmp .cmpt{width:100%;min-width:0}
+        #cmp .cmpt th:first-child,#cmp .cmpt td:first-child{width:42%}
+        #cmp .cmpt th,#cmp .cmpt td{padding:.4rem;overflow-wrap:anywhere}
+        #cmp .cmpt .orb{white-space:normal;margin-right:0}
+        #cmp .cmpt .bx{min-width:1.25em;padding:0;margin:0 1px}
+        #cmp .scroll{padding:.25rem}
+      }
+      @media(max-width:30rem){
+        #card{border-left:5px solid var(--ac,var(--line-strong))}
+        /* Mobile comparison: each property is followed by the two values on one row. */
+        #cmp .cmpt,#cmp .cmpt tbody{display:block}
+        #cmp .cmpt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+        #cmp .cmpt tr:not(:has(> :nth-child(3))){grid-template-columns:minmax(0,1fr)}
+        #cmp .cmpt tr>:first-child{grid-column:1/-1;width:auto}
+        #cmp .cmpt tr>*{min-width:0;hyphens:auto}
+        #cmp .cmpt td{border-top:0}
+      }
+      @media(max-width:23rem){
+        .family-panel .panel-head{min-height:4rem}
+      }
+      @media(max-width:800px),(max-height:500px){
+        #screen .pt{min-width:56rem;min-height:28rem;grid-template-columns:1.5rem repeat(18,minmax(44px,1fr))}
+        #screen .t{min-width:44px;min-height:44px}
+        #screen .t .s{font-size:var(--fs-body)}
+        #screen .t .n{font-size:var(--fs-meta)}
+      }
+    }
     .print-brand{display:none}
     @page{size:A4 portrait;margin:0}
     /* custom: размеры печатной версии заданы в пунктах. */
@@ -250,7 +350,7 @@
       html,body.material-page,main.material,.table-col,.table-col *,.material-title{background:transparent!important;box-shadow:none!important;color:#000!important;outline:0!important}
       html:has(#screen[open]){overflow:visible}
       body.material-page>:not(main):not(:has(main)),.material-lead,.panel,#status,#status+p,
-      #screen,.table-col>:not(#scroll),.ca,.print-tools,#print-settings{display:none!important}
+      #screen,.family-panel,.table-tools,.table-col>:not(#scroll),.ca,.print-tools,#print-settings{display:none!important}
       #screen::backdrop{display:none}
       body.material-page,main.material,.layout,div.table-col{display:block;width:100%;max-width:none;margin:0;padding:0;border:0}
       main.material,div.table-col{position:relative}
@@ -309,7 +409,7 @@
   <main class="material material--wide">
     <div class="print-brand table-brand"><img src="/assets/images/favicon.svg" alt=""><span>Толковая<br>методичка</span></div>
     <h1 class="material-title">Периодическая таблица</h1>
-    <p class="material-lead material-prose">Выберите элемент в таблице или найдите его по символу, названию или номеру. Кнопка «Подробнее» добавляет электронную конфигурацию, степени окисления и электроотрицательность. Переключатели позволяют раскрасить таблицу по электроотрицательности, показать массы как в ОГЭ, выбрать нумерацию групп (18 или 8 с подгруппами А и Б) и сравнить два элемента.</p>
+    <p class="material-lead material-prose">Интерактивная таблица 118 элементов: поиск, свойства, сравнение и печать карточек.</p>
 
     <div data-embed-workspace>
       <details class="panel search-panel" open>
@@ -343,34 +443,39 @@
             <button class="btn" id="big" type="button" aria-pressed="false">Крупно: выкл.</button>
             <button class="btn btn-ghost" id="reset" type="button">Сбросить</button>
           </div>
-          <p class="hint" id="q-help">Например: Fe, железо или 26. «Сравнить» позволяет выбрать два элемента подряд. «Крупно» увеличивает ячейки для проектора.</p>
+          <p class="hint" id="q-help">Например: Fe, железо или 26. В режиме сравнения выберите два элемента подряд.</p>
         </div>
       </details>
 
-      <p id="status" role="status"></p>
-      <p class="hint"><a class="link-btn" id="tocmp" href="#cmp" hidden>К сравнению ↓</a></p>
-
-      <div class="layout">
-        <div class="table-col">
+      <section class="family-panel" aria-labelledby="sh">
           <div class="panel-head">
             <h2 id="sh">Семейства элементов</h2>
             <span class="cs" id="ssum"></span>
             <button class="btn btn-ghost" id="sfold" type="button" aria-expanded="true" aria-controls="sbody">Свернуть</button>
           </div>
           <div id="sbody">
+            <div class="family-content">
             <div class="fam-actions" id="famtools">
               <button class="btn btn-ghost" id="allfam" type="button">Выделить все</button>
               <button class="btn btn-ghost" id="nofam" type="button">Снять все</button>
             </div>
             <ul class="legend" id="legend"></ul>
+            <p class="hint" id="fam-help">Выберите семейство, чтобы выделить его в таблице. Повторное нажатие снимает выделение.</p>
+            </div>
             <div class="scale hint" id="scale" hidden><span>Электроотрицательность: меньше</span><i class="sc" aria-hidden="true"></i><span>больше. Серый цвет: нет данных</span></div>
-            <p class="hint" id="fam-help">Кнопка семейства выделяет его в таблице, остальные ячейки становятся бледнее. Повторное нажатие снимает выделение.</p>
           </div>
+      </section>
 
-          <div class="table-tools">
-            <p class="hint">Сверху указаны номера групп, слева — номера периодов. Стрелки перемещают по таблице, Enter или пробел выбирают ячейку.</p>
-            <button class="btn" id="fullscreen" type="button" aria-haspopup="dialog">Во весь экран</button>
-          </div>
+      <div class="table-tools">
+        <p class="hint"><span class="desktop-help">Сверху — группы, слева — периоды. Стрелки перемещают по ячейкам, Enter или пробел выбирают элемент.</span><span class="mobile-help">Прокручивайте таблицу влево и вправо.</span></p>
+        <div class="table-actions">
+          <button class="btn" id="to-card" type="button" disabled>К карточке</button>
+          <button class="btn" id="tocmp" type="button" disabled>К сравнению</button>
+          <button class="btn" id="fullscreen" type="button" aria-haspopup="dialog">Во весь экран</button>
+        </div>
+      </div>
+      <div class="layout">
+        <div class="table-col">
           <div id="pick-bar" hidden>
             <span id="pick-count" role="status"></span>
             <button type="button" class="btn" id="finish-pick">К настройкам печати</button>
@@ -379,11 +484,12 @@
             <div class="pt" id="pt" role="grid" aria-label="Периодическая таблица элементов, стрелки перемещают между ячейками" aria-rowcount="10" aria-colcount="19"></div>
           </div>
           <p class="hint">Лантаноиды и актиноиды вынесены в нижние ряды, лантан и актиний стоят в третьей группе.</p>
+          <p id="status" role="status"></p>
         </div>
 
         <section class="card empty" id="card" aria-labelledby="card-h">
           <h2 id="card-h" class="hint" style="margin:0;flex-basis:100%">Карточка элемента</h2>
-          <p class="ph">Элемент не выбран. Нажмите на ячейку таблицы.</p>
+          <p class="ph">Выберите элемент, чтобы посмотреть его свойства.</p>
         </section>
       </div>
 
@@ -391,9 +497,9 @@
         <header><strong id="screen-info" role="status"></strong><button class="btn" id="exit-screen" type="button">Выйти</button></header>
       </dialog>
       <section id="cmp" class="panel" aria-labelledby="cmp-h" hidden>
-        <h2 id="cmp-h">Сравнение элементов</h2>
+        <h2 id="cmp-h" tabindex="-1">Сравнение элементов</h2>
         <div class="scroll" tabindex="0" role="region" aria-label="Сравнение элементов, прокручивается по горизонтали">
-          <table class="cmpt" id="cmpt"></table>
+          <table class="cmpt" id="cmpt" role="table"></table>
         </div>
         <p class="hint" id="cmp-hint"></p>
         <div class="cmp-actions">
@@ -654,16 +760,17 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   function row(k,v,m){return`<div><dt>${k}</dt><dd${m?' class="m"':""}>${v}</dd></div>`}
   function show(z){
     sel=z;
+    $("to-card").disabled=!z;
     if(screenView.open)updateScreen();
     if(!picking)document.querySelectorAll(".t").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z==z));
-    if(!z){$("card").className="card empty";$("card").innerHTML='<h2 id="card-h" style="margin:0;flex-basis:100%;font-size:var(--fs-hint);color:var(--soft)">Карточка элемента</h2><p class="ph">Элемент не выбран. Нажмите на ячейку таблицы.</p>';return}
+    if(!z){$("card").className="card empty";$("card").innerHTML='<h2 id="card-h" style="margin:0;flex-basis:100%;color:var(--soft)">Карточка элемента</h2><p class="ph">Выберите элемент, чтобы посмотреть его свойства.</p>';return}
     const e=D[z-1],c=e.cat,gh=cardFields(e,more);
     const k=$("card");k.className="card "+c;
     const foldLabel=folded?"Развернуть карточку":"Свернуть карточку";
     k.innerHTML=`<div class="ch"><h2 id="card-h"><span class="symbol">${z} ${e.s}</span>${e.n}</h2><div class="ca">
       <button class="btn" id="cfold" type="button" aria-expanded="${!folded}" aria-controls="cbody" title="${foldLabel}" aria-label="${foldLabel}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
       <button class="btn btn-ghost" id="cclose" type="button" aria-label="Закрыть карточку" title="Закрыть карточку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div></div><div class="cbody" id="cbody" ${folded?"hidden":""}><div class="cb">${gh}${NOTE[z]?`<p class="hint">${NOTE[z]}</p>`:""}</div></div>`;
+      </div></div><div class="cbody" id="cbody" ${folded?"hidden":""}><div class="cb">${gh}${NOTE[z]?`<p class="hint">${NOTE[z]}</p>`:""}</div></div><button type="button" class="btn btn-ghost" id="back-table">К таблице ↑</button>`;
     say(`Выбран элемент: ${e.n}, ${e.s}, номер ${z}.`);
   }
   function cardFields(e,more,brief=false){
@@ -849,7 +956,9 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
       er.hidden=false;$("q").setAttribute("aria-invalid","true");say("");return;
     }
     show(e.z);
-    document.querySelector(`.t[data-z="${e.z}"]`).scrollIntoView({block:"nearest",inline:"nearest",behavior:rm.matches?"instant":"smooth"});
+    const tile=pt.querySelector(`.t[data-z="${e.z}"]`),r=tile.getBoundingClientRect(),box=scrollBox.getBoundingClientRect();
+    if(r.left<box.left||r.right>box.right)scrollBox.scrollTo({left:scrollBox.scrollLeft+r.left-box.left-(box.width-r.width)/2,behavior:rm.matches?"instant":"smooth"});
+    if(!screenView.open&&(box.top<0||box.bottom>innerHeight))document.querySelector(".table-tools").scrollIntoView({block:"start",behavior:rm.matches?"instant":"smooth"});
     if(amb)say(`Подходит элементов: ${amb.length} (${amb.slice(0,5).map(x=>x.s).join(", ")}${amb.length>5?"…":""}). Показан первый, уточните запрос.`);
     else if(picking)addPicked(e.z);
     else if(cmpMode)addCmp(e.z);
@@ -875,12 +984,12 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   $("reset").addEventListener("click",()=>{
     if(more)$("more").click();
     $("q").value="";$("q-err").hidden=true;$("q").removeAttribute("aria-invalid");
-    filt.clear();applyFilter();if(exam)$("exam").click();if(document.body.classList.contains("big"))$("big").click();if(cmpMode)$("cmpmode").click();$("mode").value="";paint();if(short)$("gform").click();folded=false;if($("sbody").hidden)$("sfold").click();show(0);cmp=[];renderCmp();say("Всё сброшено: выбор, раскраска, массы, группы и сравнение.");
+    filt.clear();applyFilter();if(exam)$("exam").click();if(document.body.classList.contains("big"))$("big").click();if(cmpMode)$("cmpmode").click();$("mode").value="";paint();if(short)$("gform").click();folded=false;if($("sbody").hidden!==matchMedia("(max-width: 48rem)").matches)$("sfold").click();show(0);cmp=[];renderCmp();scrollBox.scrollLeft=0;say("Всё сброшено: выбор, раскраска, массы, группы и сравнение.");
   });
 
   /* сравнение */
   function renderCmp(){
-    $("cmp").hidden=!cmp.length;$("tocmp").hidden=!cmp.length;if(!cmp.length)return;
+    $("cmp").hidden=!cmp.length;$("tocmp").disabled=!cmp.length;if(!cmp.length)return;
     const F=cmp.map(z=>fields(D[z-1]));
     let t="<tr><th scope=\"col\">Свойство</th>"+cmp.map(z=>`<th scope="col">${D[z-1].s}, ${D[z-1].n}</th>`).join("")+"</tr>";
     F[0].forEach((f,i)=>{
@@ -890,14 +999,26 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
       t+=`<tr><th scope="row">${label}</th>`+F.map(x=>`<td${f[2]?' class="m"':""}>${mixed?(x[i][0].includes("типичного")?"Типичный: ":"Высший: "):""}${x[i][1]}</td>`).join("")+"</tr>";
     });
     $("cmpt").innerHTML=t;
+    // Explicit table roles preserve semantics in the stacked mobile view.
+    $("cmpt").querySelectorAll("tbody,tr,th,td").forEach(el=>el.setAttribute("role",el.tagName==="TBODY"?"rowgroup":el.tagName==="TR"?"row":el.tagName==="TD"?"cell":el.scope==="row"?"rowheader":"columnheader"));
     $("cmp-hint").textContent=cmp.length<2?(cmpMode?"Выберите второй элемент в таблице или найдите его через поиск.":"Включите «Сравнить» и выберите второй элемент."):"Чтобы выбрать новую пару, нажмите «Очистить сравнение».";
   }
   $("gform").addEventListener("click",()=>{short=!short;$("gform").setAttribute("aria-pressed",short);$("gform").textContent="Группы: "+(short?"8 (А, Б)":"18");pt.querySelectorAll("[role=columnheader]").forEach(x=>x.textContent=short?gs(+x.dataset.g):x.dataset.g);if(sel)show(sel);renderCmp();say(short?"Номера групп показаны в короткой форме: римские цифры с подгруппами А и Б.":"Номера групп показаны от 1 до 18.")});
   function foldable(bi,ci,name){const b=$(bi),c=$(ci);b.addEventListener("click",()=>{const f=!c.hidden;c.hidden=f;b.setAttribute("aria-expanded",!f);b.textContent=f?"Развернуть":"Свернуть";say(name+(f?": свёрнуто.":": развёрнуто."))})}
   foldable("sfold","sbody","Семейства элементов");
+  if(matchMedia("(max-width: 48rem)").matches){
+    $("sbody").hidden=true;$("sfold").setAttribute("aria-expanded","false");$("sfold").textContent="Развернуть";
+  }
+  function goTo(target,focusTarget=target){
+    target.scrollIntoView({block:"start",behavior:rm.matches?"instant":"smooth"});
+    focusTarget.focus({preventScroll:true});
+  }
+  $("to-card").onclick=()=>{if(sel)goTo($("card"),$("cfold"))};
+  $("tocmp").onclick=()=>{if(cmp.length)goTo($("cmp"),$("cmp-h"))};
   function closeCard(){const z=sel;show(0);say("Карточка закрыта.");const t=document.querySelector(`.t[data-z="${z}"]`);if(t)t.focus()}
   $("card").addEventListener("click",ev=>{
-    if(ev.target.closest("#cclose"))closeCard();
+    if(ev.target.closest("#back-table")){const tile=pt.querySelector(`.t[data-z="${sel}"]`);goTo(document.querySelector(".table-tools"),tile||$("fullscreen"))}
+    else if(ev.target.closest("#cclose"))closeCard();
     else if(ev.target.closest("#cfold")){folded=!folded;const b=$("cfold");b.setAttribute("aria-expanded",!folded);b.title=folded?"Развернуть карточку":"Свернуть карточку";b.setAttribute("aria-label",b.title);$("cbody").hidden=folded;say(folded?"Карточка свёрнута.":"Карточка развёрнута.")}
   });
   document.addEventListener("keydown",ev=>{if(ev.key=="Escape"&&!screenView.open&&sel&&(pt.contains(ev.target)||$("card").contains(ev.target)))closeCard()});
@@ -930,7 +1051,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     tiles.forEach(b=>{const e=D[b.dataset.z-1],v=parseFloat((e.e||"").replace(",","."));
       if(m&&v)b.style.setProperty("--bg",`hsl(24 85% ${96-(v-.7)/3.3*34}%)`);else if(m)b.style.setProperty("--bg","#E8E8E8");else b.style.removeProperty("--bg");
       b.querySelector(".n").textContent=m?(e.e||"—"):e.z;b.setAttribute("aria-label",`${e.z}, ${e.n}, ${e.s}`+(m?`, электроотрицательность ${e.e||"нет данных"}`:""))});
-    $("legend").hidden=!!m;$("famtools").hidden=!!m;$("scale").hidden=!m;$("sh").textContent=m?"Раскраска: электроотрицательность":"Семейства элементов";
+    $("legend").hidden=!!m;$("famtools").hidden=!!m;$("scale").hidden=!m;$("sh").textContent=m?"Электроотрицательность":"Семейства элементов";
     $("fam-help").hidden=!!m;applyFilter();
     say(m?"Чем темнее ячейка, тем выше электроотрицательность. Как правило, она растёт слева направо по периоду и снизу вверх по группе.":"Ячейки раскрашены по семействам.");
   }
