@@ -963,14 +963,19 @@ h1 span { color: var(--orange); }
   backdrop-filter: blur(10px);
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .library-search-panel, .home-like-status:not(:empty), .channel-dialog::backdrop {
+  .library-search-panel, .home-like-status:not(:empty) {
     background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .channel-dialog::backdrop {
+    background: rgba(35, 36, 38, .85);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @media (prefers-contrast: more) {
-  .library-search-panel, .home-like-status:not(:empty), .channel-dialog, .channel-dialog::backdrop {
+  .library-search-panel, .home-like-status:not(:empty), .channel-dialog {
     border: 1px solid rgba(48, 50, 54, .45);
   }
 }
