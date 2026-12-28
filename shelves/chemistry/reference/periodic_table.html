@@ -316,7 +316,7 @@
         .layout>#print-settings{grid-column:1/-1;grid-row:2}
         .layout>#status{grid-column:1/-1;grid-row:3}
         .layout>#status:empty{display:none}
-        /* Reserve the tallest element card, with no internal vertical scrolling. */
+        /* Reserve the tallest card in the current detail mode, without internal scrolling. */
         .layout>#card{grid-column:2;grid-row:1}
         .layout>#card,.card-measure .card{flex-direction:column;flex-wrap:nowrap;margin:0}
         :is(#card,.card-measure .card) .ch{flex:0 0 auto}
@@ -985,8 +985,8 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     measuredCardWidth=width;
     const probe=document.createElement("div");
     probe.className="card-measure";probe.style.width=width+"px";probe.inert=true;probe.setAttribute("aria-hidden","true");
-    // Use the same detailed fields and header geometry as the live card.
-    probe.innerHTML=D.map(e=>`<div class="card ${e.cat}"><div class="ch"><h2><span class="symbol">${e.z} ${e.s}</span>${e.n}</h2><div class="ca"><button class="btn" type="button"></button><button class="btn btn-ghost" type="button"></button></div></div><div class="cbody"><div class="cb">${cardFields(e,true)}${NOTE[e.z]?`<p class="hint">${NOTE[e.z]}</p>`:""}</div></div></div>`).join("");
+    // Use the active detail mode and the same header geometry as the live card.
+    probe.innerHTML=D.map(e=>`<div class="card ${e.cat}"><div class="ch"><h2><span class="symbol">${e.z} ${e.s}</span>${e.n}</h2><div class="ca"><button class="btn" type="button"></button><button class="btn btn-ghost" type="button"></button></div></div><div class="cbody"><div class="cb">${cardFields(e,more)}${NOTE[e.z]?`<p class="hint">${NOTE[e.z]}</p>`:""}</div></div></div>`).join("");
     layout.append(probe);
     const height=Math.ceil(Math.max(...[...probe.children].map(card=>card.getBoundingClientRect().height)));
     probe.remove();layout.style.setProperty("--max-card-height",height+"px");
@@ -1011,7 +1011,7 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   $("more").addEventListener("click",()=>{
     more=!more;$("more").setAttribute("aria-pressed",more);
     $("more").textContent="Подробнее: "+(more?"вкл.":"выкл.");
-    document.querySelectorAll("#card [data-detail]").forEach(r=>r.hidden=!more);renderCmp();
+    document.querySelectorAll("#card [data-detail]").forEach(r=>r.hidden=!more);renderCmp();reserveCardSpace(true);
     say(more?"Показаны электронная конфигурация, степени окисления и электроотрицательность.":"Подробные сведения скрыты.");
   });
   const query=$("q"),list=$("dl");
