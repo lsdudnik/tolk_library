@@ -36,9 +36,9 @@
   <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="stylesheet" href="/shelves/foreign-languages/trainer/zauchka/styles.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229">
   <script src="/assets/js/scene-navigation.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261229" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,9 +75,7 @@
 </noscript>
   <main id="top">
     <header class="intro">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> История России · ЕГЭ‑2027</p>
       <h1>Заучка<span>.</span><br>Даты</h1>
-      <p class="intro-copy">Вспоминайте даты по событиям и события по датам, повторяйте хронологию истории России. В наборе есть все четыре события из задания № 1 демоверсии ФИПИ ЕГЭ‑2027.</p>
     </header>
     <div class="workspace" id="app" data-embed-workspace>
       <div class="step-line">
@@ -91,20 +89,26 @@
         <h2 tabindex="-1" id="setup-title">Настройте тренировку</h2>
         <form id="settings">
           <div class="settings">
-            <div class="mode-choice period"><label for="period">Период</label><select id="period" required></select></div>
-            <div class="mode-choice"><label for="mode">Режим</label><select id="mode">
-              <option value="flash">Карточки</option><option value="quiz">Выбрать вариант</option>
-              <option value="match">Найти пары</option><option value="mixed" selected>Смешанный</option>
-            </select></div>
-            <div class="mode-choice"><label for="direction">Направление</label><select id="direction">
-              <option value="event">Событие → дата</option><option value="date">Дата → событие</option>
-            </select></div>
-            <div class="mode-choice"><label for="limit">За тренировку</label><select id="limit">
-              <option value="10">10 карточек</option>
-              <option value="20">20 карточек</option>
-              <option value="30">30 карточек</option>
-              <option value="all" id="all-cards">Все карточки периода</option>
-            </select></div>
+            <div class="period"><label for="period">Период</label><select id="period" required></select></div>
+            <fieldset class="choices" id="mode-options">
+              <legend>Режим</legend>
+              <label><input type="radio" name="mode" value="flash"><span>Карточки</span></label>
+              <label><input type="radio" name="mode" value="quiz"><span>Выбрать вариант</span></label>
+              <label><input type="radio" name="mode" value="match"><span>Найти пары</span></label>
+              <label><input type="radio" name="mode" value="mixed" checked><span>Смешанный</span></label>
+            </fieldset>
+            <fieldset class="choices" id="direction-options">
+              <legend>Направление</legend>
+              <label><input type="radio" name="direction" value="event" checked><span>Событие → дата</span></label>
+              <label><input type="radio" name="direction" value="date"><span>Дата → событие</span></label>
+            </fieldset>
+            <fieldset class="choices" id="limit-options">
+              <legend>За тренировку</legend>
+              <label><input type="radio" name="limit" value="10" checked><span>10 карточек</span></label>
+              <label><input type="radio" name="limit" value="20"><span>20 карточек</span></label>
+              <label><input type="radio" name="limit" value="30"><span>30 карточек</span></label>
+              <label><input type="radio" name="limit" value="all"><span id="all-cards">Все карточки периода</span></label>
+            </fieldset>
           </div>
           <button class="button button-primary" id="start" disabled>Начать тренировку</button>
         </form>
