@@ -34,73 +34,123 @@
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6B6E75;--ok:#1E8E5A;--bad:#C93C50;--body:'Geologica',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,Menlo,monospace;--head:'Unbounded',system-ui,sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--tape:#1E8E7E;--state:#C98A00;--prog:#6A4FD1;--ok:#1E8E5A;--bad:#C93C50;--body:'Geologica',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,Menlo,monospace;--head:'Unbounded',system-ui,sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);overflow-x:hidden}
+body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
 .tm{width:min(1440px,calc(100% - 64px));margin:8px auto 32px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
 .tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
 .tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
 #nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
-.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-hint) var(--body);cursor:pointer}
-.nav-toggle span{color:var(--or);font:600 var(--fs-body) var(--mono)}.nav-toggle .label{color:inherit;font:inherit}
-.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}.nav-collapsed .nav-toggle .label{display:none}
-.nav-list{display:flex;flex-direction:column;gap:4px}#nav.collapsed .nav-list{display:none}
-#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
+.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.nav-toggle span{color:var(--or);font:600 var(--fs-body) var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit;font-weight:700}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:.2s}
 #nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:600 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
 #nav .nav-list>button.seen b{background:#FBE0D3;border-color:var(--or2)}
 #nav .nav-list>button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
-#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff}
-.main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+#nav .nav-list>button.on b{background:var(--or);border-color:var(--or);color:#fff;animation:pop .5s}
+.main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
-.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);display:flex;flex-direction:column;animation:up .45s both}
-.card>.body{flex:1}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,32px);animation:up .45s both;display:flex;flex-direction:column}
+.card>.body{flex:1}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+h2{margin:0;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
 h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
-.lead{font-size:var(--fs-body);font-weight:500;line-height:1.65;max-width:900px;margin:0 0 14px}p{margin:0 0 12px}
-.btn{font:600 14px var(--mono);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s}.fs{flex:0 0 auto}
-.btn:hover{background:#FBE0D3;transform:translateY(-2px)}.btn.p{background:var(--or);color:#fff}.btn:disabled{opacity:.35;pointer-events:none}
-.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 20px;line-height:1.55}
+p{margin:0 0 12px}
+.btn.fs{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0}
+.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:background .2s}
+.btn:hover{background:#FBE0D3}
+.btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
 @media(max-width:680px){
   .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .pn>.btn{margin-inline:0;padding-inline:8px}
 }
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-bottom:0;border-radius:6px;padding:10px 14px;margin:14px 0}
-code{font:600 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
-.tape{padding:8px 8px 52px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape);margin:10px 0}
-.cells{display:flex;flex-wrap:wrap;gap:8px;padding-top:26px}
-.cell{position:relative;width:clamp(34px,5.6vw,58px);aspect-ratio:1/1.15;display:grid;place-items:center;border:2px solid var(--tape);border-radius:8px;background:#fff;font:600 clamp(18px,3vw,36px) var(--mono);transition:background .3s}
-.cell small{position:absolute;top:2px;left:5px;font:400 11px var(--mono);color:var(--mut)}
+code{font:600 var(--fs-code)/1.4 var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+.tape{padding:8px 0;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape);margin:12px 0 16px;overflow-x:auto;scrollbar-width:thin}
+.cells{display:flex;gap:8px;padding:28px 14px;width:max-content;min-width:100%;justify-content:center}
+#m>.tape .cells{width:100%;flex-wrap:wrap;padding:8px}
+.cell{position:relative;flex:none;width:clamp(40px,5.6vw,58px);aspect-ratio:1/1.15;display:grid;place-items:center;padding-top:10px;border:2px solid var(--tape);border-radius:8px;background:#fff;font:600 clamp(20px,3vw,var(--fs-hero)) var(--mono);transition:background .3s}
+.cell small{position:absolute;top:2px;left:5px;font:400 var(--fs-meta) var(--mono);color:var(--mut)}
 .cell.bad{color:var(--bad)}.cell.in{background:#CFE9E4;box-shadow:0 0 0 3px var(--tape)}.cell.bad.in{background:#F6D3D8}
 .cell .pr,.cell .pl{position:absolute;left:50%;transform:translateX(-50%);padding:1px 9px;border-radius:20px;color:#fff;font:600 var(--fs-hint) var(--mono);white-space:nowrap}
 .cell .pr{bottom:calc(100% + 8px);background:var(--or)}.cell .pl{top:calc(100% + 8px);background:var(--prog)}
-.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.tile{padding:8px 10px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
-.tile small{display:block;font:600 12px var(--mono);letter-spacing:.04em;color:var(--mut);overflow-wrap:anywhere}.tile b{display:block;font:600 clamp(22px,3.6vw,40px)/1.15 var(--mono)}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{padding:8px 10px;border-radius:6px;background:#fff;border-top:3px solid var(--mut);text-align:center}
+.tile small{display:block;font:600 var(--fs-meta) var(--mono);letter-spacing:.04em;color:var(--mut);overflow-wrap:anywhere}.tile b{display:block;font:600 clamp(24px,3vw,var(--fs-hero))/1.15 var(--mono)}
 .tile.a{border-top-color:var(--prog)}.tile.a b{color:var(--prog)}.tile.b{border-top-color:var(--or)}.tile.b b{color:var(--or)}.tile.c{border-top-color:var(--bad)}.tile.c b{color:var(--bad)}.tile.d{border-top-color:var(--ok)}.tile.d b{color:var(--ok)}
 .tile b.pop{animation:pop .45s}
-#nv{display:inline-block;min-width:9ch;text-align:right;font-variant-numeric:tabular-nums}
+#nv{display:inline-block;min-width:0;text-align:right;font-variant-numeric:tabular-nums}
 #cmp{grid-template-columns:repeat(3,minmax(0,1fr))}
 #cmp .tile b{white-space:nowrap}
 @media(max-width:680px){#cmp{grid-template-columns:minmax(0,1fr)}}
-.rc{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-bottom:10px}.rc label{font:600 14px var(--mono);color:var(--mut);display:flex;align-items:center;gap:8px}
-.rc input[type=range]{accent-color:var(--or);width:130px}.rc b{color:var(--ink)}
-.msg{margin:8px 0;font-weight:600;font-size:var(--fs-body);min-height:1.6em}.ok{color:var(--ok)}.bad{color:var(--bad)}
-.note{background:#EEE9DA;border-radius:6px;padding:10px 14px;margin:8px 0;min-height:3.2em}
-.codeb{background:#2B2D31;color:#F5F5F5;border-radius:6px;padding:12px 0;margin:10px 0;font:600 clamp(14px,1.6vw,17px)/1.6 var(--mono);overflow-x:auto}
-.codeb span{display:block;padding:0 16px;white-space:pre;border-left:4px solid transparent}.codeb span.cur{background:rgba(246,131,82,.28);border-left-color:var(--or2)}.codeb span.hl{background:rgba(160,163,170,.4);border-left-color:#C9CBD0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chip{font:600 var(--fs-body) var(--mono);padding:8px 16px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer}.chip.on{background:var(--or);color:#fff}
+.rc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}.rc label{font:600 var(--fs-hint)/1.5 var(--mono);color:var(--mut);display:flex;align-items:center;gap:8px}
+.rc input[type=range]{accent-color:var(--or);width:130px;min-width:0;height:44px}.rc b{color:var(--ink)}
+.msg,.note,.tip,.part p{font-size:var(--fs-hint);line-height:1.5}
+.msg{margin:8px 0;font-weight:600;min-height:1.6em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.note{background:#EEE9DA;border-radius:6px;padding:10px 14px;margin:8px 0;min-height:calc(3em + 20px);overflow-wrap:anywhere}
+.codeb{background:#fff;border:2px solid var(--prog);border-radius:6px;padding:12px 0;margin:12px 0;font:600 var(--fs-code)/1.5 var(--mono);overflow-x:auto}
+.codeb span{display:block;padding:0 12px;white-space:pre;border-left:4px solid transparent;min-width:100%;width:max-content}
+.codeb span.cur{background:rgba(232,84,22,.2);border-left-color:var(--or)}
+.codeb span.hl{background:rgba(30,142,126,.22);border-left-color:var(--tape)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chip{min-height:44px;font:600 var(--fs-body) var(--mono);padding:8px 16px;border-radius:8px;border:3px solid var(--or);background:#fff;color:var(--ink);cursor:pointer}.chip.on{background:var(--or);color:#fff}
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 16px}
-.part{padding:14px;border-radius:6px;border:2px solid;background:#fff}.part span{font-size:30px}.part p{margin:0}.part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.h{border-color:var(--or)}.part.h h3{color:var(--or)}.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}
+.part{padding:16px;border-radius:6px;border-left:3px solid;background:#fff}.part p{margin:0}.part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.h{border-color:var(--or)}.part.h h3{color:var(--or)}.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}
 .opt{display:block;width:100%;text-align:left;margin:6px 0}.opt.right{border-color:var(--ok);color:var(--ok)}.opt.wrong{border-color:var(--bad);color:var(--bad)}
-input[type=number]{font:600 var(--fs-body) var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;width:90px}
-table{border-collapse:collapse;width:100%;font:600 15px var(--mono)}th,td{padding:6px 12px;border-bottom:1px solid var(--bd);text-align:left}th{background:#E4E3DC;color:var(--mut);font-size:12px;letter-spacing:.06em;text-transform:uppercase}.tw{overflow-x:auto;background:#fff;border:2px solid var(--prog);border-radius:6px}
+.function-picker button,input[type=number]{min-height:44px;background:#fff;color:var(--ink);font:600 var(--fs-body) var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;width:90px}
+table{border-collapse:collapse;width:100%;font:600 var(--fs-code)/1.4 var(--mono)}th,td{padding:6px 12px;border-bottom:1px solid var(--bd);text-align:left}th{background:#E4E3DC;color:var(--mut);font-size:var(--fs-meta);letter-spacing:.06em;text-transform:uppercase}.tw{overflow-x:auto;background:#fff;border:2px solid var(--prog);border-radius:6px}
 details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:600}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes pop{40%{transform:scale(1.3)}}
-@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}#nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}.nav-list>button{flex:0 0 auto}.nav-list>button span{display:none}.card{min-height:60vh}}
-@media(max-width:680px){.tm{width:calc(100% - 24px)}.dash{grid-template-columns:repeat(2,1fr)}}
-.part.h h3{color:var(--oi)}.part.t h3{color:#147568}
-.btn.p{background:var(--oi);border-color:var(--oi)}
-.btn.p:hover{background:#8A3510;color:#fff}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}#nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}#nav .nav-list>button{flex:0 0 44px;height:44px;padding:7px}.nav-list>button span{display:none}.card{min-height:60vh}}
+@media(max-width:680px){.tm{width:calc(100% - 32px)}.dash{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{padding:6px 4px}}
+.function-field{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%}
+.function-picker{position:relative;width:218px;min-width:0}
+.function-picker button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}
+.function-picker button::after{content:"";flex:none;width:7px;height:7px;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+.function-picker button[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 3px 0}
+.function-picker button:is(:hover,[aria-expanded=true]){border-color:var(--or)}
+.function-picker button:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.function-list{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.12);overflow:auto;overscroll-behavior:contain;font:600 var(--fs-body)/1.45 var(--mono);color:var(--ink)}
+.function-list.above{inset:auto 0 calc(100% + 6px)}
+.function-list [role=option]{display:flex;align-items:center;min-height:44px;padding:6px 10px;cursor:pointer}
+.function-list [aria-selected=true]{color:var(--oi);box-shadow:inset 3px 0 var(--or)}
+.function-list :is(.active,[role=option]:hover){background:#FBE0D3}
+.rc>span{display:flex;flex-wrap:wrap;gap:8px}
+.rc .btn{margin:0}
+.rc [data-a=r]{background:transparent;border-color:transparent}
+.rc label{min-width:0;max-width:100%;flex-wrap:wrap}
+#np{flex:1 0 120px}
+.rec .rc label{flex-wrap:nowrap}
+.rec .rc label b{font-size:var(--fs-body)}
+.card>.body,.rec{min-width:0;max-width:100%}
+@media(max-width:680px){
+ .rc>span{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rc .btn{padding-inline:3px}
+ .rc>span .btn:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;padding-inline:12px}
+ .function-field,.rec .rc>label{width:100%}
+ .function-picker,.rec .rc input{flex:1}
+ .note{min-height:calc(4.5em + 20px)}
+ .manual .rc>span{grid-template-columns:1fr}
+ .manual .rc .btn{width:100%}
+}
+@media(max-width:389px){
+ .top{position:relative}
+ .top h2 em{display:block;line-height:44px;margin-bottom:4px}
+ .top .fs{position:absolute;top:0;right:0}
+ .note{min-height:calc(6em + 20px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">
@@ -137,7 +187,7 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 </noscript>
 <h1 class="visually-hidden">Строки. Скользящее окно</h1>
 <div class="tm" id="tm" data-embed-workspace>
-<nav id="nav" aria-label="Содержание"><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button><div class="nav-list" id="nav-list"></div></nav>
+<nav id="nav" aria-label="Содержание"><button class="nav-toggle" id="nav-toggle" aria-label="Свернуть содержание" aria-controls="nav-list" type="button" aria-expanded="true"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button><div class="nav-list" id="nav-list"></div></nav>
 <div class="main" role="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card"></div></div>
 </div>
 <script src="/assets/js/scene-navigation.js"></script>
@@ -157,40 +207,130 @@ function trace(text,letter,k){const T=[],n=text.length;let left=0,count=0,best=0
   if(right-left+1>best)best=right-left+1;P(5,right,`Окно [${left}…${right}] корректно, длина ${right-left+1}. max_length = ${best}.`)}
  P(6,n-1,`Цикл закончился. Ответ: ${best}.`);return T}
 
+function bindFunctionField(root,change){
+ const button=root.querySelector('[role=combobox]');
+ if(!button)return;
+ const list=root.querySelector('.function-list'),options=[...list.children];
+ const selected=options.findIndex(o=>o.getAttribute('aria-selected')==='true');
+ let index=selected;
+ function highlight(i){
+  options[index].classList.remove('active');
+  index=Math.max(0,Math.min(i,options.length-1));
+  const item=options[index];
+  item.classList.add('active');
+  button.setAttribute('aria-activedescendant',item.id);
+  if(item.offsetTop<list.scrollTop)list.scrollTop=item.offsetTop;
+  else if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight
+ }
+ function open(){
+  const box=button.getBoundingClientRect(),below=innerHeight-box.bottom-16,above=box.top-16;
+  const up=below<options.length*44&&above>below;
+  list.classList.toggle('above',up);
+  list.style.maxHeight=Math.max(44,Math.min(320,up?above:below))+'px';
+  list.hidden=false;button.setAttribute('aria-expanded','true');highlight(selected)
+ }
+ function close(){
+  list.hidden=true;button.setAttribute('aria-expanded','false');button.removeAttribute('aria-activedescendant')
+ }
+ function choose(i){
+  close();
+  if(i!==selected)change(options[i].dataset.value);
+  else button.focus({preventScroll:true})
+ }
+ button.onclick=e=>{e.stopPropagation();button.focus({preventScroll:true});list.hidden?open():close()};
+ button.onblur=close;
+ list.onmousedown=e=>e.preventDefault();
+ list.onclick=e=>{
+  const item=e.target.closest('[role=option]');
+  if(item)choose(options.indexOf(item))
+ };
+ button.onkeydown=e=>{
+  const key=e.key;
+  e.stopPropagation();
+  if(key==='Tab'){close();return}
+  if(key==='Escape'){if(!list.hidden)e.preventDefault();close();return}
+  if(key==='Enter'||key===' '){e.preventDefault();if(!e.repeat)list.hidden?open():choose(index);return}
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(key))return;
+  e.preventDefault();
+  if(list.hidden)open();
+  highlight(key==='Home'?0:key==='End'?options.length-1:index+(key==='ArrowDown'?1:-1))
+ }
+}
+document.addEventListener('pointerdown',e=>{
+ const active=document.activeElement;
+ if(active?.matches('.function-picker button[aria-expanded=true]')&&!active.parentElement.contains(e.target))active.blur()
+});
+
+function followWindow(root,side){
+ const tape=$('.tape',root),marker=$(side,root)||$('.pr',root)||$('.pl',root);
+ if(!marker){tape.scrollLeft=0;return}
+ const bounds=tape.getBoundingClientRect(),rect=marker.getBoundingClientRect();
+ if(rect.left<bounds.left+4)tape.scrollLeft+=rect.left-bounds.left-10;
+ else if(rect.right>bounds.right-4)tape.scrollLeft+=rect.right-bounds.right+10
+}
+
 function W(host,o){o=Object.assign({ui:'',code:1,speed:600,k:1,pi:0},o);let{text,letter,k}=o,T,idx,tm=null,prev=[];
  const root=E('div','rec');host.appendChild(root);
- root.innerHTML='<div class="rc"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note"></div><div class="msg"></div><pre class="codeb"></pre>';
- const q=s=>$(s,root),halt=()=>{clearInterval(tm);tm=null;const b=q('[data-a=p]');if(b)b.textContent='▶ Запуск'};
+ root.innerHTML='<div class="rc"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note" role="status"></div><div class="msg" role="status"></div><pre class="codeb"></pre>';
+ const q=s=>$(s,root),halt=()=>{clearInterval(tm);tm=null;const b=q('[data-a=p]');if(b)b.textContent='Запуск'};
  STOPS.push(halt);
- function ctl(){let h='';if(o.ui.includes('p'))h+=`<label>пример <select data-a="pr">${PRE.map((p,i)=>`<option value="${i}" ${i==o.pi?'selected':''}>${p.t}`).join('')}</select></label>`;
+ function ctl(){let h='';if(o.ui.includes('p'))h+=`<div class="function-field"><label for="example">пример</label>
+   <div class="function-picker">
+    <button type="button" id="example" role="combobox" aria-expanded="false" aria-controls="examples">${PRE[o.pi].t}</button>
+    <div class="function-list" id="examples" role="listbox" aria-label="Пример" hidden>
+     ${PRE.map((p,i)=>`<div role="option" id="example-${i}" data-value="${i}" aria-selected="${i===o.pi}">${p.t}</div>`).join('')}
+    </div>
+   </div></div>`;
   if(o.ui.includes('k'))h+=`<label>допустимо «${letter}»: <b>${k}</b><input type="range" data-a="k" min="0" max="3" value="${k}"></label>`;
-  h+='<span><button class="btn p" data-a="s">Шаг</button><button class="btn" data-a="p">▶ Запуск</button><button class="btn" data-a="e">⏭ В конец</button><button class="btn" data-a="r">↺ Сначала</button></span>';q('.rc').innerHTML=h}
+  h+='<span><button class="btn" data-a="back">Шаг назад</button><button class="btn p" data-a="s">Шаг</button><button class="btn" data-a="p">Запуск</button><button class="btn" data-a="e">В конец</button><button class="btn" data-a="r">↺ Сначала</button></span>';q('.rc').innerHTML=h;
+  bindFunctionField(root,value=>{
+   o.pi=+value;({t:text,c:letter,k}=PRE[o.pi]);ctl();build();q('#example').focus({preventScroll:true})
+  })
+ }
  function build(){halt();T=trace(text,letter,k);idx=-1;prev=[];draw()}
  function draw(){const s=idx<0?{line:-1,left:0,right:-1,count:0,best:0,note:`Нажмите «Шаг». Окно пока пустое. Условие: «${letter}» в окне не больше ${k}.`}:T[idx];
   q('.cells').innerHTML=[...text].map((c,i)=>`<div class="cell${c===letter?' bad':''}${i>=s.left&&i<=s.right?' in':''}"><small>${i}</small>${c}${i===s.right?'<span class="pr">right</span>':''}${i===s.left&&idx>=0?'<span class="pl">left</span>':''}</div>`).join('');
+  followWindow(root,[2,3,4].includes(s.line)?'.pl':'.pr');
+  const undo=q('[data-a=back]');
+  if(idx<0&&document.activeElement===undo)q('[data-a=s]').focus({preventScroll:true});
+  undo.disabled=idx<0;
   const v=[s.left,s.right,s.count,s.best];q('.dash').innerHTML=[['left','a'],['right','b'],['forbidden_count','c'],['max_length','d']].map(([t,c],i)=>`<div class="tile ${c}"><small>${t}</small><b class="${prev.length&&prev[i]!==v[i]?'pop':''}">${v[i]}</b></div>`).join('');prev=v;
   q('.note').textContent=s.note;const end=idx>=T.length-1;q('.msg').innerHTML=end?`<span class="ok">Готово: самое длинное подходящее окно — ${s.best}</span>`:'';
   q('.codeb').style.display=o.code?'':'none';q('.codeb').innerHTML=CODE.map(([t,g])=>`<span class="${g===s.line?'cur':''}">${t}</span>`).join('')}
  function step(){if(idx>=T.length-1){halt();return}idx++;if(idx>=T.length-1)halt();draw()}
- root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;if(x=='s')step();else if(x=='r')build();else if(x=='e'){halt();idx=T.length-1;draw()}else if(x=='p'){if(tm)halt();else{if(idx>=T.length-1)build();tm=setInterval(step,o.speed);a.textContent='⏸ Пауза'}}};
- root.oninput=e=>{const a=e.target.dataset.a;if(a=='k'){k=+e.target.value;ctl();build()}else if(a=='pr'){o.pi=+e.target.value;({t:text,c:letter,k}=PRE[o.pi]);ctl();build()}};
+ root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a;if(x=='s'){halt();step()}
+  else if(x=='back'){halt();idx=Math.max(-1,idx-1);draw()}
+  else if(x=='r')build();else if(x=='e'){halt();idx=T.length-1;draw()}else if(x=='p'){if(tm)halt();else{if(idx>=T.length-1)build();tm=setInterval(step,o.speed);a.textContent='Пауза'}}};
+ root.oninput=e=>{if(e.target.dataset.a==='k'){
+  k=+e.target.value;q('.rc b').textContent=k;build()
+ }};
  ctl();build()}
 
-function Me(host){let pi=0,L,R,best,done;const root=E('div','rec');host.appendChild(root);
+function Me(host){let pi=0,L,R,best,done;const history=[];let feedback='';const root=E('div','rec manual');host.appendChild(root);
  const P=()=>PRE[pi],cnt=()=>[...P().t.slice(L,R)].filter(c=>c===P().c).length,valid=()=>cnt()<=P().k;
- root.innerHTML='<div class="chips"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note"></div><div class="rc"><span><button class="btn p" data-a="x">Расширить: right += 1</button><button class="btn p" data-a="y">Сжать: left += 1</button><button class="btn" data-a="r">↺ Сначала</button></span></div>';
- const q=s=>$(s,root),fb=(t,c)=>{q('.note').innerHTML=`<span class="${c||''}">${t}</span>`};
+ root.innerHTML='<div class="chips"></div><div class="tape"><div class="cells"></div></div><div class="dash"></div><div class="note" role="status"></div><div class="rc"><span><button class="btn p" data-a="x">Расширить: right += 1</button><button class="btn p" data-a="y">Сжать: left += 1</button><button class="btn" data-a="back">Шаг назад</button><button class="btn" data-a="r">↺ Сначала</button></span></div>';
+ const q=s=>$(s,root),fb=(t,c)=>{q('.note').innerHTML=`<span class="${c||''}">${t}</span>`;if(c!=='bad')feedback=q('.note').innerHTML};
  PRE.forEach((p,i)=>{const b=E('button','chip',p.t);b.onclick=()=>{pi=i;reset()};q('.chips').appendChild(b)});
- function reset(){L=R=best=0;done=false;[...q('.chips').children].forEach((b,i)=>b.classList.toggle('on',i==pi));fb(`Условие: «${P().c}» в окне не больше ${P().k}. Окно пока пустое, значит, оно корректно. Что делаем?`);draw()}
- function draw(){const p=P();q('.cells').innerHTML=[...p.t].map((c,i)=>`<div class="cell${c===p.c?' bad':''}${i>=L&&i<R?' in':''}"><small>${i}</small>${c}${i===R-1&&R>L?'<span class="pr">right</span>':''}${i===L&&R>L?'<span class="pl">left</span>':''}</div>`).join('');
+ function reset(){history.length=0;L=R=best=0;done=false;[...q('.chips').children].forEach((b,i)=>{b.classList.toggle('on',i==pi);b.setAttribute('aria-pressed',String(i==pi))});fb(`Условие: «${P().c}» в окне не больше ${P().k}. Окно пока пустое, значит, оно корректно. Что делаем?`);draw()}
+ function draw(side='.pr'){const p=P();q('.cells').innerHTML=[...p.t].map((c,i)=>`<div class="cell${c===p.c?' bad':''}${i>=L&&i<R?' in':''}"><small>${i}</small>${c}${i===R-1&&R>L?'<span class="pr">right</span>':''}${i===L&&R>L?'<span class="pl">left</span>':''}</div>`).join('');
   q('.dash').innerHTML=[['«'+p.c+'» в окне',cnt(),'c'],['допустимо',p.k,'a'],['длина окна',R-L,'b'],['max_length',best,'d']].map(([t,v,c])=>`<div class="tile ${c}"><small>${t}</small><b>${v}</b></div>`).join('');
+  followWindow(root,side);
+  const undo=q('[data-a=back]');
+  if(done&&root.contains(document.activeElement))undo.focus({preventScroll:true});
+  if(!history.length&&document.activeElement===undo)q('[data-a=x]').focus({preventScroll:true});
+  undo.disabled=!history.length;
   $('[data-a=x]',root).disabled=$('[data-a=y]',root).disabled=done}
  root.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const x=a.dataset.a,p=P();if(x=='r')return reset();
+  if(x==='back'){
+   const last=history.pop();if(!last)return;
+   ({L,R,best}=last);done=false;q('.note').innerHTML=feedback=last.note;draw(last.side);return
+  }
+  const save=()=>history.push({L,R,best,note:feedback,side:x==='x'?'.pr':'.pl'});
   if(x=='x'){if(!valid())return fb(`Нет: «${p.c}» уже ${cnt()}, а можно ${p.k}. Нарушенное окно расширять нельзя, сначала сожмите его.`,'bad');
-   if(R>=p.t.length)return fb('Правый указатель уже в конце строки.','bad');R++;fb('Верно: окно было корректным, расширяем вправо.','ok')}
-  else{if(valid())return fb('Рано сжимать: окно корректно. Расширяйте, чтобы найти окно подлиннее.','bad');L++;fb('Верно: окно нарушено, убираем левый символ.','ok')}
+   if(R>=p.t.length)return fb('Правый указатель уже в конце строки.','bad');save();R++;fb('Верно: окно было корректным, расширяем вправо.','ok')}
+  else{if(valid())return fb('Рано сжимать: окно корректно. Расширяйте, чтобы найти окно подлиннее.','bad');save();L++;fb('Верно: окно нарушено, убираем левый символ.','ok')}
   if(valid()&&R-L>best)best=R-L;
-  if(R==p.t.length&&valid()){done=true;fb(`Максимальная длина подходящего окна — ${best}. Правый указатель сделал ${R} шагов, левый — ${L}.`,'ok')}draw()};
+  if(R==p.t.length&&valid()){done=true;fb(`Максимальная длина подходящего окна — ${best}. Правый указатель сделал ${R} шагов, левый — ${L}.`,'ok')}draw(x==='x'?'.pr':'.pl')};
  reset()}
 
 const STEPS=[
@@ -200,7 +340,7 @@ const STEPS=[
  {t:'Шаг 4. Запоминаем рекорд',c:'        max_length = max(max_length, right - left + 1)\n    return max_length',q:'Почему длина окна равна right - left + 1?',o:['Обе границы входят в окно, поэтому добавляем 1','Так принято в Python','Из-за нумерации с нуля у строки'],e:'Окно — это text[left…right] включительно. При left = 2 и right = 4 в нём три символа: 2, 3, 4.'}];
 
 const S=[
-{t:'Что за метод',h:'<p class="lead">🪟 В задаче 24 нужно найти <b>самую длинную подстроку</b> с заданным свойством. Перебирать все подстроки слишком долго: в файле до миллиона символов. Скользящее окно решает задачу за один проход.</p><div class="trio"><div class="part p"><h3><span aria-hidden="true">⬅️</span> left</h3><p>левая граница окна</p></div><div class="part h"><h3><span aria-hidden="true">➡️</span> right</h3><p>правая граница окна</p></div><div class="part t"><h3><span aria-hidden="true">🪟</span> окно</h3><p>всё, что между ними</p></div></div><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,code:0,speed:700})}},
+{t:'Что за метод',h:'<p class="lead">В задаче 24 нужно найти <b>самую длинную подстроку</b> с заданным свойством. Перебирать все подстроки слишком долго: в файле до миллиона символов. Скользящее окно решает задачу за один проход.</p><div id="m"></div><div class="trio"><div class="part p"><h3>left</h3><p>левая граница окна</p></div><div class="part h"><h3>right</h3><p>правая граница окна</p></div><div class="part t"><h3>окно</h3><p>всё, что между ними</p></div></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,code:0,speed:700})}},
 {t:'Правило окна',h:'<p class="lead">Окно всё время проверяют на условие. От результата зависит, какой указатель двигать.</p><div class="trio"><div class="part t"><h3>Условие выполнено</h3><p>Окно можно <b>расширить</b>: <code>right</code> шагает вправо. Если окно рекордное, запоминаем длину.</p></div><div class="part p"><h3>Условие нарушено</h3><p>Окно нужно <b>сжать</b>: <code>left</code> шагает вправо, пока условие не вернётся.</p></div><div class="part h"><h3>Конец строки</h3><p><code>right</code> дошёл до конца: ответ — рекорд длины.</p></div></div><div class="tip">Оба указателя ходят только вперёд и никогда не возвращаются. Поэтому метод быстрый.</div><div class="tip">Если в окне должно быть не больше k повторов буквы, удаление символа не нарушит условие. Когда лимит превышен, сдвигайте левую границу, пока снова не уложитесь в него. Для условия «ровно k» нужен другой приём: удаление буквы может нарушить условие.</div>',i(){}},
 {t:'Окно на ленте',h:'<p class="lead">Условие: в окне должно быть не больше k «плохих» букв (они красные). Нажимайте «Шаг» и следите за указателями. Меняйте k и пример.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',code:0})}},
 {t:'Шаг за вас',h:'<p class="lead">Теперь вы управляете окном. Выберите нужное действие: расширить или сжать. Тренажёр подскажет, если ошибётесь.</p><div id="m"></div>',i(d){Me($('#m',d))}},
@@ -208,30 +348,38 @@ const S=[
  i(d){const cmp=$('#cmp',d),fit=()=>{cmp.querySelectorAll('.tile b').forEach(b=>{b.style.fontSize='';const avail=b.clientWidth;if(!avail)return;let fs=parseFloat(getComputedStyle(b).fontSize);for(let i=0;i<4&&b.scrollWidth>avail;i++){fs*=avail/b.scrollWidth*.97;b.style.fontSize=fs+'px'}})};
   const f=()=>{const n=10**$('#np',d).value,A=n*(n+1)/2,B=2*n;$('#nv',d).textContent=n.toLocaleString('ru-RU');cmp.innerHTML=`<div class="tile c"><small>перебор</small><b>${A.toLocaleString('ru-RU')}</b></div><div class="tile d"><small>окно (≤ 2n)</small><b>${B.toLocaleString('ru-RU')}</b></div><div class="tile b"><small>быстрее в</small><b>${Math.round(A/B).toLocaleString('ru-RU')}</b></div>`;fit()};
   const ro=new ResizeObserver(fit);ro.observe(cmp);STOPS.push(()=>ro.disconnect());$('#np',d).oninput=f;f()}},
-{t:'Переменные',h:'<p class="lead">Переводим окно на язык Python. Выберите переменную: она подсветится в коде. Имена выбраны так, чтобы код читался как рассказ.</p><div class="chips" id="b"></div><div class="note" id="x"></div><pre class="codeb" id="c"></pre>',
+{t:'Переменные',h:'<p class="lead">Переводим окно на язык Python. Выберите переменную: она подсветится в коде. Имена выбраны так, чтобы код читался как рассказ.</p><div class="chips" id="b"></div><div class="note" role="status" id="x"></div><pre class="codeb" id="c"></pre>',
  i(d){const V={left:'левая граница окна; начинаем с 0 и двигаем, когда окно нарушено',right:'правая граница; её даёт цикл for, она пробегает все индексы строки',forbidden_count:'сколько букв-нарушителей лежит в окне прямо сейчас',max_length:'рекорд: длина самого длинного корректного окна',max_allowed:'сколько нарушителей разрешено условием задачи (k)'};
-  const show=k=>{$('#x',d).textContent=k+' — '+V[k];$('#c',d).innerHTML=CODE.map(([t])=>`<span class="${new RegExp('\\b'+k+'\\b').test(t)?'hl':''}">${t}</span>`).join('');[...$('#b',d).children].forEach(b=>b.classList.toggle('on',b.textContent==k))};
-  Object.keys(V).forEach(k=>{const b=E('button','chip',k);b.style.fontSize='15px';b.onclick=()=>show(k);$('#b',d).appendChild(b)});show('left')}},
+  const show=k=>{$('#x',d).textContent=k+' — '+V[k];$('#c',d).innerHTML=CODE.map(([t])=>`<span class="${new RegExp('\\b'+k+'\\b').test(t)?'hl':''}">${t}</span>`).join('');[...$('#b',d).children].forEach(b=>{b.classList.toggle('on',b.textContent==k);b.setAttribute('aria-pressed',String(b.textContent==k))})};
+  Object.keys(V).forEach(k=>{const b=E('button','chip',k);b.onclick=()=>show(k);$('#b',d).appendChild(b)});show('left')}},
 {t:'Собираем код',h:'<p class="lead">Собираем функцию по частям. Новая часть подсвечена. Ответьте на вопрос, и появится следующая, а всё собранное останется на экране.</p><pre class="codeb" id="cc"></pre><div id="m"></div>',
  i(d){let n=0;const cc=$('#cc',d),box=$('#m',d);
   const show=(upTo,hl)=>{cc.innerHTML=STEPS.slice(0,upTo+1).map((s,j)=>s.c.split('\n').map(l=>`<span class="${hl&&j==upTo?'cur':''}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('')).join('')};
-  const add=()=>{const s=STEPS[n],c=E('details','tip');c.open=true;c.innerHTML=`<summary>${s.t}</summary><p>${s.q}</p><div class="o"></div><div class="msg"></div>`;show(n,1);
-   s.o.forEach((t,j)=>{const b=E('button','btn opt',t);b.onclick=()=>{if(j){b.classList.add('wrong');$('.msg',c).innerHTML='<span class="bad">Пока нет. Подумайте ещё.</span>';return}b.classList.add('right');$('.o',c).querySelectorAll('button').forEach(x=>x.disabled=true);$('.msg',c).innerHTML=`<span class="ok">Верно. ${s.e}</span>`;[...box.querySelectorAll('details')].forEach(d=>{if(d!==c)d.open=false});n++;if(n<STEPS.length)add();else{show(STEPS.length-1,0);box.appendChild(E('div','tip','<b>Готово: функция собрана целиком.</b> Посмотрите, как она работает, на следующей сцене.'))}};$('.o',c).appendChild(b)});box.appendChild(c)};
+  const add=()=>{const s=STEPS[n],c=E('details','tip');c.open=true;c.innerHTML=`<summary>${s.t}</summary><p>${s.q}</p><div class="o"></div><div class="msg" role="status"></div>`;show(n,1);
+   s.o.forEach((t,j)=>{const b=E('button','btn opt',t);b.onclick=()=>{if(j){b.classList.add('wrong');$('.msg',c).innerHTML='<span class="bad">Пока нет. Подумайте ещё.</span>';return}b.classList.add('right');$('.o',c).querySelectorAll('button').forEach(x=>x.disabled=true);$('.msg',c).innerHTML=`<span class="ok">Верно. ${s.e}</span>`;[...box.querySelectorAll('details')].forEach(d=>{if(d!==c)d.open=false});n++;if(n<STEPS.length){add();box.lastElementChild.querySelector('summary').focus()}else{show(STEPS.length-1,0);box.appendChild(E('div','tip','<b>Готово: функция собрана целиком.</b> Посмотрите, как она работает, на следующей сцене.'))}};$('.o',c).appendChild(b)});box.appendChild(c)};
   add()}},
 {t:'Код в действии',h:'<p class="lead">Запускайте код по шагам: подсвечена выполняемая строка, а выше видно окно. Значения переменных совпадают с картинкой.</p><div id="m"></div>',i(d){W($('#m',d),{text:'ABBABAAB',letter:'B',k:1,ui:'pk',speed:700})}},
 {t:'Тренировка',h:'<p class="lead">Найдите длину самого длинного окна, в котором «плохой» буквы не больше k. Впишите ответ и нажмите «Проверить». Затем посмотрите решение по шагам.</p><div id="m"></div>',
  i(d){const box=$('#m',d);const nx=()=>{killAll();const al='ABC',n=11,t=[...Array(n)].map(()=>al[Math.floor(Math.random()*3)]).join(''),c=al[Math.floor(Math.random()*3)],k=1+Math.floor(Math.random()*2),ans=trace(t,c,k).pop().best;
-  box.innerHTML=`<div class="tape"><div class="cells">${[...t].map((x,i)=>`<div class="cell${x===c?' bad':''}"><small>${i}</small>${x}</div>`).join('')}</div></div><p>Буква «${c}» может встречаться в окне не более ${k} раз(а). Самая длинная подстрока: <input id="a" type="number"></p><p><button class="btn p" id="ck">Проверить</button><button class="btn" id="nw">Другой пример</button></p><div class="msg" id="r"></div><div id="w"></div>`;
-  $('#ck',box).onclick=()=>{const v=+$('#a',box).value;$('#r',box).innerHTML=`<span class="${v==ans?'ok':'bad'}">${v==ans?'✔ Верно':'✘ Правильный ответ'}: ${ans}</span>`;killAll();$('#w',box).innerHTML='';W($('#w',box),{text:t,letter:c,k,code:0,speed:350})};$('#nw',box).onclick=nx};nx()}},
+  box.innerHTML=`<div class="tape"><div class="cells">${[...t].map((x,i)=>`<div class="cell${x===c?' bad':''}"><small>${i}</small>${x}</div>`).join('')}</div></div><p>Буква «${c}» может встречаться в окне не более ${k} раз(а). <label>Самая длинная подстрока: <input id="a" type="number" min="1" max="${n}" required aria-describedby="r"></label></p><p><button class="btn p" id="ck">Проверить</button><button class="btn" id="nw">Другой пример</button></p><div class="msg" role="status" id="r"></div><div id="w"></div>`;
+  const input=$('#a',box);
+  input.onkeydown=e=>{if(e.key==='Enter')$('#ck',box).click()};
+  input.oninput=()=>{input.removeAttribute('aria-invalid');$('#r',box).textContent='';killAll();$('#w',box).replaceChildren()};
+  $('#ck',box).onclick=()=>{
+   if(!input.validity.valid){
+    killAll();$('#w',box).replaceChildren();$('#r',box).textContent=`Введите целое число от 1 до ${n}.`;
+    input.setAttribute('aria-invalid','true');input.focus();return
+   }
+   input.removeAttribute('aria-invalid');const v=input.valueAsNumber;$('#r',box).innerHTML=`<span class="${v==ans?'ok':'bad'}">${v==ans?'Верно':'Правильный ответ'}: ${ans}</span>`;killAll();$('#w',box).innerHTML='';W($('#w',box),{text:t,letter:c,k,code:0,speed:350})};$('#nw',box).onclick=()=>{nx();$('#a',box).focus()}};nx()}},
 {t:'Шпаргалка',h:'<p class="lead">Что менять в шаблоне под другое условие задачи 24.</p><div class="trio"><div class="part p"><h3>1. Что храним</h3><p>Счётчик нарушений, сумму или набор символов внутри окна.</p></div><div class="part h"><h3>2. Когда сжимаем</h3><p>Пока окно нарушает условие, двигаем <code>left</code>.</p></div><div class="part t"><h3>3. Когда запоминаем</h3><p>Когда окно корректно: <code>max_length = max(…, right - left + 1)</code>.</p></div></div><div class="tw"><table><tr><th>Условие задачи<th>Что хранить в окне<th>Окно нарушено, если</tr><tr><td>не более k букв «B»<td>счётчик «B»<td>счётчик &gt; k</tr><tr><td>не более k разных символов<td>словарь счётчиков (ключ с нулём удаляют)<td>len(словарь) &gt; k</tr><tr><td>сумма не больше S<td>сумма окна<td>сумма &gt; S</tr></table></div><details open><summary>Почему left не возвращается назад?</summary>Окна с левым краем левее текущего left уже нарушены. Если [l…right] нарушено, то [l…right+1] нарушено тем более: оно только длиннее. Значит, возвращаться назад незачем.</details><details><summary>А если условие про «подряд идущие» символы?</summary>Часто окно не сжимают, а начинают заново с места нарушения: <code>left = right</code>.</details>',i(){}}
 ];
 const nav=$('#nav'),navList=$('#nav-list'),seen=new Set();let card=$('#card'),cur=0;
-$('#nav-toggle').onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);$('#nav-toggle span[aria-hidden]').textContent=c?'▸':'◂'};
+$('#nav-toggle').onclick=()=>{const c=nav.classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',c);$('#nav-toggle').setAttribute('aria-expanded',String(!c));$('#nav-toggle').setAttribute('aria-label',c?'Развернуть содержание':'Свернуть содержание');$('#nav-toggle span[aria-hidden]').textContent=c?'▸':'◂'};
 S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
 function go(k, source='navigation') {
   if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
   killAll();seen.add(k);cur=k;
- [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
+ [...navList.children].forEach((b,j)=>{if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em><wbr>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
  if(source!=='initial') n.style.animation='none';
   card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');$('#nx',n).onclick=()=>go(k+1,'footer');const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();s.i(n);

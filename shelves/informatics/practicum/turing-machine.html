@@ -44,7 +44,7 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
 .nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
 .nav-toggle span{color:var(--or);font:600 var(--fs-body) var(--mono)}
-.nav-toggle .label{color:inherit;font:inherit}
+.nav-toggle .label{color:inherit;font:inherit;font-weight:700}
 .nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
 .nav-collapsed .nav-toggle .label{display:none}
 .nav-list{display:flex;flex-direction:column;gap:4px}
@@ -58,22 +58,21 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
-.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,32px);animation:up .45s both;display:flex;flex-direction:column}
 .card>.body{flex:1}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-h2{margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+h2{margin:0;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
 h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
-.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
+.lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 20px;line-height:1.55}
 p{margin:0 0 12px}
-.fs{flex:0 0 auto}
-.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
-.btn:hover{background:#FBE0D3;transform:translateY(-2px);box-shadow:0 5px 0 rgba(232,84,22,.25)}
-.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.fs{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0}
+.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer;transition:background .2s}
+.btn:hover{background:#FBE0D3}
 .btn.p{background:var(--or);color:#fff}.btn.p:hover{background:var(--or2)}
 .btn:disabled{opacity:.35;pointer-events:none}
 .btn:focus-visible,nav button:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
-.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
 @media(max-width:680px){
   .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .pn>.btn{margin-inline:0;padding-inline:8px}
@@ -81,19 +80,19 @@ p{margin:0 0 12px}
 .tip{background:#EEE9DA;border-left:5px solid var(--or);border-radius:6px;padding:10px 14px;margin:14px 0}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:600;color:#fff;white-space:nowrap}
 .pill.t{background:var(--tape)}.pill.h{background:var(--or)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
-code{font:600 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
+code{font:600 var(--fs-code)/1.4 var(--mono);background:#E6E2D3;padding:1px 7px;border-radius:5px}
 /* машина */
 .mach{position:relative;margin:10px 0 16px}
 .tape{position:relative;--g:clamp(4px,.8vw,8px);margin-bottom:56px;padding:8px;border-radius:10px;background:rgba(30,142,126,.1);border:2px dashed var(--tape)}
 .cells{display:grid;grid-template-columns:repeat(var(--v),minmax(0,1fr));gap:var(--g)}
 .cell{position:relative;aspect-ratio:1/1.15;display:grid;place-items:center;padding-top:6px;border:2px solid var(--tape);border-radius:8px;background:#fff;font:600 clamp(18px,2.8vw,32px) var(--mono);transition:background .3s} /* custom: dense tape cells, hero cap 32px to avoid index overlap */
-.scroll-tape .tape{--cell:clamp(38px,5vw,54px);margin-bottom:12px;padding:8px 8px 52px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--tape) rgba(30,142,126,.12);scroll-behavior:smooth}
+.scroll-tape .tape{--cell:clamp(44px,5vw,54px);margin-bottom:12px;padding:8px 8px 52px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--tape) rgba(30,142,126,.12);scroll-behavior:smooth}
 .scroll-tape .tape::-webkit-scrollbar{height:9px}.scroll-tape .tape::-webkit-scrollbar-thumb{border-radius:9px;background:var(--tape)}.scroll-tape .tape::-webkit-scrollbar-track{background:rgba(30,142,126,.12);border-radius:9px}
 .scroll-tape .cells{grid-template-columns:repeat(var(--v),var(--cell));width:max-content;min-width:100%}
 .scroll-tape .cell{width:var(--cell);font-size:clamp(18px,2.8vw,32px);padding-top:6px} /* custom: dense tape cells, hero cap 32px */
 .cell small{position:absolute;top:2px;left:5px;font:400 var(--fs-meta) var(--mono);color:var(--mut)}
 .cell .lam{font-weight:300;color:#A8A29A} /* custom: lambda is an empty-cell marker, lighter than data */
-.edit .cell{cursor:pointer}.edit .cell:hover{transform:translateY(-3px);background:#E3F3F0}
+.edit .cell{cursor:pointer}.edit .cell:hover{background:#E3F3F0}
 .cell.flash{animation:flash .6s}
 .cell.v0{background:rgba(232,84,22,.2)}.cell.v1{background:rgba(30,142,126,.25)}.cell.v2{background:rgba(106,79,209,.22)}.cell.v3{background:rgba(201,138,0,.25)}.cell.v4{background:rgba(201,60,80,.2)}
 .head{position:absolute;z-index:2;top:8px;left:calc(8px + (100% - 16px + var(--g)) / var(--v) * var(--i));width:calc((100% - 16px - var(--g) * (var(--v) - 1)) / var(--v));aspect-ratio:1/1.15;pointer-events:none;transition:left .4s cubic-bezier(.3,1.5,.5,1)}
@@ -104,10 +103,10 @@ code{font:600 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;bord
 .mach.hl-t .tape{box-shadow:0 0 0 6px rgba(30,142,126,.35)}
 .mach.hl-h .head i{box-shadow:0 0 0 9px rgba(232,84,22,.4)}
 .mach.hl-p .prog{box-shadow:0 0 0 6px rgba(106,79,209,.35)}
-.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{padding:8px 14px;border-radius:6px;background:#fff;border-top:3px solid var(--mut);text-align:center}
 .tile small{display:block;font:600 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.tile b{display:block;font:600 clamp(24px,4vw,var(--fs-hero))/1.15 var(--mono)}
+.tile b{display:block;overflow-wrap:anywhere;font:600 clamp(24px,3vw,var(--fs-hero))/1.15 var(--mono)}
 .tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}
 .tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}
 .tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
@@ -117,29 +116,30 @@ code{font:600 var(--fs-code) var(--mono);background:#E6E2D3;padding:1px 7px;bord
 .ps.done{opacity:1}.ps.on{opacity:1;transform:scale(1.04);animation:glow 1.4s infinite}
 .ps.v0{border-color:var(--or)}.ps.v1{border-color:var(--tape)}.ps.v2{border-color:var(--prog)}.ps.on.v0,.ps.done.v0{background:rgba(232,84,22,.2)}.ps.on.v1,.ps.done.v1{background:rgba(30,142,126,.25)}.ps.on.v2,.ps.done.v2{background:rgba(106,79,209,.22)}
 .sl{font:600 var(--fs-hint) var(--mono);color:var(--mut)}.sl input{vertical-align:middle;margin:0 8px;accent-color:var(--or);width:110px}
-.msg{margin:6px 0;font-weight:600;font-size:var(--fs-body)}.msg:empty{display:none}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.msg,.tip,.part p,.sandbox-errors{font-size:var(--fs-hint);line-height:1.5}
+.msg{margin:8px 0;font-weight:600}.msg:empty{display:none}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .sandbox-errors{padding:14px 16px;margin:10px 0;border:2px solid var(--bad);border-radius:8px;background:#FCE9EC;color:var(--ink)}.sandbox-errors h3{margin:0 0 6px;color:var(--bad);font:600 var(--fs-body) var(--body)}.sandbox-errors ul{margin:0;padding-left:22px}.sandbox-errors li+li{margin-top:4px}
 .q{background:#EEE9DA;border-radius:6px;padding:12px 14px;margin:6px 0;font-size:var(--fs-body)}.q:empty{display:none}
-select,input[type=text],input:not([type]),input[type=number],textarea{font:600 var(--fs-body) var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
-textarea{width:100%}
-.tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog);transition:box-shadow .3s}
+.picker button,input[type=text],input:not([type]),input[type=number],textarea{min-height:44px;font:600 var(--fs-body) var(--mono);padding:6px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;line-height:1.5}
+.tw{overflow:auto;margin-top:16px;background:#fff;border-radius:6px;border:2px solid var(--prog);transition:box-shadow .3s}
 .tw:empty{display:none}.tw.tr{border-color:var(--or);max-height:300px}
-table{border-collapse:collapse;width:100%;font:600 var(--fs-code) var(--mono)}caption{padding:6px;text-align:left;color:var(--mut);font:500 var(--fs-hint) var(--body)}
+table{border-collapse:collapse;width:100%;font:600 var(--fs-code)/1.4 var(--mono)}caption{padding:6px;text-align:left;color:var(--mut);font:500 var(--fs-hint) var(--body)}
 th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
-th{position:sticky;top:0;background:#E9E4F8;font:600 var(--fs-meta) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
+th{position:sticky;top:0;background:#E9E4F8;font:600 var(--fs-meta)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
 .tr th{background:#FBE0D3;color:var(--oi)}
 tr.hl{background:#FFE9A8;animation:glow 1.2s}tr.new{animation:rowin .5s}
 /* элементы сцен */
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 16px}
-.part{padding:14px;border-radius:6px;border:2px solid;background:#fff;cursor:default;transition:.2s}
-.part:hover{transform:translateY(-4px) rotate(-.6deg)}
+.part{padding:16px;border-radius:6px;border-left:3px solid;background:#fff;cursor:default;transition:.2s}
+
 .part span{font-size:20px;line-height:1}.part p{margin:0}
 .part.t{border-color:var(--tape)}.part.t h3{color:var(--tape)}.part.h{border-color:var(--or)}.part.h h3{color:var(--or)}.part.p{border-color:var(--prog)}.part.p h3{color:var(--prog)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts b{padding:8px 14px;border-radius:30px;background:#EEE9DA;border:1px solid var(--bd);font-size:var(--fs-body)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;align-items:center}
-.chip{font:600 clamp(18px,2.6vw,var(--fs-title)) var(--mono);padding:8px 16px;border-radius:8px;border:3px solid;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.chip{min-height:44px;font:600 var(--fs-body) var(--mono);padding:8px 16px;border-radius:8px;border:3px solid;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
 .chip.scenario{font:600 var(--fs-body) var(--mono);padding:8px 14px}
-.chip:hover{transform:translateY(-4px) rotate(-2deg)}.chip.on{color:#fff}
+.chip.on{color:#fff}
 .chip.cs{border-color:var(--state)}.chip.cs.on{background:var(--state)}.chip.ct{border-color:var(--tape)}.chip.ct.on{background:var(--tape)}.chip.ch{border-color:var(--or)}.chip.ch.on{background:var(--or)}.chip.cn{border-color:var(--prog)}.chip.cn.on{background:var(--prog)}
 .command-divider{align-self:stretch;border-left:2px solid var(--bd);margin:0 3px}
 .arr{font:600 clamp(20px,2.4vw,var(--fs-title)) var(--mono);color:var(--mut)}
@@ -149,7 +149,7 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 .glossary details[open]{border-color:var(--prog);box-shadow:0 4px 14px rgba(48,50,54,.07)}
 .glossary summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:12px 14px;list-style:none}
 .glossary summary::-webkit-details-marker{display:none}
-.glossary summary::before{content:'＋';display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#EEE9DA;color:var(--oi);font:600 var(--fs-code) var(--mono)}
+.glossary summary::before{content:'＋';display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#EEE9DA;color:var(--oi);font:600 var(--fs-code)/1.4 var(--mono)}
 .glossary details[open] summary::before{content:'−';background:#E9E4F8;color:var(--prog)}
 .glossary .definition{padding:0 16px 15px 48px;color:var(--mut)}
 .glossary .definition p{margin:0 0 8px}.glossary .definition p:last-child{margin-bottom:0}
@@ -160,14 +160,63 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 @keyframes bob{50%{transform:translateX(-50%) translateY(5px)}}
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(232,84,22,.28)}}
 @keyframes rowin{from{background:#FFD3BC;transform:translateX(-14px);opacity:0}}
-@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible;padding-bottom:8px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or2) transparent}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 auto;padding:4px}.card{min-height:calc(100svh - 230px)}}
-@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{overflow:visible}.tm.nav-collapsed .nav-toggle{width:44px}.dash{gap:6px}.tile{padding:6px 4px}th,td{padding:5px 8px}}
+@media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible;padding-bottom:8px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or2) transparent}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 44px;height:44px;padding:7px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{overflow:visible}.tm.nav-collapsed .nav-toggle{width:44px}.dash{gap:8px}.tile{padding:6px 4px}th,td{padding:5px 8px}}
 @media(max-width:680px){.glossary{grid-template-columns:minmax(0,1fr);gap:8px}.glossary summary{min-height:48px;padding:10px 12px}.glossary .definition{padding:0 14px 13px 46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:480px){
- .top h2{min-width:0;overflow-wrap:anywhere}
+ .top{position:relative}
+ .top h2 em{display:block;line-height:44px;margin-bottom:4px}
+ .top .fs{position:absolute;top:0;right:0}
  .card>.body,.tw{min-width:0;max-width:100%}
  .tw{overflow-x:auto}
+}
+.picker{position:relative;width:100%;min-width:0}
+.picker button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:left}
+.picker button::after{content:"";flex:none;width:7px;height:7px;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+.picker button[aria-expanded=true]::after{transform:rotate(225deg);margin:4px 3px 0}
+.picker button:is(:hover,[aria-expanded=true]){border-color:var(--or)}
+.picker button:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.choices{position:absolute;z-index:5;inset:calc(100% + 6px) 0 auto;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.12);overflow:auto;overscroll-behavior:contain;font:600 var(--fs-body)/1.45 var(--mono);color:var(--ink)}
+.choices.above{inset:auto 0 calc(100% + 6px)}
+.choices [role=option]{display:flex;align-items:center;min-height:44px;padding:6px 10px;cursor:pointer}
+.choices [aria-selected=true]{color:var(--oi);box-shadow:inset 3px 0 var(--or)}
+.choices :is(.active,[role=option]:hover){background:#FBE0D3}
+.ctl,.answers,.settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ctl:empty,.passes:empty{display:none}
+.ctl .btn,.answers .btn{margin:0}
+.ctl [data-a=r]{border-color:transparent;background:transparent;box-shadow:none}
+.sl{display:flex;align-items:center}
+.sl input{height:44px;min-width:0}
+.answers,.settings{align-items:end;margin-top:12px;gap:12px}
+.answers>div,.settings label{display:grid;gap:4px;font:600 var(--fs-hint)/1.5 var(--mono);color:var(--mut)}
+.answers>div{width:132px}
+.picker:has([aria-expanded=true]){z-index:6}
+.settings input{width:100px;max-width:100%}
+.program-help{margin-bottom:12px}
+.program-help p{font-size:var(--fs-hint);line-height:1.5;margin:8px 0 0}
+.part[data-k]{cursor:pointer}
+.part[data-k]:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.cell:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+@media(max-width:680px){
+ .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctl .btn{padding-inline:3px}
+ .ctl:has([data-a=end]) [data-a=r]{grid-column:1/-1;justify-self:center}
+ .ctl .sl,.ctl [data-a=r]:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}
+ .ctl .sl{max-width:100%}
+ .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .answers>div{width:auto}
+ .answers>div:last-of-type{grid-column:1/-1}
+ .answers .btn{grid-column:1/-1}
+ .settings{display:grid;grid-template-columns:minmax(0,1fr)}
+ .settings label{grid-template-columns:1fr auto;align-items:center}
+ .settings input{width:88px}
+ .tile small{letter-spacing:0;overflow-wrap:anywhere}
+ .cell small{left:50%;transform:translateX(-50%)}
+}
+@media(max-width:360px){
+ .tile{padding-inline:1px}
+ .tile small{letter-spacing:-.04em}
 }
 </style>
   <script src="/assets/js/metrika.js" defer></script>
@@ -227,59 +276,171 @@ const parse=t=>{const p=Object.create(null),rows=[],errors=[],seen=Object.create
 let STOPS=[];const killAll=()=>{STOPS.forEach(f=>f());STOPS=[]};
 
 /* Универсальный виджет: лента, головка, состояние, таблица команд, трассировка */
+function field(name,label,values){
+ return `<div><label for="answer-${name}">${label}</label><div class="picker">
+  <button id="answer-${name}" name="${name}" type="button" role="combobox" aria-expanded="false" aria-controls="choices-${name}" value="${esc(values[0])}">${esc(show(values[0]))}</button>
+  <div class="choices" role="listbox" id="choices-${name}" aria-label="${label}" hidden>
+   ${values.map((v,i)=>`<div id="choice-${name}-${i}" role="option" data-value="${esc(v)}" aria-selected="${i===0}">${esc(show(v))}</div>`).join('')}
+  </div></div></div>`
+}
+function bindPicker(root){
+ const button=root.querySelector('[role=combobox]');
+ if(!button)return;
+ const list=root.querySelector('.choices'),options=[...list.children];
+ let selected=options.findIndex(o=>o.getAttribute('aria-selected')==='true');
+ let index=selected;
+ function highlight(i){
+  options[index].classList.remove('active');
+  index=Math.max(0,Math.min(i,options.length-1));
+  const item=options[index];
+  item.classList.add('active');
+  button.setAttribute('aria-activedescendant',item.id);
+  if(item.offsetTop<list.scrollTop)list.scrollTop=item.offsetTop;
+  else if(item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=item.offsetTop+item.offsetHeight-list.clientHeight
+ }
+ function open(){
+  const box=button.getBoundingClientRect(),below=innerHeight-box.bottom-16,above=box.top-16;
+  const up=below<options.length*44&&above>below;
+  list.classList.toggle('above',up);
+  list.style.maxHeight=Math.max(44,Math.min(320,up?above:below))+'px';
+  list.hidden=false;button.setAttribute('aria-expanded','true');highlight(selected)
+ }
+ function close(){
+  list.hidden=true;button.setAttribute('aria-expanded','false');button.removeAttribute('aria-activedescendant')
+ }
+ function choose(i){
+  close();
+  options[selected].setAttribute('aria-selected','false');
+  selected=i;
+  options[i].setAttribute('aria-selected','true');
+  button.value=options[i].dataset.value;
+  button.textContent=options[i].textContent;
+  button.focus({preventScroll:true})
+ }
+ button.onclick=e=>{e.stopPropagation();button.focus({preventScroll:true});list.hidden?open():close()};
+ button.onblur=close;
+ list.onmousedown=e=>e.preventDefault();
+ list.onclick=e=>{
+  const item=e.target.closest('[role=option]');
+  if(item)choose(options.indexOf(item))
+ };
+ button.onkeydown=e=>{
+  const key=e.key;
+  e.stopPropagation();
+  if(key==='Tab'){close();return}
+  if(key==='Escape'){if(!list.hidden)e.preventDefault();close();return}
+  if(key==='Enter'||key===' '){e.preventDefault();if(!e.repeat)list.hidden?open():choose(index);return}
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(key))return;
+  e.preventDefault();
+  if(list.hidden)open();
+  highlight(key==='Home'?0:key==='End'?options.length-1:index+(key==='ArrowDown'?1:-1))
+ }
+}
+document.addEventListener('pointerdown',e=>{
+ const active=document.activeElement;
+ if(active?.matches('.picker button[aria-expanded=true]')&&!active.parentElement.contains(e.target))active.blur()
+});
+
 function M(host,o){
  o=Object.assign({tape:'',pos:0,prog:'',st:'q1',alpha:'01_',speed:700,maxSteps:300},o);
  const root=E('div','mach'+(o.edit?' edit':'')+(o.scrollTape?' scroll-tape':''));
  root.innerHTML=`<div class="tape"><div class="cells"></div><div class="head"><i></i><b></b></div></div>
 <div class="dash"><div class="tile ts"><small>Состояние</small><b></b></div><div class="tile ty"><small>Под головкой</small><b></b></div><div class="tile tn"><small>Шагов</small><b></b></div></div>
-<div class="passes"></div><div class="ctl"></div><div class="q"></div><div class="msg"></div><div class="tw prog"></div><div class="tw tr"></div>`;
+<div class="passes"></div><div class="ctl"></div><div class="q"></div><div class="msg" role="status"></div><div class="tw prog"></div><div class="tw tr"></div>`;
  host.appendChild(root);
  const q=s=>$(s,root),tape=q('.tape'),cellsEl=q('.cells'),headEl=q('.head'),tg=q('.head b'),tl=[q('.ts b'),q('.ty b'),q('.tn b')],prevT=['','',''];
  if(!o.prog&&!o.quiz){q('.dash').style.display=o.dash?'':'none';if(o.dash){q('.ts').style.display=q('.tn').style.display='none';q('.dash').style.gridTemplateColumns='1fr'}}
+ const history=[];
  let m,tm=null,w=0,fb='',sp=o.speed,ck='';
  const get=i=>m.t[i]||'_',put=(i,c)=>{c=='_'?delete m.t[i]:m.t[i]=c};
  const halt=()=>{clearInterval(tm);tm=null};
  const rs=()=>draw();addEventListener('resize',rs);
  STOPS.push(()=>{halt();removeEventListener('resize',rs)});
  const ts=()=>{if(o.scrollTape){const start=m.h-Math.floor(V()/2),end=start+V()-1;let s='…';for(let i=start;i<=end;i++)s+=i==m.h?'['+show(get(i))+']':show(get(i));return s+'…'}const k=Object.keys(m.t).map(Number).concat(m.h),lo=Math.min(...k),hi=Math.max(...k);let s='';for(let i=lo;i<=hi;i++)s+=i==m.h?'['+show(get(i))+']':show(get(i));return s};
- const V=()=>innerWidth<520?9:innerWidth<900?11:15;
- function reset(){halt();const t={},input=[...norm(o.tape)];input.forEach((c,i)=>{if(c!='_')t[i]=c});const P=parse(o.prog);
+ const V=()=>{const width=tape.clientWidth;return width<272?5:width<372?7:width<480?9:width<680?11:15};
+ function reset(){halt();history.length=0;const t={},input=[...norm(o.tape)];input.forEach((c,i)=>{if(c!='_')t[i]=c});const P=parse(o.prog);
   m={t,h:o.pos,lo:Math.min(-10,o.pos-10),hi:Math.max(input.length+9,o.pos+10),st:o.st,n:0,end:'',hl:'',P,fl:null,vis:{},seen:new Set([o.st]),sl:[...new Set(P.rows.map(r=>r[0]))]};
   m.tr=[[0,o.st,'—','начальная лента',ts()]];fb='';ck='';w=m.h-Math.floor(V()/2);draw()}
  function run(){if(!tm&&!m.end){tm=setInterval(step,sp);draw()}}
- function step(){
+ function back(){
+  halt();
+  const last=history.pop();
+  if(!last)return;
+  if(m.n>last.n){
+   m.tr.pop();
+   if(last.dropped)m.tr.splice(1,0,last.dropped);
+   if(last.newState)m.seen.delete(m.st)
+  }
+  m.h=last.h;m.st=last.st;m.n=last.n;m.hl=last.hl;m.fl=last.fl;
+  m.vis[m.h]=last.visit;put(m.h,last.symbol);
+  w=last.start;m.end='';fb='';draw()
+ }
+ function step(render=true){
   if(m.end)return false;
   const s=get(m.h),k=m.st+' '+s,c=m.P.p[k];
-  if(!c){m.end='bad';m.hl='';halt();draw();return false}
+  const last={h:m.h,st:m.st,n:m.n,hl:m.hl,fl:m.fl,visit:m.vis[m.h],symbol:s,start:w,newState:c&&!m.seen.has(c[2])};
+  history.push(last);
+  if(!c){m.end='bad';m.hl='';halt();if(render)draw();return false}
   const was=m.st;m.n++;m.vis[m.h]=Math.max(0,m.sl.indexOf(was));m.fl=c[0]!=s?m.h:null;put(m.h,c[0]);
   m.h+=c[1]=='R'?1:c[1]=='L'?-1:0;m.st=c[2];m.hl=k;m.seen.add(c[2]);
-  m.tr.push([m.n,was,show(s),show(c[0])+', '+c[1]+', '+c[2],ts()]);if(m.tr.length>301)m.tr.splice(1,m.tr.length-301);
+  m.tr.push([m.n,was,show(s),show(c[0])+', '+c[1]+', '+c[2],ts()]);if(m.tr.length>301)last.dropped=m.tr.splice(1,1)[0];
   if(c[2]=='stop')m.end='ok';else if(m.n>=o.maxSteps)m.end='limit';
   if(m.end)halt();
-  draw();return true}
+  if(render)draw();return true}
  function draw(){
   let v,start,end;if(o.scrollTape){if(m.h<m.lo+4)m.lo=m.h-10;if(m.h>m.hi-4)m.hi=m.h+10;start=m.lo;end=m.hi;v=end-start+1}else{v=V();if(m.h<w+1)w=m.h-1;if(m.h>w+v-2)w=m.h-v+2;start=w;end=w+v-1}
   tape.style.setProperty('--v',v);
-  let c='';for(let i=start;i<=end;i++){const x=m.vis[i];const raw=get(i),sv=show(raw),cls=raw==='_'?' class="lam"':'';c+=`<div class="cell${o.trail&&x!=null?' v'+x:''}${i==m.fl?' flash':''}" data-i="${i}"><small>${i}</small><span${cls}>${esc(sv)}</span></div>`}
+  let c='';for(let i=start;i<=end;i++){const x=m.vis[i];const raw=get(i),sv=show(raw),cls=raw==='_'?' class="lam"':'';c+=`<div ${o.edit?'role="button" tabindex="0"':''} class="cell${o.trail&&x!=null?' v'+x:''}${i==m.fl?' flash':''}" data-i="${i}"><small>${i}</small><span${cls}>${esc(sv)}</span></div>`}
   cellsEl.innerHTML=c;tg.textContent=m.st;
   if(o.scrollTape){const first=$('.cell',root),cellW=first.getBoundingClientRect().width,gap=parseFloat(getComputedStyle(cellsEl).columnGap)||0;headEl.style.left=(8+(m.h-m.lo)*(cellW+gap))+'px';const headCell=$(`.cell[data-i="${m.h}"]`,root),tr=tape.getBoundingClientRect(),hr=headCell.getBoundingClientRect();if(hr.left<tr.left+8||hr.right>tr.right-8)tape.scrollLeft+=hr.left-tr.left-tape.clientWidth/2+hr.width/2}else headEl.style.setProperty('--i',m.h-w);
   [m.st,show(get(m.h)),m.n].forEach((x,i)=>{if(prevT[i]!==x){tl[i].textContent=x;if(prevT[i]!==''){tl[i].classList.remove('pop');void tl[i].offsetWidth;tl[i].classList.add('pop')}prevT[i]=x}});
   if(o.passes)q('.passes').innerHTML=Object.entries(o.passes).map(([k,t],j)=>`<span class="ps v${j}${m.st==k?' on':''}${m.seen.has(k)&&m.st!=k?' done':''}">${t}</span>`).join('');
   const key=(tm?1:0)+m.end;if(key!==ck){ck=key;let b='';
-   if(o.move)b+=`<button class="btn" data-a="L">◀ влево</button><button class="btn" data-a="R">вправо ▶</button>`;
-   if(o.ctl){if(!o.quiz)b+=`<button class="btn p" data-a="s" ${m.end?'disabled':''}>Шаг</button>`;
-    if(o.auto)b+=`<button class="btn" data-a="p" ${m.end?'disabled':''}>${tm?'⏸ Пауза':'▶ Запуск'}</button><span class="sl">медленно<input type="range" min="100" max="1200" step="100" value="${1300-sp}" data-a="v" aria-label="Скорость">быстро</span>`;
+   const focused=q('.ctl').contains(document.activeElement)?document.activeElement.dataset.a:null;
+   if(o.move)b+=`<button class="btn" data-a="L">влево</button><button class="btn" data-a="R">вправо</button>`;
+   if(o.ctl){
+    b+='<button class="btn" data-a="back">Шаг назад</button>';
+    if(!o.quiz)b+=`<button class="btn p" data-a="s" ${m.end?'disabled':''}>Шаг</button>`;
+    if(o.auto)b+=`<button class="btn" data-a="p" ${m.end?'disabled':''}>${tm?'Пауза':'Запуск'}</button><button class="btn" data-a="end" ${m.end?'disabled':''}>В конец</button><span class="sl">медленно<input type="range" min="100" max="1200" step="100" value="${1300-sp}" data-a="v" aria-label="Скорость">быстро</span>`;
     b+=`<button class="btn" data-a="r">↺ Сначала</button>`}
-   q('.ctl').innerHTML=b}
-  if(o.quiz){q('.q').innerHTML=m.end?'':`Состояние <b>${m.st}</b>, под головкой <b>${show(get(m.h))}</b>. Что сделает машина?<br>пишет <select name="w">${[...o.alpha].map(x=>`<option value="${x}">${show(x)}`).join('')}</select> идёт <select name="m"><option>L<option>R<option>N</select> новое состояние <select name="n">${[...new Set(m.P.rows.flatMap(r=>[r[0],r[4]]).concat('stop'))].map(x=>`<option>${x}`).join('')}</select> <button class="btn p" data-a="c">Проверить</button>`}
-  q('.msg').innerHTML=m.end?`<span class="${m.end=='ok'?'ok':'bad'}">${{ok:'Дошли до stop — машина остановилась. Шагов: '+m.n,bad:'⚠ Для пары «'+esc(m.st)+', '+esc(show(get(m.h)))+'» нет команды — аварийная остановка',limit:'Достигнут лимит: '+m.n+' шагов. Увеличьте лимит или проверьте программу.'}[m.end]}</span>`:fb;
+   q('.ctl').innerHTML=b;
+   if(focused){
+    const next=q('[data-a="'+focused+'"]');
+    (next.disabled?q('[data-a=back]'):next).focus({preventScroll:true})
+   }
+  }
+  if(o.ctl){
+   const undo=q('[data-a=back]');
+   if(!history.length&&document.activeElement===undo)(q('[data-a=s]')||q('[data-a=r]')).focus({preventScroll:true});
+   undo.disabled=!history.length
+  }
+  if(o.quiz){
+   const quiz=q('.q'),key=m.n+':'+m.end;
+   if(quiz.dataset.step!==key){
+    const focused=quiz.contains(document.activeElement);
+    quiz.dataset.step=key;
+    quiz.innerHTML=m.end?'':`Состояние <b>${esc(m.st)}</b>, под головкой <b>${esc(show(get(m.h)))}</b>. Что сделает машина?
+     <div class="answers">${field('w','пишет',[...o.alpha])}${field('m','идёт',['L','R','N'])}
+     ${field('n','новое состояние',[...new Set(m.P.rows.flatMap(r=>[r[0],r[4]]).concat('stop'))])}
+     <button class="btn p" data-a="c">Проверить</button></div>`;
+    quiz.querySelectorAll('.picker').forEach(bindPicker);
+    if(focused)(quiz.querySelector('button')||q('[data-a=back]')).focus({preventScroll:true})
+   }
+  }
+  q('.msg').innerHTML=m.end?`<span class="${m.end=='ok'?'ok':'bad'}">${{ok:'Дошли до stop — машина остановилась. Шагов: '+m.n,bad:'Для пары «'+esc(m.st)+', '+esc(show(get(m.h)))+'» нет команды — аварийная остановка',limit:'Достигнут лимит: '+m.n+' шагов. Увеличьте лимит или проверьте программу.'}[m.end]}</span>`:fb;
   q('.prog').innerHTML=m.P.rows.length&&o.table!==false?`<table><tr><th>Состояние<th>Видит<th>Пишет<th>Идёт<th>Новое состояние</tr>${m.P.rows.map(r=>`<tr class="${r[0]+' '+r[1]==m.hl?'hl':''}">${r.map((x,i)=>`<td>${esc(i==1||i==2?show(x):x)}`).join('')}</tr>`).join('')}</table>`:'';
   if(o.trace){const t=q('.tr'),note=m.n>300?`<caption>Показаны начальный и последние 300 шагов из ${m.n}.</caption>`:'';t.innerHTML=`<table>${note}<tr><th>№<th>Состояние<th>Видел<th>Команда: пишет, идёт, новое<th>Лента после шага (скобки показывают головку)</tr>${m.tr.map((r,i)=>`<tr class="${i==m.tr.length-1&&i?'new':''}">${r.map(x=>`<td>${esc(x)}`).join('')}</tr>`).join('')}</table>`;t.scrollTop=t.scrollHeight}}
+ root.onkeydown=e=>{
+  if(e.target.matches('.cell[role=button]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}
+ };
  root.onclick=e=>{
   const cl=e.target.closest('.cell');
-  if(cl&&o.edit){const i=+cl.dataset.i,a=o.alpha,j=a.indexOf(get(i));put(i,a[(j+1)%a.length]);m.fl=i;return draw()}
+  if(cl&&o.edit){const i=+cl.dataset.i,a=o.alpha,j=a.indexOf(get(i));put(i,a[(j+1)%a.length]);m.fl=i;draw();q('.cell[data-i="'+i+'"]').focus({preventScroll:true});return}
   const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
-  if(k=='s')step();else if(k=='r')reset();
+  if(k=='s'){halt();step()}
+  else if(k=='back')back();
+  else if(k=='end'){halt();while(!m.end)step(false);draw()}
+  else if(k=='r')reset();
   else if(k=='L'){m.h--;m.fl=null;draw()}else if(k=='R'){m.h++;m.fl=null;draw()}
   else if(k=='p'){tm?halt():run();ck='';draw()}
   else if(k=='c'){const s=get(m.h),c=m.P.p[m.st+' '+s],g=n=>$('[name='+n+']',root).value;
@@ -293,13 +454,18 @@ const PLUS='q1 1 0 L q1\nq1 0 1 N stop\nq1 λ 1 N stop';
 const pick=(d,A,mk)=>{const b=$('#b',d),r=k=>{killAll();$('#m',d).innerHTML='';mk(A[k]);[...b.children].forEach(x=>x.classList.toggle('on',x.textContent==k))};Object.keys(A).forEach(k=>{const c=E('button','chip ch scenario',k);c.onclick=()=>r(k);b.appendChild(c)});r(Object.keys(A)[0])};
 
 const S=[
-{t:'Что это такое',h:`<p class="lead"><b>Машина Тьюринга</b> — модель компьютера. Она читает символ под головкой, выполняет команду и меняет состояние. Нажмите «Шаг» для одного действия или «Запуск» для всей последовательности. Наведите курсор на карточки, чтобы подсветить части машины.</p>
+{t:'Что это такое',h:`<p class="lead"><b>Машина Тьюринга</b> — модель компьютера. Она читает символ под головкой, выполняет команду и меняет состояние. Нажмите «Шаг» для одного действия или «Запуск» для всей последовательности. Выберите карточку, чтобы подсветить часть машины.</p>
 <div id="m"></div>
-<div class="trio"><div class="part t" data-k="t"><span>🎞</span><h3>Лента</h3><p>память: ряд ячеек</p></div><div class="part h" data-k="h"><span>👆</span><h3>Головка</h3><p>читает и пишет</p></div><div class="part p" data-k="p"><span>📋</span><h3>Таблица команд</h3><p>что делать дальше</p></div></div>
-<div class="acts"><b>👁 прочитать</b><b>✏️ записать</b><b>↔️ сдвинуться</b><b>🔄 сменить состояние</b></div>`,
-i(d){M($('#m',d),{tape:'0110',prog:INV,ctl:1,auto:1,speed:600});const r=$('.mach',d);d.querySelectorAll('.part').forEach(p=>{p.onmouseenter=()=>r.classList.add('hl-'+p.dataset.k);p.onmouseleave=()=>r.className=r.className.replace(/ hl-\w/g,'')})}},
+<div class="trio"><div class="part t" data-k="t"><h3>Лента</h3><p>память: ряд ячеек</p></div><div class="part h" data-k="h"><h3>Головка</h3><p>читает и пишет</p></div><div class="part p" data-k="p"><h3>Таблица команд</h3><p>что делать дальше</p></div></div>
+<div class="acts"><b>прочитать</b><b>записать</b><b>сдвинуться</b><b>сменить состояние</b></div>`,
+i(d){M($('#m',d),{tape:'0110',prog:INV,ctl:1,auto:1,speed:600});const r=$('.mach',d);d.querySelectorAll('.part').forEach(p=>{p.tabIndex=0;p.setAttribute('role','button');
+ const highlight=()=>r.classList.add('hl-'+p.dataset.k),clear=()=>r.classList.remove('hl-'+p.dataset.k);
+ p.onmouseenter=p.onfocus=highlight;p.onblur=clear;
+ p.onmouseleave=()=>{if(document.activeElement!==p)clear()};
+ p.onclick=()=>{p.focus({preventScroll:true});highlight()};
+ p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();highlight()}else if(e.key==='Escape')clear()}})}},
 {t:'Лента',h:`<p class="lead"><span class="pill t">Лента</span> — память машины: ряд ячеек, в каждой хранится один символ. Лента продолжается бесконечно в обе стороны.</p>
-<div class="tip">👆 Нажмите на любую ячейку, чтобы поменять символ.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'0110',edit:1})}},
+<div class="tip">Нажмите на любую ячейку, чтобы поменять символ.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'0110',edit:1})}},
 {t:'Алфавит и λ',h:`<p class="lead"><b>Алфавит</b> — набор символов, которые машина использует на ленте. Пустую ячейку обозначаем символом <span class="pill t">λ</span>.</p>
 <div class="tip">Нажмите кнопку с алфавитом, чтобы переключить набор символов на ленте.</div>
 <div class="chips" id="b"></div><div id="m"></div>`,i(d){pick(d,{'0 1 λ':['0110','01_'],'A B C λ':['ABBC','ABC_'],'только 1 и λ':['111','1_']},a=>M($('#m',d),{tape:a[0],edit:1,alpha:a[1]}))}},
@@ -307,7 +473,7 @@ i(d){M($('#m',d),{tape:'0110',prog:INV,ctl:1,auto:1,speed:600});const r=$('.mach
 <div class="tip">Чтобы прочитать символ в соседней ячейке, передвиньте туда головку.</div><div id="m"></div>`,i(d){M($('#m',d),{tape:'10110',pos:2,move:1,edit:1,dash:1})}},
 {t:'Состояние',h:`<p class="lead"><span class="pill s">Состояние</span> показывает текущий режим машины. Примеры состояний: <code>q1</code>, <code>q2</code>. Состояние <code>stop</code> завершает работу. Нажмите «Шаг» и следите за жёлтой плиткой.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'111',prog:'q1 1 1 R q2\nq2 1 1 R q3\nq3 1 1 N stop',ctl:1,table:false})}},
 {t:'Команда',h:`<p class="lead">Команда подсказывает машине, что делать с символом в текущем состоянии. Нажимайте на части строки и прочитайте объяснение.</p>
-<div class="chips" id="b"></div><div class="tip" id="x"></div>`,i(d){const P=[['q1','Состояние','где машина сейчас','cs'],['0','Видит','символ под головкой','ct'],['1','Пишет','что записать вместо него','ct'],['R','Идёт','L влево, R вправо, N на месте','ch'],['q2','Новое состояние','куда перейти (stop — конец)','cn']];const b=$('#b',d);P.forEach(([a,n,e,c],k)=>{const el=E('button','chip '+c,a);el.onclick=()=>{[...b.children].forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#x',d).innerHTML='<b>'+n+'</b> — '+e};b.appendChild(el);if(k===0){const divider=E('span','command-divider');divider.setAttribute('aria-hidden','true');b.appendChild(divider)}});b.children[0].click();$('#x',d).after(E('p','','Читается так: в состоянии <b>q1</b>, увидев <b>0</b>, записать <b>1</b>, сдвинуться <b>вправо</b> и перейти в <b>q2</b>.'))}},
+<div class="chips" id="b"></div><div class="tip" role="status" id="x"></div>`,i(d){const P=[['q1','Состояние','где машина сейчас','cs'],['0','Видит','символ под головкой','ct'],['1','Пишет','что записать вместо него','ct'],['R','Идёт','L влево, R вправо, N на месте','ch'],['q2','Новое состояние','куда перейти (stop — конец)','cn']];const b=$('#b',d);P.forEach(([a,n,e,c],k)=>{const el=E('button','chip '+c,a);el.onclick=()=>{[...b.children].forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#x',d).innerHTML='<b>'+n+'</b> — '+e};b.appendChild(el);if(k===0){const divider=E('span','command-divider');divider.setAttribute('aria-hidden','true');b.appendChild(divider)}});b.children[0].click();$('#x',d).after(E('p','','Читается так: в состоянии <b>q1</b>, увидев <b>0</b>, записать <b>1</b>, сдвинуться <b>вправо</b> и перейти в <b>q2</b>.'))}},
 {t:'Таблица команд',h:`<p class="lead"><span class="pill p">Программа</span> состоит из команд: одна строка — одно правило. Для каждой пары «состояние + символ» задаётся одна команда. Жёлтым цветом отмечена команда, выполненная на этом шаге. В примере машина заменяет все нули на единицы.</p><div id="m"></div>`,i(d){M($('#m',d),{tape:'0101',prog:'q1 0 1 R q1\nq1 1 1 R q1\nq1 λ λ N stop',ctl:1})}},
 {t:'Остановка',h:`<p class="lead">Изучите три ситуации: программа завершилась, для текущего шага не нашлась команда, команды повторяются. Выберите пример, нажимайте «Шаг» и проследите за работой машины.</p><div class="chips" id="b"></div><div id="m"></div>`,i(d){pick(d,{'Завершение (stop)':['101','q1 0 0 R q1\nq1 1 1 R q1\nq1 λ λ N stop'],'Нет команды':['001','q1 0 0 R q1'],'Повтор команд':['00','q1 0 0 R q2\nq2 0 0 L q1']},a=>M($('#m',d),{tape:a[0],prog:a[1],ctl:1,auto:1,speed:400}))}},
 {t:'Автоматический запуск',h:`<p class="lead">Кнопка «Запуск» выполняет команды подряд. Ползунок меняет скорость. В этом примере машина меняет каждую цифру на противоположную.</p>
@@ -320,12 +486,13 @@ i(d){M($('#m',d),{tape:'0110',prog:INV,ctl:1,auto:1,speed:600});const r=$('.mach
 {t:'Несколько проходов',h:`<p class="lead">Головка может пройти по ленте несколько раз. Каждый проход выполняется в своём состоянии. <b>Задача:</b> поставить скобки <code>&lt;</code> и <code>&gt;</code> по краям числа. Начальное положение головки — в середине.</p><div id="m"></div>
 <div class="tip">Следите за цветными плашками и следом на ленте: <span class="pill h">① влево до края</span> <span class="pill t">② вправо до края</span> <span class="pill p">③ обратно к началу</span></div>`,
 i(d){M($('#m',d),{tape:'1101',pos:2,alpha:'01<>_',trail:1,passes:{q1:'① ← до левого края',q2:'② → до правого края',q3:'③ ← к началу'},ctl:1,auto:1,trace:1,speed:500,prog:'q1 0 0 L q1\nq1 1 1 L q1\nq1 λ < R q2\nq2 0 0 R q2\nq2 1 1 R q2\nq2 λ > L q3\nq3 0 0 L q3\nq3 1 1 L q3\nq3 < < N stop'})}},
-{t:'Песочница',h:`<p class="lead">Составьте программу и запустите её на своей ленте. Лента прокручивается вслед за головкой, поэтому можно задать длинное число. Увеличьте лимит шагов, если программе нужно больше времени. Слева от стрелки укажите текущее состояние и считанный символ. Справа — символ для записи, направление и новое состояние. Например, <code>q0 1 → 0 L q0</code>: записать 0, сдвинуться влево и остаться в <code>q0</code>. Для пустой ячейки используйте <code>λ</code>, для завершения — <code>stop</code>. Направления: <code>L</code> — влево, <code>R</code> — вправо, <code>N</code> — остаться.</p>
+{t:'Песочница',h:`<p class="lead">Составьте программу и запустите её на своей ленте.</p>
 <p><label for="dec">Десятичное число:</label> <input id="dec" type="number" min="0" step="1" value="11" style="width:120px"> <button class="btn" type="button" id="dec2bin">Записать на ленту в двоичном виде</button></p>
 <p><label for="tp">Лента (до 100 символов):</label><br><input id="tp" maxlength="100" value="1011" size="48" style="width:min(100%,560px)"></p>
-<p>Головка на индексе <input id="ps" type="number" step="1" value="3" style="width:80px"> Начальное состояние <input id="s0" value="q0" size="6"> Лимит шагов <input id="lim" type="number" min="1" max="10000" step="1" value="300" style="width:90px"></p>
+<p class="settings"><label>Головка на индексе <input id="ps" type="number" step="1" value="3"></label><label>Начальное состояние <input id="s0" value="q0" size="6"></label><label>Лимит шагов <input id="lim" type="number" min="1" max="10000" step="1" value="300"></label></p>
+<details class="program-help"><summary>Как записать команду</summary><p>Лента прокручивается вслед за головкой, поэтому можно задать длинное число. Увеличьте лимит шагов, если программе нужно больше времени. Слева от стрелки укажите текущее состояние и считанный символ. Справа — символ для записи, направление и новое состояние. Например, <code>q0 1 → 0 L q0</code>: записать 0, сдвинуться влево и остаться в <code>q0</code>. Для пустой ячейки используйте <code>λ</code>, для завершения — <code>stop</code>. Направления: <code>L</code> — влево, <code>R</code> — вправо, <code>N</code> — остаться.</p></details>
 <p><button class="btn" data-i="λ">вставить λ</button><button class="btn" data-i="→">вставить →</button></p>
-<textarea id="pg" rows="5">q0 1 → 0 L q0
+<textarea aria-label="Программа" id="pg" rows="5">q0 1 → 0 L q0
 q0 0 → 1 N stop
 q0 λ → 1 N stop</textarea>
 <p><button class="btn p" type="button" id="go">Применить</button><button class="btn" type="button" id="clear">Очистить всё</button></p><div id="m"></div>`,
@@ -356,7 +523,7 @@ S.forEach((s,k)=>{const b=E('button','',`<b>${k+1}</b><span>${s.t}</span>`);b.ti
 function go(k, source='navigation') {
   if (k < 0 || k >= S.length || (source !== 'initial' && k === cur)) return;
  killAll();seen.add(k);cur=k;
- [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});
+ [...navList.children].forEach((b,j)=>{if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.className=j==k?'on':seen.has(j)?'seen':''});
  $('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
  n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?`<button class="btn fs" id="fs" title="На весь экран">⛶</button>`:''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
