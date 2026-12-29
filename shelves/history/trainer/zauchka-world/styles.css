@@ -153,17 +153,20 @@ summary::-webkit-details-marker { display: none; }
 .match-card, .option { overflow-wrap: anywhere; min-width: 0; }
 .match-card.matched::before { content: "✓ "; }
 @media (min-width: 601px) {
-  #study .exercise:has(.match-board) {
+  #study .exercise {
     /* Leave room for the keyboard focus ring outside the card edges. */
     width: calc(100% + 8px);
     max-width: none;
     margin: 20px -4px 0;
     scrollbar-gutter: auto;
   }
-  .exercise:has(.match-board) #question { margin: 0 0 8px; }
-  .exercise:has(.match-board) #note { margin: 0; }
-  .exercise:has(.match-board) #hint { margin: 8px 0 12px; }
-  .match-board + #feedback:not(:empty) { margin: 12px 0 0; }
+  #question { margin: 0 0 8px; }
+  #note { margin: 0; }
+  #hint { margin: 8px 0 12px; }
+  #date-flash-stage { margin-bottom: 8px; }
+  #hint[hidden] + .options { margin-top: 12px; }
+  #study .options { margin-bottom: 0; }
+  #board + #feedback:not(:empty) { margin: 12px 0 0; }
 }
 .match-board { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .match-column {
