@@ -34,109 +34,208 @@
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
 <style>
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--oi:#A14214;--ok:#1E8E5A;--bad:#C93C50;
+:root{--bg:#EEECE2;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--ok:#1E8E5A;--bad:#C93C50;
 --body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif;
 --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
-.tm{width:min(1440px,calc(100% - 32px));margin:8px auto 32px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+body,.tm:fullscreen{
+ background-color:var(--bg);
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+ background-size:20px 20px;
+}
+body{color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
+.tm{width:min(1220px,calc(100% - 32px));margin:8px auto 32px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
 .tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
-.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+.tm:fullscreen{width:100%;margin:0;padding:24px;overflow:auto}
 #nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px}
 #nl{display:flex;flex-direction:column;gap:4px}
-.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);font:600 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
-.nav-toggle span{color:var(--or);font:600 var(--fs-body) var(--mono)}
+.tm .nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:600 var(--fs-hint)/1.5 var(--body);text-align:left;cursor:pointer}
+.nav-toggle span{color:var(--or);font:600 var(--fs-body)/1.45 var(--mono)}
 .nav-toggle .label{color:inherit;font:inherit}
 .nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
 .nav-collapsed .nav-toggle .label{display:none}
 #nav.collapsed #nl{display:none}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.top h2{flex:1;min-width:0}.top .btn{flex:0 0 auto}
-.top #fs{width:26px;height:26px;min-height:0;padding:0;margin:-2px 0 0 auto;font:600 var(--fs-body)/1 var(--mono);display:grid;place-items:center}
-#nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint)/1.5 var(--body);color:var(--mut);cursor:pointer}
-#nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--card);border:1px solid var(--bd);font:600 var(--fs-hint) var(--mono);color:var(--ink)}
+.top h2{flex:1;min-width:0}
+.top .btn{flex:0 0 auto}
+.top #fs{width:44px;height:44px;min-height:0;padding:0;margin:0 0 0 auto;border:none;font:600 16px/1 var(--mono);display:grid;place-items:center}
+#nl button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:none;font:500 var(--fs-hint)/1.5 var(--body);color:var(--mut);cursor:pointer}
+#nl button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;font:600 var(--fs-hint)/1.5 var(--mono);color:var(--ink)}
 #nl button:disabled{opacity:.45;cursor:default}
 #nl button:not(:disabled):hover{background:rgba(245,245,245,.7)}
-#nl button.on{background:var(--card);border-color:var(--bd);color:var(--ink);font-weight:600}
-#nl button.on b{background:var(--or);border-color:var(--or);color:#fff}
+#nl button.on{background:rgba(245,245,245,.85);color:var(--ink);font-weight:600;opacity:1}
+#nl button.on b{background:var(--or2);color:var(--ink)}
+.tm .nav-toggle:hover{background:var(--card)}
 .main{min-width:0}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
-.card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px)}
-#card h2{margin:0 0 14px;font:500 clamp(1.375rem,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(48,50,54,.05);padding:clamp(16px,3vw,36px)}
+h2{margin:0 0 14px;font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
 h3{margin:14px 0 4px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.03em}
-.tm p{margin:0 0 12px;max-width:860px}
-.btn{font:600 var(--fs-body)/1.55 var(--body);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--or);background:var(--card);color:var(--oi);cursor:pointer}
-.btn:hover:not(:disabled){background:#FBE0D3}
-.btn.fill{background:var(--or);color:#fff}
-.btn.sec{border-color:var(--bd);color:var(--ink)}
+.tm p{margin:0 0 12px;max-width:820px}
+.tm .btn{font:500 var(--fs-body)/1.55 var(--body);padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:12px;border:1px solid var(--or);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){background:rgba(246,131,82,.16)}
+.btn.fill{background:var(--or2);border-color:var(--or2);color:var(--ink)}
+.btn.sec{border-color:transparent;color:var(--mut)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn:focus-visible,input:focus-visible,select:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
-.chip.on{background:var(--or);color:#fff}
-.q{background:#EEE9DA;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;margin:10px 0;max-width:none}
-.q:empty{display:none}.q p{margin:0 0 6px;max-width:none}
-.msg{min-height:26px;font-weight:600}.msg:empty{display:none}
+.btn:focus-visible,input:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row:not(.noprint){width:fit-content;max-width:100%;background:var(--line);border-radius:13px;padding:4px}
+.tm .row:not(.noprint){gap:2px}
+.tm .chip{border-color:transparent;border-radius:9px;padding:8px 12px;min-width:44px;color:var(--mut)}
+.tm .chip.on{background:var(--or2);color:var(--ink);box-shadow:0 1px 3px var(--bd)}
+.tm .chip.on:hover:not(:disabled){background:var(--or2)}
+#cn .chip{padding-inline:6px;flex:1}
+.q{background:#EEE9DA;border:0;border-radius:12px;padding:12px 16px;margin:10px 0;max-width:none}
+.btn.fill:hover:not(:disabled){background:var(--or2);border-color:var(--ink)}
+.top{margin-bottom:12px}
+.top h2{margin:0;text-wrap:balance;align-self:center}
+.pager,.setup-actions,#act,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pager,.setup-actions,#act{margin-top:24px}
+.pager .btn,.setup-actions .btn,#act .btn,.row .btn{margin:0}
+.pager{justify-content:space-between}
+.pager .fill{margin-left:auto}
+.tm p .mono{display:inline-block;max-width:100%}
+h2:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#act .sec{border:none;background:transparent;padding-inline:6px;color:var(--mut)}
+#act .sec:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#msg:not(:empty){margin-top:16px}
+#card .summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin:16px 0}
+.summary strong{font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);color:var(--ink)}
+td{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.q:empty{display:none}
+.q p{margin:0 0 6px}
+.msg{font-size:var(--fs-hint);line-height:1.5}
+.msg{min-height:26px;font-weight:600}
+.msg:empty{display:none}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
-.eqbig{font:600 clamp(24px,4vw,var(--fs-hero))/1.25 var(--mono);margin:6px 0 14px;overflow-wrap:anywhere}
-input[type=text]{font:600 var(--fs-body)/1.55 var(--mono);width:120px;padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
-input[type=text].wide{width:min(260px,100%)}
-input[type=text]:disabled,select:disabled{background:#ECECEC}
-select{font:600 var(--fs-body)/1.55 var(--body);padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
-.fl{display:inline-flex;gap:8px;align-items:center;margin:4px 18px 8px 0;font:600 var(--fs-body) var(--mono)}
-.cols{display:grid;gap:0 40px;align-items:start}.cols>*{min-width:0}
-@media screen and (min-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}br.d{display:none}}
-.mono{font-family:var(--mono);font-weight:600}
+.eqbig{font:600 clamp(26px,4vw,var(--fs-hero))/1.2 var(--mono);margin:6px 0 14px}
+.tm input[type=text]{font:600 var(--fs-body)/1.55 var(--mono);width:96px;padding:9px 10px;border:1px solid rgba(48,50,54,.55);border-radius:10px;background:#fff;color:var(--ink)}
+.tm input[type=text]:focus{border-color:var(--ink);outline:2px solid var(--or);outline-offset:2px}
+input[type=text]:disabled{background:#ECECEC}
+.fl{display:inline-flex;gap:8px;align-items:center;margin:4px 18px 8px 0;font:600 var(--fs-code)/1.45 var(--mono)}
+.fl.nick{font:500 var(--fs-hint)/1.5 var(--body)}
+.tm #nm{font:400 var(--fs-body)/1.55 var(--body)}
+input[type=range]{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--or);cursor:pointer}
+@media (forced-colors:none){
+ .pg input{appearance:none;background:linear-gradient(to right,var(--or) var(--position),var(--bd) var(--position)) center/100% 5px no-repeat}
+ .pg input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:3px solid var(--or);border-radius:50%;background:var(--card)}
+ .pg input::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--or);border-radius:50%;background:var(--card)}
+ .pg input:active::-webkit-slider-thumb{background:var(--or2)}
+ .pg input:active::-moz-range-thumb{background:var(--or2)}
+}
+.pg{display:grid;gap:0 28px}
+.pg label{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;align-items:center;font:600 var(--fs-code)/1.45 var(--mono)}
+.pg label span{white-space:nowrap}
+.pg output{display:inline-block;min-width:2ch}
+.mono{font:600 var(--fs-code)/1.45 var(--mono)}
 table{border-collapse:collapse;width:100%;font:var(--fs-code)/1.45 var(--body);margin:10px 0}
 th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
-th{background:#EEE9DA}tr{break-inside:avoid}
-.leg{font-size:var(--fs-hint);color:var(--mut);max-width:860px}
+th{font-size:var(--fs-meta);background:#EEE9DA}
+tr{break-inside:avoid}
+.leg{font-size:var(--fs-hint);color:var(--mut);max-width:820px}
 .leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}
 .card.is-report{background:#fff}
-.row{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
-.setup-actions{margin-top:24px}
-ol,ul{margin:0 0 12px;padding-left:22px;max-width:860px}li{margin:0 0 6px}.q ol{margin:0}.leg ul ul{margin:4px 0}
-.card{overflow-wrap:break-word}
+.row{margin:12px 0 0}
+
+ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{margin:0}.leg ul ul{margin:4px 0}
+.card{overflow-wrap:break-word}.eqbig{overflow-wrap:anywhere}
+@media screen and (max-width:820px){
+ .tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+ #nav{position:static}
+ .nav-collapsed .nav-toggle{justify-content:space-between;padding:10px 12px}
+ .nav-collapsed .nav-toggle .label{display:inline}
+ .nav-toggle{min-height:44px}
+ #nl,.tm .nav-toggle{background:var(--card);border-radius:12px}
+ .tm:fullscreen{padding:12px}
+}
+@media screen and (max-width:540px){
+
+ #act{display:grid;grid-template-columns:1fr}
+ #act .sec{justify-self:start}
+
+ .pager .btn{padding-inline:10px}
+}
+@media screen and (max-width:1120px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border-radius:12px;margin:0 0 12px;padding:6px;background:var(--card)}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 96px;color:var(--mut);font-weight:600}td:last-child{border-bottom:0}}
+@media screen{
+ .is-report .summary{padding-left:14px;border-left:4px solid var(--or2)}
+ .is-report td:last-child{font-weight:600}
+}
+@media screen and (min-width:1121px){
+ th,td{border:0;border-bottom:1px solid var(--line);padding-block:12px}
+ th{background:transparent;color:var(--mut);border-color:var(--bd)}
+ tbody tr:hover{background:var(--line)}
+}
+.print-head{display:none}
+@media print{
+ body:has(.is-report){page:fsu-report}
+}
+@page fsu-report{
+ @top-left{content:""}
+ @top-center{content:""}
+ @top-right{content:""}
+ @bottom-left{content:""}
+ @bottom-center{content:""}
+ @bottom-right{content:""}
+}
+@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nav,#fs,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
 .full p,.full h3,.full ul,.full ol{max-width:none}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0;max-width:980px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:10px 0;max-width:980px}
 .fgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fcard{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:10px 12px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .fcard .nm{font-size:var(--fs-hint);color:var(--mut);margin-bottom:4px}
 .fcard .fm{font:600 var(--fs-code)/1.5 var(--mono)}
-.stepbox{border:1px solid var(--bd);border-radius:6px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.55);max-width:920px}
+.stepbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:rgba(255,255,255,.55);max-width:920px}
 .stepbox h3{margin:0 0 8px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
-.stepn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:600 var(--fs-hint) var(--mono)}
-.stepbox.done .stepn{background:var(--ok)}
+.stepn{flex:0 0 26px;height:26px;border-radius:50%;background:var(--or2);color:var(--ink);display:grid;place-items:center;font:600 var(--fs-code)/1.45 var(--mono)}
+.stepbox.done .stepn{background:var(--ok);color:#fff}
 .stepbox.done{border-color:rgba(30,142,90,.35);background:#F3FAF6}
 .stepbox.locked{opacity:.55}
-#demo .fl{max-width:100%}
-#demo input{accent-color:var(--or);width:min(140px,35vw);min-width:0}
-#attempts{display:inline-block;font:600 var(--fs-body) var(--mono)}
+#attempts{display:block;margin-top:8px;font:500 var(--fs-hint)/1.5 var(--body);letter-spacing:normal;color:var(--mut)}
 .is-report td{overflow-wrap:anywhere}
 .stepbox.hiddenstep{display:none}
-.choice{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);font:500 var(--fs-body)/1.55 var(--body);cursor:pointer}
+.tm .choice{display:block;width:100%;text-align:left;padding:12px 14px;margin:0;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--ink);font:500 var(--fs-body)/1.55 var(--body);cursor:pointer}
 .choice:hover:not(:disabled){border-color:var(--or2);background:#FFF8F5}
-.choice .cf{display:block;font:600 var(--fs-hint) var(--mono);color:var(--oi);margin-top:2px}
+.choice .cf{display:block;font:600 var(--fs-code)/1.45 var(--mono);color:var(--mut);margin-top:2px}
 .choice.good{border-color:var(--ok);background:#EFF8F2}
 .choice.badpick{border-color:var(--bad);background:#FBF0F2}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin:8px 0}
 .slots{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin:10px 0}
-.slot{display:flex;flex-direction:column;gap:4px}
-.slot label{font:600 var(--fs-hint) var(--mono);color:var(--mut)}
+.slot{max-width:100%;display:flex;flex-direction:column;gap:4px}
+.slot label{font:600 var(--fs-code)/1.45 var(--mono);color:var(--mut)}
 .slot.slot-inline{flex-direction:row;align-items:center;gap:8px}
-.slot.slot-inline label{margin:0;white-space:nowrap;font-size:var(--fs-body);color:var(--ink)}
-.slot input{width:140px}.slot input.sm{width:110px}
-.hintbox{margin-top:10px;padding:10px 12px;border-radius:6px;background:#FFF7E8;border:1px solid #EED9A8;font-size:var(--fs-hint);max-width:860px}
+.slot.slot-inline label{margin:0;white-space:nowrap;font-size:var(--fs-code);color:var(--ink)}
+.tm .slot input{width:140px;max-width:100%}.tm .slot input.sm{width:110px}.tm .slot input.wide{width:230px}
+.hintbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFF7E8;border:1px solid #EED9A8;font-size:var(--fs-hint);max-width:860px}
 .hintbox:empty{display:none}
 .kbd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.kbd button{font:600 var(--fs-hint) var(--mono);padding:6px 10px;min-height:36px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.tm .kbd button{font:600 var(--fs-code)/1.45 var(--mono);padding:6px 10px;min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
 .kbd button:hover{background:#FBE0D3;border-color:var(--or2)}
 .smallmut{font-size:var(--fs-hint);color:var(--mut)}
-@media screen and (max-width:820px){.tm,.tm.nav-collapsed{grid-template-columns:1fr;gap:12px}#nav{position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start}#nl{position:static;flex-direction:row;flex-wrap:wrap}.nav-toggle{width:auto;flex:0 0 auto}.nav-collapsed .nav-toggle{width:auto;padding:10px 12px}.nav-collapsed .nav-toggle .label{display:inline}#nl button span{display:none}}
-@media screen and (max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--bd);border-radius:6px;margin:0 0 10px;background:#fff}td{display:flex;gap:10px;border:0;border-bottom:1px solid var(--line);padding:5px 10px;overflow-wrap:anywhere}td::before{content:attr(data-label);flex:0 0 110px;color:var(--mut);font-weight:600}td:last-child{border-bottom:0}.slot input,.slot input.sm{width:120px}.fgrid.two{grid-template-columns:1fr}}
-.print-head{display:none}
-@media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nav,#fs,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
+
+.tm select{font:600 var(--fs-body)/1.55 var(--mono);padding:8px;border:1px solid rgba(48,50,54,.55);border-radius:10px;background:#fff;color:var(--ink);min-height:45px}
+.tm :is(select,.choice,.kbd button):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.eqbig,#demo{background:#EEE9DA;border-radius:12px;text-align:center;padding:clamp(12px,2vw,24px);margin:20px 0}
+#demo{container-type:inline-size}
+#identity{max-width:none;margin:0 0 16px;font:600 clamp(16px,5.9cqi,var(--fs-hero))/1.3 var(--mono);text-wrap:balance}
+#identity span{display:block;font:600 var(--fs-code)/1.5 var(--mono);margin-top:8px}
+#identity strong{font-weight:inherit;text-decoration:underline var(--or);text-underline-offset:4px}
+@container (min-width:520px){.pg{grid-template-columns:1fr 1fr}}
+@container (max-width:285px){#identity{min-height:calc(2.6em + 29px)}}
+#lv{margin-bottom:12px}
+@media(max-width:710px){
+ #md{display:grid;width:100%}
+ #md .chip{text-align:left}
+ .fgrid.two{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ #lv{display:grid;width:100%}
+ #lv .chip{text-align:left}
+ .stepbox{padding:12px}
+}
+@media(max-width:360px){#cn{display:grid;grid-template-columns:repeat(3,1fr);width:100%}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LearningResource","name":"Формулы сокращённого умножения","url":"https://tolk.ldudnik.ru/shelves/mathematics/trainer/fsu.html","inLanguage":"ru","learningResourceType":"Тренажёр","provider":{"@type":"Organization","name":"Толковая методичка","url":"https://tolk.ldudnik.ru/"}}
@@ -269,8 +368,17 @@ const S={step:0,name:'',n:5,mode:'all',level:1,list:[],i:0,res:[],done:0,cur:nul
 const card=()=>$('#card');
 const NAV_KEY='tolk-fsu-nav-collapsed',navEl=$('#nav'),navToggle=$('#navt');
 function setNavCollapsed(c,persist=true){navEl.classList.toggle('collapsed',c);$('#tm').classList.toggle('nav-collapsed',c);navToggle.setAttribute('aria-expanded',String(!c));const label=c?'Развернуть меню разделов':'Свернуть меню разделов';navToggle.setAttribute('aria-label',label);navToggle.title=label;navToggle.lastElementChild.textContent=c?'›':'‹';if(persist){try{localStorage.setItem(NAV_KEY,c?'1':'0')}catch(e){}}}
-let navSaved=false;try{navSaved=localStorage.getItem(NAV_KEY)==='1'}catch(e){} setNavCollapsed(navSaved,false);
-navToggle.onclick=()=>setNavCollapsed(!navEl.classList.contains('collapsed'));
+let navSaved=false;try{navSaved=localStorage.getItem(NAV_KEY)==='1'}catch(e){}
+const narrow=matchMedia('(max-width:820px)');
+function syncNav(){updateNavLabel();setNavCollapsed(narrow.matches||navSaved,false)}
+syncNav();
+narrow.addEventListener('change',syncNav);
+navToggle.onclick=()=>{
+ const collapse=!navEl.classList.contains('collapsed');
+ if(!narrow.matches)navSaved=collapse;
+ setNavCollapsed(collapse,!narrow.matches);
+};
+navEl.onkeydown=e=>{if(e.key==='Escape'){setNavCollapsed(true,false);navToggle.focus()}};
 const KEY='tolk-fsu-v1',elTime=e=>(e.acc||0)+(Date.now()-e.t0);
 function save(){try{const e=S.cur;if(S.step===4&&e&&!e.fin){e.acc=elTime(e);e.t0=Date.now()}localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='cur'?undefined:v))}catch(_){} }
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
@@ -287,15 +395,21 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
  }
  if(S.step===5 && !S.done) S.step=3;
 }catch(_){}}
-const pager=(p,n)=>(p!=null?`<button class="btn sec" data-go="${p}">Назад</button>`:'')+(n!=null?`<button class="btn fill" data-go="${n}">Дальше</button>`:'');
+const pager=(p,n)=>'<div class="pager">'+(p!=null?`<button class="btn sec" data-go="${p}">Назад</button>`:'')+(n!=null?`<button class="btn fill" data-go="${n}">${STEPS[n]}</button>`:'')+'</div>';
 function go(s, source='footer'){
  if(source!=='initial' && s===S.step)return;
+ if(narrow.matches)setNavCollapsed(true,false);
  S.step=s;
  render();
  sceneNavigation.finish(s,source);
 }
-function render(){const nl=$('#nl');nl.innerHTML='';
- STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);b.onclick=()=>go(i,'navigation');nl.append(b)});
+function updateNavLabel(){
+ $('.label',navToggle).textContent=narrow.matches?'Содержание · '+STEPS[S.step]:'Содержание';
+}
+function render(){
+ updateNavLabel();
+ const nl=$('#nl');nl.innerHTML='';
+ STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);if(i===S.step)b.setAttribute('aria-current','step');b.onclick=()=>{if(i===S.step&&narrow.matches){setNavCollapsed(true,false);navToggle.focus()}else go(i,'navigation')};nl.append(b)});
  $('#bar').style.width=(S.step===4?S.i/S.n*100:S.step/5*100)+'%';
  card().innerHTML=''; [intro,formulas,howto,setup,train,report][S.step]();
  card().classList.toggle('is-report',S.step===5);
@@ -304,24 +418,24 @@ function render(){const nl=$('#nl');nl.innerHTML='';
  card().onclick=e=>{const g=e.target.dataset&&e.target.dataset.go;if(g!=null)go(+g)}; save();
 }
 
-function intro(){card().innerHTML=`<h2><em>01</em>Что такое формулы сокращённого умножения</h2>
-<div class="cols">
-<div><p>Формулы сокращённого умножения помогают быстро раскрывать скобки и раскладывать выражения на множители без длинного умножения столбиком.</p>
-<p>У каждой формулы есть две стороны. Одну и ту же формулу можно читать слева направо — это <b>раскрытие</b>, а справа налево — <b>разложение на множители</b>.</p></div>
-<div id="demo"><p>Измените числа в скобках и проследите, как меняется удвоенное произведение.</p>
-<label class="fl">a = <output></output><input aria-label="Коэффициент при x" type="range" min="1" max="6" value="3"></label>
-<label class="fl">b = <output></output><input aria-label="Второе слагаемое" type="range" min="1" max="7" value="2"></label>
-<p class="mono" id="identity" aria-live="polite"></p>
-<p>В тренажёре вы будете делать это по шагам: сначала выбрать формулу, потом выделить элементы <span class="mono">a</span> и <span class="mono">b</span>, а затем собрать ответ.</p></div>
-</div>
+function intro(){card().innerHTML=`<h2>Что такое формулы сокращённого умножения</h2>
+<p>Формулы сокращённого умножения помогают быстро раскрывать скобки и раскладывать выражения на множители без длинного умножения столбиком.</p>
+<p>Измените числа в скобках и проследите, как меняется удвоенное произведение.</p>
+<div id="demo"><div id="identity" aria-live="polite"></div><div class="pg">
+<label><span>a = <output></output></span><input aria-label="Коэффициент при x" type="range" min="1" max="6" value="3"></label>
+<label><span>b = <output></output></span><input aria-label="Второе слагаемое" type="range" min="1" max="7" value="2"></label>
+</div></div>
+<p>У каждой формулы есть две стороны. Одну и ту же формулу можно читать слева направо — это <b>раскрытие</b>, а справа налево — <b>разложение на множители</b>.</p>
+<p>В тренажёре вы будете делать это по шагам: сначала выбрать формулу, потом выделить элементы <span class="mono">a</span> и <span class="mono">b</span>, а затем собрать ответ.</p>
 <div class="q"><p><b>Совет.</b> Самая частая ошибка — забыть удвоенное произведение <span class="mono">2ab</span> или потерять знак. Поэтому в тренировке знак и каждый блок проверяются отдельно.</p></div>
 ${pager(null,1)}`;
  const [a,b]=$$('#demo input');
  function update(){
   const x=+a.value,y=+b.value,term=fmtMono(mono(x,{x:1}));
-  a.previousElementSibling.value=term;
-  b.previousElementSibling.value=y;
-  $('#identity').innerHTML=`(${term} + ${y})² = ${fmtMono(mono(x*x,{x:2}))} + ${2*x*y}x + ${y*y}<br>2ab = 2 · ${term} · ${y} = ${2*x*y}x`;
+  a.previousElementSibling.querySelector('output').value=term;
+  b.previousElementSibling.querySelector('output').value=y;
+  for(const input of [a,b])input.style.setProperty('--position',100*(input.value-input.min)/(input.max-input.min)+'%');
+  $('#identity').innerHTML=`(${term} + ${y})² = ${fmtMono(mono(x*x,{x:2}))} + <strong>${2*x*y}x</strong> + ${y*y}<span>2ab = 2 · ${term} · ${y} = ${2*x*y}x</span>`;
  }
  a.oninput=b.oninput=update; update();
 }
@@ -329,7 +443,7 @@ ${pager(null,1)}`;
 function formulas(){
  const sq=FORMULAS.filter(f=>f.level===1).map(f=>`<div class="fcard"><div class="nm">${f.name}</div><div class="fm">${esc(f.expandPattern)}</div></div>`).join('');
  const cu=FORMULAS.filter(f=>f.level===2).map(f=>`<div class="fcard"><div class="nm">${f.name}</div><div class="fm">${esc(f.expandPattern)}</div></div>`).join('');
- card().innerHTML=`<h2><em>02</em>Семь формул</h2>
+ card().innerHTML=`<h2>Семь формул</h2>
 <p>Эти формулы стоит узнавать «в лицо» в обе стороны.</p>
 <h3>Квадраты</h3>
 <div class="fgrid">${sq}</div>
@@ -338,7 +452,7 @@ function formulas(){
 <div class="q"><p><b>Как читать.</b> <span class="mono">a</span> и <span class="mono">b</span> — это не обязательно одна буква и одно число. Это могут быть выражения вроде <span class="mono">3x</span>, <span class="mono">2y²</span> или <span class="mono">5</span>.</p></div>
 ${pager(0,2)}`}
 
-function howto(){card().innerHTML=`<h2><em>03</em>Как пользоваться тренажёром</h2>
+function howto(){card().innerHTML=`<h2>Как пользоваться тренажёром</h2>
 <div class="full">
 <h3>Шаг 1. Формула</h3><p>Посмотрите на структуру выражения: сколько слагаемых, какая степень, какие знаки.</p>
 <h3>Шаг 2. Элементы a и b</h3><p>Выделите, что в выражении играет роль <span class="mono">a</span> и что — роль <span class="mono">b</span>. Не переносите знак из шаблона внутрь <span class="mono">b</span>.</p>
@@ -348,19 +462,15 @@ function howto(){card().innerHTML=`<h2><em>03</em>Как пользоватьс�
 <div class="q"><p><b>Подсказки и решение.</b> «Напомнить» показывает образец на похожем задании. «Показать решение» раскрывает текущую задачу, но она не засчитывается.</p></div>
 ${pager(1,3)}`}
 
-function setup(){card().innerHTML=`<h2><em>04</em>Настройка тренировки</h2>
-<div class="cols">
-<div><p><label class="fl">Ник <input type="text" id="nm" maxlength="24" style="width:200px" value="${esc(S.name)}"></label></p></div>
-<div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. <br class="d">Выберите ник вместе с учителем.</p></div>
-</div>
-<div class="cols">
+function setup(){card().innerHTML=`<h2>Настройка тренировки</h2>
+<div><p><label class="fl nick">Ник <input type="text" id="nm" maxlength="24" style="width:min(200px,48vw)" value="${esc(S.name)}"></label></p></div>
+<div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. Выберите ник вместе с учителем.</p></div>
 <div><h3>Сколько заданий</h3><div class="row" id="cn"></div></div>
 <div><h3>Направление</h3><div class="row" id="md"></div></div>
-</div>
 <div style="margin-top:8px"><h3>Уровень</h3><div class="row" id="lv"></div><p class="smallmut">Уровень 1 — квадраты. Уровень 2 — кубы. Уровень 3 — смешанный набор с коэффициентами и степенями.</p></div>
 <div class="msg bad" id="msg" role="status"></div>
-<div class="setup-actions"><button class="btn fill" id="go">Начать</button>${pager(2,null)}</div>`;
- const chips=(id,items,cur,set)=>{const h=$(id);items.forEach(([v,t])=>{const b=E('button','btn chip'+(v===cur()?' on':''),t);b.onclick=()=>{set(v);h.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')};h.append(b)})};
+<div class="setup-actions"><button class="btn sec" data-go="2">Назад</button><button class="btn fill" id="go">Начать</button></div>`;
+ const chips=(id,items,cur,set)=>{const h=$(id);items.forEach(([v,t])=>{const b=E('button','btn chip'+(v===cur()?' on':''),t);b.setAttribute('aria-pressed',v===cur());b.onclick=()=>{set(v);h.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})};h.append(b)})};
  const counts=[3,5,7,8,10,15];
  let count=counts.includes(S.n)?S.n:5;
  chips('#cn',counts.map(x=>[x,x]),()=>count,v=>count=v);
@@ -397,7 +507,7 @@ function train(){
  const dirLabel=e.direction==='expand'?'Раскрытие скобок':'Разложение на множители';
  const letters=Object.keys({...e.A.vars,...e.B.vars});
  card().innerHTML=`<h2>${S.review?'Работа над ошибками · ':''}Задание ${S.i+1} из ${S.n} <span id="attempts" role="status">Осталось попыток: ${3-e.att} из 3</span></h2>
- <p class="smallmut"><span class="mono">${dirLabel}</span> · уровень ${S.level}</p>
+ <p class="smallmut">${dirLabel} · уровень ${S.level}</p>
  <div class="eqbig">${esc(e.expr)}</div>
  <p>${esc(e.instruction)}</p>
 
@@ -418,7 +528,7 @@ function train(){
     ${[...letters,'²','³'].map(x=>`<button type="button" data-ins="${esc(x)}">${esc(x)}</button>`).join('')}
   </div>
   <div class="row noprint">
-    <button class="btn" id="b2" ${(!e.st1||e.st2)?'disabled':''}>Проверить a и b</button>
+    <button class="btn fill" id="b2" ${(!e.st1||e.st2)?'disabled':''}>Проверить a и b</button>
     <button class="btn sec" id="h2" ${(!e.st1||e.st2)?'disabled':''}>Подсказка</button>
   </div>
   <div class="msg" id="m2"></div>
@@ -677,7 +787,7 @@ function finish(e,st){
  ['#ina','#inb','#b2','#h2','#b3','#h3','#bs','#bk'].forEach(id=>{const x=$(id); if(x) x.disabled=true;});
  $$('#slots input,#slots select',card()).forEach(x=>x.disabled=true);
  S.res[S.i]={expr:e.expr,ans:e.last,formula:e.formula.name,dir:e.direction==='expand'?'раскрытие':'разложение',att:e.att,ms:e.ms,hint:e.hint,st:e.st,level:S.level};
- const act=$('#act'); act.innerHTML=`<button class="btn fill" id="nx">${S.i+1<S.n?'Дальше':'Показать отчёт'}</button>`; $('#nx').onclick=()=>{S.i++; if(S.i>=S.n){S.done=1; go(5)} else {S.cur=null; train();}}; $('#nx').focus();
+ const act=$('#act'); act.innerHTML=`<button class="btn fill" id="nx">${S.i+1<S.n?'Дальше':'Показать отчёт'}</button>`; $('#nx').onclick=()=>{S.i++; if(S.i>=S.n){S.done=1; go(5)} else {S.cur=null; render();const title=$('h2',card());title.tabIndex=-1;title.focus()}}; $('#nx').focus();
  save();
 }
 
@@ -691,11 +801,12 @@ function report(){
  const trouble=[...new Set(retry.map(t=>t.formula.name))];
  const mistakes=S.list.flatMap((t,i)=>(t.errors||[]).map(x=>`<li>№ ${i+1}, шаг ${x.step}: <span class="mono">${esc(x.answer)}</span></li>`));
  card().innerHTML=`<h2>Отчёт</h2>
+ <div class="summary"><strong>${ok.length} из ${R.length} верно</strong><span>Без неверных попыток — ${first}</span></div>
  <p><b>Ник:</b> ${esc(S.name)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}<br><b>Тема:</b> Формулы сокращённого умножения<br><b>Уровень:</b> ${S.level} (${LEVELS[S.level]||''})<br><b>Направление:</b> ${MODES[S.mode]||S.mode}<br><b>Заданий:</b> ${R.length}</p>
  <table><thead><tr>${lb.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>
  ${R.map((x,i)=>[i+1,'<span class="mono">'+esc(x.expr)+'</span>',esc(x.ans),esc(x.formula),esc(x.dir),x.att,tm(x.ms),esc(x.hint),esc(x.st)]).map(r=>'<tr>'+r.map((c,j)=>`<td data-label="${lb[j]}">${c}</td>`).join('')+'</tr>').join('')}
  </tbody></table>
- <p><b>Итого:</b><br>верно: <b>${ok.length}</b> из <b>${R.length}</b><br>без неверных попыток: <b>${first}</b><br>образец/подсказка: <b>${R.filter(x=>x.hint==='подсказка'||x.hint==='образец').length}</b>, показано решение: <b>${R.filter(x=>x.hint==='решение').length}</b><br>общее время: <b>${tm(R.reduce((s,x)=>s+x.ms,0))}</b></p>
+ <p>Образец/подсказка: <b>${R.filter(x=>x.hint==='подсказка'||x.hint==='образец').length}</b>, показано решение: <b>${R.filter(x=>x.hint==='решение').length}</b><br>общее время: <b>${tm(R.reduce((s,x)=>s+x.ms,0))}</b></p>
  <h3>По формулам</h3>
  <table><thead><tr><th>Формула</th><th>Заданий</th><th>Верно</th><th>Подсказки</th><th>Показ решения</th></tr></thead><tbody>
  ${Object.values(byF).filter(x=>x.total>0).map(x=>`<tr><td data-label="Формула">${esc(x.name)}</td><td data-label="Заданий">${x.total}</td><td data-label="Верно">${x.ok}</td><td data-label="Подсказки">${x.hint}</td><td data-label="Показ решения">${x.shown}</td></tr>`).join('') || '<tr><td data-label="Формула" colspan="5">Пока нет данных.</td></tr>'}
