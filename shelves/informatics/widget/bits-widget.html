@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="description" content="Включайте двоичные разряды и смотрите, какие степени двойки складываются. Результат виден в двоичной и десятичной записи.">
-  <meta name="theme-color" content="#D8D6C9">
+  <meta name="theme-color" content="#f5f5f5">
   <title>Сборка числа из битов — Толковая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/informatics/widget/bits-widget.html">
   <meta property="og:type" content="article">
@@ -28,6 +28,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+  <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/site-chrome.js" defer></script>
   <style>
     :root {
@@ -37,203 +38,81 @@
       --fs-code: 14px;
       --fs-meta: 12px;
       --fs-hero: 36px;
-      --bg:#D8D6C9;
-      --ink:#303236;
-      --mut:#52555A;
-      --card:#F5F5F5;
-      --host:#E85416;
-      --acc2:#F68352;
-      --soft:#6F7378;
-      --line:rgba(48,50,54,.055);
-      --body:'Geologica',sans-serif;
-      --mono:'Anonymous Pro',monospace;
-      --heading:'Unbounded',sans-serif;
     }
-    * { box-sizing:border-box; }
-    html,body { min-height:100%; margin:0; }
-    body {
-      display:flex;
-      flex-direction:column;
-      align-items:stretch;
-      justify-content:flex-start;
-      overflow-x:hidden;
-      padding:clamp(12px,2.5vw,28px);
-      background:var(--bg);
-      background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);
-      color:var(--ink);
-      font: 300 var(--fs-body)/1.5 var(--body);
-    }
-    .bit-tool {
-      display:grid;
-      width:min(1280px,100%);
-      gap:clamp(18px,3vw,30px);
-      margin:clamp(28px,5vw,58px) auto 42px;
-    }
-    .tool-intro { text-align:center; }
-    h1 {
-      margin:0;
-      font:500 clamp(28px,6vw,48px)/1.16 var(--heading); /* custom: 48px title */
-      letter-spacing:-.04em;
-    }
-    .tool-lede {
-      margin:12px auto 0;
-      color:var(--mut);
-      font-size:var(--fs-body);
-    }
-    .result-card {
-      display:flex;
-      width:50%;
-      justify-self:center;
-      min-height:clamp(112px,13vw,164px);
-      align-items:center;
-      justify-content:center;
-      flex-wrap:wrap;
-      gap:clamp(12px,3vw,36px);
-      padding:clamp(18px,3vw,32px);
-      border:1px solid rgba(48,50,54,.16);
-      border-radius:6px;
-      background:var(--card);
-      box-shadow:0 6px 18px rgba(48,50,54,.07);
-      text-align:center;
-    }
-    .result-copy { display:grid; gap:4px; }
-    .result-label { color:var(--mut); font-size:var(--fs-hint); }
-    .result-value {
-      color:var(--host);
-      font:600 clamp(32px,7vw,46px)/1 var(--mono); /* custom: 46px counter */
-      font-variant-numeric:tabular-nums;
-    }
-    .result-range { color:var(--soft); font-size:var(--fs-hint); }
-    .bit-section { display:grid; gap:14px; }
-    .section-heading {
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:4px 16px;
-    }
-    .section-heading h2 {
-      margin:0;
-      font:500 var(--fs-body)/1.3 var(--heading);
-      letter-spacing:-.025em;
-    }
-    .section-heading p { margin:0; color:var(--soft); font-size:var(--fs-hint); }
-    .bits-scroll { width:100%; min-width:0; }
-    .bits {
-      display:grid;
-      width:100%;
-      grid-template-columns:repeat(11,minmax(0,1fr));
-      gap:clamp(6px,.9vw,12px);
-    }
-    .result-range {
-      margin:-18px 0 0;
-      color:var(--soft);
-      font-size:var(--fs-hint);
-      text-align:center;
-    }
+    .tool-main { flex:1; max-width:1040px; padding:clamp(26px,6vh,68px) 0; }
+    .tool-intro { --compact-title:clamp(22px,4vw,var(--fs-title)); }
+    .tool-title { margin:0 0 12px; font:500 var(--compact-title)/1.16 var(--heading); letter-spacing:-.035em; }
+    .tool-lede { margin:0 0 24px; font-size:var(--fs-body); color:var(--ink-soft); }
+    .worksheet { --pad:clamp(18px,3vw,32px); background:white; border-radius:22px; box-shadow:0 8px 28px #3032360a,0 0 0 1px #30323612; }
+    .tools { display:grid; grid-template-columns:auto minmax(180px,350px) 1fr; align-items:center; gap:12px 24px; padding:24px var(--pad); background:#fff7f1; border-radius:22px 22px 0 0; }
+    .tools label,#inp,.result-label { font:500 var(--fs-body)/1.55 var(--heading); }
+    .stepper,.actions { display:flex; align-items:center; }
+    .stepper { padding:6px; background:white; box-shadow:0 0 0 1px #30323620; border-radius:16px; }
+    .stepper:focus-within { outline:3px solid var(--orange-light); outline-offset:3px; }
+    #inp { width:100%; min-width:0; padding:0; border:none; outline:none; text-align:center; color:var(--ink); appearance:textfield; }
+    #inp::-webkit-inner-spin-button,#inp::-webkit-outer-spin-button { appearance:none; margin:0; }
+    .worksheet button { cursor:pointer; min-height:44px; border:none; border-radius:11px; font:inherit; color:inherit; }
+    .worksheet button:focus-visible { outline:3px solid var(--orange-ink); outline-offset:2px; }
+    .stepper button { flex:none; width:44px; background:#ffebe1; color:var(--orange-ink); }
+    .stepper button:disabled { opacity:.35; cursor:default; }
+    .result-range,.bits-heading p,.sum { margin:0; color:var(--ink-soft); font-size:var(--fs-hint); }
+    .result-range { grid-column:2; text-align:center; }
+    .tools:has([aria-invalid=true]) .result-range { color:var(--orange-ink); text-decoration:underline; }
+    .actions { grid-area:1/3; justify-content:end; gap:8px; }
+    .actions button { background:white; padding:8px 14px; }
+    #all { background:#ffebe1; color:var(--orange-ink); }
+    .bit-section { padding:var(--pad); }
+    .bits-heading h2 { margin:0 0 8px; font:500 clamp(22px,2vw,var(--fs-title))/1.16 var(--heading); letter-spacing:-.025em; }
     .mobile-hint { display:none; }
-    .bit {
-      display:flex;
-      min-width:0;
-      min-height:clamp(112px,9vw,140px);
-      flex-direction:column;
-      align-items:center;
-      justify-content:center;
-      gap:7px;
-      padding:12px 6px;
-      border:1px solid rgba(48,50,54,.18);
-      border-radius:6px;
-      background:var(--card);
-      color:var(--ink);
-      box-shadow:0 4px 12px rgba(48,50,54,.06);
-      cursor:pointer;
-      font-family:var(--mono);
-      transition:background-color .14s ease,color .14s ease,transform .08s ease,box-shadow .08s ease;
-      -webkit-tap-highlight-color:transparent;
+    .bits { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); gap:8px; margin:20px 0 24px; }
+    .worksheet .bit { display:grid; justify-items:center; gap:6px; padding:10px 0; background:var(--paper); font-family:var(--mono); }
+    .bit-power,.bit-weight { color:var(--ink-soft); font-size:var(--fs-meta); }
+    .bit-weight { font-size:var(--fs-code); }
+    .bit-weight sup { font-size:var(--fs-meta); line-height:0; }
+    .bit-digit { font:500 var(--fs-body)/1.55 var(--heading); }
+    .worksheet .bit.on { background:var(--orange-light); }
+    .on span { color:var(--ink); }
+    @media(hover:hover) {
+      .bit:hover { box-shadow:inset 0 0 0 2px var(--orange-ink); }
+      .tools button:enabled:hover,.tools #all:hover { background:var(--orange-light); color:var(--ink); }
     }
-    .bit:hover { border-color:rgba(48,50,54,.38); }
-    .bit:active { transform:translateY(2px); box-shadow:0 2px 6px rgba(48,50,54,.08); }
-    .bit:focus-visible,.tools button:focus-visible,.tools input:focus-visible {
-      outline:3px solid var(--acc2);
-      outline-offset:3px;
+    .result-card { display:grid; grid-template-columns:auto 1fr; gap:16px 32px; align-items:center; padding-top:20px; border-top:1px solid #30323620; }
+    .result-copy { display:flex; align-items:center; gap:16px; }
+    .result-value { min-width:4ch; color:var(--orange-ink); font:700 clamp(32px,4vw,var(--fs-hero))/1.16 var(--mono); }
+    .sum { min-height:3lh; display:flex; align-items:center; }
+    .sum b { font-weight:inherit; }
+    .sum span { font:700 var(--fs-code)/1.5 var(--mono); color:var(--ink); }
+    @media(prefers-reduced-motion:no-preference) {
+      .worksheet button { transition:transform .15s,background-color .15s; }
+      .worksheet button:enabled:active { transform:scale(.94); }
     }
-    .bit-power { color:var(--soft); font-size:var(--fs-hint); }
-    .bit-digit { font-size:clamp(30px,4vw,46px); font-weight:600; line-height:1.1; }
-    .bit-weight { color:var(--mut); font-size:var(--fs-hint); }
-    .bit-weight sup { font-size:.72em; line-height:0; }
-    .bit.on { border-color:var(--ink); background:var(--ink); color:var(--card); }
-    .bit.on .bit-power,.bit.on .bit-weight { color:var(--acc2); }
-    .sum {
-      min-height:58px;
-      margin:0;
-      padding:16px clamp(16px,2.5vw,24px);
-      border:1px solid rgba(48,50,54,.16);
-      border-radius:6px;
-      background:rgba(245,245,245,.72);
-      color:var(--mut);
-      font:600 clamp(15px,1.8vw,18px)/1.6 var(--mono);
-      text-align:center;
-      overflow-wrap:anywhere;
-    }
-    .sum b { color:var(--ink); }
-    .tools {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,max-content)) minmax(220px,1fr);
-      justify-content:center;
-      align-items:center;
-      gap:10px;
-    }
-    .tools button,.tools input {
-      min-height:48px;
-      padding:10px 18px;
-      border:1px solid rgba(48,50,54,.28);
-      border-radius:5px;
-      background:var(--card);
-      color:var(--ink);
-      font:600 16px/1.3 var(--body);
-    }
-    .tools button { cursor:pointer; }
-    .tools button:hover { background:var(--ink); color:var(--card); }
-    .number-entry { display:flex; min-width:0; align-items:center; justify-content:flex-end; gap:10px; }
-    .number-entry label { color:var(--mut); font-size:var(--fs-hint); white-space:nowrap; }
-    .tools input {
-      width:calc(6ch + 56px);
-      min-width:0;
-      border:2px solid var(--ink);
-      box-shadow:3px 3px 0 var(--bg);
-      font:600 20px var(--mono);
-    }
-    .tools input[aria-invalid="true"] { border-color:#B42318; background:#FEF3F2; }
     @media(max-width:900px) {
-      .bits { grid-template-columns:repeat(11,minmax(0,1fr)); gap:clamp(4px,1vw,10px); }
-      .bit { min-height:92px; }
+      .tools { grid-template-columns:1fr auto; }
+      .tools label { grid-column:1/-1; }
+      .actions { grid-area:2/2; }
+      .result-range { grid-column:1; }
       .mobile-hint { display:block; }
       .desktop-hint { display:none; }
     }
-    @media(max-width:600px) {
-      .bit-tool { gap:20px; margin-top:22px; }
-      .tool-intro { text-align:left; }
-      .tool-lede { margin:10px 0 0; }
-      .result-card { width:100%; min-height:112px; justify-content:space-between; gap:10px; padding:16px; text-align:left; }
-      .result-value { font-size:clamp(36px,15vw,46px); }
-      .bits { grid-template-columns:repeat(11,minmax(0,1fr)); gap:clamp(3px,.9vw,6px); }
-      .bit { min-height:clamp(70px,18vw,82px); padding:6px 2px; gap:3px; }
-      .bit-power,.bit-weight { font-size:clamp(10px,2.6vw,12px); }
-      .bit-digit { font-size:clamp(18px,6vw,30px); }
-      .section-heading { display:block; }
-      .section-heading p { margin-top:4px; }
-      .sum { padding:12px; font-size:var(--fs-hint); }
-      .tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-      .tools button { padding:9px 10px; }
-      .number-entry { grid-column:1/-1; display:grid; grid-template-columns:1fr; justify-items:end; gap:6px; }
-      .number-entry label { white-space:normal; }
+    @media(max-width:760px) {
+      .tool-main { padding-top:20px; }
+      .tool-lede { margin-bottom:16px; }
+      .tools,.result-card { grid-template-columns:100%; }
+      .tools { padding:var(--pad); }
+      .actions { grid-area:auto; justify-content:center; align-items:stretch; }
+      .actions button { padding:8px; }
+      .result-card { gap:8px; padding-top:16px; }
+      .result-copy { justify-content:space-between; gap:8px; }
+      .result-value { text-align:right; }
     }
-    @media(max-width:360px) {
-      .bit { min-height:68px; padding:4px 2px; gap:2px; }
-      .bit-power,.bit-weight { font-size:10px; }
-      .bit-digit { font-size:var(--fs-body); }
+    @media(max-width:680px) {
+      .bits { grid-template-columns:repeat(6,minmax(0,1fr)); margin:16px 0; }
+      .worksheet .bit { gap:2px; padding:6px 0; }
     }
-    @media(prefers-reduced-motion:reduce) { * { transition:none!important; } }
+    @media(max-width:379px) {
+      .bits { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .sum { min-height:4lh; }
+    }
   </style>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -272,40 +151,42 @@
 <p><a href="/shelves/informatics/">Все материалы по информатике</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
-  <main class="bit-tool">
+  <main class="tool-main">
     <header class="tool-intro">
-      <h1>Сборка числа из битов</h1>
-      <p class="tool-lede" data-embed-workspace>Для сборки числа используются двоичные разряды. Их значения складываются в десятичное число.</p>
+      <h1 class="tool-title">Сборка числа из битов</h1>
+      <p class="tool-lede">Для сборки числа используются двоичные разряды. Их значения складываются в десятичное число.</p>
     </header>
 
-    <section class="result-card" aria-label="Результат">
-      <div class="result-copy">
-        <span class="result-label">Собранное число</span>
-        <output class="result-value" id="dec" aria-live="polite">0</output>
+    <div class="worksheet" data-embed-workspace>
+      <div class="tools">
+        <label for="inp">Ввод числа</label>
+        <div class="stepper">
+          <button id="minus" type="button" aria-label="Уменьшить на один">−</button>
+          <input id="inp" type="number" min="0" max="2047" inputmode="numeric" aria-describedby="rng" placeholder="Например, 84">
+          <button id="plus" type="button" aria-label="Увеличить на один">+</button>
+        </div>
+        <p class="result-range" id="rng"></p>
+        <div class="actions">
+          <button id="clr" type="button">Сброс</button>
+          <button id="all" type="button">Включить все разряды</button>
+        </div>
       </div>
-    </section>
-    <p class="result-range" id="rng"></p>
 
-    <section class="bit-section" aria-labelledby="bits-title">
-      <div class="section-heading">
-        <h2 id="bits-title">Двоичные разряды</h2>
-        <p class="desktop-hint">Нажатие на карточку переключает соответствующий разряд.</p>
-        <p class="mobile-hint">Нажимайте на карточки, чтобы включать и выключать разряды.</p>
-      </div>
-      <div class="bits-scroll" aria-label="Лента двоичных разрядов">
+      <section class="bit-section" aria-labelledby="bits-title">
+        <div class="bits-heading">
+          <h2 id="bits-title">Двоичные разряды</h2>
+          <p class="desktop-hint">Нажатие на карточку переключает соответствующий разряд.</p>
+          <p class="mobile-hint">Нажимайте на карточки, чтобы включать и выключать разряды.</p>
+        </div>
         <div class="bits" id="bits"></div>
-      </div>
-    </section>
-
-    <p class="sum" id="sum" aria-live="polite"></p>
-
-    <div class="tools">
-      <button id="clr" type="button">Сброс</button>
-      <button id="all" type="button">Включить все разряды</button>
-      <div class="number-entry">
-        <label for="inp">Ввод числа (от 0 до 2 047)</label>
-        <input id="inp" type="number" min="0" max="2047" inputmode="numeric" placeholder="Например, 84">
-      </div>
+        <div class="result-card">
+          <div class="result-copy">
+            <label class="result-label" for="dec">Собранное число</label>
+            <output class="result-value" id="dec" aria-live="polite">0</output>
+          </div>
+          <p class="sum" id="sum" aria-live="polite"></p>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -328,10 +209,12 @@
         e.querySelector('.bit-digit').textContent=b[i];
       });
       const v=val(),parts=b.map((x,i)=>x?2**(N-1-i):0).filter(Boolean);
+      $('#minus').disabled=v===0;
+      $('#plus').disabled=v===MAX;
       $('#dec').textContent=v;
       $('#inp').value=String(v);
       $('#inp').removeAttribute('aria-invalid');
-      $('#sum').innerHTML=parts.length?parts.join(' + ')+' = <b>'+v+'</b>':'Ни один разряд не включён. После переключения здесь появится сумма.';
+      $('#sum').innerHTML=parts.length?'<span>'+parts.join(' + ')+' = <b>'+v+'</b></span>':'Ни один разряд не включён. После переключения здесь появится сумма.';
       $('#rng').textContent=`${N} битов · от 0 до ${MAX.toLocaleString('ru-RU')}`;
     }
     $('#bits').onclick=e=>{
@@ -342,14 +225,19 @@
     };
     $('#clr').onclick=()=>{b.fill(0);draw()};
     $('#all').onclick=()=>{b.fill(1);draw()};
+    $('#minus').onclick=()=>setNumber(val()-1);
+    $('#plus').onclick=()=>setNumber(val()+1);
     $('#inp').oninput=e=>{
       const raw=e.target.value;
-      if(raw==='')return;
+      if(raw===''){e.target.removeAttribute('aria-invalid');return}
       const n=Number(raw);
       if(!Number.isInteger(n)||n<0||n>MAX){e.target.setAttribute('aria-invalid','true');return}
+      setNumber(n);
+    };
+    function setNumber(n){
       n.toString(2).padStart(N,'0').split('').forEach((c,i)=>b[i]=+c);
       draw();
-    };
+    }
     draw();
   </script>
 </body>
