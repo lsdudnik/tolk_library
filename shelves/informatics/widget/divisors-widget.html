@@ -39,10 +39,10 @@
     .tool-title { margin:0 0 10px; font:500 clamp(22px,4vw,var(--fs-title))/1.25 var(--heading); letter-spacing:-.035em; }
     .tool-lede { margin:0 0 28px; color:var(--ink-soft); }
     .worksheet { display:grid; grid-template-columns:40% 60%; background:white; border-radius:24px; box-shadow:0 12px 36px #3032360d,0 0 0 1px #3032360d; }
-    .number-entry,.results { min-width:0; padding:clamp(20px,3vw,40px); }
+    .number-entry,.results { container-type:inline-size; min-width:0; padding:clamp(20px,3vw,40px); }
     .number-entry { background:var(--ink); color:white; border-radius:24px 0 0 24px; }
     .worksheet h2,.number-entry label { display:flex; align-items:center; gap:12px; margin:0 0 18px; font:500 var(--heading-panel)/1.35 var(--heading); letter-spacing:-.025em; }
-    .worksheet h2 span { color:var(--orange-ink); font:700 16px var(--mono); }
+    .worksheet h2 span { min-width:2ch; color:var(--orange-ink); font:700 16px var(--mono); }
     .stepper { display:flex; align-items:center; padding:6px; background:white; border-radius:16px; }
     .stepper:focus-within { outline:3px solid var(--orange-light); outline-offset:3px; }
     #n { min-width:0; width:100%; padding:0; border:none; outline:none; text-align:center; color:var(--ink); font:700 clamp(24px,3vw,var(--fs-hero))/1.5 var(--mono); }
@@ -51,22 +51,32 @@
     .stepper button { flex:none; width:44px; background:var(--paper); color:var(--ink); font-size:26px; }
     .stepper button:disabled { opacity:.35; cursor:default; }
     #msg,.note { display:block; margin:12px 0 0; font-size:var(--fs-hint); color:var(--ink-soft); }
-    #msg { color:#d8dadd; }
+    #msg { min-height:1lh; color:#d8dadd; }
     #msg.err,.pw sup { color:var(--orange-light); }
     .examples { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:22px 0 30px; font-size:var(--fs-hint); }
     .examples button { padding:0 13px; background:#ffffff14; font-size:16px; }
     .examples button[aria-pressed=true],.worksheet button:enabled:hover { background:var(--orange-light); color:var(--ink); }
-    .pw { border-top:1px solid #ffffff38; padding-top:22px; overflow-wrap:anywhere; font:700 24px/1.5 var(--mono); }
-    .pw:empty { display:none; }
-    .chips { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    #dv { max-height:260px; overflow:auto; padding:5px; margin:-5px; scroll-padding:5px; }
+    .pw { box-sizing:content-box; height:2lh; overflow:auto; border-top:1px solid #ffffff38; padding-top:22px; overflow-wrap:anywhere; font:700 24px/1.5 var(--mono); }
+    .pw:empty { visibility:hidden; }
+    .chips { display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; gap:8px; overflow:auto; }
+    #dv { height:106px; padding:5px; margin:-5px; scroll-padding:5px; }
     #dv button:hover { box-shadow:inset 0 0 0 2px var(--orange-light); }
     #dv button { min-width:52px; padding:0 12px; background:var(--paper); }
     #dv .prime,#fc b { background:#ffebe1; color:var(--orange-ink); }
     #dv .paired { box-shadow:inset 0 0 0 2px var(--orange); }
     #dv [aria-pressed=true] { background:var(--ink); color:white; }
-    #pair { display:block; margin-top:16px; font:700 18px/1.4 var(--mono); }
-    #pair:empty { display:none; }
+    #pair { min-height:1lh; display:block; margin-top:16px; font:700 18px/1.4 var(--mono); }
+    #fc { height:84px; }
+    .note { min-height:2lh; }
+    @container (max-width:360px) {
+      #msg { min-height:2lh; }
+      #dv { height:158px; }
+      .note { min-height:3lh; }
+    }
+    @container (max-width:285px) {
+      #pair { min-height:2lh; }
+      #nd { min-height:4lh; }
+    }
     .factors { margin-top:26px; padding-top:24px; border-top:1px solid #30323624; }
     #fc b { padding:6px 12px; border-radius:9px; font:700 20px/1.4 var(--mono); }
     @media(prefers-reduced-motion:no-preference) {
@@ -168,6 +178,7 @@
       $('#plus').disabled=!valid||n===MAXN;
       document.querySelectorAll('.examples button').forEach(b=>b.setAttribute('aria-pressed',valid&&+b.textContent===n));
       $('#pair').textContent='';
+      for(const id of ['dv','fc','pw']) $('#'+id).scrollTop=0;
       if(!valid){
         for(const id of ['cd','cf','pw','nd','nf']) $('#'+id).textContent='';
         $('#dv').textContent='Здесь появятся делители';
