@@ -35,43 +35,50 @@
   <script src="/assets/js/site-chrome.js" defer></script>
   <style>
     :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+    body {
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='168'%3E%3Cg fill='%23303236' fill-opacity='.07' font-family='monospace' font-size='12'%3E%3Ctext x='12 44 76 108 140 172 204 236' y='18'%3E01001101%3C/text%3E%3Ctext x='12 44 76 108 140 172 204 236' y='46'%3E10110010%3C/text%3E%3Ctext x='12 44 76 108 140 172 204 236' y='74'%3E00101100%3C/text%3E%3Ctext x='12 44 76 108 140 172 204 236' y='102'%3E11010001%3C/text%3E%3Ctext x='12 44 76 108 140 172 204 236' y='130'%3E01101011%3C/text%3E%3Ctext x='12 44 76 108 140 172 204 236' y='158'%3E10010110%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
     .tool-main { flex:1; max-width:1040px; padding:clamp(26px,6vh,68px) 0; }
     .tool-intro { --compact-title:clamp(22px,4vw,var(--fs-title)); }
     .tool-title { margin:0 0 12px; font:500 var(--compact-title)/1.16 var(--heading); letter-spacing:-.035em; }
     .tool-lede { margin:0 0 24px; font-size:var(--fs-body); color:var(--ink-soft); }
     .worksheet { --pad:clamp(18px,3vw,32px); background:white; border-radius:22px; box-shadow:0 8px 28px #3032360a,0 0 0 1px #30323612; }
-    .number-entry { display:grid; grid-template-columns:auto minmax(280px,350px) 1fr; align-items:center; gap:12px 24px; padding:24px var(--pad); background:#fff7f1; border-radius:22px 22px 0 0; }
+    .number-entry { display:grid; grid-template-columns:auto minmax(180px,350px) 1fr; align-items:center; gap:8px 16px; margin:0 var(--pad); padding:24px 0; border-bottom:1px solid #30323620; }
     .results { display:grid; grid-template-columns:1fr 1fr; padding:var(--pad); }
     .results section { min-width:0; container-type:inline-size; }
     .results section:first-child { padding-right:var(--pad); }
     .factors { border-left:1px solid #30323620; padding-left:var(--pad); }
-    .worksheet h2 { display:flex; align-items:center; gap:12px; margin:0 0 16px; font:500 clamp(22px,2vw,var(--fs-title))/1.16 var(--heading); letter-spacing:-.025em; }
+    .worksheet h2 { display:flex; align-items:center; gap:12px; margin:0 0 16px; }
     .worksheet h2 span { min-width:2ch; color:var(--orange-ink); font:700 var(--fs-meta)/1.45 var(--mono); }
-    .number-entry label, #n { font:500 var(--fs-body)/1.55 var(--heading); }
-    .stepper { box-shadow:0 0 0 1px #30323620; display:flex; align-items:center; padding:6px; background:white; border-radius:16px; }
-    .stepper:focus-within { outline:3px solid var(--orange-light); outline-offset:3px; }
-    #n { min-width:0; width:100%; padding:0; border:none; outline:none; text-align:center; color:var(--ink); }
+    .number-entry label,#n,.worksheet h2 { font:500 var(--fs-body)/1.55 var(--heading); }
+    .stepper { display:flex; align-items:center; padding:2px; background:var(--paper); border-radius:14px; }
+    .stepper:focus-within { outline:3px solid var(--interface-focus); outline-offset:3px; }
+    #n { min-width:0; min-height:44px; width:100%; padding:0; border:none; outline:none; background:transparent; text-align:center; color:var(--ink); }
     .worksheet button { cursor:pointer; border:0; border-radius:11px; font:inherit; font-size:var(--fs-body); min-height:44px; color:inherit; }
-    .worksheet button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-    .stepper button { flex:none; width:44px; background:#ffebe1; color:var(--orange-ink); }
+    .worksheet button:focus-visible { outline:3px solid var(--interface-focus); outline-offset:2px; }
+    .stepper button { flex:none; width:44px; background:transparent; color:var(--orange-ink); }
     .stepper button:disabled { opacity:.35; cursor:default; }
     #msg,.note { display:block; margin:12px 0 0; font-size:var(--fs-hint); color:var(--ink-soft); }
     #msg { grid-column:2; margin:0; text-align:center; }
     #msg.err,.pw sup { color:var(--orange-ink); }
     .examples { grid-area:1/3; display:flex; align-items:center; justify-content:end; gap:8px; font-size:var(--fs-hint); }
-    .examples button { min-width:44px; background:white; }
-    .examples button[aria-pressed=true],.worksheet button:enabled:hover { background:var(--orange-light); color:var(--ink); }
+    .examples button { min-width:44px; background:var(--paper); }
+    .examples button[aria-pressed=true] { background:#fff2ea; color:var(--orange-ink); box-shadow:inset 0 0 0 1px currentColor; }
+    @media(hover:hover) {
+      .number-entry button:enabled:hover { background:#ffdfcc; color:var(--ink); }
+      #dv button:hover:not(:focus-visible) { outline:1px solid var(--orange-ink); outline-offset:2px; }
+    }
     .factor-values { height:96px; display:flex; flex-direction:column; gap:8px; }
     .pw { flex:none; max-height:2lh; overflow:auto; overflow-wrap:anywhere; font:700 var(--fs-code)/1.5 var(--mono); }
     .pw sup { font-size:var(--fs-meta); line-height:0; }
     .chips { display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; gap:8px; overflow:auto; }
     #dv { height:106px; padding:5px; margin:-5px; scroll-padding:5px; }
     #dv:has(button) { display:grid; grid-template-columns:repeat(auto-fill,minmax(max(calc((100% - 40px) / 6),44px,var(--cell)),1fr)); grid-auto-rows:44px; }
-    #dv button:hover { box-shadow:inset 0 0 0 2px var(--orange-light); }
-    #dv button { min-width:0; padding:0 4px; background:var(--paper); }
-    #dv .prime,#fc b { background:#ffebe1; color:var(--orange-ink); }
+    #dv button { min-width:44px; justify-self:center; width:max-content; border-radius:22px; font:500 var(--fs-body)/1.55 var(--heading); padding:0 4px; background:var(--paper); }
+    #dv .prime { text-decoration:underline; text-underline-offset:3px; }
+    #dv .prime,#fc b { background:#fff2ea; color:var(--orange-ink); }
     #dv .paired { box-shadow:inset 0 0 0 2px var(--orange); }
-    #dv [aria-pressed=true] { background:var(--ink); color:white; }
+    #dv [aria-pressed=true] { background:var(--orange-light); color:var(--ink); }
     .feedback { margin-top:12px; min-height:2lh; font-size:var(--fs-hint); }
     #pair { font:700 var(--fs-code)/1.5 var(--mono); }
     #pair:not(:empty) + #nd,#pair:empty { display:none; }
@@ -94,7 +101,7 @@
       .worksheet button:enabled:active { transform:scale(.94); }
     }
     @media(max-width:900px) {
-      .number-entry { grid-template-columns:minmax(280px,1fr) 1fr; }
+      .number-entry { grid-template-columns:1fr auto; }
       .number-entry label { grid-column:1/-1; }
       .examples { grid-area:2/2; }
       #msg { grid-column:1; }
@@ -102,7 +109,8 @@
     @media(max-width:760px) {
       .tool-main { padding-top:20px; }
       .tool-lede { margin-bottom:16px; }
-      .number-entry,.results { grid-template-columns:100%; padding:var(--pad); }
+      .number-entry,.results { grid-template-columns:100%; }
+      .number-entry { padding:var(--pad) 0; }
       .examples { grid-area:auto; justify-content:center; }
       #msg { min-height:1lh; }
       .results section:first-child { padding:0 0 16px; }
@@ -175,8 +183,8 @@
         <section class="factors" aria-labelledby="factors-title">
           <h2 id="factors-title">Простые множители <span id="cf"></span></h2>
           <div class="factor-values">
-            <div class="pw" id="pw" aria-live="polite"></div>
-            <div class="chips" id="fc"></div>
+            <div class="pw" id="pw" role="status" aria-label="Разложение на простые множители"></div>
+            <div class="chips" id="fc" role="group" aria-labelledby="factors-title"></div>
           </div>
           <p class="note" id="nf"></p>
         </section>
@@ -211,7 +219,7 @@
       const ps=new Set(f),d=[];
       for(let i=1;i*i<=n;i++)if(n%i===0){d.push(i);if(i*i!==n)d.push(n/i)}
       d.sort((a,b)=>a-b);
-      $('#dv').style.setProperty('--cell',(String(n).length*10+12)+'px');
+      $('#dv').style.setProperty('--cell',(String(n).length*14+12)+'px');
       $('#dv').innerHTML=d.map(x=>`<button class="${ps.has(x)?'prime':''}" aria-pressed="false" aria-label="${x}${ps.has(x)?', простой делитель':''}, показать пару">${x}</button>`).join('');
       $('#cd').textContent=d.length;
       $('#nd').textContent=n===1?'У единицы один делитель — она сама.':ps.has(n)?'Число простое. У него ровно два делителя.':'Выберите делитель, чтобы увидеть его пару. Простые делители выделены оранжевым.';
