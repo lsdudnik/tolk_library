@@ -26,57 +26,179 @@
 <link rel="stylesheet" href="/assets/css/material.css">
 <script src="/assets/js/site-chrome.js" defer></script><script src="/assets/js/metrika.js" defer></script>
 <style>
-:root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+:root{--heading-panel:clamp(18px,2vw,20px);--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 html{scrollbar-gutter:stable}
 body{margin:0;background:#D8D6C9;color:#303236;font:var(--fs-body)/1.6 'Geologica',system-ui,sans-serif}
-.w{width:100%;max-width:980px;margin-inline:auto;padding:16px}
+.w{width:100%;max-width:1200px;margin-inline:auto;padding:16px}
 .w :is(h1,h2,h3){font-family:var(--material-heading-font);font-weight:500;line-height:1.16;letter-spacing:-.03em}
-.w :is(h1,h2),.c > b{font-size:clamp(1.375rem,4vw,var(--fs-title))}
-.w h3{font-size:var(--fs-body);line-height:1.4}
+.w h1{font-size:clamp(1.375rem,4vw,var(--fs-title))}
+.w h2,.w h3,.c > b{font-size:var(--heading-panel);line-height:1.25}
+.w h3{margin:24px 0 12px}
+.w h2{margin:0 0 16px}
+section>:last-child{margin-bottom:0}
+.w p{ text-wrap:pretty }
+.w button:disabled{opacity:.55;cursor:default}
+.w #next{background:transparent}
+.w #go{background:#303236;color:#fff}
+.w #next:hover{background:#FBE0D3}
+.w #go:hover{background:#A14214}
+.w #prev{background:transparent}
+.w [data-card]{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between}
+[data-card]::after{content:"+";color:#A14214}
+[data-card][aria-pressed=true]::after{content:"−";color:inherit}
+.g:has([data-card])>div{display:grid;align-content:start;gap:4px}
+[data-card]+div{padding-inline:14px}
+@media(min-width:901px) and (max-height:800px){
+ .w .scene-header{display:flex;align-items:center;justify-content:space-between}
+ .w .scene-header h1{margin:0}
+ .w #topics-toggle{width:auto;gap:16px}
+ .w .scene-header nav{left:auto;width:480px}
+}
+.w .lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.w .lab button,.w [data-level]{padding-inline:4px}
+.row:has([data-level]){display:grid;grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){
+ .w .lab{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .w .lab:has([data-move]){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){
+ .w .lab:has([data-move]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row:has([data-level]){grid-template-columns:1fr}
+}
+.w #topics button{background:transparent;border:0}
+.w #topics button:where(:hover){background:#FBE0D3}
+.w button[aria-pressed=true],.w #topics button[aria-pressed=true]{background:#303236;color:#fff}
+@media(min-width:901px) and (min-height:801px){
+  #topics{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  #topics button{padding-inline:4px}
+}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .scene-header{position:sticky;top:0;z-index:5;background:#D8D6C9;padding-block:8px 12px}
 .scene-header h1{margin:0 0 12px}
 .scene-header nav{margin:0}
 #topics-toggle{display:none}
-@media (max-width:600px){
-  #topics-toggle{display:block;text-align:left}
-  .scene-header nav{display:none;position:absolute;top:100%;inset-inline:0;max-height:55dvh;overflow:auto;padding:8px;background:#D8D6C9;border-radius:0 0 6px 6px;box-shadow:0 6px 12px #30323626}
-  #topics-toggle[aria-expanded=true]+nav{display:flex}
+@media (max-width:900px),(max-height:800px){
+  #topics-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:transparent;padding-inline:0}
+  #topics-toggle:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:8px}
+  #topics-toggle[aria-expanded=true]:after{transform:rotate(225deg)}
+  .scene-header nav{display:none;position:absolute;top:100%;inset-inline:0;max-height:55dvh;overflow:auto;padding:8px;background:#F5F5F5;border-radius:0 0 6px 6px;box-shadow:0 6px 12px #30323626}
+  #topics-toggle[aria-expanded=true]+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .w #topics button{padding-inline:4px;text-align:left}
+  @media(max-width:360px){#topics-toggle[aria-expanded=true]+nav{grid-template-columns:1fr}}
 }
-.w button{font:600 var(--fs-body)/1.55 var(--material-body-font);min-height:44px;min-width:44px;padding:8px 14px;border:2px solid #F68352;border-radius:6px;background:#F5F5F5;color:#303236;cursor:pointer}
-button:hover{background:#FBE0D3}button:focus-visible,summary:focus-visible{outline:3px solid #A14214;outline-offset:2px}
-button[aria-pressed=true]{background:#303236;border-color:#303236;color:#fff}
+.w button{font:600 var(--fs-body)/1.55 var(--material-body-font);min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:6px;background:#ECEAE2;color:#303236;cursor:pointer}
+.w button:where(:hover:not(:disabled):not([aria-disabled=true])){background:#FBE0D3}.w button:focus-visible,summary:focus-visible{outline:3px solid #A14214;outline-offset:2px}
+.w button{transition:background-color .15s,color .15s}
+.w button[data-v][aria-pressed=true]{box-shadow:inset 0 -4px #F68352}
+.w button[data-v][aria-disabled=true]{cursor:default}
+.w button:active:not(:disabled):not([aria-disabled=true]){background:#F68352;color:#303236;transition:none}
 section{background:#F5F5F5;border-radius:6px;padding:clamp(16px,4vw,32px)}
-.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:14px 0}
-.c,.q{border:1px solid #30323629;border-radius:6px;padding:12px}.q{margin:10px 0}
-.c > b{color:#A14214;font-weight:600;line-height:1.16;display:block}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:24px 0}
+.g:has(.c){row-gap:24px}
+.c{min-width:0}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start}
+.q>*{grid-column:1/-1}
+.q #fb{grid-column:1;margin:0}
+.q #go{grid-column:2;justify-self:end}
+.q [data-reset]{justify-self:start}
+.q[role=status]{grid-template-rows:auto auto 1fr;align-content:start}
+.q[role=status] [data-reset]{align-self:end}
+.w h2:focus-visible{outline:none;text-decoration:underline;text-decoration-color:#A14214;text-underline-offset:4px}
+.q:focus-visible{outline:2px solid #A14214;outline-offset:4px;text-decoration:none}
+.w button[data-v][aria-pressed=false][aria-disabled=true]{background:transparent}
+section>p{max-width:78ch}
+.symbol{width:36px;height:36px;color:#4B607F;flex:none}
+.symbol>:last-child{color:#E85416}
+#topics button{display:flex;align-items:center;justify-content:center;gap:8px}
+#topics .symbol{width:20px;height:20px;color:inherit}
+#topics [aria-pressed=true] .symbol>:last-child{color:#F68352}
+@media(max-width:900px),(max-height:800px){#topics button{justify-content:flex-start}}
+@media(max-width:420px){#topics button{gap:4px}#topics .symbol{width:16px;height:16px}}
+.c:not(.s){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 16px}
+.c:not(.s) .symbol{grid-row:1/4}
+.s{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}
+.s .symbol{grid-row:1/3}
+.s>:not(.symbol){grid-column:2}
+@media(min-width:541px) and (max-width:960px){
+ .s .symbol{grid-row:1}
+ .s>:not(.symbol,h3){grid-column:1/-1}
+}
+@media(min-width:960px){
+ .g:has(.c:nth-child(5):last-child) .c{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
+ .g:has(.c:nth-child(5):last-child) .symbol{grid-row:auto;margin-bottom:8px}
+ .lesson{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+ .lesson>div>:first-child{margin-top:0}
+ .lesson>div>:last-child{margin-bottom:0}
+ .lesson>div+div{border-left:1px solid #30323629;padding-left:32px}
+ .lesson .q #fb,.lesson .q #go{grid-column:1/-1}
+ .lesson .lab button{padding-inline:4px}
+ .lesson .stage+.say{text-align:center}
+ .lesson #quiz[data-q=pos] .stage{margin-top:56px}
+ .lesson #quiz[data-q=pos] .say{margin-top:16px;min-height:0}
+ .lesson #quiz[data-q=move] .say{margin-block:24px}
+ .lesson #quiz[data-q=move] .row:has([data-v]){grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+}
+
+.c h3,.q p{margin:0 0 12px}
+.quiz-progress{display:inline-block}
+.q .row:has([data-v]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}
+.q button[data-v]{padding-inline:4px;overflow-wrap:anywhere}
+@media(max-width:480px){
+ .q .row:has([data-v]){grid-template-columns:1fr;gap:4px}
+
+ .g:has(.c){row-gap:16px}
+ .g{gap:8px}
+}
+.c > b{color:#A14214;font-family:var(--material-heading-font);font-weight:500;letter-spacing:-.03em;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 #next{margin-inline-start:auto}
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:#A14214}
+.stage:has(.route) .ball{transition:none;z-index:3}
+.stage:has(.route) .box{opacity:.8}
 .stage{position:relative;height:240px;overflow:hidden}
-.box{position:absolute;left:calc(50% - 50px);top:90px;width:100px;height:80px;border:4px solid #303236;z-index:2;background:#D8D6C9cc}
+.box{position:absolute;left:calc(50% - 50px);top:90px;width:100px;height:80px;border-radius:6px;z-index:2;background:#4B607F;box-shadow:inset 0 -8px #30323629}
+.box::before{content:"";position:absolute;inset:0 0 auto;height:16px;border-radius:6px 6px 0 0;background:#D8D6C9}
+.box::after{content:"";position:absolute;top:0;left:40%;width:20%;height:32px;background:#ECEAE2;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 .box.b2{left:12px}
 .stage:has(.b2:not([hidden])) .box{width:min(100px,30%)}
 .stage:has(.b2:not([hidden])) .box:not(.b2){left:auto;right:12px}
-.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:#E85416;transition:.5s}
-.say{font-weight:600;min-height:3.2em}
+.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#F68352,#E85416 55%,#A14214);transition:left .5s,top .5s}
+.say{font-weight:600;min-height:3.1em}
 #fb,.translation p{font-size:var(--fs-hint);line-height:1.5}
 .ok{color:#176B45}.no{color:#A52A3D}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--fs-code);line-height:1.45}td,th{border:1px solid #30323640;padding:7px;text-align:left;vertical-align:top}
-.pic{display:block;font-size:var(--fs-hero);line-height:1.3}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--fs-code);line-height:1.45}th{font-size:var(--fs-meta)}td,th{border-bottom:1px solid #30323640;padding:8px;text-align:left;vertical-align:top}
+.s h3{color:#A14214;margin-bottom:8px;text-wrap:balance}
+.s p{margin:0 0 8px}
+.g:has(.s){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.g:has(.s){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.g:has(.s){grid-template-columns:1fr}}
 .quiz-progress{font-size:var(--fs-hint)}
-.test-progress{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:0 0 .75rem;padding:0}
-.test-progress li{display:grid;place-items:center;inline-size:1.25rem;block-size:1.25rem;border:1px solid #30323640;border-radius:4px;font-weight:600;line-height:1}
+.test-progress{display:flex;gap:.25rem;list-style:none;margin:0 0 .75rem;padding:0}
+.test-progress li{flex:1;height:6px;background:#D8D6C9;border-radius:6px}
+.test-progress li.ok{background:#176B45}
+.test-progress li.no{background:repeating-linear-gradient(115deg,#A52A3D 0 4px,transparent 4px 6px)}
+.test-progress li.current{background:#E85416}
 [hidden]{display:none}
 #quiz #go[hidden]{display:inline-block;visibility:hidden}
 #quiz #fb{min-block-size:3em}
-@media(max-width:480px){#quiz #fb{min-block-size:6em}}
-.s{border-top:6px solid #E85416;background:#fff}.s1{border-color:#4B607F}.s2{border-color:#8A9A6B}
-.translation{background:#fff;border-radius:6px;padding-inline:12px}
+@media(max-width:600px){
+ .q #fb,.q #go{grid-column:1/-1}
+ #quiz #fb{min-block-size:4.5em}
+}
+@media(max-width:380px){
+ .q .say{min-height:4.65em}
+ #quiz[data-q=trap] #fb{min-block-size:6em}
+}
+@media(min-width:960px){
+ .g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+.translation{border-bottom:1px solid #30323629}
 .translation summary{min-height:44px;padding-block:9px;cursor:pointer}
 .translation p{margin:0 0 9px}
 mark{background:#FBE0D3;font-weight:600}
 @media print{.s{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){.ball{transition:none}}
+@media(prefers-reduced-motion:reduce){.ball,.w button{transition:none}}
 @media print{nav,.row,.np{display:none}}
 </style>
 </head>
@@ -94,8 +216,36 @@ mark{background:#FBE0D3;font-weight:600}
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=s=>document.querySelector(s), S=$('section');
-const E={'где?':'🗺️','когда?':'⏰','куда?':'🚀',at:'📍',on:'🔛',in:'📦',for:'⏳',since:'🚩',during:'🎬',by:'🏁',until:'✋'};
-const cards=a=>`<div class="g">${a.map(([p,t,e])=>`<div class="c"><span class="pic" aria-hidden="true">${E[p]}</span><b lang="en">${p}</b>${t}<br><i lang="en">${e}</i></div>`).join('')}</div>`;
+const symbols={
+  book:['M16 8Q10 4 3 6v20q7-2 13 2 6-4 13-2V6q-7-2-13 2v20','M8 12l4 1m-4 4 4 1'],
+  pin:['M16 29S6 19 6 13a10 10 0 1 1 20 0c0 6-10 16-10 16Z','M20 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0'],
+  on:['M3 17h26v9H3Z','',16,12],
+  in:['M4 5h24v22H4Z','',16,16],
+  clock:['M29 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0','M16 8v8l6 3'],
+  day:['M4 7h24v21H4ZM4 13h24M10 4v6M22 4v6','M17 17h6v6h-6Z'],
+  month:['M4 7h24v21H4ZM4 13h24M10 4v6M22 4v6','M9 18h14M9 23h14'],
+  move:['M4 24h24V10','M4 17 16 5m-9 0h9v9'],
+  across:['M9 4v24M23 4v24','M3 16h26m-6-6 6 6-6 6'],
+  for:['M7 3h18M7 29h18M9 3v5q0 4 7 8-7 4-7 8v5m14 0v-5q0-4-7-8 7-4 7-8V3','M12 25l4-4 4 4ZM13 10h6l-3 3Z'],
+  since:['M6 28V4l13 4-13 5','M6 21h23m-5-5 5 5-5 5'],
+  during:['M4 7h24v20H4ZM4 13h24M10 4v6M22 4v6','M10 20h12m-12-3v6m12-6v6'],
+  by:['M27 12a12 12 0 1 0-5 14M15 8v7l4 2','M19 23l4 4 7-10'],
+  until:['M26 4v24M21 4h9M21 28h9','M3 16h23m-6-6 6 6-6 6'],
+  link:['M14 8l2-2a7 7 0 0 1 10 10l-3 3M9 13l-3 3a7 7 0 0 0 10 10l3-3','M11 21 21 11'],
+  alert:['M16 3 2 28h28Z','M16 12v6m0 4v1'],
+  test:['M23 5H5v22h22V15','M10 15l6 6L29 6'],
+  sheet:['M6 3h13l7 7v19H6ZM19 3v8h7','M11 16h10m-10 6h7'],
+  tool:['M5 22 21 6l5 5-16 16-6 1ZM17 10l5 5','M6 21l5 5'],
+  none:['M29 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0','M7 7l18 18']
+};
+function icon(key){
+ const [base,accent,x,y]=symbols[key];
+ return `<svg class="symbol" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${base}"/>${x?`<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>`:`<path d="${accent}"/>`}</svg>`;
+}
+const topicsArt=['book','pin','on','clock','move','for','link','alert','test','sheet'];
+const sheetArt=['pin','on','in','move','across','for','by','tool','none'];
+const cardArt={'где?':'pin','когда?':'clock','куда?':'move',at:'pin'};
+const cards=(a,art=cardArt)=>`<div class="g">${a.map(([p,t,e])=>`<div class="c">${icon(art[p]||p)}<b lang="en">${p}</b><span>${t}</span><i lang="en">${e}</i></div>`).join('')}</div>`;
 const table=(h,r)=>`<div class="t"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
 /* задание: [предложение, варианты через |, первый верный, объяснение] */
 const Q={
@@ -135,7 +285,7 @@ function testProgress(){
   return `<ol class="test-progress" aria-label="Ответы по порядку">${T.list.map((_,i)=>{
     const result=T.results[i];
     const label=result===undefined?'нет ответа':result?'верно':'неверно';
-    return `<li aria-label="Задание ${i+1}: ${label}" class="${result===undefined?'':result?'ok':'no'}"><span aria-hidden="true">${result===undefined?'':result?'✓':'✗'}</span></li>`;
+    return `<li aria-label="Задание ${i+1}: ${label}" class="${result===undefined?(i===T.i?'current':''):result?'ok':'no'}"></li>`;
   }).join('')}</ol>`;
 }
 function ask(){const [s,o,,ic]=T.list[T.i];T.done=false;
@@ -145,26 +295,59 @@ if(ok){if(!T.miss)T.good++}else{T.miss=true;if(test)T.wrong.add(T.list[T.i][4])}
 const hint=test?'':HINT[T.k][Q[T.k].indexOf(question)];
 f.className=ok?'ok':'no';f.textContent=ok?`Верно. ${T.k==='pos'?hint:why}`:test?`Нужно: ${right}. ${why}`:`Пока нет. Подсказка: ${hint}`;
 if(T.results[T.i]===undefined){T.results[T.i]=ok;$('.test-progress').outerHTML=testProgress()}
+for(const option of S.querySelectorAll('[data-v]')){
+  option.setAttribute('aria-pressed',option.dataset.v===v);
+  if(ok||test)option.setAttribute('aria-disabled','true');
+}
 if(ok||test){T.done=true;$('#go').hidden=false}}
-function go(){T.i++;T.miss=false;if(T.i<T.list.length){ask();$('#quiz [data-v]').focus();return}
-$('#quiz').innerHTML=`<div class="q" role="status"><p class="say">С первой попытки: ${T.good} из ${T.list.length}</p>${testProgress()}${T.wrong.size?`<p>Повторите темы:</p><div class="row">${[...T.wrong].map(j=>`<button data-n="${j}">${P[j][0]}</button>`).join('')}</div>`:''}<button data-reset>Ещё раз, в новом порядке</button></div>`}
+function go(){T.i++;T.miss=false;if(T.i<T.list.length){ask();$('#quiz [data-v]').focus({preventScroll:true});return}
+const height=$('.q').offsetHeight;
+$('#quiz').innerHTML=`<div class="q" role="status" tabindex="-1" style="min-height:${height}px"><p class="say">С первой попытки: ${T.good} из ${T.list.length}</p>${testProgress()}${T.wrong.size?`<p>Повторите темы:</p><div class="row">${[...T.wrong].map(j=>`<button data-n="${j}">${P[j][0]}</button>`).join('')}</div>`:''}<button data-reset>Ещё раз, в новом порядке</button></div>`;
+$('.q').focus({preventScroll:true})}
 const POS={in:['внутри',50,115],on:['на поверхности',50,56],under:['под',50,185],above:['над, не касаясь',50,15],'next to':['рядом',68,135],behind:['позади',55,72],'in front of':['перед',45,155],between:['между двумя',50,125]};
-const MOVE={to:['к цели',5,28],into:['внутрь',10,50],'out of':['изнутри наружу',50,85],onto:['на поверхность',10,50,56],through:['сквозь',10,90],across:['с одной стороны на другую',10,90,56],towards:['в сторону, не обязательно дойдя',5,28],past:['мимо',5,90,30],along:['вдоль',5,92,175],from:['откуда: прочь от цели',32,8],up:['вверх',80,88,20,160],down:['вниз',80,88,160,20]};
-const lab=(o,attr)=>`<div class="row">${Object.keys(o).map(k=>`<button ${attr}="${k}">${k}</button>`).join('')}</div>`;
+const MOVE={to:'к цели',into:'внутрь','out of':'изнутри наружу',onto:'на поверхность',through:'сквозь',across:'с одной стороны на другую',towards:'в сторону, не обязательно дойдя',past:'мимо',along:'вдоль',from:'откуда: прочь от цели',up:'вверх',down:'вниз'};
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function drawMove(key,animate=true){
+ const ball=S.querySelector('.stage .ball'),stage=ball.parentElement,box=stage.querySelector('.box');
+ const r=ball.offsetWidth/2,mid=stage.clientWidth/2,left=r,right=mid*2-r;
+ const contact=mid-box.offsetWidth/2-r,top=box.offsetTop-r,side=mid*2-contact+8;
+ const paths={
+  to:[left,130,contact,130],towards:[left,130,(left+contact)/2,130],
+  from:[contact,130,left,130],into:[left,130,mid,130],'out of':[mid,130,right,130],
+  onto:[left,24,mid,top],through:[left,130,right,130],across:[left,top,right,top],
+  past:[left,40,right,40],along:[left,194,right,194],up:[side,194,side,35],down:[side,35,side,194]
+ };
+ const [x,y,u,v]=paths[key];
+ const route=stage.querySelector('.route')||document.createElementNS('http://www.w3.org/2000/svg','svg');
+ route.setAttribute('class','route');
+ route.innerHTML=`<path d="M${x} ${y}L${u} ${v}" stroke="${['through','into','out of'].includes(key)?'#303236':'currentColor'}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${y}" r="4" fill="#F5F5F5" stroke="currentColor" stroke-width="2"/>`;
+ stage.prepend(route);
+ ball.getAnimations().forEach(a=>a.cancel());
+ ball.style.left=u-r+'px';
+ ball.style.top=v-r+'px';
+ if(animate&&!reduced.matches)ball.animate([{transform:`translate(${x-u}px,${y-v}px)`},{transform:'none'}],{duration:500,easing:'ease-in-out'});
+}
+function refreshMove(){
+ const active=S.querySelector('[data-move][aria-pressed=true]');
+ if(active)drawMove(active.dataset.move,false);
+}
+window.addEventListener('resize',refreshMove);
+reduced.addEventListener('change',refreshMove);
+const lab=(o,attr)=>`<div class="row lab">${Object.keys(o).map(k=>`<button ${attr}="${k}">${k}</button>`).join('')}</div>`;
 const stage=(o,attr)=>`${lab(o,attr)}<div class="stage" aria-hidden="true"><div class="box"></div><div class="box b2" id="b2" hidden></div><div class="ball" style="left:8%;top:115px"></div></div><p class="say" role="status">Нажмите на предлог.</p>`;
 const VERBS=[['wait','for','ждать кого-то'],['look','at','смотреть на'],['look','for','искать'],['look','after','присматривать'],['think','about','думать о'],['belong','to','принадлежать'],['proud','of','гордиться'],['famous','for','известный чем-то'],['married','to','в браке с'],['different','from','отличающийся от'],['angry','with','сердитый на человека'],['pay','for','платить за']];
 const SHEET=[['📍','at','точка','🚪 at the door · 🕖 at 7:00 · 🌙 at night'],['🔛','on','поверхность, день','📱 on the desk · 📅 on Monday · 🎂 on 1 May'],['📦','in','внутри, долгий период','🎁 in a box · ☀️ in July · 🌅 in the morning'],['🚀','to · into · onto','к цели · внутрь · на','🏫 to school · 🚪 into the room · 🐈 onto the table'],['🌉','across · through · along','поперёк · сквозь · вдоль','🏊 across the river · 🌲 through the forest · 🛣️ along the road'],['⏳','for · since · during','сколько · с какого момента · во время','for 2 days · since May · during the film'],['🏁','by · until','не позже · вплоть до','by Friday · until 5 p.m.'],['🛠️','by · with','кем, на чём · чем','🚌 by bus · ✏️ with a pen'],['🚫','без предлога','не нужен','next week · go home · enter the room']];
 const P=[
 ['Основы',()=>`<p><b>Предлог</b> связывает слова и показывает отношения: где, когда, куда, чем. Обычно он стоит перед существительным или местоимением: <i lang="en">with me, on the desk</i>.</p>${cards([['где?','место','in the park'],['когда?','время','at noon'],['куда?','движение','to school']])}<h3>Три правила</h3><p>1. Не переводите предлог дословно: «на улице» – <i lang="en">in the street</i>.<br>2. Учите слово вместе с предлогом: <i lang="en">depend on</i>.<br>3. После предлога глагол получает <i>-ing</i>: <i lang="en">good at drawing</i>.</p>`],
 ['Место',()=>`<p>Если место обозначено как точка, часто подходит at; для поверхности — on, для положения внутри — in.</p>${cards([['at','точка, место действия','at the door, at school'],['on','поверхность или линия','on the floor, on the river'],['in','внутри границ','in a room, in Russia']])}<p>«На улице»: <i lang="en">in the street</i> (брит.), <i lang="en">on the street</i> (амер.).</p><p>Транспорт: <i lang="en">in a car, in a taxi</i>, но <i lang="en">on a bus, on a train, on a plane</i>.</p>${quiz('place')}`],
-['Положение',()=>`<p>Переставьте мяч относительно коробки.</p>${stage(POS,'data-pos')}<p><i lang="en">over</i> – над, часто с движением или покрывая; <i lang="en">below</i> – ниже уровня; <i lang="en">among</i> – среди многих.</p>${quiz('pos')}`],
-['Время',()=>`${cards([['at','часы и моменты','at 6 p.m., at midnight'],['on','дни и даты','on Friday, on Monday morning'],['in','месяцы, годы, сезоны, части дня','in June, in the evening']])}<p>Запомните пары: <i lang="en">in the morning / afternoon / evening</i>, но <i lang="en">at night</i>. Выходные: <i lang="en">at the weekend</i> (брит.), <i lang="en">on the weekend</i> (амер.).</p><p><i lang="en">in an hour</i> – через час. <i lang="en">on time</i> – точно по расписанию, <i lang="en">in time</i> – успеть вовремя.</p>${quiz('time')}`],
-['Движение',()=>`<p>Нажмите на предлог и проследите за мячом.</p>${stage(MOVE,'data-move')}${quiz('move')}`],
+['Положение',()=>`<div class="lesson"><div><p>Переставьте мяч относительно коробки.</p>${stage(POS,'data-pos')}<p><i lang="en">over</i> – над, часто с движением или покрывая; <i lang="en">below</i> – ниже уровня; <i lang="en">among</i> – среди многих.</p></div><div>${quiz('pos')}</div></div>`],
+['Время',()=>`${cards([['at','часы и моменты','at 6 p.m., at midnight'],['on','дни и даты','on Friday, on Monday morning'],['in','месяцы, годы, сезоны, части дня','in June, in the evening']],{at:'clock',on:'day',in:'month'})}<p>Запомните пары: <i lang="en">in the morning / afternoon / evening</i>, но <i lang="en">at night</i>. Выходные: <i lang="en">at the weekend</i> (брит.), <i lang="en">on the weekend</i> (амер.).</p><p><i lang="en">in an hour</i> – через час. <i lang="en">on time</i> – точно по расписанию, <i lang="en">in time</i> – успеть вовремя.</p>${quiz('time')}`],
+['Движение',()=>`<div class="lesson"><div><p>Нажмите на предлог и проследите за мячом.</p>${stage(MOVE,'data-move')}</div><div>${quiz('move')}</div></div>`],
 ['Пары',()=>`${cards([['for','как долго','for two days'],['since','с какого момента','since Monday'],['during','во время чего','during the film'],['by','не позже срока','by 5 p.m.'],['until','вплоть до момента','until 5 p.m.']])}${quiz('pair')}`],
 ['Сочетания',()=>`<p>Вспомните предлог и откройте карточку.</p><div class="g">${VERBS.map(([w,p,r])=>`<button data-card="${w} ${p}" data-face="${w} …" aria-pressed="false">${w} …</button>`).map((b,i)=>`<div>${b}<div>${VERBS[i][2]}</div></div>`).join('')}</div>${quiz('verb')}`],
 ['Частые ошибки',()=>`<p>При дословном переводе с русского легко ошибиться в выборе предлога.</p>${table(['По-русски','Правильно','Ошибка'],[['зависеть от','depend on','depend from'],['жениться на','marry someone','marry on'],['войти в комнату','enter the room','enter into the room'],['быть женатым на, замужем за','be married to','be married with'],['ответить на вопрос','answer the question','answer on'],['на картинке','in the picture','on the picture'],['объясните мне','explain to me','explain me'],['позвонить другу','call a friend','call to a friend']])}<p>В вопросах предлог часто стоит в конце: <i lang="en">Who are you waiting for?</i></p>${quiz('trap')}`],
 ['Самопроверка',()=>`<p>Выберите уровень. В одной попытке 10 случайных заданий, засчитывается первый ответ. Смена уровня начинает попытку заново.</p><div class="row">${['Начальный','Средний','Сложный'].map((x,i)=>`<button data-level="${i+1}" aria-pressed="${L==i+1}">${x}</button>`).join('')}</div>${quiz('test')}`],
-['Шпаргалка',()=>`<div class="g">${SHEET.map(([i,w,t,x],j)=>`<div class="c s s${j%3}"><span class="pic" aria-hidden="true">${i}</span><h3 lang="${w === 'без предлога' ? 'ru' : 'en'}">${w}</h3><p><b>${t}</b></p>${x.split(' · ').map(v=>`<div lang="en">${v}</div>`).join('')}</div>`).join('')}</div><h3>🔗 Сочетания</h3><p>Нажмите на сочетание, чтобы увидеть перевод.</p><div class="g">${VERBS.map(([w,p,r])=>`<details class="translation"><summary lang="en">${w} <mark>${p}</mark></summary><p>${r}</p></details>`).join('')}</div>`]];
+['Шпаргалка',()=>`<div class="g">${SHEET.map(([,w,t,x],j)=>`<div class="c s">${icon(sheetArt[j])}<h3 lang="${w === 'без предлога' ? 'ru' : 'en'}">${w}</h3><p><b>${t}</b></p>${x.split(' · ').map(v=>`<div lang="en">${v.replace(/^\p{Extended_Pictographic}\S* /u,'')}</div>`).join('')}</div>`).join('')}</div><h3>Сочетания</h3><p>Нажмите на сочетание, чтобы увидеть перевод.</p><div class="g">${VERBS.map(([w,p,r])=>`<details class="translation"><summary lang="en">${w} <mark>${p}</mark></summary><p>${r}</p></details>`).join('')}</div>`]];
 
 let n=0;
 const topics = $('#topics'), topicsToggle = $('#topics-toggle');
@@ -175,13 +358,17 @@ document.addEventListener('keydown',event=>{
     topicsToggle.focus();
   }
 });
-topics.innerHTML=P.map(([title],i)=>`<button data-n="${i}">${'💡 📍 📦 ⏰ 🚀 ⚖️ 🔗 ⚠️ 🎯 🗒️'.split(' ')[i]} ${title}</button>`).join('');
+topics.innerHTML=P.map(([title],i)=>`<button data-n="${i}">${icon(topicsArt[i])}${title}</button>`).join('');
 function show(i, source='navigation') {
  if(i<0 || i>=P.length || (source==='navigation' && i===n)) return;
  n=i;topicsToggle.textContent=`Темы · ${P[i][0]}`;[...topics.children].forEach((button,j)=>button.setAttribute('aria-pressed',j===i));S.innerHTML=`<h2>${P[i][0]}</h2>`+P[i][1]();$('#prev').disabled=!i;$('#next').hidden=i==P.length-1;const q=$('#quiz');if(q)start(q.dataset.q);
- if(source!=='exercise') sceneNavigation.finish(i,source,{anchor:S,nav:topics});
+ if(source==='navigation' && S.getBoundingClientRect().top < $('.scene-header').getBoundingClientRect().bottom) source='footer';
+ if(source!=='exercise') sceneNavigation.finish(i,source,{anchor:S.parentElement,heading:S.querySelector("h2"),nav:topics});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.pos||d.move){
+ for(const option of S.querySelectorAll('[data-pos],[data-move]'))option.setAttribute('aria-pressed',option===b);
+}
 if(d.n){
  if(topics.contains(b) && topicsToggle.getAttribute('aria-expanded')==='true'){
   topicsToggle.setAttribute('aria-expanded','false');
@@ -189,14 +376,20 @@ if(d.n){
  }
  show(+d.n);
 }else if(b.id=='prev')show(n-1,'footer');else if(b.id=='next')show(n+1,'footer');
-else if('reset'in d)show(n,'exercise');
+else if('reset'in d){start(T.k);$('#quiz [data-v]').focus({preventScroll:true})}
 else if(d.level){L=+d.level;show(n,'exercise');$(`[data-level="${L}"]`).focus()}else if(d.v)answer(d.v);else if(b.id=='go')go();
 else if(d.card){const on=b.textContent!=d.card;b.textContent=on?d.card:d.face;b.setAttribute('aria-pressed',on)}
 else if(d.pos){const [ru,x,y]=POS[d.pos],s=$('.ball').style;s.left=`calc(${x}% - 17px)`;s.top=y+'px';s.zIndex=d.pos=='behind'?1:3;
  const two=d.pos=='between';$('#b2').hidden=!two;if(d.pos=='next to')s.left='calc(50% + 58px)';
  $('.say').textContent=`The ball is ${d.pos} the box${two?'es':''}. – ${ru}`}
-else if(d.move){const [ru,a,z,y=115,y0]=MOVE[d.move],el=$('.ball'),s=el.style;s.transition='none';s.zIndex=3;s.left=a+'%';s.top=(y0??(d.move=='onto'?15:y))+'px';el.offsetWidth;s.transition='';s.left=`calc(${z}% - 17px)`;s.top=y+'px';
- $('.say').textContent=`The ball moves ${d.move} the box. – ${ru}`}
+else if(d.move){
+ drawMove(d.move);
+ $('.say').textContent=`The ball moves ${d.move} the box. – ${MOVE[d.move]}`;
+}
+});
+window.addEventListener('hashchange',()=>{
+ topicsToggle.setAttribute('aria-expanded','false');
+ show(sceneNavigation.initial(P.length));
 });
 show(sceneNavigation.initial(P.length),'initial');
 </script>
