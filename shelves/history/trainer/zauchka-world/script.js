@@ -105,10 +105,10 @@ function start(cards) {
 function newSession() {
   const period = selectedPeriod();
   pool = period.cards;
-  mode = byId("mode").value;
-  direction = byId("direction").value;
+  mode = byId("settings").elements.namedItem("mode").value;
+  direction = byId("settings").elements.namedItem("direction").value;
   byId("context").textContent = period.title;
-  const limit = byId("limit").value;
+  const limit = byId("settings").elements.namedItem("limit").value;
   start(shuffled(pool).slice(0, limit === "all" ? pool.length : Number(limit)));
 }
 
@@ -119,9 +119,14 @@ function hint(card, field = direction) {
 function solution(card) {
   return direction === "event" ? card.date : card.event;
 }
-function nextButton(count) {
-  return button(nextActions(), completed + count === total ? "К результатам" : "Дальше →",
-    "button button-primary next-action", () => { completed += count; nextRound(); });
+function updateProgress() {
+  byId("progress").textContent = "Пройдено: " + completed + " из " + total;
+  byId("bar").style.width = (completed / total * 100) + "%";
+}
+
+function nextButton() {
+  return button(nextActions(), completed === total ? "К результатам" : "Дальше →",
+    "button button-primary next-action", nextRound);
 }
 
 function nextActions() {
@@ -161,8 +166,7 @@ function nextRound() {
   const type = mode === "mixed" ? ["flash", "quiz", "match"][round % 3] : mode;
   round++;
   byId("mode-title").textContent = titles[type];
-  byId("progress").textContent = "Пройдено: " + completed + " из " + total;
-  byId("bar").style.width = (completed / total * 100) + "%";
+  updateProgress();
   byId("board").replaceChildren();
   byId("board").className = "";
   byId("actions").replaceChildren();
@@ -290,7 +294,9 @@ function quiz(card) {
         else if (option.textContent === solution(candidate)) option.classList.add("wrong");
       }
       byId("feedback").textContent = correct ? "Верно." : "Правильный ответ: " + solution(card);
-      focusAfterChoice(nextButton(1));
+      completed++;
+      updateProgress();
+      focusAfterChoice(nextButton());
     });
   }
 }
@@ -345,9 +351,14 @@ function pairs(first) {
         }
         selected = [null, null];
         byId("feedback").textContent = correct ? "Пара найдена." : "Попробуйте другую пару.";
-        if (correct && ++solved === cards.length) {
+        if (correct) {
+          solved++;
+          completed++;
+          updateProgress();
+        }
+        if (solved === cards.length) {
           for (const item of board.querySelectorAll("button")) item.disabled = true;
-          focusAfterChoice(nextButton(cards.length));
+          focusAfterChoice(nextButton());
         } else if (correct) focusAfterChoice(board.querySelector("button:not(:disabled)"));
       });
       el.setAttribute("aria-pressed", "false");
