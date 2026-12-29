@@ -2082,7 +2082,17 @@ const W=[
 ];
 
 const $ = id => document.getElementById(id);
-const LEAD_SETUP = $('lead').textContent;
+function showScreen(id) {
+  document.querySelectorAll('.step-line .step').forEach(step => {
+    const active = step.dataset.screen === id;
+    $(step.dataset.screen).hidden = !active;
+    step.classList.toggle('active', active);
+    if (active) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
+  $('app').scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 const opt = (el, list) => el.replaceChildren(...list.map(([v, t]) => new Option(t, v)));
 
@@ -2171,7 +2181,6 @@ opt($('group'), [['all', 'Все звуки'], ['v', 'Все гласные'], .
 const inG = (x, g) => g === 'all' || x.g === g || (g === 'v' && x.g !== 'c');
 
 const selectedSounds = new Set();
-const allSounds = [...new Set(W.map(x => x.s))];
 const soundChip = s => {
   const b = document.createElement('button');
   b.type = 'button';
@@ -2198,25 +2207,6 @@ function renderSounds() {
   syncSelectAll();
 }
 
-// Высота ряда звуков фиксируется по самому длинному набору, чтобы панель не меняла размер.
-function lockSoundsHeight() {
-  const box = $('sound-chips');
-  if (!box.clientWidth) return;
-  box.style.minHeight = '';
-  const probe = document.createElement('div');
-  probe.className = box.className;
-  probe.style.cssText = `position:absolute; visibility:hidden; width:${box.clientWidth}px;`;
-  probe.replaceChildren(...allSounds.map(soundChip));
-  box.parentElement.append(probe);
-  box.style.minHeight = `${Math.ceil(probe.getBoundingClientRect().height)}px`;
-  probe.remove();
-}
-let resizeFrame;
-window.addEventListener('resize', () => {
-  cancelAnimationFrame(resizeFrame);
-  resizeFrame = requestAnimationFrame(lockSoundsHeight);
-});
-document.fonts?.ready.then(lockSoundsHeight);
 $('sound-chips').addEventListener('click', e => {
   const b = e.target.closest('button[data-sound]');
   if (!b) return;
@@ -2253,7 +2243,6 @@ function initChoices(id) {
 
 $('group').onchange = renderSounds;
 renderSounds();
-lockSoundsHeight();
 initSelect('group');
 initChoices('level');
 initChoices('count');
@@ -2272,12 +2261,8 @@ function setStatus(text, isError = false) {
 
 function begin(list) {
   deck = list; errors = []; i = 0; ok = 0;
-  $('setup').hidden = true;
-  $('end').hidden = true;
-  $('play').hidden = false;
-  $('home-wrap').hidden = false;
-  $('lead').textContent = 'Прочитайте слово вслух';
-  $('mode-note').textContent = self() ? 'Режим: самостоятельно' : 'Режим: урок';
+  showScreen('study');
+  $('context').textContent = self() ? 'Режим: самостоятельно' : 'Режим: урок';
   show();
 }
 
@@ -2286,6 +2271,7 @@ function show() {
   used.add(x.w);
   save();
   $('progress').textContent = `Слово ${i + 1} из ${deck.length}`;
+  $('bar').style.width = ((i + 1) / deck.length * 100) + '%';
   $('word').textContent = x.w;
   $('card').classList.remove('is-flipped');
   document.querySelector('.flip-front').inert = false;
@@ -2300,7 +2286,6 @@ function show() {
   $('yes').title = 'Верно (→)';
   $('no').hidden = true;
   $('no').title = 'Учить (←)';
-  $('end').hidden = true;
   setStatus('');
   $('flip').focus();
 }
@@ -2407,18 +2392,15 @@ $('flip').onclick = () => {
 };
 
 function finish() {
-  $('play').hidden = true;
-  $('end').hidden = false;
-  $('redo').hidden = errors.length === 0;
-  $('home-wrap').hidden = true;
-  $('lead').textContent = 'Серия закончена';
+  showScreen('result');
+  $('retry').hidden = errors.length === 0;
   const total = deck.length;
-  $('end-text').textContent = self()
+  $('result-count').textContent = self()
     ? `Верно: ${ok} из ${total}. К повторению: ${errors.length}.`
     : `Просмотрено слов: ${total}.`;
   renderWords();
   setStatus('');
-  $('end-text').focus();
+  $('result-count').focus();
 }
 
 function step() {
@@ -2460,17 +2442,12 @@ $('start').onclick = () => {
   take();
 };
 
-$('again').onclick = () => begin(mix(deck));
-$('redo').onclick = () => begin(mix(errors));
+$('restart').onclick = () => begin(mix(deck));
+$('retry').onclick = () => begin(mix(errors));
 
 function goHome() {
   window.speechSynthesis?.cancel();
-  $('setup').hidden = false;
-  lockSoundsHeight();
-  $('play').hidden = true;
-  $('end').hidden = true;
-  $('home-wrap').hidden = true;
-  $('lead').textContent = LEAD_SETUP;
+  showScreen('setup');
   setStatus('');
   $('start').focus();
 }
@@ -2481,8 +2458,9 @@ document.addEventListener('keydown', e => {
   if (!$('setup').hidden) return;
   if ([' ', 'Enter'].includes(e.key) && e.target.closest('button, input, select, textarea, a, [role="option"]')) return;
   const click = id => { e.preventDefault(); $(id).click(); };
-  if (e.key === 'Escape') return click($('play').hidden ? 'home-end' : 'home');
-  if ($('play').hidden) return;
+  if (e.key === 'Escape' && document.fullscreenElement) return;
+  if (e.key === 'Escape') return click($('study').hidden ? 'home-end' : 'home');
+  if ($('study').hidden) return;
   if (e.key === ' ' || e.key === 'Enter') {
     if (!$('flip').hidden) return click('flip');
     if (!$('next').hidden) return click('next');
@@ -2499,4 +2477,39 @@ document.addEventListener('keydown', e => {
 if (window.speechSynthesis) {
   speechSynthesis.getVoices();
   speechSynthesis.addEventListener?.('voiceschanged', () => document.querySelectorAll('.speak-emoji').forEach(updateAudio));
+}
+
+if (document.fullscreenEnabled && window.top === window.self) {
+  const trainer = $("top");
+  const workspace = $("app");
+  const hideTitle = $("hide-title-btn");
+  let workspaceWidth;
+
+  function resizeFullscreenWorkspace() {
+    if (document.fullscreenElement !== trainer) return;
+    const style = getComputedStyle(trainer);
+    const availableWidth = trainer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    trainer.style.setProperty("--fullscreen-workspace-scale", Math.min(1.12, availableWidth / workspaceWidth));
+  }
+
+  function exitFullscreen() {
+    document.exitFullscreen().catch(error => console.warn("Could not exit fullscreen", error));
+  }
+
+  hideTitle.hidden = false;
+  hideTitle.addEventListener("click", () => {
+    if (document.fullscreenElement === trainer) {
+      exitFullscreen();
+      return;
+    }
+    workspaceWidth = workspace.getBoundingClientRect().width;
+    trainer.style.setProperty("--fullscreen-workspace-width", `${workspaceWidth}px`);
+    trainer.requestFullscreen().catch(error => console.warn("Fullscreen is unavailable", error));
+  });
+  document.querySelector(".close-fullscreen").addEventListener("click", exitFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    hideTitle.textContent = document.fullscreenElement === trainer ? "Показать заголовок" : "Скрыть заголовок";
+    resizeFullscreenWorkspace();
+  });
+  window.addEventListener("resize", resizeFullscreenWorkspace);
 }

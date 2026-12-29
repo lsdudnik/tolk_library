@@ -32,19 +32,29 @@
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <link rel="stylesheet" href="/assets/css/material.css">
+  <link rel="stylesheet" href="/shelves/foreign-languages/trainer/zauchka/styles.css">
+  <link rel="stylesheet" href="/shelves/history/trainer/zauchka/styles.css?v=20261229-4">
   <link rel="stylesheet" href="styles.css">
   <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
 </head>
-<body class="material-page">
-  <main class="material">
-    <p class="eyebrow">Английский · тренажёр</p>
-    <h1 class="material-title">Фонетика</h1>
-    <p class="material-lead" id="lead">Тренируйте чтение и произношение: посмотрите на слово, попробуйте прочитать его, а затем переверните карточку, чтобы проверить транскрипцию, перевод и звучание.</p>
-
-    <div data-embed-workspace id="app">
-      <section id="setup" aria-label="Настройка тренировки">
-        <div class="setup-row setup-row--sounds">
+<body>
+  <main id="top">
+    <header class="intro">
+      <h1>Заучка<span>.</span><br>Фонетика</h1>
+    </header>
+    <div class="workspace" id="app" data-embed-workspace>
+      <div class="step-line">
+        <span class="step active" data-screen="setup" aria-current="step">00 <i>Настройки</i></span>
+        <span class="step" data-screen="study">01 <i>Тренировка</i></span>
+        <span class="step" data-screen="result">02 <i>Результат</i></span>
+        <button type="button" class="hide-title" id="hide-title-btn" hidden>Скрыть заголовок</button>
+      </div>
+      <section class="panel" id="setup">
+        <button type="button" class="close-fullscreen" aria-label="Выйти из полноэкранного режима" title="Выйти из полноэкранного режима">×</button>
+        <h2 tabindex="-1" id="setup-title">Настройте тренировку</h2>
+        <p class="mode-note">Тренируйте чтение и произношение: посмотрите на слово, попробуйте прочитать его, а затем переверните карточку, чтобы проверить транскрипцию, перевод и звучание.</p>
+        <div class="settings">
           <div class="field">
             <span id="group-label">Что тренировать</span>
             <div class="select" data-select="group">
@@ -66,9 +76,7 @@
             <div class="choice-group" id="sound-chips" role="group" aria-labelledby="sounds-label"></div>
             <p class="field-hint" id="sound-hint" role="status"></p>
           </div>
-        </div>
 
-        <div class="setup-row setup-row--options">
           <div class="field">
             <span id="level-label">Сложность чтения</span>
             <div class="choice-group" id="level-buttons" role="group" aria-labelledby="level-label">
@@ -100,56 +108,56 @@
         </div>
 
         <div class="setup-footer">
-          <div class="footer-start">
-            <button type="button" class="btn" id="start">Начать</button>
-            <label class="mode-check">
-              <input type="checkbox" id="mode" aria-describedby="lesson-help" checked>
-              <span>Для урока</span>
-            </label>
-          </div>
-          <button type="button" class="btn secondary" id="reset">Очистить историю слов</button>
+          <label class="mode-check">
+            <input type="checkbox" id="mode" aria-describedby="lesson-help" checked>
+            <span>Для урока</span>
+          </label>
+          <button type="button" class="text-button" id="reset">Очистить историю слов</button>
         </div>
         <p class="mode-note" id="lesson-help">Листайте карточки без оценки. Чтобы отмечать слова для повтора, выключите этот режим.</p>
+        <button type="button" class="button button-primary" id="start">Начать тренировку</button>
       </section>
 
-      <section id="play" hidden aria-label="Карточка">
-        <div class="play-top">
-          <p id="progress"></p>
-          <p class="mode-note" id="mode-note"></p>
+      <section id="study" class="panel study-panel" hidden aria-label="Карточка">
+        <div class="study-top">
+          <div><p id="context"></p><h2 id="mode-title">Прочитайте слово вслух</h2></div>
+          <button type="button" class="text-button" id="home" aria-keyshortcuts="Escape">← К настройкам</button>
         </div>
-        <div id="card" class="flip-card">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">
-              <h2 id="word"></h2>
+        <div class="progress-row"><span id="progress"></span></div>
+        <div class="progress-track"><span id="bar"></span></div>
+        <div class="exercise">
+          <div id="card" class="flip-card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <h2 id="word"></h2>
+              </div>
+              <div class="flip-face flip-back" id="back"></div>
             </div>
-            <div class="flip-face flip-back" id="back"></div>
           </div>
         </div>
-        <div class="card-actions">
-          <button type="button" class="btn" id="flip" aria-keyshortcuts="Space Enter"><span id="flip-label">Перевернуть</span> <kbd>Space</kbd></button>
-          <button type="button" class="btn secondary" id="no" aria-keyshortcuts="ArrowLeft" hidden>Учить <kbd>←</kbd></button>
-          <button type="button" class="btn" id="next" aria-keyshortcuts="ArrowRight" hidden>Дальше <kbd>→</kbd></button>
-          <button type="button" class="btn" id="yes" aria-keyshortcuts="ArrowRight" hidden>Верно <kbd>→</kbd></button>
+        <div class="actions card-actions">
+          <button type="button" class="button button-primary" id="flip" aria-keyshortcuts="Space Enter"><span id="flip-label">Перевернуть</span> <kbd>Space</kbd></button>
+          <button type="button" class="button button-quiet" id="no" aria-keyshortcuts="ArrowLeft" hidden>Учить <kbd>←</kbd></button>
+          <button type="button" class="button button-primary" id="next" aria-keyshortcuts="ArrowRight" hidden>Дальше <kbd>→</kbd></button>
+          <button type="button" class="button button-primary" id="yes" aria-keyshortcuts="ArrowRight" hidden>Верно <kbd>→</kbd></button>
         </div>
       </section>
 
-      <div id="end" class="end-panel" hidden>
-        <p id="end-text" tabindex="-1"></p>
+      <section id="result" class="panel" hidden>
+        <h2 id="result-title">Тренировка завершена</h2>
+        <p id="result-count" tabindex="-1"></p>
         <div class="words-done">
           <p class="words-title" id="words-title">Слова в серии</p>
           <ul class="words-list" id="words-list" aria-labelledby="words-title"></ul>
         </div>
         <div class="actions end-actions">
-          <button type="button" class="btn" id="redo">Повторить отмеченные</button>
-          <button type="button" class="btn secondary" id="again">Заново</button>
-          <button type="button" class="btn secondary" id="home-end" aria-keyshortcuts="Escape">К настройкам</button>
+          <button type="button" class="button button-primary" id="retry">Повторить отмеченные</button>
+          <button type="button" class="button button-quiet" id="restart">Заново</button>
+          <button type="button" class="button button-quiet" id="home-end" aria-keyshortcuts="Escape">К настройкам</button>
         </div>
-      </div>
+      </section>
 
       <p id="status" role="status" aria-live="polite"></p>
-      <div class="actions" id="home-wrap" hidden>
-        <button type="button" class="btn secondary" id="home" aria-keyshortcuts="Escape">К настройкам</button>
-      </div>
     </div>
   </main>
   <script src="app.js"></script>
