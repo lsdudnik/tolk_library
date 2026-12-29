@@ -81,7 +81,7 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
 .choice-group { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 #sound-chips { grid-template-columns: repeat(11, minmax(0, 1fr)); }
 #count-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.choice-group button.chip { min-height: 40px; padding: 3px 1px; font: 500 var(--fs-code)/1.45 var(--mono); }
+.choice-group .chip { min-height: 40px; padding: 3px 1px; font: 500 var(--fs-code)/1.45 var(--mono); }
 @media (max-width: 760px) {
   #sound-chips { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
 }
@@ -182,7 +182,7 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
   .field > span, .field-head > span, .select-all { margin-bottom: 4px; }
   .select-trigger, .choice-group button { min-height: 44px; }
   #sound-chips { row-gap: 4px; }
-  .choice-group button.chip { min-height: 36px; }
+  .choice-group .chip { min-height: 36px; }
   .setup-footer { margin-bottom: 8px; }
 }
 @media (max-width: 800px) {

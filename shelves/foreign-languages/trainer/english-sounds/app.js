@@ -2180,6 +2180,7 @@ function initSelect(id) {
 opt($('group'), [['all', 'Все звуки'], ['v', 'Все гласные'], ...Object.entries(G)]);
 const inG = (x, g) => g === 'all' || x.g === g || (g === 'v' && x.g !== 'c');
 
+const soundCount = new Set(W.map(x => x.s)).size;
 const selectedSounds = new Set();
 const soundChip = s => {
   const b = document.createElement('button');
@@ -2191,7 +2192,7 @@ const soundChip = s => {
   return b;
 };
 function syncSelectAll() {
-  const total = $('sound-chips').childElementCount;
+  const total = $('sound-chips').querySelectorAll('button[data-sound]').length;
   const n = selectedSounds.size;
   $('sounds-all').checked = n > 0 && n === total;
   $('sounds-all').indeterminate = n > 0 && n < total;
@@ -2203,7 +2204,15 @@ function renderSounds() {
   selectedSounds.clear();
   const sounds = [...new Set(W.filter(x => inG(x, $('group').value)).map(x => x.s))];
   sounds.forEach(s => selectedSounds.add(s));
-  $('sound-chips').replaceChildren(...sounds.map(soundChip));
+  // Пустые ячейки сохраняют высоту полной сетки при любой ширине.
+  const cells = sounds.map(soundChip);
+  while (cells.length < soundCount) {
+    const spacer = document.createElement('span');
+    spacer.className = 'chip';
+    spacer.setAttribute('aria-hidden', 'true');
+    cells.push(spacer);
+  }
+  $('sound-chips').replaceChildren(...cells);
   syncSelectAll();
 }
 
