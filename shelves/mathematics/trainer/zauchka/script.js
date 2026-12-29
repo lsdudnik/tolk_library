@@ -159,7 +159,7 @@ function finishWithStickers() {
     (stickerProgress.earned || []).includes(sticker.id) && !previous.earned.includes(sticker.id));
   const correctCount = total - missed.size;
   const ratio = total ? correctCount / total : 0;
-  const stars = ratio === 1 ? 3 : ratio >= 0.7 ? 2 : 1;
+  const stars = ratio === 1 ? 3 : ratio >= 0.7 ? 2 : ratio > 0 ? 1 : 0;
   const starText = "★".repeat(stars) + "☆".repeat(3 - stars);
   const mascotSrc = isRetry
     ? (missed.size ? "kubik-06-poprobui-snova.png" : "kubik-09-spasibo.png")
@@ -320,9 +320,17 @@ function newSession() {
   start(shuffled(pool).slice(0, limit === "all" ? pool.length : Number(limit)));
 }
 
-function nextButton(count) {
-  return button(nextActions(), completed + count === total ? "К результатам" : "Дальше →",
-    "button button-primary next-action", () => { completed += count; nextRound(); });
+function updateProgress() {
+  const streak = goodAnswers;
+  const star = streak >= 10 ? " ✦✦✦" : streak >= 5 ? " ✦✦" : streak >= 3 ? " ✦" : "";
+  byId("progress").textContent = "Пройдено: " + completed + " из " + total + star;
+  byId("progress").setAttribute("aria-label", "Пройдено: " + completed + " из " + total + (streak ? ". Верных ответов подряд в этом подходе: " + streak : ""));
+  byId("bar").style.width = (completed / total * 100) + "%";
+}
+
+function nextButton() {
+  return button(nextActions(), completed === total ? "К результатам" : "Дальше →",
+    "button button-primary next-action", nextRound);
 }
 
 function nextActions() {
@@ -371,11 +379,7 @@ function nextRound() {
   round++;
   byId("study").dataset.mode = type;
   byId("mode-title").textContent = mode === "mixed" ? titles.mixed + " · " + titles[type] : titles[type];
-  const streak = goodAnswers;
-  const star = streak >= 10 ? " ✦✦✦" : streak >= 5 ? " ✦✦" : streak >= 3 ? " ✦" : "";
-  byId("progress").textContent = "Пройдено: " + completed + " из " + total + star;
-  byId("progress").setAttribute("aria-label", "Пройдено: " + completed + " из " + total + (streak ? ". Верных ответов подряд в этом подходе: " + streak : ""));
-  byId("bar").style.width = (completed / total * 100) + "%";
+  updateProgress();
   byId("board").replaceChildren();
   byId("board").className = "";
   byId("actions").replaceChildren();
@@ -509,7 +513,9 @@ function typeAnswer(card) {
     input.readOnly = true;
     byId("feedback").className = correct ? "feedback good" : "feedback bad";
     byId("feedback").textContent = correct ? positiveFeedback() : "Правильный ответ: " + expression(card) + " = " + solution(card) + ".";
-    focusAfterChoice(nextButton(1));
+    completed++;
+    updateProgress();
+    focusAfterChoice(nextButton());
   });
 }
 
@@ -533,7 +539,9 @@ function quiz(card) {
       }
       byId("feedback").className = correct ? "feedback good" : "feedback bad";
       byId("feedback").textContent = correct ? positiveFeedback() : "Правильный ответ: " + expression(card) + " = " + solution(card) + ".";
-      focusAfterChoice(nextButton(1));
+      completed++;
+      updateProgress();
+      focusAfterChoice(nextButton());
     });
   }
 }
@@ -583,9 +591,14 @@ function pairs(first) {
         selected = [null, null];
         byId("feedback").className = correct ? "feedback good" : "feedback bad";
         byId("feedback").textContent = correct ? positiveFeedback(true) : "Пока не пара. Попробуйте ещё раз.";
-        if (correct && ++solved === cards.length) {
+        if (correct) {
+          solved++;
+          completed++;
+          updateProgress();
+        }
+        if (solved === cards.length) {
           for (const item of board.querySelectorAll("button")) item.disabled = true;
-          focusAfterChoice(nextButton(cards.length));
+          focusAfterChoice(nextButton());
         } else if (correct) focusAfterChoice(board.querySelector("button:not(:disabled)"));
       });
       el.setAttribute("aria-pressed", "false");

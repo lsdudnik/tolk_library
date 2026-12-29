@@ -94,7 +94,8 @@ body #top header.intro h1 { font-size: 46px; /* custom: 46px Zauchka title */ }
 #study-dock { display: none; }
 #review-list { margin: 1rem 0; }
 #review-list summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-content; }
-#note, #context, #feedback { font-size: var(--fs-hint); }
+#progress, #note, #context, #feedback { font-size: var(--fs-hint); }
+#feedback.feedback { font-size: var(--fs-body); line-height: 1.55; text-wrap: balance; }
 .feedback.good { color: var(--ok); font-weight:600; }
 .feedback.bad { color: #943006; }
 #note { white-space: pre-line; }
@@ -126,7 +127,13 @@ button:focus-visible, summary:focus-visible { outline: 3px solid #a14214; outlin
   #mode, #limit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #mode button:last-child { grid-column: 1 / -1; }
 }
+.hide-title { min-height: 44px; margin-block: -11px; }
 @media (max-width: 600px) {
+  body:has(#top) #site-header.site-header { padding-block: 4px; row-gap: 4px; }
+  #top .intro-copy { width: 100%; }
+  .step-line { column-gap: 6px; }
+  .step.active i { display: inline; margin-left: 0; font-size: var(--fs-hint); }
+
   .setup-head { gap: 10px; }
   .setup-mascot { width: 72px; margin: -2px 0 0; }
   .result-mascot { width: 64px; height: 64px; }
@@ -220,7 +227,7 @@ html.site-embed-aligned body {
 #study[data-mode="type"] .answer-form input { text-align: center; font-weight:600; height: 100%; }
 #study[data-mode="type"] .answer-form label { grid-column: 1; grid-row: 1; }
 #study[data-mode="type"] .answer-form :is(input, button) { grid-row: 2; }
-#study[data-mode="type"] #question, #study[data-mode="quiz"] #question { margin-top: clamp(1rem, 6svh, 4rem); }
+#study[data-mode="type"] #question, #study[data-mode="quiz"] #question { font-size: var(--fs-hero); margin-top: clamp(1rem, 3svh, 2rem); }
 #study[data-mode="quiz"] #board {
   width: min(100%, 25rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -246,7 +253,7 @@ html.site-embed-aligned body {
 #study:not([data-mode="flash"]) #feedback {
   text-align: center;
   min-height: 1.55em;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
 }
 #study:not([data-mode="flash"]) #feedback:empty { display: block; }
 #study:not([data-mode="flash"]) #actions { justify-content: center; width: min(100%, 25rem); margin-top: 8px; }
@@ -254,6 +261,7 @@ html.site-embed-aligned body {
 #study:not([data-mode="flash"]) #study-dock { display: none; }
 @media (max-width: 600px) {
   #study:not([data-mode="flash"]) .exercise { padding-top: 10px; }
+  #study[data-mode="type"] #question, #study[data-mode="quiz"] #question { font-size: 2rem; }
   #study[data-mode="match"] #board { gap: 6px 8px; }
   #study:not([data-mode="flash"]) #actions .next-action { width: 100%; }
 }
