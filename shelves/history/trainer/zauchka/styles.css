@@ -28,7 +28,7 @@ body #top header.intro h1 { font-size: 46px; /* custom: 46px Zauchka title */ }
   padding: 6px; border: 1px solid transparent; border-radius: 14px; background: var(--control-bg);
   font: 500 var(--fs-body)/1.55 var(--body); transition: background-color .18s, transform .1s;
 }
-.choices input:checked + span { background: #ffebdd; color: #943006; border-color: var(--orange-light); }
+.choices input:checked + span { background: #ffebdd; color: #943006; font-weight: 600; }
 .choices input:active + span { transform: scale(.98); }
 @media (hover: hover) {
   .choices input:not(:checked):hover + span, #app .button-quiet:hover,
@@ -82,12 +82,16 @@ body #top header.intro h1 { font-size: 46px; /* custom: 46px Zauchka title */ }
 #date-flash-card .flash-face {
   position: relative;
   grid-area: 1 / 1;
+  border: 0;
+  box-shadow: none;
   align-items: stretch;
   min-width: 0;
   min-height: 0;
   justify-content: safe center;
   overflow: auto;
 }
+#date-flash-front { background: var(--control-bg); }
+#date-flash-card .flash-flip:focus-visible { outline-offset: -4px; }
 #date-flash-question, #answer {
   margin: 0;
   text-align: center;
@@ -101,7 +105,18 @@ body #top header.intro h1 { font-size: 46px; /* custom: 46px Zauchka title */ }
 .actions .next-action { margin-inline-start: auto; }
 #study-dock { display: none; }
 details { margin: 1rem 0; }
-summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-content; }
+summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 10px; width: fit-content; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+#hint summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform .15s ease;
+}
+#hint[open] summary::before { transform: rotate(45deg); }
 #note, #context, #feedback { font-size: var(--fs-hint); }
 #note, #hint-text { white-space: pre-line; }
 #note, #context, #result-count { color: var(--ink-soft); }
@@ -135,6 +150,9 @@ summary { cursor: pointer; min-height: 44px; display: list-item; width: fit-cont
   #study #question { margin: 4px 0; }
   #study #note { margin-bottom: 8px; }
   #study #hint, #study #feedback { margin: 4px 0; }
+  #study kbd { display: none; }
+  #study:has(#date-flash-stage:not([hidden])) { block-size: auto; max-block-size: calc(100svh - 56px); }
+  #study:has(#date-flash-stage:not([hidden])) .exercise { flex-basis: auto; }
   #date-flash-stage { margin-bottom: 8px; }
   #date-flash-card { block-size: clamp(120px, 19svh, 156px); min-height: 0; }
   #date-flash-card .flash-face { padding: 12px 14px; }
