@@ -53,7 +53,6 @@
       <section class="panel" id="setup">
         <button type="button" class="close-fullscreen" aria-label="Выйти из полноэкранного режима" title="Выйти из полноэкранного режима">×</button>
         <h2 tabindex="-1" id="setup-title">Настройте тренировку</h2>
-        <p class="mode-note">Тренируйте чтение и произношение: посмотрите на слово, попробуйте прочитать его, а затем переверните карточку, чтобы проверить транскрипцию, перевод и звучание.</p>
         <div class="settings">
           <div class="field">
             <span id="group-label">Что тренировать</span>
@@ -77,7 +76,7 @@
             <p class="field-hint" id="sound-hint" role="status"></p>
           </div>
 
-          <div class="field">
+          <div class="field levels">
             <span id="level-label">Сложность чтения</span>
             <div class="choice-group" id="level-buttons" role="group" aria-labelledby="level-label">
               <button type="button" data-value="1" aria-pressed="true">Лёгкие</button>
@@ -92,7 +91,7 @@
               <option value="0">Все уровни</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field counts">
             <span id="count-label">Количество слов</span>
             <div class="choice-group" id="count-buttons" role="group" aria-labelledby="count-label">
               <button type="button" data-value="5" aria-pressed="false">5</button>
@@ -108,13 +107,15 @@
         </div>
 
         <div class="setup-footer">
-          <label class="mode-check">
-            <input type="checkbox" id="mode" aria-describedby="lesson-help" checked>
-            <span>Для урока</span>
-          </label>
+          <div>
+            <label class="mode-check">
+              <input type="checkbox" id="mode" aria-describedby="lesson-help" checked>
+              <span>Для урока</span>
+            </label>
+            <p class="mode-note" id="lesson-help">Листайте карточки без оценки. Чтобы отмечать слова для повтора, выключите этот режим.</p>
+          </div>
           <button type="button" class="text-button" id="reset">Очистить историю слов</button>
         </div>
-        <p class="mode-note" id="lesson-help">Листайте карточки без оценки. Чтобы отмечать слова для повтора, выключите этот режим.</p>
         <button type="button" class="button button-primary" id="start">Начать тренировку</button>
       </section>
 
