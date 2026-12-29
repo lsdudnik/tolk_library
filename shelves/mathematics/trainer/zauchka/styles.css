@@ -156,7 +156,6 @@ button:focus-visible, summary:focus-visible { outline: 2px solid #a14214; outlin
 .hide-title { min-height: 44px; margin-block: -11px; }
 @media (max-width: 600px) {
   body:has(#top) #site-header.site-header { padding-block: 4px; row-gap: 4px; }
-  #top .intro-copy { width: 100%; }
   .step-line { column-gap: 6px; align-items: center; }
   .step.active i { display: inline; margin-left: 0; font-size: var(--fs-hint); }
 
