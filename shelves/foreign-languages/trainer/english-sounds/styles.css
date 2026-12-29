@@ -1,5 +1,6 @@
+:root { --heading-panel: clamp(18px, 2vw, 20px); }
 body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
-#setup-title { font: 600 var(--fs-body)/1.55 var(--body); letter-spacing: normal; }
+#setup-title { font: 500 var(--heading-panel)/1.25 var(--heading); letter-spacing: -.03em; }
 #app { --orange-ink: #A14214; }
 .step-line .step i { font-size: var(--fs-hint); }
 .field { min-width: 0; grid-column: 1 / -1; }
