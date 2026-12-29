@@ -36,32 +36,34 @@
   <style>
     :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
     .tool-main { flex:1; max-width:1040px; padding:clamp(26px,6vh,68px) 0; }
-    .tool-title { margin:0 0 10px; font:500 clamp(22px,4vw,var(--fs-title))/1.25 var(--heading); letter-spacing:-.035em; }
-    .tool-lede { margin:0 0 28px; color:var(--ink-soft); }
+    .tool-intro { --compact-title:clamp(22px,4vw,var(--fs-title)); }
+    .tool-title { margin:0 0 12px; font:500 var(--compact-title)/1.16 var(--heading); letter-spacing:-.035em; }
+    .tool-lede { margin:0 0 24px; font-size:var(--fs-body); color:var(--ink-soft); }
     .worksheet { --pad:clamp(18px,3vw,32px); background:white; border-radius:22px; box-shadow:0 8px 28px #3032360a,0 0 0 1px #30323612; }
-    .number-entry { display:grid; grid-template-columns:auto minmax(280px,350px) 1fr; align-items:center; gap:6px 24px; padding:22px var(--pad); background:#fff7f1; border-radius:22px 22px 0 0; }
+    .number-entry { display:grid; grid-template-columns:auto minmax(280px,350px) 1fr; align-items:center; gap:12px 24px; padding:24px var(--pad); background:#fff7f1; border-radius:22px 22px 0 0; }
     .results { display:grid; grid-template-columns:1fr 1fr; padding:var(--pad); }
     .results section { min-width:0; container-type:inline-size; }
     .results section:first-child { padding-right:var(--pad); }
     .factors { border-left:1px solid #30323620; padding-left:var(--pad); }
-    .worksheet h2,.number-entry label { display:flex; align-items:center; gap:12px; margin:0 0 14px; font:500 var(--heading-panel)/1.35 var(--heading); letter-spacing:-.025em; }
-    .worksheet h2 span { min-width:2ch; color:var(--orange-ink); font:700 16px var(--mono); }
-    .number-entry label { margin:0; }
+    .worksheet h2 { display:flex; align-items:center; gap:12px; margin:0 0 16px; font:500 clamp(22px,2vw,var(--fs-title))/1.16 var(--heading); letter-spacing:-.025em; }
+    .worksheet h2 span { min-width:2ch; color:var(--orange-ink); font:700 var(--fs-meta)/1.45 var(--mono); }
+    .number-entry label { font-size:var(--fs-hint); }
     .stepper { box-shadow:0 0 0 1px #30323620; display:flex; align-items:center; padding:6px; background:white; border-radius:16px; }
     .stepper:focus-within { outline:3px solid var(--orange-light); outline-offset:3px; }
-    #n { min-width:0; width:100%; padding:0; border:none; outline:none; text-align:center; color:var(--ink); font:700 var(--fs-hero)/1.3 var(--mono); }
-    .worksheet button { cursor:pointer; border:0; border-radius:11px; font:700 18px var(--mono); min-height:44px; color:inherit; }
+    #n { min-width:0; width:100%; padding:0; border:none; outline:none; text-align:center; color:var(--ink); font:inherit; font-size:var(--fs-body); }
+    .worksheet button { cursor:pointer; border:0; border-radius:11px; font:inherit; font-size:var(--fs-body); min-height:44px; color:inherit; }
     .worksheet button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
-    .stepper button { flex:none; width:44px; background:#ffebe1; color:var(--orange-ink); font-size:26px; }
+    .stepper button { flex:none; width:44px; background:#ffebe1; color:var(--orange-ink); }
     .stepper button:disabled { opacity:.35; cursor:default; }
     #msg,.note { display:block; margin:12px 0 0; font-size:var(--fs-hint); color:var(--ink-soft); }
     #msg { grid-column:2; margin:0; text-align:center; }
     #msg.err,.pw sup { color:var(--orange-ink); }
     .examples { grid-area:1/3; display:flex; align-items:center; justify-content:end; gap:8px; font-size:var(--fs-hint); }
-    .examples button { min-width:44px; background:white; font-size:16px; }
+    .examples button { min-width:44px; background:white; }
     .examples button[aria-pressed=true],.worksheet button:enabled:hover { background:var(--orange-light); color:var(--ink); }
-    .pw { height:2lh; overflow:auto; overflow-wrap:anywhere; font:700 clamp(23px,7cqi,32px)/1.35 var(--mono); }
-    .pw sup { line-height:0; }
+    .factor-values { height:96px; display:flex; flex-direction:column; gap:8px; }
+    .pw { flex:none; max-height:2lh; overflow:auto; overflow-wrap:anywhere; font:700 var(--fs-code)/1.5 var(--mono); }
+    .pw sup { font-size:var(--fs-meta); line-height:0; }
     .chips { display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start; gap:8px; overflow:auto; }
     #dv { height:106px; padding:5px; margin:-5px; scroll-padding:5px; }
     #dv:has(button) { display:grid; grid-template-columns:repeat(auto-fill,minmax(max(calc((100% - 40px) / 6),44px,var(--cell)),1fr)); grid-auto-rows:44px; }
@@ -71,11 +73,11 @@
     #dv .paired { box-shadow:inset 0 0 0 2px var(--orange); }
     #dv [aria-pressed=true] { background:var(--ink); color:white; }
     .feedback { margin-top:12px; min-height:2lh; font-size:var(--fs-hint); }
-    #pair { font:700 18px/1.4 var(--mono); }
+    #pair { font:700 var(--fs-code)/1.5 var(--mono); }
     #pair:not(:empty) + #nd,#pair:empty { display:none; }
     #nd { margin:0; }
-    #fc { height:34px; }
-    #fc b { padding:2px 8px; border-radius:7px; font:700 20px/1.3 var(--mono); }
+    #fc { flex:1; font:700 var(--fs-code)/1.5 var(--mono); }
+    #fc b { padding:4px 8px; border-radius:7px; }
     #nf { min-height:2lh; }
     @container (max-width:360px) {
       .feedback,#nf { min-height:3lh; }
@@ -103,12 +105,11 @@
       .number-entry,.results { grid-template-columns:100%; padding:var(--pad); }
       .examples { grid-area:auto; justify-content:center; }
       #msg { min-height:1lh; }
-      #n { font-size:clamp(24px,7vw,var(--fs-hero)); }
       .results section:first-child { padding:0 0 16px; }
       .factors { border:0; border-top:1px solid #30323620; padding:16px 0 0; }
     }
     @media(max-width:380px) {
-      #msg { min-height:2lh; }
+      #msg { min-height:2lh; display:grid; align-items:center; }
     }
   </style>
   <script src="/assets/js/metrika.js" defer></script>
@@ -173,8 +174,10 @@
         </section>
         <section class="factors" aria-labelledby="factors-title">
           <h2 id="factors-title">Простые множители <span id="cf"></span></h2>
-          <div class="pw" id="pw" aria-live="polite"></div>
-          <div class="chips" id="fc"></div>
+          <div class="factor-values">
+            <div class="pw" id="pw" aria-live="polite"></div>
+            <div class="chips" id="fc"></div>
+          </div>
           <p class="note" id="nf"></p>
         </section>
       </div>
