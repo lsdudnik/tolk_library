@@ -5,7 +5,7 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
 .step-line .step i { font-size: var(--fs-hint); }
 .field { min-width: 0; grid-column: 1 / -1; }
 @media (min-width: 901px) {
-  .settings { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); gap: 12px 24px; }
+  .settings { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); column-gap: 24px; }
   .levels, .counts { grid-column: auto; }
 }
 .field > span, .field-head > span {
@@ -15,7 +15,8 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
   font: 500 var(--fs-hint)/1.55 var(--body);
 }
 .field-head, .setup-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; }
-.setup-footer { margin-bottom: 16px; }
+.settings { margin-bottom: 16px; }
+.setup-footer { margin-bottom: 20px; }
 .setup-footer > div { flex: 1 1 22rem; }
 .select-all {
   display: inline-flex;
@@ -179,21 +180,18 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
   .select-arrow, .flip-inner { transition: none; }
 }
 @media (min-width: 901px) and (max-height: 800px) {
-  #setup { padding-block: 16px; }
-  .settings { row-gap: 8px; margin: 8px 0 12px; }
-  .field > span, .field-head > span, .select-all { margin-bottom: 4px; }
   .select-trigger, .choice-group button { min-height: 44px; }
   #sound-chips { row-gap: 4px; }
   .choice-group .chip { min-height: 36px; }
-  .setup-footer { margin-bottom: 8px; }
 }
 @media (max-width: 800px) {
   #level-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .choice-group { gap: 6px; }
-  .field > span, .field-head > span { margin-bottom: 4px; }
-  .setup-footer { gap: 4px; margin-bottom: 8px; }
+  .field > span, .field-head > span, .select-all { margin-bottom: 4px; }
+  .settings { margin-bottom: 10px; }
+  .setup-footer { gap: 4px; margin-bottom: 12px; }
   .setup-footer > div { flex-basis: 100%; }
   #reset { padding-inline: 0; }
   .choice-group button { min-height: 44px; padding-block: 3px; }
