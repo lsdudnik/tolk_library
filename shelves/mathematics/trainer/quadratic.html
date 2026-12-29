@@ -228,6 +228,17 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:820px}li{margin:0 0 6px}.q ol{
  tbody tr:hover{background:var(--line)}
 }
 .print-head{display:none}
+@media print{
+ body:has(.is-report){page:quadratic-report}
+}
+@page quadratic-report{
+ @top-left{content:""}
+ @top-center{content:""}
+ @top-right{content:""}
+ @bottom-left{content:""}
+ @bottom-center{content:""}
+ @bottom-right{content:""}
+}
 @media print{body{background:#fff}#site-header,#site-footer,#tolk-cookie-banner,#nav,#fullscreen,.bar,.noprint{display:none!important}.print-head{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 18px;color:var(--ink);font:500 16px/1.15 var(--head);letter-spacing:-.03em;text-transform:uppercase}.print-head img{width:36px;height:36px}.tm{display:block;width:100%;margin:0}.card{box-shadow:none;border:0;min-height:0;padding:0}.leg{font-size:var(--fs-meta);border-top:1px solid var(--bd);padding-top:12px;margin-top:14px}.leg>b{font-size:var(--fs-body);display:block;margin-bottom:6px}th{background:#fff}}
 </style>
 <script type="application/ld+json">
