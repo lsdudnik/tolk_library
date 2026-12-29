@@ -1,3 +1,4 @@
+body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
 #app { --orange-ink: #A14214; }
 .step-line .step i { font-size: var(--fs-hint); }
 .field { min-width: 0; grid-column: 1 / -1; }
