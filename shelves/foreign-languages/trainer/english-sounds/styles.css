@@ -15,7 +15,6 @@ body #top header.intro h1 { font-size: clamp(1.5rem, 5vw, var(--fs-title)); }
 .field-head, .setup-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; }
 .setup-footer { margin-bottom: 16px; }
 .setup-footer > div { flex: 1 1 22rem; }
-.mode-note { margin: 4px 0 0; color: var(--ink-soft); font: var(--fs-hint)/1.55 var(--body); }
 .select-all {
   display: inline-flex;
   gap: 6px;
