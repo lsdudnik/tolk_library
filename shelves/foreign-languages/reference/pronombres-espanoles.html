@@ -34,6 +34,7 @@
 <script src="/assets/js/metrika.js" defer></script>
 <style>
   :root {
+    --heading-panel: clamp(18px, 2vw, 20px);
     --fs-title: 28px;
     --fs-body: 16px;
     --fs-hint: 14px;
@@ -42,19 +43,19 @@
     --fs-hero: 32px;
     --body-font: 'Geologica', system-ui, sans-serif;
     --heading-font: 'Unbounded', system-ui, sans-serif;
-    --gunmetal: #2D3142;
-    --payne: #4F5D75;
+    --gunmetal: #303236;
+    --payne: #52555A;
     --silver: #BFC0C0;
     --white: #FFFFFF;
-    --coral: #EF8354;
-    --coral-soft: rgba(239, 131, 84, 0.12);
-    --coral-border: rgba(239, 131, 84, 0.38);
+    --coral: #F68352;
+    --coral-soft: rgba(246, 131, 82, 0.12);
+    --coral-border: rgba(246, 131, 82, 0.38);
     --bg: #F4F5F7;
     --surface: #FFFFFF;
     --surface-muted: #F8F9FB;
     --border: #E2E5E9;
-    --text: #2D3142;
-    --text-muted: #5B667A;
+    --text: #303236;
+    --text-muted: #52555A;
     --shadow: 0 6px 22px rgba(45, 49, 66, 0.07);
     --radius: 16px;
   }
@@ -145,7 +146,7 @@
   .form-chip:focus-visible,
   .btn-listen-all:focus-visible,
   .example-es:focus-visible {
-    outline: 2px solid rgba(239, 131, 84, 0.55);
+    outline: 2px solid rgba(246, 131, 82, 0.55);
     outline-offset: 2px;
   }
 
@@ -168,7 +169,7 @@
   /* Tabs / Columns bar */
   .tabs-bar {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 16px;
   }
@@ -207,9 +208,7 @@
     font-size: var(--fs-hint);
     font-weight:600;
     line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
   }
 
   .tab-btn .tab-sub {
@@ -250,21 +249,21 @@
   }
 
   .panel-title-wrap h2 {
-    font-size: var(--fs-body);
-    font-weight:600;
+    font-size: var(--heading-panel);
+    font-weight:500;
     color: var(--gunmetal);
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    line-height: 1.55;
+    line-height: 1.25;
   }
 
   .case-badge {
     font-size: var(--fs-meta);
     font-weight:600;
     background: var(--coral-soft);
-    color: #B84D20;
+    color: #A14214;
     border: 1px solid var(--coral-border);
     padding: 4px 10px;
     border-radius: 999px;
@@ -296,14 +295,14 @@
 
   .btn-listen-all:hover {
     border-color: var(--coral);
-    color: #B84D20;
-    background: rgba(239, 131, 84, 0.08);
+    color: #A14214;
+    background: rgba(246, 131, 82, 0.08);
   }
 
   /* Case / Grammar notes */
   .notes-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 12px;
     margin-bottom: 18px;
   }
@@ -311,17 +310,16 @@
   .note-box {
     background: var(--surface-muted);
     border: 1px solid var(--border);
-    border-left: 4px solid var(--payne);
     border-radius: 12px;
     padding: 12px 14px;
     font-size: var(--fs-hint);
-    color: #3E4558;
+    color: #4D4F54;
     line-height: 1.55;
   }
 
   .note-box.trap {
-    border-left-color: var(--coral);
-    background: rgba(239, 131, 84, 0.05);
+    border-color: var(--coral-border);
+    background: rgba(246, 131, 82, 0.05);
   }
 
   .note-box strong {
@@ -329,7 +327,7 @@
   }
 
   .note-box em {
-    color: #4A5268;
+    color: #52555A;
   }
 
   /* Tables */
@@ -417,14 +415,14 @@
   }
 
   .form-chip.trap {
-    background: rgba(239, 131, 84, 0.1);
-    border-color: rgba(239, 131, 84, 0.32);
-    color: #A34318;
+    background: rgba(246, 131, 82, 0.1);
+    border-color: rgba(246, 131, 82, 0.32);
+    color: #A14214;
   }
 
   .form-chip.trap:hover {
-    background: rgba(239, 131, 84, 0.18);
-    border-color: rgba(239, 131, 84, 0.45);
+    background: rgba(246, 131, 82, 0.18);
+    border-color: rgba(246, 131, 82, 0.45);
   }
 
   .chip-tag {
@@ -435,12 +433,8 @@
     letter-spacing: 0.02em;
   }
 
-  .speak-icon {
-    font-size: var(--fs-meta);
-    opacity: 0.55;
-    line-height: 1;
-    flex: 0 0 auto;
-  }
+  .speak-icon { flex: 0 0 18px; opacity: .75; display: inline-flex; align-items: center; }
+  .speak-icon svg { width: 18px; height: 18px; }
 
   .example-es {
     font-weight: 600;
@@ -457,13 +451,13 @@
   }
 
   .example-es:hover {
-    background: rgba(239, 131, 84, 0.08);
+    background: rgba(246, 131, 82, 0.08);
   }
 
   .example-es .hl {
-    color: #C4521D;
+    color: #A14214;
     font-weight:600;
-    background: rgba(239, 131, 84, 0.1);
+    background: rgba(246, 131, 82, 0.1);
     padding: 0 2px;
     border-radius: 4px;
     box-decoration-break: clone;
@@ -488,7 +482,7 @@
   }
 
   .overview-cell:focus-visible {
-    outline: 2px solid rgba(239, 131, 84, 0.55);
+    outline: 2px solid rgba(246, 131, 82, 0.55);
     outline-offset: -2px;
   }
 
@@ -500,19 +494,19 @@
   }
 
   .overview-form.trap {
-    color: #B84D20;
+    color: #A14214;
   }
 
   .overview-hint {
     font-size: var(--fs-hint);
-    color: #7A8496;
+    color: #6F7378;
     margin-top: 10px;
   }
 
   .overview-extras {
     margin-top: 14px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 12px;
   }
 
@@ -523,7 +517,7 @@
     padding: 12px 14px;
     font-size: var(--fs-hint);
     line-height: 1.5;
-    color: #3E4558;
+    color: #4D4F54;
   }
 
   .extra-card strong {
@@ -565,29 +559,82 @@
     padding: 0 4px;
     text-align: center;
     font-size: var(--fs-meta);
-    color: #6E788A;
+    color: #6F7378;
     line-height: 1.5;
   }
 
-  @media (max-width: 1100px) {
-    .tabs-bar {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  /* Topic navigation keeps the existing rounded cards; compact windows use one disclosure. */
+  .topics-region { position: relative; margin-bottom: 16px; }
+  .tabs-bar { margin: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .topics-toggle { display: none; }
+  .tab-btn { min-height: 44px; box-shadow: none; }
+  .tab-btn[data-tab="overview"] { grid-column: span 2; }
+  .tab-btn:hover { transform: none; }
+  .tab-btn.active { box-shadow: none; }
+  .tab-btn .tab-title { font-size: var(--fs-body); }
+  .btn-listen-all { min-height: 44px; min-width: min(248px, 100%); font-family: inherit; font-size: var(--fs-body); white-space: normal; }
+  .form-chip, .example-es, .overview-cell { min-height: 44px; }
+  .example-es { margin: 0; padding: 6px 0; width: fit-content; align-items: center; }
+  .form-chip:active { transform: none; }
+  .panel-header { gap: 12px; margin-bottom: 16px; }
+  .panel-title-wrap { flex-basis: 260px; }
+  .case-badge { font-family: var(--body-font); line-height: 1.4; }
+  .note-box { border: 0; border-radius: 10px; }
+  .note-box.trap { border: 0; }
+  .notes-grid, .overview-extras { gap: 8px; }
+  .notes-grid { margin-bottom: 16px; }
+  .overview-table { min-width: 820px; }
+  .overview-table th { white-space: normal; }
+  .overview-table td { min-width: 64px; }
+  .overview-table .person-cell { min-width: 66px; }
+  .overview-table td[role=button] { min-height: 44px; }
+  .table-wrap:focus-visible, .topics-toggle:focus-visible,
+  .tab-btn:focus-visible, .btn-listen-all:focus-visible,
+  .form-chip:focus-visible, .example-es:focus-visible { outline: 2px solid #A14214; outline-offset: 2px; }
+  @media (max-width: 900px), (max-height: 800px) {
+    .topics-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center;
+      gap: 16px; min-height: 44px; padding: 8px 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; color: var(--text);
+      font: 600 var(--fs-body)/1.4 var(--body-font); cursor: pointer; text-align: left; }
+    .topics-toggle::after { content: ""; width: 8px; height: 8px; flex: 0 0 auto;
+      border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-right: 4px; }
+    .topics-toggle[aria-expanded=true]::after { transform: rotate(225deg); }
+    .tabs-bar { display: none; position: absolute; top: calc(100% + 4px); inset-inline: 0;
+      z-index: 8; padding: 8px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow);
+      grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-height: 55dvh; overflow: auto; }
+    .topics-toggle[aria-expanded=true] + .tabs-bar { display: grid; }
+    .tab-btn[data-tab="overview"] { grid-column: auto; }
   }
-
   @media (max-width: 680px) {
     body { padding: 16px 10px 36px; }
+    .app > header { margin-bottom: 16px; gap: 8px; }
+    .title-block .material-lead { margin-top: 8px; }
+    .audio-hint { background: transparent; border: 0; padding: 0; }
     .panel { padding: 14px; }
     .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tab-btn[data-tab="overview"] { grid-column: span 2; }
+    .panel-header { padding-bottom: 12px; margin-bottom: 12px; gap: 8px; }
+    .panel-title-wrap h2 { align-items: flex-start; gap: 6px; }
+    .case-badge { padding: 3px 8px; }
+    .notes-grid { gap: 8px; margin-bottom: 12px; }
+    .note-box { padding: 8px 10px; }
     .table-wrap { border-radius: 12px; }
-    table { min-width: 580px; }
-    thead th, tbody td { padding: 10px 10px; }
+    .detail-wrap { border: 0; overflow: visible; background: transparent; }
+    .detail-table { min-width: 0; display: block; }
+    .detail-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .detail-table tbody { display: grid; gap: 0; }
+    .detail-table tr { display: grid; min-width: 0; gap: 4px; padding-block: 12px; border-top: 1px solid var(--border); }
+    .detail-table td { display: block; min-width: 0; width: auto; padding: 0; border: 0; white-space: normal; }
+    .detail-table td:not(:first-child):not(:last-child)::before { content: attr(data-label); display: block; font-size: var(--fs-hint); color: var(--text-muted); margin-bottom: 2px; }
+    .detail-table .person-cell { font-weight:600; }
+    .detail-table tr:hover { background: transparent; }
+    .form-chip { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+    .example-ru { margin-top: 0; }
+    .overview-table th, .overview-table td { padding: 10px; }
   }
-
-  @media (max-width: 420px) {
-    .header-actions { width: 100%; }
-    .btn-overview { width: 100%; justify-content: center; }
-    .audio-hint { width: 100%; }
+  @media (max-width: 360px) { .tabs-bar { grid-template-columns: 1fr; } .tab-btn[data-tab="overview"] { grid-column: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    .app button, .app [data-speak] { transition: none; }
   }
 </style>
 </head>
@@ -599,12 +646,14 @@
       <p class="material-lead">Личные, возвратные, притяжательные и другие испанские местоимения — по таблицам, с примерами и озвучкой.</p>
     </div>
     <div class="header-actions">
-      <button id="overviewBtn" class="btn-overview" type="button" aria-pressed="false">⊞ Общая таблица</button>
-      <div class="audio-hint">🔊 Клик по форме или примеру — озвучка (es-ES)</div>
+      <div class="audio-hint">Клик по форме или примеру — озвучка (es-ES)</div>
     </div>
   </header>
 
-  <nav data-embed-workspace id="tabsBar" class="tabs-bar" aria-label="Категории местоимений"></nav>
+  <div class="topics-region" data-embed-workspace>
+    <button id="topicsToggle" class="topics-toggle" type="button" aria-expanded="false" aria-controls="tabsBar">Темы</button>
+    <nav id="tabsBar" class="tabs-bar" aria-label="Категории местоимений"></nav>
+  </div>
 
   <main id="panel" class="panel" aria-live="polite"></main>
 
@@ -786,8 +835,21 @@
   let activeTab = "cd";
   let showOverview = false;
   let queueTimer = null;
+  let speechGeneration = 0;
+  let queueActive = false;
+
+  function setQueueActive(active) {
+    queueActive = active;
+    const button = document.getElementById("listenAllBtn");
+    if (button) {
+      button.textContent = active ? "Остановить озвучку" : "Озвучить все примеры";
+      button.setAttribute("aria-label", active ? "Остановить озвучку" : "Озвучить все примеры в разделе");
+    }
+  }
 
   function stopSpeech() {
+    speechGeneration++;
+    setQueueActive(false);
     if (queueTimer) {
       clearTimeout(queueTimer);
       queueTimer = null;
@@ -811,9 +873,12 @@
   function speakQueue(items) {
     if (!("speechSynthesis" in window) || !items || !items.length) return;
     stopSpeech();
+    const generation = speechGeneration;
+    setQueueActive(true);
     let idx = 0;
     const next = () => {
-      if (idx >= items.length) return;
+      if (generation !== speechGeneration) return;
+      if (idx >= items.length) { setQueueActive(false); return; }
       const clean = String(items[idx]).replace(/→/g, ". ").replace(/\s+/g, " ").trim();
       idx += 1;
       if (!clean) {
@@ -823,8 +888,8 @@
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = "es-ES";
       u.rate = 0.85;
-      u.onend = () => { queueTimer = setTimeout(next, 260); };
-      u.onerror = () => { queueTimer = setTimeout(next, 120); };
+      u.onend = () => { if (generation === speechGeneration) queueTimer = setTimeout(next, 260); };
+      u.onerror = () => { if (generation === speechGeneration) queueTimer = setTimeout(next, 120); };
       window.speechSynthesis.speak(u);
     };
     next();
@@ -881,32 +946,53 @@
       .trim();
   }
 
-  function renderTabs() {
-    const bar = document.getElementById("tabsBar");
-    bar.innerHTML = TABS.map((t) => `
-      <button
-        class="tab-btn ${!showOverview && activeTab === t.id ? "active" : ""}"
-        data-tab="${escapeHtml(t.id)}"
-        type="button"
-        aria-pressed="${!showOverview && activeTab === t.id ? "true" : "false"}"
-      >
-        <span class="tab-title">${escapeHtml(t.title)}</span>
-        <span class="tab-sub">${escapeHtml(t.sub)}</span>
-      </button>
-    `).join("");
+  const bar = document.getElementById("tabsBar");
+  const topicsToggle = document.getElementById("topicsToggle");
+  const compact = window.matchMedia("(max-width: 900px), (max-height: 800px)");
+  function closeTopics(focus = false) {
+    topicsToggle.setAttribute("aria-expanded", "false");
+    if (focus) topicsToggle.focus({ preventScroll: true });
+  }
+  topicsToggle.addEventListener("click", () => {
+    topicsToggle.setAttribute("aria-expanded", String(topicsToggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && topicsToggle.getAttribute("aria-expanded") === "true") closeTopics(true);
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".topics-region")) closeTopics();
+  });
+  compact.addEventListener("change", () => {
+    const wasInBar = bar.contains(document.activeElement);
+    closeTopics(compact.matches && wasInBar);
+  });
 
-    bar.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
+  function renderTabs() {
+    if (!bar.children.length) {
+      bar.innerHTML = [...TABS, { id: "overview", title: "Общая таблица", sub: "основные формы" }].map((t) => `
+        <button class="tab-btn" data-tab="${escapeHtml(t.id)}" type="button" aria-pressed="false">
+          <span class="tab-title">${escapeHtml(t.title)}</span>
+          <span class="tab-sub">${escapeHtml(t.sub)}</span>
+        </button>
+      `).join("");
+      bar.addEventListener("click", (event) => {
+        const btn = event.target.closest(".tab-btn");
+        if (!btn) return;
         stopSpeech();
-        showOverview = false;
-        activeTab = btn.dataset.tab;
-        const overviewBtn = document.getElementById("overviewBtn");
-        overviewBtn.classList.remove("active");
-        overviewBtn.setAttribute("aria-pressed", "false");
+        showOverview = btn.dataset.tab === "overview";
+        if (!showOverview) activeTab = btn.dataset.tab;
+        if (compact.matches) closeTopics(true);
         renderTabs();
         renderPanel();
       });
+    }
+    const id = showOverview ? "overview" : activeTab;
+    bar.querySelectorAll(".tab-btn").forEach((btn) => {
+      const active = btn.dataset.tab === id;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
+    topicsToggle.textContent = "Темы · " + (showOverview ? "Общая таблица" : TABS.find(t => t.id === activeTab).title);
   }
 
   function renderOverview() {
@@ -927,8 +1013,8 @@
           <p class="panel-desc">Нажмите на ячейку, чтобы услышать форму. Подробности и примеры — в соответствующей вкладке выше.</p>
         </div>
       </div>
-      <div class="table-wrap">
-        <table>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Сравнительная таблица местоимений">
+        <table class="overview-table">
           <thead>
             <tr>
               <th>Лицо</th>
@@ -979,7 +1065,7 @@
         speak(speakText);
         const prev = document.getElementById("overviewPreview");
         if (prev) {
-          prev.innerHTML = `<span class="es">🔊 ${escapeHtml(info)}</span><span class="ru">Для примеров и правил откройте соответствующую вкладку</span>`;
+          prev.innerHTML = `<span class="es">${escapeHtml(info)}</span><span class="ru">Для примеров и правил откройте соответствующую вкладку</span>`;
         }
       };
       cell.addEventListener("click", activate);
@@ -1000,7 +1086,7 @@
       return `
         <button class="form-chip ${f.trap ? "trap" : ""}" type="button" data-speak="${escapeHtml(speakText)}" aria-label="Озвучить: ${escapeHtml(speakText)}">
           <span>${label}${tag}</span>
-          <span class="speak-icon" aria-hidden="true">🔊</span>
+          <span class="speak-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span>
         </button>
       `;
     }).join("");
@@ -1027,7 +1113,7 @@
           ${r.neutral
             ? `<button class="form-chip trap" type="button" data-speak="${escapeHtml(getSpeakValue(r.neutral))}" aria-label="Озвучить: ${escapeHtml(r.neutral)}">
                 <span>${escapeHtml(r.neutral)}</span>
-                <span class="speak-icon" aria-hidden="true">🔊</span>
+                <span class="speak-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span>
               </button>`
             : `<span class="text-muted">—</span>`}
         </td>
@@ -1042,7 +1128,7 @@
           <td>
             <div class="example-es" data-speak="${escapeHtml(r.exEs)}" role="button" tabindex="0" aria-label="Озвучить пример: ${escapeHtml(r.exEs)}">
               <span>${highlightText(r.exEs, r.hl)}</span>
-              <span class="speak-icon" aria-hidden="true">🔊</span>
+              <span class="speak-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span>
             </div>
             <div class="example-ru">${escapeHtml(r.exRu)}</div>
           </td>
@@ -1056,11 +1142,11 @@
           <h2>${escapeHtml(tab.title)} <span class="case-badge">${escapeHtml(tab.caseLabel)}</span></h2>
           <p class="panel-desc">${escapeHtml(tab.desc)}</p>
         </div>
-        <button class="btn-listen-all" id="listenAllBtn" type="button" aria-label="Озвучить все примеры в разделе">🔊 Озвучить все примеры</button>
+        <button class="btn-listen-all" id="listenAllBtn" type="button" aria-label="Озвучить все примеры в разделе">Озвучить все примеры</button>
       </div>
       <div class="notes-grid">${notesHtml}</div>
-      <div class="table-wrap">
-        <table>
+      <div class="table-wrap detail-wrap">
+        <table class="detail-table" role="table">
           <thead>
             <tr>${tab.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
           </thead>
@@ -1068,6 +1154,16 @@
         </table>
       </div>
     `;
+
+    panel.querySelectorAll(".detail-table tr").forEach(row => {
+      row.setAttribute("role", "row");
+      Array.from(row.cells).forEach((cell, index) => {
+        cell.setAttribute("role", cell.tagName === "TH" ? "columnheader" : "cell");
+        cell.dataset.label = tab.headers[index];
+      });
+    });
+    panel.querySelector(".detail-table tbody").setAttribute("role", "rowgroup");
+    panel.querySelector(".detail-table thead").setAttribute("role", "rowgroup");
 
     panel.querySelectorAll("[data-speak]").forEach((el) => {
       const activate = () => {
@@ -1088,19 +1184,11 @@
     const listenAllBtn = document.getElementById("listenAllBtn");
     if (listenAllBtn) {
       listenAllBtn.addEventListener("click", () => {
-        speakQueue(tab.rows.map((r) => r.exEs));
+        if (queueActive) stopSpeech();
+        else speakQueue(tab.rows.map((r) => r.exEs));
       });
     }
   }
-
-  document.getElementById("overviewBtn").addEventListener("click", (e) => {
-    stopSpeech();
-    showOverview = !showOverview;
-    e.currentTarget.classList.toggle("active", showOverview);
-    e.currentTarget.setAttribute("aria-pressed", showOverview ? "true" : "false");
-    renderTabs();
-    renderPanel();
-  });
 
   renderTabs();
   renderPanel();

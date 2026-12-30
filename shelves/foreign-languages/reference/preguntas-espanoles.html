@@ -34,6 +34,7 @@
 <script src="/assets/js/metrika.js" defer></script>
 <style>
   :root {
+    --heading-panel: clamp(18px, 2vw, 20px);
     --fs-title: 28px;
     --fs-body: 16px;
     --fs-hint: 14px;
@@ -46,9 +47,9 @@
     --payne: #4F5D75;
     --silver: #BFC0C0;
     --white: #FFFFFF;
-    --coral: #EF8354;
-    --coral-soft: rgba(239, 131, 84, 0.12);
-    --coral-border: rgba(239, 131, 84, 0.38);
+    --coral: #F68352;
+    --coral-soft: rgba(246, 131, 82, 0.12);
+    --coral-border: rgba(246, 131, 82, 0.38);
     --bg: #F4F5F7;
     --surface: #FFFFFF;
     --surface-muted: #F8F9FB;
@@ -123,7 +124,7 @@
   .btn-overview:hover { border-color: #9AA6B8; background: #FBFCFD; }
   .btn-overview:focus-visible, .tab-btn:focus-visible, .form-chip:focus-visible,
   .btn-listen-all:focus-visible, .example-es:focus-visible {
-    outline: 2px solid rgba(239, 131, 84, 0.55);
+    outline: 2px solid rgba(246, 131, 82, 0.55);
     outline-offset: 2px;
   }
   .btn-overview.active { background: var(--gunmetal); color: var(--white); border-color: var(--gunmetal); }
@@ -227,7 +228,7 @@
     white-space: nowrap;
     flex: 0 0 auto;
   }
-  .btn-listen-all:hover { border-color: var(--coral); color: #B84D20; background: rgba(239, 131, 84, 0.08); }
+  .btn-listen-all:hover { border-color: var(--coral); color: #B84D20; background: rgba(246, 131, 82, 0.08); }
 
   .notes-grid {
     display: grid;
@@ -245,7 +246,7 @@
     color: #3E4558;
     line-height: 1.55;
   }
-  .note-box.mark { border-left-color: var(--coral); background: rgba(239, 131, 84, 0.05); }
+  .note-box.mark { border-left-color: var(--coral); background: rgba(246, 131, 82, 0.05); }
   .note-box strong { color: var(--gunmetal); }
   .note-box em { color: #4A5268; }
 
@@ -296,8 +297,8 @@
   }
   .form-chip:hover { border-color: #9AA6B8; background: #EEF2F6; }
   .form-chip:active { transform: translateY(1px); }
-  .form-chip.mark { background: rgba(239, 131, 84, 0.1); border-color: rgba(239, 131, 84, 0.32); color: #A34318; }
-  .form-chip.mark:hover { background: rgba(239, 131, 84, 0.18); border-color: rgba(239, 131, 84, 0.45); }
+  .form-chip.mark { background: rgba(246, 131, 82, 0.1); border-color: rgba(246, 131, 82, 0.32); color: #A34318; }
+  .form-chip.mark:hover { background: rgba(246, 131, 82, 0.18); border-color: rgba(246, 131, 82, 0.45); }
   .speak-icon { font-size: var(--fs-meta); opacity: 0.55; line-height: 1; flex: 0 0 auto; }
 
   .reg-pill {
@@ -313,7 +314,7 @@
     line-height: 1.2;
     vertical-align: middle;
   }
-  .reg-col { background: var(--coral-soft); color: #9e3d12; border: 1px solid rgba(239, 131, 84, 0.35); }
+  .reg-col { background: var(--coral-soft); color: #9e3d12; border: 1px solid rgba(246, 131, 82, 0.35); }
 
   .example-es {
     font-weight: 600;
@@ -328,11 +329,11 @@
     transition: background 0.14s ease, color 0.14s ease;
     line-height: 1.45;
   }
-  .example-es:hover { background: rgba(239, 131, 84, 0.08); }
+  .example-es:hover { background: rgba(246, 131, 82, 0.08); }
   .example-es .hl {
     color: #C4521D;
     font-weight:600;
-    background: rgba(239, 131, 84, 0.1);
+    background: rgba(246, 131, 82, 0.1);
     padding: 0 2px;
     border-radius: 4px;
     box-decoration-break: clone;
@@ -393,7 +394,7 @@
     font: inherit;
     width: 100%;
   }
-  .ov-item:hover { border-color: var(--coral); background: rgba(239, 131, 84, 0.06); }
+  .ov-item:hover { border-color: var(--coral); background: rgba(246, 131, 82, 0.06); }
   .ov-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .ov-q { font-weight:600; font-size: var(--fs-body); color: var(--gunmetal); line-height: 1.4; }
   .ov-m { font-size: var(--fs-hint); color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
@@ -440,6 +441,82 @@
     .btn-overview { width: 100%; justify-content: center; }
     .audio-hint { width: 100%; }
   }
+  /* Compact navigation and responsive group/row composition. */
+  .app { max-width: 1200px; }
+  html { scrollbar-gutter: stable; }
+  .app > header { gap: 8px; margin-bottom: 12px; }
+  .app h1,.app h2,.app h3 { font-weight: 500; letter-spacing: -.03em; }
+  .audio-hint { font-size:var(--fs-hint); }
+  .topic-navigation { position: relative; margin-bottom: 12px; }
+  .tabs-bar { grid-template-columns: repeat(7,minmax(0,1fr)); margin: 0; gap: 4px; }
+  .tab-btn, #topicsToggle { font: 600 var(--fs-body)/1.3 var(--body-font); min-height: 44px; text-align:center; padding: 8px 4px; }
+  .tab-btn .tab-title { font-size: var(--fs-body); white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; }
+  .tab-btn .tab-sub { font-size: var(--fs-meta); }
+  .tab-btn:hover { background: var(--coral-soft); transform:none; }
+  .tab-btn.active { background: #303236; color:#fff; box-shadow:none; }
+  #topicsToggle { display:none; appearance:none; border:1px solid var(--border); border-radius:12px; background:var(--surface); cursor:pointer; }
+  #topicsToggle:hover { background:var(--surface-muted); }
+  .btn-listen-all { min-width:205px; }
+  .ov-item:last-child,.overview-grid .ov-item:nth-last-child(2):nth-child(odd) { border-bottom:0; }
+  .panel { padding:clamp(16px,3vw,22px); }
+  .panel-header { gap: 12px; margin-bottom:16px; padding-bottom:12px; }
+  .panel-title-wrap h2 { font-size: var(--heading-panel); line-height:1.25; }
+  .case-badge { font:600 var(--fs-meta)/1.4 var(--body-font); color:#B84D20; border:0; background:var(--coral-soft); border-radius:12px; padding:4px 8px; }
+  .notes-grid,.practice-grid { grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:12px; }
+  .note-box { border:0; padding:12px; border-radius:12px; }
+  .note-box.mark { background:var(--coral-soft); }
+  .table-wrap { background:var(--surface); }
+  table { min-width:0; table-layout:fixed; border-collapse:collapse; }
+  thead th { position:static; white-space:normal; text-transform:none; letter-spacing:0; }
+  th:first-child { width:22%; } th:nth-child(2) { width:20%; } th:nth-child(3) { width:33%; }
+  tbody td { vertical-align:top; }
+  tbody tr:hover { background:transparent; }
+  .form-chip,.btn-listen-all,.example-es { min-height:44px; border-radius:12px; max-width:100%; font-family:var(--body-font); }
+  .form-chip { padding:8px; margin:0; text-align:left; overflow-wrap:anywhere; }
+  .form-chip.mark { background:var(--coral-soft); }
+  .form-chip:active { transform:none; }
+  .example-es { margin:0; padding:8px 0; align-items:center; overflow-wrap:anywhere; }
+  .speak-icon { flex:0 0 18px; opacity:.75; display:inline-flex; align-items:center; }
+  .speak-icon svg { width:18px; height:18px; }
+  [data-say][aria-pressed=true], .btn-listen-all[aria-pressed=true] { background:var(--gunmetal); color:#fff; }
+  [data-say][aria-pressed=true] .hl { color:var(--gunmetal); background:var(--coral-soft); }
+  .ov-section + .ov-section { margin-top:16px; padding-top:16px; }
+  .ov-section-head { margin-bottom:4px; }
+  .ov-section-title { font-weight:600; text-wrap:balance; }
+  .ov-section-link { min-height:44px; color:#B84D20; padding:8px; }
+  .overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+  .ov-item { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:center; min-height:44px; padding:6px 0; border:0; border-bottom:1px solid var(--border); border-radius:0; background:transparent; }
+  .ov-item:hover { background:var(--coral-soft); }
+  .ov-top,.ov-q,.ov-m { min-width:0; overflow-wrap:anywhere; }
+  .ov-m { margin:0; }
+  .mini-card { padding:16px; }
+  .mini-card h3 { font-family:var(--heading-font); font-size:var(--fs-body); line-height:1.25; }
+  .app button:focus-visible,.example-es:focus-visible { outline:3px solid #B84D20; outline-offset:2px; }
+  @media(max-width:900px),(max-height:800px) {
+    #topicsToggle { display:flex; justify-content:space-between; align-items:center; width:100%; padding-inline:8px; text-align:left; color:var(--gunmetal); }
+    #topicsToggle::after { content:""; width:8px; height:8px; margin-right:4px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+    #topicsToggle[aria-expanded=true]::after { transform:rotate(225deg); }
+    .tabs-bar { display:none; position:absolute; top:100%; inset-inline:0; background:var(--surface); max-height:55dvh; overflow:auto; padding:8px; border-radius:12px; box-shadow:0 6px 12px #2D314226; z-index:5; }
+    #topicsToggle[aria-expanded=true]+.tabs-bar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tab-btn { text-align:left; padding:8px; }
+  }
+  @media(max-width:720px) {
+    .overview-grid { grid-template-columns:1fr; }
+    .overview-grid .ov-item:nth-last-child(2):nth-child(odd):not(:last-child) { border-bottom:1px solid var(--border); }
+    .table-wrap { border:0; border-radius:0; }
+    .table-wrap table,.table-wrap tbody { display:block; }
+    .table-wrap thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .table-wrap tr { display:grid; grid-template-columns:minmax(0,1fr); padding:12px 0; border-bottom:1px solid var(--border); gap:4px; }
+    .table-wrap tr:last-child { border:0; }
+    .table-wrap td { display:block; border:0; padding:0; min-width:0; overflow-wrap:anywhere; }
+    .note-cell { margin-top:4px; }
+    .note-cell::before { content:"Комментарий: "; font-weight:600; }
+    .example-ru { margin-top:0; }
+    .panel-title-wrap { flex-basis:auto; width:100%; }
+  }
+  @media(max-width:360px) { #topicsToggle[aria-expanded=true]+.tabs-bar { grid-template-columns:1fr; } }
+  @media(prefers-reduced-motion:reduce){ .app *, .app *::before, .app *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+
 </style>
 </head>
 <body>
@@ -450,12 +527,14 @@
       <p class="material-lead">Вопросительные слова и восклицания в испанском: значения, употребление, предлоги, косвенные вопросы и примеры с озвучкой.</p>
     </div>
     <div class="header-actions">
-      <button id="overviewBtn" class="btn-overview" type="button" aria-pressed="true">↩ К разделам</button>
-      <div class="audio-hint">🔊 Клик по форме или примеру — озвучка (es-ES)</div>
+      <div class="audio-hint">Клик по форме или примеру — озвучка (es-ES)</div>
     </div>
   </header>
 
-  <nav data-embed-workspace id="tabsBar" class="tabs-bar" aria-label="Группы вопросительных слов и восклицаний"></nav>
+  <div data-embed-workspace class="topic-navigation">
+    <button id="topicsToggle" type="button" aria-expanded="false" aria-controls="tabsBar" aria-label="Содержание">Общая таблица</button>
+    <nav id="tabsBar" class="tabs-bar" aria-label="Группы вопросительных слов и восклицаний"></nav>
+  </div>
 
   <main id="panel" class="panel" aria-live="polite"></main>
 
@@ -603,37 +682,56 @@
   let activeTab = "base";
   let showOverview = true;
   let queueTimer = null;
+  let speechVersion = 0;
+  let speechControl = null;
 
   function stopSpeech() {
+    speechVersion++;
+    if (speechControl) {
+      speechControl.setAttribute("aria-pressed", "false");
+      if (speechControl.id === "listenAllBtn") speechControl.textContent = "Озвучить примеры";
+      speechControl = null;
+    }
     if (queueTimer) { clearTimeout(queueTimer); queueTimer = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 
-  function speak(text) {
+  function speak(text, control) {
     if (!("speechSynthesis" in window) || !text) return;
+    if (speechControl === control) { stopSpeech(); return; }
     stopSpeech();
     const clean = String(text).replace(/→/g, ". ").replace(/\s+/g, " ").trim();
     if (!clean) return;
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = "es-ES";
     u.rate = 0.85;
+    speechControl = control;
+    control.setAttribute("aria-pressed", "true");
+    const version = speechVersion;
+    u.onend = u.onerror = () => { if (version === speechVersion) stopSpeech(); };
     window.speechSynthesis.speak(u);
   }
 
-  function speakQueue(items) {
+  function speakQueue(items, control) {
     if (!("speechSynthesis" in window) || !items || !items.length) return;
+    if (speechControl === control) { stopSpeech(); return; }
     stopSpeech();
+    speechControl = control;
+    control.setAttribute("aria-pressed", "true");
+    control.textContent = "Остановить озвучку";
+    const version = speechVersion;
     let idx = 0;
     const next = () => {
-      if (idx >= items.length) return;
+      if (version !== speechVersion) return;
+      if (idx >= items.length) { stopSpeech(); return; }
       const clean = String(items[idx]).replace(/→/g, ". ").replace(/\s+/g, " ").trim();
       idx += 1;
       if (!clean) { next(); return; }
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = "es-ES";
       u.rate = 0.85;
-      u.onend = () => { queueTimer = setTimeout(next, 260); };
-      u.onerror = () => { queueTimer = setTimeout(next, 120); };
+      u.onend = () => { if (version === speechVersion) queueTimer = setTimeout(next, 260); };
+      u.onerror = () => { if (version === speechVersion) queueTimer = setTimeout(next, 120); };
       window.speechSynthesis.speak(u);
     };
     next();
@@ -666,28 +764,48 @@
     return `<span class="reg-pill reg-col" title="Разговорная форма или оборот">Р</span>`;
   }
 
+  const topicToggle = document.getElementById("topicsToggle");
+  const tabsBar = document.getElementById("tabsBar");
+  const compactMenu = matchMedia("(max-width:900px),(max-height:800px)");
+  function closeTopics() { topicToggle.setAttribute("aria-expanded", "false"); }
+  topicToggle.addEventListener("click", () => {
+    topicToggle.setAttribute("aria-expanded", String(topicToggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".topic-navigation")) closeTopics();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && topicToggle.getAttribute("aria-expanded") === "true") {
+      closeTopics();
+      topicToggle.focus({preventScroll:true});
+    }
+  });
+  compactMenu.addEventListener("change", closeTopics);
+  function selectTopic(id, fromOverview = false) {
+    activeTab = id === "overview" ? activeTab : id;
+    showOverview = id === "overview";
+    stopSpeech();
+    closeTopics();
+    render();
+    const focusTarget = compactMenu.matches ? topicToggle : tabsBar.querySelector('[aria-pressed="true"]');
+    focusTarget?.focus({preventScroll:true});
+    if (fromOverview && tabsBar.parentElement.getBoundingClientRect().top < 0) {
+      tabsBar.parentElement.scrollIntoView({behavior: "auto",block: "nearest"});
+    }
+  }
   function renderTabs() {
-    const bar = document.getElementById("tabsBar");
-    bar.innerHTML = TABS.map((tab) => `
-      <button
-        type="button"
-        class="tab-btn ${!showOverview && activeTab === tab.id ? "active" : ""}"
-        data-tab="${escapeHtml(tab.id)}"
-        aria-pressed="${!showOverview && activeTab === tab.id}"
-        title="${escapeHtml(tab.caseLabel)}">
-        <span class="tab-title">${escapeHtml(tab.title)}</span>
-        <span class="tab-sub">${escapeHtml(tab.sub)}</span>
-      </button>
-    `).join("");
-
-    bar.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
-        showOverview = false;
-        stopSpeech();
-        render();
-      });
-    });
+    topicToggle.textContent = showOverview ? "Общая таблица" : TABS.find(t => t.id === activeTab).title;
+    topicToggle.setAttribute("aria-label", "Содержание: " + topicToggle.textContent);
+    tabsBar.innerHTML = [{id:"overview",title:"Общая таблица",sub:"",caseLabel:"Общая таблица"},...TABS].map((tab) => {
+      const selected = showOverview ? tab.id === "overview" : tab.id === activeTab;
+      return `
+        <button type="button" class="tab-btn ${selected ? "active" : ""}" data-tab="${escapeHtml(tab.id)}"
+          aria-pressed="${selected}" title="${escapeHtml(tab.caseLabel)}">
+          <span class="tab-title">${escapeHtml(tab.title)}</span>
+          ${tab.sub ? `<span class="tab-sub">${escapeHtml(tab.sub)}</span>` : ""}
+        </button>`;
+    }).join("");
+    tabsBar.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => selectTopic(btn.dataset.tab)));
   }
 
   function renderOverview() {
@@ -698,7 +816,7 @@
       <div class="panel-header">
         <div class="panel-title-wrap">
           <h2>Общая таблица <span class="case-badge">${all.length} форм</span></h2>
-          <p class="panel-desc">Все вопросительные слова и восклицания по группам. Нажмите на карточку или название группы, чтобы открыть раздел с примерами и комментариями.</p>
+          <p class="panel-desc">Все вопросительные слова и восклицания по группам. Нажмите на строку или название группы, чтобы открыть раздел с примерами и комментариями.</p>
         </div>
       </div>
 
@@ -733,11 +851,7 @@
 
     panel.querySelectorAll("[data-jump]").forEach((el) => {
       el.addEventListener("click", () => {
-        activeTab = el.dataset.jump;
-        showOverview = false;
-        stopSpeech();
-        render();
-        document.getElementById("tabsBar").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        selectTopic(el.dataset.jump, true);
       });
     });
   }
@@ -752,7 +866,7 @@
           <h2>${escapeHtml(tab.title)} <span class="case-badge">${escapeHtml(tab.caseLabel)}</span></h2>
           <p class="panel-desc">${escapeHtml(tab.desc)}</p>
         </div>
-        <button id="listenAllBtn" class="btn-listen-all" type="button" title="Озвучить все примеры по очереди">🔊 Озвучить примеры</button>
+        <button id="listenAllBtn" class="btn-listen-all" type="button" title="Озвучить все примеры по очереди" aria-pressed="false">Озвучить примеры</button>
       </div>
 
       <div class="notes-grid">
@@ -770,17 +884,17 @@
                 <td>
                   <button type="button" class="form-chip ${row.mark ? "mark" : ""}" data-say="${escapeHtml(row.form)}" aria-label="Озвучить: ${escapeHtml(row.form)}">
                     <span>${escapeHtml(row.form)}</span>
-                    <span class="speak-icon" aria-hidden="true">🔊</span>
+                    <span class="speak-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span>
                   </button>
                 </td>
                 <td>
                   ${row.reg === "col" ? `<div style="margin-bottom:6px;">${regPill(row.reg)}</div>` : ""}
-                  <div style="color:#3E4558; font-size:var(--fs-hint); line-height:1.5;">${escapeHtml(row.role)}</div>
+                  <div style="color:#303236; font-size:var(--fs-hint); line-height:1.5;">${escapeHtml(row.role)}</div>
                 </td>
                 <td>
                   <div class="example-es" data-say="${escapeHtml(row.ex)}" role="button" tabindex="0" aria-label="Озвучить пример: ${escapeHtml(row.ex)}">
                     <span>${highlightText(row.ex, row.hl)}</span>
-                    <span class="speak-icon" aria-hidden="true">🔊</span>
+                    <span class="speak-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></span>
                   </div>
                   <div class="example-ru">${escapeHtml(row.ru)}</div>
                 </td>
@@ -793,7 +907,8 @@
     `;
 
     panel.querySelectorAll("[data-say]").forEach((el) => {
-      const handler = () => speak(el.getAttribute("data-say"));
+      el.setAttribute("aria-pressed", "false");
+      const handler = () => speak(el.getAttribute("data-say"), el);
       el.addEventListener("click", handler);
       if (!el.matches("button")) {
         el.addEventListener("keydown", (e) => {
@@ -806,25 +921,15 @@
     });
 
     document.getElementById("listenAllBtn").addEventListener("click", () => {
-      speakQueue(tab.rows.map((r) => r.ex));
+      speakQueue(tab.rows.map((r) => r.ex), document.getElementById("listenAllBtn"));
     });
   }
 
   function render() {
     renderTabs();
-    const overviewBtn = document.getElementById("overviewBtn");
-    overviewBtn.classList.toggle("active", showOverview);
-    overviewBtn.setAttribute("aria-pressed", String(showOverview));
-    overviewBtn.textContent = showOverview ? "↩ К разделам" : "⊞ Общая таблица";
     if (showOverview) renderOverview();
     else renderTab();
   }
-
-  document.getElementById("overviewBtn").addEventListener("click", () => {
-    showOverview = !showOverview;
-    stopSpeech();
-    render();
-  });
 
   render();
 </script>
