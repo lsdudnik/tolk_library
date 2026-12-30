@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="description" content="Переводите проценты в дроби, находите процент от числа и число по проценту, считайте скидки и подорожания — с тренировкой до 10 верных ответов.">
-  <meta name="theme-color" content="#D8D6C9">
+  <meta name="theme-color" content="#F5F5F5">
   <title>Проценты — Толковая методичка</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/mathematics/practicum/percent.html">
   <meta property="og:type" content="article">
@@ -31,734 +31,331 @@
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <script src="/assets/js/site-chrome.js" defer></script>
   <style>
-    :root {
-      --bg: #D8D6C9;
-      --ink: #303236;
-      --mut: #52555A;
-      --card: #F5F5F5;
-      --line: rgba(48, 50, 54, .055);
-      --bd: rgba(48, 50, 54, .16);
-      --or: #E85416;
-      --or2: #F68352;
-      --or3: #F06B33;
-      --oi: #A14214;
-      --hover: #4D4F54;
-      --control: #6F7378;
-      --paper: rgba(216, 214, 201, .42);
-      --sage: #8A9A6B;
-      --wash: rgba(138, 154, 107, .15);
-      --tape: #1E8E7E;
-      --state: #C98A00;
-      --prog: #6A4FD1;
-      --ok: #1E8E5A;
-      --bad: #C54412;
-      --body: 'Geologica', sans-serif;
-      --mono: 'Anonymous Pro', monospace;
-      --head: 'Unbounded', sans-serif;
-      --fs-title: 28px;
-      --fs-body: 16px;
-      --fs-hint: 14px;
-      --fs-code: 14px;
-      --fs-meta: 12px;
-      --fs-hero: 36px
-    }
 
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100%
-    }
-
-    body {
-      background: var(--bg) repeating-linear-gradient(to bottom, transparent 0, transparent 24px, var(--line) 25px);
-      color: var(--ink);
-      font: 300 var(--fs-body)/1.55 var(--body);
-      overflow-x: hidden
-    }
-
-    .tm {
-      width: min(1440px, calc(100% - 64px));
-      margin: 8px auto 32px;
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-      transition: grid-template-columns .25s, gap .25s
-    }
-
-    .tm.nav-collapsed {
-      grid-template-columns: 52px minmax(0, 1fr);
-      gap: 16px
-    }
-
-    .tm:fullscreen {
-      width: 100%;
-      margin: 0;
-      padding: 24px;
-      background: var(--bg);
-      overflow: auto
-    }
-
-    #nav {
-      position: sticky;
-      top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px
-    }
-
-    .nav-toggle {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--bd);
-      border-radius: 6px;
-      background: var(--card);
-      color: var(--ink);
-      font:600 var(--fs-hint) var(--body);
-      text-align: left;
-      cursor: pointer
-    }
-
-    .nav-toggle:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 3px
-    }
-
-    .nav-toggle span {
-      color: var(--ink);
-      font:600 var(--fs-body) var(--body)
-    }
-
-    .nav-collapsed .nav-toggle {
-      justify-content: center;
-      padding: 10px 4px
-    }
-
-    .nav-collapsed .nav-toggle .label {
-      display: none
-    }
-
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px
-    }
-
-    #nav.collapsed .nav-list {
-      display: none
-    }
-
-    #nav .nav-list>button {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      text-align: left;
-      padding: 7px 10px;
-      border: 1px solid transparent;
-      border-radius: 6px;
-      background: none;
-      font: 500 var(--fs-hint) var(--body);
-      color: var(--mut);
-      cursor: pointer;
-      transition: .2s
-    }
-
-    #nav .nav-list>button b {
-      flex: 0 0 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1px solid var(--bd);
-      font:600 var(--fs-hint) var(--mono);
-      color: var(--ink)
-    }
-
-    #nav .nav-list>button:hover {
-      background: rgba(245, 245, 245, .7)
-    }
-
-    #nav .nav-list>button.seen b {
-      background: var(--paper);
-      border-color: var(--mut)
-    }
-
-    #nav .nav-list>button.on {
-      background: var(--card);
-      border-color: var(--bd);
-      color: var(--ink);
-      font-weight:600
-    }
-
-    #nav .nav-list>button.on b {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--card)
-    }
-
-    .main {
-      min-width: 0
-    }
-
-    .pbar {
-      height: 6px;
-      border-radius: 6px;
-      background: rgba(48, 50, 54, .12);
-      overflow: hidden;
-      margin-bottom: 12px
-    }
-
-    .pbar i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--or), var(--or2));
-      transition: width .5s
-    }
-
-    .card {
-      min-height: calc(100svh - 190px);
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 6px;
-      box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
-      padding: clamp(16px, 3vw, 36px);
-      animation: up .45s both;
-      display: flex;
-      flex-direction: column
-    }
-
-    .card>.body {
-      flex: 1
-    }
-
-    .top {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: flex-start
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--head);
-      letter-spacing: -.04em
-    }
-
-    h2 em {
-      font-style: normal;
-      color: var(--or);
-      margin-right: .35em
-    }
-
-    .lead {
-      font-size: var(--fs-body);
-      font-weight: 500;
-      max-width: 920px;
-      margin: 0 0 14px;
-      line-height: 1.65
-    }
-
-    p {
-      margin: 0 0 12px
-    }
-
-    .btn {
-      font:600 var(--fs-body)/1.55 var(--body);
-      padding: 10px 16px;
-      margin: 4px 8px 4px 0;
-      min-height: 44px;
-      border-radius: 6px;
-      border: 2px solid var(--control);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform .15s, background .2s
-    }
-
-    .btn:hover {
-      background: var(--paper);
-      border-color: var(--ink);
-      transform: translateY(-2px)
-    }
-
-    .btn.p {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--card)
-    }
-
-    .btn.p:hover {
-      background: var(--hover);
-      border-color: var(--hover)
-    }
-
-    .btn:disabled {
-      opacity: .35;
-      pointer-events: none
-    }
-
-    .btn:focus-visible,
-    .nav-toggle:focus-visible,
-    #nav .nav-list>button:focus-visible,
-    .chip:focus-visible,
-    summary:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 3px
-    }
-
-    .pn {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 20px;
-      flex-wrap: wrap
-    }
-
-    .tip {
-      background: var(--paper);
-      border-left: 5px solid var(--control);
-      border-radius: 6px;
-      padding: 10px 14px;
-      margin: 14px 0
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 6px 0 12px;
-      align-items: center
-    }
-
-    .chip {
-      font:600 var(--fs-body)/1.55 var(--body);
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 3px solid var(--control);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      transition: .2s
-    }
-
-    .chip.on {
-      background: var(--card);
-      border-color: var(--ink);
-      border-bottom-color: var(--sage);
-      color: var(--ink)
-    }
-
-    .chip:hover {
-      border-bottom-color: var(--or2);
-      transform: translateY(-3px)
-    }
-
-    .chip:active {
-      border-bottom-color: var(--or3)
-    }
-
-    .ctrl {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      align-items: center;
-      margin: 6px 0 12px;
-      font:600 var(--fs-hint)/1.45 var(--body);
-      color: var(--mut)
-    }
-
-    .ctrl input[type=range] {
-      accent-color: var(--ink);
-      width: 170px;
-      vertical-align: middle
-    }
-
-    .ctrl b {
-      color: var(--ink);
-      font:600 var(--fs-code)/1.45 var(--mono)
-    }
-
-    .ctrl input[type=number],
-    .ctrl select {
-      font:600 var(--fs-body)/1.55 var(--body);
-      padding: 6px 10px;
-      border: 2px solid var(--control);
-      border-radius: 6px;
-      background: var(--card);
-      color: var(--ink)
-    }
-
-    .msg {
-      margin: 8px 0;
-      font-weight:600;
-      font-size: var(--fs-body);
-      min-height: 1.5em
-    }
-
-    .ok {
-      color: var(--ok)
-    }
-
-    .bad {
-      color: var(--bad)
-    }
-
-    .q {
-      background: var(--wash);
-      border-radius: 6px;
-      padding: 12px 14px;
-      margin: 8px 0;
-      font-size: var(--fs-body)
-    }
-
-    .q:empty {
-      display: none
-    }
-
-    /* сетка 10x10 и шкалы */
-    .lab {
-      font:600 var(--fs-hint)/1.45 var(--body);
-      color: var(--mut);
-      margin: 10px 0 4px
-    }
-
-    .grid-example {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px 24px
-    }
-
-    .grid-example .grid100 {
-      flex: 1 1 min(100%, 280px);
-      min-width: 0
-    }
-
-    .grid-example .big {
-      flex: 1 1 280px;
-      min-width: 0
-    }
-
-    .grid100 {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(0, 1fr));
-      gap: 3px;
-      max-width: 420px;
-      padding: 8px;
-      border: 2px dashed var(--control);
-      border-radius: 10px;
-      background: var(--paper)
-    }
-
-    .cell100 {
-      aspect-ratio: 1;
-      border: 1.5px solid var(--tape);
-      border-radius: 4px;
-      background: var(--card);
-      cursor: pointer;
-      transition: transform .15s, background .2s;
-      padding: 0
-    }
-
-    .cell100:hover {
-      transform: scale(1.08);
-      background: var(--wash)
-    }
-
-    .cell100.on {
-      background: var(--or);
-      border-color: var(--oi)
-    }
-
-    .cell100.on:hover {
-      background: var(--or2)
-    }
-
-    .meter {
-      position: relative;
-      height: 36px;
-      border-radius: 8px;
-      border: 2px solid var(--tape);
-      background: var(--card);
-      overflow: hidden;
-      max-width: 680px;
-      margin: 6px 0 10px
-    }
-
-    .meter-fill {
-      height: 100%;
-      background: rgba(30, 142, 126, .26);
-      border-right: 2px solid var(--tape);
-      transition: width .35s
-    }
-
-    .meter-fill.alt {
-      background: rgba(48, 50, 54, .10);
-      border-right: 2px solid var(--tape)
-    }
-
-    .meter-txt {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      font:600 var(--fs-code)/1.45 var(--mono);
-      color: var(--ink)
-    }
-
-    /* дроби и формулы */
-    .fr {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 5px;
-      font:600 var(--fs-code)/1.12 var(--mono)
-    }
-
-    .fr i {
-      font-style: normal;
-      padding: 0 6px
-    }
-
-    .fr i:first-child {
-      border-bottom: 3px solid currentColor
-    }
-
-    .big {
-      font-size: clamp(26px, 4.2vw, var(--fs-hero));
-      margin: 10px 0;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-family: var(--mono);
-      font-weight:600
-    }
-
-    .big .fr {
-      font-size: inherit
-    }
-
-    .big .fr i {
-      padding: 0 10px
-    }
-
-    .big .op {
-      color: var(--mut);
-      margin: 0 4px
-    }
-
-    .ans-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font:600 var(--fs-body)/1.55 var(--body)
-    }
-
-    .ans-box input {
-      width: 110px;
-      font:600 var(--fs-body)/1.55 var(--mono);
-      text-align: center;
-      padding: 6px 8px;
-      border: 2px solid var(--control);
-      border-radius: 6px;
-      background: var(--card);
-      color: var(--ink)
-    }
-
-    .task {
-      font-size: var(--fs-body);
-      font-weight:600;
-      margin: 30px 0 8px;
-      max-width: 900px
-    }
-
-    #ans {
-      margin-bottom: 30px
-    }
-
-    .score {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-      align-items: center
-    }
-
-    .tile {
-      padding: 6px 16px;
-      border-radius: 6px;
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-top: 5px solid var(--or);
-      text-align: center;
-      font:600 var(--fs-meta) var(--mono);
-      color: var(--mut);
-      text-transform: uppercase
-    }
-
-    .tile:nth-child(2) {
-      border-top-color: var(--tape)
-    }
-
-    .tile:nth-child(3) {
-      border-top-color: var(--prog)
-    }
-
-    .tile b {
-      display: block;
-      font:600 var(--fs-code)/1.45 var(--mono);
-      color: var(--ink)
-    }
-
-    .cards3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 10px 0
-    }
-
-    .pcard {
-      background: var(--card);
-      border: 2px solid var(--bd);
-      border-top: 5px solid var(--tape);
-      border-radius: 8px;
-      padding: 12px 14px
-    }
-
-    .pcard b.k {
-      display: block;
-      font:600 var(--fs-meta) var(--mono);
-      color: var(--mut);
-      text-transform: uppercase;
-      margin-bottom: 4px
-    }
-
-    .pcard .v {
-      font:600 var(--fs-code)/1.45 var(--mono);
-      color: var(--ink)
-    }
-
-    details {
-      border-bottom: 1px solid var(--bd);
-      padding: 10px 0
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight:600
-    }
-
-    .tw {
-      overflow: auto
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: var(--fs-code);
-      line-height: 1.45
-    }
-
-    th,
-    td {
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--bd);
-      text-align: left
-    }
-
-    th {
-      background: var(--wash);
-      color: var(--ink);
-      font:600 var(--fs-meta) var(--mono);
-      text-transform: uppercase
-    }
-
-    @keyframes up {
-      from {
-        opacity: 0;
-        transform: translateY(16px)
-      }
-    }
-
-    @media(max-width:1100px) {
-
-      .tm,
-      .tm.nav-collapsed {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px
-      }
-
-      #nav {
-        position: static;
-        flex-direction: row;
-        align-items: flex-start;
-        overflow-x: auto;
-        padding-bottom: 4px
-      }
-
-      .nav-toggle {
-        width: auto;
-        flex: 0 0 auto
-      }
-
-      .nav-list {
-        flex-direction: row;
-        min-width: 0;
-        overflow-x: auto
-      }
-
-      .nav-list>button span {
-        display: none
-      }
-
-      #nav .nav-list>button {
-        padding: 4px
-      }
-
-      .card {
-        min-height: calc(100svh - 230px)
-      }
-    }
-
-    @media(max-width:680px) {
-      .tm {
-        width: min(600px, calc(100% - 32px))
-      }
-
-      .pn {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr))
-      }
-
-      .pn > .btn {
-        margin-inline: 0;
-        padding-inline: 8px
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      * {
-        animation: none !important;
-        transition: none !important
-      }
-    }
-  </style>
+:root{
+  --bg:#F5F5F5;--ink:#303236;--mut:#52555A;--card:#FFFFFF;--line:rgba(48,50,54,.10);--bd:rgba(48,50,54,.17);
+  --or:#E85416;--or2:#F68352;--or3:#F06B33;--oi:#A14214;--hover:#4D4F54;--control:#6F7378;
+  --paper:#F5F5F5;--sage:#8A9A6B;--wash:rgba(246,131,82,.10);--bad:#52555A;
+  --tape:#4B607F;--prog:#4B607F;
+  --body:'Geologica',system-ui,-apple-system,sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',system-ui,sans-serif;
+  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
+  --heading-panel:clamp(18px,2vw,20px);--scene-pad:24px;--panel-pad:16px;--section-gap:16px;
+  --math-pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23F68352%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22translate%2822%2022%29%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2213%22%2F%3E%3Cpath%20d%3D%22M16%203v13l13%200M16%2016l-9%209%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28147%2026%29%22%3E%3Cpath%20d%3D%22M0%200v34h40M4%2029L32%204M10%2029v-5m10%205v-10m10%2010V9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28257%2021%29%22%3E%3Cpath%20d%3D%22M0%2029h39L39%200zM30%2029v-9h9%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2831%20113%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%200v20M24%200v20M36%200v20%22%2F%3E%3Cpath%20d%3D%22M1%202h10v16H1z%22%20fill%3D%22%23F68352%22%20fill-opacity%3D%22.13%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28158%20111%29%22%3E%3Crect%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M10%200v30M20%200v30M0%2010h30M0%2020h30%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28268%20111%29%22%3E%3Cpath%20d%3D%22M0%2015h32M16%200v30M4%204l24%2022M28%204L4%2028%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23F68352%22%20fill-opacity%3D%22.18%22%20font-size%3D%2212%22%20font-family%3D%22monospace%22%3E%3Ctext%20x%3D%2271%22%20y%3D%2281%22%3E1%2F2%20%2B%201%2F4%3C%2Ftext%3E%3Ctext%20x%3D%22214%22%20y%3D%2285%22%3E%CF%80%3C%2Ftext%3E%3Ctext%20x%3D%2223%22%20y%3D%22190%22%3Ea%C2%B2%20%2B%20b%C2%B2%3C%2Ftext%3E%3Ctext%20x%3D%22132%22%20y%3D%22184%22%3Ex%20%2F%20y%3C%2Ftext%3E%3Ctext%20x%3D%22244%22%20y%3D%22194%22%3E%E2%88%9A%202%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--bg);background-image:var(--math-pattern),linear-gradient(rgba(246,131,82,.045),rgba(246,131,82,.045));background-size:320px 224px,auto;color:var(--ink);font:400 var(--fs-body)/1.58 var(--body)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tm{width:min(1440px,calc(100% - 64px));margin:16px auto 36px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.tm.nav-collapsed{grid-template-columns:52px minmax(0,1fr);gap:16px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background:var(--bg);overflow:auto}
+.tm :focus-visible{outline:3px solid var(--oi);outline-offset:2px}
+#nav{position:sticky;top:12px;margin-top:18px;display:flex;flex-direction:column;gap:4px;padding:4px;background:rgba(255,255,255,.74);border-radius:10px;backdrop-filter:blur(6px)}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 var(--fs-hint) var(--body);text-align:left;cursor:pointer}
+.nav-toggle span{color:var(--oi);font:600 var(--fs-body) var(--body)}#nav .nav-toggle .label{color:var(--ink);font:700 var(--fs-hint)/1.45 var(--body)}
+.nav-collapsed .nav-toggle{justify-content:center;padding:8px 4px}.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px;max-height:calc(100svh - 90px);overflow-y:auto;padding:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;min-height:44px;padding:7px 10px;border:0;border-radius:8px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:background-color .15s,color .15s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.68);border:1px solid transparent;font:600 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover,.nav-toggle:hover{background:rgba(255,255,255,.8)}
+#nav .nav-list>button.seen b{border-color:var(--bd)}
+#nav .nav-list>button.on{background:var(--card);color:var(--ink);font-weight:600}
+#nav .nav-list>button.on b{background:var(--tape);color:white}
+.main{min-width:0}.pbar{height:6px;border-radius:6px;background:rgba(75,96,127,.14);overflow:hidden;margin-bottom:12px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tape),var(--or2));transition:width .25s cubic-bezier(.2,.7,.25,1)}
+.card{min-height:0;background:var(--card);border:0;border-radius:12px;box-shadow:0 6px 24px rgba(48,50,54,.07);padding:var(--scene-pad);display:flex;flex-direction:column;gap:var(--section-gap)}
+.card>.body{display:grid;gap:var(--section-gap);min-width:0}.card>.body>*{min-width:0;margin-block:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+h2{margin:0;font:500 clamp(22px,2.8vw,var(--fs-title))/1.18 var(--head);letter-spacing:-.025em;min-width:0;overflow-wrap:break-word}
+h2 em{font-style:normal;font-weight:500;color:var(--or);margin-right:.4em}
+.lead{font-size:var(--fs-body);font-weight:400;line-height:1.6;max-width:none;margin:0;padding:0}
+p{margin:0}
+.btn{font:600 var(--fs-body)/1.4 var(--body);letter-spacing:0;padding:9px 14px;margin:0;min-height:44px;border-radius:8px;border:1px solid var(--bd);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s;overflow-wrap:anywhere}
+.btn:hover{background:var(--wash);border-color:var(--ink)}.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--tape);border-color:var(--tape);color:white}.btn.p:hover{background:var(--hover);border-color:var(--hover)}
+.btn:disabled{opacity:.4;pointer-events:none}#fs{flex:0 0 48px;width:48px;height:48px;padding:0;font-size:20px}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:4px;padding:0;border:0;align-items:center}.pn>.btn{min-width:106px}.pn>.btn:only-child{margin-right:auto}#nx:disabled{visibility:hidden}
+#card:has(#go:not(:disabled)) #nx{background:var(--paper);border-color:var(--bd);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.actions>.btn{min-height:44px}
+.tip{background:var(--wash);border-radius:8px;padding:10px 12px;margin:0;font:400 var(--fs-hint)/1.55 var(--body);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:stretch}
+.chip{font:500 var(--fs-body)/1.4 var(--body);padding:8px 14px;min-height:44px;border-radius:8px;border:1px solid var(--bd);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s;min-width:0;overflow-wrap:anywhere}
+.chip:has(.fr){font-family:var(--mono);font-weight:600;min-width:64px}.chip.on{background:white;border-color:var(--tape);box-shadow:inset 0 -3px var(--tape)}
+@media(hover:hover){.chip:hover{background:var(--wash)}}.chip:active{transform:translateY(1px)}.chip:disabled{opacity:.6;cursor:default}.chip.on:disabled{opacity:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0;font:500 var(--fs-hint)/1.45 var(--body);color:var(--mut);background:transparent;padding:0}
+.ctrl label{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;align-items:center;gap:8px 12px;flex:1;min-width:0}
+.ctrl label .range-value{display:flex;align-items:center;gap:6px;white-space:nowrap}.ctrl input[type=range]{accent-color:var(--tape);width:100%;min-width:0;height:44px;margin:0}
+.ctrl b{color:var(--ink);font:600 var(--fs-body)/1.45 var(--mono);padding:2px 8px;border-radius:6px;background:var(--paper);min-width:36px;text-align:center}
+/* A continuous fraction diagram and its expression share a single work surface. */
+.math-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.57fr);gap:20px;align-items:center;background:var(--paper);border-radius:12px;padding:var(--panel-pad);min-width:0}
+.visual-model{min-width:0;display:grid;gap:8px}.visual-model>*{min-width:0}.visual-model .lab{margin:0}
+.lab{display:block;font:500 var(--fs-hint)/1.45 var(--body);letter-spacing:0;color:var(--mut);background:none;padding:0;margin:0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;font:600 1em/1.15 var(--mono);white-space:nowrap}
+.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid currentColor}
+.big{font:600 clamp(28px,4vw,var(--fs-hero))/1.22 var(--mono);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:92px;background:none;border:0;padding:0;margin:0;min-width:0}
+.big .fr i{padding:0 8px}.big .op{color:var(--mut);margin:0 2px}
+.q{margin:0;background:transparent;border:0;border-left:3px solid var(--or2);padding:8px 12px;font-size:var(--fs-body);line-height:1.55;color:var(--ink)}.q:empty{display:none}
+.msg{margin:0;font-weight:500;font-size:var(--fs-hint);min-height:3em;border-radius:8px;padding:8px 12px;background:var(--paper);border:0}
+.msg.ok{background:rgba(138,154,107,.13);color:var(--ink)}.msg.bad{background:var(--paper);color:var(--ink)}
+.msg.ok:not(:empty)::before{content:"✓";display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-right:.5em;border-radius:50%;background:var(--tape);color:white;font-weight:700;vertical-align:middle}
+.msg.bad:not(:empty)::before{content:"!";display:inline-grid;place-items:center;width:1.4em;height:1.4em;margin-right:.5em;border-radius:50%;background:var(--mut);color:white;font-weight:700;vertical-align:middle}
+.practice-stage{background:var(--paper);border-radius:12px;padding:var(--panel-pad);display:grid;gap:12px;justify-items:center;min-width:0}
+.task{font-size:clamp(18px,2vw,20px);font-weight:500;margin:0;text-align:center;max-width:100%}.task .fr{font-size:1.15em}
+#ans{width:100%;min-height:104px}#ans .op{font:500 var(--fs-body)/1.55 var(--body)}#ans .chip{width:48px;height:48px;font:600 22px var(--mono)}
+.score{display:flex;gap:8px;flex-wrap:wrap;margin:0;align-items:stretch}.tile{min-width:96px;flex:0 1 112px;padding:8px 12px;border-radius:8px;background:var(--paper);border:0;text-align:center;font:500 var(--fs-hint)/1.4 var(--body);color:var(--mut)}.tile b{display:block;font:600 24px/1.25 var(--mono);color:var(--ink)}.tile:first-child b{color:var(--tape)}.score .btn{align-self:center}
+#hb:empty{display:none}#hb{width:100%}.practice-stage .actions{justify-content:center}#m:empty{background:transparent}
+/* The actual hint and the feedback have a reserved, responsive text area. */
+.feedback-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-items:start}
+.feedback-slot{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.feedback-slot>*{grid-area:1/1;min-width:0}
+.feedback-reserve{visibility:hidden;pointer-events:none;user-select:none}
+.feedback-reserve.msg{background:transparent}
+.feedback-slot #m:empty{visibility:hidden}
+.feedback-slot #hb .q,.feedback-slot #hintReserve .q{font-size:var(--fs-hint);line-height:1.55}
+@media(max-width:800px){.feedback-area{grid-template-columns:minmax(0,1fr);gap:8px}}
+
+.tw{overflow:auto;max-width:100%;border-radius:8px}table{border-collapse:collapse;width:100%;min-width:720px;font-size:var(--fs-code);line-height:1.45;background:white;border:0}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:var(--paper);color:var(--ink);font:500 var(--fs-hint)/1.45 var(--body);white-space:nowrap}td:first-child b{font:600 var(--fs-code) var(--mono);white-space:nowrap;color:var(--tape)}td:last-child .fr{font-size:var(--fs-body)}
+details{border:0;border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:500;padding:4px 0;min-height:44px;display:list-item}details:last-child{border-bottom:0}
+@media(max-height:800px){.tm{--scene-pad:20px}.tm[data-embed-workspace] #card{padding-block:var(--scene-pad)}}
+@media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;margin-top:0;flex-direction:row;align-items:center;overflow:visible}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;max-height:none;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or2) transparent}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 44px;justify-content:center;padding:4px}}
+@media(max-width:800px){.math-stage{grid-template-columns:minmax(0,1fr);gap:12px}.math-stage .big{min-height:88px}.formula-model{order:0}}
+@media(max-width:680px){.tm{width:calc(100% - 32px);margin:10px auto 24px;--scene-pad:16px;--panel-pad:12px;--section-gap:12px}.tm[data-embed-workspace] #card{padding-block:16px}.top h2{min-width:0}#fs{width:44px;height:44px;flex-basis:44px}.pn{gap:8px}.pn>.btn{min-width:0;padding-inline:12px}.ctrl label{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}.ctrl label .range-label{grid-column:1/-1}.c.sep{margin-left:6px}.chip{padding:8px 10px}.chip:has(.fr){min-width:52px}.score .tile{flex:1 1 0;min-width:0;padding:8px 6px}.score .btn{flex:0 0 auto}.practice-stage .actions{width:100%;justify-content:flex-start}.actions>.btn{min-width:0}.big{font-size:clamp(28px,7vw,32px);gap:4px}.big .fr i{padding-inline:5px}.math-stage .big{min-height:84px}.tw{overflow:visible}table{min-width:0}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody,tr,td{display:block}tr{display:grid;grid-template-columns:32px minmax(0,1fr);gap:5px 8px;padding:12px 0;border-bottom:1px solid var(--line)}td{padding:0;border:0}td:nth-child(2){font-weight:600;font-size:var(--fs-body)}td:nth-child(3),td:nth-child(4){grid-column:2}td:last-child{padding-top:4px;color:var(--ink)}tr:last-child{border:0}}
+@media(max-width:360px){.tm{width:calc(100% - 24px)}.chip{padding-inline:8px}.fr{margin-inline:2px}.big .fr i{padding-inline:3px}}
+@media(max-width:800px){}
+@media(max-width:600px){
+  .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .score .tile{min-width:0;white-space:nowrap;padding:8px 4px}
+  .score .btn{grid-column:1/-1;justify-self:start}
+  .practice-stage .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .practice-stage #chk{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background-image:none}}
+/* Shared mathematical work surfaces and controls. */
+.math-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.math-stage .big{min-height:100px;align-content:center;text-align:center}
+.math-stage .q{border-left:0;padding:0;align-self:center}
+.math-stage .msg{padding:8px 12px;min-height:3em;align-self:center}
+
+.tag-ext,.tag-mid{padding:3px 8px;border-radius:8px;line-height:1.3}
+.tag-ext{color:var(--oi);background:rgba(246,131,82,.18)}
+.tag-mid{color:var(--tape);background:rgba(75,96,127,.13)}
+#card:has(#eq) .chips .chip,#card:has(#a) .chips .chip{font-family:var(--mono);font-weight:600}
+code{font:600 var(--fs-body)/1.45 var(--mono);overflow-wrap:anywhere}
+.ctrl label{display:flex;flex-wrap:wrap;gap:8px;align-content:center;flex:0 1 auto;align-items:center}
+.ctrl input[type=number],.ans-box input{height:44px;padding:6px 8px;border:1px solid var(--control);border-radius:8px;background:white;color:var(--ink);font:600 var(--fs-body)/1.4 var(--mono);text-align:center;max-width:100%}
+.ctrl:has(input[type=range]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
+.ctrl label:has(input[type=range]){display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.ctrl label:has(input[type=range]) b{min-width:94px;white-space:nowrap}
+.ctrl:has(#a){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ctrl:has(#a) label{justify-content:center;background:var(--paper);padding:8px;border-radius:8px}
+.ctrl:has(#a) input{width:min(100%,92px)!important}
+.meter{display:grid;gap:8px;min-width:0}
+.meter-track{height:clamp(48px,6vw,72px);border-radius:8px;overflow:hidden;background:white;border:1px solid rgba(75,96,127,.25)}
+.meter-fill{height:100%;background:var(--or2);border-right:1px solid rgba(75,96,127,.25);transition:none}
+.meter-fill.soft{background:var(--tape)}
+.meter-txt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font:600 var(--fs-body)/1.45 var(--mono);color:var(--ink)}
+.value-stage .q{grid-column:1/-1;padding:8px 0 0;border-top:1px solid var(--line)}
+.formula-part{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ans-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font:500 var(--fs-body)/1.4 var(--body)}
+.ans-box input{width:110px}
+#ans{min-height:44px}
+.practice-stage .task{align-content:center}
+table{min-width:0;table-layout:fixed;font:400 var(--fs-hint)/1.5 var(--body)}
+th:first-child{width:28%}
+td:first-child{font-weight:600}
+td:last-child{font-family:var(--mono);font-size:var(--fs-body)}
+tbody tr:nth-child(n+4) td:last-child{font-family:var(--body);font-size:var(--fs-hint)}
+details{font-size:var(--fs-body);line-height:1.55}
+#card:has(#info) #info{min-block-size:102px;align-content:center}
+#card:has(#a) #m{min-block-size:68px;align-content:center}
+#card:has(#eq):has(#st) #st{min-block-size:72px;align-content:center}
+.value-stage #st{min-block-size:63px;align-content:start}
+@media(max-width:800px){
+ .math-stage{grid-template-columns:minmax(0,1fr);gap:12px}
+ .math-stage .big{min-height:88px}
+ .ctrl:has(input[type=range]){grid-template-columns:1fr;gap:8px}
+ #card:has(#info) #info{min-block-size:102px}
+}
+@media(max-width:680px){
+ .ctrl:has(#a){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctrl label:has(input[type=range]){grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+ .ctrl label:has(input[type=range]) .range-label{grid-column:1/-1}
+ .math-stage .big{min-height:76px}
+ .math-stage .q{font-size:var(--fs-body)}
+ .value-stage .meter-txt{font-size:var(--fs-hint)}
+ .value-stage #st{min-block-size:68px}
+ .big{font-size:clamp(24px,6vw,32px)}
+ .tag-ext,.tag-mid{padding:4px 6px}
+
+ tr{grid-template-columns:1fr;gap:6px}
+ td:nth-child(2),td:nth-child(3),td:last-child{grid-column:1;font-size:var(--fs-hint);font-weight:400}
+ td:first-child{font-size:var(--fs-body)}
+ td:last-child{font-size:var(--fs-body)}
+ #card:has(#info) #info{min-block-size:125px}
+ #card:has(#a) #m{min-block-size:70px}
+ #card:has(#eq):has(#st) #st{min-block-size:100px}
+}
+@media(max-width:420px){
+ #card:has(#info) #info{min-block-size:150px}
+ #card:has(#a) #m{min-block-size:84px}
+ #card:has(#eq):has(#st) #st{min-block-size:123px}
+ .value-stage #st{min-block-size:68px}
+
+ .value-stage .big{gap:4px;min-height:100px}
+ .value-stage .big .fr i{padding-inline:3px}
+}
+@media(max-width:350px){
+ #card:has(#info) #info{min-block-size:150px}
+ .value-stage #st{min-block-size:88px}
+
+ .value-stage .big{min-height:100px}
+ .value-stage .meter-txt{display:grid;grid-template-columns:1fr;min-height:45px}
+ .value-stage .formula-part:last-child{flex-basis:100%;justify-content:center}
+}
+
+
+.ui-icon{width:18px;height:18px;flex:0 0 18px;display:block}
+.tip,.hint-text{display:flex;gap:8px;align-items:flex-start}
+.tip .ui-icon,.hint-text .ui-icon{color:var(--oi);margin-top:2px}
+.tip>span,.hint-text>span{min-width:0}
+#hn,#rst,#fs{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#fs .ui-icon{width:20px;height:20px;flex-basis:20px}
+
+
+/* Percent models: a true square, equivalent forms and one comparison scale. */
+.grid-example{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1fr);gap:20px;align-items:center;padding:var(--panel-pad);background:var(--paper);border-radius:12px;min-width:0}
+.grid-model{display:grid;gap:8px;min-width:0}
+.grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:1px;background:rgba(75,96,127,.22);border:1px solid rgba(75,96,127,.25);border-radius:8px;overflow:hidden;width:100%;max-width:352px;aspect-ratio:1;justify-self:start}
+.cell100{appearance:none;aspect-ratio:1;background:white;border:0;min-width:0;padding:0;cursor:pointer;border-radius:0;transition:none;box-shadow:none}
+.cell100.on{background:var(--or2)}
+.cell100:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* Pointer movement must not leave a painted outline on individual grid cells. */
+.cell100:hover,.cell100:active{box-shadow:none}
+.cell100:focus:not(:focus-visible){outline:none}
+.grid-result{display:grid;gap:12px;min-width:0}
+.grid-result .big{display:grid;grid-template-columns:1fr;gap:8px;justify-items:center;min-height:172px;align-content:center}
+.eq-line{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;min-height:74px;text-align:center;min-width:0}
+.grid-result .q{border:0;padding:0;min-block-size:80px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--paper);border-radius:12px;padding:var(--panel-pad);min-width:0}
+.pcard{display:grid;grid-template-rows:auto 92px;gap:8px;text-align:center;padding:8px 12px;min-width:0}
+.pcard+.pcard{border-left:1px solid var(--line)}
+.pcard .k{font:500 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
+.pcard .v{display:flex;justify-content:center;align-items:center;font:600 clamp(28px,4vw,var(--fs-hero))/1.22 var(--mono);color:var(--ink);min-width:0}
+.pcard:first-child .v{color:var(--oi)}.pcard:last-child .v{color:var(--tape)}
+#card:has(#cards) #rule{min-block-size:72px}
+.ctrl:has(#sl){grid-template-columns:minmax(0,1fr) auto auto;gap:8px 12px}
+.ctrl:has(#dp){grid-template-columns:auto minmax(0,1fr);gap:12px 24px}
+.kind-choice{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.kind-choice .chip{flex:0 1 auto}
+.meter-fill.alt{background:var(--tape)}
+.meter-fill{border:0}
+.value-stage .big>span{max-width:100%;overflow-wrap:anywhere}
+.value-stage #st{min-block-size:86px}
+.value-stage .big{min-height:100px}
+#card:has(#dp) .math-stage .q{min-block-size:100px}
+#card:has(#dp) .math-stage .big{min-block-size:100px}
+#card:has(#a) .ctrl{grid-template-columns:repeat(2,minmax(0,1fr))}
+#card:has(#a) .ctrl label{justify-content:flex-start;padding:0;background:none}
+#card:has(#a) .ctrl input{width:105px!important}
+@media(max-width:800px){
+ .grid-example{grid-template-columns:minmax(0,1fr);gap:12px}
+ .grid100{justify-self:center;max-width:320px}
+ .grid-result .big{min-height:110px}.grid-result .q{min-block-size:54px}
+ .ctrl:has(#dp){grid-template-columns:minmax(0,1fr);gap:8px}
+ .value-stage #st{min-block-size:95px}
+}
+@media(max-width:680px){
+ .ctrl:has(#sl){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ctrl:has(#sl)>label{grid-column:1/-1}
+ .ctrl:has(#sl)>.btn{justify-self:stretch}
+ .grid-example .big{font-size:clamp(24px,6vw,32px)}
+ .grid-result .q{min-block-size:100px}
+ .eq-line{min-height:62px}
+ .cards3{grid-template-columns:1fr}
+ .pcard{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;padding:8px 0;min-height:74px;text-align:left}
+ .pcard+.pcard{border-left:0;border-top:1px solid var(--line)}
+ .pcard .v{font-size:28px;justify-content:flex-end;text-align:right}
+ #card:has(#cards) #rule{min-block-size:112px}
+ .value-stage .big{min-height:100px}
+ .value-stage #st{min-block-size:132px}
+ #card:has(#dp) .math-stage .q{min-block-size:150px}
+ #card:has(#a) .ctrl label{display:flex;flex-wrap:wrap}
+ #card:has(#a) .ctrl input{width:100%!important}
+ .value-stage .meter-txt{display:grid;grid-template-columns:1fr;gap:4px;min-height:45px}
+ .kind-choice .chip{flex:1 1 0}
+}
+@media(max-width:350px){
+ .grid-result .q{min-block-size:125px}
+ #card:has(#cards) #rule{min-block-size:138px}
+ .value-stage .big{min-height:110px}
+ .value-stage #st{min-block-size:162px}
+ #card:has(#dp) .math-stage .q{min-block-size:176px}
+ .ctrl:has(#sl) label b{min-width:68px}
+}
+
+
+/* Keep control groups visually even, with no isolated equality sign at narrow widths. */
+#card:has(#a) .ctrl{grid-template-columns:repeat(2,max-content);justify-content:start;gap:20px}
+#card:has(#a) .value-stage .big{min-block-size:142px}
+.kind-choice{align-items:stretch}
+.kind-choice .chip{min-height:44px}
+#card:has(#cards) #rule{align-content:center}
+@media(max-width:800px){.grid-result .big{min-height:142px}.eq-line{min-height:66px}}
+@media(max-width:680px){
+ #card:has(#a) .ctrl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #card:has(#a) .value-stage .big{min-block-size:120px}
+ .kind-choice .chip{padding-inline:6px;overflow-wrap:normal}
+}
+@media(max-width:350px){
+ #card:has(#cards) #rule{min-block-size:148px}
+ .practice-stage .actions #hn{flex-direction:column;gap:4px;padding:6px 4px;overflow-wrap:normal}
+ .practice-stage .actions #nx2{padding:6px 4px;overflow-wrap:normal}
+ .grid-result .q{min-block-size:102px}
+}
+
+/* Measured reserves for the real longest formula and explanation in each state. */
+.grid-result .big{min-block-size:180px}
+.grid-result .eq-line{min-block-size:86px}
+.grid-result .q{min-block-size:52px}
+.value-stage #st{min-block-size:62px}
+#card:has(#dp) .math-stage .q{min-block-size:78px}
+@media(max-width:800px){
+ .grid-result .big{min-block-size:156px}
+ .grid-result .eq-line{min-block-size:74px}
+ .value-stage .big{min-block-size:80px}
+ #card:has(#a) .value-stage .big{min-block-size:80px}
+ #card:has(#dp) .math-stage .big{min-block-size:56px}
+ #card:has(#dp) .math-stage .q{min-block-size:76px}
+}
+@media(max-width:680px){
+ .grid-result .big{min-block-size:148px}
+ .grid-result .eq-line{min-block-size:70px}
+ .value-stage #st{min-block-size:86px}
+ #card:has(#a) .value-stage .big{min-block-size:110px}
+ #card:has(#dp) .math-stage .q{min-block-size:102px}
+}
+@media(max-width:420px){
+ .grid-result .big{min-block-size:128px}
+ .grid-result .eq-line{min-block-size:60px}
+ .value-stage #st{min-block-size:110px}
+ #card:has(#a) .value-stage .big{min-block-size:94px}
+}
+@media(max-width:350px){
+ .grid-result .q{min-block-size:76px}
+ .value-stage #st{min-block-size:136px}
+ #card:has(#a) .value-stage .big{min-block-size:94px}
+ #card:has(#dp) .math-stage .big{min-block-size:66px}
+}
+
+/* Same native range semantics; a slightly more visible 20px handle. */
+.ctrl input[type=range]{appearance:none;-webkit-appearance:none;height:44px;background:transparent;cursor:pointer}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--tape) 0 var(--range-progress,50%),rgba(75,96,127,.16) var(--range-progress,50%) 100%);border:0}
+.ctrl input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid white;background:var(--tape);box-shadow:0 0 0 1px var(--tape);margin-top:-7px}
+.ctrl input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(75,96,127,.16);border:0}
+.ctrl input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--tape)}
+.ctrl input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:2px solid white;background:var(--tape);box-shadow:0 0 0 1px var(--tape)}
+</style>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -807,37 +404,36 @@
   </div>
   <script src="/assets/js/scene-navigation.js"></script>
 <script>
-    const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    function paintMathRange(range){const pct=(Number(range.value)-Number(range.min))/(Number(range.max)-Number(range.min))*100;range.style.setProperty('--range-progress',pct+'%')}
+function paintMathRanges(root){root.querySelectorAll('input[type="range"]').forEach(paintMathRange)}
+function bindMathRanges(root){root.querySelectorAll('input[type="range"]').forEach(range=>{range.addEventListener('input',()=>paintMathRange(range));paintMathRange(range)})}
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const gcd = (a, b) => { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); return b ? gcd(b, a % b) : a || 1 };
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[rnd(0, a.length - 1)];
     const fmt = n => { const r = Math.round(n * 10000) / 10000; return String(r).replace('.', ',') };
     const fr = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`;
-    const chips = (list, cur, id) => `<div class="chips" id="${id}">` + list.map((x, k) => `<button class="chip ${k == cur ? 'on' : ''}" data-k="${k}">${x}</button>`).join('') + '</div>';
-    const bindChips = (n, id, fn) => $$('#' + id + ' .chip', n).forEach(b => b.onclick = () => { $$('#' + id + ' .chip', n).forEach(x => x.classList.remove('on')); b.classList.add('on'); fn(+b.dataset.k) });
+    const chips = (list, cur, id) => `<div class="chips" id="${id}">` + list.map((x, k) => `<button class="chip ${k == cur ? 'on' : ''}" data-k="${k}" aria-pressed="${k == cur}">${x}</button>`).join('') + '</div>';
+    const bindChips = (n, id, fn) => $$('#' + id + ' .chip', n).forEach(b => b.onclick = () => { $$('#' + id + ' .chip', n).forEach(x => {x.classList.remove('on'); x.setAttribute('aria-pressed','false')}); b.classList.add('on'); b.setAttribute('aria-pressed','true'); fn(+b.dataset.k); paintMathRanges(n) });
 
     const S = [
 /* 1 */{
         t: 'Что такое процент', h: `<p class="lead"><b>Процент (%)</b> — это сотая доля целого. Всё целое всегда принимают за <b>100%</b>.</p>
 <div class="ctrl">
-  <label>Процентов: <input type="range" id="sl" min="0" max="100" value="25"> <b id="pctVal">25%</b></label>
+  <label><span class="range-label">Процентов:</span> <input type="range" id="sl" min="0" max="100" value="25"> <b id="pctVal">25%</b></label>
   <button class="btn" id="clr">Очистить</button>
   <button class="btn" id="full">100%</button>
 </div>
-<div class="lab">Сетка из 100 клеток (нажмите на любую клетку или двигайте ползунок)</div>
-<div class="grid-example">
-  <div class="grid100" id="g"></div>
-  <div class="big" id="eq"></div>
-</div>
-<div class="q" id="exp"></div>
-<div class="tip">💡 Слово «процент» происходит от латинского <i>pro centum</i> — «с сотни». 1% — это одна клетка из ста, то есть ${fr(1, 100)} или <b>0,01</b>.</div>`,
+<div class="grid-example"><div class="grid-model"><div class="lab" id="gridLabel">Сетка из 100 клеток (нажмите на любую клетку или двигайте ползунок)</div><div class="grid100" id="g" role="group" aria-labelledby="gridLabel"></div></div><div class="grid-result"><div class="big" id="eq"></div><div class="q" id="exp"></div></div></div>
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Слово «процент» происходит от латинского <i>pro centum</i> — «с сотни». 1% — это одна клетка из ста, то есть ${fr(1, 100)} или <b>0,01</b>.</span></div>`,
         i(n) {
           let p = 25;
-          const drawGrid = () => { const g = $('#g', n); g.innerHTML = ''; for (let k = 0; k < 100; k++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cell100' + (k < p ? ' on' : ''); b.setAttribute('aria-label', `Клетка ${k + 1}`); b.onclick = () => { p = (k < p) ? k : k + 1; sync() }; g.appendChild(b) } };
+          const drawGrid = () => { const g = $('#g', n); g.innerHTML = ''; for (let k = 0; k < 100; k++) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cell100' + (k < p ? ' on' : ''); b.setAttribute('aria-label', `Клетка ${k + 1}`); b.tabIndex=k===p-1?0:-1; b.onfocus=()=>{$$('.cell100',n).forEach(x=>x.tabIndex=x===b?0:-1)}; b.onkeydown=e=>{const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10,Home:-k,End:99-k};if(!(e.key in offsets))return;e.preventDefault();e.stopPropagation();const next=Math.max(0,Math.min(99,k+offsets[e.key]));$('.grid100',n).children[next].focus({preventScroll:true})}; b.onclick = () => { p = (k < p) ? k : k + 1; sync() }; g.appendChild(b) } };
           const sync = () => {
             const dec = fmt(p / 100); const gDiv = gcd(p, 100);
-            $('#sl', n).value = p; $('#pctVal', n).textContent = p + '%';
-            $$('.cell100', n).forEach((c, idx) => c.classList.toggle('on', idx < p));
-            $('#eq', n).innerHTML = `<span>${p}%</span><span class="op">=</span>${fr(p, 100)}<span class="op">=</span><span>${dec}</span>` + (gDiv > 1 && p > 0 && p < 100 ? `<span class="op">=</span>${fr(p / gDiv, 100 / gDiv)}` : '');
+            $('#sl', n).value = p; $('#pctVal', n).textContent = p + '%'; paintMathRanges(n);
+            $$('.cell100', n).forEach((c, idx) => {c.classList.toggle('on', idx < p); c.setAttribute('aria-pressed',String(idx<p))});
+            $('#eq', n).innerHTML = `<span class="eq-line"><span>${p}%</span><span class="op">=</span>${fr(p, 100)}</span><span class="eq-line"><span class="op">=</span><span>${dec}</span>` + (gDiv > 1 && p > 0 && p < 100 ? `<span class="op">=</span>${fr(p / gDiv, 100 / gDiv)}` : '') + `</span>`;
             $('#exp', n).innerHTML = `Закрашено <b>${p}</b> из <b>100</b> равных долей целого.` + (p === 100 ? ' Закрашен весь квадрат.' : p === 0 ? ' Ничего не закрашено (0).' : '')
           };
           $('#sl', n).oninput = e => { p = +e.target.value; sync() };
@@ -852,7 +448,7 @@
 <div id="c"></div>
 <div class="cards3" id="cards"></div>
 <div class="q" id="rule"></div>
-<div class="tip">💡 Чтобы перевести десятичную дробь в проценты, умножьте её на 100 (перенесите запятую на 2 знака вправо). Чтобы перевести проценты в дробь — разделите на 100.</div>`,
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Чтобы перевести десятичную дробь в проценты, умножьте её на 100 (перенесите запятую на 2 знака вправо). Чтобы перевести проценты в дробь — разделите на 100.</span></div>`,
         i(n) {
           const L = [
             { p: 50, note: 'Половина целого.' },
@@ -880,12 +476,10 @@
 <div id="c"></div>
 <div class="ctrl">
   <label>Целое (100%): <input type="number" id="tot" min="1" max="10000" value="200" style="width:105px"></label>
-  <label>Процент: <input type="range" id="pr" min="0" max="100" value="15"> <b id="prv">15%</b></label>
+  <label><span class="range-label">Процент:</span> <input type="range" id="pr" min="0" max="100" value="15"> <b id="prv">15%</b></label>
 </div>
-<div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
-<div class="big" id="f"></div>
-<div class="q" id="st"></div>
-<div class="tip">💡 Быстрый способ: 10% от числа — это просто десятая доля (делим на 10), 50% — половина (делим на 2), 25% — четверть (делим на 4).</div>`,
+<div class="math-stage value-stage"><div class="meter"><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div><div class="meter-track"><div class="meter-fill" id="mf"></div></div></div><div class="big" id="f"></div><div class="q" id="st"></div></div>
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Быстрый способ: 10% от числа — это просто десятая доля (делим на 10), 50% — половина (делим на 2), 25% — четверть (делим на 4).</span></div>`,
         i(n) {
           const presets = [
             { tot: 200, p: 15, lbl: '15% от 200' },
@@ -913,12 +507,10 @@
 <div id="c"></div>
 <div class="ctrl">
   <label>Известная часть: <input type="number" id="part" min="1" max="10000" value="30" style="width:105px"></label>
-  <label>Это составляет: <input type="range" id="pp" min="1" max="100" value="15"> <b id="ppv">15%</b></label>
+  <label><span class="range-label">Это составляет:</span> <input type="range" id="pp" min="1" max="100" value="15"> <b id="ppv">15%</b></label>
 </div>
-<div class="meter"><div class="meter-fill alt" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
-<div class="big" id="f"></div>
-<div class="q" id="st"></div>
-<div class="tip">💡 Для проверки найдите указанный процент от полученного числа. Результат должен совпасть с исходной частью.</div>`,
+<div class="math-stage value-stage"><div class="meter"><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div><div class="meter-track"><div class="meter-fill alt" id="mf"></div></div></div><div class="big" id="f"></div><div class="q" id="st"></div></div>
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Для проверки найдите указанный процент от полученного числа. Результат должен совпасть с исходной частью.</span></div>`,
         i(n) {
           const presets = [
             { part: 30, p: 15, lbl: '30 — это 15%' },
@@ -948,10 +540,8 @@
   <label>Часть: <input type="number" id="a" min="0" max="10000" value="12" style="width:105px"></label>
   <label>Целое: <input type="number" id="b" min="1" max="10000" value="60" style="width:105px"></label>
 </div>
-<div class="meter"><div class="meter-fill" id="mf"></div><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div></div>
-<div class="big" id="f"></div>
-<div class="q" id="st"></div>
-<div class="tip">💡 За 100% принимают число, с которым сравнивают. Например, 150 составляет 150% от 100.</div>`,
+<div class="math-stage value-stage"><div class="meter"><div class="meter-txt"><span id="m1"></span><span id="m2"></span></div><div class="meter-track"><div class="meter-fill" id="mf"></div></div></div><div class="big" id="f"></div><div class="q" id="st"></div></div>
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>За 100% принимают число, с которым сравнивают. Например, 150 составляет 150% от 100.</span></div>`,
         i(n) {
           const presets = [
             { a: 12, b: 60, lbl: '12 из 60' },
@@ -965,7 +555,7 @@
             $('#mf', n).style.width = vis + '%';
             $('#m1', n).textContent = `${fmt(a)} из ${fmt(b)}`;
             $('#m2', n).textContent = `${fmt(pct)}%`;
-            $('#f', n).innerHTML = `${fr(fmt(a), fmt(b))}<span class="op">· 100% =</span><span>${fmt(pct)}%</span>`;
+            $('#f', n).innerHTML = `${fr(fmt(a), fmt(b))}<span class="op">· 100%</span><span class="formula-part"><span class="op">=</span><span>${fmt(pct)}%</span></span>`;
             $('#st', n).innerHTML = `Делим часть на целое: ${fmt(a)} : ${fmt(b)} = <b>${fmt(a / b)}</b>, затем умножаем на 100: <b>${fmt(pct)}%</b>.`
           };
           bindChips(n, 'ch', k => { $('#a', n).value = presets[k].a; $('#b', n).value = presets[k].b; r() });
@@ -978,18 +568,17 @@
 <div id="c"></div>
 <div class="ctrl">
   <label>Начальная цена: <input type="number" id="pr0" min="1" max="100000" value="800" style="width:110px"></label>
-  <label>Изменение (%): <input type="range" id="dp" min="5" max="70" step="5" value="20"> <b id="dpv">20%</b></label>
-  <select id="kind"><option value="off">Скидка (−)</option><option value="up">Подорожание (+)</option></select>
+  <label><span class="range-label">Изменение (%):</span> <input type="range" id="dp" min="5" max="70" step="5" value="20"> <b id="dpv">20%</b></label>
+  <select id="kind" hidden><option value="off">Скидка (−)</option><option value="up">Подорожание (+)</option></select><div class="kind-choice" role="group" aria-label="Вид изменения"><button class="chip on" data-kind="off" aria-pressed="true">Скидка (−)</button><button class="chip" data-kind="up" aria-pressed="false">Подорожание (+)</button></div>
 </div>
-<div class="big" id="f"></div>
-<div class="q" id="st"></div>
-<div class="tip">💡 Скидка 20% означает, что вы платите 100% − 20% = <b>80%</b> от начальной цены.</div>`,
+<div class="math-stage"><div class="big" id="f"></div><div class="q" id="st"></div></div>
+<div class="tip"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Скидка 20% означает, что вы платите 100% − 20% = <b>80%</b> от начальной цены.</span></div>`,
         i(n) {
           const L = ['Скидка 20% с 800 ₽', 'Скидка 15% с 1200 ₽', 'Подорожание на 10% с 500 ₽', 'Подорожание на 25% с 400 ₽'];
           $('#c', n).innerHTML = chips(L, -1, 'ch');
           const r = () => {
             const p0 = Math.max(1, +($('#pr0', n).value) || 800), dp = +($('#dp', n).value), kind = $('#kind', n).value;
-            const diff = p0 * dp / 100, fin = kind === 'off' ? p0 - diff : p0 + diff;
+            const diff = p0 * dp / 100, fin = kind === 'off' ? p0 - diff : p0 + diff; $$('[data-kind]',n).forEach(b=>{b.classList.toggle('on',b.dataset.kind===kind);b.setAttribute('aria-pressed',String(b.dataset.kind===kind))});
             $('#dpv', n).textContent = dp + '%';
             $('#f', n).innerHTML = `<span>${fmt(p0)}</span><span class="op">${kind === 'off' ? '−' : '+'}</span><span>${dp}%</span><span class="op">=</span><span>${fmt(fin)}</span>`;
             $('#st', n).innerHTML = `1) Находим ${dp}% от ${fmt(p0)}: ${fmt(p0)} · ${dp} : 100 = <b>${fmt(diff)}</b>.<br>2) ${kind === 'off' ? 'Вычитаем скидку' : 'Прибавляем надбавку'}: ${fmt(p0)} ${kind === 'off' ? '−' : '+'} ${fmt(diff)} = <b>${fmt(fin)}</b>.`
@@ -998,19 +587,15 @@
             const map = [[800, 20, 'off'], [1200, 15, 'off'], [500, 10, 'up'], [400, 25, 'up']][k];
             $('#pr0', n).value = map[0]; $('#dp', n).value = map[1]; $('#kind', n).value = map[2]; r()
           });
-          $('#pr0', n).oninput = r; $('#dp', n).oninput = r; $('#kind', n).onchange = r; r()
+          $('#pr0', n).oninput = r; $('#dp', n).oninput = r; $('#kind', n).onchange = r; $$('[data-kind]',n).forEach(b=>b.onclick=()=>{$('#kind',n).value=b.dataset.kind;r()}); r()
         }
       },
 
 /* 7 */{
         t: 'Тренажёр', h: `<p class="lead">Решайте задачи 5–6 класса. Чтобы закончить, получите 10 верных ответов.</p>
 <div id="c"></div>
-<div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst">↺ Сбросить счёт</button></div>
-<div class="task" id="q"></div>
-<div class="big" id="ans"></div>
-<div id="hb"></div>
-<button class="btn p" id="chk">Проверить</button><button class="btn" id="hn">💡 Подсказка</button><button class="btn" id="nx2">Новая задача</button>
-<div class="msg" id="m"></div>`,
+<div class="score"><div class="tile">Верно<b id="ok">0</b></div><div class="tile">Подряд<b id="sr">0</b></div><div class="tile">Попыток<b id="tt">0</b></div><button class="btn" id="rst"><svg class="ui-icon icon-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7"/></svg><span>Сбросить счёт</span></button></div>
+<div class="practice-stage"><div class="task" id="q"></div><div class="big" id="ans"></div><div class="actions"><button class="btn p" id="chk">Проверить</button><button class="btn" id="hn" aria-expanded="false" aria-controls="hb"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>Подсказка</span></button><button class="btn" id="nx2">Новая задача</button></div><div class="feedback-area"><div class="feedback-slot"><div id="hb"></div><div id="hintReserve" class="feedback-reserve" aria-hidden="true"></div></div><div class="feedback-slot"><div class="msg" id="m" aria-live="polite"></div><div class="msg bad feedback-reserve" aria-hidden="true">Ответ неверный. Откройте подсказку и попробуйте ещё раз.</div><div class="msg ok feedback-reserve" aria-hidden="true">Верно. Чтобы продолжить, нажмите «Новая задача».</div></div></div></div>`,
         i(n) {
           const modes = ['Дробь ↔ %', '% от числа', 'Целое по %', 'Какой %', 'Скидка/рост', 'Всё вперемешку'];
           let mode = 5, T, ok = 0, sr = 0, tt = 0; $('#c', n).innerHTML = chips(modes, 5, 'ch');
@@ -1041,7 +626,7 @@
                 hint: `Сначала найдите ${dp}% от ${p0} (это ${diff} ₽), затем ${off ? 'вычтите' : 'прибавьте'} к ${p0} ₽.`
               }
             }
-            $('#q', n).innerHTML = T.txt; $('#hb', n).innerHTML = ''; $('#m', n).textContent = '';
+            $('#q', n).innerHTML = T.txt; $('#hb', n).innerHTML = ''; $('#m', n).textContent = ''; $('#m', n).className='msg'; $('#hn',n).setAttribute('aria-expanded','false'); $('#hintReserve',n).innerHTML = `<div class="q hint-text"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>${T.hint}</span></div>`;
             $('#ans', n).innerHTML = `<span class="ans-box"><span class="op">Ответ:</span><input type="text" inputmode="decimal" id="x" aria-label="ответ"><span class="op">${T.unit}</span></span>`;
             const inp = $('#x', n); inp.focus({preventScroll:true})
           };
@@ -1054,9 +639,9 @@
             tt++; const good = Math.abs(val - T.exp) < 1e-6;
             if (good) { ok++; sr++; msg(ok >= 10 ? 'Цель достигнута: 10 верных ответов.' : 'Верно. Чтобы продолжить, нажмите «Новая задача».', 'ok') }
             else { sr = 0; msg('Ответ неверный. Откройте подсказку и попробуйте ещё раз.', 'bad') }
-            updScore(); if (good) $('#nx2', n).focus()
+            updScore(); if (good) $('#nx2', n).focus({preventScroll:true})
           };
-          $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { const box = $('#hb', n); box.innerHTML = box.firstChild ? '' : `<div class="q">💡 ${T.hint}</div>` };
+          $('#chk', n).onclick = chk; $('#hn', n).onclick = () => { const box = $('#hb', n); box.innerHTML = box.firstChild ? '' : `<div class="q hint-text"><svg class="ui-icon icon-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 22h4M9 15c0-2-4-3.5-4-7a7 7 0 0 1 14 0c0 3.5-4 5-4 7v1H9z"/></svg><span>${T.hint}</span></div>`; $('#hn',n).setAttribute('aria-expanded',String(!!box.firstChild)) };
           $('#nx2', n).onclick = gen;
           $('#rst', n).onclick = () => { ok = 0; sr = 0; tt = 0; updScore(); $('#m', n).textContent = ''; $('#m', n).className = 'msg'; const x = $('#x', n); if (x) x.focus({preventScroll:true}) };
           bindChips(n, 'ch', x => { mode = x; gen() });
@@ -1088,7 +673,7 @@
     nav.appendChild(toggleBtn);
     const navList = document.createElement('div');
     navList.className = 'nav-list';
-    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b><span>${s.t}</span>`; b.title = s.t; b.onclick = () => go(k); navList.appendChild(b) });
+    S.forEach((s, k) => { const b = document.createElement('button'); b.innerHTML = `<b>${k + 1}</b><span>${s.t}</span>`; b.setAttribute("aria-label", `${k+1}. ${s.t}`); b.title = s.t; b.onclick = () => go(k); navList.appendChild(b) });
     nav.appendChild(navList);
     function setNavCollapsed(collapsed, save = true) {
       nav.classList.toggle('collapsed', collapsed);
@@ -1110,11 +695,11 @@
       [...navList.children].forEach((b, j) => b.className = j == k ? 'on' : seen.has(j) ? 'seen' : '');
       $('#bar').style.width = (k + 1) / S.length * 100 + '%';
       const s = S[k], n = card.cloneNode(false);
-      n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран">⛶</button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
+      n.innerHTML = `<div class="top"><h2><em>${String(k + 1).padStart(2, '0')}</em>${s.t}</h2>${(document.fullscreenEnabled && top === self) ? '<button class="btn" id="fs" title="На весь экран" aria-label="На весь экран"><svg class="ui-icon icon-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>' : ''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k ? '' : 'disabled'}>← Назад</button><button class="btn p" id="nx" ${k < S.length - 1 ? '' : 'disabled'}>Дальше →</button></div>`;
       if(source!=='initial') n.style.animation='none';
       card.replaceWith(n); card = n; $('#pv', n).onclick = () => go(k - 1,'footer'); $('#nx', n).onclick = () => go(k + 1,'footer');
       const f = $('#fs', n); if (f) f.onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#tm').requestFullscreen();
-      s.i(n);
+      s.i(n); bindMathRanges(n);
       sceneNavigation.finish(k, source, { nav: navList });
     }
     document.addEventListener('keydown', e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key == 'ArrowRight') go(cur + 1); if (e.key == 'ArrowLeft') go(cur - 1) });
