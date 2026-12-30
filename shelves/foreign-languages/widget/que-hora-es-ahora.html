@@ -36,9 +36,6 @@
   --line:rgba(48,50,54,.2);
   --orange:#E85416;
   --orange-light:#F68352;
-  --day:#EEE9DB;
-  --night:#3D4043;
-  --night-ink:#F5F5F5;
   --body:'Geologica',sans-serif;
   --heading:'Unbounded',var(--body),sans-serif;
   --mono:'Anonymous Pro',ui-monospace,monospace;
@@ -47,74 +44,82 @@
 html,body{margin:0;min-height:100%}
 html{scrollbar-gutter:stable}
 body{
-  padding:14px clamp(14px,3vw,28px);
-  color:var(--ink);
   background:var(--paper);
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 24px,rgba(48,50,54,.055) 25px);
-  font: 300 var(--fs-body)/1.5 var(--body);
-}
-.clock-page{width:min(100%,1080px);margin:0 auto;padding:clamp(24px,4vw,44px) 0}
-.clock-heading{margin:0 0 clamp(22px,4vw,38px);text-align:center}
-.eyebrow{margin:0 0 8px;color:var(--orange-ink,#A14214);font:600 var(--fs-hint)/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-h1{margin:0;color:var(--ink);font:500 clamp(24px,4vw,var(--fs-title))/1.2 var(--heading);letter-spacing:-.04em}
-.wrap{
-  --answer-toggle-height:44px;
-  --answer-gap:12px;
-  --answer-toolbar-height:calc(var(--answer-toggle-height) + var(--answer-gap));
-  display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);
-  gap:clamp(22px,4.5vw,52px);
-  align-items:start;
-  width:100%;
-  margin:0 auto;
-}
-.clock-face{display:grid;min-width:0;padding-top:var(--answer-toolbar-height);place-items:center}
-svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  color:var(--ink);font:400 var(--fs-body)/1.55 var(--body)}
+.time-page{width:min(100%,1200px);margin:0 auto;padding:16px}
+.time-heading{margin-bottom:24px}
+.eyebrow{color:var(--muted);font:500 var(--fs-hint)/1.5 var(--body);margin:0 0 4px}
+h1{margin:0;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.03em}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding:32px}
+.dial{display:grid;justify-items:center;gap:16px}
+#clock{display:block;width:min(100%,360px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .hand{cursor:grab}
-.hand:active{cursor:grabbing}
-.answers{display:grid;min-width:0;align-self:start;gap:var(--answer-gap)}
-.cards{display:grid;gap:12px}
+#clock.dragging,.dragging .hand{cursor:grabbing}
+.hand:focus-visible{outline:none}
+.hand:focus-visible circle,.hand.dragging circle{fill-opacity:.45;stroke-width:3;stroke:#A14214}
+.answers{display:grid;gap:24px;min-width:0}
+.hint{margin:0;max-width:42ch;text-wrap:pretty}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,380px)}
+.step{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;gap:4px;background:#ECEAE2;border-radius:6px}
+.step span{font:600 var(--fs-hint)/1.5 var(--body)}
+.step:last-child span{color:#A14214}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:8px 16px;border:0;border-radius:6px;color:var(--ink);background:transparent;font:500 var(--fs-body)/1.5 var(--body);cursor:pointer;transition:background-color .15s,color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.step .btn{padding:0}
+.btn:hover{background:#FBE0D3}
+.answer-toggle{background:var(--ink);color:var(--paper);justify-self:start;min-width:180px}
+.answer-toggle:hover{background:#A14214}
+.btn:active{background:var(--orange-light);color:var(--ink);transition:none}
+.btn:focus-visible{outline:3px solid #A14214;outline-offset:2px}
+.cards{display:grid;gap:16px}
 .cards[hidden]{visibility:hidden}
-.card{min-width:0;padding:12px clamp(16px,2.2vw,22px);border:1px solid rgba(48,50,54,.18);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07)}
-.day{background:var(--day);color:var(--ink)}
-.night{background:var(--night);color:var(--night-ink)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 var(--fs-hint)/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
-.dig{flex:0 0 auto;color:var(--orange-ink,#A14214);font:600 var(--fs-body)/1 var(--mono)}
-.night .dig{color:var(--orange-light)}
-.es{min-height:2lh;margin:6px 0 8px;font:500 var(--fs-title)/1.3 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
-.btn{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:5px;background:var(--ink);color:var(--paper);font:600 var(--fs-body) var(--body);cursor:pointer;transition:background-color .12s,transform .08s}
-.btn:hover{background:var(--orange-ink,#A14214)}
-.answer-toggle{justify-self:start;min-height:var(--answer-toggle-height);border:0}
-.answer-toggle:hover{background:var(--orange);color:var(--ink)}
-.night .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}
-.night .btn:hover{background:var(--paper-warm)}
-.btn:active{transform:translateY(1px)}
-.btn:focus-visible,.hand:focus-visible{outline:3px solid var(--orange-light);outline-offset:3px}
-.hand:focus-visible{filter:drop-shadow(0 0 3px var(--orange))}
-.hint{margin:clamp(18px,3vw,28px) auto 0;color:var(--muted);font:var(--fs-hint)/1.5 var(--body);text-align:center}
+@media(min-width:721px){
+ .answers{gap:16px}
+}
+@media(min-width:721px) and (max-width:900px){
+ .answers{gap:12px}
+}
+.reading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding-top:12px;border-top:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;font:400 var(--fs-hint)/1.5 var(--body);color:var(--muted)}
+.dig{font:700 clamp(18px,2vw,20px)/1.25 var(--mono);color:#A14214}
+.phrase{font:500 var(--fs-body)/1.55 var(--body);min-height:2lh;text-wrap:pretty}
+.listen{grid-row:1/3;grid-column:2;padding:8px;color:#A14214}
+.listen[aria-pressed=true]{background:#FBE0D3}
+#voice-status{margin:0;font-size:var(--fs-hint);color:var(--muted)}
+#voice-status:empty{display:none}
+@media(max-width:1024px){
+ .wrap{gap:24px;padding:24px}
+ .listen span{display:none}
+}
+@media(max-width:800px){
+ .wrap{padding:16px;gap:16px}
+ .controls{gap:8px}
+ .step{gap:0}
+ .answers{gap:16px}
+ .hint{font-size:var(--fs-hint)}
+}
 @media(max-width:720px){
-  .clock-page{max-width:540px}
-  .wrap{--answer-toolbar-height:0px;grid-template-columns:minmax(0,1fr);gap:22px}
-  svg{width:min(100%,340px)}
-  .cards{width:100%}
+ .time-page{max-width:540px;padding-block:8px}
+ .time-heading{margin-bottom:16px}
+ .wrap{grid-template-columns:1fr}
+ #clock{width:min(100%,clamp(200px,calc(100svh - 620px),280px))}
+ .cards[hidden]{display:none}
+ .dial,.answers,.cards:not([hidden]){gap:12px}
+ .hint{max-width:none}
+ .answer-toggle{width:100%}
+ .reading{padding-top:8px;gap:4px 8px}
 }
-@media(max-width:480px){
-  body{padding-inline:14px}
-  .clock-page{padding-block:22px}
-  .clock-heading{margin-bottom:20px;text-align:left}
-  .eyebrow{font-size:12px}
-  h1{font-size:clamp(26px,8vw,34px)}
-  .wrap{gap:18px}
-  svg{width:min(100%,300px)}
-  .cards{gap:10px}
-  .card{padding:12px 15px}
-  .top{align-items:flex-start;font-size:12px}
-  .dig{font-size:18px}
-  .es{font-size:clamp(21px,6.8vw,26px)}
-  .hint{font-size:var(--fs-hint)}
+@media(max-width:389px){
+ .reading{grid-template-columns:1fr 44px;row-gap:0;padding-top:4px}
+ .listen{grid-row:1}
+ .phrase{grid-column:1/-1}
+ .cards:not([hidden]){gap:8px}
 }
-@media(max-width:389px), (720px < width < 800px){
-  .es{min-height:3lh}
+@media(max-width:379px){
+ .step{grid-template-columns:1fr 1fr}
+ .step span{grid-column:1/-1;grid-row:1;padding-top:4px}
+ .step .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -156,23 +161,23 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
 <p><a href="/#shelves">Вся библиотека</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
-<main class="clock-page">
-  <header class="clock-heading">
+<main class="time-page">
+  <header class="time-heading">
     <p class="eyebrow" lang="es">Español · práctica</p>
     <h1 lang="es">¿Qué hora es ahora?</h1>
   </header>
 <div class="wrap" data-embed-workspace>
-  <div class="clock-face">
-  <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Reloj analógico" lang="es">
-    <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="6"/>
+  <div class="dial">
+  <svg id="clock" viewBox="0 0 300 300" role="group" aria-label="Reloj analógico" lang="es">
+    <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ink)" stroke-width="3"/>
     <circle cx="150" cy="150" r="130" fill="none" stroke="var(--line)" stroke-width="1.5"/>
     <g id="ticks"></g>
-    <g id="nums" font-family="Georgia,serif" font-size="22" font-weight="600" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="nums" font-family="Geologica,sans-serif" font-size="20" font-weight="500" fill="var(--ink)" text-anchor="middle" dominant-baseline="central"></g>
     <g id="hh" class="hand" tabindex="0" role="slider" aria-label="Hora" aria-valuemin="1" aria-valuemax="12">
       <line x1="150" y1="150" x2="150" y2="90" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
       <circle cx="150" cy="82" r="15" fill="var(--ink)" fill-opacity=".18" stroke="var(--ink)" stroke-width="2"/>
     </g>
-    <g id="mh" class="hand" tabindex="0" role="slider" aria-label="Minutos" aria-valuemin="0" aria-valuemax="55" aria-valuestep="5">
+    <g id="mh" class="hand" tabindex="0" role="slider" aria-label="Minutos" aria-valuemin="0" aria-valuemax="55">
       <line x1="150" y1="150" x2="150" y2="42" stroke="var(--orange)" stroke-width="5" stroke-linecap="round"/>
       <circle cx="150" cy="34" r="15" fill="var(--orange)" fill-opacity=".18" stroke="var(--orange)" stroke-width="2"/>
     </g>
@@ -180,22 +185,27 @@ svg{display:block;width:min(100%,380px);height:auto;touch-action:none;user-selec
   </svg>
   </div>
   <div class="answers">
+    <p class="hint">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</p>
+    <div class="controls">
+      <div class="step"><button type="button" class="btn" aria-label="Убавить час" data-hand="hh" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span>Часы</span><button type="button" class="btn" aria-label="Добавить час" data-hand="hh" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+      <div class="step"><button type="button" class="btn" aria-label="Убавить пять минут" data-hand="mh" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span>Минуты</span><button type="button" class="btn" aria-label="Добавить пять минут" data-hand="mh" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    </div>
     <button type="button" class="btn answer-toggle" id="answer-toggle" aria-controls="answer-cards" aria-expanded="false">Показать ответ</button>
     <div class="cards" id="answer-cards" hidden>
-      <div class="card day">
-        <div class="top"><span lang="es">☀️ De día</span><span class="dig" id="d1"></span></div>
-        <div class="es" id="s1" lang="es"></div>
-        <button class="btn" data-say="s1" aria-label="Escuchar" lang="es">🔊 Escuchar</button>
+      <div class="reading">
+        <div class="top"><span class="dig" id="d1"></span><span lang="es" id="part1"></span></div>
+        <div class="phrase" id="s1" lang="es"></div>
+        <button type="button" class="btn listen" data-say="s1" lang="es" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Escuchar</span></button>
       </div>
-      <div class="card night">
-        <div class="top"><span lang="es">🌙 De noche</span><span class="dig" id="d2"></span></div>
-        <div class="es" id="s2" lang="es"></div>
-        <button class="btn" data-say="s2" aria-label="Escuchar" lang="es">🔊 Escuchar</button>
+      <div class="reading">
+        <div class="top"><span class="dig" id="d2"></span><span lang="es" id="part2"></span></div>
+        <div class="phrase" id="s2" lang="es"></div>
+        <button type="button" class="btn listen" data-say="s2" lang="es" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></svg><span>Escuchar</span></button>
       </div>
     </div>
+    <p id="voice-status" role="status"></p>
   </div>
 </div>
-<p class="hint">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</p>
 </main>
 
 <script>
@@ -204,6 +214,7 @@ var hr=3,mn=5; // hr 1..12, mn 0..55
 var answerToggle=document.getElementById("answer-toggle"),answerCards=document.getElementById("answer-cards");
 answerToggle.addEventListener("click",function(){
   var show=answerCards.hidden;
+  stopSpeech();
   answerCards.hidden=!show;
   answerToggle.setAttribute("aria-expanded",String(show));
   answerToggle.textContent=show?"Скрыть ответ":"Показать ответ";
@@ -243,6 +254,13 @@ function phrase(h12,m,pm){
 function p2(x){return(x<10?"0":"")+x;}
 
 function render(){
+  stopSpeech();
+  [hr%12,hr%12+12].forEach(function(h,i){
+    var label=period(h).split(' ').pop();
+    if(hr===12 && mn===0)label=i?'mediodía':'medianoche';
+    document.getElementById('part'+(i+1)).textContent=label;
+    document.querySelector('[data-say="s'+(i+1)+'"]').setAttribute('aria-label','Escuchar '+p2(h)+':'+p2(mn));
+  });
   var ha=(hr%12)*30+mn*0.5,ma=mn*6;
   document.getElementById("hh").setAttribute("transform","rotate("+ha+" 150 150)");
   document.getElementById("mh").setAttribute("transform","rotate("+ma+" 150 150)");
@@ -262,38 +280,84 @@ function angleAt(e){
   var a=Math.atan2(p.x-150,150-p.y)*180/Math.PI;
   return(a+360)%360;
 }
-["hh","mh"].forEach(function(id){
-  document.getElementById(id).addEventListener("pointerdown",function(e){
-    active=id;svg.setPointerCapture(e.pointerId);e.preventDefault();
-  });
+// При совпадении стрелок выбираем ближайший наконечник, а не верхнюю линию SVG.
+const hands=[document.getElementById('hh'),document.getElementById('mh')];
+svg.addEventListener('pointerdown',function(e){
+  if(active||e.button!==0)return;
+  let hand=e.target.closest('.hand'),nearest=22;
+  for(const candidate of hands){
+    const box=candidate.querySelector('circle').getBoundingClientRect();
+    const distance=Math.hypot(e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
+    if(distance<=nearest){hand=candidate;nearest=distance;}
+  }
+  if(!hand)return;
+  active={hand,pointer:e.pointerId};
+  svg.setPointerCapture(e.pointerId);
+  svg.classList.add('dragging');
+  hand.classList.add('dragging');
+  e.preventDefault();
 });
-svg.addEventListener("pointermove",function(e){
-  if(!active)return;
-  var a=angleAt(e);
-  if(active==="mh"){mn=(Math.round(a/30)*5)%60;}
-  else{var h=Math.round((a-mn*0.5)/30);h=((h%12)+12)%12;hr=h===0?12:h;}
+svg.addEventListener('pointermove',function(e){
+  if(!active||active.pointer!==e.pointerId)return;
+  const angle=angleAt(e);
+  const prevHour=hr,prevMinute=mn;
+  if(active.hand.id==='mh')mn=Math.round(angle/30)*5%60;
+  else hr=(Math.round((angle-mn*.5)/30)+12)%12||12;
+  if(hr!==prevHour||mn!==prevMinute)render();
+  active.hand.setAttribute('transform','rotate('+angle+' 150 150)');
+});
+function stop(e){
+  if(!active||active.pointer!==e.pointerId)return;
+  active.hand.classList.remove('dragging');
+  svg.classList.remove('dragging');
+  active=null;
   render();
-});
-function stop(){active=null;}
+}
+svg.addEventListener("lostpointercapture",stop);
 svg.addEventListener("pointerup",stop);svg.addEventListener("pointercancel",stop);
 
-// keyboard: arrows
-document.getElementById("mh").addEventListener("keydown",function(e){
-  if(e.key==="ArrowRight"||e.key==="ArrowUp"){mn=(mn+5)%60;render();e.preventDefault();}
-  if(e.key==="ArrowLeft"||e.key==="ArrowDown"){mn=(mn+55)%60;render();e.preventDefault();}
+function adjust(id,step){
+  if(id==='mh')mn=(mn+step*5+60)%60;
+  else hr=(hr+step+11)%12+1;
+  render();
+}
+document.querySelectorAll('[data-hand]').forEach(function(button){
+  button.addEventListener('click',()=>adjust(button.dataset.hand,Number(button.dataset.step)));
 });
-document.getElementById("hh").addEventListener("keydown",function(e){
-  if(e.key==="ArrowRight"||e.key==="ArrowUp"){hr=hr%12+1;render();e.preventDefault();}
-  if(e.key==="ArrowLeft"||e.key==="ArrowDown"){hr=hr===1?12:hr-1;render();e.preventDefault();}
+svg.addEventListener('keydown',function(e){
+  const step={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+  if(!step||!e.target.matches('.hand'))return;
+  e.preventDefault();
+  adjust(e.target.id,step);
 });
 
-// speech
-document.querySelectorAll(".btn").forEach(function(b){
-  b.addEventListener("click",function(){
-    try{
-      var u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).textContent);
-      u.lang="es-ES";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);
-    }catch(err){}
+const voiceStatus=document.getElementById('voice-status');
+let speaking=null;
+function stopSpeech(){
+  if(speaking){
+    speaking=null;
+    speechSynthesis.cancel();
+    document.querySelectorAll('[data-say]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
+  voiceStatus.textContent='';
+}
+document.querySelectorAll('[data-say]').forEach(function(b){
+  b.addEventListener('click',function(){
+    const wasPlaying=b.getAttribute('aria-pressed')==='true';
+    stopSpeech();
+    if(wasPlaying)return;
+    function fail(){voiceStatus.textContent='Озвучка недоступна. Проверьте, установлен ли испанский голос.'}
+    if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail();
+    const u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).textContent);
+    u.lang='es-ES';u.rate=.85;
+    u.onend=u.onerror=function(e){
+      if(speaking!==u)return;
+      speaking=null;
+      b.setAttribute('aria-pressed','false');
+      if(e.type==='error')fail();
+    };
+    speaking=u;b.setAttribute('aria-pressed','true');
+    speechSynthesis.speak(u);
   });
 });
 render();
