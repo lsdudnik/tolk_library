@@ -109,8 +109,8 @@ body {
 }
 
 @media (max-width: 640px) {
-  .doc-container p:has(a[href^="mailto:"]),
-  .doc-container li:has(a[href^="mailto:"]) {
+  .doc-container p:not(.doc-subtitle),
+  .doc-container li {
     text-align: start;
   }
 

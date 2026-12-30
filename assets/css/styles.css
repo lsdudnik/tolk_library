@@ -108,10 +108,10 @@ h1 span { color: var(--orange); }
   font-weight: 500;
 }
 .library-search-query, .library-search-filters { display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: baseline; }
-.library-search-query { max-width: 38rem; border-bottom: 1px solid #30323640; }
-.library-search-query:focus-within { border-bottom-color: var(--orange-ink); }
+.library-search-query { max-width: 38rem; margin-top: 6px; padding-inline: 12px; border: 1px solid var(--ink-soft); border-radius: 12px; background: #fff; flex-wrap: nowrap; }
+.library-search-query:focus-within { border-color: var(--orange-ink); box-shadow: 0 0 0 1px var(--orange-ink); }
 .library-search-query input { flex: 1 1 12rem; min-width: 0; }
-.library-search-query button[hidden] { display: inline-block; visibility: hidden; }
+.library-search-page .library-search-panel:has(.library-search-filters[hidden]) .library-search-status { max-width: 38rem; text-wrap: pretty; color: var(--ink); }
 .library-search-panel {
   position: absolute;
   z-index: 8;
@@ -831,6 +831,8 @@ h1 span { color: var(--orange); }
 }
 @media (max-width: 680px) {
   main, .site-footer { width: min(600px, calc(100% - 32px)); }
+  .catalog-title-row { flex-direction: column; align-items: flex-start; }
+  .catalog-title-row .catalog-library-link { margin-inline-start: 0; }
   .intro { padding: 52px 0 58px; }
   .section-heading { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 27px; }
   .formats-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -1034,10 +1036,14 @@ h1 span { color: var(--orange); }
   .home-cover-art { width: 100%; max-width: 290.7px; }
 }
 @media (max-width: 680px) {
-  .home-cover { min-height: calc(100svh - 76px); }
-}
-@media (max-width: 480px) {
-  .home-cover { min-height: calc(100svh - 119px); }
+  .home-cover {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-block: 28px 36px;
+    min-height: calc(100svh - 76px);
+    gap: 24px;
+  }
+  .home-cover-art { justify-self: center; width: min(48vw, 210px); }
 }
 
 body:has(.home-cover) {

@@ -313,6 +313,15 @@
     render();
   }
 
+  // Мягкие переносы только для обложек, включая браузеры без русского словаря.
+  const coverWords = new Map([
+    "мно-жители", "Квад-ратные", "Обыкно-венные", "сокра-щённого", "умно-жения",
+    "Умно-жение", "Матема-тический", "Перио-дическая", "Хими-ческий", "Наследо-вание",
+    "Эко-системы", "Морфоло-гический", "Prep-ositions", "Preposi-ciones", "exclama-ciones",
+    "Pronom-bres", "Лога-рифмы", "приве-дения", "Пропор-ции", "урав-нения",
+    "Сколь-зящее", "Логи-ческие", "выра-жения", "Логи-ческий", "Стро-ковый", "наклон-ная"
+  ].map(word => [word.replace("-", ""), word.replace("-", "\u00ad")]));
+
   function createBookCard(material, catalog, index) {
     const format = catalog.formats.find((entry) => entry.id === material.formatId);
     if (!format) return document.createComment(`Unknown format: ${material.formatId}`);
@@ -349,7 +358,7 @@
     if (displayTitle.length > 22) title.classList.add("book-title--long");
     displayTitle.split("\n").forEach((line, i) => {
       if (i) title.append(document.createElement("br"));
-      title.append(document.createTextNode(line));
+      title.append(line.replace(/\p{L}+/gu, word => coverWords.get(word) || word));
     });
 
     const bottom = document.createElement("span");

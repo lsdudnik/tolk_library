@@ -77,33 +77,6 @@
       margin: 26px 0 36px;
     }
 
-    .notfound-link {
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1px solid #D8D6C9;
-      color: #303236;
-      text-decoration: none;
-      font-weight:600;
-      transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
-    }
-
-    .notfound-link:hover {
-      transform: translateY(-1px);
-      border-color: #F68352;
-    }
-
-    .notfound-link--main {
-      background: #E85416;
-      border-color: #E85416;
-      color: #fff;
-    }
-
-    .notfound-link--main:hover {
-      background: #F68352;
-      border-color: #F68352;
-      color: #303236;
-    }
-
     .notfound-page a:focus-visible {
       outline: 3px solid #F68352;
       outline-offset: 3px;
@@ -176,14 +149,13 @@
     @media (max-width: 760px) {
       .notfound-grid { grid-template-columns: 1fr; gap: 28px; }
       .notfound-card { padding: 28px 24px; }
-      .notfound-shelf { height: 140px; order: -1; }
+      .notfound-shelf { width: min(100%, 300px); height: auto; aspect-ratio: 1.5; justify-self: center; order: -1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .notfound-card,
       .notfound-shelf,
       .notfound-shelf i { animation: none; }
-      .notfound-link { transition: none; }
     }
   </style>
 </head>
@@ -196,8 +168,8 @@
         <p>Извините, пожалуйста: возможно, материал переехал или в адресе есть опечатка.</p>
         <p>Загляните на главную — там собраны все полки.</p>
         <nav class="notfound-links" aria-label="Куда перейти">
-          <a class="notfound-link notfound-link--main" href="/">На главную</a>
-          <a class="notfound-link" href="/about.html">О методичке</a>
+          <a class="intro-block-more" href="/">На главную</a>
+          <a class="intro-block-more" href="/about.html">О методичке</a>
         </nav>
         <div class="notfound-brand">
           <img src="/assets/images/icon_tolk.png" alt="" width="56" height="56">
