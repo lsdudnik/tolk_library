@@ -34,7 +34,7 @@
 :root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
 --or:#E85416;--or2:#F68352;--control:#6F7378;--tape:#1E8E7E;--state:#C98A00;--prog:#4B607F;--wash:rgba(75,96,127,.15);--paper:rgba(216,214,201,.42);--ok:#1E8E5A;--bad:#C54412;
 --body:'Geologica',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
---fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--heading-panel:clamp(18px,2vw,20px);--formula-display:clamp(24px,2vw,28px)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
@@ -59,13 +59,13 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
 .card>.body{flex:1;min-width:0}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
-h2 em{font-style:normal;color:var(--or);margin-right:.35em}
-h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+h2{min-width:0;overflow-wrap:normal;word-break:normal;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{display:inline-block;font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 var(--heading-panel)/1.25 var(--head);letter-spacing:-.03em}
 .lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
 .tm p{margin:0 0 12px}
 .fs{flex:0 0 auto}
-.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+.btn{font:600 var(--fs-body)/1.55 var(--body);letter-spacing:0;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:var(--paper);border-color:var(--ink);transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .btn.p{background:var(--ink);border-color:var(--ink);color:var(--card)}.btn.p:hover{background:#4D4F54;border-color:#4D4F54}.btn:disabled{opacity:.35;pointer-events:none}
 .btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -74,23 +74,35 @@ h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:var(--wash)}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:600;color:#fff;white-space:nowrap}
 .pill.t{background:var(--tape)}.pill.h{background:var(--prog)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
-code,.fm{font:600 var(--fs-code)/1.45 var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+code{font:600 var(--fs-code)/1.45 var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+/* custom: keep mathematical notation legible; independent equations are not UI subtitles. */
+.fm{font:400 var(--heading-panel)/1.45 var(--mono)}
+/* Project formula face, preserving native MathML fraction geometry. */
+.card math{font-family:var(--mono);font-weight:400}
+.card math :is(mtext,mo,mi,mn){font-family:inherit;font-weight:inherit;font-style:normal}
+.fm math,.msg math,.cs b math,.cs small math{math-style:normal}
+.msg math,.msg .eq{font-size:var(--heading-panel)}
+.msg .eq{font-family:var(--mono);font-weight:400;line-height:1.45}.msg .eq math{font-size:inherit;vertical-align:middle}
+.formula-chain{white-space:normal}
+.formula-chain math{white-space:nowrap;vertical-align:middle}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
-.pw canvas{width:93%;max-width:500px}
+.pw canvas{width:100%;max-width:600px}
 #m>.pw canvas{margin-inline:auto;background:transparent;border:0}
 .cw canvas{max-width:clamp(300px,64svh,480px);margin-inline:auto}
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
-.tile small{display:block;font:600 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.tile b{display:block;font:600 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:clamp(18px,2.6vw,var(--fs-title))}
+.tile small{display:block;font:500 var(--fs-hint)/1.5 var(--body);letter-spacing:0;color:var(--mut)}
+.tile b{display:block;font:600 var(--fs-body)/1.45 var(--mono);overflow-wrap:normal}
+/* custom: one main measured result per scene */
+.tile.primary b{font-size:clamp(18px,min(24px,2vw),var(--fs-hero));line-height:1.25}
 .tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
-.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:600 var(--fs-hint) var(--mono)}
-.row input{accent-color:var(--ink);width:100%;min-height:44px}.row output{text-align:right}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:500 var(--fs-hint)/1.5 var(--body)}
+.row input{accent-color:var(--ink);width:100%;min-height:44px;margin:0}.row output{text-align:right;font:600 var(--fs-code)/1.45 var(--mono)}
 .chk{font-size:var(--fs-hint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.msg{margin:6px 0;font-weight:600;font-size:var(--fs-body);min-height:1.5em}.msg small{display:block;margin-top:4px;font-weight:500;font-size:var(--fs-hint);color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.msg{margin:6px 0;font-weight:400;font-size:var(--fs-hint);line-height:1.55;min-height:1.55em}.msg small{display:block;margin-top:4px;font-weight:500;font-size:var(--fs-hint);color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.chip{font:600 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
+.chip{font:500 var(--fs-body)/1.55 var(--body);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
 @media(hover:hover){.chip:hover{box-shadow:inset 0 -4px var(--or2)}}
 .chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--card);border-color:var(--ink);box-shadow:inset 0 -4px var(--prog)}
 .tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
@@ -102,19 +114,43 @@ th{background:var(--wash);font:600 var(--fs-meta) var(--mono);letter-spacing:.06
 .gr i{display:block;height:22px;border-radius:4px;background:var(--or);width:var(--w)}.gr b{text-align:right}
 .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px}
 .cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
-.cs b{display:block;font:600 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+.cs b{display:block;font:600 var(--formula-display)/1.4 var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
 details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
 summary{cursor:pointer;font-weight:600;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
 details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
-.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:600 var(--fs-hint) var(--mono)}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:500 var(--fs-hint)/1.5 var(--body)}
+select,input[type=number],input[type=text]{font:500 var(--fs-body)/1.55 var(--body);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+/* Use one field and action grid for every calculation and answer input. */
+.card .calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,100%),1fr));gap:12px;align-items:end;min-width:0;width:100%;max-width:820px}
+.card .calc label{min-width:0}
+.card .calc :where(select,input[type=text],input[type=number],button){box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:44px;margin:0;border-radius:6px;padding:0 12px;font:500 var(--fs-body)/1.55 var(--body)}
+.card .calc select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23303236' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+.card .calc .btn{display:grid;place-items:center;font-weight:600;line-height:1.25;transform:none}
 #tr .calc{margin-top:24px}
-select,input[type=number],input[inputmode=decimal]{font:600 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+/* The graph has a lone long circuit selector, not an input/action pair. */
+.cw .calc:has(#cm){display:flex;max-width:100%}.cw .calc:has(#cm)>label{width:min(100%,260px)}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:600 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--prog)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:1100px){.tm{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
 @media(max-width:1100px){.tm.nav-collapsed{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
+/* Same panel for model and readings as the approved physics practicum. */
+.pw{display:grid;gap:12px;align-items:start}
+.pw .circuit-controls{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.circuit-controls .dash{grid-template-columns:1fr;gap:4px;margin:0}
+.circuit-controls .tile{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 12px;border-top-width:1px;border-top-color:var(--bd);border-left:3px solid var(--mut)}
+.circuit-controls .tile.ts{border-left-color:var(--state)}.circuit-controls .tile.ty{border-left-color:var(--tape)}.circuit-controls .tile.tn{border-left-color:var(--or)}
+.circuit-controls .tile small{min-width:0}.circuit-controls .tile b{text-align:right;font-variant-numeric:tabular-nums;min-width:0;white-space:normal}
+.circuit-controls .row{margin:0;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.circuit-controls .row input{grid-column:1/-1;order:3}
+.circuit-controls .row output{white-space:nowrap}
+.pw .chips{margin:0}.pw .chip{padding:8px 12px;border-width:1px}
+.pw .btns{display:flex;flex-wrap:wrap;gap:8px}.pw .btns:empty{display:none}.pw .btn{margin:0;border-width:1px}
+.pw>.tip,.pw>.msg{margin:0}
+@media(min-width:1180px){.pw{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 16px}.pw>canvas{align-self:center}.pw>.chips,.pw>.tip,.pw>.msg{grid-column:1/-1}}
+@media(max-width:680px){.card{padding:16px}.top{gap:8px}.top .fs{min-width:44px;padding:8px 12px;margin:0}.tip{padding:10px 12px;margin:12px 0}.circuit-controls .tile{padding:8px}}
+@media(max-width:420px){.top h2{font-size:clamp(22px,3.4vw,var(--fs-title))}}
+@media(max-width:360px){.top{position:relative;display:block}.top:has(.fs) h2 em{display:block;min-height:44px;line-height:44px;margin-right:52px}.top .fs{position:absolute;top:0;right:0}.top h2{letter-spacing:-.045em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script src="/assets/js/metrika.js" defer></script>
@@ -167,6 +203,7 @@ select,input[type=number],input[inputmode=decimal]{font:600 var(--fs-body) var(-
 const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const fraction=(numerator,denominator)=>`<mfrac><mtext>${numerator}</mtext><mtext>${denominator}</mtext></mfrac>`;
 const frac=(numerator,denominator)=>`<math>${fraction(numerator,denominator)}</math>`;
+const eq=html=>'<span class="eq">'+html+'</span>';
 const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
 const PI=Math.PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.'));
 const INK='#303236',OR='#E85416',BLUE='#4B607F',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',FONT='"Geologica",system-ui,sans-serif';
@@ -197,8 +234,11 @@ function O(host,o){const id='o'+(++uid),s=Object.assign({U:12,R:15,R1:10,R2:30,o
  const TT={one:['Напряжение U','Ток I','Сопротивление R'],ser:['Ток I (везде)','Напряжения U₁ · U₂','Общее R'],par:['Общий ток I','Токи I₁ · I₂','Общее R']}[o.mode];
  const root=E('div','pw');
  root.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Схема электрической цепи"></canvas><div class="dash"><div class="tile ts"><small>${TT[0]}</small><b>—</b></div><div class="tile ty"><small>${TT[1]}</small><b>—</b></div><div class="tile tn"><small>${TT[2]}</small><b>—</b></div></div>${o.chips?'<div class="chips"></div><div class="tip"></div>':''}${o.sl.map(k=>`<div class="row"><label for="${id}${k}">${LB[k][0]}</label><input type="range" id="${id}${k}" data-k="${k}" min="${LB[k][2]}" max="${LB[k][3]}" step="${LB[k][4]}" value="${s[k]}"><output for="${id}${k}"></output></div>`).join('')}<div class="btns">${o.sw?'<button class="btn p" data-r="sw" type="button">Замкнуть ключ</button>':''}${o.rec?'<button class="btn p" data-r="rc" type="button">Записать в таблицу</button>':''}</div><div class="msg" role="status"></div>`;
+ const controls=E('div','circuit-controls');
+ root.insertBefore(controls,$('.dash',root));
+ controls.append($('.dash',root),...root.querySelectorAll('.row'),$('.btns',root));
  host.appendChild(root);
- const cv=$('canvas',root),msg=$('.msg',root),tl=[...root.querySelectorAll('.tile b')];if(o.mode!='one')tl[1].classList.add('sm');
+ const cv=$('canvas',root),msg=$('.msg',root),tl=[...root.querySelectorAll('.tile b')];tl[o.mode==='one'?1:2].closest('.tile').classList.add('primary');
  cv.height=329;
  const context=cv.getContext('2d');
  context.translate(0,-42);
@@ -207,11 +247,12 @@ function O(host,o){const id='o'+(++uid),s=Object.assign({U:12,R:15,R1:10,R2:30,o
  if(o.chips){const cw=$('.chips',root),tp=$('.tip',root),d0='Нажмите на название прибора, чтобы увидеть его на схеме. Оранжевые точки показывают направление тока: от «+» источника по цепи к «−». Электроны в проводнике движутся в обратную сторону.';tp.textContent=d0;
   o.chips.forEach(([k,n,t])=>{const c=E('button','chip',n);c.type='button';c.setAttribute('aria-pressed','false');c.onclick=()=>{s.hl=s.hl==k?null:k;cw.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c&&!!s.hl)));tp.textContent=s.hl?t:d0};cw.appendChild(c)})}
  const calc=()=>{const U=s.U;let I,t,m,paths;
-   if(o.mode=='one'){const R=o.hid?RX:s.R;I=s.on?(o.hid?readI(U):U/R):0;t=[f(s.on?U:0,1)+' В',f(I,3)+' А',o.hid?'?':f(R,0)+' Ом'];m=o.hid?'Сопротивление резистора неизвестно: меняйте напряжение и снимайте показания приборов.':s.on?`I = ${frac('U','R')} = ${frac(f(U,1),f(R,0))} = ${f(I,3)} А`:'Ключ разомкнут: цепь не замкнута, тока нет.';paths=[[[[100,330],[100,90],[480,90],[480,330],[100,330]],I]];s.Rt=R}
-  else if(o.mode=='ser'){const Rt=s.R1+s.R2;I=U/Rt;const U1=I*s.R1,U2=I*s.R2,a=f(U1,2),b=f(U2,2),tot=f(U,2),note=Math.abs(num(a)+num(b)-num(tot))>1e-9?'<small>Значения округлены — сумма может отличаться в последнем знаке.</small>':'';t=[f(I,3)+' А',a+' · '+b+' В',f(Rt,0)+' Ом'];m=`U₁ ≈ ${a} В, U₂ ≈ ${b} В. Правило: U₁ + U₂ = U = ${tot} В. Общее R = R₁ + R₂ = ${f(s.R1,0)} + ${f(s.R2,0)} = ${f(Rt,0)} Ом.${note}`;paths=[[[[100,330],[100,90],[540,90],[540,330],[100,330]],I]];s.Rt=Rt}
-  else{const I1=U/s.R1,I2=U/s.R2,Rt=par(s.R1,s.R2);I=I1+I2;const a=f(I1,3),b=f(I2,3),tot=f(I,3),note=Math.abs(num(a)+num(b)-num(tot))>1e-9?'<small>Значения округлены — сумма может отличаться в последнем знаке.</small>':'';t=[tot+' А',a+' · '+b+' А',f(Rt,1)+' Ом'];m=`I₁ ≈ ${a} А, I₂ ≈ ${b} А. Правило: I = I₁ + I₂ ≈ ${tot} А. Общее R = ${f(Rt,1)} Ом — меньше каждого из R₁ и R₂.${note}`;paths=[[[[300,330],[100,330],[100,90],[300,90]],I],[[[300,90],[300,330]],I1],[[[300,90],[500,90],[500,330],[300,330]],I2]];s.Rt=Rt}
+   if(o.mode=='one'){const R=o.hid?RX:s.R;I=s.on?(o.hid?readI(U):U/R):0;t=[f(s.on?U:0,1)+' В',f(I,3)+' А',o.hid?'?':f(R,0)+' Ом'];m=o.hid?'Сопротивление резистора неизвестно: меняйте напряжение и снимайте показания приборов.':s.on?eq(`I = ${frac('U','R')} = ${frac(f(U,1),f(R,0))} = ${f(I,3)} А`):'Ключ разомкнут: цепь не замкнута, тока нет.';paths=[[[[100,330],[100,90],[480,90],[480,330],[100,330]],I]];s.Rt=R}
+  else if(o.mode=='ser'){const Rt=s.R1+s.R2;I=U/Rt;const U1=I*s.R1,U2=I*s.R2,a=f(U1,2),b=f(U2,2),tot=f(U,2),note=Math.abs(num(a)+num(b)-num(tot))>1e-9?'<small>Значения округлены — сумма может отличаться в последнем знаке.</small>':'';t=[f(I,3)+' А',a+' · '+b+' В',f(Rt,0)+' Ом'];m=`${eq(`U₁ ≈ ${a} В, U₂ ≈ ${b} В`)}. Правило: ${eq(`U₁ + U₂ = U = ${tot} В`)}. Общее ${eq(`R = R₁ + R₂ = ${f(s.R1,0)} + ${f(s.R2,0)} = ${f(Rt,0)} Ом`)}.${note}`;paths=[[[[100,330],[100,90],[540,90],[540,330],[100,330]],I]];s.Rt=Rt}
+  else{const I1=U/s.R1,I2=U/s.R2,Rt=par(s.R1,s.R2);I=I1+I2;const a=f(I1,3),b=f(I2,3),tot=f(I,3),note=Math.abs(num(a)+num(b)-num(tot))>1e-9?'<small>Значения округлены — сумма может отличаться в последнем знаке.</small>':'';t=[tot+' А',a+' · '+b+' А',f(Rt,1)+' Ом'];m=`${eq(`I₁ ≈ ${a} А, I₂ ≈ ${b} А`)}. Правило: ${eq(`I = I₁ + I₂ ≈ ${tot} А`)}. Общее ${eq(`R = ${f(Rt,1)} Ом`)} — меньше каждого из R₁ и R₂.${note}`;paths=[[[[300,330],[100,330],[100,90],[300,90]],I],[[[300,90],[300,330]],I1],[[[300,90],[500,90],[500,330],[300,330]],I2]];s.Rt=Rt}
   return{t,m,paths}};
- const draw=(dt)=>{const c=cv.getContext('2d'),r=calc();c.clearRect(0,0,640,420);c.font='600 14px '+FONT;c.lineWidth=3;c.strokeStyle=INK;c.lineJoin='round';
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const draw=(dt)=>{const c=cv.getContext('2d'),r=calc();c.clearRect(0,0,640,420);c.font='600 '+(cv.clientWidth<380?20:16)+'px '+FONT;c.lineWidth=3;c.strokeStyle=INK;c.lineJoin='round';
   const wire=p=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()};
   const lab=(t,x,y,al)=>{c.fillStyle=INK;c.textAlign=al||'center';c.fillText(t,x,y);c.textAlign='left'};
   const box=(x,y,w,h)=>{c.fillStyle='#fff';c.fillRect(x-w/2,y-h/2,w,h);c.strokeRect(x-w/2,y-h/2,w,h)};
@@ -222,7 +263,7 @@ function O(host,o){const id='o'+(++uid),s=Object.assign({U:12,R:15,R1:10,R2:30,o
   if(o.mode=='one'){wire([[100,330],[100,90],[480,90],[480,330],[100,330]]);wire([[480,160],[580,160],[580,260],[480,260]])}
   else if(o.mode=='ser')wire([[100,330],[100,90],[540,90],[540,330],[100,330]]);
   else{wire([[100,330],[100,90],[500,90],[500,330],[100,330]]);wire([[300,90],[300,330]])}
-  r.paths.forEach(([p,I],i)=>{ph[i]+=dt*Math.min(250,I*90);if(I>.0005)dots(p,ph[i])});
+  r.paths.forEach(([p,I],i)=>{if(!reducedMotion.matches)ph[i]+=dt*Math.min(250,I*90);if(I>.0005)dots(p,ph[i])});
   bat(100,210);
   const RL=(R)=>o.hid?'R = ?':'R = '+f(R,0)+' Ом';
   if(o.mode=='one'){sw(290,90);box(480,210,26,64);lab(RL(s.R),455,215,'right');meter(290,330,'A');meter(580,210,'V');lab('U = '+f(s.U,1)+' В',125,285,'left')}
@@ -239,7 +280,7 @@ function O(host,o){const id='o'+(++uid),s=Object.assign({U:12,R:15,R1:10,R2:30,o
 /* ВАХ резистора: точки, прямая, сопротивление по наклону */
 function VAH(host,reveal){host=wrapIn(host,'cw');const cv=E('canvas');cv.width=640;cv.height=420;cv.setAttribute('role','img');cv.setAttribute('aria-label','Вольт-амперная характеристика резистора');host.appendChild(cv);host.insertAdjacentHTML('beforeend',BAR+'<div class="msg" role="status"></div>');const msg=$('.msg',host);let raf,key='';
  const tick=()=>{const p=sorted(),F=fitL(p);chart(cv,Object.assign({pts:p,line:F},AX));
-   const t=!p.length?'Точек нет. Заполните таблицу в сцене 3 или нажмите «Заполнить автоматически».':!F?`Точек: ${p.length}. Для прямой нужно минимум 3 точки с разным напряжением.`:reveal?`Наклон прямой k = ${frac('ΔI','ΔU')} = ${f(F.k,4)} А/В<br>R = ${frac('1','k')} = ${frac('1',f(F.k,4))} = <span class="ok">${f(1/F.k,1)} Ом</span><br>Резистор в «ящике» был на 15 Ом; отличие ${f(Math.abs(1/F.k-RX)/RX*100,1)} %.`:`Точек: ${p.length}. Прямая проходит почти через начало координат (сдвиг по току ${f(F.b,3)} А).`;
+   const t=!p.length?'Точек нет. Заполните таблицу в сцене 3 или нажмите «Заполнить автоматически».':!F?`Точек: ${p.length}. Для прямой нужно минимум 3 точки с разным напряжением.`:reveal?`Наклон прямой ${eq(`k = ${frac('ΔI','ΔU')} = ${f(F.k,4)} А/В`)}<br>${eq(`R = ${frac('1','k')} = ${frac('1',f(F.k,4))} = <span class="ok">${f(1/F.k,1)} Ом</span>`)}<br>Резистор в «ящике» был на 15 Ом; отличие ${f(Math.abs(1/F.k-RX)/RX*100,1)} %.`:`Точек: ${p.length}. Прямая проходит почти через начало координат (сдвиг по току ${f(F.b,3)} А).`;
   if(t!==key){key=t;msg.innerHTML=t}raf=requestAnimationFrame(tick)};STOPS.push(()=>cancelAnimationFrame(raf));raf=requestAnimationFrame(tick)}
 /* зависимость I от R при постоянном U */
 function IR(host){host=wrapIn(host,'cw');host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="График зависимости тока от сопротивления"></canvas><div class="row"><label for="ir1">Напряжение U</label><input type="range" id="ir1" min="2" max="12" step="1" value="6"><output for="ir1"></output></div><div class="row"><label for="ir2">Сопротивление R</label><input type="range" id="ir2" min="5" max="50" step="1" value="15"><output for="ir2"></output></div><div class="msg" role="status"></div>`;
@@ -256,14 +297,14 @@ function Circ(host){host=wrapIn(host,'cw');let p=[];host.innerHTML=`<canvas widt
  $('#cc',host).onclick=()=>{p=[];msg.textContent='';show()};show()}
 /* тренировка */
 const TK=[
- {q:'К резистору сопротивлением 15 Ом приложено напряжение 12 В. Найдите силу тока.',u:'А',a:.8,tol:.01,ex:`I = ${frac('U','R')} = ${frac('12','15')} = 0,8 А.`},
- {q:'При напряжении 4 В через резистор идёт ток 0,5 А. Найдите сопротивление.',u:'Ом',a:8,tol:.1,ex:`R = ${frac('U','I')} = ${frac('4','0,5')} = 8 Ом.`},
-{q:'Резисторы 20 Ом и 30 Ом соединены последовательно. Найдите общее сопротивление.',u:'Ом',a:50,tol:.5,ex:'При последовательном соединении R = R₁ + R₂ = 20 + 30 = 50 Ом.'},
- {q:'Резисторы 30 Ом и 60 Ом соединены параллельно. Найдите общее сопротивление.',u:'Ом',a:20,tol:.3,ex:`R = ${frac('R₁ · R₂','R₁ + R₂')} = ${frac('30 · 60','90')} = 20 Ом. Результат меньше меньшего из резисторов.`},
-{q:'Через последовательно соединённые резисторы R₁ = 10 Ом и R₂ = 40 Ом идёт ток 0,2 А. Найдите напряжение на R₂.',u:'В',a:8,tol:.1,ex:'Ток во всех участках одинаков: U₂ = I · R₂ = 0,2 · 40 = 8 В.'},
- {q:'К источнику 12 В параллельно подключены резисторы 24 Ом и 8 Ом. Найдите общий ток.',u:'А',a:2,tol:.03,ex:`Напряжение на обоих 12 В: I₁ = ${frac('12','24')} = 0,5 А, I₂ = ${frac('12','8')} = 1,5 А. I = I₁ + I₂ = 2 А.`},
- {q:'ВАХ резистора — прямая (график ниже). Она проходит через точку U = 6 В, I = 0,4 А. Найдите R.',u:'Ом',a:15,tol:.2,ex:`R = ${frac('U','I')} = ${frac('6','0,4')} = 15 Ом. Это обратная величина наклона прямой.`,graph:1},
- {q:'Есть два резистора по 30 Ом. Как их соединить, чтобы получить общее сопротивление 15 Ом?',opts:['Последовательно','Параллельно','Использовать один резистор'],ok:1,ex:`Параллельно: R = ${frac('30 · 30','60')} = 15 Ом. Последовательно получилось бы 60 Ом.`}];
+ {q:'К резистору сопротивлением 15 Ом приложено напряжение 12 В. Найдите силу тока.',u:'А',a:.8,tol:.01,ex:eq(`I = ${frac('U','R')} = ${frac('12','15')} = 0,8 А`)+'.'},
+ {q:'При напряжении 4 В через резистор идёт ток 0,5 А. Найдите сопротивление.',u:'Ом',a:8,tol:.1,ex:eq(`R = ${frac('U','I')} = ${frac('4','0,5')} = 8 Ом`)+'.'},
+{q:'Резисторы 20 Ом и 30 Ом соединены последовательно. Найдите общее сопротивление.',u:'Ом',a:50,tol:.5,ex:'При последовательном соединении '+eq('R = R₁ + R₂ = 20 + 30 = 50 Ом')+'.'},
+ {q:'Резисторы 30 Ом и 60 Ом соединены параллельно. Найдите общее сопротивление.',u:'Ом',a:20,tol:.3,ex:eq(`R = ${frac('R₁ · R₂','R₁ + R₂')} = ${frac('30 · 60','90')} = 20 Ом`)+'. Результат меньше меньшего из резисторов.'},
+{q:'Через последовательно соединённые резисторы R₁ = 10 Ом и R₂ = 40 Ом идёт ток 0,2 А. Найдите напряжение на R₂.',u:'В',a:8,tol:.1,ex:'Ток во всех участках одинаков: '+eq('U₂ = I · R₂ = 0,2 · 40 = 8 В')+'.'},
+ {q:'К источнику 12 В параллельно подключены резисторы 24 Ом и 8 Ом. Найдите общий ток.',u:'А',a:2,tol:.03,ex:'Напряжение на обоих 12 В: '+eq(`I₁ = ${frac('12','24')} = 0,5 А`)+', '+eq(`I₂ = ${frac('12','8')} = 1,5 А`)+'. '+eq('I = I₁ + I₂ = 2 А')+'.'},
+ {q:'ВАХ резистора — прямая (график ниже). Она проходит через точку U = 6 В, I = 0,4 А. Найдите R.',u:'Ом',a:15,tol:.2,ex:eq(`R = ${frac('U','I')} = ${frac('6','0,4')} = 15 Ом`)+'. Это обратная величина наклона прямой.',graph:1},
+ {q:'Есть два резистора по 30 Ом. Как их соединить, чтобы получить общее сопротивление 15 Ом?',opts:['Последовательно','Параллельно','Использовать один резистор'],ok:1,ex:'Параллельно: '+eq(`R = ${frac('30 · 30','60')} = 15 Ом`)+'. Последовательно получилось бы 60 Ом.'}];
 function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
  const rend=()=>{if(k>=TK.length){box.innerHTML=`<div class="tip key"><b>Готово: верно ${score} из ${TK.length}.</b> ${score==TK.length?'Все задачи решены.':'Вернитесь к сценам, где ошиблись, или решите ещё раз.'}</div><button class="btn p" id="again" type="button">↺ Пройти заново</button>`;$('#again',d).onclick=()=>{k=score=0;mark.length=0;rend()};return}
   const t=TK[k];
@@ -279,10 +320,10 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Закон Ома</h3><div 
 <h3 style="margin-top:16px">Два резистора</h3><div class="calc"><label>R₁, Ом<input type="text" inputmode="decimal" id="a1" value="30"></label><label>R₂, Ом<input type="text" inputmode="decimal" id="a2" value="60"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
  const wh=$('#wh',w),sync=()=>[['I','ci'],['U','cu'],['R','cr']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k);wh.onchange=sync;sync();
  $('#cb',w).onclick=()=>{const U=num($('#cu',w).value),I=num($('#ci',w).value),R=num($('#cr',w).value),m=$('#cm',w),bad=v=>!(v>0);
-  if(wh.value=='I'){if(bad(U)||bad(R))return m.textContent='Введите положительные U и R.';m.innerHTML=`I = ${frac('U','R')} = ${frac(f(U),f(R))} = <span class="ok">${f(U/R,3)} А</span>`}
-  else if(wh.value=='U'){if(bad(I)||bad(R))return m.textContent='Введите положительные I и R.';m.innerHTML=`U = I · R = ${f(I,3)} · ${f(R)} = <span class="ok">${f(I*R)} В</span>`}
-  else{if(bad(U)||bad(I))return m.textContent='Введите положительные U и I.';m.innerHTML=`R = ${frac('U','I')} = ${frac(f(U),f(I,3))} = <span class="ok">${f(U/I)} Ом</span>`}};
- $('#ab',w).onclick=()=>{const a=num($('#a1',w).value),b=num($('#a2',w).value),m=$('#am',w);if(!(a>0&&b>0))return m.textContent='Введите положительные R₁ и R₂.';m.innerHTML=`Последовательно: R = ${f(a)} + ${f(b)} = <span class="ok">${f(a+b)} Ом</span><br>Параллельно: R = ${frac(`${f(a)} · ${f(b)}`,f(a+b))} = <span class="ok">${f(par(a,b))} Ом</span>`}}
+  if(wh.value=='I'){if(bad(U)||bad(R))return m.textContent='Введите положительные U и R.';m.innerHTML=eq(`I = ${frac('U','R')} = ${frac(f(U),f(R))} = <span class="ok">${f(U/R,3)} А</span>`)}
+  else if(wh.value=='U'){if(bad(I)||bad(R))return m.textContent='Введите положительные I и R.';m.innerHTML=eq(`U = I · R = ${f(I,3)} · ${f(R)} = <span class="ok">${f(I*R)} В</span>`)}
+  else{if(bad(U)||bad(I))return m.textContent='Введите положительные U и I.';m.innerHTML=eq(`R = ${frac('U','I')} = ${frac(f(U),f(I,3))} = <span class="ok">${f(U/I)} Ом</span>`)}};
+ $('#ab',w).onclick=()=>{const a=num($('#a1',w).value),b=num($('#a2',w).value),m=$('#am',w);if(!(a>0&&b>0))return m.textContent='Введите положительные R₁ и R₂.';m.innerHTML=`Последовательно: ${eq(`R = ${f(a)} + ${f(b)} = <span class="ok">${f(a+b)} Ом</span>`)}<br>Параллельно: ${eq(`R = ${frac(`${f(a)} · ${f(b)}`,f(a+b))} = <span class="ok">${f(par(a,b))} Ом</span>`)}`}}
 const CH=[['src','Источник тока','Создаёт напряжение: «подталкивает» заряды по цепи. На значке длинная черта — «+», короткая — «−».'],['key','Ключ','Замыкает и размыкает цепь. Пока цепь разомкнута, тока нет.'],['res','Резистор','Потребитель, который оказывает току сопротивление R. Сопротивление измеряют в омах (Ом).'],['amm','Амперметр','Измеряет силу тока I в амперах (А). Включается в цепь последовательно: через него идёт весь измеряемый ток.'],['vol','Вольтметр','Измеряет напряжение U в вольтах (В). Включается параллельно тому участку, на котором меряют напряжение.']];
 const S=[
 {t:'Электрическая цепь',h:`<p class="lead"><b>Электрическая цепь</b> — источник тока, потребитель и провода, соединённые в замкнутый контур. Пока ключ разомкнут, тока нет. Замкните ключ: заряды побегут по цепи, а приборы покажут напряжение и ток.</p>
@@ -324,9 +365,9 @@ function go(k, source='navigation') {
   killAll();seen.add(k);cur=k;
  [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
- n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button" ${k<S.length-1?'':'disabled'}>Далее →</button></div>`;
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button>${k<S.length-1?'<button class="btn p" id="nx0" type="button">Далее →</button>':''}</div>`;
  if(source!=='initial') n.style.animation='none';
-  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');$('#nx0',n).onclick=()=>go(k+1,'footer');
+  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');const next=$('#nx0',n);if(next)next.onclick=()=>go(k+1,'footer');
  const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
  s.i(n);table();
   sceneNavigation.finish(k,source);

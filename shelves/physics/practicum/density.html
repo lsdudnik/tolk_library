@@ -34,7 +34,7 @@
 :root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
 --or:#E85416;--or2:#F68352;--control:#6F7378;--tape:#1E8E7E;--state:#B57C00;--prog:#4B607F;--wash:rgba(75,96,127,.15);--paper:rgba(216,214,201,.42);--ok:#177A4C;--bad:#C54412;
 --body:'Geologica',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
---fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--heading-panel:clamp(18px,2vw,20px);--formula-display:clamp(24px,2vw,28px)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
@@ -61,13 +61,13 @@ body{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,tran
 .page-title{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
-h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+h3{margin:0 0 4px;font:500 var(--heading-panel)/1.25 var(--head);letter-spacing:-.03em}
 .lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
 .tm p{margin:0 0 12px}
 #tr .calc{margin-top:24px}
-#rm math > mtext:last-child,#am math > mtext:last-child{color:var(--ok)}
+#rm > math > mtext:last-child,#am > math > mtext:last-child,#rm .formula-chain math:last-child > mtext:last-child,#am .formula-chain math:last-child > mtext:last-child{color:var(--ok)}
 .fs{flex:0 0 auto}
-.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+.btn{font:600 var(--fs-body)/1.55 var(--body);letter-spacing:0;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:var(--paper);border-color:var(--ink);transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .btn.p{background:var(--ink);border-color:var(--ink);color:var(--card)}.btn.p:hover{background:#4D4F54;border-color:#4D4F54}.btn:disabled{opacity:.35;pointer-events:none}
 .btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -76,23 +76,34 @@ h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
 .tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:var(--wash)}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:600;color:#fff;white-space:nowrap}
 .pill.t{background:var(--tape)}.pill.h{background:var(--prog)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
-code,.fm{font:600 var(--fs-code)/1.45 var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+code{font:600 var(--fs-code)/1.45 var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+/* custom: keep mathematical notation legible; independent equations are not UI subtitles. */
+.fm{font:400 var(--heading-panel)/1.45 var(--mono)}
+/* Project formula face, preserving native MathML fraction geometry. */
+.card math{font-family:var(--mono);font-weight:400}
+.card math :is(mtext,mo,mi,mn){font-family:inherit;font-weight:inherit;font-style:normal}
+.fm math,.msg math,.cs b math{math-style:normal}
+.msg math{font-size:var(--heading-panel)}
+.formula-chain{white-space:normal}
+.formula-chain math{white-space:nowrap;vertical-align:middle}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
 .pw canvas{max-width:540px}
 #m>.pw canvas{margin-inline:auto;background:transparent;border:0}
 .cw canvas{max-width:clamp(300px,64svh,480px);margin-inline:auto}
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
-.tile small{display:block;font:600 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.tile b{display:block;font:600 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono);overflow-wrap:anywhere}.tile b.sm{font-size:clamp(14px,3.8vw,var(--fs-title))}
+.tile small{display:block;font:500 var(--fs-hint)/1.5 var(--body);letter-spacing:0;color:var(--mut)}
+.tile b{display:block;font:600 var(--fs-body)/1.45 var(--mono);overflow-wrap:anywhere}.tile b.sm{font:500 var(--fs-body)/1.5 var(--body)}
+/* custom: one result per experiment, deliberately smaller than the scene title */
+.tile.tn b{font-size:clamp(18px,min(24px,2vw),var(--fs-hero));line-height:1.25}
 .tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
-.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:600 var(--fs-hint) var(--mono)}
-.row input{accent-color:var(--ink);width:100%;min-height:44px}.row output{text-align:right}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:500 var(--fs-hint)/1.5 var(--body)}
+.row input{accent-color:var(--ink);width:100%;min-height:44px;margin:0}.row output{text-align:right;font:600 var(--fs-code)/1.45 var(--mono)}
 .chk{font-size:var(--fs-hint);display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.msg{margin:6px 0;font-weight:600;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.msg{margin:6px 0;font-weight:400;font-size:var(--fs-hint);line-height:1.55;min-height:1.55em}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .log{margin:6px 0;padding-left:20px;color:var(--mut);font-size:var(--fs-hint)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.chip{font:600 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
+.chip{font:500 var(--fs-body)/1.55 var(--body);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
 @media(hover:hover){.chip:hover{box-shadow:inset 0 -4px var(--or2)}}
 .chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--card);border-color:var(--ink);box-shadow:inset 0 -4px var(--prog)}
 .tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
@@ -104,12 +115,19 @@ th{background:var(--wash);font:600 var(--fs-meta) var(--mono);letter-spacing:.06
 .gr i{display:block;height:22px;border-radius:4px;background:var(--or);width:var(--w)}.gr b{text-align:right}
 .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 16px}
 .cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
-.cs b{display:block;font:600 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+/* custom: standalone formula is the focal point of each cheat-sheet cell. */
+.cs b{display:block;font:600 var(--formula-display)/1.4 var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
 details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
 summary{cursor:pointer;font-weight:600;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
 details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
-.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:600 var(--fs-hint) var(--mono)}
-select,input[type=number],input[type=text]{font:600 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:500 var(--fs-hint)/1.5 var(--body)}
+select,input[type=number],input[type=text]{font:500 var(--fs-body)/1.55 var(--body);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+/* Use one field and action grid for every calculation and answer input. */
+.card .calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,100%),1fr));gap:12px;align-items:end;min-width:0;width:100%;max-width:820px}
+.card .calc label{min-width:0}
+.card .calc :where(select,input[type=text],input[type=number],button){box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:44px;margin:0;border-radius:6px;padding:0 12px;font:500 var(--fs-body)/1.55 var(--body)}
+.card .calc select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23303236' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+.card .calc .btn{display:grid;place-items:center;font-weight:600;line-height:1.25;transform:none}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:600 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--prog)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
@@ -118,6 +136,34 @@ select,input[type=number],input[type=text]{font:600 var(--fs-body) var(--mono);p
 @media(max-width:360px){.dash{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 details td:first-child,details th:first-child{text-align:left}
+
+/* Keep each experiment's drawing and controls together; retain the original scene design. */
+#m{container-type:inline-size}
+.pw,.cw{display:grid;gap:12px;align-items:start}
+.pw canvas,.cw canvas,#m>.pw canvas{width:100%;max-width:none;margin:0;min-width:0}
+.experiment-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-content:start}
+.experiment-controls :is(.chips,.row,.dash,.calc){margin:0}
+.experiment-controls .btns{display:flex;flex-wrap:wrap;gap:8px}
+.experiment-controls .btn{margin:0}
+.experiment-controls .chip{padding:8px 12px;border-width:1px}
+.experiment-controls .btn{border-width:1px}
+.experiment-controls .dash{grid-template-columns:1fr;gap:4px}
+.experiment-controls .tile{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 12px;border-top-width:1px;border-left:3px solid var(--mut)}
+.experiment-controls .tile.ts{border-top-color:var(--bd);border-left-color:var(--state)}
+.experiment-controls .tile.ty{border-top-color:var(--bd);border-left-color:var(--tape)}
+.experiment-controls .tile.tn{border-top-color:var(--bd);border-left-color:var(--or)}
+.experiment-controls .tile b{white-space:nowrap;overflow-wrap:normal;text-align:right;font-variant-numeric:tabular-nums}
+.experiment-controls .tile small{min-width:0}
+.experiment-controls .tile small{letter-spacing:0;text-transform:none}
+.experiment-controls .row{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+.experiment-controls .row input{grid-column:1/-1;order:3}
+.experiment-controls .row output{white-space:nowrap}
+.experiment-controls .calc{gap:8px;min-width:0;width:100%}
+.pw>.msg,.cw>.msg{grid-column:1/-1;margin:0;min-width:0}
+@media(max-width:360px){.top h2{font-size:clamp(22px,3.4vw,var(--fs-title))}.top h2 em{display:inline-block}}
+@container (min-width:700px){.pw,.cw{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px}}
+@media(max-width:680px){.card{padding:16px}.top{gap:8px}.top h2{overflow-wrap:normal}.top .fs{padding:8px 12px;margin:0}.tip{padding:10px 12px;margin:12px 0}.experiment-controls .tile{padding:8px}}
+
 </style>
 <script src="/assets/js/metrika.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -169,6 +215,7 @@ details td:first-child,details th:first-child{text-align:left}
 const $=(s,r=document)=>r.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const mathText=text=>String(text).split(/\s*([=≈·−+])\s*/).map((part,i)=>i%2?`<mo>${part}</mo>`:part.trim()?`<mtext>${part.trim()}</mtext>`:'').join('');
 const formula=(...parts)=>`<math>${parts.map(part=>Array.isArray(part)?`<mfrac>${part.map(term=>`<mrow>${mathText(term)}</mrow>`).join('')}</mfrac>`:mathText(part)).join('')}</math>`;
+const equation=(...parts)=>{const groups=[[]];let seen=false;for(const part of parts){if(Array.isArray(part)){groups.at(-1).push(part);continue}for(const term of String(part).split(/(?=[=≈])/)){if(!term.trim())continue;if(/^[=≈]/.test(term.trim())){if(seen&&groups.at(-1).length)groups.push([]);seen=true}groups.at(-1).push(term)}}return groups.length===1?formula(...groups[0]):'<span class="formula-chain">'+groups.map(g=>formula(...g)).join(' <wbr>')+'</span>'};
 const wrapIn=(h,c)=>{const r=E('div',c);h.appendChild(r);return r};
 const PI=Math.PI,f=(x,d=2)=>x.toFixed(d).replace('.',','),num=v=>parseFloat(String(v).replace(',','.')),rnd=(a,b)=>a+Math.random()*(b-a);
 const INK='#303236',OR='#E85416',MUT='#52555A',TEAL='#1E8E7E',GRID='rgba(48,50,54,.14)',WATER='#BFE3F2',FONT='"Geologica",system-ui,sans-serif';
@@ -211,10 +258,10 @@ const M1=[{n:'Вода',d:1,c:'#8EC9E6'},{n:'Лёд',d:.9,c:'#D6EEF7'},{n:'Со�
 function Den(host){host=wrapIn(host,'pw');let mi=3,V=50;const id='d'+(++uid);
  host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Два кубика одного объёма: из выбранного вещества и из воды"></canvas><div class="dash"><div class="tile ts"><small>Объём V</small><b></b></div><div class="tile ty"><small>Масса m</small><b></b></div><div class="tile tn"><small>Плотность ρ</small><b></b></div></div><div class="chips">${M1.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i==mi}">${m.n}</button>`).join('')}</div><div class="row"><label for="${id}">Объём V</label><input type="range" id="${id}" min="1" max="100" step="1" value="${V}"><output for="${id}"></output></div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],inp=$('input',host),msg=$('.msg',host);
- const upd=()=>{const m=M1[mi],mass=m.d*V;inp.nextElementSibling.textContent=V+' см³';tl[0].textContent=V+' см³';tl[1].textContent=f(mass,1)+' г';tl[2].textContent=f(m.d,1)+' г/см³';msg.innerHTML=`${formula('ρ =',['m','V'],'=',[f(mass,1),V],`= ${f(m.d,1)} г/см³ = ${f(m.d*1000,0)} кг/м³`)}. ${m.d>1?'Кубик тяжелее водяного такого же объёма в '+f(m.d,1)+' раза.':m.d<1?'Кубик легче воды такого же объёма: он плавает.':'Это сама вода.'}`};
+ const upd=()=>{const m=M1[mi],mass=m.d*V;inp.nextElementSibling.textContent=V+' см³';tl[0].textContent=V+' см³';tl[1].textContent=f(mass,1)+' г';tl[2].textContent=f(m.d,1)+' г/см³';msg.innerHTML=`${equation('ρ =',['m','V'],'=',[f(mass,1),V],`= ${f(m.d,1)} г/см³ = ${f(m.d*1000,0)} кг/м³`)}. ${m.d>1?'Кубик тяжелее водяного такого же объёма в '+f(m.d,1)+' раза.':m.d<1?'Кубик легче воды такого же объёма: он плавает.':'Это сама вода.'}`};
  host.oninput=e=>{if(e.target==inp){V=+inp.value;upd()}};host.onclick=e=>{const i=e.target.dataset.i;if(i!=null){mi=+i;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==mi)));upd()}};
- loop(()=>{const c=cv.getContext('2d'),m=M1[mi],s=Math.cbrt(V)*50,y0=330;c.clearRect(0,0,640,420);c.font=canvasFont(cv,'700');c.lineWidth=3;c.strokeStyle=INK;
-  [[110,m,m.d],[390,M1[0],1]].forEach(([x,mm,d],i)=>{c.fillStyle=mm.c;c.fillRect(x,y0-s,s,s);c.strokeRect(x,y0-s,s,s);c.fillStyle=INK;c.fillText(mm.n+' · '+f(d*V,1)+' г',x,y0+26)});
+ loop(()=>{const c=cv.getContext('2d'),m=M1[mi],s=Math.cbrt(V)*56,y0=330;c.clearRect(0,0,640,420);c.font=canvasFont(cv,'700');c.lineWidth=3;c.strokeStyle=INK;
+  [[175,m,m.d],[465,M1[0],1]].forEach(([x,mm,d])=>{c.fillStyle=mm.c;c.fillRect(x-s/2,y0-s,s,s);c.strokeRect(x-s/2,y0-s,s,s);c.fillStyle=INK;c.textAlign='center';c.fillText(mm.n,x,y0+33);c.fillText(f(d*V,1)+' г',x,y0+66)});
   c.beginPath();c.moveTo(60,y0);c.lineTo(600,y0);c.stroke()});upd()}
 /* 2. взвешивание на рычажных весах */
 const WT=[100,50,20,20,10,5,2,2,1,.5,.2,.2,.1];
@@ -271,7 +318,7 @@ function Lab(host,o){host=wrapIn(host,'pw');const id='l'+(++uid),BD=o.mode=='mys
  let key='';loop(dt=>{const V=B().V,h=hh();by=ease(by,inn?GX.bot-h-10:oy(h),dt,3);const surfY=GX.bot-lev*ppm,sub=inn?Math.max(0,Math.min(h,by+h-surfY)):0,tg=50+(V+(bub?bv:0))*sub/h;lev=ease(lev,tg,dt,3);const set=Math.abs(lev-tg)<.5&&sub>=h-.5,v2=inn?rd(lev+sh(th2)):null,Vm=inn&&set?v2-v1:null,rho=m!=null&&Vm>0?m/Vm:null;
   tl[0].textContent=m!=null?f(m,1)+' г':'—';tl[1].textContent=Vm!=null?Vm+' см³':'—';tl[2].textContent=rho!=null?f(rho,2)+' г/см³':'—';
   let t='Взвесьте тело и опустите его в воду: объём найдёте по подъёму уровня.';
-   if(Vm!=null&&m!=null){if(Vm<=0)t='Объём получился не больше нуля: проверьте отсчёты.';else{const mt=B().mat;t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. ${formula('ρ =',['m','V'],'=',[f(m,1),Vm],`= ${f(rho,2)} г/см³ = ${f(rho*1000,0)} кг/м³`)}. `+(o.mode=='myst'?`<details><summary>Сверить с таблицей</summary>Ближе всего: ${nearest(rho).n} (${f(nearest(rho).d,1)} г/см³).</details>`:`Таблица для вещества «${mt.n}»: ${f(mt.d,1)} г/см³. Отличие ${f(Math.abs(rho-mt.d)/mt.d*100,1)} %.`)}}
+   if(Vm!=null&&m!=null){if(Vm<=0)t='Объём получился не больше нуля: проверьте отсчёты.';else{const mt=B().mat;t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. ${equation('ρ =',['m','V'],'=',[f(m,1),Vm],`= ${f(rho,2)} г/см³ = ${f(rho*1000,0)} кг/м³`)}. `+(o.mode=='myst'?`<details><summary>Сверить с таблицей</summary>Ближе всего: ${nearest(rho).n} (${f(nearest(rho).d,1)} г/см³).</details>`:`Таблица для вещества «${mt.n}»: ${f(mt.d,1)} г/см³. Отличие ${f(Math.abs(rho-mt.d)/mt.d*100,1)} %.`)}}
    else if(Vm!=null)t=`V₁ = ${v1} мл, V₂ = ${v2} мл, V = ${Vm} см³. Теперь достаньте тело из воды и взвесьте его.`;
    else if(m!=null)t=inn?'Дождитесь, пока уровень остановится: объём считается по V₂.':`Масса m = ${f(m,1)} г. Теперь опустите тело в воду.`;
    if(t!==key){key=t;msg.innerHTML=t}
@@ -281,15 +328,15 @@ function Gr(host){host=wrapIn(host,'cw');let mi=0,p=[];host.innerHTML=`<canvas w
  const cv=$('canvas',host),msg=$('.msg',host),one=()=>{const m=MAT[mi],V=rnd(5,40);p.push({x:V+rnd(-.7,.7),y:m.d*V+rnd(-.25,.25)})},ym=()=>Math.ceil(MAT[mi].d*45/50)*50;
  host.onclick=e=>{const t=e.target,i=t.dataset.i;if(i!=null){mi=+i;p=[];host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.i==mi)))}if(t.id=='g1')one();if(t.id=='g6')for(let k=0;k<6;k++)one();if(t.id=='gc')p=[]};
  let key='';loop(()=>{const F=fitL(p),y=ym();chart(cv,{xm:50,xt:10,ym:y,yt:y/5,xl:'V, см³',yl:'m, г',pts:p,line:F});
-  const t=!p.length?'Выберите вещество и возьмите несколько тел разного объёма.':!F?`Тел: ${p.length}. Для прямой нужно минимум 3 тела разного объёма.`:`Наклон прямой ${formula('k =',['Δm','ΔV'],`= ${f(F.k,2)} г/см³`)}. Это и есть плотность вещества. Ближе всего в таблице: ${nearest(F.k).n} (${f(nearest(F.k).d,1)} г/см³).`;if(t!==key){key=t;msg.innerHTML=t}})}
+  const t=!p.length?'Выберите вещество и возьмите несколько тел разного объёма.':!F?`Тел: ${p.length}. Для прямой нужно минимум 3 тела разного объёма.`:`Наклон прямой ${equation('k =',['Δm','ΔV'],`= ${f(F.k,2)} г/см³`)}. Это и есть плотность вещества. Ближе всего в таблице: ${nearest(F.k).n} (${f(nearest(F.k).d,1)} г/см³).`;if(t!==key){key=t;msg.innerHTML=t}})}
 /* тренировка */
 const TK=[
-{q:'Масса тела 270 г, объём 100 см³. Найдите плотность.',u:'г/см³',a:2.7,tol:.01,ex:`${formula('ρ =',['m','V'],'=',['270','100'],'= 2,7 г/см³')}.`},
+{q:'Масса тела 270 г, объём 100 см³. Найдите плотность.',u:'г/см³',a:2.7,tol:.01,ex:`${equation('ρ =',['m','V'],'=',['270','100'],'= 2,7 г/см³')}.`},
 {q:'Плотность стали 7,8 г/см³. Найдите массу стального бруска объёмом 50 см³.',u:'г',a:390,tol:.5,ex:'m = ρ · V = 7,8 · 50 = 390 г.'},
-{q:'Медная деталь имеет массу 89 г. Плотность меди 8,9 г/см³. Найдите объём детали.',u:'см³',a:10,tol:.1,ex:`${formula('V =',['m','ρ'],'=',['89','8,9'],'= 10 см³')}.`},
+{q:'Медная деталь имеет массу 89 г. Плотность меди 8,9 г/см³. Найдите объём детали.',u:'см³',a:10,tol:.1,ex:`${equation('V =',['m','ρ'],'=',['89','8,9'],'= 10 см³')}.`},
 {q:'Плотность алюминия 2,7 г/см³. Выразите её в кг/м³.',u:'кг/м³',a:2700,tol:5,ex:'1 г/см³ = 1000 кг/м³, поэтому 2,7 г/см³ = 2700 кг/м³.'},
-{q:'Уровень воды в мензурке 60 мл. После погружения тела он стал 84 мл. Масса тела 65 г. Найдите плотность.',u:'г/см³',a:2.71,tol:.05,ex:`${formula('V = 84 − 60 = 24 мл = 24 см³')}. ${formula('ρ =',['65','24'],'≈ 2,7 г/см³')} — это алюминий.`},
-{q:'Между отметками 100 и 150 мл на мензурке 10 делений. Найдите цену деления.',u:'мл',a:5,tol:.01,ex:`${formula('Цена деления =',['150 − 100','10'],'= 5 мл')}.`},
+{q:'Уровень воды в мензурке 60 мл. После погружения тела он стал 84 мл. Масса тела 65 г. Найдите плотность.',u:'г/см³',a:2.71,tol:.05,ex:`${equation('V = 84 − 60 = 24 мл = 24 см³')}. ${equation('ρ =',['65','24'],'≈ 2,7 г/см³')} — это алюминий.`},
+{q:'Между отметками 100 и 150 мл на мензурке 10 делений. Найдите цену деления.',u:'мл',a:5,tol:.01,ex:`${equation('Цена деления =',['150 − 100','10'],'= 5 мл')}.`},
 {q:'К телу при погружении прилипли пузырьки воздуха. Как изменится найденная плотность?',opts:['Станет больше','Станет меньше','Не изменится'],ok:1,ex:`Пузырьки увеличивают подъём уровня, поэтому объём получается завышенным. Масса не меняется, и ${formula('ρ =',['m','V'])} уменьшается.`},
 {q:'Вы смотрите на уровень воды сверху (глаз выше уровня жидкости). Показание мензурки получится…',opts:['завышенным','заниженным','точным'],ok:0,ex:'При взгляде сверху вы видите совмещение с более высокой меткой: показание завышено. Глаз нужно держать на уровне нижней точки мениска.'}];
 function training(d){let k=0,score=0;const mark=[],box=$('#tr',d);
@@ -304,10 +351,10 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Плотность, мас�
 <h3 style="margin-top:16px">Цена деления</h3><div class="calc"><label>Меньшая отметка, мл<input type="text" id="a1" value="100" inputmode="decimal"></label><label>Большая отметка, мл<input type="text" id="a2" value="150" inputmode="decimal"></label><label>Делений между ними<input type="text" id="a3" value="10" inputmode="numeric"></label><button class="btn p" id="ab" type="button">Посчитать</button></div><div class="msg" role="status" id="am"></div>`;
  const wh=$('#wh',w),sync=()=>[['r','cr'],['m','cm'],['v','cv']].forEach(([k,i])=>$('#'+i,w).disabled=wh.value==k);wh.onchange=sync;sync();
  $('#cb',w).onclick=()=>{const m=num($('#cm',w).value),V=num($('#cv',w).value),r=num($('#cr',w).value),o=$('#rm',w),bad=x=>!(x>0);
-  if(wh.value=='r'){if(bad(m)||bad(V))return o.textContent='Введите положительные m и V.';o.innerHTML=formula('ρ =',['m','V'],'=',[f(m),f(V)],`= ${f(m/V,2)} г/см³ = ${f(m/V*1000,0)} кг/м³`)}
-  else if(wh.value=='m'){if(bad(r)||bad(V))return o.textContent='Введите положительные ρ и V.';o.innerHTML=formula(`m = ρ · V = ${f(r)} · ${f(V)} = ${f(r*V,1)} г`)}
-  else{if(bad(m)||bad(r))return o.textContent='Введите положительные m и ρ.';o.innerHTML=formula('V =',['m','ρ'],'=',[f(m),f(r)],`= ${f(m/r,1)} см³`)}};
- $('#ab',w).onclick=()=>{const a=num($('#a1',w).value),b=num($('#a2',w).value),n=num($('#a3',w).value),o=$('#am',w);if(!(b>a&&n>0))return o.textContent='Большая отметка должна быть больше меньшей, делений — положительное число.';o.innerHTML=`${formula('Цена деления =',[`${f(b,0)} − ${f(a,0)}`,f(n,0)],`= ${f((b-a)/n,2)} мл`)}. Отсчёт принимают с точностью ±${f((b-a)/n/2,2)} мл.`}}
+  if(wh.value=='r'){if(bad(m)||bad(V))return o.textContent='Введите положительные m и V.';o.innerHTML=equation('ρ =',['m','V'],'=',[f(m),f(V)],`= ${f(m/V,2)} г/см³ = ${f(m/V*1000,0)} кг/м³`)}
+  else if(wh.value=='m'){if(bad(r)||bad(V))return o.textContent='Введите положительные ρ и V.';o.innerHTML=equation(`m = ρ · V = ${f(r)} · ${f(V)} = ${f(r*V,1)} г`)}
+  else{if(bad(m)||bad(r))return o.textContent='Введите положительные m и ρ.';o.innerHTML=equation('V =',['m','ρ'],'=',[f(m),f(r)],`= ${f(m/r,1)} см³`)}};
+ $('#ab',w).onclick=()=>{const a=num($('#a1',w).value),b=num($('#a2',w).value),n=num($('#a3',w).value),o=$('#am',w);if(!(b>a&&n>0))return o.textContent='Большая отметка должна быть больше меньшей, делений — положительное число.';o.innerHTML=`${equation('Цена деления =',[`${f(b,0)} − ${f(a,0)}`,f(n,0)],`= ${f((b-a)/n,2)} мл`)}. Отсчёт принимают с точностью ±${f((b-a)/n/2,2)} мл.`}}
 const S=[
 {t:'Что такое плотность',h:`<p class="lead"><span class="pill h">Плотность</span> показывает, какая масса приходится на единицу объёма вещества: <span class="fm">${formula('ρ =',['m','V'])}</span>. Чем плотнее вещество, тем тяжелее кусок одного и того же размера. Плотность — свойство вещества, а не конкретного куска.</p>
 <div class="tip"><b>Что делать:</b><ol><li>Выберите вещество и сравните кубик с кубиком воды того же объёма.</li><li>Меняйте объём: масса растёт, а плотность остаётся прежней.</li><li>Сравните сталь и сосну: во сколько раз различаются их массы при одинаковом объёме?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> масса пропорциональна объёму, а их отношение — плотность. 1 г/см³ = 1000 кг/м³.</div>`,i(d){Den($('#m',d))}},
@@ -342,11 +389,20 @@ function go(k, source='navigation') {
   killAll();seen.add(k);cur=k;
  [...navList.children].forEach((b,j)=>{b.className=j==k?'on':seen.has(j)?'seen':''});$('#bar').style.width=(k+1)/S.length*100+'%';
  const s=S[k],n=card.cloneNode(false);
- n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx0" type="button" ${k<S.length-1?'':'disabled'}>Далее →</button></div>`;
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" type="button" ${k?'':'disabled'}>← Назад</button>${k<S.length-1?'<button class="btn p" id="nx0" type="button">Далее →</button>':''}</div>`;
  if(source!=='initial') n.style.animation='none';
-  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');$('#nx0',n).onclick=()=>go(k+1,'footer');
+  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');const next=$('#nx0',n);if(next)next.onclick=()=>go(k+1,'footer');
  const fsb=$('#fs',n);if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
- s.i(n);table();
+ s.i(n);
+ const experiment=$('#m>.pw,#m>.cw',n);
+ if(experiment){
+  const controls=E('div','experiment-controls'),status=$('.msg',experiment),readings=$('.dash',experiment);
+  experiment.insertBefore(controls,status);
+  [...experiment.children].filter(el=>el!==controls&&el!==status&&el.tagName!=='CANVAS'&&el!==readings).forEach(el=>controls.appendChild(el));
+  if(k===0){const volume=$(".row",controls);if(volume)controls.prepend(volume)}
+  if(readings)controls.appendChild(readings);
+ }
+ table();
   sceneNavigation.finish(k,source);
 }
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});

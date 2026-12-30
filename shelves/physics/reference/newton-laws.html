@@ -42,8 +42,16 @@
     --fs-code: 14px;
     --fs-meta: 12px;
     --fs-hero: 36px;
-    --paper: #F5F5F5;
-    --tape: #D8D6C9;
+    --heading-panel: clamp(18px, 2vw, 20px);
+    --formula-display: clamp(24px, 2vw, 28px);
+    --scene-canvas-height: clamp(240px, 38svh, 340px);
+    --newton-card-inline: 32px;
+    --newton-card-block: 32px;
+    --newton-panel-pad: 16px;
+    --paper: #FFFFFF;
+    --surface-gray: #F5F5F5;
+    --backdrop-gray: #F0F0F0;
+    --tape: #ECEAE2;
     --tape-dark: #C2BFB0;
     --ink: #303236;
     --mut: #52555A;
@@ -71,8 +79,17 @@
 
   * { box-sizing: border-box; }
 
+  /* Quiet subject-specific paper texture, outside the reading surface. */
+  body.material-page {
+    background-color: #52555A;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20stroke%3D%22%23F5F5F5%22%20stroke-opacity%3D%22.07%22%20stroke-width%3D%221.45%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2828%2022%29%22%3E%3Cpath%20d%3D%22M0%200h34M17%200l12%2026M17%200v30%22%2F%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2226%22%20r%3D%224%22%20fill%3D%22%23F5F5F5%22%20fill-opacity%3D%22.06%22%2F%3E%3Cpath%20d%3D%22M17%2015a15%2015%200%200%200%206%2013%22%20stroke-dasharray%3D%222%203%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28144%2027%29%22%3E%3Cpath%20d%3D%22M0%2025V0m0%2025h39M6%2021l28-16m-6%201%206-1-2%206%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28257%2022%29%22%3E%3Cpath%20d%3D%22M0%202h36M18%202v5l-8%204%2016%205-16%205%2016%205-8%204v6%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2236%22%20width%3D%2216%22%20height%3D%2211%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2824%20104%29%22%3E%3Cpath%20d%3D%22M0%2029h44L44%200zM14%2020l9-6%208%2011-9%206z%22%2F%3E%3Cpath%20d%3D%22M9%2029a10%2010%200%200%201%203-7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%20103%29%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M14%202V-4M2%2014v25m24-25v17%22%2F%3E%3Crect%20x%3D%22-4%22%20y%3D%2239%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2231%22%20width%3D%2212%22%20height%3D%2210%22%20rx%3D%221%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28261%20112%29%22%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2223%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M-8%2026h48M23%2017h21l-5-4m5%204-5%204M11%2025v16l-4-5m4%205%204-5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20fill%3D%22%23F5F5F5%22%20fill-opacity%3D%22.07%22%3E%3Ctext%20x%3D%2269%22%20y%3D%2282%22%3EF%20%3D%20ma%3C%2Ftext%3E%3Ctext%20x%3D%22205%22%20y%3D%2291%22%3Ev%20%3D%20s%2Ft%3C%2Ftext%3E%3Ctext%20x%3D%2223%22%20y%3D%22194%22%3E%CE%A3F%20%3D%200%3C%2Ftext%3E%3Ctext%20x%3D%22132%22%20y%3D%22184%22%3Ep%20%3D%20mv%3C%2Ftext%3E%3Ctext%20x%3D%22244%22%20y%3D%22194%22%3EN%20%C2%B7%20m%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-size: 320px 224px;
+  }
+  @media print { body.material-page { background-image: none; } }
+
+
   .material {
-    --reference-card: #ECEAE2;
+    --reference-card: var(--paper);
     width: min(90rem, calc(100% - 4rem));
     margin: .5rem auto 2rem;
     padding: 0;
@@ -96,7 +113,7 @@
     grid-template-columns: 250px minmax(0, 1fr);
     gap: 24px;
     align-items: start;
-    transition: grid-template-columns .25s, gap .25s
+    transition: none
   }
 
   .tm.nav-collapsed {
@@ -108,7 +125,7 @@
     width: 100%;
     margin: 0;
     padding: clamp(1rem, 3vw, 1.5rem);
-    background: var(--material-paper-warm);
+    background: #52555A;
     overflow: auto
   }
 
@@ -190,7 +207,7 @@
     font: 500 var(--fs-hint) var(--font-body);
     color: var(--mut);
     cursor: pointer;
-    transition: .2s
+    transition: background-color .15s, border-color .15s, color .15s
   }
 
   #nav .nav-list>button b {
@@ -199,31 +216,31 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--material-paper);
-    border: 1px solid var(--line-strong);
+    background: rgba(255,255,255,.48);
+    border: 1px solid transparent;
     font:600 var(--fs-hint) var(--font-mono);
     color: var(--ink)
   }
 
   #nav .nav-list>button:hover {
-    background: rgba(236, 234, 226, .85)
+    background: rgba(255, 255, 255, .40)
   }
 
   #nav .nav-list>button.seen b {
-    background: #E3E0D5;
-    border-color: var(--mut)
+    background: rgba(255,255,255,.78);
+    border-color: var(--line-strong)
   }
 
   #nav .nav-list>button.on {
-    background: var(--reference-card);
-    border-color: var(--line-strong);
+    background: rgba(255,255,255,.85);
+    border-color: transparent;
     color: var(--ink);
     font-weight:600
   }
 
   #nav .nav-list>button.on b {
-    background: var(--or);
-    border-color: var(--or);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #fff
   }
 
@@ -242,17 +259,20 @@
   .pbar i {
     display: block;
     height: 100%;
+    width: 100%;
     background: linear-gradient(90deg, var(--mut), var(--or));
-    transition: width .5s
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform .28s cubic-bezier(.2,.7,.25,1)
   }
 
   .card {
     min-height: calc(100svh - 190px);
     background: var(--reference-card);
-    border: 1px solid var(--line-strong);
+    border: 0;
     border-radius: 6px;
     box-shadow: 0 6px 18px rgba(48, 50, 54, .07);
-    padding: clamp(16px, 3vw, 36px);
+    padding: var(--newton-card-block) var(--newton-card-inline);
     display: flex;
     flex-direction: column;
     gap: 1rem
@@ -262,13 +282,14 @@
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    align-items: flex-start
+    align-items: center
   }
 
   .scene-title {
     margin: 0;
-    font: 500 clamp(1.25rem, 3.2vw, var(--fs-title))/1.16 var(--font-head);
-    letter-spacing: -.04em;
+    font: 500 clamp(22px, 3.2vw, var(--fs-title))/1.16 var(--font-head);
+    min-width: 0;
+    letter-spacing: -.025em;
     overflow-wrap: anywhere;
     color: var(--ink)
   }
@@ -290,14 +311,16 @@
 
   /* Блок интерактивной сцены */
   .lab-box {
-    background: #E2DFD5;
-    border: 1.5px solid var(--line-strong);
+    background: var(--backdrop-gray);
+    border: 0;
     border-radius: 12px;
-    padding: clamp(12px, 1.8vw, 18px);
+    padding: var(--newton-panel-pad);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
+
+  .lab-box > p { margin: 0; line-height: 1.55; }
 
   .lab-head {
     display: flex;
@@ -307,7 +330,7 @@
     gap: 10px;
   }
   .lab-caption {
-    font:600 var(--fs-hint)/1.3 var(--font-mono);
+    font:500 var(--fs-hint)/1.5 var(--font-body);
     color: var(--mut);
     display: flex;
     align-items: center;
@@ -324,9 +347,9 @@
   .canvas-wrap {
     position: relative;
     width: 100%;
-    height: clamp(240px, 34vw, 340px);
+    height: var(--scene-canvas-height);
     background: var(--paper);
-    border: 1px solid var(--line-strong);
+    border: 0;
     border-radius: 10px;
     overflow: hidden;
   }
@@ -345,9 +368,9 @@
 
   .ctrl-card {
     background: var(--paper);
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-radius: 9px;
-    padding: 11px 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -357,12 +380,16 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: var(--fs-body);
-    font-weight:600;
+    font-size: var(--fs-hint);
+    font-weight:500;
   }
+  .ctrl-row > span:first-child { min-width: 0; }
+  .ctrl-card > input[type="range"] { margin-top: auto; }
   .ctrl-val {
-    font:600 var(--fs-hint)/1.2 var(--font-mono);
-    color: var(--oi);
+    font:600 var(--fs-hint)/1.45 var(--font-mono);
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: var(--ink);
     background: var(--or-bg);
     padding: 2px 8px;
     border-radius: 5px;
@@ -372,7 +399,8 @@
     width: 100%;
     accent-color: var(--or);
     cursor: pointer;
-    height: 24px;
+    height: 44px;
+    margin-block: 0;
   }
 
   .btn-row {
@@ -382,87 +410,104 @@
     align-items: center;
   }
 
-  .chip-btn {
-    padding: 8px 13px;
+  .material .chip-btn {
+    min-height: 44px;
+    padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--line);
     background: var(--paper);
     color: var(--ink);
-    font:600 var(--fs-body)/1.25 var(--font-body);
+    font:500 var(--fs-body)/1.25 var(--font-body);
     cursor: pointer;
     transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.08s;
   }
   .chip-btn:hover {
     border-color: var(--ink);
-    background: #EFECE4;
+    background: var(--surface-gray);
   }
   .chip-btn:active {
     transform: translateY(1px);
   }
   .chip-btn.active {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
     border-color: var(--ink);
+    box-shadow: inset 0 -4px var(--or);
   }
   .chip-btn.primary {
-    background: var(--or);
+    background: var(--ink);
     color: #FFFFFF;
-    border-color: var(--or);
+    border-color: var(--ink);
   }
+  #s1RunBtn, #s9RunBtn { min-inline-size: 138px; }
+  #s4RunBtn { min-inline-size: 180px; }
   .chip-btn.primary:hover {
-    background: #D1460C;
-    border-color: #D1460C;
+    background: #4D4F54;
+    border-color: #4D4F54;
   }
 
   /* Телеметрия / живые показатели */
   .telemetry {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-    gap: 10px;
+    gap: 8px;
+    grid-auto-rows: 1fr;
   }
   .stat-pill {
     background: var(--paper);
-    border: 1px solid var(--line);
+    border: 0;
     border-radius: 8px;
-    padding: 9px 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
   }
   .stat-label {
-    font: 600 var(--fs-meta)/1.2 var(--font-mono);
-    text-transform: uppercase;
+    font: 500 var(--fs-hint)/1.45 var(--font-body);
     color: var(--mut);
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .stat-num {
-    font:600 var(--fs-body)/1.25 var(--font-mono);
+    margin-top: auto;
+    font:600 var(--fs-body)/1.45 var(--font-mono);
     color: var(--ink);
   }
-  .stat-num.accent { color: var(--or); }
+  .stat-num.accent { color: var(--ink); }
+  .stat-pill:has(.stat-num.accent) { box-shadow: inset 3px 0 var(--or); }
   .stat-num.blue { color: var(--blue); }
   .stat-num.green { color: var(--green); }
 
   /* Информационные карточки и выноски */
   .callout {
     background: var(--tape);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 23px,
-      rgba(48, 50, 54, 0.045) 24px
-    );
     border-left: 4px solid var(--or);
     border-radius: 8px;
-    padding: 14px 18px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
   .callout-title {
-    font:600 var(--fs-body)/1.3 var(--font-head);
+    font:500 var(--heading-panel)/1.25 var(--font-head);
     margin: 0 0 6px;
     color: var(--ink);
   }
+  /* Explanatory notes are supporting text, not section headings. */
+  .callout .callout-title {
+    font:500 var(--fs-body)/1.4 var(--font-body);
+    letter-spacing: 0;
+    margin: 0;
+  }
   .callout p {
     margin: 0;
-    font-size: var(--fs-body);
-    line-height: 1.55;
+    font:300 var(--fs-hint)/1.55 var(--font-body);
+    color: var(--ink);
   }
+
+  /* Reserve only the actual longest mode at the current width. */
+  .stable-variants { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .stable-variants > * { grid-area: 1 / 1; min-width: 0; }
+  .stable-variants > .variant-reserve { visibility: hidden; pointer-events: none; user-select: none; }
+  .callout.stable-variants > * { display: flex; flex-direction: column; gap: 6px; }
 
   .formula-row {
     display: flex;
@@ -475,41 +520,41 @@
     min-width: 0;
     max-width: 100%;
     background: var(--or-bg);
-    border: 1.5px solid rgba(232, 84, 22, 0.3);
+    border: 1.5px solid transparent;
     border-radius: 10px;
     padding: 12px 16px;
   }
 
   /* Типографические формулы с обыкновенными дробями и векторами */
   .formula {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.28em;
+    display: inline;
     font-family: var(--font-math);
     font-size: 1em;
     line-height: 1.25;
     color: var(--ink);
     vertical-align: middle;
   }
-  .formula-box .formula {
-    font-size: var(--fs-code);
+  /* custom: standalone mathematical expressions use the display scale, not UI labels. */
+  .formula-box .formula, .law-formula-box .formula {
+    font-size: var(--formula-display);
     line-height: 1.45;
-    color: var(--oi);
-    font-weight:600;
+    font-weight: 400;
   }
+  .formula-box .formula { color: var(--ink); }
   .formula var {
     font-style: italic;
-    font-weight: 600;
+    font-weight: 400;
   }
   .formula .rm {
     font-style: normal;
-    font-weight: 500;
+    font-weight: 400;
   }
   .formula sub, .formula sup {
     font-size: 0.68em;
     line-height: 0;
   }
+  .formula .frac, .formula-term { white-space: nowrap; }
+  .formula-term { display: inline-block; }
   .frac {
     display: inline-flex;
     flex-direction: column;
@@ -572,28 +617,36 @@
   }
   .info-card {
     background: var(--paper);
-    border: 1px solid var(--line);
+    border: 1px solid transparent;
     border-radius: 10px;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
+  /* custom: examples support the experiment, so use body/annotation roles, not panel titles. */
   .info-card h3 {
     margin: 0;
-    font:600 var(--fs-body)/1.3 var(--font-head);
+    font:500 var(--fs-body)/1.4 var(--font-body);
+    letter-spacing: 0;
     color: var(--ink);
   }
   .info-card p {
     margin: 0;
-    font-size: var(--fs-body);
-    line-height: 1.5;
+    font:300 var(--fs-hint)/1.55 var(--font-body);
     color: var(--mut);
   }
   .info-card .mini-formula {
-    font:600 var(--fs-hint)/1.3 var(--font-mono);
-    color: var(--or);
+    font:400 var(--fs-body)/1.45 var(--font-mono);
+    color: var(--ink);
     margin-top: 2px;
+  }
+
+  /* Each row shares its actual heading height and body baseline; no arbitrary empty title reserve. */
+  @supports (grid-template-rows:subgrid) {
+    .info-grid { align-items: stretch; }
+    .info-card { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 6px; }
+    .info-card:has(.mini-formula) { grid-row: span 3; }
   }
 
   /* Стили для шпаргалки (сцена 10) */
@@ -604,7 +657,7 @@
   }
   .law-card {
     background: var(--paper);
-    border: 1.5px solid var(--line-strong);
+    border: 1.5px solid transparent;
     border-radius: 12px;
     padding: 16px;
     display: flex;
@@ -612,16 +665,23 @@
     gap: 10px;
   }
   .law-badge {
-    display: inline-block;
-    align-self: flex-start;
-    font:600 var(--fs-meta)/1.2 var(--font-mono);
-    text-transform: uppercase;
-    padding: 4px 8px;
-    border-radius: 5px;
-    background: var(--ink);
-    color: var(--paper);
+    margin: 0;
+    font:500 var(--heading-panel)/1.25 var(--font-head);
+    letter-spacing: -.03em;
+    color: var(--ink);
+  }
+  @media(min-width:681px){
+    /* Align formulas to the tallest real heading, without reserving an unnecessary extra line. */
+    .law-badge{min-height:2.5em;}
+    @supports (grid-template-rows:subgrid){
+      .law-card{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:10px;}
+      .law-badge{min-height:0;}
+    }
   }
   .law-formula-box {
+    min-height: 116px;
+    display: flex;
+    align-items: center;
     font-size: var(--fs-body);
     color: var(--or);
     background: var(--or-bg);
@@ -632,7 +692,7 @@
     margin: 0;
     padding-left: 18px;
     font-size: var(--fs-body);
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--ink);
   }
   .law-list li { margin-bottom: 5px; }
@@ -640,7 +700,7 @@
   .table-wrap {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--line-strong);
+    border: 1px solid transparent;
     border-radius: 10px;
   }
   table.cheat-table {
@@ -663,11 +723,11 @@
   }
   .cheat-table tr:last-child td { border-bottom: none; }
   .cheat-table code {
-    font:600 var(--fs-hint)/1.3 var(--font-mono);
-    color: var(--or);
+    font:600 var(--fs-hint)/1.45 var(--font-mono);
+    color: var(--ink);
   }
   .cheat-table .formula {
-    color: var(--or);
+    color: var(--ink);
     font-size: var(--fs-body);
     white-space: nowrap;
   }
@@ -679,20 +739,20 @@
   }
   .algo-step {
     background: var(--paper);
-    border: 1px solid var(--line-strong);
+    border: 1px solid transparent;
     border-radius: 9px;
     padding: 12px;
   }
   .algo-step-num {
     font:600 var(--fs-meta)/1 var(--font-mono);
     color: #FFFFFF;
-    background: var(--oi);
+    background: var(--ink);
     display: inline-block;
     padding: 3px 8px;
     border-radius: 5px;
     margin-bottom: 6px;
   }
-  .algo-step b {
+  .algo-step > b {
     display: block;
     font-size: var(--fs-body);
     margin-bottom: 4px;
@@ -700,29 +760,65 @@
   .algo-step > span:last-child {
     font-size: var(--fs-hint);
     color: var(--mut);
-    line-height: 1.4;
+    line-height: 1.5;
     display: block;
   }
 
-  .reference-nav-btn {
-    padding: .5rem 1rem;
-    border: 2px solid var(--or);
+  .material .reference-nav-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font: 600 var(--fs-body)/1.55 var(--font-body);
+    border: 2px solid #6F7378;
     border-radius: 6px;
     background: var(--material-paper);
-    color: var(--or);
+    color: var(--ink);
     font-weight:600;
     cursor: pointer;
   }
-  .reference-nav-btn:hover:not(:disabled) { background: #FBE0D3; }
+  .reference-nav-btn:hover:not(:disabled) { background: var(--paper); border-color: var(--ink); }
   .reference-nav-btn.next:not(:disabled) {
-    background: var(--or);
+    background: var(--ink);
+    border-color: var(--ink);
     color: #fff;
   }
-  .reference-nav-btn.next:hover:not(:disabled) { background: #823510; }
+  .reference-nav-btn.next:hover:not(:disabled) { background: #4D4F54; border-color: #4D4F54; }
   .reference-nav-btn:disabled { opacity: .35; cursor: not-allowed; }
-  #fullscreenBtn { flex: 0 0 auto; padding: .25rem; font-size: 1.25rem; }
+  #fullscreenBtn { flex: 0 0 auto; width: 48px; min-height: 48px; padding: 0; font-size: 20px; }
   #fullscreenStatus:empty { display: none; }
-  .scene-footer { display: flex; justify-content: space-between; gap: .5rem; margin-top: auto; }
+  .scene-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; }
+
+  /* Contrast against the dark outer backdrop; keep navigation and reading surfaces light. */
+  #nav {
+    background: rgba(245,245,245,.80);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 10px;
+  }
+  #nav .nav-toggle { background: transparent; border-color: transparent; }
+  #nav .nav-toggle:hover { background: rgba(255,255,255,.40); }
+  #site-header, #site-footer { --chrome-ink: #F5F5F5; --chrome-muted: #F5F5F5; --chrome-orange-ink: #F5F5F5; --chrome-orange: #F68352; }
+  #site-header .site-copy-link { border-color: rgba(245,245,245,.42); }
+  .pbar { background: rgba(245,245,245,.25); }
+
+  /* White reading sheet, softly tinted theory, neutral work area. */
+  .theory-block { background: var(--tape); padding: var(--newton-panel-pad); border-radius: 10px; display: grid; gap: 12px; min-width: 0; }
+  .theory-block .formula-box { background: transparent; padding: 4px 0; }
+  .law-card, .algo-step { background: var(--surface-gray); }
+  .info-grid { gap: 20px; padding-block: 4px; }
+  .info-card { background: transparent; border: 0; padding: 0; }
+  .ctrl-card { background: transparent; border: 0; padding: 4px 0; }
+  .law-formula-box { background: transparent; min-height: 88px; padding: 4px 0; }
+  .lab-caption { color: var(--ink); font-size: var(--fs-body); }
+  .lab-dot { flex: 0 0 9px; }
+  #labBox1 > p { color: var(--mut); font-size: var(--fs-hint); }
+
+
+  /* Match the first reading surface, not the progress track. */
+  @media (min-width:1101px) { #nav { margin-top: 18px; } }
+  #appWorkspace[data-embed-workspace] .card { padding-block: var(--newton-card-block); }
+  @media (max-width:1100px) { .material { --newton-card-inline:24px; --newton-card-block:24px; } }
+  @media (max-height:800px) and (min-width:681px) { .material { --newton-card-block:20px; } }
+  @media (max-height:650px) and (min-width:681px) { .material { --newton-card-block:16px; } }
 
   @media (max-width: 1100px) {
     .tm, .tm.nav-collapsed { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
@@ -735,9 +831,49 @@
 
   @media (max-width: 680px) {
     .material { width: calc(100% - 2rem); }
-    .card { padding: .75rem; }
-    .canvas-wrap { height: 230px; }
-    .reference-nav-btn { padding-inline: .5rem; }
+    .material { --newton-card-inline:16px; --newton-card-block:16px; --newton-panel-pad:12px; }
+    .card { gap: 12px; }
+    .scene-body { gap: 12px; }
+    .formula-row { gap: 8px; }
+    .lab-box { gap: 8px; }
+    .lab-dot { flex: 0 0 9px; }
+    .lab-box > p { margin: 0; }
+    .controls-grid { gap: 8px; }
+    .ctrl-card { padding: 4px 0; gap: 4px; }
+    .info-grid { gap: 16px; }
+    .ctrl-row { flex-wrap: nowrap; }
+    .ctrl-val { flex-shrink: 0; white-space: nowrap; }
+    .material { --scene-canvas-height: 300px; }
+    .material .reference-nav-btn { padding-inline: 12px; }
+  }
+
+  @media (max-width: 680px) {
+    .lab-box > .btn-row { align-items: stretch; }
+    .lab-box > .btn-row > .chip-btn { max-width: 100%; }
+    .ctrl-card .btn-row { align-items: stretch; }
+    .ctrl-card .chip-btn { max-width: 100%; }
+    .scene-title { overflow-wrap: normal; }
+  }
+  @media (max-width: 680px) {
+    :is(#s1Presets,#s2ModeBtns,#s3Presets,#s4Presets,#s5SceneBtns,#s8Modes) { display: grid; grid-template-columns: minmax(0,1fr); grid-auto-rows: 1fr; }
+    :is(#s1Presets,#s2ModeBtns,#s3Presets,#s4Presets,#s5SceneBtns,#s8Modes) .chip-btn { overflow-wrap: normal; word-break: normal; }
+  }
+  @media (min-width: 360px) and (max-width: 680px) {
+    .scene-title { hyphens: none; }
+  }
+  @media (min-width: 480px) and (max-width: 680px) {
+    :is(#s1Presets,#s2ModeBtns,#s3Presets,#s4Presets,#s5SceneBtns,#s8Modes) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 680px) {
+    .top { display: block; position: relative; }
+    .top:has(#fullscreenBtn:not([hidden])) .scene-title em { display: block; min-height: 48px; line-height: 48px; margin-right: 56px; }
+    #fullscreenBtn { position: absolute; top: 0; right: 0; }
+  }
+  /* Keep the choice group compact rather than letting a tall third card stretch both sliders. */
+  @media (min-width: 681px) {
+    #labBox1 .controls-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #labBox1 .controls-grid > .ctrl-card:last-child { grid-column: 1/-1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; }
+    #labBox6A .controls-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -786,6 +922,7 @@
      ХЕЛПЕРЫ ДЛЯ МАТЕМАТИЧЕСКИХ ФОРМУЛ (ОБЫКНОВЕННЫЕ ДРОБИ И ВЕКТОРЫ)
      ========================================================================== */
   const F = html => `<span class="formula">${html}</span>`;
+  const FG = (...parts) => F(parts.map(part => `<span class="formula-term">${part}</span>`).join(" "));
   const Frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
   const Vec = sym => `<span class="vec">${sym}</span>`;
   const V = sym => `<var>${sym}</var>`;
@@ -799,7 +936,7 @@
       id: 'intro-forces',
       group: 'Блок 1 · Основы динамики',
       short: 'Силы и равнодействующая',
-      title: 'Что такое сила и как работает равнодействующая',
+      title: 'Что такое сила и как работает равно­действующая',
       hasLab: true
     },
     {
@@ -881,6 +1018,22 @@
   const seen = new Set();
   const NAV_KEY = 'tolk_newton_nav_collapsed';
 
+  function reserveVariantHeight(el, variants) {
+    const active = document.createElement('div');
+    active.append(...el.childNodes);
+    el.classList.add('stable-variants');
+    el.append(active);
+    for (const html of [active.innerHTML, ...variants]) {
+      const reserve = document.createElement('div');
+      reserve.className = 'variant-reserve';
+      reserve.setAttribute('aria-hidden', 'true');
+      reserve.innerHTML = html;
+      el.append(reserve);
+    }
+    return active;
+  }
+  const explainHTML = info => `<h3 class="callout-title">${info.title}</h3><p>${info.text}</p>`;
+
   function setSelected(button, selected) {
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -889,22 +1042,71 @@
   /* ==========================================================================
      ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ДЛЯ CANVAS И ВЕКТОРОВ
      ========================================================================== */
+  const canvasMetrics = new WeakMap();
+  const gridPaths = new WeakMap();
+  const labelRects = new WeakMap();
+
   function setupCanvas(canvas, drawFn) {
     const wrap = canvas.parentElement;
-    function resize() {
-      const rect = wrap.getBoundingClientRect();
+    let lastW = 0, lastH = 0, lastDpr = 0, disposed = false;
+    function resize(force = false) {
+      if (disposed) return;
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      if (!w || !h) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(10, Math.floor(rect.width * dpr));
-      canvas.height = Math.max(10, Math.floor(rect.height * dpr));
+      if (!force && w === lastW && h === lastH && dpr === lastDpr) return;
+      lastW = w; lastH = h; lastDpr = dpr;
+      canvas.width = Math.max(10, Math.round(w * dpr));
+      canvas.height = Math.max(10, Math.round(h * dpr));
       const ctx = canvas.getContext('2d');
-      const scale = Math.min(1, rect.width / 400) || 1;
-      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-      drawFn(rect.width / scale, rect.height / scale);
+      const scale = ['c1','c3','c5','c6a','c8','c9'].includes(canvas.id) && w >= 720
+        ? Math.min(1.5, w / 570, h / 230) : Math.min(1, w / 400);
+      const width = w / scale, height = h / scale;
+      const sx = canvas.width / width, sy = canvas.height / height;
+      canvasMetrics.set(canvas, { width, height, scale, sx, sy });
+      gridPaths.delete(canvas);
+      ctx.setTransform(sx, 0, 0, sy, 0, 0);
+      drawFn(width, height);
     }
     resize();
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(() => resize());
     ro.observe(wrap);
-    return () => ro.disconnect();
+    document.fonts?.ready.then(() => resize(true));
+    return () => { disposed = true; ro.disconnect(); };
+  }
+
+  // A stationary model needs no animation frames; inputs and resize wake it immediately.
+  function demandLoop(canvas, tick, isMoving, resetClock) {
+    const lab = canvas.closest('.lab-box');
+    let disposed = false, pending = false;
+    function frame(now) {
+      pending = false;
+      if (disposed) return;
+      tick(now);
+      if (isMoving()) { pending = true; rafId = requestAnimationFrame(frame); }
+      else rafId = null;
+    }
+    function wake() {
+      if (disposed || pending) return;
+      resetClock?.(performance.now());
+      pending = true;
+      rafId = requestAnimationFrame(frame);
+    }
+    lab.addEventListener('input', wake);
+    lab.addEventListener('click', wake);
+    wake();
+    return { wake, dispose() {
+      disposed = true; pending = false;
+      cancelAnimationFrame(rafId); rafId = null;
+      lab.removeEventListener('input', wake);
+      lab.removeEventListener('click', wake);
+    } };
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    const text = String(value).replace(/(\d)\.(?=\d)/g,'$1,');
+    if (el && el.textContent !== text) el.textContent = text;
   }
 
   function drawArrow(ctx, x1, y1, x2, y2, color, label, labelOffset = { x: 0, y: -12 }, width = 3.5) {
@@ -935,39 +1137,84 @@
     ctx.closePath();
     ctx.fill();
 
-    if (label) {
-      ctx.font = '600 13px "Anonymous Pro", monospace';
-      const tx = (x1 + x2) / 2 + (labelOffset.x || 0);
-      const ty = (y1 + y2) / 2 + (labelOffset.y ?? -12);
-      const metrics = ctx.measureText(label);
-      const padX = 5;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-      ctx.fillRect(tx - metrics.width / 2 - padX, ty - 11, metrics.width + padX * 2, 16);
-      ctx.fillStyle = color;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, tx, ty - 2);
+    const m=canvasMetrics.get(ctx.canvas);
+    if(m){
+      const t=ctx.getTransform();
+      const project=(x,y)=>({x:(t.a*x+t.c*y+t.e)/m.sx,y:(t.b*x+t.d*y+t.f)/m.sy});
+      let frame=labelRects.get(ctx.canvas);
+      if(!frame){frame={arrows:[],labels:[]};labelRects.set(ctx.canvas,frame);}
+      frame.arrows.push([project(x1,y1),project(x2,y2)]);
+      if(label){
+        const anchor=labelOffset.anchor==='start'?[x1,y1]:labelOffset.anchor==='end'?[x2,y2]:[(x1+x2)/2,(y1+y2)/2];
+        const desired=project(anchor[0]+(labelOffset.x||0),anchor[1]+(labelOffset.y??-12));
+        frame.labels.push({label,desired,align:labelOffset.align,color});
+      }
     }
     ctx.restore();
   }
 
+  // Place all captions after the model and its vectors are drawn.
+  function flushLabels(ctx){
+    const m=canvasMetrics.get(ctx.canvas),frame=labelRects.get(ctx.canvas);
+    if(!m||!frame)return;
+    ctx.save();ctx.setTransform(m.sx,0,0,m.sy,0,0);
+    const size=Math.min(20,Math.max(10,13/m.scale)),padX=3,padY=2,labelH=size+2*padY+2;
+    const occupied=[];
+    const font=sub=>`600 ${sub?size*.75:size}px "Anonymous Pro",monospace`;
+    const intersect=(r,q,pad=3)=>r.x<q.x+q.w+pad&&r.x+r.w+pad>q.x&&r.y<q.y+q.h+pad&&r.y+r.h+pad>q.y;
+    // Liang–Barsky segment/rectangle clipping: avoid hiding the vector beneath its own or another caption.
+    function crosses(r,[a,b]){
+      const dx=b.x-a.x,dy=b.y-a.y;
+      let lo=0,hi=1;
+      const bounds=[[-dx,a.x-r.x+2],[dx,r.x+r.w+2-a.x],[-dy,a.y-r.y+2],[dy,r.y+r.h+2-a.y]];
+      for(const [d,k] of bounds){
+        if(!d){if(k<0)return false;continue;}
+        const v=k/d;
+        if(d<0)lo=Math.max(lo,v);else hi=Math.min(hi,v);
+        if(lo>hi)return false;
+      }
+      return true;
+    }
+    for(const item of frame.labels){
+      const parts=String(item.label).replace(/(\d)\.(\d)/g,'$1,$2').split(/(F_[а-яё.]+)/giu).flatMap(part=>!part?[]:/^F_/i.test(part)?[{text:'F',sub:false},{text:part.slice(2),sub:true}]:[{text:part,sub:false}]);
+      let total=0;parts.forEach(part=>{ctx.font=font(part.sub);part.w=ctx.measureText(part.text).width;total+=part.w;});
+      const fit=Math.min(1,(m.width-2*(padX+5))/Math.max(total,1)),labelW=total*fit;
+      const desiredX=item.desired.x+(item.align==='left'?labelW/2:item.align==='right'?-labelW/2:0),desiredY=item.desired.y;
+      const clampX=x=>Math.max(labelW/2+padX+4,Math.min(m.width-labelW/2-padX-4,x));
+      const clampY=y=>Math.max(labelH/2+3,Math.min(m.height-labelH/2-3,y));
+      let best=null;
+      for(const dy of [0,-labelH-4,labelH+4,-2*(labelH+4),2*(labelH+4)]){
+        for(const dx of [0,-16,16,-32,32,-54,54]){
+          const x=clampX(desiredX+dx),y=clampY(desiredY+dy),r={x:x-labelW/2-padX,y:y-labelH/2,w:labelW+2*padX,h:labelH};
+          const score=Math.hypot(x-desiredX,y-desiredY)+occupied.filter(q=>intersect(r,q)).length*10000+frame.arrows.filter(a=>crosses(r,a)).length*250;
+          if(!best||score<best.score)best={x,y,r,score};
+        }
+      }
+      if(!best)continue;
+      occupied.push(best.r);
+      roundRectPath(ctx,best.r.x,best.r.y,best.r.w,best.r.h,3);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fill();
+      ctx.fillStyle=item.color.toUpperCase()==='#E85416'?'#303236':item.color;ctx.textAlign='left';ctx.textBaseline='middle';
+      let x=best.x-labelW/2;
+      parts.forEach(part=>{ctx.font=font(part.sub);ctx.fillText(part.text,x,best.y+(part.sub?size*.22:0),part.w*fit);x+=part.w*fit;});
+    }
+    ctx.restore();
+    labelRects.delete(ctx.canvas);
+  }
+
   function drawGridBg(ctx, w, h) {
+    labelRects.set(ctx.canvas,{arrows:[],labels:[]});
+    let grid = gridPaths.get(ctx.canvas);
+    if (!grid || grid.w !== w || grid.h !== h) {
+      const path = new Path2D();
+      for (let x = 28; x < w; x += 28) { path.moveTo(x, 0); path.lineTo(x, h); }
+      for (let y = 28; y < h; y += 28) { path.moveTo(0, y); path.lineTo(w, y); }
+      grid = { w, h, path };
+      gridPaths.set(ctx.canvas, grid);
+    }
     ctx.save();
     ctx.strokeStyle = 'rgba(48, 50, 54, 0.05)';
     ctx.lineWidth = 1;
-    const step = 28;
-    for (let x = step; x < w; x += step) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-      ctx.stroke();
-    }
-    for (let y = step; y < h; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
+    ctx.stroke(grid.path);
     ctx.restore();
   }
 
@@ -981,22 +1228,116 @@
     ctx.closePath();
   }
 
+  // Small illustrated objects use the same outline, paper and functional accents as the bus.
+  function rr(ctx,x,y,w,h,r,fill,stroke='#303236',line=1.5) {
+    roundRectPath(ctx,x,y,w,h,Math.min(r,w/2,h/2));ctx.fillStyle=fill;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=line;ctx.stroke();}
+  }
+  function line(ctx,x1,y1,x2,y2,color='#52555A',width=1.5){
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();
+  }
+  function circle(ctx,x,y,r,fill,stroke=null,width=1.5){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+  }
+  function objectLabel(ctx,label,x,y,w,color='#303236') {
+    const scale=canvasMetrics.get(ctx.canvas)?.scale||1;
+    ctx.font=`600 ${Math.min(17,Math.max(13,10/scale))}px "Anonymous Pro",monospace`;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(label,x,y,w);
+  }
+  function floorArt(ctx,w,h,y,kind='ice'){
+    ctx.save();
+    const fills={ice:'#E0F2FE',smooth:'#E5E7EB',wood:'#D8D6C9',rough:'#C2BFB0',water:'#BAE6FD'};
+    ctx.fillStyle=fills[kind]||fills.smooth;ctx.fillRect(0,y,w,h-y);
+    const c='rgba(48,50,54,.10)';
+    if(kind==='wood'){
+      for(let yy=y+15;yy<h;yy+=14) line(ctx,0,yy,w,yy,c,1);
+      for(let i=0;i<w;i+=90) line(ctx,i+(Math.floor(i/90)%2)*18,y+1,i+(Math.floor(i/90)%2)*18,Math.min(h,y+15),c,1);
+    }else if(kind==='rough'){
+      for(let xx=9;xx<w;xx+=24)for(let yy=y+11;yy<h;yy+=17)circle(ctx,xx+(Math.floor(yy/17)%2)*6,yy,1.3,c);
+    }else if(kind==='ice'||kind==='water'){
+      for(let xx=16;xx<w;xx+=64){line(ctx,xx,y+12,xx+25,y+12,'rgba(75,96,127,.16)',1);line(ctx,xx+20,y+27,xx+37,y+27,'rgba(75,96,127,.11)',1);}
+    }else{
+      for(let xx=0;xx<w;xx+=80)line(ctx,xx,y+1,xx+18,h,c,1);
+    }
+    line(ctx,0,y,w,y,'#52555A',1.8);ctx.restore();
+  }
+  function drawCargo(ctx,x,y,w,h,label,accent='#E85416',kind='crate',plate='center'){
+    ctx.save();
+    if(kind==='puck'){
+      rr(ctx,x+3,y+h*.36,w-6,h*.63,12,'#303236','#303236',1.5);
+      ctx.beginPath();ctx.ellipse(x+w/2,y+h*.39,w*.46,h*.27,0,0,Math.PI*2);ctx.fillStyle='#52555A';ctx.fill();ctx.strokeStyle='#303236';ctx.lineWidth=1.5;ctx.stroke();
+      line(ctx,x+12,y+h*.55,x+w-12,y+h*.55,'rgba(255,255,255,.22)',1);
+      objectLabel(ctx,label,x+w/2,y+h*.72,w-16,'#FFFFFF');
+    }else if(kind==='cart'){
+      const wheel=Math.max(4,Math.min(7,h*.13)),bottom=y+h-wheel*2;
+      rr(ctx,x+2,y+1,w-4,h-wheel*2-1,6,'#F5F5F5','#303236',1.8);
+      rr(ctx,x+6,y+5,w-12,Math.max(7,h-wheel*2-9),3,accent,null);
+      line(ctx,x+8,y+5,x+w-8,y+5,'rgba(255,255,255,.60)',1.5);
+      line(ctx,x+5,bottom,x+w-5,bottom,'#52555A',3);
+      for(const wx of [x+w*.23,x+w*.77]){
+        circle(ctx,wx,y+h-wheel,wheel,'#303236');circle(ctx,wx,y+h-wheel,wheel*.40,'#D8D6C9');
+      }
+      objectLabel(ctx,label,x+w/2,y+(h-wheel*2)/2,w-14,'#FFFFFF');
+    }else{
+      rr(ctx,x,y,w,h,Math.min(7,h*.18),'#D8D6C9','#303236',2);
+      rr(ctx,x+4,y+4,w-8,h-8,3,'#ECEAE2','#C2BFB0',1);
+      line(ctx,x+5,y+5,x+w-5,y+5,'#FFFFFF',1.5);
+      line(ctx,x+5,y+h-5,x+w-5,y+h-5,'#C2BFB0',2);
+      for(const dx of [7,w-7]){circle(ctx,x+dx,y+7,1.6,'#6F7378');circle(ctx,x+dx,y+h-7,1.6,'#6F7378');}
+      const upper=plate==='upper-left';
+      const px=x+w*(upper?.07:.16),py=y+h*(upper?.09:.25),pw=w*(upper?.54:.68),ph=h*(upper?.39:.5);
+      rr(ctx,px,py,pw,ph,4,accent,null);
+      objectLabel(ctx,label,px+pw/2,py+ph/2,pw-5,'#FFFFFF');
+    }
+    ctx.restore();
+  }
+  function drawSkater(ctx,cx,ground,h,color,face,label){
+    ctx.save();ctx.translate(cx,ground);ctx.scale(face,1);
+    const k=h/70;
+    ctx.scale(k,k);
+    // Stance and clothes are illustrative; contact and motion stay in the model coordinates.
+    line(ctx,-1,-26,-10,-6,'#303236',5);line(ctx,5,-26,12,-6,'#303236',5);
+    line(ctx,-16,-5,-4,-5,'#303236',4);line(ctx,6,-5,18,-5,'#303236',4);
+    line(ctx,-18,-1,-2,-1,'#6F7378',2);line(ctx,4,-1,20,-1,'#6F7378',2);
+    rr(ctx,-11,-52,24,27,7,color,'#303236',1.6);
+    line(ctx,-8,-45,-15,-32,color,5);line(ctx,9,-45,18,-42,color,5);
+    circle(ctx,19,-42,3,'#D8D6C9');
+    circle(ctx,0,-59,8,'#D8D6C9','#303236',1.5);
+    ctx.beginPath();ctx.arc(0,-61,9,Math.PI,0);ctx.lineTo(9,-59);ctx.lineTo(-9,-59);ctx.closePath();ctx.fillStyle='#303236';ctx.fill();
+    ctx.restore();
+    objectLabel(ctx,label,cx,ground+14,70);
+  }
+  function drawPerson(ctx,cx,foot,h,color='#E85416',jump=false){
+    ctx.save();ctx.translate(cx,foot);const q=h/70;ctx.scale(q,q);
+    const leg=jump?6:0;
+    line(ctx,-4,-24,-8-leg,-3,'#303236',5);line(ctx,4,-24,8+leg,-3,'#303236',5);
+    line(ctx,-11-leg,-1,-4-leg,-1,'#303236',3);line(ctx,5+leg,-1,12+leg,-1,'#303236',3);
+    rr(ctx,-11,-50,22,27,6,color,'#303236',1.5);
+    line(ctx,-9,-43,-16,-30,'#303236',3.5);line(ctx,9,-43,jump?21:16,jump?-51:-30,'#303236',3.5);
+    circle(ctx,0,-60,9,'#D8D6C9','#303236',1.5);
+    ctx.beginPath();ctx.arc(0,-62,9,Math.PI,0);ctx.lineTo(9,-60);ctx.lineTo(-9,-60);ctx.closePath();ctx.fillStyle='#303236';ctx.fill();
+    ctx.restore();
+  }
+
   /* ==========================================================================
      СЦЕНА 1: ЧТО ИЗУЧАЕТ ДИНАМИКА И ПРИ ЧЁМ ТУТ СИЛЫ
      ========================================================================== */
   function renderScene1(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Кинематика описывает, <b>как</b> движется тело. <b>Динамика</b> объясняет, почему оно разгоняется, тормозит или поворачивает.
         Меру взаимодействия тел называют <b>силой</b>. Её измеряют в <b>ньютонах (Н)</b>.
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${Vec(V('F'))}<sub>1</sub> + ${Vec(V('F'))}<sub>2</sub> + …`)}</div>
+        <div class="formula-box">${FG(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> =`, `${Vec(V('F'))}<sub>1</sub> + ${Vec(V('F'))}<sub>2</sub> + …`)}</div>
         <div class="formula-desc">
           <b>Равнодействующая сила</b> — это векторная сумма всех сил, приложенных к телу.
           Одна эта сила заменяет действие всех остальных сразу.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox1">
@@ -1012,19 +1353,24 @@
         </div>
 
         <div class="canvas-wrap"><canvas id="c1"></canvas></div>
-        <p>В опытах с трением для простоты коэффициенты трения покоя и скольжения считаем одинаковыми. На коротких дорожках тело появляется с другого края, сохраняя скорость: это продолжение пути.</p>
+
+        <div class="btn-row">
+          <button type="button" class="chip-btn primary" id="s1RunBtn">Запустить</button>
+          <button type="button" class="chip-btn" id="s1EqualBtn">Уравновесить силы (30 Н = 30 Н)</button>
+          <button type="button" class="chip-btn" id="s1ResetBtn">Остановить и вернуть в центр</button>
+        </div>
 
         <div class="controls-grid">
           <div class="ctrl-card">
             <div class="ctrl-row">
-              <span>Сила влево (${F(`${V('F')}<sub>${Rm('влево')}</sub>`)})</span>
+              <span>Сила влево (${F(`${V('F')}<sub>1</sub>`)})</span>
               <span class="ctrl-val" id="s1LeftVal">20 Н</span>
             </div>
             <input type="range" id="s1Left" min="0" max="60" step="5" value="20" aria-label="Сила влево в ньютонах">
           </div>
           <div class="ctrl-card">
             <div class="ctrl-row">
-              <span>Сила вправо (${F(`${V('F')}<sub>${Rm('вправо')}</sub>`)})</span>
+              <span>Сила вправо (${F(`${V('F')}<sub>2</sub>`)})</span>
               <span class="ctrl-val" id="s1RightVal">45 Н</span>
             </div>
             <input type="range" id="s1Right" min="0" max="60" step="5" value="45" aria-label="Сила вправо в ньютонах">
@@ -1039,26 +1385,25 @@
           </div>
         </div>
 
-        <div class="btn-row">
-          <button type="button" class="chip-btn primary" id="s1RunBtn">Запустить</button>
-          <button type="button" class="chip-btn" id="s1EqualBtn">Уравновесить силы (30 Н = 30 Н)</button>
-          <button type="button" class="chip-btn" id="s1ResetBtn">Остановить и вернуть в центр</button>
-        </div>
+
+
 
         <div class="telemetry">
           <div class="stat-pill">
             <div class="stat-label">Равнодействующая ${F(`${V('F')}<sub>${Rm('равн')}</sub>`)}</div>
-            <div class="stat-num accent" id="s1NetOut">+19.0 Н (вправо)</div>
+            <div class="stat-num accent" id="s1NetOut">+19,0 Н (вправо)</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Сила трения ${F(`${V('F')}<sub>${Rm('тр')}</sub>`)}</div>
-            <div class="stat-num" id="s1FricOut">6.0 Н</div>
+            <div class="stat-num" id="s1FricOut">6,0 Н</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Скорость тела ${F(V('v'))}</div>
-            <div class="stat-num blue" id="s1VelOut">0.0 м/с</div>
+            <div class="stat-num blue" id="s1VelOut">0,0 м/с</div>
           </div>
         </div>
+
+        <p>В опытах с трением для простоты коэффициенты трения покоя и скольжения считаем одинаковыми. На коротких дорожках тело появляется с другого края, сохраняя скорость: это продолжение пути.</p>
       </div>
 
       <div class="info-grid">
@@ -1117,8 +1462,8 @@
       state.mu = mu;
       $('#s1Left').value = l;
       $('#s1Right').value = r;
-      $('#s1LeftVal').textContent = l + ' Н';
-      $('#s1RightVal').textContent = r + ' Н';
+      setText('s1LeftVal', l + ' Н');
+      setText('s1RightVal', r + ' Н');
       $('#s1SurfaceBtns').querySelectorAll('.chip-btn').forEach(b => {
         setSelected(b, Number(b.dataset.mu) === mu);
       });
@@ -1130,6 +1475,7 @@
       $('#s1Presets').querySelectorAll('.chip-btn').forEach(b => setSelected(b, false));
       setSelected(btn, true);
       const p = btn.dataset.p;
+      state.preset = p;
       resetMotion();
       if (p === 'tug') syncControls(20, 45, 0.12);
       else if (p === 'cart') syncControls(0, 35, 0.12);
@@ -1142,11 +1488,11 @@
 
     $('#s1Left').addEventListener('input', e => {
       state.fLeft = Number(e.target.value);
-      $('#s1LeftVal').textContent = state.fLeft + ' Н';
+      setText('s1LeftVal', state.fLeft + ' Н');
     });
     $('#s1Right').addEventListener('input', e => {
       state.fRight = Number(e.target.value);
-      $('#s1RightVal').textContent = state.fRight + ' Н';
+      setText('s1RightVal', state.fRight + ' Н');
     });
 
     $('#s1SurfaceBtns').addEventListener('click', e => {
@@ -1207,57 +1553,36 @@
 
       const netRound = Math.round(fNet * 10) / 10;
       const dirWord = netRound > 0.1 ? ' (вправо)' : netRound < -0.1 ? ' (влево)' : ' (баланс)';
-      $('#s1NetOut').textContent = (netRound > 0 ? '+' : '') + netRound.toFixed(1) + ' Н' + dirWord;
-      $('#s1FricOut').textContent = (Math.round(Math.abs(fFric) * 10) / 10).toFixed(1) + ' Н';
-      $('#s1VelOut').textContent = state.v.toFixed(1) + ' м/с';
+      setText('s1NetOut', (netRound > 0 ? '+' : '') + netRound.toFixed(1) + ' Н' + dirWord);
+      setText('s1FricOut', (Math.round(Math.abs(fFric) * 10) / 10).toFixed(1) + ' Н');
+      setText('s1VelOut', state.v.toFixed(1) + ' м/с');
 
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
       drawGridBg(ctx, viewW, viewH);
 
       const groundY = viewH * 0.72;
-      ctx.fillStyle = state.mu === 0 ? '#E0F2FE' : state.mu < 0.2 ? '#EFF6FF' : '#E5E7EB';
-      ctx.fillRect(0, groundY, viewW, viewH - groundY);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY);
-      ctx.lineTo(viewW, groundY);
-      ctx.stroke();
-
-      if (state.mu > 0.2) {
-        ctx.fillStyle = '#9CA3AF';
-        for (let gx = 12; gx < viewW; gx += 18) {
-          ctx.fillRect(gx, groundY + 6, 4, 3);
-          ctx.fillRect(gx + 8, groundY + 14, 4, 3);
-        }
-      }
+      floorArt(ctx,viewW,viewH,groundY,state.mu===0?'ice':state.mu<0.2?'smooth':'rough');
 
       const cx = viewW / 2 + state.x * 36;
-      const boxW = 84;
-      const boxH = 44;
+      const boxW = 92;
+      const boxH = 58;
       const bx = cx - boxW / 2;
       const by = groundY - boxH;
 
-      roundRectPath(ctx, bx, by, boxW, boxH, 8);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.strokeStyle = '#E85416';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 13px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('5 кг', cx, by + boxH / 2);
+      drawCargo(ctx,bx,by,boxW,boxH,'5 кг','#4B607F',state.preset==='cart'?'cart':state.preset==='ice'?'puck':'crate');
+      if(state.preset==='dogs'){
+        // A central load on the leash, with visible handles rather than simulated animals.
+        line(ctx,bx-7,by+boxH/2,bx,by+boxH/2,'#52555A',2);
+        line(ctx,bx+boxW,by+boxH/2,bx+boxW+7,by+boxH/2,'#52555A',2);
+      }
 
       const midY = by + boxH / 2;
       if (state.fRight > 0) {
-        drawArrow(ctx, bx + boxW, midY, bx + boxW + state.fRight * 1.85, midY, '#E85416', `F_вправо = ${state.fRight} Н`, { x: 0, y: -15 });
+        drawArrow(ctx, bx + boxW, midY, bx + boxW + state.fRight * 1.85, midY, '#E85416', `F₂ = ${state.fRight} Н`, { anchor:'start',align:'left',x:7,y:-13 });
       }
       if (state.fLeft > 0) {
-        drawArrow(ctx, bx, midY, bx - state.fLeft * 1.85, midY, '#6D28D9', `F_влево = ${state.fLeft} Н`, { x: 0, y: -15 });
+        drawArrow(ctx, bx, midY, bx - state.fLeft * 1.85, midY, '#6D28D9', `F₁ = ${state.fLeft} Н`, { anchor:'start',align:'right',x:-7,y:-13 });
       }
       if (Math.abs(fFric) > 0.4) {
         drawArrow(ctx, cx, groundY - 3, cx + fFric * 1.85, groundY - 3, '#B45309', `F_тр = ${Math.abs(fFric).toFixed(1)} Н`, { x: 0, y: 14 }, 2.5);
@@ -1268,7 +1593,7 @@
       } else {
         ctx.fillStyle = '#16803C';
         ctx.font = '600 13px "Anonymous Pro", monospace';
-        ctx.fillText('F_равн = 0 (силы уравновешены)', cx, by - 36);
+        objectLabel(ctx,'Равнодействующая: 0 Н',cx,by-36,Math.min(240,viewW-20),'#16803C');
       }
 
       if (Math.abs(state.v) > 0.15) {
@@ -1276,6 +1601,7 @@
         drawArrow(ctx, cx, by - 66, cx + vArrow, by - 66, '#2563EB', `v = ${state.v.toFixed(1)} м/с`, { x: 0, y: -12 }, 2.5);
       }
 
+      flushLabels(ctx);
       if (running) rafId = requestAnimationFrame(tick);
     }
 
@@ -1290,6 +1616,7 @@
      ========================================================================== */
   function renderScene2(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Существуют такие системы отсчёта (их называют <b>инерциальными</b>), относительно которых тело сохраняет
         состояние покоя или равномерного прямолинейного движения, если на него не действуют другие тела
@@ -1297,10 +1624,11 @@
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 &nbsp;⇒&nbsp; ${Vec(V('a'))} = 0, &nbsp; ${Vec(V('v'))} = ${Rm('const')}`)}</div>
+        <div class="formula-box">${FG(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0`, `⇒ ${Vec(V('a'))} = 0,`, `${Vec(V('v'))} = ${Rm('const')}`)}</div>
         <div class="formula-desc">
           Стремление тела сохранить свою скорость (покой или равномерный ход по прямой) называется <b>инерцией</b>.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox2">
@@ -1311,14 +1639,14 @@
         <div class="btn-row" id="s2ModeBtns">
           <button type="button" class="chip-btn active" data-mode="stop">Стоит на остановке (0 км/ч)</button>
           <button type="button" class="chip-btn" data-mode="cruise">Едет равномерно (60 км/ч)</button>
-          <button type="button" class="chip-btn primary" data-mode="brake">Резко тормозит</button>
+          <button type="button" class="chip-btn" data-mode="brake">Резко тормозит</button>
           <button type="button" class="chip-btn" data-mode="accel">Резко разгоняется</button>
         </div>
 
         <div class="canvas-wrap"><canvas id="c2"></canvas></div>
 
         <div class="callout" id="s2Explain">
-          <h3 class="callout-title">Автобус стоит на остановке (v = 0)</h3>
+          <h3 class="callout-title">Автобус стоит на остановке (v = 0)</h3>
           <p>
             И автобус, и пассажир, и стаканчик на столике покоятся относительно дороги. Сила тяжести уравновешена силой реакции опоры —
             равнодействующая равна нулю, никто никуда не смещается.
@@ -1344,11 +1672,11 @@
 
     const EXPLAINS = {
       stop: {
-        title: 'Автобус стоит на остановке (v = 0)',
+        title: 'Автобус стоит на остановке (v = 0)',
         text: 'Скорость автобуса и стаканчика относительно дороги равна нулю. Равнодействующая сил равна нулю — тело остаётся в покое.'
       },
       cruise: {
-        title: 'Автобус едет равномерно по прямой (v = 60 км/ч = const)',
+        title: 'Автобус едет равномерно по прямой (v = 60 км/ч = const)',
         text: 'Относительно дороги стаканчик движется со скоростью 60 км/ч, а относительно столика покоится. Пока автобус едет равномерно по прямой, связанную с ним систему отсчёта можно считать инерциальной.'
       },
       brake: {
@@ -1371,6 +1699,7 @@
     };
 
     const canvas = $('#c2');
+    const explanation = reserveVariantHeight($('#s2Explain'), Object.values(EXPLAINS).map(explainHTML));
 
     $('#s2ModeBtns').addEventListener('click', e => {
       const btn = e.target.closest('[data-mode]');
@@ -1388,14 +1717,16 @@
       else if (state.mode === 'accel') state.busSpeed = 10;
 
       const info = EXPLAINS[state.mode];
-      $('#s2Explain').innerHTML = `<h3 class="callout-title">${info.title}</h3><p>${info.text}</p>`;
+      explanation.innerHTML = explainHTML(info);
     });
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
@@ -1432,6 +1763,7 @@
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
 
+      labelRects.set(canvas,{arrows:[],labels:[]});
       ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, viewW, viewH);
 
@@ -1553,12 +1885,13 @@
         drawArrow(ctx, busX + 20, busY - 14, busX + 95, busY - 14, '#16803C', 'разгон автобуса', { x: 0, y: -11 }, 3);
       }
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.mode !== 'stop' && (state.mode !== 'brake' || state.busSpeed > 0.001 || Math.abs(state.passengerLean) > 0.05), now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -1568,6 +1901,7 @@
      ========================================================================== */
   function renderScene3(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Все тела сопротивляются попытке изменить их скорость. Это свойство называется <b>инертностью</b>,
         а физическая величина, измеряющая инертность, — это <b>масса (${F(V('m'))})</b>.
@@ -1575,10 +1909,11 @@
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
+        <div class="formula-box">${FG(`${Frac(`${V('m')}<sub>1</sub>`, `${V('m')}<sub>2</sub>`)} = ${Frac(`${V('a')}<sub>2</sub>`, `${V('a')}<sub>1</sub>`)}`)}</div>
         <div class="formula-desc">
           При одинаковых ненулевых равнодействующих сравниваем модули ускорений.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox3">
@@ -1614,11 +1949,11 @@
         <div class="telemetry">
           <div class="stat-pill">
             <div class="stat-label">Верхнее тело (${F(`${V('m')}<sub>1</sub> = 20 ${Rm('кг')}`)})</div>
-            <div class="stat-num accent" id="s3V1">v = 0.0 м/с · a = 0.0 м/с²</div>
+            <div class="stat-num accent" id="s3V1">v = 0,0 м/с · a = 0,0 м/с²</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Нижнее тело (${F(`${V('m')}<sub>2</sub>`)})</div>
-            <div class="stat-num blue" id="s3V2">v = 0.0 м/с · a = 0.00 м/с²</div>
+            <div class="stat-num blue" id="s3V2">v = 0,0 м/с · a = 0,00 м/с²</div>
           </div>
         </div>
       </div>
@@ -1656,7 +1991,7 @@
       state.m2 = val;
       $('#s3Mass').value = val;
       const ratio = (state.m2 / state.m1).toFixed(1).replace('.0', '');
-      $('#s3MassVal').textContent = `${state.m2} кг (в ${ratio} раза тяжелее)`;
+      setText('s3MassVal', `${state.m2} кг (в ${ratio} раза тяжелее)`);
     }
 
     $('#s3Presets').addEventListener('click', e => {
@@ -1689,9 +2024,11 @@
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
@@ -1729,8 +2066,8 @@
       state.x1 %= trackMeters;
       state.x2 %= trackMeters;
 
-      $('#s3V1').textContent = `v = ${state.v1.toFixed(1)} м/с · a = ${a1.toFixed(1)} м/с²`;
-      $('#s3V2').textContent = `v = ${state.v2.toFixed(1)} м/с · a = ${a2.toFixed(2)} м/с²`;
+      setText('s3V1', `v = ${state.v1.toFixed(1)} м/с · a = ${a1.toFixed(1)} м/с²`);
+      setText('s3V2', `v = ${state.v2.toFixed(1)} м/с · a = ${a2.toFixed(2)} м/с²`);
 
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
@@ -1739,31 +2076,17 @@
       const y1 = viewH * 0.38;
       const y2 = viewH * 0.80;
 
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      [y1, y2].forEach(y => {
-        ctx.beginPath();
-        ctx.moveTo(20, y);
-        ctx.lineTo(viewW - 20, y);
-        ctx.stroke();
+      [y1,y2].forEach((y,i)=>{
+        rr(ctx,18,y,viewW-36,12,3,i?'#E0F2FE':'#E5E7EB',null);
+        line(ctx,18,y,viewW-18,y,'#52555A',1.8);
+        for(let x=28;x<viewW-28;x+=30)line(ctx,x,y+6,x+10,y+6,'rgba(75,96,127,.18)',1);
       });
 
       const px1 = 60 + state.x1 * 36;
-      roundRectPath(ctx, px1, y1 - 36, 68, 30, 6);
-      ctx.fillStyle = '#E85416';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 12px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('20 кг', px1 + 34, y1 - 21);
-
-      const px2 = 60 + state.x2 * 36;
-      const w2 = 74 + (state.m2 - 40) * 0.25;
-      roundRectPath(ctx, px2, y2 - 44, w2, 38, 7);
-      ctx.fillStyle = '#2563EB';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(`${state.m2} кг`, px2 + w2 / 2, y2 - 25);
+      drawCargo(ctx,px1,y1-36,68,36,'20 кг','#E85416','cart');
+      const px2=60+state.x2*36;
+      const w2=74+(state.m2-40)*0.25;
+      drawCargo(ctx,px2,y2-44,w2,44,`${state.m2} кг`,'#2563EB','cart');
 
       if (state.forceMode === 1) {
         drawArrow(ctx, px1 + 68, y1 - 21, px1 + 128, y1 - 21, '#303236', 'F = 100 Н', { x: 0, y: -12 }, 3);
@@ -1773,12 +2096,13 @@
         if (state.v2 > 0) drawArrow(ctx, px2, y2 - 25, px2 - 60, y2 - 25, '#B42318', '100 Н', { x: 0, y: -12 }, 3);
       }
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.forceMode !== 0 || state.v1 !== 0 || state.v2 !== 0, now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -1788,16 +2112,18 @@
      ========================================================================== */
   function renderScene4(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         В инерциальной системе отсчёта ускорение тела прямо пропорционально <b>равнодействующей</b> всех приложенных к нему сил
         и обратно пропорционально его массе. Ускорение всегда направлено <b>туда же, куда и суммарная сила</b>.
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))} &nbsp;&nbsp;или&nbsp;&nbsp; ${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${V('m')}${Vec(V('a'))}`)}</div>
+        <div class="formula-box">${FG(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))}`, `или ${Vec(V('F'))}<sub>${Rm('равн')}</sub> = ${V('m')}${Vec(V('a'))}`)}</div>
         <div class="formula-desc">
           Равнодействующая 1 Н сообщает телу массой 1 кг ускорение 1 м/с².
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox4">
@@ -1813,7 +2139,6 @@
         </div>
 
         <div class="canvas-wrap"><canvas id="c4"></canvas></div>
-        <p>Силу можно менять на ходу. Смена массы начинает новый опыт. Каждый проход по дорожке соответствует 25 м.</p>
 
         <div class="controls-grid">
           <div class="ctrl-card">
@@ -1837,23 +2162,24 @@
             </div>
           </div>
         </div>
+        <p>Силу можно менять на ходу. Смена массы начинает новый опыт. Каждый проход по дорожке соответствует 25 м.</p>
 
         <div class="telemetry">
           <div class="stat-pill">
             <div class="stat-label">Ускорение ${F(`${V('a')} = ${Frac(`${V('F')}<sub>${Rm('равн')}</sub>`, V('m'))}`)}</div>
-            <div class="stat-num accent" id="s4AccOut">2.00 м/с²</div>
+            <div class="stat-num accent" id="s4AccOut">2,00 м/с²</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Текущая скорость ${F(V('v'))}</div>
-            <div class="stat-num blue" id="s4VelOut">0.0 м/с</div>
+            <div class="stat-num blue" id="s4VelOut">0,0 м/с</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Пройденный путь ${F(V('S'))}</div>
-            <div class="stat-num green" id="s4DistOut">0.0 м</div>
+            <div class="stat-num green" id="s4DistOut">0,0 м</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Время опыта ${F(V('t'))}</div>
-            <div class="stat-num" id="s4TimeOut">0.0 с</div>
+            <div class="stat-num" id="s4TimeOut">0,0 с</div>
           </div>
         </div>
       </div>
@@ -1892,9 +2218,9 @@
       state.m = mVal;
       $('#s4F').value = fVal;
       $('#s4M').value = mVal;
-      $('#s4FVal').textContent = `${fVal} Н`;
-      $('#s4MVal').textContent = `${mVal} кг`;
-      $('#s4AccOut').textContent = `${(fVal / mVal).toFixed(2)} м/с²`;
+      setText('s4FVal', `${fVal} Н`);
+      setText('s4MVal', `${mVal} кг`);
+      setText('s4AccOut', `${(fVal / mVal).toFixed(2)} м/с²`);
     }
 
     $('#s4Presets').addEventListener('click', e => {
@@ -1921,7 +2247,7 @@
         state.history = [{ t: 0, v: 0 }];
       }
       state.running = !state.running;
-      $('#s4RunBtn').textContent = state.running ? 'Пауза' : 'Продолжить';
+      setText('s4RunBtn', state.running ? 'Пауза' : 'Продолжить');
     });
 
     $('#s4ResetBtn').addEventListener('click', () => {
@@ -1930,14 +2256,16 @@
       state.v = 0;
       state.s = 0;
       state.history = [{ t: 0, v: 0 }];
-      $('#s4RunBtn').textContent = 'Запустить';
+      setText('s4RunBtn', 'Запустить');
     });
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
@@ -1958,48 +2286,45 @@
         }
         if (state.t >= 10) {
           state.running = false;
-          $('#s4RunBtn').textContent = 'Запустить заново';
+          setText('s4RunBtn', 'Запустить заново');
         }
       }
 
-      $('#s4AccOut').textContent = `${a.toFixed(2)} м/с²`;
-      $('#s4VelOut').textContent = `${state.v.toFixed(1)} м/с`;
-      $('#s4DistOut').textContent = `${state.s.toFixed(1)} м`;
-      $('#s4TimeOut').textContent = `${state.t.toFixed(1)} с`;
+      setText('s4AccOut', `${a.toFixed(2)} м/с²`);
+      setText('s4VelOut', `${state.v.toFixed(1)} м/с`);
+      setText('s4DistOut', `${state.s.toFixed(1)} м`);
+      setText('s4TimeOut', `${state.t.toFixed(1)} с`);
 
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
       drawGridBg(ctx, viewW, viewH);
 
-      const splitX = viewW * 0.56;
-      const trackY = viewH * 0.72;
+      const stacked = viewW < 540;
+      const splitX = stacked ? viewW : viewW * 0.56;
+      const splitY = viewH * 0.44;
+      const trackY = stacked ? splitY - 22 : viewH * 0.72;
 
       ctx.strokeStyle = 'rgba(48, 50, 54, 0.16)';
       ctx.setLineDash([5, 5]);
       ctx.beginPath();
-      ctx.moveTo(splitX, 14);
-      ctx.lineTo(splitX, viewH - 14);
+      if (stacked) {
+        ctx.moveTo(14, splitY);
+        ctx.lineTo(viewW - 14, splitY);
+      } else {
+        ctx.moveTo(splitX, 14);
+        ctx.lineTo(splitX, viewH - 14);
+      }
       ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(18, trackY);
-      ctx.lineTo(splitX - 18, trackY);
-      ctx.stroke();
+      rr(ctx,18,trackY,splitX-36,Math.min(10,viewH-trackY-1),3,'#D8D6C9',null);
+      line(ctx,18,trackY,splitX-18,trackY,'#52555A',1.8);
 
       const trackSpan = splitX - 182;
       const bx = 34 + ((state.s % 25) / 25) * trackSpan;
       const boxSize = 34 + state.m * 1.1;
 
-      roundRectPath(ctx, bx, trackY - boxSize, boxSize, boxSize, 7);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 12px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${state.m}кг`, bx + boxSize / 2, trackY - boxSize / 2);
+      drawCargo(ctx,bx,trackY-boxSize,boxSize,boxSize,`${state.m} кг`,'#4B607F','crate');
 
       if (state.F > 0) {
         drawArrow(ctx, bx + boxSize, trackY - boxSize / 2, bx + boxSize + state.F * 1.4, trackY - boxSize / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -12 }, 3.5);
@@ -2009,13 +2334,28 @@
         drawArrow(ctx, bx + boxSize / 2, trackY - boxSize - 18, bx + boxSize / 2 + aLen, trackY - boxSize - 18, '#16803C', `a=${a.toFixed(1)}`, { x: 0, y: -11 }, 2.5);
       }
 
-      const gx0 = splitX + 38;
+      const gx0 = stacked ? 54 : splitX + 38;
       const gx1 = viewW - 22;
-      const gy0 = viewH - 34;
-      const gy1 = 30;
+      const gy0 = viewH - 48;
+      const gy1 = stacked ? splitY + 36 : 30;
       const gw = gx1 - gx0;
       const gh = gy0 - gy1;
 
+      const historyMax = state.history.reduce((m, pt) => Math.max(m, pt.v), 0);
+      const maxV = Math.max(10, Math.ceil(Math.max(historyMax, a * 10) / 10) * 10);
+      const graphFont = stacked ? Math.min(17, Math.max(13, 10 / canvasMetrics.get(canvas).scale)) : 12;
+      ctx.font = `500 ${graphFont}px "Anonymous Pro", monospace`;
+      ctx.fillStyle = '#52555A';ctx.textBaseline='middle';
+      for(let i=0;i<=5;i++){
+        const xx=gx0+gw*i/5;
+        if(i>0)line(ctx,xx,gy1,xx,gy0,'rgba(75,96,127,.17)',1);
+        ctx.textAlign='center';ctx.fillText(String(i*2),xx,gy0+graphFont*.85);
+      }
+      for(let i=0;i<=4;i++){
+        const yy=gy0-gh*i/4;
+        if(i>0)line(ctx,gx0,yy,gx1,yy,'rgba(75,96,127,.17)',1);
+        ctx.textAlign='right';ctx.fillText(String(Number((maxV*i/4).toFixed(1))).replace('.',','),gx0-7,yy);
+      }
       ctx.strokeStyle = '#303236';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
@@ -2025,27 +2365,21 @@
       ctx.stroke();
 
       ctx.fillStyle = '#52555A';
-      ctx.font = '600 11px "Anonymous Pro", monospace';
+      ctx.font = `600 ${graphFont}px "Anonymous Pro", monospace`;
       ctx.textAlign = 'left';
-      ctx.fillText('График v(t)', gx0, 18);
-      ctx.fillText('t, с (0..10)', gx1 - 66, gy0 + 18);
+      ctx.fillText('График v(t)', gx0, gy1 - 12);
+      ctx.textAlign = 'right';
+      ctx.fillText('t, с', gx1, gy0 + graphFont*2 + 4);
       ctx.save();
-      ctx.translate(gx0 - 22, (gy0 + gy1) / 2);
+      ctx.translate(gx0-(stacked?37:33), (gy0+gy1)/2);
       ctx.rotate(-Math.PI / 2);
       ctx.textAlign = 'center';
       ctx.fillText('v, м/с', 0, 0);
       ctx.restore();
 
-      const historyMax = state.history.reduce((m, pt) => Math.max(m, pt.v), 0);
-      const maxV = Math.max(10, Math.ceil(Math.max(historyMax, a * 10) / 10) * 10);
-
-      ctx.fillStyle = '#52555A';
-      ctx.font = '600 11px "Anonymous Pro", monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(String(maxV), gx0 - 8, gy1 + 4);
       ctx.textAlign = 'left';
 
-      if (state.history.length > 1) {
+      if (state.history.length > 1 || state.t > 0) {
         ctx.strokeStyle = '#2563EB';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -2055,15 +2389,18 @@
           if (idx === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         });
+        const newest = state.history[state.history.length - 1];
+        if (state.t > newest.t) ctx.lineTo(gx0 + (state.t / 10) * gw, gy0 - Math.min(1, state.v / maxV) * gh);
         ctx.stroke();
       }
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.running, now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -2073,15 +2410,17 @@
      ========================================================================== */
   function renderScene5(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Два тела действуют друг на друга одновременно. Силы их взаимодействия <b>равны по модулю и противоположны по направлению</b>.
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub> &nbsp;&nbsp;(|${Vec(V('F'))}<sub>12</sub>| = |${Vec(V('F'))}<sub>21</sub>|)`)}</div>
+        <div class="formula-box">${FG(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub>`, `(|${Vec(V('F'))}<sub>12</sub>| = |${Vec(V('F'))}<sub>21</sub>|)`)}</div>
         <div class="formula-desc">
           Обе силы имеют <b>одну физическую природу</b>, лежат на одной прямой и приложены к <b>двум разным телам</b>.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox5">
@@ -2105,7 +2444,7 @@
         </div>
 
         <div class="callout" id="s5Explain">
-          <h3 class="callout-title">Два фигуриста на льду (45 кг и 90 кг)</h3>
+          <h3 class="callout-title">Два фигуриста на льду (45 кг и 90 кг)</h3>
           <p>
             При толчке силы взаимодействия фигуристов <b>равны по модулю</b> (по 180 Н) и противоположны по направлению.
             По второму закону Ньютона (${F(`${V('a')} = ${Frac(V('F'), V('m'))}`)}) лёгкий фигурист получает вдвое большее ускорение и за то же время откатывается дальше.
@@ -2117,8 +2456,8 @@
         <h3 class="callout-title">Почему сила тяжести и реакция опоры не образуют пару по третьему закону</h3>
         <p>
           Земля притягивает книгу вниз (${F(`${V('m')}${Vec(V('g'))}`)}), а стол действует на неё вверх (${F(Vec(V('N')))}).
-          Эти силы приложены <b>к одному телу</b> и уравновешивают друг друга.<br>
-          Для третьего закона рассмотрите <b>два тела</b>. Книга давит на стол с силой ${F(Vec(V('P')))} (вес книги),
+          Эти силы приложены <b>к одному телу</b> и уравновешивают друг друга.</p>
+        <p>Для третьего закона рассмотрите <b>два тела</b>. Книга давит на стол с силой ${F(Vec(V('P')))} (вес книги),
           а стол давит на книгу с силой ${F(Vec(V('N')))} (реакция опоры).
         </p>
       </div>
@@ -2126,7 +2465,7 @@
 
     const INFO = {
       skaters: {
-        title: 'Два фигуриста на льду (45 кг и 90 кг)',
+        title: 'Два фигуриста на льду (45 кг и 90 кг)',
         text: 'Силы толчка равны по величине (F₁₂ = F₂₁ = 180 Н) и противоположны. Так как масса левого фигуриста вдвое меньше, его ускорение вдвое больше.'
       },
       boat: {
@@ -2179,9 +2518,11 @@
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
@@ -2200,14 +2541,7 @@
       const groundY = viewH * 0.76;
 
       if (state.sc === 'skaters') {
-        ctx.fillStyle = '#E0F2FE';
-        ctx.fillRect(0, groundY, viewW, viewH - groundY);
-        ctx.strokeStyle = '#303236';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, groundY);
-        ctx.lineTo(viewW, groundY);
-        ctx.stroke();
+        floorArt(ctx,viewW,viewH,groundY,'ice');
 
         const pushTime = 0.5;
         const travel = (acc, t) => {
@@ -2221,19 +2555,8 @@
         const x1 = cx - 44 - shift1;
         const x2 = cx + 10 + shift2;
 
-        roundRectPath(ctx, x1, groundY - 56, 36, 50, 8);
-        ctx.fillStyle = '#E85416';
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '600 11px "Anonymous Pro", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('45кг', x1 + 18, groundY - 30);
-
-        roundRectPath(ctx, x2, groundY - 68, 52, 62, 9);
-        ctx.fillStyle = '#2563EB';
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText('90кг', x2 + 26, groundY - 36);
+        drawSkater(ctx,x1+18,groundY,61,'#E85416',1,'45 кг');
+        drawSkater(ctx,x2+26,groundY,72,'#2563EB',-1,'90 кг');
 
         if (state.active && state.t < pushTime) {
           const contact = (x1 + 36 + x2) / 2;
@@ -2259,20 +2582,14 @@
         const bx = cx - 65 - boatShift;
         const px = cx + 3 + personShift;
 
-        ctx.fillStyle = '#92400E';
-        ctx.beginPath();
-        ctx.moveTo(bx, groundY - 10);
-        ctx.lineTo(bx + 100, groundY - 10);
-        ctx.lineTo(bx + 86, groundY + 8);
-        ctx.lineTo(bx + 14, groundY + 8);
-        ctx.closePath();
-        ctx.fill();
-
-        const u = Math.min(1, flight / 1.2);
-        const jumpY = -104 * u * (1 - u) - 2 * u;
-        roundRectPath(ctx, px, groundY - 50 + jumpY, 24, 40, 6);
-        ctx.fillStyle = '#E85416';
-        ctx.fill();
+        ctx.beginPath();ctx.moveTo(bx,groundY-10);ctx.lineTo(bx+100,groundY-10);
+        ctx.lineTo(bx+86,groundY+8);ctx.lineTo(bx+14,groundY+8);ctx.closePath();
+        ctx.fillStyle='#D8D6C9';ctx.fill();ctx.strokeStyle='#303236';ctx.lineWidth=2;ctx.stroke();
+        line(ctx,bx+4,groundY-9,bx+96,groundY-9,'#4B607F',4);
+        line(ctx,bx+23,groundY-13,bx+76,groundY-13,'#52555A',3);
+        const u=Math.min(1,flight/1.2);
+        const jumpY=-104*u*(1-u)-2*u;
+        drawPerson(ctx,px+12,groundY-10+jumpY,53,'#E85416',u>0&&u<1);
 
         if (state.active && state.t < pushTime) {
           drawArrow(ctx, bx + 50, groundY - 32, bx - 25, groundY - 32, '#2563EB', 'F на лодку', { x: 0, y: -12 }, 3.5);
@@ -2282,16 +2599,10 @@
         const lift = 18 * state.t ** 2;
         const ry = Math.min(viewH * 0.62, viewH - 96) - lift;
 
-        ctx.fillStyle = '#303236';
-        roundRectPath(ctx, cx - 22, ry - 40, 44, 72, 14);
-        ctx.fill();
-        ctx.fillStyle = '#E85416';
-        ctx.beginPath();
-        ctx.moveTo(cx, ry - 62);
-        ctx.lineTo(cx + 22, ry - 38);
-        ctx.lineTo(cx - 22, ry - 38);
-        ctx.closePath();
-        ctx.fill();
+        rr(ctx,cx-22,ry-40,44,72,14,'#F5F5F5','#303236',2);
+        ctx.fillStyle='#E85416';ctx.beginPath();ctx.moveTo(cx,ry-62);ctx.lineTo(cx+22,ry-38);ctx.lineTo(cx-22,ry-38);ctx.closePath();ctx.fill();ctx.strokeStyle='#303236';ctx.lineWidth=1.5;ctx.stroke();
+        circle(ctx,cx,ry-12,10,'#E0F2FE','#4B607F',2);circle(ctx,cx-3,ry-15,2,'#FFFFFF');
+        line(ctx,cx-20,ry+18,cx+20,ry+18,'#E85416',5);
 
         if (ry + 94 < 0) {
           ctx.fillStyle = '#303236';
@@ -2334,29 +2645,25 @@
           drawArrow(ctx, Math.min(viewW - 90, bx + 9), midY + 26, Math.min(viewW - 16, bx + 83), midY + 26, '#E85416', 'F газов (на снаряд)', { x: 10, y: 14 }, 3.5);
         }
       } else {
-        ctx.fillStyle = '#D8D6C9';
-        ctx.fillRect(cx - 130, groundY, 260, 16);
-        ctx.fillRect(cx - 110, groundY + 16, 16, 40);
-        ctx.fillRect(cx + 94, groundY + 16, 16, 40);
-
-        roundRectPath(ctx, cx - 55, groundY - 24, 110, 24, 5);
-        ctx.fillStyle = '#E85416';
-        ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '600 12px "Anonymous Pro", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('Книга', cx, groundY - 12);
+        rr(ctx,cx-130,groundY,260,16,3,'#D8D6C9','#303236',2);
+        rr(ctx,cx-110,groundY+16,16,40,2,'#C2BFB0','#52555A',1);
+        rr(ctx,cx+94,groundY+16,16,40,2,'#C2BFB0','#52555A',1);
+        rr(ctx,cx-55,groundY-24,110,24,4,'#E85416','#303236',1.5);
+        rr(ctx,cx-50,groundY-18,100,13,2,'#F5F5F5','#D8D6C9',1);
+        for(let yy=groundY-15;yy<=groundY-8;yy+=3)line(ctx,cx-46,yy,cx+46,yy,'#D8D6C9',.8);
+        objectLabel(ctx,'Книга',cx,groundY-12,80);
 
         drawArrow(ctx, cx - 22, groundY - 24, cx - 22, groundY - 94, '#16803C', 'N (стол → книгу)', { x: -66, y: -6 }, 3.5);
         drawArrow(ctx, cx + 22, groundY + 4, cx + 22, groundY + 74, '#2563EB', 'P (книга → стол)', { x: 66, y: 8 }, 3.5);
       }
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.active && ['skaters','boat','rocket','recoil'].includes(state.sc), now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -2366,11 +2673,13 @@
      ========================================================================== */
   function renderScene6(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         В большинстве школьных задач по динамике встречаются три силы: <b>тяжести</b> (гравитация),
         <b>упругости</b> (пружины, нити, реакция опоры) и <b>трения</b> (покоя и скольжения).
         Попробуйте сдвинуть ящик. Для каждого покрытия в этом опыте коэффициенты трения покоя и скольжения одинаковы. Смена покрытия начинает опыт заново.
       </p>
+      </div>
 
       <div class="lab-box" id="labBox6A">
         <div class="lab-head">
@@ -2408,7 +2717,7 @@
           </div>
           <div class="stat-pill">
             <div class="stat-label">Ускорение ящика ${F(V('a'))}</div>
-            <div class="stat-num green" id="s6aAcc">0.0 м/с² (стоит на месте)</div>
+            <div class="stat-num green" id="s6aAcc">0,0 м/с² (стоит на месте)</div>
           </div>
         </div>
       </div>
@@ -2443,7 +2752,7 @@
 
     $('#s6aPull').addEventListener('input', e => {
       state.pull = Number(e.target.value);
-      $('#s6aPullVal').textContent = `${state.pull} Н`;
+      setText('s6aPullVal', `${state.pull} Н`);
     });
 
     $('#s6aMuBtns').addEventListener('click', e => {
@@ -2458,9 +2767,11 @@
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
@@ -2489,59 +2800,46 @@
       const span = (viewW - 266) / 40;
       state.x %= span;
 
-      $('#s6aMaxFric').textContent = `${maxFric.toFixed(0)} Н`;
-      $('#s6aRealFric').textContent = `${realFric.toFixed(0)} Н (${moving ? 'трение скольжения' : 'трение покоя'})`;
-      $('#s6aAcc').textContent = moving
+      setText('s6aMaxFric', `${maxFric.toFixed(0)} Н`);
+      setText('s6aRealFric', `${realFric.toFixed(0)} Н (${moving ? 'трение скольжения' : 'трение покоя'})`);
+      setText('s6aAcc', moving
         ? `${acc.toFixed(2)} м/с² (едет: v = ${state.v.toFixed(1)} м/с)`
-        : '0.0 м/с² (стоит на месте)';
+        : '0.0 м/с² (стоит на месте)');
 
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, viewW, viewH);
       drawGridBg(ctx, viewW, viewH);
 
       const floorY = viewH * 0.72;
-      ctx.fillStyle = state.mu <= 0.15 ? '#E0F2FE' : state.mu <= 0.45 ? '#FEF3C7' : '#E5E7EB';
-      ctx.fillRect(0, floorY, viewW, viewH - floorY);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, floorY);
-      ctx.lineTo(viewW, floorY);
-      ctx.stroke();
+      floorArt(ctx,viewW,viewH,floorY,state.mu<=0.15?'ice':state.mu<=0.45?'wood':'rough');
 
       const bx = 70 + state.x * 40;
       const bw = 96;
       const bh = 54;
       const by = floorY - bh;
 
-      roundRectPath(ctx, bx, by, bw, bh, 8);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 13px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('10 кг', bx + bw / 2, by + bh / 2);
+      drawCargo(ctx,bx,by,bw,bh,'10 кг','#4B607F','crate','upper-left');
 
       const scale = Math.min(0.9, (viewH - floorY + bh / 2 - 4) / 100);
       // Тяга вправо
       if (state.pull > 0) {
-        drawArrow(ctx, bx + bw, by + bh / 2, bx + bw + state.pull * scale, by + bh / 2, '#E85416', `F_тяги = ${state.pull} Н`, { x: 0, y: -14 }, 3.5);
+        drawArrow(ctx, bx + bw, by + bh / 2, bx + bw + state.pull * scale, by + bh / 2, '#E85416', `F_тяги = ${state.pull} Н`, { anchor:'start',align:'left',x:6,y:-14 }, 3.5);
       }
       // Трение влево
       if (realFric > 0) {
-        drawArrow(ctx, bx + bw / 2, floorY - 3, bx + bw / 2 - realFric * scale, floorY - 3, '#B45309', `F_тр = ${realFric.toFixed(0)} Н`, { x: -12, y: 15 }, 3.5);
+        drawArrow(ctx, bx + bw / 2, floorY - 3, bx + bw / 2 - realFric * scale, floorY - 3, '#B45309', `F_тр = ${realFric.toFixed(0)} Н`, { anchor:'end',align:'right',x:-5,y:13 }, 3.5);
       }
       // Тяжесть и опора
       drawArrow(ctx, bx + bw / 2 - 14, by + bh / 2, bx + bw / 2 - 14, by + bh / 2 + 100 * scale, '#2563EB', 'mg = 100 Н', { x: 50, y: 20 }, 2.5);
       drawArrow(ctx, bx + bw / 2 + 14, floorY, bx + bw / 2 + 14, floorY - 100 * scale, '#16803C', 'N = 100 Н', { x: 46, y: -32 }, 2.5);
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.v > 0 || state.pull > state.mu * 100, now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -2551,16 +2849,18 @@
      ========================================================================== */
   function renderScene7(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Измените угол наклона плоскости. Какая из двух сил изменит направление: сила тяжести или реакция опоры?
         Проверьте ответ по стрелкам на схеме.
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${V('N')} = ${V('m')}${V('g')}cos α &nbsp;&nbsp;|&nbsp;&nbsp; ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
+        <div class="formula-box">${FG(`${V('N')} = ${V('m')}${V('g')}cos α`, `| ${V('F')}<sub>${Rm('тяж.x')}</sub> = ${V('m')}${V('g')}sin α`)}</div>
         <div class="formula-desc">
           Сила тяжести направлена <b>вертикально вниз</b>, реакция опоры — под 90° к поверхности. Ось x направлена вниз по склону.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox7">
@@ -2628,15 +2928,10 @@
       ctx.translate(cx, cy);
       ctx.rotate(-rad);
 
-      const planeLen = Math.min(460, viewW - 80);
-      ctx.fillStyle = '#E5E2D9';
-      ctx.fillRect(-planeLen / 2, 0, planeLen, 16);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(-planeLen / 2, 0);
-      ctx.lineTo(planeLen / 2, 0);
-      ctx.stroke();
+      const planeLen = Math.min(460, viewW - 80, 2 * Math.min(cy - 30, viewH - cy - 24) / Math.sin(40 * Math.PI / 180));
+      rr(ctx,-planeLen/2,0,planeLen,16,2,'#D8D6C9','#52555A',1.5);
+      line(ctx,-planeLen/2,0,planeLen/2,0,'#303236',2.5);
+      for(let x=-planeLen/2+12;x<planeLen/2-8;x+=24) line(ctx,x,5,x+9,5,'#C2BFB0',1);
 
       if (state.spring) {
         ctx.strokeStyle = '#6D28D9';
@@ -2659,14 +2954,7 @@
 
       const bw = 84;
       const bh = 44;
-      roundRectPath(ctx, -bw / 2, -bh, bw, bh, 7);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 13px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('m', 0, -bh / 2);
+      drawCargo(ctx,-bw/2,-bh,bw,bh,'m','#4B607F','crate','upper-left');
 
       const unit = Math.min(84, planeLen / 2 - 20);
       const drive = (state.pull ? 0.8 : 0) - (state.spring ? 0.5 : 0) - Math.sin(rad);
@@ -2677,7 +2965,7 @@
         + (friction ? ` Трение ${net === 0 ? 'покоя' : 'скольжения'} направлено ${friction > 0 ? 'вверх' : 'вниз'} по склону.` : ' Сила трения равна нулю.');
       if (state.N) {
         const nLen = unit * Math.cos(rad);
-        drawArrow(ctx, 0, -bh / 2, 0, -bh / 2 - nLen, '#16803C', 'N (90° к опоре)', { x: 0, y: -12 }, 3.5);
+        drawArrow(ctx, 0, -bh / 2, 0, -bh / 2 - nLen, '#16803C', 'N ⟂ опоре', { x: 0, y: -12 }, 3.5);
       }
 
       if (state.fric) {
@@ -2709,6 +2997,7 @@
       ctx.font = '600 12px "Anonymous Pro", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`Угол плоскости α = ${state.angle}°`, 14, 22);
+      flushLabels(ctx);
     }
 
     const cleanResize = setupCanvas(canvas, (w, h) => {
@@ -2719,7 +3008,7 @@
 
     $('#s7Angle').addEventListener('input', e => {
       state.angle = Number(e.target.value);
-      $('#s7AngleVal').textContent = `${state.angle}°`;
+      setText('s7AngleVal', `${state.angle}°`);
       draw();
     });
 
@@ -2742,17 +3031,19 @@
      ========================================================================== */
   function renderScene8(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         Встаньте на напольные весы в лифте. Ваша <b>масса ${F(V('m'))}</b> и <b>сила тяжести ${F(`${V('m')}${V('g')}`)}</b>
         не меняются, но показания весов — то есть ваш <b>вес ${F(V('P'))}</b> — зависят от ускорения кабины.
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')}) &nbsp;&nbsp;|&nbsp;&nbsp; ${V('k')} = ${Frac(V('P'), `${V('m')}${V('g')}`)} = ${Frac(`${V('g')} ± ${V('a')}`, V('g'))}`)}</div>
+        <div class="formula-box">${FG(`${V('P')} = ${V('m')}(${V('g')} ± ${V('a')})`, `| ${V('k')} = ${Frac(V('P'), `${V('m')}${V('g')}`)}`, `= ${Frac(`${V('g')} ± ${V('a')}`, V('g'))}`)}</div>
         <div class="formula-desc">
           В расчётах ниже ускорение свободного падения принято равным 10 м/с².
           Коэффициент показывает перегрузку: сколько «своих весов» испытывает тело.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox8">
@@ -2766,7 +3057,7 @@
           <button type="button" class="chip-btn active" data-m="rest">Покой или ровный ход (a = 0)</button>
           <button type="button" class="chip-btn" data-m="up">Старт вверх / торможение вниз (a↑ = 3 м/с²)</button>
           <button type="button" class="chip-btn" data-m="down">Старт вниз / торможение вверх (a↓ = 3 м/с²)</button>
-          <button type="button" class="chip-btn primary" data-m="freefall">Свободное падение (a↓ = g)</button>
+          <button type="button" class="chip-btn" data-m="freefall">Свободное падение (a↓ = g)</button>
         </div>
 
         <div class="telemetry">
@@ -2785,7 +3076,7 @@
         </div>
 
         <div class="callout" id="s8Explain">
-          <h3 class="callout-title">Лифт стоит или едет равномерно (a = 0)</h3>
+          <h3 class="callout-title">Лифт стоит или едет равномерно (a = 0)</h3>
           <p>
             Пол лифта подпирает вас с силой ${F(`${V('N')} = ${V('m')}${V('g')} = 500 ${Rm('Н')}`)}.
             По третьему закону Ньютона ваш вес ${F(`${V('P')} = ${V('N')} = 500 ${Rm('Н')}`)}. Весы показывают обычные 50 кг.
@@ -2810,7 +3101,7 @@
         a: 0,
         weight: '500 Н (весы: 50 кг)',
         state: 'Нормальный вес (k = 1,0)',
-        title: 'Лифт стоит или едет равномерно (a = 0)',
+        title: 'Лифт стоит или едет равномерно (a = 0)',
         text: 'Ускорения нет, значит силы уравновешены: N = mg = 500 Н. Весы показывают обычные 50 кг.'
       },
       up: {
@@ -2831,7 +3122,7 @@
         a: -10,
         weight: '0 Н (весы: 0 кг)',
         state: 'Невесомость (k = 0)',
-        title: 'Свободное падение кабины (a = g = 10 м/с² вниз)',
+        title: 'Свободное падение кабины (a = g = 10 м/с² вниз)',
         text: 'И кабина, и весы, и человек падают с одинаковым ускорением g. Вы не давите на весы (N = 0, P = 0) — это невесомость. При этом сила тяжести mg = 500 Н продолжает действовать.'
       }
     };
@@ -2841,6 +3132,10 @@
     };
 
     const canvas = $('#c8');
+    const modes = Object.values(MODES);
+    const explanation = reserveVariantHeight($('#s8Explain'), modes.map(explainHTML));
+    const weightText = reserveVariantHeight($('#s8WeightOut'), modes.map(mode => mode.weight));
+    const stateText = reserveVariantHeight($('#s8StateOut'), modes.map(mode => mode.state));
 
     $('#s8Modes').addEventListener('click', e => {
       const btn = e.target.closest('[data-m]');
@@ -2850,15 +3145,17 @@
       state.mode = btn.dataset.m;
 
       const d = MODES[state.mode];
-      $('#s8WeightOut').textContent = d.weight;
-      $('#s8StateOut').textContent = d.state;
-      $('#s8Explain').innerHTML = `<h3 class="callout-title">${d.title}</h3><p>${d.text}</p>`;
+      weightText.textContent = d.weight;
+      stateText.textContent = d.state;
+      explanation.innerHTML = explainHTML(d);
     });
 
     let viewW = 600, viewH = 260;
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick() {
@@ -2891,39 +3188,15 @@
         ctx.fillText('Трос не натянут (a = g)', cx, Math.max(16, cabY - 8));
       }
 
-      roundRectPath(ctx, cabX, cabY, cabW, cabH, 10);
-      ctx.fillStyle = '#FFFDF9';
-      ctx.fill();
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      const scaleY = cabY + cabH - 18;
-      ctx.fillStyle = '#D8D6C9';
-      ctx.fillRect(cx - 32, scaleY, 64, 12);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(cx - 32, scaleY, 64, 12);
-
-      const footY = scaleY;
-
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(cx - 8, footY);
-      ctx.lineTo(cx - 4, footY - 34);
-      ctx.lineTo(cx + 4, footY - 34);
-      ctx.lineTo(cx + 8, footY);
-      ctx.stroke();
-
-      roundRectPath(ctx, cx - 13, footY - 72, 26, 40, 7);
-      ctx.fillStyle = '#E85416';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(cx, footY - 84, 10, 0, Math.PI * 2);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
+      rr(ctx,cabX,cabY,cabW,cabH,10,'#FFFDF9','#303236',3);
+      rr(ctx,cabX+8,cabY+8,cabW-16,cabH-16,6,'#F5F5F5','#D8D6C9',1);
+      rr(ctx,cabX+cabW-25,cabY+24,12,42,3,'#D8D6C9','#6F7378',1);
+      for(let yy=cabY+34;yy<cabY+62;yy+=11)circle(ctx,cabX+cabW-19,yy,2.2,'#52555A');
+      const scaleY=cabY+cabH-18;
+      rr(ctx,cx-32,scaleY,64,12,3,'#D8D6C9','#303236',1.5);
+      rr(ctx,cx+10,scaleY+3,17,5,1,'#4B607F',null);
+      const footY=scaleY;
+      drawPerson(ctx,cx,footY,94,'#E85416');
 
       const info = MODES[state.mode];
       const N = 50 * (10 + info.a);
@@ -2940,12 +3213,13 @@
         drawArrow(ctx, cabX + cabW + 36, viewH * 0.35, cabX + cabW + 36, viewH * 0.65, '#E85416', 'a вниз', { x: 38, y: 0 }, 3.5);
       }
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => false);
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -2955,16 +3229,18 @@
      ========================================================================== */
   function renderScene9(container) {
     container.innerHTML = `
+      <div class="theory-block">
       <p class="lead">
         В реальных задачах все три закона Ньютона работают одновременно. Посмотрите на пример буксировки
         двух связанных тележек (как локомотив тянет вагон).
       </p>
 
       <div class="formula-row">
-        <div class="formula-box">${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)} &nbsp;&nbsp;|&nbsp;&nbsp; ${V('T')} = ${V('m')}<sub>1</sub>${V('a')} = ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
+        <div class="formula-box">${FG(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`, `| ${V('T')} = ${V('m')}<sub>1</sub>${V('a')}`, `= ${Frac(`${V('m')}<sub>1</sub>${V('F')}`, `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
         <div class="formula-desc">
           Натянутый нерастяжимый трос обеспечивает <b>одинаковое ускорение</b> тел. Трос невесомый, поэтому натяжение одинаково на обоих концах. Смена массы начинает новый опыт. Каждый проход по экрану соответствует 12 м.
         </div>
+      </div>
       </div>
 
       <div class="lab-box" id="labBox9">
@@ -2989,16 +3265,22 @@
             </div>
             <input type="range" id="s9M1" min="5" max="40" step="5" value="10" aria-label="Масса прицепа">
           </div>
+          <div class="ctrl-card" style="justify-content:center">
+            <div class="btn-row">
+              <button type="button" class="chip-btn primary" id="s9RunBtn">Запустить</button>
+              <button type="button" class="chip-btn" id="s9ResetBtn">Сброс</button>
+            </div>
+          </div>
         </div>
 
         <div class="telemetry">
           <div class="stat-pill">
             <div class="stat-label">Общее ускорение ${F(`${V('a')} = ${Frac(V('F'), `${V('m')}<sub>1</sub> + ${V('m')}<sub>2</sub>`)}`)}</div>
-            <div class="stat-num accent" id="s9AccOut">2.00 м/с²</div>
+            <div class="stat-num accent" id="s9AccOut">2,00 м/с²</div>
           </div>
           <div class="stat-pill">
             <div class="stat-label">Натяжение троса ${F(`${V('T')} = ${V('m')}<sub>1</sub>${V('a')}`)}</div>
-            <div class="stat-num blue" id="s9TOut">20.0 Н (одинаково с обоих концов)</div>
+            <div class="stat-num blue" id="s9TOut">20,0 Н (одинаково с обоих концов)</div>
           </div>
         </div>
       </div>
@@ -3010,7 +3292,8 @@
       m1: 10,
       m2: 20,
       x: 0,
-      v: 0
+      v: 0,
+      running: false
     };
 
     const canvas = $('#c9');
@@ -3018,32 +3301,46 @@
     function updateCalc() {
       const a = state.F / (state.m1 + state.m2);
       const T = state.m1 * a;
-      $('#s9AccOut').textContent = `${a.toFixed(2)} м/с²`;
-      $('#s9TOut').textContent = `${T.toFixed(1)} Н (одинаково с обоих концов)`;
+      setText('s9AccOut', `${a.toFixed(2)} м/с²`);
+      setText('s9TOut', `${T.toFixed(1)} Н (одинаково с обоих концов)`);
     }
 
     $('#s9F').addEventListener('input', e => {
       state.F = Number(e.target.value);
-      $('#s9FVal').textContent = `${state.F} Н`;
+      setText('s9FVal', `${state.F} Н`);
       updateCalc();
     });
 
-    $('#s9M1').addEventListener('input', e => {
+    function resetMotion() {
+      state.running = false;
       state.x = state.v = 0;
+      setText('s9RunBtn','Запустить');
+    }
+
+    $('#s9RunBtn').addEventListener('click', () => {
+      state.running = !state.running;
+      setText('s9RunBtn',state.running?'Пауза':'Продолжить');
+    });
+    $('#s9ResetBtn').addEventListener('click',resetMotion);
+
+    $('#s9M1').addEventListener('input', e => {
+      resetMotion();
       state.m1 = Number(e.target.value);
-      $('#s9M1Val').textContent = `${state.m1} кг`;
+      setText('s9M1Val', `${state.m1} кг`);
       updateCalc();
     });
 
     let viewW = 600, viewH = 260;
     let lastT = performance.now();
+    let wake = () => {};
     const cleanResize = setupCanvas(canvas, (w, h) => {
       viewW = w;
       viewH = h;
+      wake();
     });
 
     function tick(now) {
-      const dt = Math.min((now - lastT) / 1000, 0.05);
+      const dt = state.running ? Math.max(0, Math.min((now - lastT) / 1000, 0.05)) : 0;
       lastT = now;
 
       const a = state.F / (state.m1 + state.m2);
@@ -3056,14 +3353,7 @@
       drawGridBg(ctx, viewW, viewH);
 
       const groundY = viewH * 0.72;
-      ctx.fillStyle = '#E0F2FE';
-      ctx.fillRect(0, groundY, viewW, viewH - groundY);
-      ctx.strokeStyle = '#303236';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY);
-      ctx.lineTo(viewW, groundY);
-      ctx.stroke();
+      floorArt(ctx,viewW,viewH,groundY,'ice');
 
       const span = viewW - 350;
       const x1 = 44 + (state.x / 12) * span;
@@ -3082,22 +3372,8 @@
       ctx.lineTo(x2, groundY - 20);
       ctx.stroke();
 
-      // Прицеп m1
-      roundRectPath(ctx, x1, groundY - h1, w1, h1, 7);
-      ctx.fillStyle = '#2563EB';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '600 12px "Anonymous Pro", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(`m₁=${state.m1}кг`, x1 + w1 / 2, groundY - h1 / 2);
-
-      // Тягач m2
-      roundRectPath(ctx, x2, groundY - h2, w2, h2, 7);
-      ctx.fillStyle = '#303236';
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(`m₂=20кг`, x2 + w2 / 2, groundY - h2 / 2);
+      drawCargo(ctx,x1,groundY-h1,w1,h1,`m₁=${state.m1} кг`,'#2563EB','cart');
+      drawCargo(ctx,x2,groundY-h2,w2,h2,'m₂=20 кг','#4B607F','cart');
 
       // Обе силы приложены тросом к грузам; масштаб для всех сил общий.
       const scale = 0.85;
@@ -3107,12 +3383,13 @@
       // Главная сила тяги
       drawArrow(ctx, x2 + w2, groundY - h2 / 2, x2 + w2 + state.F * scale, groundY - h2 / 2, '#E85416', `F=${state.F}Н`, { x: 0, y: -14 }, 3.5);
 
-      rafId = requestAnimationFrame(tick);
+      flushLabels(ctx);
     }
 
-    rafId = requestAnimationFrame(tick);
+    const frames = demandLoop(canvas, tick, () => state.running, now => { lastT = now; });
+    wake = frames.wake;
     return () => {
-      cancelAnimationFrame(rafId);
+      frames.dispose();
       cleanResize();
     };
   }
@@ -3124,8 +3401,8 @@
     container.innerHTML = `
       <div class="law-cards" id="s10LawCards">
         <section class="law-card" data-law-card="1">
-          <span class="law-badge">Первый закон Ньютона</span>
-          <div class="law-formula-box">${F(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0 ⇒ ${Vec(V('v'))} = ${Rm('const')}`)}</div>
+          <h3 class="law-badge">Первый закон Ньютона</h3>
+          <div class="law-formula-box">${FG(`${Vec(V('F'))}<sub>${Rm('равн')}</sub> = 0`, `⇒ ${Vec(V('v'))} = ${Rm('const')}`)}</div>
           <ul class="law-list">
             <li><b>Суть:</b> в ИСО тело сохраняет покой или равномерное прямолинейное движение, если сумма всех сил равна нулю.</li>
             <li><b>Пример:</b> при резком торможении автобуса пассажир по инерции смещается вперёд относительно салона.</li>
@@ -3134,8 +3411,8 @@
         </section>
 
         <section class="law-card" data-law-card="2">
-          <span class="law-badge">Второй закон Ньютона</span>
-          <div class="law-formula-box">${F(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))}`)}</div>
+          <h3 class="law-badge">Второй закон Ньютона</h3>
+          <div class="law-formula-box">${FG(`${Vec(V('a'))} = ${Frac(`${Vec(V('F'))}<sub>${Rm('равн')}</sub>`, V('m'))}`)}</div>
           <ul class="law-list">
             <li><b>Суть:</b> ускорение прямо пропорционально равнодействующей силе и обратно пропорционально массе тела.</li>
             <li><b>Пример:</b> при одинаковой равнодействующей пустая тележка разгоняется быстрее гружёной.</li>
@@ -3144,8 +3421,8 @@
         </section>
 
         <section class="law-card" data-law-card="3">
-          <span class="law-badge">Третий закон Ньютона</span>
-          <div class="law-formula-box">${F(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub>`)}</div>
+          <h3 class="law-badge">Третий закон Ньютона</h3>
+          <div class="law-formula-box">${FG(`${Vec(V('F'))}<sub>12</sub> = −${Vec(V('F'))}<sub>21</sub>`)}</div>
           <ul class="law-list">
             <li><b>Суть:</b> силы взаимодействия двух тел равны по модулю, противоположны по направлению и имеют одну природу.</li>
             <li><b>Пример:</b> при прыжке с лодки на берег вы толкаете лодку назад с той же силой, с какой она толкает вас вперёд.</li>
@@ -3154,7 +3431,7 @@
         </section>
       </div>
 
-      <h3 class="callout-title" style="margin-top:6px">Таблица основных сил в механике</h3>
+      <h3 class="callout-title" style="margin:0">Таблица основных сил в механике</h3>
       <div class="table-wrap" role="region" aria-label="Таблица основных сил в механике" tabindex="0">
         <table class="cheat-table">
           <thead>
@@ -3206,7 +3483,7 @@
         </table>
       </div>
 
-      <h3 class="callout-title" style="margin-top:6px">Как решить любую задачу по динамике за 5 шагов</h3>
+      <h3 class="callout-title" style="margin:0">Алгоритм решения задачи по динамике</h3>
       <div class="algo-steps">
         <div class="algo-step">
           <span class="algo-step-num">Шаг 1</span>
@@ -3285,7 +3562,7 @@
     const step = currentIdx + 1;
     const number = String(step).padStart(2, '0');
     sceneTitle.innerHTML = `<em>${number}</em>${SCENES[currentIdx].title}`;
-    $('#progressFill').style.width = `${(step / SCENES.length) * 100}%`;
+    $('#progressFill').style.transform = `scaleX(${step / SCENES.length})`;
     $('#prevBtn').disabled = currentIdx === 0;
     $('#nextBtn').hidden = currentIdx === SCENES.length - 1;
 
@@ -3318,7 +3595,7 @@
     workspace.classList.toggle('nav-collapsed', collapsed);
     navToggle.setAttribute('aria-expanded', String(!collapsed));
     navToggle.setAttribute('aria-label', collapsed ? 'Развернуть содержание' : 'Свернуть содержание');
-    $('#navArrow').textContent = collapsed ? '›' : '‹';
+    setText('navArrow', collapsed ? '›' : '‹');
     if (!collapsed) revealCurrentSection();
   }
 
@@ -3333,12 +3610,12 @@
 
   fullscreenBtn.hidden = window.top !== window.self || !document.fullscreenEnabled || !workspace.requestFullscreen;
   fullscreenBtn.addEventListener('click', async () => {
-    $('#fullscreenStatus').textContent = '';
+    setText('fullscreenStatus', '');
     try {
       if (document.fullscreenElement === workspace) await document.exitFullscreen();
       else await workspace.requestFullscreen();
     } catch {
-      $('#fullscreenStatus').textContent = 'Полноэкранный режим недоступен.';
+      setText('fullscreenStatus', 'Полноэкранный режим недоступен.');
     }
   });
   document.addEventListener('fullscreenchange', () => {

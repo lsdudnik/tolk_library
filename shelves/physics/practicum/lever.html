@@ -35,7 +35,7 @@
 :root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
 --or:#E85416;--or2:#F68352;--control:#6F7378;--tape:#1E8E7E;--state:#C98A00;--prog:#4B607F;--wash:rgba(75,96,127,.15);--paper:rgba(216,214,201,.42);--ok:#1E8E5A;--bad:#C54412;
 --body:'Geologica',system-ui,sans-serif;--mono:'Anonymous Pro',ui-monospace,monospace;--head:'Unbounded',system-ui,sans-serif;
---fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--heading-panel:clamp(18px,2vw,20px);--formula-display:clamp(24px,2vw,28px)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body.material-page{background:var(--bg) repeating-linear-gradient(to bottom,transparent 0,transparent 24px,var(--line) 25px);color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
@@ -59,58 +59,142 @@ body.material-page{background:var(--bg) repeating-linear-gradient(to bottom,tran
 .card{min-height:calc(100svh - 190px);background:var(--card);border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px rgba(48,50,54,.07);padding:clamp(16px,3vw,36px);animation:up .45s both;display:flex;flex-direction:column}
 .card>.body{flex:1;min-width:0}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(1.5rem,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2{min-width:0;overflow-wrap:anywhere;margin:0 0 14px;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
-h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+h3{margin:0 0 4px;font:500 var(--heading-panel)/1.25 var(--head);letter-spacing:-.03em}
 .lead{font-size:var(--fs-body);font-weight:500;max-width:900px;margin:0 0 14px;line-height:1.65}
-p{margin:0 0 12px}
+.tm p{margin:0 0 12px}
+#tr .calc{margin-top:12px}
 .fs{flex:0 0 auto}
-.btn{font:600 var(--fs-body) var(--mono);letter-spacing:.02em;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+.btn{font:600 var(--fs-body)/1.55 var(--body);letter-spacing:0;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:6px;border:2px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
 .btn:hover{background:var(--paper);border-color:var(--ink);transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .btn.p{background:var(--ink);border-color:var(--ink);color:var(--card)}.btn.p:hover{background:#4D4F54;border-color:#4D4F54}.btn:disabled{opacity:.35;pointer-events:none}
 .btn:focus-visible,#nav button:focus-visible,.chip:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.tw:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pn .btn,.top .fs{margin:0}
+.card>.body>.tip:last-child{margin-bottom:0}
 .tip{background:var(--paper);border-left:5px solid var(--prog);border-radius:6px;padding:10px 14px;margin:14px 0}
 .tip ol{margin:6px 0 0;padding-left:22px}.tip.key{background:var(--wash)}
 .pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:600;color:#fff;white-space:nowrap}
 .pill.t{background:var(--tape)}.pill.h{background:var(--prog)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
-code,.fm{font:600 var(--fs-code) var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+code{font:600 var(--fs-code)/1.45 var(--mono);background:var(--wash);padding:1px 7px;border-radius:5px}
+/* custom: keep mathematical notation legible; independent equations are not UI subtitles. */
+.fm{font:400 var(--heading-panel)/1.45 var(--mono)}
+/* Project formula face, preserving native MathML fraction geometry. */
+.card math{font-family:var(--mono);font-weight:400}
+.card math :is(mtext,mo,mi,mn){font-family:inherit;font-weight:inherit;font-style:normal}
+.fm math,.msg math,.cs b math,.cs small math{math-style:normal}
+.msg math,.msg .eq{font-size:var(--heading-panel)}
+.msg .eq{font-family:var(--mono);font-weight:400;line-height:1.45}.msg .eq math{font-size:inherit;vertical-align:middle}
+.formula-chain{white-space:normal}
+.formula-chain math{white-space:nowrap;vertical-align:middle}
 canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:6px}
-.pw canvas{max-width:540px}
+.pw canvas{max-width:640px}
 #m>.pw canvas{margin-inline:auto;background:transparent;border:0}
 .cw canvas{max-width:clamp(300px,64svh,480px);margin-inline:auto}
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .tile{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid var(--bd);border-top:5px solid var(--mut);text-align:center}
-.tile small{display:block;font:600 var(--fs-meta) var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);overflow-wrap:anywhere}
-.tile b{display:block;font:600 clamp(20px,3.4vw,var(--fs-hero))/1.15 var(--mono)}.tile b.sm{font-size:var(--fs-title)}
+.tile small{display:block;font:500 var(--fs-hint)/1.5 var(--body);letter-spacing:0;color:var(--mut)}
+.tile b{display:block;font:600 var(--fs-body)/1.45 var(--mono);overflow-wrap:anywhere}.tile b.sm{font:500 var(--fs-body)/1.5 var(--body);overflow-wrap:normal}
+/* custom: one result per experiment, deliberately smaller than the scene title */
+.tile.primary b:not(.sm){font-size:clamp(18px,min(24px,2vw),var(--fs-hero));line-height:1.25}
 .tile.ts{border-top-color:var(--state)}.tile.ts b{color:var(--state)}.tile.ty{border-top-color:var(--tape)}.tile.ty b{color:var(--tape)}.tile.tn{border-top-color:var(--or)}.tile.tn b{color:var(--or)}
-.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:600 var(--fs-hint) var(--mono)}
-.row input{accent-color:var(--ink);width:100%;min-height:44px}.row output{text-align:right}
-.msg{margin:6px 0;font-weight:600;font-size:var(--fs-body);min-height:1.5em}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0;font:500 var(--fs-hint)/1.5 var(--body)}
+.row input{accent-color:var(--ink);width:100%;min-height:44px;margin:0}.row output{text-align:right;font:600 var(--fs-code)/1.45 var(--mono)}
+.msg{margin:6px 0;font-weight:400;font-size:var(--fs-hint);line-height:1.55;min-height:1.55em}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.chip{font:600 var(--fs-body) var(--mono);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
+.chip{font:500 var(--fs-body)/1.55 var(--body);padding:8px 14px;min-height:44px;border-radius:8px;border:3px solid var(--control);background:var(--card);color:var(--ink);cursor:pointer;transition:.2s}
 @media(hover:hover){.chip:hover{box-shadow:inset 0 -4px var(--or2)}}
 .chip:hover{transform:translateY(-3px)}.chip[aria-pressed=true]{background:var(--card);border-color:var(--ink);box-shadow:inset 0 -4px var(--prog)}
 .tw{overflow:auto;margin-top:10px;background:#fff;border-radius:6px;border:2px solid var(--prog)}.tw:empty{display:none}
-table{border-collapse:collapse;width:100%;font:600 var(--fs-code) var(--mono)}
+table{border-collapse:collapse;width:100%;font:600 var(--fs-code)/1.45 var(--mono)}
 th,td{padding:6px 14px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
 th{background:var(--wash);font:600 var(--fs-meta) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--prog)}
 .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:12px;margin:8px 0 16px}
 .cs div{padding:14px;border-radius:6px;border:2px solid var(--prog);background:#fff}.cs div:nth-child(2){border-color:var(--or)}.cs div:nth-child(3){border-color:var(--tape)}.cs div:nth-child(4){border-color:var(--state)}
-.cs b{display:block;font:600 clamp(18px,2.4vw,var(--fs-title)) var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
+/* custom: standalone formula is the focal point of each cheat-sheet cell. */
+.cs b{display:block;font:600 var(--formula-display)/1.4 var(--mono);margin:4px 0}.cs small{color:var(--mut);font-size:var(--fs-hint)}
 details{border:1px solid var(--bd);border-radius:10px;background:#fff;margin:8px 0;overflow:hidden}
 summary{cursor:pointer;font-weight:600;font-size:var(--fs-body);padding:12px 14px;min-height:48px}
-details>div{padding:0 16px 12px}details ul{margin:0;padding-left:20px}
-.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:600 var(--fs-hint) var(--mono)}
-#answer-form{margin-top:24px}
-select,input[type=number],#ans{font:600 var(--fs-body) var(--mono);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+details>div{padding:0 16px 12px;overflow-x:auto}details ul{margin:0;padding-left:20px}
+.calc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0}.calc label{display:grid;gap:4px;font:500 var(--fs-hint)/1.5 var(--body)}
+select,input[type=number],input[type=text]{font:500 var(--fs-body)/1.55 var(--body);padding:8px 10px;min-height:44px;border:2px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink);width:130px}
+/* Use one field and action grid for every calculation and answer input. */
+.card .calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,100%),1fr));gap:12px;align-items:end;min-width:0;width:100%;max-width:820px}
+.card .calc label{min-width:0}
+.card .calc :where(select,input[type=text],input[type=number],button){box-sizing:border-box;width:100%;min-width:0;min-height:44px;height:44px;margin:0;border-radius:6px;padding:0 12px;font:500 var(--fs-body)/1.55 var(--body)}
+.card .calc select{-webkit-appearance:none;appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23303236' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+.card .calc .btn{display:grid;place-items:center;font-weight:600;line-height:1.25;transform:none}
+/* Both calculators share the same columns; six controls form a complete row or two rows. */
+#cc{container-type:inline-size}
+.card #cc .calc{max-width:984px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (max-width:307px){.card #cc .calc{grid-template-columns:minmax(0,1fr)}}
+@container (min-width:468px){.card #cc .calc{max-width:600px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-width:948px){.card #cc .calc{max-width:984px;grid-template-columns:repeat(6,minmax(0,1fr))}}
 .steps{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.steps span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bd);background:#fff;font:600 var(--fs-hint) var(--mono)}
 .steps .on{border-color:var(--prog)}.steps .ok{background:var(--ok);border-color:var(--ok);color:#fff}.steps .no{background:var(--bad);border-color:var(--bad);color:#fff}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;overflow-x:auto;min-width:0}#nav .nav-list>button{flex:0 0 auto;white-space:nowrap}#nav .nav-list>button span{display:none}#nav .nav-list>button.on span{display:inline}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}.dash{gap:6px}.tile{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 70px}.row input{grid-column:1/-1;order:3}th,td{padding:5px 8px}}
-@media(max-width:390px){.tile b{font-size:var(--fs-body);overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Keep the model, inputs and readings in one working group. */
+#m{display:grid;gap:12px;container-type:inline-size}
+#m>.pw,#m>.cw{display:grid;gap:12px;align-items:start;min-width:0}
+.card .btns{display:flex;flex-wrap:wrap;gap:8px}
+.card .btns>.btn{margin:0}
+.card #m+.btns{margin-top:12px}
+.card #m+.btns+.tw{margin-top:12px}
+#m>.cw>.msg{margin:0}
+#m>.cw canvas{min-width:0}
+#m>.cw>.plot-key{margin:0;font-size:var(--fs-hint)}
+#m>.cw>.tw{margin:0}
+#measurement-status{font:400 var(--fs-hint)/1.55 var(--body);margin:8px 0 0}
+#measurement-status:empty{display:none}
+.arm-message{display:grid;min-width:0}
+.arm-message>div{grid-area:1/1;margin:0}
+.arm-message>[aria-hidden=true]{visibility:hidden}
+.experiment-controls>.tip{margin:0}
+#tr .btns:has([data-o]){align-items:flex-start}
+#m>.pw canvas{max-width:100%}
+.experiment-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;align-content:start}
+.experiment-controls .dash,.experiment-controls .row,.experiment-controls .chips{margin:0}
+.experiment-controls .dash{grid-template-columns:1fr;grid-auto-rows:1fr;gap:4px;order:-1}
+.experiment-controls .btns{display:flex;flex-wrap:wrap;gap:8px}
+.experiment-controls .btns:empty{display:none}
+.experiment-controls .btn{margin:0;max-width:100%}
+
+.experiment-controls .tile{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 12px;border-top-width:1px;border-top-color:var(--bd);border-left:3px solid var(--mut);min-width:0;min-height:44px}
+.experiment-controls .tile.ts{border-left-color:var(--state)}.experiment-controls .tile.ty{border-left-color:var(--tape)}.experiment-controls .tile.tn{border-left-color:var(--or)}
+.experiment-controls .tile small{min-width:0}.experiment-controls .tile b{text-align:right;font-variant-numeric:tabular-nums;min-width:0;white-space:normal}
+.experiment-controls .chip{padding:8px 12px;border-width:1px}.experiment-controls .btn{border-width:1px}
+.experiment-controls .row{grid-template-columns:minmax(0,1fr) auto;gap:0 8px}
+.experiment-controls .row input{grid-column:1/-1;order:3;margin:0}
+.experiment-controls .row output{white-space:nowrap;min-width:8ch}
+#m>.pw>.msg,#m>.pw .arm-message>.msg,#m>.pw .status-slot>.msg{margin:0}
+.status-slot{display:grid;min-width:0}
+.status-slot>.msg,.status-slot>.status-reserve{grid-area:1/1}
+.status-reserve{visibility:hidden;pointer-events:none;font:400 var(--fs-hint)/1.55 var(--body)}
+@container (min-width:700px){
+  #m>.pw{grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:12px 16px}
+  #m>.pw>.msg,#m>.pw>.status-slot,#m>.pw>.arm-message{grid-column:1/-1}
+  #m>.cw:has(.btns){grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:min-content 1fr auto auto;gap:12px 16px}
+  #m>.cw:has(.btns) canvas{max-width:none;margin:0}
+  #m>.cw:has(.btns)>.msg,#m>.cw>.tw{grid-column:1/-1}
+  #m>.cw>.plot-key{grid-column:2;grid-row:1;margin:0;align-self:start}
+  #m>.cw>.btns{grid-column:2;grid-row:2;align-self:start}
+  #m>.cw>canvas{grid-row:1/3}
+  #m>.cw>.msg{grid-row:3}
+}
+@container (max-width:699px){
+  #m>.pw canvas{max-width:540px}
+}
+@media(max-width:420px){
+  .experiment-controls .dash{gap:4px}
+  .experiment-controls .tile{padding:8px}
+}
+@media(max-width:680px){.card{padding:16px}.top{gap:8px}.top h2{overflow-wrap:normal}.top .fs{min-width:44px;padding:8px 12px;margin:0}.tip{padding:10px 12px;margin:12px 0}}
+@media(max-width:420px){.top h2{font-size:clamp(22px,3.4vw,var(--fs-title))}.top h2 em{display:inline-block}}
+@media(max-width:360px){.top{position:relative;display:block}.top:has(.fs) h2 em{display:block;min-height:44px;line-height:44px;margin-right:52px}.top .fs{position:absolute;top:0;right:0}}
 </style>
 <script src="/assets/js/metrika.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -201,23 +285,23 @@ function chart(cv,o){const c=cv.getContext('2d'),W=640,H=420,m={l:64,r:16,t:20,b
  c.restore()
 }
 function arrow(c,x,y,dx,dy,col,lab,lw){const L=Math.hypot(dx,dy);if(!L)return;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=lw||4;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke();const a=Math.atan2(dy,dx),h=Math.min(12,L);c.beginPath();c.moveTo(x+dx,y+dy);c.lineTo(x+dx-h*Math.cos(a-.45),y+dy-h*Math.sin(a-.45));c.lineTo(x+dx-h*Math.cos(a+.45),y+dy-h*Math.sin(a+.45));c.closePath();c.fill();
- if(lab){c.font='600 14px '+FONT;c.textAlign=dx<0?'right':'left';c.fillText(lab,x+dx+(dx<0?-8:8),y+dy+(Math.abs(dy)<4?5:dy>0?18:-8));c.textAlign='left'}}
-const txt=(c,t,x,y,col,al)=>{c.font='600 14px '+FONT;c.fillStyle=col||INK;c.textAlign=al||'center';c.fillText(t,x,y);c.textAlign='left'};
+ if(lab){c.font='600 '+(c.canvas.clientWidth<=380?16:14)+'px '+FONT;c.textAlign=dx<0?'right':'left';c.fillText(lab,x+dx+(dx<0?-8:8),y+dy+(Math.abs(dy)<4?5:dy>0?18:-8));c.textAlign='left'}}
+const txt=(c,t,x,y,col,al)=>{c.font='600 '+(c.canvas.clientWidth<=380?16:14)+'px '+FONT;c.fillStyle=col||INK;c.textAlign=al||'center';c.fillText(t,x,y);c.textAlign='left'};
 /* рычаг-линейка: ось в точке (cx,cy), угол ang>0 — левая сторона вниз, 1 см = 8 px */
 const PXC=8;
 function beam(c,cx,cy,ang,half){const p=d=>[cx+d*PXC*Math.cos(ang),cy-d*PXC*Math.sin(ang)],nx=Math.sin(ang),ny=Math.cos(ang);
  c.lineJoin='round';c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx-26,cy+70);c.lineTo(cx+26,cy+70);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(cx-64,cy+70);c.lineTo(cx+64,cy+70);c.stroke();
  const a=p(-half),b=p(half);c.beginPath();c.moveTo(a[0]-nx*8,a[1]-ny*8);c.lineTo(b[0]-nx*8,b[1]-ny*8);c.lineTo(b[0]+nx*8,b[1]+ny*8);c.lineTo(a[0]+nx*8,a[1]+ny*8);c.closePath();c.fill();c.stroke();
- c.lineWidth=1.5;c.fillStyle=INK;c.font='12px '+FONT;for(let d=-30;d<=30;d+=5){const q=p(d);c.beginPath();c.moveTo(q[0]+nx*8,q[1]+ny*8);c.lineTo(q[0]+nx*(d%10?13:18),q[1]+ny*(d%10?13:18));c.stroke();if(d&&d%10==0){c.textAlign='center';c.fillText(Math.abs(d),q[0]-nx*24,q[1]-ny*24+4)}}c.textAlign='left';
+ c.lineWidth=1.5;c.fillStyle=INK;c.font=(c.canvas.clientWidth<=380?14:12)+'px '+FONT;for(let d=-30;d<=30;d+=5){const q=p(d);c.beginPath();c.moveTo(q[0]+nx*8,q[1]+ny*8);c.lineTo(q[0]+nx*(d%10?13:18),q[1]+ny*(d%10?13:18));c.stroke();if(d&&d%10==0){c.textAlign='center';c.fillText(Math.abs(d),q[0]-nx*24,q[1]-ny*24+4)}}c.textAlign='left';
  c.fillStyle=INK;c.beginPath();c.arc(cx,cy,6,0,7);c.fill();return p}
 function hang(c,pt,m,lab){const s=36+m/25,x=pt[0],y=pt[1];c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x,y+44);c.stroke();c.fillStyle=LOAD_FILL;c.fillRect(x-s/2,y+44,s,s);c.lineWidth=2.5;c.strokeRect(x-s/2,y+44,s,s);txt(c,lab||m+' г',x,y+44+s/2+4,INK)}
 /* 1. части рычага */
 const PCH=[['ful','Опора','Ось, вокруг которой может поворачиваться рычаг. Реакция опоры не создаёт момента относительно этой оси.'],['a1','Плечо l₁','Кратчайшее расстояние от опоры до линии действия силы F₁.'],['a2','Плечо l₂','Кратчайшее расстояние от опоры до линии действия силы F₂.'],['f1','Сила F₁','Покоящийся груз тянет рычаг вниз с силой, равной его весу. Эта сила стремится повернуть рычаг против часовой стрелки.'],['f2','Сила F₂','Сила приложена к рычагу справа и стремится повернуть его по часовой стрелке.']];
 function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите на название, чтобы увидеть часть на рисунке.';
- host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Рычаг с опорой, двумя силами и двумя плечами"></canvas><div class="chips">${PCH.map(([k,n])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${n}</button>`).join('')}</div><div class="tip">${D0}</div>`;
+ host.innerHTML=`<canvas width="640" height="300" role="img" aria-label="Рычаг с опорой, двумя силами и двумя плечами"></canvas><div class="chips">${PCH.map(([k,n])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${n}</button>`).join('')}</div><div class="tip">${D0}</div>`;
  const cv=$('canvas',host),tp=$('.tip',host);
  host.onclick=e=>{const k=e.target.dataset.k;if(!k)return;hl=hl==k?null:k;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k==hl)));tp.textContent=hl?PCH.find(p=>p[0]==hl)[2]:D0};
- loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineJoin='round';const y=210,fx=230;
+ loop(()=>{const c=cv.getContext('2d');c.clearRect(0,0,640,420);c.lineJoin='round';const y=145,fx=230;
   c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.moveTo(fx,y);c.lineTo(fx-30,y+80);c.lineTo(fx+30,y+80);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(fx-70,y+80);c.lineTo(fx+70,y+80);c.stroke();
   c.fillRect(60,y-8,520,16);c.strokeRect(60,y-8,520,16);
   if(hl=='ful'){c.strokeStyle=BLUE;c.lineWidth=4;c.beginPath();c.arc(fx,y,22,0,7);c.stroke();txt(c,'опора',fx,y-34,BLUE)}
@@ -228,10 +312,12 @@ function Parts(host){host=wrapIn(host,'pw');let hl=null;const D0='Нажмите
   dim(100,fx,y-45,'l₁',hl=='a1');dim(fx,520,y-45,'l₂',hl=='a2');
   c.setLineDash([4,5]);c.strokeStyle=MUT;c.lineWidth=1.5;[100,fx,520].forEach(x=>{c.beginPath();c.moveTo(x,y-45);c.lineTo(x,y-9);c.stroke()});c.setLineDash([])})}
 /* 2. плечо при наклонной силе */
-function Arm(host){host=wrapIn(host,'pw');const id='a'+(++uid),s={ph:60},FF=2,L=0.30;
- host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Сила, приложенная к рычагу под углом, и её плечо"></canvas>${tiles('Расстояние до точки приложения','Плечо силы l = L · sin φ','Момент F · l')}${rowsHtml(id,[{k:'ph'}].map(x=>({k:'ph',l:'Угол φ между силой и рычагом'})))}<div class="msg" role="status"></div>`;
- const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'ph',l:'',min:0,max:90,step:5,v:60,u:'°'}],s);
- loop(()=>{const r=s.ph*PI/180,c=cv.getContext('2d');c.clearRect(0,0,640,420);const O=[150,190],A=[510,190],dx=Math.cos(r),dy=Math.sin(r);
+function Arm(host){host=wrapIn(host,'pw mechanism');const id='a'+(++uid),s={ph:60},FF=2,L=0.30;
+ host.innerHTML=`<canvas width="640" height="350" role="img" aria-label="Сила, приложенная к рычагу под углом, и её плечо"></canvas><div class="mechanism-controls">${rowsHtml(id,[{k:'ph',l:'Угол φ между силой и рычагом'}])}${tiles('Расстояние до точки приложения','Плечо силы l = L · sin φ','Момент F · l')}</div><div class="arm-message"><div class="msg" aria-hidden="true"></div><div class="msg" role="status"></div></div>`;
+ const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('[role=status]',host);bindRows(host,id,[{k:'ph',l:'',min:0,max:90,step:5,v:60,u:'°'}],s);
+ const describe=r=>r?`Сила F = ${f(FF,1)} Н приложена на расстоянии L = ${f(L,2)} м от опоры, но плечо — это перпендикуляр из опоры к линии действия силы: l = L sin φ = ${f(L*Math.sin(r),3)} м. При φ = 90° плечо равно L, и момент наибольший.`:'При φ = 0° линия действия силы проходит через ось. Плечо и момент равны нулю: сила 2 Н не поворачивает рычаг.';
+ $('.arm-message>[aria-hidden]',host).textContent=describe(PI/2);
+ loop(()=>{const r=s.ph*PI/180,c=cv.getContext('2d');c.clearRect(0,0,640,420);c.save();c.translate(0,12);const O=[150,190],A=[510,190],dx=Math.cos(r),dy=Math.sin(r);
   c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=3;c.lineJoin='round';c.beginPath();c.moveTo(O[0],O[1]);c.lineTo(O[0]-24,O[1]+66);c.lineTo(O[0]+24,O[1]+66);c.closePath();c.fill();c.stroke();c.fillRect(70,182,520,16);c.strokeRect(70,182,520,16);c.fillStyle=INK;c.beginPath();c.arc(O[0],O[1],6,0,7);c.fill();
   const t=((O[0]-A[0])*dx+(O[1]-A[1])*dy),P=[A[0]+dx*t,A[1]+dy*t];
   c.setLineDash([6,5]);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(P[0]-dx*24,P[1]-dy*24);c.lineTo(A[0]+dx*120,A[1]+dy*120);c.stroke();
@@ -240,10 +326,10 @@ function Arm(host){host=wrapIn(host,'pw');const id='a'+(++uid),s={ph:60},FF=2,L=
   if(r)txt(c,'l',(O[0]+P[0])/2-10,(O[1]+P[1])/2+4,BLUE);txt(c,'L',(O[0]+A[0])/2,176,MUT);c.strokeStyle=MUT;c.lineWidth=1.5;c.beginPath();c.moveTo(O[0],160);c.lineTo(A[0],160);c.stroke();
   c.strokeStyle=BLUE;c.lineWidth=2;c.beginPath();c.arc(A[0],A[1],44,0,r);c.stroke();txt(c,'φ',A[0]+56,A[1]+14,BLUE);
   tl[0].textContent=f(L,2)+' м';tl[1].textContent=f(L*Math.sin(r),3)+' м';tl[2].textContent=f(FF*L*Math.sin(r),2)+' Н·м';
-  const m=r?`Сила F = ${f(FF,1)} Н приложена на расстоянии L = ${f(L,2)} м от опоры, но плечо — это перпендикуляр из опоры к линии действия силы: l = L sin φ = ${f(L*Math.sin(r),3)} м. При φ = 90° плечо равно L, и момент наибольший.`:'При φ = 0° линия действия силы проходит через ось. Плечо и момент равны нулю: сила 2 Н не поворачивает рычаг.';if(msg.textContent!==m)msg.textContent=m})}
+  const m=describe(r);if(msg.textContent!==m)msg.textContent=m;c.restore()})}
 /* 3. условие равновесия: два груза */
-function Bal(host){host=wrapIn(host,'pw');const id='b'+(++uid),s={m1:300,d1:20,m2:100,d2:30};let ang=0,shown='';
- host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Рычаг с грузами на разных расстояниях от опоры"></canvas>${tiles('Момент слева F₁·l₁','Момент справа F₂·l₂','Перевешивает',0)}${rowsHtml(id,['m1','d1','m2','d2'].map(k=>({k,l:{m1:'Масса слева',d1:'Расстояние слева',m2:'Масса справа',d2:'Расстояние справа'}[k]})))}<div class="msg" role="status"></div>`;
+function Bal(host){host=wrapIn(host,'pw mechanism');const id='b'+(++uid),s={m1:300,d1:20,m2:100,d2:30};let ang=0,shown='';
+ host.innerHTML=`<canvas width="640" height="420" role="img" aria-label="Рычаг с грузами на разных расстояниях от опоры"></canvas><div class="mechanism-controls">${rowsHtml(id,['m1','d1','m2','d2'].map(k=>({k,l:{m1:'Масса слева',d1:'Расстояние слева',m2:'Масса справа',d2:'Расстояние справа'}[k]})))}${tiles('Момент слева F₁·l₁','Момент справа F₂·l₂','Перевешивает',0)}</div><div class="msg" role="status"></div>`;
  const cv=$('canvas',host),tl=[...host.querySelectorAll('.tile b')],msg=$('.msg',host);bindRows(host,id,[{k:'m1',min:50,max:500,step:10,v:300,u:'г'},{k:'d1',min:5,max:30,step:1,v:20,u:'см'},{k:'m2',min:50,max:500,step:10,v:100,u:'г'},{k:'d2',min:5,max:30,step:1,v:30,u:'см'}].map((d,i)=>Object.assign(d,{l:''})),s);
  loop(dt=>{const M1=s.m1/1000*G*s.d1,M2=s.m2/1000*G*s.d2,eq=s.m1*s.d1===s.m2*s.d2;
   const limit=.24,target=eq?0:limit*Math.sign(M1-M2);
@@ -476,7 +562,7 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Правило рычага
   if(!Number.isFinite(result)||result<=0){output.textContent='Значения слишком велики или малы для расчёта.';return}
   const formula={F2:`F₂ = ${frac('F₁l₁','l₂')}`,l2:`l₂ = ${frac('F₁l₁','F₂')}`,F1:`F₁ = ${frac('F₂l₂','l₁')}`,l1:`l₁ = ${frac('F₂l₂','F₁')}`}[unknown];
   const unit=unknown.startsWith('F')?'Н':'м';
-  output.innerHTML=`${formula} = <span class="ok">${f(result,3)} ${unit}</span>`;
+  output.innerHTML=`<span class="eq">${formula} = <span class="ok">${f(result,3)} ${unit}</span></span>`;
  };
  $('#eb',w).onclick=()=>{
   const P=num($('#e1',w).value),h=num($('#e2',w).value),F=num($('#e3',w).value),s=num($('#e4',w).value),o=$('#em',w);
@@ -484,7 +570,7 @@ function calc(d){const w=$('#cc',d);w.innerHTML=`<h3>Правило рычага
   const Ap=P*h,Az=F*s,eta=Ap/Az;
   if(!Number.isFinite(eta)||!Number.isFinite(Ap)||!Number.isFinite(Az)||Ap<=0||Az<=0){o.textContent='Значения слишком велики или малы для расчёта.';return}
   if(eta>1+1e-12){o.textContent='Полезная работа больше затраченной. Для этой модели это невозможно: проверьте значения и единицы.';return}
-  o.innerHTML=`Aп = P h = ${f(Ap)} Дж, Aз = F s = ${f(Az)} Дж, η = ${frac('Aп','Aз')} · 100 % = <span class="ok">${f(eta*100,1)} %</span>`;
+  o.innerHTML=`<span class="eq">Aп = P h = ${f(Ap)} Дж, Aз = F s = ${f(Az)} Дж, η = ${frac('Aп','Aз')} · 100 % = <span class="ok">${f(eta*100,1)} %</span></span>`;
  }}
 const S=[
 {t:'Что такое рычаг',h:`<p class="lead"><span class="pill h">Рычаг</span> — твёрдое тело, которое может поворачиваться вокруг неподвижной оси. Плечо силы — расстояние от оси до линии её действия, измеренное по перпендикуляру. Рычагами служат ломик, ножницы, качели и весы.</p>
@@ -505,7 +591,7 @@ const S=[
 <div class="tip"><b>Что делать:</b><ol><li>Уберите вес блока и трение: КПД станет 100 %.</li><li>Добавляйте вес блока и трение и следите за КПД.</li><li>Увеличьте вес груза при неизменных весе блока и процентной добавке. Как изменится КПД?</li></ol></div><div id="m"></div><div class="tip key"><b>Вывод:</b> при ненулевом весе блока КПД растёт с весом груза. В этой модели число ветвей КПД не меняет: сила уменьшается, а путь конца верёвки увеличивается во столько же раз.</div>`,i(d){Eff($('#m',d))}},
 {t:'Тренировка',h:`<p class="lead">Девять задач: правило рычага, плечо силы, блоки, золотое правило механики и КПД. После каждой задачи появится разбор. Десятичную дробь можно писать с запятой.</p><div id="tr"></div>`,i(d){training(d)}},
 {t:'Шпаргалка',h:`<p class="lead">Главное о рычаге и блоках на одной странице. Калькуляторы внизу решают правило рычага и считают КПД.</p>
-<div class="cs"><div><small>Условие равновесия двух моментов</small><b><math><mtext>F₁l₁</mtext><mo>=</mo><mtext>F₂l₂</mtext></math></b><small>M = F · l, <math>${fraction('F₁','F₂')}<mo>=</mo>${fraction('l₂','l₁')}</math></small></div><div><small>Идеальная система блоков</small><b><math><mtext>F</mtext><mo>=</mo>${fraction('P','n')}</math></b><small>n — число вертикальных ветвей, поддерживающих движущуюся часть</small></div><div><small>Золотое правило механики</small><b><math><mtext>F · s</mtext><mo>=</mo><mtext>P · h</mtext></math></b><small>без потерь выигрыша в работе нет</small></div><div><small>КПД</small><b><math><mtext>η</mtext><mo>=</mo>${fraction('Aп','Aз')}<mo>·</mo><mtext>100 %</mtext></math></b><small>в идеальной модели равен 100 %</small></div></div>
+<div class="cs"><div><small>Условие равновесия двух моментов</small><b><math><mtext>F₁l₁</mtext><mo>=</mo><mtext>F₂l₂</mtext></math></b><small>M = F · l, <math>${fraction('F₁','F₂')}<mo>=</mo>${fraction('l₂','l₁')}</math></small></div><div><small>Идеальная система блоков</small><b><math><mtext>F</mtext><mo>=</mo>${fraction('P','n')}</math></b><small>n — число вертикальных ветвей, поддерживающих движущуюся часть</small></div><div><small>Золотое правило механики</small><b><math><mtext>F · s</mtext><mo>=</mo><mtext>P · h</mtext></math></b><small>без потерь выигрыша в работе нет</small></div><div><small>КПД</small><b><math><mtext>η</mtext><mo>=</mo>${fraction('Aп','Aз')}<mo>·</mo><mtext>100 %</mtext></math></b><small>в идеальной модели равен 100&nbsp;%</small></div></div>
 <details open><summary>Плечо и момент силы</summary><div><ul><li>Плечо — перпендикуляр от опоры до линии действия силы.</li><li>Момент M = F · l, единица — Н·м.</li><li>При наклонной силе плечо l = L sin φ.</li></ul></div></details>
 <details><summary>Блоки</summary><div><ul><li>Неподвижный блок: F = P, меняет только направление силы.</li><li>Подвижный блок: F = ${frac('P','2')}, путь верёвки вдвое больше.</li><li>Полиспаст с n нитями: F = ${frac('P','n')}, путь верёвки в n раз больше.</li><li>Выигрыш в силе в n раз — проигрыш в пути в n раз.</li></ul></div></details>
 <details><summary>КПД</summary><div><ul><li>Aп = P h — полезная работа при подъёме груза постоянного веса.</li><li>Aз = F s, если сила постоянна и направлена вдоль перемещения точки её приложения.</li><li>Работа над частями механизма и против трения уменьшает долю работы, полезной для груза.</li></ul></div></details>
@@ -539,6 +625,20 @@ function go(k, source='navigation') {
  if(fsb)fsb.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
  syncFullscreenButton();
  s.i(n);table();
+ const experiment=$('#m>.pw',n);
+ if(experiment){
+  let controls=$('.mechanism-controls',experiment);
+  if(controls)controls.classList.add('experiment-controls');
+  else{
+   controls=E('div','experiment-controls');
+   const group=[...experiment.children].filter(el=>el.matches('.dash,.row,.chips,.btns,.tip'));
+   if(group.length){experiment.insertBefore(controls,group[0]);group.forEach(el=>controls.appendChild(el))}
+  }
+  const readings=controls.querySelectorAll('.tile');
+  if(readings.length)readings[({1:2,2:0,3:1,5:0,6:2,7:2})[k]??0]?.classList.add('primary');
+  if(k===2)readings[2]?.querySelector('b')?.classList.add('sm');
+ }
+
  n.addEventListener('input',requestDraw);
  n.addEventListener('click',requestDraw);
  sceneNavigation.finish(k,source);
