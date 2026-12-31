@@ -27,134 +27,378 @@
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
 <style>
-
-:root{--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--net:#4D4F54;--netl:#D8D6C9;--host:#E85416;--hostl:rgba(246,131,82,.3);--ok:#303236;--bad:#E85416;--line:rgba(48,50,54,.16);--soft:#6F7378;--acc:#F06B33;--acc2:#F68352;--orange-ink:#E85416;--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--heading:'Unbounded',sans-serif;--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;}
+:root{--it-backdrop:color-mix(in srgb,#52555A 50%,#F5F5F5);--it-pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352555A%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2824%2024%29%22%3E%3Crect%20width%3D%2242%22%20height%3D%2228%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%209l6%205-6%205m13%200h11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28146%2016%29%22%3E%3Cpath%20d%3D%22M15%209v10M15%2019H0v10m15-10h15v10%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%224%22%20r%3D%225%22%2F%3E%3Ccircle%20cy%3D%2234%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2234%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28252%2024%29%22%3E%3Crect%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Crect%20y%3D%2213%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Crect%20y%3D%2226%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2828%20110%29%22%3E%3Crect%20x%3D%228%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M22%2016v10m0%2022v9M22%2026l16%2011-16%2011L6%2037z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28145%20110%29%22%3E%3Cpath%20d%3D%22M8%200H3v32h5m22-32h5v32h-5M12%209h14m-14%207h9m-9%207h14%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28257%20111%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2230%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M5%208h14M3%2013l6%2012m12-12-6%2012%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20fill%3D%22%2352555A%22%20fill-opacity%3D%22.17%22%3E%3Ctext%20x%3D%2286%22%20y%3D%2287%22%3E0101%3C%2Ftext%3E%3Ctext%20x%3D%22212%22%20y%3D%2286%22%3Ef%28n%29%3C%2Ftext%3E%3Ctext%20x%3D%2226%22%20y%3D%22199%22%3E0b101%3C%2Ftext%3E%3Ctext%20x%3D%22131%22%20y%3D%22190%22%3E%5B%20i%20%5D%3C%2Ftext%3E%3Ctext%20x%3D%22243%22%20y%3D%22199%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");--bg:#D8D6C9;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);
+--or:#E85416;--scene-orange:#F68352;--scene-orange-ink:color-mix(in srgb,var(--scene-orange) 55%,var(--ink));--on-scene-orange:color-mix(in srgb,var(--ink) 78%,black);--or2:#F68352;--oi:#A14214;--tape:#8A9A6B;--olive-ink:color-mix(in srgb,var(--tape) 60%,var(--ink));--state:#C98A00;--prog:#303236;--ok:var(--olive-ink);--rose:#B58B95;--bad:color-mix(in srgb,var(--rose) 56%,var(--ink));
+--body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif;
+--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 *{box-sizing:border-box}
-html,body{min-height:100%;margin:0}html{overflow-anchor:none}body{height:auto;min-height:100vh}
-body{background:var(--bg);background-image:linear-gradient(rgba(48,50,54,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(48,50,54,.07) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);display:flex;flex-direction:column}
-.scene-bar{position:relative;display:flex;align-items:flex-start;justify-content:center;width:min(1360px,calc(100% - 64px));min-height:44px;margin:0 auto;padding:12px 52px 4px;background:transparent}
-.fs{position:absolute;right:0;top:0;width:44px;height:44px;min-height:44px;padding:0;border:2px solid var(--soft);border-radius:6px;background:var(--card);color:var(--soft);font:600 18px/1 var(--mono)}
-.fs:hover{border-color:var(--ink);color:var(--ink)}
-#site-page-content:fullscreen{background:var(--bg);overflow:auto}
-.dots{display:flex;gap:clamp(4px,1vw,6px);max-width:100%;min-width:0}
-.dots button{appearance:none;position:relative;display:block;border:0;padding:0;min-width:0;min-height:0;width:clamp(12px,5vw,28px);height:6px;flex-shrink:1;border-radius:3px;background:rgba(48,50,54,.16)}
-.dots button:disabled{opacity:1;cursor:default}.dots button::after{content:"";position:absolute;inset:-12px -2px -26px}.dots button:focus-visible{outline-offset:3px}.dots button.d{background:var(--ink)}.dots button.c{background:var(--host)}
-main{flex:none;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.7fr);gap:24px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:16px 0;overflow:visible;align-items:start;min-width:0}
-main>div{min-width:0}
-.left h2.scene-title{font:500 clamp(22px,3vw,var(--fs-title))/1.16 var(--heading);letter-spacing:-.035em;margin:0 0 12px;hyphens:auto;overflow-wrap:break-word}.left h2.scene-title:focus{outline:none}
-.left .n{font:600 var(--fs-meta)/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
-.left p{color:var(--mut);margin:0;max-width:40ch;font-size:var(--fs-body);line-height:1.55}
-.left h3{font:600 var(--fs-body)/1.55 var(--body);color:var(--orange-ink);margin:0 0 4px}
-.left hr{border:0;border-top:3px solid var(--ink);margin:16px 0 12px;max-width:40ch}
-.left ol{margin:0;padding-left:20px;max-width:40ch;color:var(--mut);font-size:var(--fs-body)}
-.left li{margin:0 0 4px}.left li:last-child{margin-bottom:0}
-.vis{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:20px;box-shadow:6px 6px 0 var(--ink);min-width:0;overflow-wrap:anywhere}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--it-backdrop);background-image:var(--it-pattern);background-size:320px 224px;color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body);}
+.tm{width:min(1440px,calc(100% - 48px));margin:8px auto 32px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:24px;align-items:start}
+.tm.nav-collapsed{grid-template-columns:48px minmax(0,1fr);gap:24px}
+.tm:fullscreen{width:100%;margin:0;padding:24px;background-color:var(--it-backdrop);background-image:var(--it-pattern);background-size:320px 224px;overflow:auto}
+#nav{position:sticky;top:12px;display:flex;flex-direction:column;gap:4px;padding:4px;background:rgba(245,245,245,.80);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:10px}
+@media(min-width:1025px){#nav{margin-top:18px}#nav.collapsed{padding-inline:2px}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#nav{background:#F5F5F5;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{body,body.material-page{background:#fff}}
+.nav-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;min-height:44px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:600 var(--fs-hint)/1.5 var(--body);text-align:left;cursor:pointer}
+#nav .nav-toggle:hover{background:rgba(255,255,255,.40)}
+.nav-toggle:focus-visible{outline:3px solid var(--mut);outline-offset:3px}
+.nav-toggle span{color:var(--ink);font:600 var(--fs-body) var(--mono)}
+.nav-toggle .label{color:inherit;font:inherit;font-weight:700}
+.nav-collapsed .nav-toggle{justify-content:center;padding:10px 4px}
+.nav-collapsed .nav-toggle .label{display:none}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+#nav.collapsed .nav-list{display:none}
+#nav .nav-list>button{display:flex;gap:10px;align-items:center;text-align:left;padding:7px 10px;border:1px solid transparent;border-radius:6px;background:none;font:500 var(--fs-hint) var(--body);color:var(--mut);cursor:pointer;transition:background-color .16s,color .16s}
+#nav .nav-list>button b{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid transparent;font:600 var(--fs-hint) var(--mono);color:var(--ink)}
+#nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+#nav .nav-list>button.seen b{background:#fff;border-color:rgba(48,50,54,.25)}
+#nav .nav-list>button.on{background:#fff;border-color:transparent;color:var(--ink);font-weight:600}
+#nav .nav-list>button.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.main{min-width:0;min-height:calc(100dvh - 12px);scroll-margin-top:12px}
+.bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--or),var(--or2));transform:scaleX(var(--scene-progress,0));transform-origin:left center}
+.bar i.is-ready{transition:transform .18s ease-out}
+.card{min-height:calc(100svh - 190px);background:var(--card);border:0;border-radius:16px;box-shadow:0 8px 24px rgba(48,50,54,.08);padding:clamp(16px,3vw,32px);display:flex;flex-direction:column}
+.card>.body{flex:1}
+.card>.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}
+h2{margin:0;font:500 clamp(24px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2 em{font-style:normal;color:var(--or);margin-right:.35em}
+h3{margin:0 0 4px;font:500 var(--fs-body) var(--head);letter-spacing:-.03em}
+.lead{font-size:var(--fs-body);font-weight:400;max-width:100%;margin:0 0 24px;line-height:1.55}
+p{margin:0 0 12px}
+.btn.fs{flex:0 0 44px;width:44px;height:44px;margin:0;padding:0}
+.btn{font:500 var(--fs-body)/1.4 var(--body);letter-spacing:0;padding:10px 16px;margin:4px 8px 4px 0;min-height:44px;border-radius:10px;border:1px solid rgba(48,50,54,.20);background:#fff;color:var(--ink);cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.btn:hover{background:#E9EAEB}
+.btn:not(:disabled):not([aria-disabled=true]):active,.chip:active{transform:scale(.98);transition:transform .08s ease-out}
+.btn.p{background:var(--ink);border-color:var(--ink);color:#fff}.btn.p:hover{background:var(--mut);border-color:var(--mut)}
+.btn:disabled{opacity:.35;pointer-events:none}
+.btn:focus-visible,nav button:focus-visible,.chip:focus-visible,summary:focus-visible{outline:3px solid var(--mut);outline-offset:3px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+@media(max-width:680px){
+  .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pn>.btn{margin-inline:0;padding-inline:8px}
+}
+.tip{background:rgba(216,214,201,.42);border:0;border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.pill{display:inline-block;padding:0 9px;border-radius:20px;font-weight:600;color:#fff;white-space:nowrap}
+.pill.t{background:var(--olive-ink)}.pill.h{background:var(--scene-orange);color:var(--on-scene-orange)}.pill.s{background:var(--state)}.pill.p{background:var(--prog)}
+code{font:600 var(--fs-code)/1.4 var(--mono);background:rgba(48,50,54,.065);padding:2px 5px;border-radius:4px}
 
-.trainer-footer{display:grid;grid-template-columns:minmax(0,160px) minmax(0,1fr) minmax(0,160px);align-items:center;gap:12px;width:min(1360px,calc(100% - 64px));margin:0 auto;padding:8px 0 16px}.trainer-footer .nav{width:100%;min-width:0;text-align:center}
-.trainer-footer span{color:var(--mut);font-size:var(--fs-hint);line-height:1.5;min-width:0;text-align:center}
-button{font:inherit;cursor:pointer}
-.nav{min-height:44px;padding:10px 22px;border:2px solid var(--ink);background:var(--card);border-radius:6px;font-weight:600}
-.nav.go{background:var(--host);border-color:var(--ink);color:var(--card)}
-.nav:hover{border-color:var(--host)}
-.nav.go:hover{background:var(--orange-ink)}
-.trainer-footer .nav{background:transparent;color:var(--ink)}
-.trainer-footer .nav.go{background:transparent;border-color:var(--host);color:var(--ink)}
-.trainer-footer .nav:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
-.trainer-footer .nav.go:hover:not(:disabled){background:transparent;border-color:var(--host);color:var(--ink)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange-ink);outline-offset:3px}
-.nav:disabled{opacity:.35;cursor:not-allowed}
-.trainer-footer .nav:disabled{border-color:var(--soft);color:var(--soft);opacity:1}
-.trainer-footer .nav.complete:disabled{border-color:transparent;color:var(--ink)}
-@media(prefers-contrast:more){.left h3,.pl span{color:var(--ink);text-decoration:underline;text-decoration-color:var(--host);text-underline-offset:3px}.trainer-footer .nav:disabled{color:var(--mut)}}
-code,.mono{font-family:var(--mono)}
-.task{margin:18px 0 8px;font-weight:600}
-.fb{margin-top:8px;padding:0;min-height:0;font-size:var(--fs-hint);line-height:1.5}.fb:empty{display:none}
+:root{--net:#303236;--netl:rgba(48,50,54,.10);--host:#F68352;--hostl:rgba(246,131,82,.24);--soft:#6F7378;--orange-ink:var(--scene-orange-ink);--acc2:#F68352}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#nav .nav-list>button{min-height:44px}
+#nav .nav-list>button:disabled{opacity:.42;cursor:default}
+#nav .nav-list>button:disabled:hover{background:none}
+.card>.body{min-width:0}
+.top h2[tabindex="-1"]:focus{outline:none}
+.left{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:24px;margin:0 0 24px}
+.left section{min-width:0}
+.left p,.left ol{margin:0;font:400 var(--fs-body)/1.55 var(--body);color:var(--ink)}
+.left h3{margin-bottom:8px}
+.left ol{padding-left:20px}.left li+li{margin-top:6px}
+.left .directions{padding:12px 16px;border-radius:10px;background:rgba(216,214,201,.32);align-self:start}
+.vis{min-width:0;overflow-wrap:anywhere}
+.trainer-footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:24px}
+.trainer-footer .btn{margin:0;min-width:0;justify-self:start}
+.trainer-footer .btn:last-child{justify-self:end}
+.trainer-footer #hint{font:500 var(--fs-hint)/1.5 var(--body);text-align:center;color:var(--mut);min-width:0}
+.trainer-footer #next[hidden]{display:none}
+.task{margin:16px 0 8px;font-weight:500}
+.fb{margin:8px 0 0;font-size:var(--fs-hint);line-height:1.5;overflow-wrap:anywhere}
+.fb:empty{display:none}
 .feedback-slot{display:grid;min-width:0}.feedback-slot>.fb{grid-area:1/1}.feedback-slot>.fb:empty{display:block}.feedback-slot>.fb[data-reserve]{visibility:hidden;pointer-events:none}
-.fb.good,.fb.badm{padding:10px 14px;border-radius:6px;border-left:5px solid}
-.fb.good{background:var(--bg);border-color:var(--ink)}
-.fb.badm{background:rgba(246,131,82,.13);border-color:var(--host);color:var(--ink)}
-.opts{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:8px}.opts:empty{display:none}
-.opts button{max-width:100%;min-width:44px;min-height:44px;overflow-wrap:anywhere;padding:8px 12px;border:2px solid var(--soft);background:var(--card);border-radius:6px;font:400 var(--fs-body)/1.45 var(--body);color:var(--ink)}
-.opts button:hover{border-color:var(--ink)}
-.opts button.ok{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.opts button.bad{background:rgba(82,85,90,.14);color:var(--mut);border-color:var(--soft)}
-.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px;align-items:stretch}
-.ask input,.inp{font:var(--fs-body)/1.45 var(--mono);min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;min-width:0;flex:1 1 180px}
-.ask button{min-height:44px;padding:8px 14px;background:var(--ink);color:var(--card);border:0;border-radius:6px;font-weight:600}
-.q{margin-top:16px;padding-top:12px;border-top:2px dashed var(--line)}
-.q>b{display:block}
-/* сцена 1 */
-.pcs{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.pc{flex:1 1 130px;padding:14px;border:2px solid var(--ink);border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .18s ease-out,background-color .12s ease-out}
-.pc span{font-size:34px}
-.pc.ok{background:var(--bg);border-color:var(--ink);transform:translateY(-8px)}
-.pc.bad{background:rgba(82,85,90,.14);color:var(--mut);border-color:var(--soft)}
-@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.pkt{display:inline-block;max-width:100%;padding:8px 14px;background:var(--hostl);border:2px solid var(--host);border-radius:6px;font-family:var(--mono);animation:fl 2s ease-in-out 1}
-@keyframes fl{50%{transform:translateY(8px)}}
-/* биты */
-.oct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:start}
-.o{text-align:center}
-.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
-.bit{width:100%;min-width:0;min-height:44px;padding:3px 0 5px;border:2px solid var(--ink);background:var(--card);border-radius:4px;display:flex;flex-direction:column;align-items:center;font-family:var(--mono)}
-.bit i{font-style:normal;font-size:10px;color:var(--mut)}
-.bit u{text-decoration:none;font-size:20px;font-weight:600}
-.bit.on{background:var(--ink);color:var(--card)}.bit.on i{color:var(--netl)}
-.dec.m{color:var(--host)}
-.dec{margin-top:6px;font:600 22px var(--mono)}
+.fb.good,.fb.badm{padding:12px 16px;border-radius:10px;border:0}
+.fb.good{background:rgba(138,154,107,.16);color:var(--ink)}
+.fb.badm{background:rgba(181,139,149,.14);color:var(--ink)}
+.q{margin-top:16px;padding:16px;border:0;border-radius:12px;background:rgba(216,214,201,.32)}
+.q>b{display:block;font-weight:500;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));gap:8px;margin-top:12px;align-items:stretch;width:min(100%,760px)}
+.opts:empty{display:none}
+.opts button{min-width:0;min-height:44px;padding:8px 12px;border:1px solid rgba(48,50,54,.16);background:#fff;border-radius:10px;font:500 var(--fs-body)/1.4 var(--body);color:var(--ink);white-space:normal;overflow-wrap:anywhere;transition:background-color .16s,color .16s,border-color .16s}
+.opts button:hover{background:#E9EAEB}
+.opts button.ok{background:rgba(138,154,107,.20);color:var(--ink);border-color:var(--olive-ink)}
+.opts button.bad{background:rgba(48,50,54,.08);color:var(--mut)}
+.opts button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px;align-items:stretch;width:min(100%,490px)}
+.ask input,.inp{font:500 var(--fs-body)/1.4 var(--body);min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;min-width:0;background:#fff;color:var(--ink)}
+.ask input[aria-invalid=true],.inp[aria-invalid=true]{border-color:var(--bad)}
+.ask input:disabled{opacity:1;color:var(--mut);background:rgba(48,50,54,.055)}
+.ask button{min-height:44px;padding:8px 14px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:10px;font:500 var(--fs-body)/1.4 var(--body)}
+.ask button:hover{background:var(--mut)}
+.ask button:disabled{opacity:.45;cursor:default}
+input:focus-visible,.opts button:focus-visible,.ask button:focus-visible,.pc:focus-visible,.ribbon button:focus-visible,.bit:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+.mono{font-family:var(--mono)}
+/* Сцена с адресатом: смысловые пиктограммы вместо эмодзи. */
+.pkt{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:12px 16px;background:rgba(246,131,82,.15);border-radius:10px;color:var(--ink);font:600 var(--fs-body)/1.4 var(--mono)}
+.pkt svg,.pc svg{flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pkt svg{width:24px;height:24px;color:var(--scene-orange-ink)}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.pc{min-width:0;padding:16px;border:1px solid var(--bd);border-radius:12px;background:#fff;display:grid;justify-items:center;align-content:center;gap:6px;font:500 var(--fs-body)/1.4 var(--body);color:var(--ink);transition:background-color .16s,border-color .16s}
+.pc svg{width:40px;height:40px;margin:0 0 2px;color:var(--mut)}
+.pc code{background:none;padding:0;font:600 var(--fs-code)/1.4 var(--mono);white-space:nowrap}
+.pc.ok{background:rgba(138,154,107,.16);border-color:var(--olive-ink)}
+.pc.bad{background:rgba(48,50,54,.07);color:var(--mut)}
+/* Двоичная запись: сохраняем октеты целиком. */
+.ip-heading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:500 var(--fs-body)/1.4 var(--body);margin:0 0 12px}
+.ip-value{font:600 20px/1.4 var(--mono);white-space:nowrap}
+.ip-heading.final{display:grid;gap:4px;width:max-content;max-width:100%;padding:12px 16px;border-radius:10px;background:#fff}
+.ip-heading.final br{display:none}
+.oct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;max-width:880px}
+.o{min-width:0;background:#fff;padding:12px;border-radius:12px;text-align:center}
+.o{container-type:inline-size}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+@container (max-width:379px){.o .bits{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}}
+.bit{min-width:0;width:100%;min-height:54px;padding:5px 0;border:1px solid var(--bd);background:#F5F5F5;color:var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 var(--fs-body)/1.4 var(--mono);transition:background-color .16s,color .16s}
+.bit i{font:400 var(--fs-meta)/1.3 var(--mono);color:var(--mut)}
+.bit u{text-decoration:none;font:600 20px/1.3 var(--mono)}
+.bit.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bit.on i{color:#D8D6C9}
+.dec{margin-top:8px;font:600 24px/1.25 var(--mono);font-variant-numeric:tabular-nums}
+.dec.m{color:var(--olive-ink)}
 .dot{display:none}
-.cells{display:flex;gap:10px;flex-wrap:wrap}
-.g{display:flex;gap:2px}
-.c{width:22px;height:30px;display:grid;place-items:center;font:600 var(--fs-hint) var(--mono);border-radius:3px}
-.c.n{background:var(--netl);color:var(--net);border-bottom:3px solid var(--net)}
-.c.h{background:var(--hostl);color:var(--ink);border-bottom:3px solid var(--host)}
-.leg{display:flex;gap:16px;font-size:var(--fs-hint);margin:8px 0}
-.leg b{padding:1px 8px;border-radius:3px}
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,144px),1fr));gap:8px;max-width:920px;margin:0 0 16px}
+.g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;min-width:0}
+.c{min-width:0;height:32px;display:grid;place-items:center;font:600 var(--fs-hint)/1.4 var(--mono);border-radius:6px;transition:background-color .16s,color .16s}
+.c.n{background:var(--netl);color:var(--ink)}
+.c.h{background:var(--hostl);color:var(--ink)}
+.c.neutral{background:#fff;border:1px solid var(--bd)}
+.c.result{background:var(--ink);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:var(--fs-hint);margin:0 0 12px}
+.leg b{padding:4px 10px;border-radius:8px;font-weight:500}
 .leg .a{background:var(--netl);color:var(--ink)}.leg .b{background:var(--hostl);color:var(--ink)}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--host);margin:0}
-.ip-value{font:600 20px/1.4 var(--mono);white-space:nowrap} /* custom: единый размер рабочего IP-адреса */
-.ip-heading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:var(--mono)}
-.ip-heading.goal{margin-bottom:12px}.ip-heading.final{display:block}
-.val{font:600 var(--fs-code) var(--mono);line-height:1.4} /* custom: compact working value */
-.row{display:flex;gap:8px;min-width:0;align-items:center;margin:4px 0;font-family:var(--mono)}
-.row small{width:84px;color:var(--mut);font-family:var(--body);font-size:var(--fs-hint)}
-.ribbon{display:flex;height:70px;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.ribbon button{min-width:0;min-height:44px;overflow-wrap:anywhere;border:0;border-right:2px solid var(--ink);padding:6px;text-align:center;font-size:var(--fs-hint);background:var(--netl);color:var(--ink)}
-.ribbon button:first-child{flex:0 0 20%}
-.ribbon button:nth-child(2){flex:1;background:var(--hostl)}
-.ribbon button:last-child{flex:0 0 20%;border:0;background:var(--acc2)}
-.q>b{overflow-wrap:anywhere}
-.bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin:10px 0}
-.bar i{display:block;min-width:6px}
-.cloud{min-width:0;flex:1 1 200px;border:2px dashed var(--soft);background:var(--netl);border-radius:14px;padding:14px;text-align:center}
-.cloud .pcx{display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:6px 10px;margin:4px;font-family:var(--mono)}
-.rt{padding:10px 14px;background:var(--ink);color:var(--card);border-radius:6px;align-self:center;font-size:var(--fs-hint)}
-pre.py{background:var(--ink);color:var(--card);padding:14px 16px;border-radius:6px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;font:var(--fs-code)/1.6 var(--mono)}
-#ia{margin-bottom:12px} /* custom: spacing after address input */
-pre.py em{color:var(--acc2);font-style:normal}
-@media(max-width:760px){main{grid-template-columns:1fr}}
-@media(min-width:1440px){main,.trainer-footer,.scene-bar{width:min(1440px,calc(100% - 96px))}}
-@media(max-width:1024px){main{gap:16px}.vis{padding:16px}}
-@media(max-width:680px){main,.trainer-footer,.scene-bar{width:min(600px,calc(100% - 32px))}main{padding:12px 0;gap:16px}.vis{padding:12px}.left p,.left ol,.left hr{max-width:none}}
-@media(max-width:560px){.trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trainer-footer span{grid-column:1/-1;grid-row:1;min-height:3em}.trainer-footer .nav{padding:8px 10px;white-space:normal;min-height:44px}.ask{grid-template-columns:minmax(0,1fr)}.ask button{width:100%}.opts button{flex:1 1 auto}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
+.val{font:600 var(--fs-body)/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;min-width:0;align-items:center;margin:8px 0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.row small{flex:0 0 84px;color:var(--mut);font:500 var(--fs-hint)/1.4 var(--body)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:min(100%,440px);min-width:0;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border:0;border-radius:6px;background:linear-gradient(to right,var(--ink) 0 var(--range-progress,0%),rgba(48,50,54,.16) var(--range-progress,0%) 100%)}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--ink);box-shadow:0 0 0 1px var(--ink);margin-top:-7px}
+input[type=range]::-moz-range-track{height:6px;border:0;border-radius:6px;background:rgba(48,50,54,.16)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ribbon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:8px;width:min(100%,760px);margin:12px 0 0}
+.ribbon button{min-width:0;min-height:64px;overflow-wrap:anywhere;border:1px solid transparent;border-radius:10px;padding:8px;text-align:center;font:500 var(--fs-body)/1.4 var(--body);background:var(--netl);color:var(--ink);transition:background-color .16s,border-color .16s}
+.ribbon button:nth-child(2){background:var(--hostl)}
+.ribbon button:last-child{background:rgba(181,139,149,.20)}
+.ribbon button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+#inf{padding:12px 16px;background:rgba(216,214,201,.32);border-radius:10px}
+#tb{max-width:580px}
+.and-row{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:8px;align-items:center}
+.and-row .g{margin:0}
+.and-row .c{width:100%}
+#rs{margin-top:12px;font-size:20px;color:var(--olive-ink)}
+.addr-meter{display:flex;height:28px;border:0;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:rgba(48,50,54,.05);width:min(100%,760px)}
+.addr-meter i{display:block;min-width:0;flex:1 1 0}
+.addr-meter i:first-child,.addr-key .network-key::before{background:var(--net)}
+.addr-meter i:nth-child(2),.addr-key .host-key::before{background:var(--hostl)}
+.addr-meter i:last-child,.addr-key .broadcast-key::before{background:var(--bad)}
+.addr-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;max-width:880px;font:500 var(--fs-meta)/1.4 var(--body);color:var(--mut)}
+.addr-key>span{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.addr-key>span:first-child{justify-content:flex-start}.addr-key>span:last-child{justify-content:flex-end}
+.addr-key>span::before{content:"";width:10px;height:10px;border-radius:3px;flex:none}
+.addr-key b{font:600 var(--fs-hint)/1.4 var(--mono);color:var(--ink);white-space:nowrap}
+#nm{display:grid;gap:8px;font:500 20px/1.5 var(--mono);font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+.cloud{min-width:0;flex:1 1 200px;background:rgba(138,154,107,.12);border:0;border-radius:12px;padding:16px;text-align:center}
+.cloud .pcx{display:inline-block;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin:8px 4px;font:600 var(--fs-code)/1.4 var(--mono)}
+.rt{padding:10px 14px;background:var(--ink);color:white;border-radius:10px;align-self:center;font-size:var(--fs-hint)}
+#pp7{width:100%;max-width:840px}
+#pp7 button{display:block;text-align:center}#pp7 button .ip-token{display:inline-block}
+#pp7 button{line-height:1.5}
 .dynamic-copy,.seq-steps,.code-frame{display:grid;min-width:0;align-items:start}
 .dynamic-copy>div,.seq-steps>.q,.code-frame>pre{grid-area:1/1;min-width:0}
-.dynamic-copy>[aria-hidden="true"],.seq-steps>.q:not(.is-current),.code-reserve{visibility:hidden;pointer-events:none}
-.seq-actions{display:flex;justify-content:flex-end;margin-top:8px}.seq-actions .nav{min-height:44px}.seq-actions .nav:disabled{opacity:1;border-color:var(--soft);color:var(--soft)}
-.ip-token{display:inline-block;white-space:nowrap}.compact-break{display:none}.code-question{display:block;font:var(--fs-code)/1.6 var(--mono);white-space:normal;overflow-wrap:normal;word-break:normal;margin-top:4px}
-@media(max-width:560px){.compact-break{display:inline}.seq-actions .nav{width:100%}}
-#end{margin-top:8px}
-.opts button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.ribbon button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
-.and-row{display:grid;grid-template-columns:84px minmax(0,1fr) max-content;gap:8px;align-items:center}.and-row>.g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.and-row .c{width:100%;min-width:0}
-pre.py .py-kw{color:#F68352}pre.py .py-fn{color:#A8CBE7}pre.py .py-string{color:#D8D6C9}pre.py .py-num{color:#CDE0A8}
-@media(max-width:1023px){.oct{grid-template-columns:1fr}.o{max-width:440px}}
-@media(max-width:560px){.and-row{grid-template-columns:minmax(0,1fr) max-content}.and-row>.g{grid-column:1/-1;grid-row:2}.and-row>span:last-child{grid-column:2;grid-row:1}.ribbon button:last-child{flex-basis:38%;white-space:nowrap}.pc{flex-basis:130px}.ip-value{font-size:20px}}
-@media(max-width:360px){.scene-bar{padding-inline:48px}.bit i{font-size:10px}}
-@media(prefers-reduced-motion:no-preference){.nav,.opts button,.ask button,.bit,.pc,.ribbon button,.fs,.dots button{transition:transform 120ms ease-out}.nav:active:not(:disabled),.opts button:active,.ask button:active,.bit:active,.pc:active,.ribbon button:active,.fs:active,.dots button:active:not(:disabled){transform:scale(.98)}}
-@media(prefers-reduced-motion:reduce){.pc.ok{transform:none}.nav:active:not(:disabled),.opts button:active,.ask button:active,.bit:active,.pc:active,.ribbon button:active,.fs:active,.dots button:active:not(:disabled){opacity:.82}}
+.dynamic-copy>[aria-hidden=true],.seq-steps>.q:not(.is-current),.code-reserve{visibility:hidden;pointer-events:none}
+.seq-steps>.q{margin-top:12px}
+.seq-actions{display:flex;justify-content:flex-start;margin-top:12px}
+.seq-actions .btn{margin:0;min-width:240px}
+.seq-actions .btn:disabled{opacity:.45}
+#end{margin:0}
+.ip-token{display:inline-block;white-space:nowrap;max-width:100%}
+.compact-break{display:none}
+.code-question{display:block;font:var(--fs-code)/1.6 var(--mono);white-space:normal;overflow-wrap:normal;word-break:normal;margin-top:8px}
+#ia{width:min(100%,440px)!important;margin-bottom:16px}
+.python-layout{display:grid;grid-template-columns:minmax(470px,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.python-layout p{margin:0;padding:12px 16px;border-radius:10px;background:rgba(216,214,201,.32);font-size:var(--fs-hint)}
+pre.py{background:var(--ink);color:#F5F5F5;padding:12px 14px;border-radius:12px;margin:0;overflow:auto;white-space:pre;font:400 var(--fs-code)/1.5 var(--mono);scrollbar-width:thin;overscroll-behavior:contain}
+pre.py em{color:color-mix(in srgb,var(--tape) 65%,white);font-style:normal}
+pre.py .py-kw{color:color-mix(in srgb,var(--rose) 65%,white)}
+pre.py .py-fn{color:color-mix(in srgb,var(--scene-orange) 70%,white)}
+pre.py .py-string{color:#D8D6C9}
+pre.py .py-num{color:color-mix(in srgb,var(--tape) 65%,white)}
+@media(max-width:1024px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible}.nav-toggle{width:auto;min-width:44px;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 44px;height:44px;padding:7px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:820px),(min-width:1025px) and (max-width:1200px){.python-layout{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:720px){.tm:not(:fullscreen){width:calc(100% - 24px)}}
+@media(max-width:680px){
+ .left{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px}
+ .left .directions{padding:12px}
+ .trainer-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .trainer-footer #hint{grid-column:1/-1;grid-row:1;min-height:3em}
+ .trainer-footer .btn{width:100%;justify-self:stretch;padding-inline:8px}
+ .pcs{grid-template-columns:minmax(0,1fr);gap:8px}
+ .pc{grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;justify-items:start;padding:10px 12px;column-gap:12px;row-gap:2px}
+ .pc svg{grid-row:1/3;align-self:center;margin:0}
+ .pc code{grid-column:2}
+ .o{padding:10px}
+ .q{padding:12px}
+ .ribbon{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .ribbon button{font-size:var(--fs-hint);padding:8px 4px}
+ .and-row{grid-template-columns:minmax(0,1fr) max-content;gap:6px}
+ .and-row>.g{grid-column:1/-1;grid-row:2}.and-row>span:last-child{grid-column:2;grid-row:1}
+ .compact-break{display:inline}
+ .seq-actions .btn{min-width:0;width:min(100%,300px)}
+}
+@media(max-width:480px){.top{position:relative}.top h2 em{display:block;line-height:44px;margin-bottom:4px}.top .fs{position:absolute;top:0;right:0}.bits{gap:3px}.o{padding:8px}.bit{min-height:54px}.ask{grid-template-columns:minmax(0,1fr) auto}.ask button{padding-inline:10px}}
+@media(max-width:360px){.ask{grid-template-columns:minmax(0,1fr)}.bit i{font-size:var(--fs-meta)}.bits{gap:2px}.o{padding:6px}}
+.card :is(button,input){touch-action:manipulation}
+.card :is(.opts button,.ask button,.bit,.pc,.ribbon button):active,#nav .nav-list>button:not(:disabled):active,.nav-toggle:active{transform:scale(.98);transition:transform .08s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card :is(button):active,#nav button:active{transform:none!important}}
+/* Единый ряд сценариев: одинаковые размеры, независимые от выбора. */
+.chips.scenario-group{display:grid;grid-template-columns:repeat(var(--scenario-count),minmax(0,1fr));grid-auto-rows:1fr;gap:8px;align-items:stretch;width:min(100%,calc(var(--scenario-count)*220px + (var(--scenario-count) - 1)*8px));margin-bottom:16px}
+.scenario-group>.chip.scenario{grid-column:auto;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;border:1px solid rgba(48,50,54,.16);border-radius:10px;background:#fff;color:var(--ink);font:500 var(--fs-body)/1.4 var(--body);white-space:normal;transition:background-color .16s,color .16s,border-color .16s}
+.scenario-group>.chip.scenario:hover{background:#E9EAEB}
+.scenario-group>.chip.scenario.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:840px){.scenario-group:has(>.scenario:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.chips.scenario-group:has(>.scenario:nth-child(3)):not(:has(>.scenario:nth-child(4))){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.chips.scenario-group:has(>.scenario:nth-child(4)){grid-template-columns:minmax(0,1fr)}}
+
+
+
+.network-diagram{display:grid;gap:12px;margin-top:12px;align-items:stretch;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.network-diagram.is-same{grid-template-columns:minmax(0,1fr)}
+.network-diagram .cloud{display:block;padding:12px 14px;min-height:120px;font-size:var(--fs-hint)}
+.network-diagram .cloud .pcx{margin:0;white-space:nowrap}
+
+.network-diagram.is-same .cloud{min-height:120px}
+.network-diagram .rt{justify-self:center;white-space:nowrap}
+@media(max-width:680px){
+ .network-diagram.is-different{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .network-diagram.is-different .rt{grid-row:1;grid-column:1/-1}
+ .network-diagram.is-different .cloud{grid-row:2;min-height:92px;display:block;padding:10px 8px;overflow-wrap:anywhere}
+ .network-diagram .cloud .pcx{padding:6px 4px;margin:6px 0}
+ .network-diagram.is-same .cloud{min-height:144px}
+}
+
+.network-diagram.is-same .pcx+.pcx{margin-left:8px}
+.card button[aria-disabled=true]{cursor:default}
+.card button[aria-disabled=true]:active{transform:none}
+
+/* Галочка занимает своё место, число октета всегда по центру. */
+.dec{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center}
+.dec-value{grid-column:2}
+.octet-check{grid-column:3;width:20px;height:20px;justify-self:start;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .14s ease-out}
+.dec.m .octet-check{opacity:1}
+
+
+/* Общее деление на модель и отдельную проверку. */
+.ip-lab{background:#fff;border-radius:12px;padding:16px;min-width:0}
+.ip-lab .ip-heading{margin-bottom:12px}
+.ip-lab .pkt{margin-inline:auto}
+.ip-lab .task{margin:16px 0 12px;text-align:left}
+.ip-lab .pcs{margin-top:0}
+.ip-lab .pc:not(.ok):not(.bad){background:#F5F5F5}
+.ip-lab .oct{width:100%;max-width:none}
+.ip-lab .o{background:#F5F5F5;padding:10px}
+.ip-lab .bit:not(.on){background:#fff}
+.ip-lab .cells{max-width:none}
+.ip-lab .ribbon,.ip-lab #inf,.ip-lab .addr-meter,.ip-lab #tb,.ip-lab #rs{width:100%;max-width:880px}
+.ip-lab #inf{margin:12px 0 0}
+.ip-lab #rs{padding:10px 12px;border-radius:10px;background:rgba(138,154,107,.12)}
+.ip-lab .scenario-group{margin-top:12px}
+.ip-lab .network-diagram{max-width:880px}
+.range-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,min(44%,440px));gap:16px;align-items:center;max-width:880px}
+.range-row input[type=range]{width:100%}
+.readouts{display:grid;gap:8px}
+.readouts .row{margin:0}#pp,#mm{white-space:nowrap}
+.counts#nm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:880px;margin-top:12px}
+.reading{min-width:0;display:grid;align-content:center;gap:6px;padding:12px 16px;border-radius:10px;background:#F5F5F5}
+.reading small{font:500 var(--fs-hint)/1.4 var(--body);color:var(--mut)}
+.reading .calc{display:block;font:500 20px/1.4 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:normal}
+.reading .calc b{font-weight:600}
+.reading.primary{background:rgba(138,154,107,.13)}
+.reading.primary .calc b{color:var(--olive-ink)}
+.q{background:none;padding:0}
+.question-core{padding:16px;border-radius:12px;background:rgba(216,214,201,.32);min-width:0}
+.question-core>b{display:block;font-weight:500;overflow-wrap:anywhere}
+.question-core .opts{margin-top:12px}
+.question-core .ask{margin-top:12px}
+.python-layout{grid-template-rows:auto auto;gap:12px 16px}
+.python-layout>#ia{grid-column:1;grid-row:1;width:100%!important;margin:0}
+.python-layout>.code-frame{grid-column:1;grid-row:2}
+.python-layout>p{grid-column:2;grid-row:2}
+.final-work{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:16px;align-items:start}
+.final-work .ip-heading.final{padding:0;width:100%;max-width:none;background:none;gap:8px;margin:0}
+.final-work .seq-steps>.q{margin:0}
+.final-work .ip-value{font-size:20px}
+.final-work .seq-actions{margin-top:12px}
+.final-work .reading{background:rgba(48,50,54,.055)}
+@media(max-width:820px),(min-width:1025px) and (max-width:1200px){.python-layout{grid-template-rows:auto auto auto}.python-layout>p{grid-column:1;grid-row:3}}
+@media(max-width:680px){
+ .ip-lab{padding:12px}
+ .ip-lab.bits-lab{padding:8px 0}
+ .bits-lab>.ip-heading,.bits-lab>.feedback-slot{margin-inline:8px}
+ .ip-lab.bits-lab .o{padding:8px}
+ .range-row{grid-template-columns:minmax(0,1fr);gap:4px}
+ .counts#nm{grid-template-columns:minmax(0,1fr);gap:8px}
+ .question-core{padding:12px}
+ .final-work{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:360px){.ip-lab.bits-lab .o{padding:6px}.reading .calc{font-size:20px;white-space:normal}}
+
+
+/* Единые типографические роли: названия — Geologica, значения — Anonymous Pro. */
+:root{--fs-ip:20px;--fs-octet:24px}
+.ip-token{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1em;letter-spacing:0}
+.ip-value,.bit u,.reading .calc,.final-work .ip-value{font-size:var(--fs-ip)}
+.dec{font-size:var(--fs-octet)}
+.c{font-size:var(--fs-code)}
+.left h3{font:500 var(--fs-body)/1.25 var(--head);letter-spacing:-.03em}
+.ask input,.inp{font:500 var(--fs-body)/1.4 var(--mono)}
+.ask input::placeholder{font-family:var(--mono)}
+.pkt{font:500 var(--fs-body)/1.4 var(--body);flex-wrap:wrap;gap:8px}
+.pkt .ip-token{font-weight:600}
+#rs{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font:500 var(--fs-hint)/1.5 var(--body)}
+#rs .ip-value{color:var(--olive-ink)}
+/* Смысловые пиктограммы: та же линейная школа, что и устройства первого задания. */
+.ip-lab :is(.leg,.reading,.ribbon,.network-title,.network-caption,.network-devices,.pcx,.rt) svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.leg b,.reading small,.network-caption,.network-title{display:flex;align-items:center;gap:8px}
+.leg b svg{width:16px;height:16px}
+.reading small svg{width:18px;height:18px}
+.ribbon button{display:grid;justify-items:center;align-content:center;gap:4px;min-height:90px}
+.ribbon button svg{width:24px;height:24px}
+.ribbon-value{font:600 var(--fs-body)/1.3 var(--mono);white-space:normal}
+.ribbon-label{font:500 var(--fs-hint)/1.4 var(--body)}
+.network-caption{font:500 var(--fs-hint)/1.45 var(--body);flex-wrap:wrap}
+.network-caption .ip-token{font-weight:600}
+.network-diagram{position:relative}
+.network-diagram.is-different::before{content:"";position:absolute;top:50%;left:25%;right:25%;height:1px;background:rgba(48,50,54,.35);pointer-events:none}
+.network-diagram .cloud,.network-diagram .rt{position:relative;z-index:1}
+.network-title{justify-content:center;flex-wrap:wrap;font:500 var(--fs-hint)/1.45 var(--body);margin-bottom:8px}
+.network-title svg{color:var(--olive-ink)}
+.network-devices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0}
+.network-diagram .cloud .pcx{display:inline-flex;align-items:center;gap:6px;margin:0;font:600 var(--fs-code)/1.4 var(--mono)}
+.cloud .pcx svg{width:18px;height:18px;color:var(--mut)}
+.rt{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 var(--fs-hint)/1.45 var(--body);padding:8px 12px}
+@media(max-width:680px){
+ .network-diagram.is-different::before{top:44px;height:8px;background:none;border:1px solid rgba(48,50,54,.35);border-top:0}
+ .network-diagram.is-different .rt::after{content:"";position:absolute;left:50%;bottom:-8px;height:8px;width:1px;background:rgba(48,50,54,.35)}
+ .network-diagram .cloud .pcx{display:inline-flex;flex-direction:column;gap:4px;padding:6px 4px}
+ .network-diagram.is-same .cloud{min-height:148px}
+ .network-diagram.is-different .cloud{min-height:108px}
+ .network-title{gap:4px}
+}
+
+
+.ribbon button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+#end{display:flex;align-items:flex-start;gap:8px}
+#end svg{width:20px;height:20px;flex:none;stroke:var(--olive-ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#end:focus,.seq-steps .question-core>b:focus{outline:none}
+@media(max-width:680px){
+ .network-diagram.is-same .cloud{min-height:180px;display:flex;flex-direction:column;justify-content:center}
+ .network-devices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:100%}
+ .network-diagram.is-same .pcx+.pcx{margin-left:0}
+ .network-diagram.is-same .pcx{min-width:0;justify-content:center}
+}
+@media(max-width:360px){.network-caption .ip-token{flex-basis:100%;padding-left:28px}}
+
 </style><script src="/assets/js/site-chrome.js" defer></script>  <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="/assets/images/apple-touch-icon.png">
@@ -192,9 +436,13 @@ pre.py .py-kw{color:#F68352}pre.py .py-fn{color:#A8CBE7}pre.py .py-string{color:
 <p><a href="/shelves/informatics/">Все материалы по информатике</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
-<div class="scene-bar" data-embed-workspace><nav id="dots" class="dots" aria-label="Переход по сценам"></nav><button class="fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
-<main><div class="left" id="left"></div><div class="vis" id="vis"></div></main>
-<footer class="trainer-footer"><button class="nav" id="back">← Назад</button><span id="hint">Выполните задание, чтобы перейти дальше</span><button class="nav go" id="next" disabled>Дальше →</button></footer>
+<div class="tm" id="tm" data-embed-workspace>
+<nav id="nav" aria-label="Содержание"><button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="true" aria-controls="dots" aria-label="Свернуть содержание"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button><div id="dots" class="nav-list"></div></nav>
+<div class="main"><div class="bar"><i id="bar"></i></div><div class="card" id="card">
+<div class="top"><h2 id="scene-title"></h2><button class="btn fs" id="fs" type="button" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+<div class="body"><div class="left" id="left"></div><div class="vis" id="vis"></div></div>
+<div class="trainer-footer" aria-label="Переход по сценам"><button class="btn" id="back">← Назад</button><span id="hint" role="status">Выполните задание, чтобы перейти дальше</span><button class="btn p" id="next" disabled>Дальше →</button></div>
+</div></div></div>
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,e=document)=>e.querySelector(s);
@@ -202,8 +450,8 @@ const bin=n=>n.toString(2).padStart(8,'0');
 const msk=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
 const D=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
 const mo=p=>[0,1,2,3].map(i=>256-(2**(8-Math.max(0,Math.min(8,p-8*i)))));
-function P(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(s.trim());if(!m)return null;const o=m.slice(1,5).map(Number),p=+m[5];if(o.some(x=>x>255)||p>32)return null;return{o,p,ip:((o[0]<<24)|(o[1]<<16)|(o[2]<<8)|o[3])>>>0}}
-function keepIP(html){return html.replace(/\b(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?\b/g,ip=>`<span class="ip-token">${ip}</span>`)}
+function P(s){const m=/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/.exec(s.trim());if(!m)return null;const o=m.slice(1,5).map(Number),p=+m[5];if(o.some(x=>x>255)||m.slice(1,5).some(x=>x.length>1&&x[0]==='0')||p>32)return null;return{o,p,ip:((o[0]<<24)|(o[1]<<16)|(o[2]<<8)|o[3])>>>0}}
+function keepIP(html){return html.replace(/\b(?:\d{1,3}\.){3}\d{1,3}(?:\/\d{1,2})?\b|\/\d{1,2}\b/g,ip=>`<span class="ip-token">${ip}</span>`)}
 function setfb(el,ok,html){el.className='fb '+(ok?'good':'badm');el.innerHTML=(ok?'✔ ':'✖ ')+keepIP(html)}
 function reserveFeedback(fb,correct,incorrect){
  const slot=document.createElement('div');slot.className='feedback-slot';fb.before(slot);
@@ -218,110 +466,126 @@ function stableCopy(el,messages){
  return live;
 }
 function quiz(el,q,opts,c,ex,hint,ok){
- el.insertAdjacentHTML('beforeend',`<div class="q"><b>${keepIP(q)}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${keepIP(o)}</button>`).join('')}</div><div class="fb"></div></div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="q"><div class="question-core"><b>${keepIP(q)}</b><div class="opts">${opts.map((o,i)=>`<button data-i="${i}">${keepIP(o)}</button>`).join('')}</div></div><div class="fb"></div></div>`);
  const box=el.lastElementChild,fb=$('.fb',box);fb.setAttribute('role','status');reserveFeedback(fb,ex,'Не совсем. '+hint);
  box.onclick=e=>{const b=e.target.closest('button');if(!b||box.dataset.d)return;
   if(+b.dataset.i===c){b.classList.add('ok');box.dataset.d=1;setfb(fb,1,ex);box.querySelectorAll('.opts button').forEach(option=>{option.setAttribute('aria-disabled','true');option.tabIndex=-1});ok()}
   else{b.classList.add('bad');setfb(fb,0,'Не совсем. '+hint)}}}
 function ask(el,q,ans,ex,hint,ok,ph){
- el.insertAdjacentHTML('beforeend',`<div class="q"><b>${keepIP(q)}</b><div class="ask"><input aria-label="Ответ" placeholder="${ph||'ответ'}"><button>Проверить</button></div><div class="fb"></div></div>`);
+ el.insertAdjacentHTML('beforeend',`<div class="q"><div class="question-core"><b>${keepIP(q)}</b><div class="ask"><input aria-label="Ответ" placeholder="${ph||'ответ'}"><button>Проверить</button></div></div><div class="fb"></div></div>`);
  const box=el.lastElementChild,fb=$('.fb',box),inp=$('input',box);fb.setAttribute('role','status');reserveFeedback(fb,ex,hint);
- const chk=()=>{if(box.dataset.d)return;if(inp.value.trim()===ans){const focused=document.activeElement===inp;box.dataset.d=1;inp.disabled=true;inp.removeAttribute('aria-invalid');setfb(fb,1,ex);ok();
+ const chk=()=>{if(box.dataset.d)return;if(inp.value.trim()===ans){const focused=document.activeElement===inp;box.dataset.d=1;inp.disabled=true;$('button',box).setAttribute('aria-disabled','true');inp.removeAttribute('aria-invalid');setfb(fb,1,ex);ok();
   if(focused){const next=el.closest('.vis')?.querySelector('.seq-actions button:not(:disabled)')||$('#next:not(:disabled)')||$('button',box);next?.focus({preventScroll:true})}}
   else{inp.setAttribute('aria-invalid','true');setfb(fb,0,hint)}};
  $('button',box).onclick=chk;inp.oninput=()=>inp.removeAttribute('aria-invalid');inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();chk()}}}
 function cells(bits,p){let h='';for(let g=0;g<4;g++){h+='<div class="g">';for(let i=0;i<8;i++){const k=g*8+i;h+=`<div class="c ${k<p?'n':'h'}">${bits[k]}</div>`}h+='</div>'}return `<div class="cells">${h}</div>`}
 const ipbits=o=>o.map(bin).join('');
-const LEG='<div class="leg"><b class="a">сетевая часть</b><b class="b">часть узла</b></div>';
 
+
+const ICON={packet:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',laptop:'<rect x="4" y="3" width="16" height="13" rx="2"/><path d="M2 19h20l-1-3H3z"/>',printer:'<rect x="6" y="2" width="12" height="6" rx="1"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v8H7zM17 11h1"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4M11 19h2"/>'};
+Object.assign(ICON,{
+ network:'<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/>',
+ nodes:'<rect x="2" y="4" width="8" height="7" rx="1"/><rect x="14" y="4" width="8" height="7" rx="1"/><path d="M6 11v3m12-3v3M3 14h6m6 0h6M12 14v4"/><circle cx="12" cy="20" r="2"/>',
+ broadcast:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13"/>',
+ mask:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v12m5-12v12m5-12v12"/><path d="M4 12h1m4 0h1"/>',
+ router:'<rect x="3" y="12" width="18" height="8" rx="2"/><path d="M6 12V5m12 7V5M7 16h1m3 0h1m3 0h3"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ endpoint:'<circle cx="12" cy="9" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/>',
+ check:'<path d="m4 12 5 5L20 6"/>'
+});
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24">${ICON[k]}</svg>`;
+const LEG=`<div class="leg"><b class="a">${icon('network')} сетевая часть</b><b class="b">${icon('laptop')} часть узла</b></div>`;
+const paintRange=e=>e.style.setProperty('--range-progress',((e.value-e.min)/(e.max-e.min)*100)+'%');
+function paintCells(host,bits,p){if(!host.firstElementChild)host.innerHTML=cells(bits,p);host.querySelectorAll('.c').forEach((c,k)=>{c.classList.toggle('n',k<p);c.classList.toggle('h',k>=p)})}
 const S=[];
 S.push({t:'Куда отправляются данные',x:'Каждый пакет в локальной сети несёт IP-адрес получателя. Устройство сравнивает этот адрес со своим: если они совпадают, пакет принимается, если нет — отбрасывается. В этой сцене нужно определить, какое из трёх устройств должно принять пакет.',
 steps:['Нажмите на устройство, которое должно принять пакет.'],
-r(v,ok){v.innerHTML=`<div class="pkt">✉️ пакет → 192.168.1.20</div><div class="pcs">${[['💻','Ноутбук','192.168.1.10'],['🖨','Принтер','192.168.1.20'],['📱','Телефон','192.168.1.30']].map(([i,n,a])=>`<button class="pc" data-a="${a}"><span>${i}</span>${n}<code>${a}</code></button>`).join('')}</div><p class="task">Кто примет пакет? Нажмите на нужное устройство.</p><div class="fb"></div>`;
+r(v,ok){v.innerHTML=`<div class="pkt">${icon('packet')} <span>пакет →</span> <span class="ip-token">192.168.1.20</span></div><div class="pcs">${[['laptop','Ноутбук','192.168.1.10'],['printer','Принтер','192.168.1.20'],['phone','Телефон','192.168.1.30']].map(([i,n,a])=>`<button class="pc" data-a="${a}">${icon(i)}<span>${n}</span><code>${a}</code></button>`).join('')}</div><p class="task">Кто примет пакет? Нажмите на нужное устройство.</p><div class="fb"></div>`;
  const fb=$('.fb',v);fb.setAttribute('role','status');reserveFeedback(fb,'Адрес получателя совпал с адресом принтера — он забирает пакет. Остальные устройства пакет игнорируют.','Адрес на пакете не совпадает с адресом этого устройства — оно пакет отбросит.');v.onclick=e=>{const b=e.target.closest('.pc');if(!b||v.dataset.d)return;
-  if(b.dataset.a==='192.168.1.20'){b.classList.add('ok');v.dataset.d=1;setfb(fb,1,'Адрес получателя совпал с адресом принтера — он забирает пакет. Остальные устройства пакет игнорируют.');ok()}
+  if(b.dataset.a==='192.168.1.20'){b.classList.add('ok');v.dataset.d=1;v.querySelectorAll('.pc').forEach(el=>{el.setAttribute('aria-disabled','true');el.tabIndex=-1});setfb(fb,1,'Адрес получателя совпал с адресом принтера — он забирает пакет. Остальные устройства пакет игнорируют.');ok()}
   else{b.classList.add('bad');setfb(fb,0,'Адрес на пакете не совпадает с адресом этого устройства — оно пакет отбросит.')}}}});
 
 S.push({t:'Как устроен IP-адрес',x:'IPv4-адрес — это 32 бита, разбитые на четыре октета по 8 бит. Каждый бит октета имеет вес: 128, 64, 32, 16, 8, 4, 2 и 1. Если бит включён, его вес входит в сумму; сумма весов и даёт десятичное значение октета от 0 до 255. Соберите адрес 192.168.10.77, включая нужные биты в каждом октете.',
 steps:['Включайте биты щелчком и соберите все четыре октета адреса.'],
 r(v,ok){const b=Array(32).fill(0),T=[192,168,10,77];let done=0;
- v.innerHTML=`<div class="ip-heading goal">Цель: <span class="ip-value">${T.join(' . ')}</span></div><div class="oct">${[0,1,2,3].map(o=>`<div class="o"><div class="bits">${[...Array(8)].map((_,i)=>`<button class="bit" aria-label="Октет ${o+1}, вес ${128>>i}" aria-pressed="false" data-k="${o*8+i}"><i>${128>>i}</i><u>0</u></button>`).join('')}</div><div class="dec" id="d${o}">0</div></div>`).join('<span class="dot">.</span>')}</div><p class="task">Включайте биты щелчком и соберите все четыре октета адреса.</p><div class="fb"></div>`;
+ v.innerHTML=`<div class="ip-heading goal">Цель: <span class="ip-value">${T.join(' . ')}</span></div><div class="oct">${[0,1,2,3].map(o=>`<div class="o"><div class="bits">${[...Array(8)].map((_,i)=>`<button class="bit" aria-label="Октет ${o+1}, вес ${128>>i}" aria-pressed="false" data-k="${o*8+i}"><i>${128>>i}</i><u>0</u></button>`).join('')}</div><div class="dec" id="d${o}" aria-label="Октет ${o+1}: 0"><span class="dec-value">0</span><svg class="octet-check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></div></div>`).join('<span class="dot">.</span>')}</div><div class="fb"></div>`;
  const fb=$('.fb',v);reserveFeedback(fb,'Адрес собран: 192 = 128+64, 168 = 128+32+8, 10 = 8+2, 77 = 64+8+4+1. Так двоичный октет превращается в число от 0 до 255.','Собрано октетов: 3 из 4');
  v.onclick=e=>{const el=e.target.closest('.bit');if(!el||done)return;const k=+el.dataset.k;b[k]^=1;el.classList.toggle('on',!!b[k]);el.setAttribute('aria-pressed',String(!!b[k]));$('u',el).textContent=b[k];
-  let n=0;for(let o=0;o<4;o++){const x=parseInt(b.slice(o*8,o*8+8).join(''),2),d=$('#d'+o,v);d.textContent=x;const m=x===T[o];d.classList.toggle('m',m);if(m)n++}
-  if(n===4){done=1;setfb(fb,1,'Адрес собран: 192 = 128+64, 168 = 128+32+8, 10 = 8+2, 77 = 64+8+4+1. Так двоичный октет превращается в число от 0 до 255.');ok()}
+  let n=0;for(let o=0;o<4;o++){const x=parseInt(b.slice(o*8,o*8+8).join(''),2),d=$('#d'+o,v);$('.dec-value',d).textContent=x;const m=x===T[o];d.classList.toggle('m',m);d.setAttribute('aria-label','Октет '+(o+1)+': '+x+(m?', собран верно':''));if(m)n++}
+  if(n===4){done=1;v.querySelectorAll('.bit').forEach(el=>{el.setAttribute('aria-disabled','true');el.tabIndex=-1});setfb(fb,1,'Адрес собран: 192 = 128+64, 168 = 128+32+8, 10 = 8+2, 77 = 64+8+4+1. Так двоичный октет превращается в число от 0 до 255.');ok()}
   else{fb.className='fb';fb.textContent=n?'Собрано октетов: '+n+' из 4':''}}}});
 
 S.push({t:'Маска сети',x:'Маска сети показывает, какая часть IP-адреса относится к номеру сети, а какая — к номеру узла. В двоичной записи маски сначала идут единицы, затем нули: единицы обозначают сетевую часть, нули — часть узла. Префикс /24 означает 24 единицы подряд. Подвигайте ползунок и посмотрите, как меняется граница между сетью и узлом.',
 steps:['Подвигайте ползунок и посмотрите, как меняется граница между сетью и узлом.','Ответьте на вопрос о префиксе маски.'],
 r(v,ok){const A=[192,168,10,77],bt=ipbits(A);
- v.innerHTML=`<div class="ip-heading"><span class="ip-value">192.168.10.77</span></div>${LEG}<div id="cl"></div><div class="row"><small>Префикс</small><span class="val" id="pp"></span></div><div class="row"><small>Маска</small><span class="val" id="mm"></span></div><input type="range" min="8" max="30" value="24" id="sl" aria-label="Префикс маски"><div class="fb"></div>`;
- const up=()=>{const p=+$('#sl',v).value;$('#cl',v).innerHTML=cells(bt,p);$('#pp',v).textContent='/'+p;$('#mm',v).textContent=mo(p).join('.')};up();$('#sl',v).oninput=up;
+ v.innerHTML=`<div class="ip-heading"><span class="ip-value">192.168.10.77</span></div>${LEG}<div id="cl"></div><div class="range-row"><div class="readouts"><div class="row"><small>Префикс</small><span class="val" id="pp"></span></div><div class="row"><small>Маска</small><span class="val" id="mm"></span></div></div><input type="range" min="8" max="30" value="24" id="sl" aria-label="Префикс маски"></div><div class="fb"></div>`;
+ const up=()=>{const p=+$('#sl',v).value;paintCells($('#cl',v),bt,p);paintRange($('#sl',v));$('#pp',v).textContent='/'+p;$('#mm',v).textContent=mo(p).join('.')};up();$('#sl',v).oninput=up;
  quiz(v,'Маска 255.255.255.192.<br class="compact-break"> Какой у неё префикс?',['/24','/25','/26','/27'],2,'192 = <code>11000000</code> — две единицы. 24 + 2 = <b>/26</b>.','Переведите последний октет 192 в двоичную запись и посчитайте единицы, затем прибавьте 24.',ok)}});
 
 S.push({t:'Три особых адреса',x:'В каждой сети есть два адреса, которые нельзя назначить обычным устройствам. Первый адрес, где все биты узла равны нулю, обозначает саму сеть. Последний адрес, где все биты узла равны единице, — широковещательный (broadcast): пакет на него получают все устройства сети. Остальные адреса выдаются узлам. Нажмите на блоки, чтобы увидеть пояснения.',
 steps:['Нажмите на блоки адресов и прочитайте пояснения.','Определите широковещательный адрес в сети /24.'],
-r(v,ok){v.innerHTML=`<div class="ip-heading">Сеть <span class="ip-value">192.168.10.0/24</span></div><div class="ribbon" style="margin-top:10px"><button data-i="0">.0<br>сеть</button><button data-i="1">.1 … .254<br>узлы</button><button data-i="2">.255<br>broadcast</button></div><div class="fb" id="inf" style="min-height:44px">Нажмите на любой блок.</div>`;
+r(v,ok){v.innerHTML=`<div class="ip-heading">Сеть <span class="ip-value">192.168.10.0/24</span></div><div class="ribbon" style="margin-top:10px"><button data-i="0">${icon('network')}<span class="ribbon-value">.0</span><span class="ribbon-label">сеть</span></button><button data-i="1">${icon('nodes')}<span class="ribbon-value">.1 … .254</span><span class="ribbon-label">узлы</span></button><button data-i="2">${icon('broadcast')}<span class="ribbon-value">.255</span><span class="ribbon-label">broadcast</span></button></div><div class="fb" id="inf" style="min-height:44px">Нажмите на любой блок.</div>`;
  const T=['<b>Адрес сети</b>: в части узла все нули. Им обозначают всю сеть целиком, устройству его не дают.','<b>Адреса узлов</b>: их выдают компьютерам, принтерам, телефонам.','<b>Broadcast</b>: в части узла все единицы. Пакет на этот адрес получают все устройства сети. Устройству его не дают.'];
  const info=stableCopy($('#inf',v),T);v.querySelectorAll('.ribbon button').forEach(b=>b.setAttribute('aria-pressed','false'));v.onclick=e=>{const b=e.target.closest('.ribbon button');if(b){info.innerHTML=T[b.dataset.i];v.querySelectorAll('.ribbon button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}};
  quiz(v,'Какой адрес широковещательный в сети 10.0.5.0/24?',['10.0.5.0','10.0.5.1','10.0.5.254','10.0.5.255'],3,'В части узла (последний октет) все единицы: <code>11111111</code> = 255.','Широковещательный адрес — последний в сети: все биты узла равны 1.',ok)}});
 
 S.push({t:'AND и адрес сети',x:'Чтобы получить адрес сети, нужно выполнить побитовое И (AND) между IP-адресом и маской. Результат равен 1 только тогда, когда оба бита равны 1; во всех остальных случаях получается 0. Поэтому нули маски «гасят» биты узла, а единицы сохраняют сетевую часть. Выберите префикс, посмотрите на вычисление для последнего октета и найдите адрес сети для адреса 192.168.10.150 с префиксом /27.',
 steps:['Выберите префикс и посмотрите, как AND даёт адрес сети.','Вычислите адрес сети для 192.168.10.150/27.'],
-r(v,ok){v.innerHTML=`<div class="ip-heading">Адрес <span class="ip-value">192.168.10.77</span></div><div style="color:var(--mut);margin-top:4px">Смотрим последний октет.</div><div class="opts" id="pb"></div><div id="tb" style="margin-top:12px"></div><div class="mono val" id="rs"></div>`;
- const m=p=>{const k=mo(p)[3],r=77&k;$('#tb',v).innerHTML=`<div class="row and-row"><small>адрес</small><span class="g">${bin(77).split('').map(c=>`<span class="c ${c==1?'n':'h'}" style="background:var(--card);border:1px solid var(--soft)">${c}</span>`).join('')}</span><span>= 77</span></div><div class="row and-row"><small>маска /${p}</small><span class="g">${bin(k).split('').map(c=>`<span class="c ${c==1?'n':'h'}">${c}</span>`).join('')}</span><span>= ${k}</span></div><div class="row and-row"><small>AND</small><span class="g">${bin(r).split('').map(c=>`<span class="c n" style="background:var(--ink);color:var(--card);border-color:var(--ink)">${c}</span>`).join('')}</span><span>= ${r}</span></div>`;$('#rs',v).textContent='Сеть: 192.168.10.'+r};
- $('#pb',v).innerHTML=[25,26,27,28].map(p=>`<button data-p="${p}">/${p}</button>`).join('');
+r(v,ok){v.innerHTML=`<div class="ip-heading">Адрес <span class="ip-value">192.168.10.77</span></div><div style="color:var(--mut);margin-top:4px">Смотрим последний октет.</div><div class="chips scenario-group" id="pb" style="--scenario-count:4"></div><div id="tb" style="margin-top:12px"></div><div id="rs"><span>Сеть:</span> <span class="ip-value" id="rs-address"></span></div>`;
+ const m=p=>{const k=mo(p)[3],r=77&k;$('#tb',v).innerHTML=`<div class="row and-row"><small>адрес</small><span class="g">${bin(77).split('').map(c=>`<span class="c neutral">${c}</span>`).join('')}</span><span>= 77</span></div><div class="row and-row"><small>маска /${p}</small><span class="g">${bin(k).split('').map(c=>`<span class="c ${c==1?'n':'h'}">${c}</span>`).join('')}</span><span>= ${k}</span></div><div class="row and-row"><small>AND</small><span class="g">${bin(r).split('').map(c=>`<span class="c result">${c}</span>`).join('')}</span><span>= ${r}</span></div>`;$('#rs-address',v).textContent='192.168.10.'+r};
+ $('#pb',v).innerHTML=[25,26,27,28].map(p=>`<button class="chip scenario" data-p="${p}">/${p}</button>`).join('');
  const select=p=>{m(p);v.querySelectorAll('#pb button').forEach(b=>{const active=+b.dataset.p===p;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))})};$('#pb',v).onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.p)};select(26);
  ask(v,'Найдите адрес сети для<br class="compact-break"> 192.168.10.150 с префиксом&nbsp;/27.','192.168.10.128','150 = <code>10010110</code>, маска /27 → последний октет <code>11100000</code>. AND даёт <code>10000000</code> = 128.','Запишите 150 и 224 (маска /27 в последнем октете) в двоичном виде и выполните AND по битам.',ok,'192.168.10.?')}});
 
 S.push({t:'Сколько адресов в сети',x:'Если в адресе h бит отведено под номер узла, то всего в сети 2ʰ адресов. Два из них зарезервированы: адрес самой сети и широковещательный адрес, поэтому для устройств остаётся 2ʰ − 2 адреса. Подвигайте ползунок: он показывает, как с изменением префикса меняется число бит узла и количество доступных адресов.',
 steps:['Подвигайте ползунок и посмотрите, как меняются число бит узла и количество адресов.','Посчитайте число адресов для узлов в сети с маской 255.255.255.224.'],
-r(v,ok){v.innerHTML=`<div class="row"><small>Префикс</small><span class="val" id="p6"></span></div><input type="range" min="16" max="30" value="26" id="s6" aria-label="Префикс сети"><div class="bar" id="br"></div><div id="nm" class="mono"></div>`;
- const up=()=>{const p=+$('#s6',v).value,h=32-p,t=2**h;$('#p6',v).textContent='/'+p+'  (бит узла: '+h+')';$('#br',v).innerHTML=`<i style="flex:0 0 6px;background:var(--net)"></i><i style="flex:1;background:var(--host)"></i><i style="flex:0 0 6px;background:#E85416"></i>`;$('#nm',v).innerHTML=`Всего: 2<sup>${h}</sup> = <b>${t.toLocaleString('ru')}</b><br>Узлам: ${t.toLocaleString('ru')} − 2 = <b>${(t-2).toLocaleString('ru')}</b>`};up();$('#s6',v).oninput=up;
+r(v,ok){v.innerHTML=`<div class="range-row"><div class="readouts"><div class="row"><small>Префикс</small><span class="val" id="p6"></span></div></div><input type="range" min="16" max="30" value="26" id="ip-prefix-count" aria-label="Префикс сети"></div><div class="addr-meter" id="br" role="img" aria-label="Распределение адресов"><i></i><i></i><i></i></div><div class="addr-key"><span class="network-key">Сеть <b>1</b></span><span class="host-key">Узлы <b id="meter-hosts"></b></span><span class="broadcast-key">Broadcast <b>1</b></span></div><div id="nm" class="counts"><div class="reading"><small>${icon('grid')} Всего</small><div class="calc" id="count-total"></div></div><div class="reading primary"><small>${icon('nodes')} Узлам</small><div class="calc" id="count-hosts"></div></div></div>`;
+ const up=()=>{const p=+$('#ip-prefix-count',v).value,h=32-p,t=2**h;paintRange($('#ip-prefix-count',v));$('#p6',v).textContent='/'+p+'  (бит узла: '+h+')';const meter=$('#br',v);meter.children[1].style.flexGrow=String(t-2);meter.setAttribute('aria-label',`Распределение адресов: 1 адрес сети, ${t-2} адресов узлов и 1 широковещательный адрес`);$('#meter-hosts',v).textContent=(t-2).toLocaleString('ru');$('#count-total',v).innerHTML=`2<sup>${h}</sup> = <b>${t.toLocaleString('ru')}</b>`;$('#count-hosts',v).innerHTML=`${t.toLocaleString('ru')} − 2 = <b>${(t-2).toLocaleString('ru')}</b>`};up();$('#ip-prefix-count',v).oninput=up;
  ask(v,'Сколько адресов можно назначить узлам в сети с маской 255.255.255.224?','30','224 = <code>11100000</code> → префикс /27 → 5 бит узла. 2⁵ = 32, минус сеть и broadcast = <b>30</b>.','Сначала найдите префикс по маске, затем h = 32 − префикс, ответ 2ʰ − 2.',ok,'число')}});
 
 S.push({t:'Одна сеть или разные',x:'Два узла находятся в одной сети, если после применения маски к их IP-адресам получается одинаковый адрес сети. Если адреса сети различаются, узлы находятся в разных сетях и для связи между ними нужен маршрутизатор. Выберите пару адресов и сравните результаты.',
 steps:['Выберите пару адресов и сравните результаты.','Ответьте, находятся ли указанные узлы в одной сети.'],
 r(v,ok){const pr=[['192.168.1.130','192.168.1.200',25],['192.168.1.100','192.168.1.130',25],['10.0.4.9','10.0.7.9',22]];
- v.innerHTML=`<div class="opts" id="pp7"></div><div id="dg" style="margin-top:14px"></div>`;
+ v.innerHTML=`<div class="chips scenario-group" id="pp7" style="--scenario-count:3"></div><div id="dg" style="margin-top:14px"></div>`;
  const diagram=i=>{const [a,b,p]=pr[i],A=P(a+'/'+p),B=P(b+'/'+p),na=(A.ip&msk(p))>>>0,nb=(B.ip&msk(p))>>>0,same=na===nb;
-  return `<div class="mono">маска /${p} (${mo(p).join('.')})</div><div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">`+(same?`<div class="cloud">сеть ${D(na)}/${p}<br><span class="pcx">${a}</span><span class="pcx">${b}</span><br>Одна сеть: маршрутизатор не нужен</div>`:`<div class="cloud">сеть ${D(na)}<br><span class="pcx">${a}</span></div><div class="rt">маршрутизатор</div><div class="cloud">сеть ${D(nb)}<br><span class="pcx">${b}</span></div>`)+'</div>'};
- $('#pp7',v).innerHTML=pr.map((x,i)=>`<button data-i="${i}">${keepIP(x[0])} и&nbsp;${keepIP(x[1])}</button>`).join('');
+  return `<div class="network-caption">${icon('mask')} <span>Маска</span> <span class="ip-token">/${p} (${mo(p).join('.')})</span></div><div class="network-diagram ${same?'is-same':'is-different'}">`+(same?`<div class="cloud"><div class="network-title">${icon('network')} сеть <span class="ip-token">${D(na)}/${p}</span></div><div class="network-devices"><span class="pcx">${icon('laptop')}${a}</span><span class="pcx">${icon('phone')}${b}</span></div>Одна сеть: маршрутизатор не нужен</div>`:`<div class="cloud"><div class="network-title">${icon('network')} сеть <span class="ip-token">${D(na)}</span></div><span class="pcx">${icon('laptop')}${a}</span></div><div class="rt">${icon('router')} маршрутизатор</div><div class="cloud"><div class="network-title">${icon('network')} сеть <span class="ip-token">${D(nb)}</span></div><span class="pcx">${icon('phone')}${b}</span></div>`)+'</div>'};
+ $('#pp7',v).innerHTML=pr.map((x,i)=>`<button class="chip scenario" data-i="${i}">${keepIP(x[0])} и&nbsp;${keepIP(x[1])}</button>`).join('');
  const dg=stableCopy($('#dg',v),pr.map((_,i)=>diagram(i)));const show=i=>{dg.innerHTML=diagram(i);v.querySelectorAll('#pp7 button').forEach(b=>{const active=+b.dataset.i===i;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))})};$('#pp7',v).onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(0);
  quiz(v,'192.168.5.70 и&nbsp;192.168.5.90,<br class="compact-break"> маска 255.255.255.192.<br class="compact-break"> Это одна сеть?',['Да, одна сеть','Нет, разные сети'],0,'70 AND 192 = 64 и 90 AND 192 = 64. Адреса сети совпали — обе машины в сети 192.168.5.64.','Найдите адрес сети для каждого узла: последний октет AND 192 (<code>11000000</code>). Совпали ли результаты?',ok)}});
 
 S.push({t:'Python и IP',x:'Модуль ipaddress из стандартной библиотеки Python умеет выполнять все эти вычисления автоматически. Введите адрес с префиксом, и программа покажет адрес сети, маску, широковещательный адрес и число адресов для узлов. Сравните результат с тем, что считали вручную.',
 steps:['Измените адрес с префиксом и сравните результат с ручным расчётом.','Ответьте на вопрос о принадлежности адреса сети.'],
-r(v,ok){v.innerHTML=`<input class="inp" id="ia" aria-label="IP-адрес с префиксом" value="192.168.10.77/26" style="width:100%"><div class="code-frame"><pre class="py" id="py"></pre><pre class="py code-reserve" aria-hidden="true"></pre></div>`;
+r(v,ok){v.innerHTML=`<div class="python-layout"><input class="inp" id="ia" aria-label="IP-адрес с префиксом" value="192.168.10.77/26"><div class="code-frame"><pre class="py" id="py" aria-label="Код Python" tabindex="0"></pre><pre class="py code-reserve" aria-hidden="true"></pre></div><p>strict=False нужен, когда в адресе заданы биты узла: иначе ip_network выдаст ValueError.<br><br>В обычной подсети исключаем два адреса. Для /31 (соединение двух узлов) доступны оба, а /32 обозначает один адрес.</p></div>`;
  const frame=$('.code-frame',v),preview=$('#py',v),reserve=$('.code-reserve',v),input=$('#ia',v);
  const code=(address,values,compact)=>{
   const head=compact?`from ipaddress import (\n    ip_network, ip_address\n)\nnet = ip_network(\n    '${address}',\n    strict=False\n)`:`from ipaddress import ip_network, ip_address\nnet = ip_network('${address}', strict=False)`;
-  const fields=['print(net.network_address)','print(net.netmask)','print(net.broadcast_address)','print(net.num_addresses - 2)'];
-  return head+'\n'+fields.map((line,i)=>line+(compact?'\n': ' '.repeat(Math.max(1,33-line.length)))+`<em># ${values[i]}</em>`).join('\n')
+  const reserved=compact?'reserved = (\n    2 if net.prefixlen < 31 else 0\n)':'reserved = 2 if net.prefixlen < 31 else 0';
+  const fields=['print(net.network_address)','print(net.netmask)','print(net.broadcast_address)','print(net.num_addresses - reserved)'];
+  return head+'\n'+reserved+'\n'+fields.map((line,i)=>line+(compact?'\n': ' '.repeat(Math.max(1,33-line.length)))+`<em># ${values[i]}</em>`).join('\n')
  };
  let compact=null;
  const up=()=>{
   const narrow=frame.clientWidth<440;
   if(compact!==narrow){compact=narrow;reserve.innerHTML=code('255.255.255.255/32',['255.255.255.255','255.255.255.255','255.255.255.255','4294967294'],compact)}
-  const x=P(input.value);if(!x){preview.textContent='Введите адрес вида 192.168.10.77/26';return}
+  const x=P(input.value);if(!x){input.setAttribute('aria-invalid','true');preview.textContent='ValueError: некорректный IPv4-адрес.\nВведите адрес с префиксом /0–/32\nбез ведущих нулей в октетах.';return}input.removeAttribute('aria-invalid')
   const m=msk(x.p),n=(x.ip&m)>>>0,bc=(n|(~m>>>0))>>>0,t=2**(32-x.p);
-  preview.innerHTML=code(input.value.trim(),[D(n),D(m),D(bc),Math.max(t-2,0)],compact);highlightPython(preview)
+  preview.innerHTML=code(input.value.trim(),[D(n),D(m),D(bc),t-(x.p<31?2:0)],compact);highlightPython(preview)
  };
  up();input.oninput=up;
  new ResizeObserver(()=>{if(v.isConnected&&(frame.clientWidth<440)!==compact)up()}).observe(frame);
- v.insertAdjacentHTML('beforeend','<p style="color:var(--mut);font-size:var(--fs-hint)">strict=False нужен, когда в адресе заданы биты узла: иначе ip_network выдаст ValueError.</p>');
+
  quiz(v,'Что выведет?<code class="code-question">print(<wbr>ip_address("10.0.0.200")<wbr> in ip_network("10.0.0.0/25"))</code>',['True','False','Ошибка'],1,'/25 — это адреса 10.0.0.0 … 10.0.0.127. Число 200 за этими границами, поэтому <b>False</b>.','Сеть /25 содержит 128 адресов: от .0 до .127. Попадает ли в неё .200?',ok)}});
 
 S.push({t:'Финальная задача',x:'Проверьте всё вместе на одном адресе. Узел имеет IP-адрес 172.16.53.141 и маску 255.255.255.192. Нужно последовательно найти адрес сети, широковещательный адрес и количество адресов, доступных узлам.',
 steps:['Найдите адрес сети.','Найдите широковещательный адрес.','Посчитайте количество адресов, доступных узлам.'],
 r(v,ok){
- v.innerHTML='<div class="ip-heading final"><span class="ip-value">172.16.53.141</span><br><span class="ip-value">255.255.255.192</span></div><div class="seq-steps"></div><div class="seq-actions"><button type="button" class="nav" disabled>Следующий вопрос →</button></div>';
+ v.innerHTML=`<div class="final-work"><div class="ip-heading final"><div class="reading"><small>${icon('laptop')} IP-адрес</small><span class="ip-value">172.16.53.141</span></div><div class="reading"><small>${icon('mask')} Маска</small><span class="ip-value">255.255.255.192</span></div></div><div class="final-questions"><div class="seq-steps"></div><div class="seq-actions"><button type="button" class="btn p" disabled>Следующий вопрос →</button></div></div></div>`;
  const questions=$('.seq-steps',v),advance=$('.seq-actions button',v);let step=0;
  const f=()=>{advance.disabled=false;if(step===2)advance.textContent='Посмотреть результат →'};
  ask(questions,'1. Адрес сети?','172.16.53.128','141 = <code>10001101</code>, 192 = <code>11000000</code>; AND = <code>10000000</code> = 128.','Последний октет: 141 AND 192. Первые три октета не меняются.',f,'172.16.53.?');
  ask(questions,'2. Широковещательный адрес?','172.16.53.191','Маска /26: 6 бит узла. Все они равны 1: 128 + 63 = 191.','В части узла (последние 6 бит) поставьте единицы. Это 128 + 63.',f,'172.16.53.?');
  ask(questions,'3. Сколько адресов доступно узлам?','62','2⁶ − 2 = 64 − 2 = 62.','Бит узла: 32 − 26 = 6. Ответ 2⁶ − 2.',f,'число');
- questions.insertAdjacentHTML('beforeend','<div class="q"><div class="fb good" id="end">Все три ответа верны. Порядок решения: применить маску к адресу операцией AND, определить границы сети и подсчитать число узлов.</div></div>');
+ questions.insertAdjacentHTML('beforeend',`<div class="q"><div class="fb good" id="end">${icon('check')}<span>Все три ответа верны. Порядок решения: применить маску к адресу операцией AND, определить границы сети и подсчитать число узлов.</span></div></div>`);
  const show=(focus=false)=>{Array.from(questions.children).forEach((q,i)=>{q.classList.toggle('is-current',i===step);q.inert=i!==step;q.setAttribute('aria-hidden',String(i!==step))});advance.disabled=true;
   if(step===3){advance.style.visibility='hidden';ok()}
   if(focus){const title=questions.children[step].querySelector('b,#end');title.tabIndex=-1;title.focus({preventScroll:true})}
@@ -330,10 +594,12 @@ r(v,ok){
  }});
 
 let cur=0,unlocked=0;const dn=Array(S.length).fill(0),cachedViews=[];
-const dots=$('#dots');
+const dots=$('#dots'),toggle=$('#nav-toggle');
+toggle.onclick=()=>{const collapsed=$('#nav').classList.toggle('collapsed');$('#tm').classList.toggle('nav-collapsed',collapsed);toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',collapsed?'Развернуть содержание':'Свернуть содержание');$('span[aria-hidden]',toggle).textContent=collapsed?'▸':'◂';if(!collapsed)requestAnimationFrame(visibleScene)};
+function visibleScene(){const active=dots.children[cur];if(!active||!dots.clientWidth||dots.scrollWidth<=dots.clientWidth)return;const r=active.getBoundingClientRect(),dr=dots.getBoundingClientRect();if(r.left<dr.left)dots.scrollLeft+=r.left-dr.left;else if(r.right>dr.right)dots.scrollLeft+=r.right-dr.right}
 S.forEach((scene,i)=>{
  const button=document.createElement('button');button.type='button';
- button.dataset.scene=i;button.title=scene.t;button.setAttribute('aria-label',scene.t);
+ button.dataset.scene=i;button.title=scene.t;button.setAttribute('aria-label',scene.t);button.innerHTML=`<b>${i+1}</b><span>${scene.t}</span>`;
  button.onclick=()=>go(i,'navigation');dots.append(button);
 });
 function highlightPython(pre){
@@ -354,38 +620,50 @@ function highlightPython(pre){
 function go(i, source='footer'){
  if(i<0 || i>=S.length || (source!=='initial' && (i===cur || i>unlocked))) return;
  if(source==='initial')unlocked=i;
- cur=i;$('main').dataset.scene=i;const s=S[i];
- $('#left').innerHTML=`<h2 class="scene-title">${s.t}</h2><h3>Объяснение</h3><p>${keepIP(s.x)}</p>
-  <hr><h3>Что сделать</h3>${s.steps.length===1?`<p>${keepIP(s.steps[0])}</p>`:`<ol>${s.steps.map(step=>`<li>${keepIP(step)}</li>`).join('')}</ol>`}`;
+ cur=i;$('#card').dataset.scene=i;const s=S[i];
+ $('#scene-title').innerHTML=`<em>${String(i+1).padStart(2,'0')}</em>${s.t}`;
+ $('#left').innerHTML=`<section><p>${keepIP(s.x)}</p></section><section class="directions"><h3>Что сделать</h3>${s.steps.length===1?`<p>${keepIP(s.steps[0])}</p>`:`<ol>${s.steps.map(step=>`<li>${keepIP(step)}</li>`).join('')}</ol>`}</section>`;
  const current=$('#vis');
  if(cachedViews[i]){
   if(current!==cachedViews[i])current.replaceWith(cachedViews[i]);
  }else{
   const nv=current.cloneNode(false);nv.innerHTML='';nv.removeAttribute('data-d');current.replaceWith(nv);cachedViews[i]=nv;
   s.r(nv,()=>{dn[i]=1;upd()});
+  const lab=document.createElement('section');lab.className='ip-lab'+(i===1?' bits-lab':'')+(i===8?' final-lab':'');
+  lab.setAttribute('aria-label','Рабочая область');const children=[...nv.children];nv.prepend(lab);
+  if(i===0){const task=nv.querySelector('.task');if(task)nv.querySelector('.pcs').before(task)}
+  for(const el of [...nv.children]){if(el===lab||el.matches('.q,.feedback-slot'))continue;lab.appendChild(el)}
 
  }
+ if(source!=='initial')$('#bar').classList.add('is-ready');
  upd();
- const hash=`#s${i+1}`;if(location.hash!==hash)history.replaceState(history.state,'',hash);
- if(source!=='initial'){const title=$('#left .scene-title');title.tabIndex=-1;title.focus({preventScroll:true})}
+ sceneNavigation.finish(i,source,{anchor:$('.main'),heading:$('#scene-title'),nav:dots});
 }
 function upd(){
  if(dn[cur])unlocked=Math.max(unlocked,Math.min(cur+1,S.length-1));
  Array.from(dots.children).forEach(button=>{
   const i=Number(button.dataset.scene);
   button.disabled=i>unlocked;
-  button.classList.toggle('c',i===cur);button.classList.toggle('d',!!dn[i]&&i!==cur);
+  button.classList.toggle('on',i===cur);button.classList.toggle('seen',!!dn[i]&&i!==cur);
   if(i===cur)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
   button.setAttribute('aria-label',S[i].t+(dn[i]?' — выполнено':button.disabled?' — пока недоступно':''));
  });
  const last=cur===S.length-1,complete=last&&!!dn[cur];
- $('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||last;$('#next').textContent=complete?'✓ Завершено':last?'Конец':'Дальше →';$('#next').classList.toggle('complete',complete);
+ $('#bar').style.setProperty('--scene-progress',String((cur+1)/S.length));$('#back').disabled=cur===0;$('#next').disabled=!dn[cur]||last;$('#next').hidden=last;$('#next').textContent='Дальше →';
  $('#hint').textContent=complete?'Разбор завершён':S[cur].intro?'Прочитайте условие, затем нажмите «Дальше»':dn[cur]?'Верно — можно двигаться дальше':'Выполните задание, чтобы перейти дальше'
 }
 $('#next').onclick=()=>go(cur+1);$('#back').onclick=()=>go(cur-1);
 const fsBtn=$('#fs');
-if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():($('#site-page-content')||document.documentElement).requestFullscreen();
+if(document.fullscreenEnabled&&top===self)fsBtn.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
 else fsBtn.hidden=true;
-document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';fsBtn.title=label;fsBtn.setAttribute('aria-label',label)});
+document.addEventListener('fullscreenchange',()=>{const label=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';fsBtn.title=label;fsBtn.setAttribute('aria-label',label);fsBtn.textContent=document.fullscreenElement?'×':'⛶'});
+document.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)||!e.target.matches('.bit,.scenario'))return;
+ const group=e.target.closest('.bits,.scenario-group'),buttons=[...group.querySelectorAll('button')],i=buttons.indexOf(e.target);
+ if(e.target.getAttribute('aria-disabled')==='true')return;
+ const cols=getComputedStyle(group).gridTemplateColumns.split(' ').length;
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
+ if(e.target.matches('.bit')||e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();buttons[i+step]?.focus({preventScroll:true})}
+});
 go(sceneNavigation.initial(S.length),'initial');
 </script></body></html>
