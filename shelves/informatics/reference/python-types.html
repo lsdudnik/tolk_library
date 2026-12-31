@@ -208,7 +208,7 @@
 
     .main {
       min-width: 0;
-      /* Запас прокрутки для коротких сцен самопроверки. */
+      /* Запас прокрутки для коротких сцен. */
       min-height: calc(100dvh - 12px);
       scroll-margin-top: 12px
     }
@@ -715,6 +715,272 @@
         transition: none !important
       }
     }
+
+    /* Python reference pilot: shared material shell, calm code and stable model. */
+    :root {
+      --bg:color-mix(in srgb,#52555A 65%,#F5F5F5);
+      --pattern:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2352555A%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2824%2024%29%22%3E%3Crect%20width%3D%2242%22%20height%3D%2228%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M8%209l6%205-6%205m13%200h11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28146%2016%29%22%3E%3Cpath%20d%3D%22M15%209v10M15%2019H0v10m15-10h15v10%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%224%22%20r%3D%225%22%2F%3E%3Ccircle%20cy%3D%2234%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2234%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28252%2024%29%22%3E%3Crect%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Crect%20y%3D%2213%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3Crect%20y%3D%2226%22%20width%3D%2232%22%20height%3D%229%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2828%20110%29%22%3E%3Crect%20x%3D%228%22%20width%3D%2228%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M22%2016v10m0%2022v9M22%2026l16%2011-16%2011L6%2037z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28145%20110%29%22%3E%3Cpath%20d%3D%22M8%200H3v32h5m22-32h5v32h-5M12%209h14m-14%207h9m-9%207h14%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28257%20111%29%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%228%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2230%22%20r%3D%225%22%2F%3E%3Cpath%20d%3D%22M5%208h14M3%2013l6%2012m12-12-6%2012%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20font-family%3D%22monospace%22%20font-size%3D%2212%22%20fill%3D%22%2352555A%22%20fill-opacity%3D%22.17%22%3E%3Ctext%20x%3D%2286%22%20y%3D%2287%22%3E0101%3C%2Ftext%3E%3Ctext%20x%3D%22212%22%20y%3D%2286%22%3Ef%28n%29%3C%2Ftext%3E%3Ctext%20x%3D%2226%22%20y%3D%22199%22%3E0b101%3C%2Ftext%3E%3Ctext%20x%3D%22131%22%20y%3D%22190%22%3E%5B%20i%20%5D%3C%2Ftext%3E%3Ctext%20x%3D%22243%22%20y%3D%22199%22%3E%26lt%3B%2F%26gt%3B%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      --card:color-mix(in srgb,#52555A 7%,#F5F5F5);--sheet:#fff;--ok:#8A9A6B;--olive-panel:rgba(138,154,107,.18);
+      --focus:#303236;--step-orange:#F68352;--rose:#B58B95;
+      --bd:rgba(48,50,54,.14);
+    }
+    body,body.material-page,.tm:fullscreen{background-color:var(--bg);background-image:var(--pattern);background-size:320px 224px}
+    .tm{width:min(1440px,calc(100% - 48px));grid-template-columns:256px minmax(0,1fr);gap:24px;transition:none}
+    .tm.nav-collapsed{grid-template-columns:48px minmax(0,1fr);gap:24px}
+    .tm:fullscreen{width:100%;padding:24px}
+    #nav{padding:4px;background:rgba(245,245,245,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:10px}
+    .nav-toggle{font:600 var(--fs-hint)/1.5 var(--body);border:1px solid transparent;background:transparent;border-radius:6px;min-height:44px}
+    #nav .nav-toggle:hover{background:rgba(255,255,255,.40)}
+    .nav-toggle .label{font:inherit;font-weight:700}
+    #nav .nav-list>button{min-height:44px;font:500 var(--fs-hint)/1.4 var(--body);padding:7px 10px;transition:background-color .16s,color .16s}
+    #nav .nav-list>button b{flex:0 0 28px;height:28px;border:1px solid transparent;background:rgba(255,255,255,.55);border-radius:50%;font:600 var(--fs-hint) var(--mono);color:var(--ink)}
+    #nav .nav-list>button.on{background:#fff;border-color:transparent}
+    #nav .nav-list>button.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+    #nav .nav-list>button.seen b{background:#fff;border-color:rgba(48,50,54,.25);color:var(--ink)}
+    #nav .nav-list>button:hover{background:rgba(245,245,245,.7)}
+    #nav .nav-list>button:active,.nav-toggle:active{transform:scale(.98)}
+    .pbar i{width:100%;transform:scaleX(var(--scene-progress,0));transform-origin:left center;transition:none}
+    .pbar i.is-ready{transition:transform .18s ease-out}
+    .card{border:0;border-radius:16px;padding:clamp(16px,3vw,32px);animation:none;min-height:calc(100svh - 190px)}
+    .card h1{margin:0 48px 16px 0;font:500 clamp(22px,3.2vw,var(--fs-title))/1.2 var(--head);letter-spacing:-.035em;overflow-wrap:normal}
+    .card h1[tabindex="-1"]:focus{outline:none}
+    .card h2{font:500 var(--fs-body)/1.35 var(--head);letter-spacing:-.02em;margin:0 0 12px}
+    .scene-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,1fr);gap:16px;align-items:start;margin-bottom:24px}
+    .lead{font:400 var(--fs-body)/1.55 var(--body);margin:0;color:var(--ink)}
+    .like{margin:0;padding:12px 14px;border:0;border-radius:10px;background:var(--olive-panel);font:400 var(--fs-hint)/1.55 var(--body)}
+    .key-acc{color:var(--ink);font-weight:650}
+    .btn,.icon-full{border:1px solid var(--bd);border-radius:10px;background:white;font:500 var(--fs-body)/1.4 var(--body);padding:10px 14px;min-height:44px;transition:background-color .16s,color .16s,border-color .16s}
+    .icon-full{padding:0;font:500 20px/1 var(--mono);top:clamp(16px,3vw,32px);right:clamp(16px,3vw,32px)}
+    .btn.sec{color:var(--ink);background:white;border-color:var(--bd)}
+    .btn.p,.btn.sec.on{background:var(--ink);border-color:var(--ink);color:white}
+    .btn:not(:disabled):hover,.icon-full:hover{transform:none;background:#E9EAEB}
+    .btn.p:hover{background:var(--mut);color:white}
+    .btn:not(:disabled):active,.icon-full:active{transform:scale(.98);transition:transform .08s ease-out}
+    .btn:focus-visible,.icon-full:focus-visible,.nav-toggle:focus-visible,#nav .nav-list>button:focus-visible,input:focus-visible,pre:focus-visible,.tw:focus-visible{outline-color:var(--mut)}
+    .step-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-template-areas:"code model" "create model";grid-template-rows:auto auto;gap:16px;align-items:start;align-content:start}
+    .step-code,.step-model,.creation{min-width:0}.step-code{grid-area:code}.step-model{grid-area:model}.creation{grid-area:create}
+    pre{margin:0;background:var(--ink);padding:12px 0;border-radius:12px;font:400 var(--fs-code)/1.5 var(--mono);min-width:0;max-width:100%;overscroll-behavior-x:contain}
+    pre code{display:block;font:inherit}
+    pre .code-line{display:block;padding:0 14px;min-width:max-content}
+    pre .code-line.cur{background:rgba(246,131,82,.14);box-shadow:inset 3px 0 var(--step-orange)}
+    pre .py-token{display:inline;padding:0;min-width:0}
+    .py-kw{color:color-mix(in srgb,#B58B95 65%,white)}
+    .py-fn{color:color-mix(in srgb,#F68352 70%,white)}
+    .py-num,.py-comment{color:color-mix(in srgb,#8A9A6B 65%,white)}
+    .py-string{color:#D8D6C9}
+    .stage{display:grid;grid-template:1fr/minmax(0,1fr);align-items:stretch;justify-content:stretch;gap:0;background:#F5F5F5;border:0;border-radius:12px;min-height:212px;padding:16px;min-width:0}
+    .stage-frame{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+    .stage-frame[aria-hidden=true],.step-feedback>[aria-hidden=true]{visibility:hidden;pointer-events:none}
+    .line{gap:6px;min-height:44px}
+    .line>b{font:600 var(--fs-body)/1.4 var(--mono);color:var(--mut);min-width:0;overflow-wrap:anywhere}
+    .stage .line:has(>b)>.it:only-of-type{min-width:min(72px,100%);font-size:24px;padding:12px 16px}
+    .it{display:inline-block;min-width:48px;max-width:100%;padding:10px 12px;text-align:center;background:white;color:var(--ink);border-radius:8px;border:1px solid transparent;font:600 20px/1.35 var(--mono);overflow-wrap:anywhere;transition:background-color .16s,color .16s}
+    .it small{font:400 var(--fs-meta)/1.3 var(--mono);color:var(--mut);opacity:1}
+    .it.hot{background:rgba(246,131,82,.22);color:var(--ink);border-color:rgba(246,131,82,.45);box-shadow:none}
+    .it.bad{background:rgba(181,139,149,.20);color:var(--ink);border-color:rgba(181,139,149,.45);box-shadow:none;animation:none}
+    .it.ok{background:rgba(138,154,107,.22);color:var(--ink)}
+    .brick .it{border:1px solid transparent;border-radius:6px;margin:0;padding-inline:10px}
+    .brick .it.hot{border-color:rgba(246,131,82,.45)}
+    .shelf .line,.glass .line{border:0;padding:8px;background:rgba(48,50,54,.055);border-radius:10px}
+    .shelf .it:not(.hot):not(.bad),.glass .it:not(.hot):not(.bad){background:white}
+    .glass .line{background:rgba(138,154,107,.12)}
+    .locker .it{border-top:1px solid transparent}
+    .bag .it{border-radius:999px}
+    .step-layout .step-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+    .step-controls .btn{margin:0;min-width:0;min-height:48px;padding:8px 10px;font-size:var(--fs-hint);text-align:center;white-space:normal}
+    .step-feedback{display:grid;margin-top:12px;min-width:0}
+    .step-feedback>p{grid-area:1/1;margin:0;font:400 var(--fs-hint)/1.5 var(--body);min-height:1.5em;color:var(--mut);overflow-wrap:anywhere}
+    .reference-details{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:24px}
+    .reference-details p{margin:0 0 12px;max-width:none;font:400 var(--fs-body)/1.6 var(--body)}
+    .reference-theory>p:last-child{margin-bottom:0}
+    .reference-details .reference-theory{min-width:0}
+    .tip{border:0;border-radius:10px;background:var(--olive-panel);padding:12px 14px;color:var(--ink);font:400 var(--fs-hint)/1.55 var(--body);margin:0}
+    .pn{border:0;padding:0;margin-top:24px;gap:12px}
+    .pn .btn{font-size:var(--fs-hint);font-weight:500}
+    .pn .nav-short{display:none}
+    @media(max-width:480px){.pn .nav-long{display:none}.pn .nav-short{display:inline}.pn .btn{height:52px;min-height:52px}}
+    #playground:not(:empty){margin-top:24px;padding:16px;background:#F5F5F5;border-radius:12px;min-width:0}
+    #playground .ctrl{display:flex;gap:12px;margin:0 0 12px}
+    #playground .ctrl label{display:grid;flex:1 1 130px;min-width:0;gap:6px;font:500 var(--fs-hint)/1.4 var(--body)}
+    #playground input{width:100%;min-width:0;min-height:44px;border:1px solid var(--bd);border-radius:10px;background:white;font:400 var(--fs-body)/1.4 var(--mono)}
+    #pgLine{height:100px;min-height:100px;overflow:auto;align-content:start;justify-content:flex-start}
+    #pgLine.estimate{display:none}
+    #pgSay{height:4.5em;min-height:4.5em;overflow:auto;margin:12px 0 0;font:400 var(--fs-hint)/1.5 var(--body);max-width:none;overflow-wrap:anywhere}
+    table{background:white;border-radius:10px;font-size:var(--fs-hint)}
+    th{background:var(--olive-panel);font:500 var(--fs-hint)/1.4 var(--body);text-transform:none}
+    th,td{padding:12px;vertical-align:top;border-color:rgba(48,50,54,.08)}
+    .tw{max-width:100%;overflow:auto;margin:0 0 16px;border-radius:10px;overscroll-behavior-x:contain}
+    .tw table{min-width:640px}
+    @media(min-width:1025px){#nav{margin-top:18px}.nav-list{max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin}}
+    @media(max-width:1024px){
+      .tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+      #nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible}
+      .nav-toggle{width:auto;min-width:44px;flex:0 0 auto}
+      .nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+      #nav .nav-list>button{flex:0 0 44px;height:44px;padding:7px;justify-content:center}
+      .nav-list>button span{display:none}
+      .card{min-height:calc(100svh - 230px)}
+    }
+    @media(min-width:1025px) and (max-width:1100px){
+      #nav{position:sticky;flex-direction:column;align-items:stretch;overflow:visible}
+      .nav-toggle{width:100%;flex:auto}
+      .nav-list{flex-direction:column;overflow-y:auto;overflow-x:hidden}
+      .nav-list>button span{display:inline}
+    }
+    @container(max-width:660px){
+      .scene-intro,.step-layout,.reference-details{grid-template-columns:minmax(0,1fr);gap:12px}
+      .step-layout{grid-template-areas:"code" "model" "create";grid-template-rows:auto auto auto}
+      .scene-intro{margin-bottom:20px}
+      .stage{min-height:196px;padding:12px}
+      .reference-details{margin-top:20px}
+    }
+    @media(max-width:720px){.tm:not(:fullscreen){width:calc(100% - 24px)}}
+    @media(max-width:480px){
+      .card h1 em{display:block;margin-bottom:6px;line-height:44px}
+      .card h1{margin-right:0}
+      .step-controls .btn{padding:8px 5px;min-height:52px}
+      .pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .pn-left,.pn-right{margin:0;width:100%}
+      .pn .btn{width:100%;min-height:52px;padding:8px}
+      .it{padding:8px;min-width:40px}
+    }
+    @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){#nav{background:#F5F5F5;backdrop-filter:none;-webkit-backdrop-filter:none}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.btn:active,.icon-full:active,#nav button:active{transform:none!important}}
+    @media print{body,body.material-page{background:white}}
+
+
+    /* Taste polish: compact complementary code, meaningful model and mobile reading order. */
+    .card>.body{display:flex;flex-direction:column}
+    .interactive-section{min-width:0}
+    .step-layout{grid-template-rows:min-content 1fr}
+    .step-layout .creation h2{margin:0 0 12px}
+    .stage{min-height:196px;padding:16px}
+    .stage-frame{gap:12px}
+    .stage :is(.shelf,.glass) .line,.stage.shelf .line,.stage.glass .line{border:0;background:none;padding:0}
+    .stage .model-line{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;flex-wrap:wrap}
+    .binding{display:flex;align-items:center;gap:6px;min-width:0;flex:none;max-width:100%}
+    .binding-names{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
+    .binding-name{font:600 var(--fs-body)/1.4 var(--mono);color:var(--mut);background:rgba(48,50,54,.06);border-radius:8px;padding:8px 12px;overflow-wrap:anywhere;max-width:100%}
+    .binding-arrow{flex:none;width:36px;height:36px;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .visual-values{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%}
+    .visual-values.list,.visual-values.tuple,.visual-values.dict,.visual-values.sequence,.visual-values.set{position:relative;padding:8px;background:rgba(48,50,54,.055);border-radius:12px}
+    .visual-values.tuple{background:rgba(138,154,107,.14)}
+    .visual-values.set{background:rgba(138,154,107,.12);border-radius:24px}
+    .visual-values.list::before,.visual-values.list::after,.visual-values.tuple::before,.visual-values.tuple::after,.visual-values.set::before,.visual-values.set::after,.visual-values.dict::before,.visual-values.dict::after{font:400 26px/1 var(--mono);color:var(--mut);align-self:center}
+    .visual-values.list::before{content:"["}.visual-values.list::after{content:"]"}
+    .visual-values.tuple::before{content:"("}.visual-values.tuple::after{content:")"}
+    .visual-values.set::before,.visual-values.dict::before{content:"{"}.visual-values.set::after,.visual-values.dict::after{content:"}"}
+    .stage .visual-values .it{min-width:48px;padding:10px 12px;font:600 20px/1.35 var(--mono)}
+    .stage .single-value .visual-values>.it:only-of-type{min-width:min(84px,100%);padding:14px 18px;font-size:24px}
+    .stage .range-token{display:flex;flex-direction:column;gap:5px}
+    .stage.stage-dense .stage-frame{gap:8px}
+    .stage.stage-dense .single-value .visual-values>.it:only-of-type{font-size:22px;padding:7px 12px}
+    .stage .visual-values.sequence{gap:4px}
+    .stage .visual-values.sequence .it{border-radius:5px}
+    .stage .visual-values .it.hot{background:rgba(246,131,82,.22);border-color:rgba(246,131,82,.45)}
+    .stage .visual-values .it.bad{background:rgba(181,139,149,.20);border-color:rgba(181,139,149,.45)}
+    #playground:not(:empty){padding:16px}
+    .playground-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+    #playground .ctrl{margin:0;gap:8px;align-items:start}
+    #playground .ctrl label{flex:1 1 100px}
+    .pg-result{min-width:0;background:white;border-radius:10px;padding:10px 12px}
+    #pgLine{height:64px;min-height:64px;margin:0;align-items:flex-start;align-content:flex-start}
+    #pgLine .it:not(.hot):not(.bad){background:#F5F5F5}
+    #pgSay{height:3em;min-height:3em;margin:8px 0 0}
+    .pg-result:has(.estimate) #pgSay{margin:0}
+    @media(min-width:1025px){
+      #nav .nav-list>button>span:has(.nav-desc){display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:1px}
+      #nav .nav-list>button>span:has(.nav-desc)>strong{font:700 var(--fs-body)/1.35 var(--mono);color:var(--ink)}
+      #nav .nav-list>button .nav-desc{font:400 var(--fs-hint)/1.4 var(--body);color:var(--mut)}
+    }
+    @container(max-width:660px){
+      .scene-intro{display:contents}
+      .lead{margin:0 0 20px}
+      .like{order:3;margin:16px 0 0}
+      .reference-details,.cheat-note{order:4;margin-top:16px}
+      .step-layout{grid-template-rows:auto auto auto}
+      .stage{min-height:180px;padding:12px}
+      .playground-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+      #pgLine{height:92px;min-height:92px}
+      .stage .visual-values .it{padding:8px;min-width:40px}
+      .stage .single-value .visual-values>.it:only-of-type{min-width:min(74px,100%);padding:12px 14px}
+      .binding-name{padding:6px 8px}
+      .binding-arrow{width:30px;height:30px}
+    }
+    @media(max-width:720px){
+      .tw{overflow:visible;border-radius:0}
+      .tw table{min-width:0;width:100%;display:block;background:none;overflow:visible;border-radius:0}
+      .tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .tw tbody{display:grid;gap:8px}
+      .tw tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;background:#F5F5F5;border-radius:10px;padding:12px}
+      .tw td{display:block;min-width:0;border:0;padding:0;grid-column:1/-1;overflow-wrap:anywhere}
+      .tw td.type-cell{grid-row:1;grid-column:1;align-self:center}
+      .tw td.type-cell code{font:700 var(--fs-body)/1.35 var(--mono);background:none;padding:0}
+      .tw td.mutable-cell{grid-row:1;grid-column:2;text-align:right;align-self:center}
+      .tw td[data-label]::before{content:attr(data-label);display:block;color:var(--mut);font:500 var(--fs-meta)/1.4 var(--body);margin-bottom:3px}
+      .tw td.mutable-cell::before{display:inline;margin-right:6px}
+      .tw td.mutable-cell b{background:var(--olive-panel);border-radius:6px;padding:3px 6px}
+    }
+
+
+    /* Line icons communicate the type and the role of each section, not decoration. */
+    .ui-icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .card h2{display:flex;gap:8px;align-items:center}
+    .card h2 .ui-icon{color:var(--mut)}
+    .card h2>span{min-width:0}
+    .card h1 .scene-description{display:inline-block;margin-inline-start:6px;vertical-align:baseline;font:500 18px/1.35 var(--body);color:var(--mut);max-width:100%}
+    .note-label{display:flex;align-items:center;gap:6px;white-space:nowrap;margin-bottom:6px}
+    .note-copy{min-width:0;overflow-wrap:break-word;text-wrap:pretty}
+    .note-label .ui-icon{width:18px;height:18px;color:var(--mut)}
+    .binding-name{display:inline-flex;align-items:center;gap:6px}
+    .binding-name .ui-icon{width:17px;height:17px}
+    .icon-full .ui-icon{width:22px;height:22px}
+    @media(max-width:480px){.card h1 .scene-description{font-size:16px;margin-inline-start:4px}}
+
+
+    /* Preserve exact source text. At narrow code widths only comments may wrap. */
+    pre{container-type:inline-size}
+    pre code{white-space:normal}
+    pre .code-line{white-space:pre}
+    pre .code-part{display:inline;padding:0;min-width:0;white-space:pre}
+    @container(max-width:440px){
+      pre .code-line:has(.py-comment){white-space:normal;min-width:0}
+      pre .code-line .py-comment{white-space:pre-wrap;overflow-wrap:anywhere}
+    }
+    #playground input[aria-invalid=true]{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+
+
+    /* Geometry shared across the Python reference family. Longer content can grow, not clip. */
+    .card{--practice-cell-h:64px;--practice-cell-w:40px;--practice-panel-h:148px}
+    .step-controls .btn{line-height:1.35}
+    .lab-actions .btn{min-height:52px;padding-block:6px;line-height:1.35}
+    .lab-cells,.lab-cells.shelf-mode,.lab-cells.bag-mode{height:var(--practice-panel-h);min-height:var(--practice-panel-h)}
+    .lab-cells .it,.lab-cells.bag-mode .it,#pgLine .it{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      min-width:var(--practice-cell-w);height:auto;min-height:var(--practice-cell-h);max-width:100%;
+      padding:6px 8px;flex-shrink:0;font:600 var(--fs-body)/1.35 var(--mono);
+      text-align:center;overflow-wrap:anywhere
+    }
+    .lab-cells .it small,#pgLine .it small{margin:0;font:400 var(--fs-meta)/1.3 var(--mono)}
+    .btn:disabled:hover,.btn:not(:active):hover{transform:none}
+    @media(max-width:480px){
+      .card{--practice-cell-h:60px;--practice-cell-w:36px;--practice-panel-h:140px}
+      .step-controls .btn{min-height:52px;padding-block:6px}
+      .lab-actions .btn{min-height:52px}
+      .lab-cells .it,.lab-cells.bag-mode .it,#pgLine .it{padding-inline:5px}
+    }
+
+    .stage .visual-values .it,.stage .visual-values.sequence .it,.stage .single-value .visual-values>.it:only-of-type,.stage.stage-dense .single-value .visual-values>.it:only-of-type{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      min-width:var(--practice-cell-w);min-height:var(--practice-cell-h);height:auto;width:max-content;max-width:100%;
+      padding:8px;border-radius:6px;font:600 20px/1.35 var(--mono);overflow-wrap:anywhere
+    }
+    .stage .visual-values .it small{margin:0;font:400 var(--fs-meta)/1.3 var(--mono)}
+    .pg-result{padding:0;background:transparent}
+    #pgLine{height:var(--practice-panel-h);min-height:var(--practice-panel-h);padding:8px;gap:4px}
+    #pgSay{height:86px;min-height:86px;margin:12px 0 0}
+    @container(max-width:660px){#pgSay{height:104px;min-height:104px}}
+    @media(max-width:480px){.stage .visual-values .it,.stage .visual-values.sequence .it,.stage .single-value .visual-values>.it:only-of-type,.stage.stage-dense .single-value .visual-values>.it:only-of-type{padding:6px}}
   </style>
 </head>
 
@@ -756,11 +1022,11 @@
           [2, 'hp>100*;на_экране>int*', 'type(hp) показал класс int — целое число.'],
           [3, 'nick>"Fox"*;на_экране>str*', 'type(nick) показал класс str — строку.']
         ],
-        trap: '<code>100</code> — число, а <code>"100"</code> — текст из трёх символов. Сложить <span class="key-acc">"100" + 1</span> нельзя: Python остановится с <code>TypeError</code>.'
+        trap: '<code>100</code> — число, а <code>"100"</code> — текст из трёх символов.<br>Сложить <span class="key-acc">"100" + 1</span> нельзя: Python остановится с <code>TypeError</code>.'
       },
       {
         t: 'int — целое число',
-        navLabel: '<strong>int</strong> — целое число',
+        navLabel: '<strong>int</strong><span class="nav-desc">целое число</span>',
         like: 'Счётчик монет: монету пополам не разрезать.',
         lead: 'Тип <span class="key-acc">int</span> хранит целые числа без дробной части — положительные, нулевые и отрицательные.',
         about: [
@@ -776,11 +1042,11 @@
           [2, 'coins>20;chests>3*', 'Деление нацело 20 // 6 даёт 3 полных сундука по 6.'],
           [3, 'chests>3;rest>2*', 'Остаток 20 % 6 равен 2 — столько монет не вошло в полные сундуки.']
         ],
-        trap: 'Обычное деление <span class="key-acc">/</span> всегда возвращает <code>float</code>: выражение <code>10 / 2</code> даст <code>5.0</code>, а не <code>5</code>.'
+        trap: 'Обычное деление <span class="key-acc">/</span> всегда возвращает <code>float</code>:<br>выражение <code>10 / 2</code> даст <code>5.0</code>, а не <code>5</code>.'
       },
       {
         t: 'float — дробное число',
-        navLabel: '<strong>float</strong> — дробное число',
+        navLabel: '<strong>float</strong><span class="nav-desc">дробное число</span>',
         like: 'Линейка с делениями: не каждая длина попадает точно на штрих.',
         lead: 'Тип <span class="key-acc">float</span> представляет числа с дробной частью. В коде дробным разделителем служит <span class="key-acc">точка</span>.',
         about: [
@@ -797,11 +1063,11 @@
           [3, 'равны?>False!', 'Прямое сравнение с 0.3 вернуло False из-за погрешности.'],
           [4, 'равны?>True*', 'После round(damage, 1) сравнение с 0.3 вернуло True.']
         ],
-        trap: 'Не сравнивайте результаты вычислений с плавающей точкой через <span class="key-acc">==</span> без округления или допуска (<code>abs(a - b) &lt; 1e-9</code>).'
+        trap: 'Не сравнивайте результаты вычислений с плавающей точкой через <span class="key-acc">==</span> без округления или допуска<br>(<code>abs(a - b) &lt; 1e-9</code>).'
       },
       {
         t: 'bool — логический тип',
-        navLabel: '<strong>bool</strong> — логический тип',
+        navLabel: '<strong>bool</strong><span class="nav-desc">логический тип</span>',
         like: 'Переключатель состояния: либо включён, либо выключен.',
         lead: 'Тип <span class="key-acc">bool</span> имеет ровно два значения: <span class="key-acc">True</span> и <span class="key-acc">False</span>.',
         about: [
@@ -818,11 +1084,11 @@
           [3, 'alive>True;has_key>False;and>False!', 'Операция and требует True с обеих сторон — результат False.'],
           [4, 'alive>True;has_key>False;or>True*', 'Операции or достаточно одного True — результат True.']
         ],
-        trap: 'Один знак <span class="key-acc">=</span> — это присваивание имени, а два знака <span class="key-acc">==</span> — проверка равенства.'
+        trap: 'Один знак <span class="key-acc">=</span> — это присваивание имени,<br>а два знака <span class="key-acc">==</span> — проверка равенства.'
       },
       {
         t: 'None — отсутствие значения',
-        navLabel: '<strong>None</strong> — отсутствие значения',
+        navLabel: '<strong>None</strong><span class="nav-desc">отсутствие значения</span>',
         like: 'Пустой слот в инвентаре: слот есть, но предмет в него ещё не положили.',
         lead: 'Объект <span class="key-acc">None</span> (тип <code>NoneType</code>) обозначает отсутствие значения.',
         about: [
@@ -838,11 +1104,11 @@
           [2, 'weapon>"sword"*', 'Теперь переменной назначена строка "sword".'],
           [3, 'weapon>"sword";результат>False', 'Значение уже не пусто — проверка возвращает False.']
         ],
-        trap: '<span class="key-acc">None</span> — это не <code>0</code>, не <code>False</code> и не пустая строка <code>""</code>: это отдельный объект.'
+        trap: '<span class="key-acc">None</span> — это не <code>0</code>, не <code>False</code> и не пустая строка <code>""</code>:<br>это отдельный объект.'
       },
       {
         t: 'str — строка',
-        navLabel: '<strong>str</strong> — строка',
+        navLabel: '<strong>str</strong><span class="nav-desc">строка</span>',
         like: 'Цепочка символов: знаки идут строго по порядку и не меняются на месте.',
         lead: 'Тип <span class="key-acc">str</span> хранит текст в одинарных или двойных кавычках. Строки <span class="key-acc">неизменяемы</span>.',
         about: [
@@ -880,11 +1146,11 @@
           [3, 'D/0 r/1* a/2* g/3* o/4 n/5', 'nick[1:4] берёт символы с индексами 1, 2, 3 ("rag").'],
           [4, 'D/0! r/1 a/2 g/3 o/4 n/5', 'Попытка изменить символ строки по индексу вызывает TypeError.']
         ],
-        trap: 'В строке из 6 символов допустимые положительные индексы — от <code>0</code> до <code>5</code>; обращение <code>nick[6]</code> даст <span class="key-acc">IndexError</span>.'
+        trap: 'В строке из 6 символов допустимые положительные индексы — от <code>0</code> до <code>5</code>;<br>обращение <code>nick[6]</code> даст <span class="key-acc">IndexError</span>.'
       },
       {
         t: 'list — список',
-        navLabel: '<strong>list</strong> — список',
+        navLabel: '<strong>list</strong><span class="nav-desc">список</span>',
         like: 'Упорядоченный набор элементов, который можно пополнять и менять на месте.',
         lead: 'Тип <span class="key-acc">list</span> хранит упорядоченную последовательность элементов в квадратных скобках и <span class="key-acc">допускает изменения</span>.',
         about: [
@@ -902,11 +1168,11 @@
           [4, 'gem/0 axe/1 key/2', 'remove("map") удалил первое вхождение "map".'],
           [5, 'gem/0 axe/1', 'pop() без аргумента удалил последний элемент.']
         ],
-        trap: 'Не пишите <span class="key-acc">bag = bag.append("x")</span>: <code>append()</code> изменяет список на месте и возвращает <code>None</code>.'
+        trap: 'Не пишите <span class="key-acc">bag = bag.append("x")</span>:<br><code>append()</code> изменяет список на месте и возвращает <code>None</code>.'
       },
       {
         t: 'tuple — кортеж',
-        navLabel: '<strong>tuple</strong> — кортеж',
+        navLabel: '<strong>tuple</strong><span class="nav-desc">кортеж</span>',
         like: 'Неизменяемая связка значений: элементы на своих местах, менять их нельзя.',
         lead: 'Тип <span class="key-acc">tuple</span> — <span class="key-acc">неизменяемая</span> упорядоченная коллекция, обычно записываемая в круглых скобках.',
         about: [
@@ -922,12 +1188,12 @@
           [2, 'x>10*;y>64*', 'Распаковка раскладывает элементы кортежа по переменным x и y.'],
           [3, '10/0! 64/1', 'Изменить элемент кортежа нельзя — возникает TypeError.']
         ],
-        trap: 'Кортеж из одного элемента требует запятой: <span class="key-acc">(5,)</span>. Без запятой <code>(5)</code> — это просто число <code>5</code>.'
+        trap: 'Кортеж из одного элемента требует запятой: <span class="key-acc">(5,)</span>.<br>Без запятой <code>(5)</code> — это просто число <code>5</code>.'
       },
       {
         t: 'range — диапазон',
-        navLabel: '<strong>range</strong> — диапазон',
-        like: 'Генератор последовательности по правилу: знает старт, границу и шаг, но не хранит все числа сразу.',
+        navLabel: '<strong>range</strong><span class="nav-desc">диапазон</span>',
+        like: 'Неизменяемая последовательность по правилу: хранит начало, границу и шаг, а числа вычисляет по мере надобности.',
         lead: 'Тип <span class="key-acc">range</span> задаёт арифметическую прогрессию целых чисел: <code>range(start, stop, step)</code>.',
         about: [
           'Граница <span class="key-acc">stop</span> не включается. Если передан один аргумент <code>range(n)</code>, отсчёт идёт от <code>0</code> до <code>n - 1</code> с шагом <code>1</code>.',
@@ -942,16 +1208,16 @@
           [1, 'на_экране>1 2*', 'Вторая итерация тела цикла: wave равно 2.'],
           [1, 'на_экране>1 2 3*', 'Третья итерация тела цикла: wave равно 3; цикл завершается.']
         ],
-        trap: '<code>range(5)</code> генерирует числа <code>0, 1, 2, 3, 4</code> — пятёрки в последовательности нет. Шаг <span class="key-acc">0</span> вызывает <code>ValueError</code>.'
+        trap: '<code>range(5)</code> генерирует числа <code>0, 1, 2, 3, 4</code> — пятёрки в последовательности нет.<br>Шаг <span class="key-acc">0</span> вызывает <code>ValueError</code>.'
       },
       {
         t: 'set — множество',
-        navLabel: '<strong>set</strong> — множество',
+        navLabel: '<strong>set</strong><span class="nav-desc">множество</span>',
         like: 'Набор уникальных меток: дубликаты не накапливаются, а проверка наличия работает быстро.',
         lead: 'Тип <span class="key-acc">set</span> хранит неупорядоченную коллекцию <span class="key-acc">уникальных</span> элементов в фигурных скобках.',
         about: [
           'Поддерживает операции теории множеств: пересечение <code>&amp;</code>, объединение <code>|</code>, разность <code>-</code>.',
-          'Элементы множества должны быть неизменяемыми (хэшируемыми), поэтому <code>list</code> или <code>dict</code> внутрь <code>set</code> положить нельзя.'
+          'Элементы множества должны быть хешируемыми. Например, строка подходит, а список, словарь и кортеж со списком внутри — нет.'
         ],
         create: 'skins = {"ninja", "mage"}\nempty = set()',
         cls: 'bag',
@@ -964,11 +1230,11 @@
           [4, 'все>ninja* mage* orc*', 'Объединение mine | friend собирает уникальные элементы обоих наборов.'],
           [5, 'только_мои>ninja*', 'Разность mine - friend оставляет элементы только из mine.']
         ],
-        trap: 'Запись <span class="key-acc">{}</span> создаёт пустой словарь, а не множество. Пустое множество создают вызовом <span class="key-acc">set()</span>.'
+        trap: 'Запись <span class="key-acc">{}</span> создаёт пустой словарь, а не множество.<br>Пустое множество создают вызовом <span class="key-acc">set()</span>.'
       },
       {
         t: 'dict — словарь',
-        navLabel: '<strong>dict</strong> — словарь',
+        navLabel: '<strong>dict</strong><span class="nav-desc">словарь</span>',
         like: 'Справочник пар «ключ — значение»: доступ идёт по ключу, а не по порядковому номеру.',
         lead: 'Тип <span class="key-acc">dict</span> хранит пары <span class="key-acc">ключ: значение</span> в фигурных скобках.',
         about: [
@@ -1007,7 +1273,7 @@
           [3, 'squad+team>Max Neo;backup>Max* Neo*', 'squad.copy() создал отдельный список backup.'],
           [4, 'squad+team>Max Neo;backup>Max Neo Kira*', 'Изменение backup не затронуло squad и team.']
         ],
-        trap: 'Метод <code>.copy()</code> делает <span class="key-acc">поверхностную</span> копию: если внутри списка лежат вложенные списки, они останутся общими.'
+        trap: 'Метод <code>.copy()</code> делает <span class="key-acc">поверхностную</span> копию:<br>если внутри списка лежат вложенные списки, они останутся общими.'
       },
       {
         t: 'Преобразование типов',
@@ -1028,7 +1294,7 @@
           [3, 'digits>"4"* "2"*', 'list("42") разбил строку на список символов [\'4\', \'2\'].'],
           [4, 'loot>"key"*', 'set(["key", "key"]) оставил только уникальные элементы.']
         ],
-        trap: '<code>int("42.5")</code> и <code>int("gg")</code> вызывают <span class="key-acc">ValueError</span>; чтобы получить число из строки с десятичной точкой, сначала используют <code>float("42.5")</code>.'
+        trap: '<code>int("42.5")</code> и <code>int("gg")</code> вызывают <span class="key-acc">ValueError</span>;<br>чтобы получить число из строки с десятичной точкой, сначала используют <code>float("42.5")</code>.'
       },
       {
         t: 'Выбор типа под задачу',
@@ -1048,7 +1314,7 @@
           [2, 'dict>доступ_по_ключу*', 'Словарь — когда значения ищут по ключу.'],
           [3, 'set>уникальность*', 'Множество — когда важны уникальные элементы и быстрая проверка in.']
         ],
-        trap: 'Неизменяемые: <span class="key-acc">int, float, bool, str, tuple, range, None</span>. Изменяемые: <span class="key-acc">list, set, dict</span>.'
+        trap: 'Неизменяемые: <span class="key-acc">int, float, bool, str, tuple, range, None</span>.<br>Изменяемые: <span class="key-acc">list, set, dict</span>.'
       },
       {
         t: 'Шпаргалка',
@@ -1065,19 +1331,24 @@
           ['<code>tuple</code>', '<code>(10, 64)</code>, <code>(5,)</code>', 'нет', 'Неизменяемый кортеж; одиночный элемент пишется с запятой'],
           ['<code>range</code>', '<code>range(1, 5, 2)</code>', 'нет', 'Арифметическая прогрессия целых чисел; <code>stop</code> не входит'],
           ['<code>set</code>', '<code>{"a", "b"}</code>, <code>set()</code>', '<b>да</b>', 'Уникальные элементы без порядка; пустое — только <code>set()</code>'],
-          ['<code>dict</code>', '<code>{"k": 1}</code>, <code>{}</code>', '<b>да</b>', 'Пары ключ–значение; ключи неизменяемы, <code>.get()</code> безопаснее <code>[]</code>']
+          ['<code>dict</code>', '<code>{"k": 1}</code>, <code>{}</code>', '<b>да</b>', 'Пары ключ–значение; ключи хешируемы, <code>.get()</code> безопаснее <code>[]</code>']
         ],
-        trap: 'Перед изменением коллекции проверьте, <span class="key-acc">не ссылаются ли</span> на неё другие переменные, и не перезаписывайте результат методов вроде <code>.append()</code>.'
+        trap: 'Перед изменением коллекции проверьте, <span class="key-acc">не ссылаются ли</span> на неё другие переменные,<br>и не перезаписывайте результат методов вроде <code>.append()</code>.'
       }
     ];
 
+    const parseInteger = raw => {
+      const text=String(raw).trim();
+      const n=/^[+-]?\d+$/.test(text)?Number(text):NaN;
+      return Number.isSafeInteger(n)?n:null;
+    };
     const P = {
       'Индексы и срезы': {
         fields: [['слово', 'ДРАКОН'], ['индекс', '0']],
         run(w, i) {
           const a = [...String(w).replace(/[<>&]/g, '')];
-          const idx = Number.parseInt(i, 10);
-          if (!Number.isFinite(idx)) return ['', 'Введите целый индекс, например 0 или -1.'];
+          const idx = parseInteger(i);
+          if (idx===null) return ['', 'Введите целый индекс, например 0 или -1.', [1]];
           const j = idx < 0 ? a.length + idx : idx;
           const ok = j >= 0 && j < a.length;
           return [
@@ -1096,18 +1367,18 @@
       'tuple — кортеж': {
         fields: [['число элементов', '3']],
         run(v) {
-          const n = Math.max(0, Math.min(100000, Math.floor(+v) || 0));
+          const n = parseInteger(v);
+          if(n===null||n<0||n>100000)return ['', 'Введите целое число от 0 до 100 000.', [0]];
           return ['', `Ориентир (CPython, 64 бита, без элементов): list ~${56 + 8 * n} байт, tuple ~${40 + 8 * n} байт.`];
         }
       },
       'range — диапазон': {
         fields: [['start', '1'], ['stop', '10'], ['step', '2']],
         run(a, b, c) {
-          const start = Number.parseInt(a, 10);
-          const stop = Number.parseInt(b, 10);
-          const step = Number.parseInt(c, 10);
-          if ([start, stop, step].some(Number.isNaN)) return ['', 'Введите целые числа для start, stop и step.'];
-          if (step === 0) return ['', 'ValueError: шаг (step) не может быть равен 0.'];
+          const [start,stop,step]=[a,b,c].map(parseInteger);
+          const invalid=[start,stop,step].map((v,i)=>v===null?i:-1).filter(i=>i>=0);
+          if (invalid.length) return ['', 'Введите целые числа для start, stop и step.',invalid];
+          if (step === 0) return ['', 'ValueError: шаг (step) не может быть равен 0.',[2]];
           const r = [];
           for (let x = start; (step > 0 ? x < stop : x > stop) && r.length < 30; x += step) r.push(x);
           return [
@@ -1134,12 +1405,44 @@
       }
     };
 
+    const UI_ICONS = {
+      tag:'<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="9" cy="9" r="1.5"/>',
+      integer:'<path d="M9 3 6 21M18 3l-3 18M4 9h17M3 15h17"/>',
+      decimal:'<path d="M4 7h7v10H4zM17 7h3v10h-3"/><circle cx="14" cy="17" r=".8"/>',
+      toggle:'<rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="3"/>',
+      empty:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/>',
+      text:'<path d="M5 6h14M12 6v12M8 18h8"/>',
+      index:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M9 10h6"/>',
+      list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',
+      tuple:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/>',
+      range:'<path d="M3 17h18M5 14v6M11 14v6M17 14v6M3 7h17m-4-4 4 4-4 4"/>',
+      set:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+      dict:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 5v14M3 12h18"/>',
+      links:'<rect x="15" y="8" width="6" height="8" rx="1"/><circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M7 5h3q2 0 2 3v4h3M7 19h3q2 0 2-3v-4"/>',
+      convert:'<path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/>',
+      choose:'<path d="M12 3v5M12 8 4 16M12 8l8 8"/><rect x="1" y="16" width="6" height="5" rx="1"/><rect x="17" y="16" width="6" height="5" rx="1"/>',
+      table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
+      steps:'<path d="M4 4v16M10 5h10M10 12h10M10 19h10"/><circle cx="4" cy="5" r="2" fill="#F5F5F5"/><circle cx="4" cy="12" r="2" fill="#F5F5F5"/><circle cx="4" cy="19" r="2" fill="#F5F5F5"/>',
+      terminal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 8 4 4-4 4M13 16h4"/>',
+      flask:'<path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/>',
+      analogy:'<path d="M9 18h6M10 21h4M8 15c-2-2-3-3-3-6a7 7 0 1 1 14 0c0 3-1 4-3 6l-1 2H9z"/>',
+      warning:'<path d="M12 3 2.5 20h19zM12 9v5M12 17v.1"/>',
+      screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+      expand:'<path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+      close:'<path d="m6 6 12 12M6 18 18 6"/>'
+    };
+    const uiIcon = name => `<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">${UI_ICONS[name]||UI_ICONS.tag}</svg>`;
+    const sceneHeading = title => {
+      const [type,desc]=title.split(' — ');
+      return desc?`<span class="scene-type">${esc(type)}</span> <span class="scene-description">${esc(desc)}</span>`:esc(title);
+    };
+
     const navEl = $('#nav');
     const cardEl = $('#card');
     const barEl = $('#bar');
     const tmEl = $('#tm');
 
-    navEl.innerHTML = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Содержание" aria-expanded="true" aria-controls="navList"><span class="label">Содержание</span><span aria-hidden="true">☰</span></button><div class="nav-list" id="navList"></div>`;
+    navEl.innerHTML = `<button class="nav-toggle" id="navToggle" type="button" aria-label="Содержание" aria-expanded="true" aria-controls="navList"><span class="label">Содержание</span><span aria-hidden="true">◂</span></button><div class="nav-list" id="navList"></div>`;
     const navListEl = $('#navList');
     const navToggleEl = $('#navToggle');
 
@@ -1149,7 +1452,7 @@
     S.forEach((item, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.setAttribute('aria-label', item.t);
+      btn.setAttribute('aria-label', item.t.replace(' — ', ', '));
       btn.innerHTML = `<b>${idx + 1}</b><span>${item.navLabel}</span>`;
       btn.onclick = () => go(idx);
       navListEl.append(btn);
@@ -1164,52 +1467,67 @@
       if (b) b.textContent = '▶ Автошаг';
     }
 
-    function renderStage(raw, cls) {
-      const stage = $('#stage', cardEl);
-      if (!stage) return;
-      stage.className = `stage ${cls || ''}`.trim();
-      const rows = raw.split(';').map(r => {
+    function renderStage(raw, cls, title) {
+      const human = name => name==='на_экране'?'На экране':name.replace(/_/g,' ');
+      const arrow = multiple => `<svg class="binding-arrow" aria-hidden="true" viewBox="0 0 44 44"><path d="${multiple?'M3 9h11q6 0 6 7v6h19M3 35h11q6 0 6-7v-6':'M3 22h36'}M32 15l7 7-7 7"/></svg>`;
+      return raw.split(';').map(r => {
         const idx = r.indexOf('>');
         const label = idx >= 0 ? r.slice(0, idx) : '';
         const body = idx >= 0 ? r.slice(idx + 1) : r;
+        const names=label.split('+').filter(Boolean);
         const tokens = body.split(' ').filter(Boolean).map(tok => {
           let stateClass = '';
           let clean = tok;
           if (clean.endsWith('*')) { stateClass = ' hot'; clean = clean.slice(0, -1); }
           else if (clean.endsWith('!')) { stateClass = ' bad'; clean = clean.slice(0, -1); }
           const [val, sub] = clean.split('/');
-          return `<span class="it${stateClass}">${esc(val)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
+          const displayed=title==='Выбор типа под задачу'?val.replace(/_/g,' '):val;
+          if(title==='range — диапазон'&&!label&&displayed.includes('=')){
+            const [key,value]=displayed.split('=');
+            return `<span class="it range-token"><small>${esc(key)}</small><span>${esc(value)}</span></span>`;
+          }
+          return `<span class="it${stateClass}">${esc(displayed)}${sub ? `<small>${esc(sub)}</small>` : ''}</span>`;
         }).join('');
-        return `<div class="line">${label ? `<b>${esc(label)} →</b>` : ''}${tokens}</div>`;
+        const container = cls==='shelf'?'list':cls==='bag'?'set':cls==='glass'&&!label?'tuple':title==='dict — словарь'&&!label?'dict':cls==='brick'||title==='Индексы и срезы'?'sequence':'scalar';
+        const labels=names.length?`<div class="binding"><div class="binding-names">${names.map(name=>`<span class="binding-name">${name==='на_экране'?uiIcon('screen'):''}${esc(human(name))}</span>`).join('')}</div>${arrow(names.length>1)}</div>`:'';
+        return `<div class="line model-line ${container==='scalar'?'single-value':'collection'}">${labels}<div class="visual-values ${container}">${tokens}</div></div>`;
       }).join('');
-      stage.innerHTML = rows;
     }
 
     function applyStep(idx) {
       const item = S[cur];
       if (!item.steps) return;
       const steps = item.steps;
+      const previous=stepIdx,focused=document.activeElement;
       stepIdx = Math.max(0, Math.min(idx, steps.length - 1));
       const [lineNo, visual, say] = steps[stepIdx];
-      renderStage(visual, item.cls);
-      $$('#codeLines span', cardEl).forEach((sp, j) => sp.classList.toggle('cur', j === lineNo));
+      const frames=$$('.stage-frame',cardEl);
+      if(previous!==stepIdx)frames.forEach(frame=>frame.getAnimations({subtree:true}).forEach(animation=>animation.cancel()));
+      frames.forEach((frame,i)=>frame.setAttribute('aria-hidden',String(i!==stepIdx)));
+      if(previous!==stepIdx&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        $$('.it.hot,.it.bad',frames[stepIdx]).forEach(value=>value.animate([{opacity:.65},{opacity:1}],{duration:160,easing:'ease-out'}));
+      }
+      $$('#codeLines .code-line', cardEl).forEach((sp, j) => sp.classList.toggle('cur', j === lineNo));
       const sayEl = $('#stepSay', cardEl);
       if (sayEl) sayEl.textContent = `Шаг ${stepIdx + 1} из ${steps.length}: ${say}`;
       const backBtn = $('#stepBack', cardEl);
       const fwdBtn = $('#stepFwd', cardEl);
       if (backBtn) backBtn.disabled = stepIdx === 0;
       if (fwdBtn) fwdBtn.disabled = stepIdx === steps.length - 1;
+      if(focused===backBtn&&backBtn.disabled)fwdBtn?.focus({preventScroll:true});
+      if(focused===fwdBtn&&fwdBtn.disabled)backBtn?.focus({preventScroll:true});
     }
 
     function mountPlayground(title) {
       const box = $('#playground', cardEl);
       const spec = P[title];
       if (!box || !spec) return;
-      box.innerHTML = `<h2>Попробуйте сами</h2><div class="ctrl" id="pgCtrls"></div><div class="line" id="pgLine"></div><p class="say" id="pgSay" role="status"></p>`;
+      box.innerHTML = `<h2>${uiIcon('flask')}<span>Попробуйте сами</span></h2><div class="playground-layout"><div class="ctrl" id="pgCtrls"></div><div class="pg-result"><div class="line${title==='tuple — кортеж'?' estimate':''}" id="pgLine"></div><p class="say" id="pgSay" role="status"></p></div></div>`;
       const ctrls = $('#pgCtrls', box);
       const recalc = () => {
-        const vals = $$('input', ctrls).map(inp => inp.value);
-        const [htmlOut, msgOut] = spec.run(...vals);
+        const inputs=$$('input', ctrls),vals=inputs.map(inp=>inp.value);
+        const [htmlOut,msgOut,invalid=[]]=spec.run(...vals);
+        inputs.forEach((inp,i)=>{if(invalid.includes(i))inp.setAttribute('aria-invalid','true');else inp.removeAttribute('aria-invalid')});
         $('#pgLine', box).innerHTML = htmlOut;
         $('#pgSay', box).textContent = msgOut;
       };
@@ -1225,14 +1543,14 @@
     function renderCheatSheet(rows) {
       const bodyRows = rows.map(([t, ex, mut, note]) => `
         <tr>
-          <td>${t}</td>
-          <td>${ex}</td>
-          <td>${mut}</td>
-          <td>${note}</td>
+          <td class="type-cell">${t}</td>
+          <td data-label="Примеры">${ex}</td>
+          <td class="mutable-cell" data-label="Изменяемый">${mut}</td>
+          <td data-label="Ключевые правила">${note}</td>
         </tr>
       `).join('');
       return `
-        <h2 id="tableTitle">Сводная таблица типов</h2>
+        <h2 id="tableTitle">${uiIcon('table')}<span>Сводная таблица типов</span></h2>
         <div class="tw" tabindex="0" role="region" aria-labelledby="tableTitle">
           <table>
             <thead>
@@ -1253,7 +1571,7 @@
       const btn = $('#fullBtn', cardEl);
       if (!btn) return;
       const isFull = document.fullscreenElement === tmEl || document.fullscreenElement === cardEl;
-      btn.textContent = isFull ? '✕' : '⛶';
+      btn.innerHTML = uiIcon(isFull?'close':'expand');
       btn.setAttribute('aria-label', isFull ? 'Выйти из полноэкранного режима' : 'На весь экран');
       btn.setAttribute('title', isFull ? 'Выйти из полноэкранного режима' : 'На весь экран');
     }
@@ -1269,49 +1587,47 @@
 
       const aboutHtml = (item.about || []).map(p => `<p>${p}</p>`).join('');
       const createHtml = item.create
-        ? `<h2>Как создать</h2><pre tabindex="0"><code>${item.create.split('\n').map(l => `<span>${esc(l)}</span>`).join('')}</code></pre>`
+        ? `<h2>${uiIcon('terminal')}<span>Как создать</span></h2><pre tabindex="0"><code>${codeLinesHtml(item.create)}</code></pre>`
         : '';
 
       const interactiveHtml = item.cheatTable
         ? renderCheatSheet(item.cheatTable)
         : `
-          <h2>Пошаговый разбор</h2>
+          <h2>${uiIcon('steps')}<span>Пошаговый разбор</span></h2>
           <div class="step-layout">
-            <div>
-              <div class="stage" id="stage"></div>
-              <p class="say" id="stepSay" role="status"></p>
+            <div class="step-code">
+              <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${codeLinesHtml(item.code)}</code></pre>
             </div>
-            <div>
-              <div class="ctrl">
+            <div class="step-model">
+              <div class="stage ${item.cls||''}${item.steps.some(([,visual])=>visual.split(';').length>2)?' stage-dense':''}" id="stage">${item.steps.map(([_,visual],i)=>`<div class="stage-frame" aria-hidden="${i!==0}">${renderStage(visual,item.cls,item.t)}</div>`).join('')}</div>
+              <div class="ctrl step-controls">
                 <button class="btn sec" id="stepBack" type="button">‹ Шаг назад</button>
                 <button class="btn p" id="play" type="button">▶ Автошаг</button>
                 <button class="btn sec" id="stepFwd" type="button">Шаг вперёд ›</button>
               </div>
-              <pre id="codeLines" tabindex="0" aria-label="Пример кода"><code>${codeLinesHtml(item.code)}</code></pre>
+              <div class="step-feedback"><p class="say" id="stepSay" role="status"></p>${item.steps.map(([_,__,say],i)=>`<p aria-hidden="true">Шаг ${i+1} из ${item.steps.length}: ${esc(say)}</p>`).join('')}</div>
             </div>
+            <div class="creation">${createHtml}</div>
           </div>
           <div id="playground"></div>
         `;
 
       cardEl.innerHTML = `
-        <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран"${document.fullscreenEnabled ? '' : ' hidden'}>⛶</button>
+        <button class="icon-full" id="fullBtn" type="button" aria-label="На весь экран" title="На весь экран"${document.fullscreenEnabled && top===self && !new URLSearchParams(location.search).has('embed') ? '' : ' hidden'}>${uiIcon('expand')}</button>
         <div class="body">
-          <h1 tabindex="-1"><em>${sceneNum}</em>${esc(item.t)}</h1>
-          <p class="lead">${item.lead}</p>
-          <div class="like"><b>Аналогия.</b> ${item.like}</div>
-          ${aboutHtml}
-          ${createHtml}
-          ${interactiveHtml}
-          <div class="tip"><b>Частая ошибка.</b> ${item.trap}</div>
+          <h1 tabindex="-1"><em>${sceneNum}</em>${sceneHeading(item.t)}</h1>
+          <div class="scene-intro"><p class="lead">${item.lead}</p><div class="like"><span class="note-label">${uiIcon('analogy')}<b>Аналогия</b></span><div class="note-copy">${item.like}</div></div></div>
+          <div class="interactive-section">${interactiveHtml}</div>
+          ${item.cheatTable ? `<div class="tip cheat-note"><span class="note-label">${uiIcon('warning')}<b>Частая ошибка</b></span><div class="note-copy">${item.trap}</div></div>` : `<div class="reference-details"><div class="reference-theory">${aboutHtml}</div><div class="tip"><span class="note-label">${uiIcon('warning')}<b>Частая ошибка</b></span><div class="note-copy">${item.trap}</div></div></div>`}
         </div>
         <div class="pn">
           <div class="pn-left">
-            <button class="btn sec" id="prevTopic" type="button" ${cur === 0 ? 'disabled' : ''}>← Предыдущая тема</button>
+            <button class="btn sec" id="prevTopic" type="button" ${cur === 0 ? 'disabled' : ''} aria-label="Предыдущая тема"><span class="nav-long">← Предыдущая тема</span><span class="nav-short" aria-hidden="true">← Назад</span></button>
           </div>
           <div class="pn-right">
             ${item.cheatTable
-              ? '<button class="btn p" id="nextTopic" type="button">В начало справочника ↺</button>'
-              : `<button class="btn sec" id="nextTopic" type="button" ${cur === S.length - 1 ? 'disabled' : ''}>Следующая тема →</button>`}
+              ? '<button class="btn p" id="nextTopic" type="button" aria-label="В начало справочника"><span class="nav-long">В начало справочника ↺</span><span class="nav-short" aria-hidden="true">В начало ↺</span></button>'
+              : `<button class="btn sec" id="nextTopic" type="button" ${cur === S.length - 1 ? 'disabled' : ''} aria-label="Следующая тема"><span class="nav-long">Следующая тема →</span><span class="nav-short" aria-hidden="true">Дальше →</span></button>`}
           </div>
         </div>
       `;
@@ -1340,7 +1656,8 @@
       };
       syncFullIcon();
 
-      barEl.style.width = `${((cur + 1) / S.length) * 100}%`;
+      if(source!=='initial')barEl.classList.add('is-ready');
+      barEl.style.setProperty('--scene-progress',String((cur+1)/S.length));
       $$('#nav .nav-list > button').forEach((btn, i) => {
         btn.classList.toggle('on', i === cur);
         btn.classList.toggle('seen', seen.has(i) && i !== cur);
@@ -1349,10 +1666,23 @@
       });
 
       sceneNavigation.finish(cur, source);
+      const active=navListEl.children[cur];
+      if(active&&navListEl.clientHeight&&navListEl.scrollHeight>navListEl.clientHeight){const a=active.getBoundingClientRect(),n=navListEl.getBoundingClientRect();if(a.top<n.top)navListEl.scrollTop+=a.top-n.top;else if(a.bottom>n.bottom)navListEl.scrollTop+=a.bottom-n.bottom;}
     }
 
     function codeLinesHtml(codeStr) {
-      return codeStr.split('\n').map(l => `<span>${esc(l)}</span>`).join('');
+      const pattern=/#.*$|'[^'\\]*(?:\\.[^'\\]*)*'|"[^"\\]*(?:\\.[^"\\]*)*"|\b(?:True|False|None|and|or|not|in|is|for|if|else)\b|\b[a-zA-Z_]\w*(?=\s*\()|\b\d+(?:[._]\d+)*\b/g;
+      return codeStr.split('\n').map(line=>{
+        let out='',comment='',last=0;
+        for(const m of line.matchAll(pattern)){
+          out+=esc(line.slice(last,m.index));
+          const token=m[0],type=token[0]==='#'?'comment':/^['"]/.test(token)?'string':/^\d/.test(token)?'num':/^(True|False|None|and|or|not|in|is|for|if|else)$/.test(token)?'kw':'fn';
+          const markup=`<span class="py-token py-${type}">${esc(token)}</span>`;
+          if(type==='comment')comment=markup;else out+=markup;
+          last=m.index+token.length;
+        }
+        return `<span class="code-line"><span class="code-part">${out+esc(line.slice(last))}</span>${comment}</span>`;
+      }).join('\n');
     }
 
     document.addEventListener('fullscreenchange', syncFullIcon);
@@ -1361,10 +1691,12 @@
       const collapsed = tmEl.classList.toggle('nav-collapsed');
       navEl.classList.toggle('collapsed', collapsed);
       navToggleEl.setAttribute('aria-expanded', String(!collapsed));
+      navToggleEl.setAttribute('aria-label',collapsed?'Развернуть содержание':'Свернуть содержание');
+      navToggleEl.querySelector('[aria-hidden]').textContent=collapsed?'▸':'◂';
     };
 
     document.addEventListener('keydown', e => {
-      if (e.target.closest('input, textarea, pre, .tw')) return;
+      if (e.target.closest('input, textarea, pre, .tw, button, #playground, .step-layout')) return;
       if (e.key === 'ArrowRight' && cur < S.length - 1) go(cur + 1);
       if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
     });
