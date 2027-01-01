@@ -619,6 +619,243 @@
       main button,main button:active:not(:disabled,[aria-disabled="true"]) {transition:none!important;transform:none}
       .bar i {transition:none!important}
     }
+    /* 2027: общий пространственный стандарт материалов, цифровая тетрадь.
+       Внешняя ширина единая; короткое слово остаётся в своей рабочей области. */
+    :root {
+      --trainer: #303236;
+      --trainer-soft: #E9EAEB;
+      --ok: rgba(138,154,107,.20);
+      --okb: #657648;
+      --bad: #E9EAEB;
+      --badb: #52555A;
+      --hint: rgba(216,214,201,.42);
+      --hintb: #52555A;
+      --panel-pad: clamp(16px, 2.5vw, 24px);
+    }
+    main {
+      width: min(1440px, calc(100% - 48px));
+      max-width: none;
+      padding: 16px 0 32px;
+    }
+    main > h1 { margin-block-end: 4px; padding-inline:24px; }
+    main > .sub { margin-block-end: 24px; padding-inline:24px; }
+    main > section { gap: 16px; min-width: 0; align-items: start; }
+    main .panel { border: 0; box-shadow: 0 2px 10px rgba(48,50,54,.045); padding: var(--panel-pad); }
+    #scene0, #scene2 {
+      grid-template-columns: minmax(0, 1fr) minmax(256px, .52fr);
+      gap: 24px;
+    }
+    #scene0 > .panel:first-child { align-content: start; gap: 16px; }
+    #scene0 .session-subheading { margin: 0; }
+    #sizes { grid-template-columns: repeat(4,minmax(44px,1fr)); gap: 8px; max-width: 680px; }
+    #sizes .size { min-height: 48px; }
+    #scene0 #start { width: min(100%, 220px); min-height: 48px; padding-block:10px; }
+    #scene0 .notes { padding-block:16px; }
+    #scene0 .notes, #scene2 > .panel:last-child { align-self: start; background: rgba(255,255,255,.92); }
+    .notes summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; list-style: none; }
+    .notes summary::-webkit-details-marker { display: none; }
+    .notes summary::before { content: ''; width: 8px; height: 8px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); transition: transform 160ms ease-out; }
+    .notes details[open] summary::before { transform: rotate(45deg); }
+    .notes ul { padding-block-start: 12px; gap: 12px; }
+    #scene1 > .panel:first-child { padding: 0; }
+    #scene1 > .panel:first-child .row { justify-content: flex-start; }
+    #scene1 > .panel:first-child button { min-height: 44px; }
+    #exercise-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(256px, .52fr);
+      grid-template-areas: "progress progress" "writing feedback" "actions feedback";
+      grid-template-rows: auto minmax(144px, auto) 48px;
+      column-gap: 24px;
+      row-gap: 12px;
+      align-items: stretch;
+    }
+    #exercise-panel .trainer-progress { grid-area: progress; display:grid; gap:4px; }
+    #exercise-panel .prog { margin: 0; }
+    #exercise-panel .bar { margin: 0; height: 6px; background: #E5E7E9; }
+    #exercise-panel .bar i { background: #F68352; }
+    #exercise-panel .notebook-writing {
+      grid-area: writing;
+      margin: 0;
+      padding: 0;
+      min-height: 144px;
+      background: #FFFFFF;
+      display:grid; align-content:start; gap:12px; min-width:0;
+    }
+    .trainer-actions {
+      grid-area: actions;
+      grid-template-columns: repeat(2,minmax(0, 180px));
+      min-height: 48px;
+    }
+    .trainer-actions > button { min-height: 48px; }
+    #exercise-panel .feedback {
+      grid-area: feedback;
+      display: grid;
+      align-content: start;
+      min-width: 0;
+      min-height: 204px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(48,50,54,.025);
+      gap: 8px;
+      overflow-anchor: none;
+    }
+    .feedback-idle { margin: 0; color: var(--ink2); font-size: var(--fs-hint); }
+    #exercise-panel .feedback:not(:has(#hint:not([hidden]),#res:not([hidden]))) { align-content:center; }
+    .feedback:has(#hint:not([hidden]),#res:not([hidden])) .feedback-idle { display: none; }
+    .feedback .box { padding: 0; border: 0; background: transparent; overflow-wrap: anywhere; }
+    #exercise-panel .feedback:has(#hint:not([hidden])) { background: rgba(216,214,201,.28); }
+    #exercise-panel .feedback:has(#res.ok:not([hidden])) { background: rgba(138,154,107,.13); }
+    #exercise-panel .feedback:has(#res.bad:not([hidden])) { background: rgba(48,50,54,.055); }
+    .feedback .hint { font-size: var(--fs-hint); line-height: 1.55; }
+    .res .response-status { display:flex; align-items:flex-start; gap:8px; font:400 var(--fs-hint)/1.45 var(--t); color:var(--ink2); }
+    .res .response-status .trainer-icon { margin-top:1px; }
+    .res.ok .response-status .trainer-icon { color:var(--okb); }
+    .res .correct-definition { font-size:var(--fs-body); color:var(--ink); }
+    .res .correct-definition b { font-weight:700; color:var(--ink); }
+    .trainer-icon { flex:none; width:18px; height:18px; }
+    #toStart,#restart,.history-title,.feedback-idle { display:inline-flex; align-items:center; gap:8px; }
+    #scene2 > .panel { gap: 16px; }
+    #scene2 h2 { margin: 0; justify-self:start; font: 500 clamp(18px,2vw,20px)/1.25 var(--h); }
+    #scene2 h2:focus-visible, #scene1 .prog:focus-visible { outline:2px solid var(--interface-focus, #A14214); outline-offset:4px; border-radius:4px; }
+    #scene2 #fin, #scene2 #pct, #scene2 #errs { margin: 0; }
+    .result-overview { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .result-numbers { display: grid; gap: 4px; }
+    .result-numbers .score { color: #A14214; font:600 clamp(32px,4vw,var(--fs-hero))/1.16 var(--m); text-align: left; }
+    .result-numbers .pct { text-align: left; }
+    #scene2 .stack { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    #scene2 .stack:has(#redo[hidden]) { grid-template-columns: minmax(0,1fr); }
+    #scene2 .stack button { min-height: 48px; }
+    #scene2 > .panel:last-child .row { margin: 0; }
+    #scene2 #errs ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
+    #scene2 #errs li.err { background:transparent; border:0; border-radius:0; padding:12px 0; }
+    #scene2 #errs li.err:nth-child(n+3) { border-top:1px solid rgba(48,50,54,.10); }
+    #scene2 #hist li + li { padding-top: 8px; border-top: 1px solid rgba(48,50,54,.08); }
+    html.trainer-embedded main:has(#scene1:not([hidden])) { padding-top: 16px; }
+    @media(max-width: 900px) {
+      #scene0, #scene2 { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      #exercise-panel { grid-template-columns: minmax(0,1fr); grid-template-areas: "progress" "writing" "actions" "feedback"; grid-template-rows:auto minmax(128px,auto) 48px auto; gap:12px; }
+      #exercise-panel .notebook-writing { min-height:128px; }
+      #exercise-panel .feedback { min-height:144px; }
+      #scene2 #errs ul { grid-template-columns:minmax(0,1fr); }
+      #scene2 #errs li.err:nth-child(n+2) { border-top:1px solid rgba(48,50,54,.10); }
+      #scene2 .result-overview { align-items:start; flex-direction:column; gap:16px; }
+      #scene2 .stack { width:100%; }
+    }
+    @media(max-width:720px) {
+      main { width: calc(100% - 24px); padding-top: 12px; }
+      main > h1, main > .sub { padding-inline:4px; }
+      #scene0 #start { width: 100%; }
+      #scene0 .notes { padding-block:12px; }
+      #scene1 .trainer-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #sizes { gap: 4px; }
+      #exercise-panel .feedback { padding:12px; min-height:160px; }
+    }
+    @media(max-width:389px) { #exercise-panel .feedback { min-height:184px; } }
+    @media(max-width:360px) {
+      #exercise-panel .feedback { min-height:184px; }
+      #scene2 .stack { grid-template-columns:minmax(0,1fr); }
+    }
+    /* Paronyms: same shell, longer reading stimulus and two answer modes. */
+    html { scrollbar-gutter: auto; }
+    .settings-aside { display:grid; gap:16px; min-width:0; }
+    #scene0 .settings-aside .panel { padding-block:16px; align-self:start; background:rgba(255,255,255,.92); min-width:0; }
+    #scene0 .settings-aside summary { font:600 var(--fs-hint)/1.45 var(--t); display:flex; align-items:center; gap:8px; min-height:44px; padding:0; list-style:none; }
+    #scene0 .settings-aside summary::-webkit-details-marker { display:none; }
+    #scene0 .settings-aside summary::before { content:''; flex:none; width:8px; height:8px; border-right:1.6px solid currentColor; border-bottom:1.6px solid currentColor; transform:rotate(-45deg); transition:transform 160ms ease-out; }
+    #scene0 .settings-aside details[open] summary::before { transform:rotate(45deg); }
+    #scene0 > .panel:first-child { padding:var(--panel-pad); }
+    #scene0 .session-subheading { font:600 clamp(18px,2vw,20px)/1.3 var(--h); }
+    #scene0 .lbl { margin:0; }
+    .setup-group { display:grid; gap:8px; min-width:0; }
+    #scene0 .grp { max-width:680px; gap:8px; }
+    #modes, #poss { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #scene0 .opt { min-height:48px; }
+    #scene0 .opt[aria-pressed="true"] { font-weight:600; }
+    #scene0 .opt::before { content:none; }
+    #scene0 .opt[aria-pressed="true"] small { color:#F5F5F5; }
+    .notebook-writing .ctx { text-align:left; color:var(--ink2); }
+    #task { margin:0; min-height:0; line-height:1.45; }
+    .sent { margin:0; align-content:center; min-height:4.5em; }
+    #opts, #typing { margin:0; }
+    #opts { min-height:48px; }
+    main .opts button { min-height:48px; }
+    .opts .marker { display:grid; place-items:center; flex:0 0 18px; }
+    .opts .marker .trainer-icon { width:18px; height:18px; }
+    #typing label { margin:0; }
+    #typing .ans { padding:8px 12px; }
+    #typing > button { min-height:48px; }
+    #scene1 .trainer-actions { gap:8px; grid-template-columns:repeat(2,minmax(0,180px)); }
+    #scene1 .trainer-actions button { height:var(--trainer-action-height); min-height:var(--trainer-action-height); font-size:var(--fs-body); line-height:1.25; padding-block:4px; }
+    #hintLabel { min-width:0; overflow-wrap:normal; }
+    #exercise-panel { --trainer-action-height:48px; grid-template-rows:auto minmax(144px,auto) var(--trainer-action-height); }
+    #exercise-panel .feedback .box { align-content:start; gap:8px; }
+    .feedback .box.res { display:grid; gap:8px; }
+    .feedback .box.res p { margin:0; }
+    .feedback-measure { display:block; padding:16px; min-width:0; border-radius:12px; }
+    .feedback-measure .box { padding:0; border:0; background:transparent; overflow-wrap:anywhere; }
+    #scene2 #errs li.err { display:grid; gap:4px; }
+    #pairs li.pr { background:transparent; border:0; border-radius:0; padding:12px 0; }
+    #pairs li.pr + li.pr { border-top:1px solid rgba(48,50,54,.10); }
+    #pairs { gap:0; }
+    @media(max-width:900px) {
+      #exercise-panel { grid-template-rows:auto minmax(128px,auto) var(--trainer-action-height) auto; }
+    }
+    @media(max-width:720px) {
+      #scene0 .settings-aside .panel { padding-block:12px; }
+      #scene1 .trainer-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .feedback-measure { padding:12px; }
+    }
+    @media(max-width:499px) {
+      #scene1 .trainer-actions { align-items:stretch; }
+      #scene1 .trainer-actions button { padding-block:2px; }
+      #scene1 #hintBtn { gap:4px; padding-inline:4px; }
+      #scene0 .grp { gap:4px; }
+    }
+    @media(max-width:359px) {
+      #poss { grid-template-columns:1fr; }
+      #modes { grid-template-columns:minmax(0,1fr); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .notes summary::before { transition:none; }
+    }
+  </style>
+  <link rel="stylesheet" href="./russian-trainer-common.css">
+  <style>
+    #scene1 #check[aria-disabled="true"] {
+      color:#6F7378;
+      background:#E9EAEB;
+      opacity:1;
+    }
+    #scene0 #pair-page-nav {
+      display:grid;
+      grid-template-columns:44px minmax(0,1fr) 44px;
+      align-items:center;
+      gap:8px;
+      margin:0 0 8px;
+    }
+    #scene0 #pair-page-nav button {
+      display:grid;
+      place-items:center;
+      width:44px;
+      min-height:44px;
+      padding:0;
+      background:#F0F0F0;
+      color:#303236;
+    }
+    #scene0 #pair-page-nav button[aria-disabled="true"] {
+      opacity:.65;
+      cursor:default;
+    }
+    #scene0 #pair-page-nav button:focus-visible {
+      outline:2px solid #52555A;
+      outline-offset:0;
+    }
+    #scene0 #pair-page-status {
+      margin:0;
+      font:400 var(--fs-hint)/1.45 var(--t);
+      text-align:center;
+      color:#52555A;
+    }
   </style>
 <script type="application/ld+json">
 {
@@ -659,16 +896,26 @@
 
     <!-- Сцена 0: старт -->
     <section id="scene0" data-embed-workspace>
-      <div class="panel">
-        <h2>Выберите режим тренировки</h2>
-        <div class="grp" id="modes" role="group" aria-label="Режим"></div>
-        <p class="lbl">Какие слова?</p>
-        <div class="grp" id="poss" role="group" aria-label="Часть речи"></div>
-        <p class="lbl">Сколько заданий?</p>
-        <div class="grp" id="sizes" role="group" aria-label="Размер сессии"></div>
-        <p class="small" id="avail"></p>
-        <button id="start" class="prim big" type="button">Начать</button>
+      <div class="panel trainer-settings">
+        <h2 class="setup-title" id="setup-title">Настройки тренировки</h2>
+        <div class="setup-group">
+          <h3 class="setup-question"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="white"/><circle cx="15" cy="17" r="2.5" fill="white"/></svg><span>Режим</span></h3>
+          <div class="grp" id="modes" role="group" aria-label="Режим"></div>
+        </div>
+        <div class="setup-group">
+          <h3 class="setup-question"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16M12 5v14m-3 0h6M4 9V5m16 4V5"/></svg><span>Часть речи</span></h3>
+          <div class="grp" id="poss" role="group" aria-label="Часть речи"></div>
+        </div>
+        <div class="setup-group">
+          <h3 class="setup-question"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 9 1.5 1.5 2.5-3M14 9h2m-8 6h2m4 0h2"/></svg><span>Число заданий</span></h3>
+          <div class="grp" id="sizes" role="group" aria-label="Размер сессии"></div>
+        </div>
+        <div class="setup-footer">
+          <p class="small" id="avail"></p>
+          <button id="start" class="prim big" type="button">Начать</button>
+        </div>
       </div>
+      <div class="settings-aside">
       <div class="panel notes">
         <details id="notes">
           <summary>О задании 5</summary>
@@ -687,8 +934,14 @@
           <summary>Словарь паронимов</summary>
           <label class="small" for="find">Найдите слово</label>
           <input id="find" class="ans find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" lang="ru">
+          <div id="pair-page-nav" role="group" aria-label="Страницы словаря">
+            <button id="pair-prev" type="button" aria-label="Предыдущая страница словаря" aria-controls="pairs"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button>
+            <p id="pair-page-status" role="status" aria-live="polite"></p>
+            <button id="pair-next" type="button" aria-label="Следующая страница словаря" aria-controls="pairs"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
           <ul id="pairs"></ul>
         </details>
+      </div>
       </div>
     </section>
 
@@ -696,14 +949,16 @@
     <section id="scene1" hidden>
       <div class="panel">
         <div class="row">
-          <button id="toStart" type="button">← К настройкам</button>
-          <button id="restart" type="button">↻ Заново</button>
+          <button id="toStart" type="button"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>К настройкам</button>
+          <button id="restart" type="button"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.2 5.5M20 4v7h-7"/></svg>Заново</button>
         </div>
       </div>
       <div class="panel" id="exercise-panel">
-        <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
-        <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i
-            id="bar"></i></div>
+        <div class="trainer-progress">
+          <div class="prog"><span id="cnt"></span><span id="sc"></span></div>
+          <div class="bar" role="progressbar" aria-label="Прогресс" aria-valuemin="0" aria-valuemax="100" id="barw"><i id="bar"></i></div>
+        </div>
+        <div class="notebook-writing">
         <div class="ctx" id="task"></div>
         <div class="sent" id="sent"></div>
         <div class="opts" id="opts" hidden></div>
@@ -713,32 +968,35 @@
           <button id="check" class="prim" type="button">Проверить</button>
           <button id="skip" type="button">Не знаю</button>
         </div>
+        </div>
         <div class="trainer-actions">
           <button id="hintBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 3h4M8.5 15.5c0-1.3-.6-2-1.3-2.8A6 6 0 1 1 16.8 12.7c-.7.8-1.3 1.5-1.3 2.8V16h-7v-.5Z"/></svg><span id="hintLabel">Подсказка</span></button>
           <button id="next" class="prim" type="button" hidden>Дальше →</button>
         </div>
-      </div>
-      <div class="feedback" id="feedback" role="status">
-        <div class="box hint" id="hint" hidden></div>
-        <div class="box res" id="res" hidden></div>
+        <div class="feedback" id="feedback" role="status">
+          <p class="feedback-idle"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 5 5 5M5 19l4-1L20 7l-4-4L5 14z"/></svg><span>Здесь появятся подсказка и разбор ответа.</span></p>
+          <div class="box hint" id="hint" hidden></div>
+          <div class="box res" id="res" hidden></div>
+        </div>
       </div>
     </section>
 
     <!-- Сцена 2: итоги -->
     <section id="scene2" hidden>
       <div class="panel">
-        <h2 style="text-align:center">Результат</h2>
-        <p class="score" id="fin"></p>
-        <p class="pct" id="pct"></p>
-        <div id="errs"></div>
-        <div class="stack">
-          <button id="again" class="prim" type="button">Новая сессия</button>
-          <button id="redo" type="button" hidden>Повторить ошибки</button>
+        <h2>Результат</h2>
+        <div class="result-overview">
+          <div class="result-numbers"><p class="score" id="fin"></p><p class="pct" id="pct"></p></div>
+          <div class="stack">
+            <button id="again" class="prim" type="button">Новая сессия</button>
+            <button id="redo" type="button" hidden>Повторить ошибки</button>
+          </div>
         </div>
+        <div id="errs"></div>
       </div>
       <div class="panel">
         <div class="row" style="justify-content:space-between">
-          <strong>История сессий</strong>
+          <strong class="history-title"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>История сессий</strong>
           <button id="clr" type="button">Очистить</button>
         </div>
         <ul id="hist" class="small"></ul>
@@ -749,7 +1007,7 @@
   <!-- Внешний файл со словарём паронимов -->
   <script src="/shelves/russian/trainer/paronyms-dict.js?v=2"></script>
 
-  <script src="/assets/js/scene-navigation.js"></script>
+  <script src="./russian-trainer-navigation.js"></script>
   <script>
     /* База заданий загружается из paronyms-dict.js (window.PARONYMS_RAW).
        p — часть речи (n, a, v); s — предложение с неверным словом в {фигурных скобках};
@@ -774,6 +1032,7 @@
     let mode = "type", posF = "all", size = 10, queue = [], pos = 0, score = 0, errors = [], answered = false, hintLvl = 0;
 
     const $ = id => document.getElementById(id);
+    document.documentElement.classList.toggle("trainer-embedded", new URLSearchParams(location.search).get("embed") === "1");
     const store = {
       get() { try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch (e) { return [] } },
       set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch (e) { } }
@@ -789,10 +1048,7 @@
     function scene(n, source = 'footer') {
       [0, 1, 2].forEach(i => $("scene" + i).hidden = i !== n);
       const section = $("scene" + n);
-      sceneNavigation.finish(n, n === 2 && source !== 'initial' ? 'settings' : source, {
-        anchor: section,
-        heading: section.querySelector('h2, .prog')
-      });
+      russianTrainerNavigation.finish(n, source, section, section.querySelector('h2, .prog'));
     }
     const pool = () => posF === "all" ? DICT : DICT.filter(d => d.p === posF);
     const qLen = () => size === 0 ? pool().length : Math.min(size, pool().length);
@@ -897,6 +1153,19 @@
       return "«" + q.lw + "» — " + defText(q.dw) + ". Здесь не подходит.";
     }
 
+    const statusIcon = ok => ok ? '<svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4 10-10"/></svg>' : '<svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+    function responseLine(ok, title) {
+      const st = el("div", "response-status");
+      st.innerHTML = statusIcon(ok);
+      st.append(el("span", "", title));
+      return st;
+    }
+    function responseContent(q, ok, title) {
+      const correct = defLine(q.lr, q.dr);
+      correct.classList.add("correct-definition");
+      return [responseLine(ok, title), correct, defLine(q.lw, q.dw)];
+    }
+
     function fitFeedback() {
       const fb = $("feedback");
       const w = fb.clientWidth;
@@ -918,7 +1187,7 @@
       for (const node of sentenceMirror.children) sentenceHeight = Math.max(sentenceHeight, node.getBoundingClientRect().height);
       sentenceMirror.remove();
       sent.style.minHeight = Math.ceil(sentenceHeight) + "px";
-      const mirror = el("div", "feedback");
+      const mirror = el("div", "feedback feedback-measure");
       mirror.setAttribute("aria-hidden", "true");
       mirror.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;min-height:0;width:" + w + "px";
       queue.forEach(q => {
@@ -928,11 +1197,7 @@
           mirror.append(h);
         });
         const r = el("div", "box res bad");
-        r.append(
-          el("div", "stat", "Правильный ответ:"),
-          defLine(q.lr, q.dr),
-          defLine(q.lw, q.dw)
-        );
+        r.append(...responseContent(q, false, "Правильный ответ:"));
         mirror.append(r);
       });
       document.body.append(mirror);
@@ -942,8 +1207,12 @@
         const cs = getComputedStyle(c);
         need = Math.max(need, r.height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
       });
+      const css = getComputedStyle(mirror);
+      const pad = parseFloat(css.paddingTop) + parseFloat(css.paddingBottom);
       mirror.remove();
-      fb.style.minHeight = Math.ceil(need) + "px";
+      fb.style.minHeight = "";
+      const base = parseFloat(getComputedStyle(fb).minHeight) || 0;
+      fb.style.minHeight = Math.max(base, Math.ceil(need + pad)) + "px";
     }
 
     function updateProgress(done) {
@@ -1001,11 +1270,10 @@
       $("res").hidden = true;
       $("next").hidden = true;
 
-      if (mode === "type") {
-        $("ans").focus({ preventScroll: true });
-      } else if (opts.firstElementChild) {
-        opts.firstElementChild.focus({ preventScroll: true });
-      }
+      // Announce the new question without opening the text keyboard or
+      // highlighting an answer before the learner chooses it.
+      sent.tabIndex = -1;
+      sent.focus({ preventScroll: true });
     }
 
     function defLine(lemma, def) {
@@ -1029,10 +1297,10 @@
           const mk = b.querySelector(".marker");
           if (b.dataset.w === q.r) {
             b.classList.add("right");
-            if (mk) mk.textContent = "✓";
+            if (mk) mk.innerHTML = statusIcon(true);
           } else if (b.dataset.w === given) {
             b.classList.add("wrong");
-            if (mk) mk.textContent = "✗";
+            if (mk) mk.innerHTML = statusIcon(false);
           }
         });
       } else {
@@ -1052,11 +1320,10 @@
 
       let titleText = "Правильный ответ:";
       if (ok) titleText = "Верно.";
-      else if (given) titleText = "Не совсем.";
+      else if (given) titleText = "Неверно.";
 
       $("sent").replaceChildren(sentence(q, "fix", q.r));
-      const st = el("div", "stat", titleText);
-      r.append(st, defLine(q.lr, q.dr), defLine(q.lw, q.dw));
+      r.append(...responseContent(q, ok, titleText));
       r.hidden = false;
 
       $("hint").hidden = true;
@@ -1126,11 +1393,16 @@
       h.forEach(x => ul.appendChild(el("li", "", x.d + " — " + x.s + " из " + x.n + (x.m === "choose" ? " (выбор)" : " (вписать)"))));
     }
 
+    const PAIR_PAGE_SIZE = 4;
+    let pairPage = 0;
     function renderPairs() {
       const ul = $("pairs"), f = norm($("find").value);
       ul.replaceChildren();
 
       if (!DICT.length) {
+        $("pair-page-status").textContent = "0 групп";
+        $("pair-prev").setAttribute("aria-disabled", "true");
+        $("pair-next").setAttribute("aria-disabled", "true");
         ul.appendChild(el("li", "", "Словарь не загружен."));
         return;
       }
@@ -1153,12 +1425,20 @@
         !f || g.words.some(word => norm(word.lemma).includes(f))
       );
 
+      const pages = Math.max(1, Math.ceil(seen.length / PAIR_PAGE_SIZE));
+      pairPage = Math.min(Math.max(0, pairPage), pages - 1);
+      const start = pairPage * PAIR_PAGE_SIZE;
+      const end = Math.min(start + PAIR_PAGE_SIZE, seen.length);
+      $("pair-page-status").textContent = seen.length ? (start + 1) + "–" + end + " из " + seen.length : "0 групп";
+      $("pair-prev").setAttribute("aria-disabled", String(pairPage === 0));
+      $("pair-next").setAttribute("aria-disabled", String(pairPage + 1 >= pages));
+
       if (!seen.length) {
         ul.appendChild(el("li", "", "Ничего не найдено."));
         return;
       }
 
-      seen.forEach(g => {
+      seen.slice(start, end).forEach(g => {
         const li = el("li", "pr");
         const b = el("b", "", g.words.map(word => word.lemma).join(" — "));
         li.appendChild(b);
@@ -1191,7 +1471,17 @@
     $("again").addEventListener("click", () => { mark(); scene(0); });
     $("redo").addEventListener("click", () => begin(shuffle(errors.map(e => e.q))));
     $("clr").addEventListener("click", () => { store.set([]); renderHist(); });
-    $("find").addEventListener("input", renderPairs);
+    $("find").addEventListener("input", () => { pairPage = 0; renderPairs(); });
+    $("pair-prev").addEventListener("click", () => {
+      if ($("pair-prev").getAttribute("aria-disabled") === "true") return;
+      pairPage--;
+      renderPairs();
+    });
+    $("pair-next").addEventListener("click", () => {
+      if ($("pair-next").getAttribute("aria-disabled") === "true") return;
+      pairPage++;
+      renderPairs();
+    });
 
     let fitT;
     window.addEventListener("resize", () => {

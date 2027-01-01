@@ -27,6 +27,16 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
+<script>
+(() => {
+  const url = new URL(location.href);
+  if (window.self !== window.top && url.searchParams.get('embed') !== '1') {
+    url.searchParams.set('embed','1');
+    try { history.replaceState(null,'',url); } catch {}
+  }
+  if (url.searchParams.get('embed') === '1') document.documentElement.classList.add('clock-embed');
+})();
+</script>
 <style>
 :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
   --ink:#303236;
@@ -122,6 +132,60 @@ h1{margin:0;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--heading);letter-
  .step .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Compact board widget. Keep normal page styles and behavior intact. */
+.clock-embed{scrollbar-gutter:auto}
+.clock-embed .time-page{width:100%;max-width:1200px;padding:8px 12px;margin:0 auto}
+.clock-embed .time-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.clock-embed .time-heading .eyebrow{display:none}
+.clock-embed .embed-brand{display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;flex:none;text-decoration:none;color:var(--muted);font:500 var(--fs-hint)/1.5 var(--mono)}
+.clock-embed .embed-brand:hover{color:#A14214}
+.clock-embed .embed-brand:focus-visible{outline:3px solid #A14214;outline-offset:2px;border-radius:4px}
+.clock-embed .wrap{gap:16px;padding:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.clock-embed #clock{width:min(100%,calc(100svh - 76px),360px)}
+.clock-embed .answers{gap:8px}
+.clock-embed .hint{font-size:var(--fs-hint);max-width:none}
+.clock-embed .controls{width:100%;gap:8px}
+.clock-embed .step{gap:0}
+.clock-embed .answer-toggle{min-width:0;justify-self:start;width:auto}
+.clock-embed .cards{gap:8px}
+.clock-embed .cards[hidden]{visibility:hidden}
+.clock-embed .reading{padding-top:8px;gap:4px 8px;grid-template-columns:minmax(0,1fr) 44px}
+.clock-embed .top{gap:8px}
+.clock-embed .phrase{grid-column:1;min-height:2lh;line-height:1.55}
+.clock-embed .listen{grid-column:2;grid-row:1/3;padding:0}
+.clock-embed .listen span{display:none}
+.clock-embed #voice-status{line-height:1.45}
+.clock-embed .embed-hint{display:none}
+@media(max-width:760px){
+  .clock-embed .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .clock-embed .step{grid-template-columns:44px minmax(0,1fr) 44px}
+  .clock-embed .step span{grid-column:auto;grid-row:auto;padding:0}
+}
+@media(max-width:600px){
+  .clock-embed .time-page{padding:6px 10px}
+  .clock-embed .time-heading{margin-bottom:4px}
+  .clock-embed .embed-brand-prefix{display:none}
+  .clock-embed .embed-brand-name{text-transform:capitalize}
+  .clock-embed .wrap{grid-template-columns:minmax(0,1fr) minmax(136px,.72fr);gap:4px 8px;align-items:center}
+  .clock-embed .dial{grid-row:1;grid-column:1}
+  .clock-embed #clock{width:min(100%,clamp(152px,calc(100svh - 330px),240px))}
+  .clock-embed .answers{display:contents}
+  .clock-embed .controls{grid-row:1;grid-column:2;grid-template-columns:1fr;gap:8px}
+  .clock-embed .hint{grid-column:1/-1;grid-row:2}
+  .clock-embed .hint-full{display:none}
+  .clock-embed .embed-hint{display:inline}
+  .clock-embed .answer-toggle{grid-column:1/-1;grid-row:3;width:100%}
+  .clock-embed .cards{grid-column:1/-1;grid-row:4;gap:4px}
+  .clock-embed .cards[hidden]{display:none}
+  .clock-embed .reading{padding-top:4px;row-gap:0}
+  .clock-embed .phrase{min-height:2lh}
+  .clock-embed #voice-status{grid-column:1/-1;grid-row:5}
+}
+@media(max-width:340px){
+  .clock-embed .step{grid-template-columns:1fr 1fr}
+  .clock-embed .step span{grid-column:1/-1;grid-row:1;padding-top:2px}
+}
 </style>
 <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
@@ -165,6 +229,7 @@ h1{margin:0;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--heading);letter-
   <header class="time-heading">
     <p class="eyebrow" lang="es">Español · práctica</p>
     <h1 lang="es">¿Qué hora es ahora?</h1>
+    <a class="embed-brand" href="que-hora-es-ahora.html" target="_blank" rel="noopener" aria-label="Толковая методичка, открыть материал" hidden><span class="embed-brand-prefix">Толковая&nbsp;</span><span class="embed-brand-name">методичка ↗</span></a>
   </header>
 <div class="wrap" data-embed-workspace>
   <div class="dial">
@@ -185,7 +250,7 @@ h1{margin:0;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--heading);letter-
   </svg>
   </div>
   <div class="answers">
-    <p class="hint">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</p>
+    <p class="hint"><span class="hint-full">Поверните стрелки: оранжевая — минуты, тёмная — часы. С клавиатуры используйте стрелки.</span><span class="embed-hint" hidden>Тёмная — часы, оранжевая — минуты.</span></p>
     <div class="controls">
       <div class="step"><button type="button" class="btn" aria-label="Убавить час" data-hand="hh" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span>Часы</span><button type="button" class="btn" aria-label="Добавить час" data-hand="hh" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
       <div class="step"><button type="button" class="btn" aria-label="Убавить пять минут" data-hand="mh" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><span>Минуты</span><button type="button" class="btn" aria-label="Добавить пять минут" data-hand="mh" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
@@ -209,6 +274,11 @@ h1{margin:0;font:500 clamp(22px,4vw,var(--fs-title))/1.16 var(--heading);letter-
 </main>
 
 <script>
+if (document.documentElement.classList.contains('clock-embed')) {
+  document.querySelector('[data-embed-workspace]').removeAttribute('data-embed-workspace');
+  document.querySelector('.embed-brand').hidden=false;
+  document.querySelector('.embed-hint').hidden=false;
+}
 var NS="http://www.w3.org/2000/svg",svg=document.getElementById("clock");
 var hr=3,mn=5; // hr 1..12, mn 0..55
 var answerToggle=document.getElementById("answer-toggle"),answerCards=document.getElementById("answer-cards");
@@ -346,7 +416,7 @@ document.querySelectorAll('[data-say]').forEach(function(b){
     const wasPlaying=b.getAttribute('aria-pressed')==='true';
     stopSpeech();
     if(wasPlaying)return;
-    function fail(){voiceStatus.textContent='Озвучка недоступна. Проверьте, установлен ли испанский голос.'}
+    function fail(){voiceStatus.textContent=document.documentElement.classList.contains('clock-embed')?'Озвучка недоступна. Проверьте голос.':'Озвучка недоступна. Проверьте, установлен ли испанский голос.'}
     if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fail();
     const u=new SpeechSynthesisUtterance(document.getElementById(b.dataset.say).textContent);
     u.lang='es-ES';u.rate=.85;

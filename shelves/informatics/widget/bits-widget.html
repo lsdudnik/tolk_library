@@ -122,6 +122,59 @@
     @media(max-width:379px) {
       .bits { grid-template-columns:repeat(4,minmax(0,1fr)); }
     }
+
+    /* Board layout only: no page scrolling at supported frame sizes. */
+    html.widget-embed,html.widget-embed.site-embed-aligned,html.widget-embed body { min-height:0; margin:0; }
+    html.widget-embed main.tool-main { display:flex; flex-direction:column; width:100%; max-width:none; min-height:100dvh; margin:0; padding:8px; gap:8px; }
+    html.widget-embed .tool-intro { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0; padding-inline:4px; }
+    html.widget-embed .tool-intro h1.tool-title { margin:0; font:600 var(--fs-hint)/1.3 var(--body); letter-spacing:0; }
+    .widget-embed .tool-lede { display:none; }
+    .widget-embed .board-brand { flex:none; color:var(--ink-soft); font:400 var(--fs-meta)/1.3 var(--body); text-decoration:none; }
+    .widget-embed .board-brand:focus-visible { outline:2px solid var(--orange-ink); outline-offset:2px; }
+    .widget-embed .worksheet { --pad:12px; border-radius:12px; flex:1; display:flex; flex-direction:column; box-shadow:none; }
+    .widget-embed .tools { padding:12px 0 8px; margin:0 var(--pad); grid-template-columns:auto minmax(112px,1fr) auto; gap:4px 12px; }
+    .widget-embed .tools label { grid-column:auto; font:400 var(--fs-hint)/1.4 var(--body); }
+    .widget-embed .stepper { min-width:0; }
+    .widget-embed .actions { grid-area:1/3; gap:4px; }
+    .widget-embed .actions button { min-width:44px; padding:4px 8px; line-height:1.3; }
+    .widget-embed .result-range { grid-column:2; font-size:var(--fs-hint); line-height:1.3; }
+    .widget-embed .bit-section { flex:1; display:flex; flex-direction:column; justify-content:center; padding:var(--pad); }
+    .widget-embed .bits-heading h2 { margin:0 0 4px; }
+    .widget-embed .bits-heading :is(.desktop-hint,.mobile-hint) { display:none; }
+    .widget-embed .bits { grid-template-columns:repeat(11,minmax(44px,1fr)); gap:3px; margin:8px 0; }
+    .widget-embed .worksheet .bit { gap:4px; padding:2px 0; min-width:0; }
+    .widget-embed .bit-power { display:none; }
+    .widget-embed .result-card { grid-template-columns:auto minmax(0,1fr); gap:12px; padding-top:12px; }
+    .widget-embed .result-copy { gap:8px; }
+    .widget-embed .result-value { text-align:end; }
+    .widget-embed .result-label { font:400 var(--fs-hint)/1.4 var(--body); }
+    .widget-embed .sum { min-height:2lh; overflow-wrap:anywhere; line-height:1.4; }
+    @media(max-width:557px) {
+      .widget-embed .tools { grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; }
+      .widget-embed .tools label { grid-area:1/1; }
+      .widget-embed .stepper { grid-area:2/1; }
+      .widget-embed .actions { grid-area:2/2; justify-content:end; }
+      .widget-embed .result-range { grid-area:1/1/2/3; justify-self:end; text-align:right; }
+      .widget-embed .bits { grid-template-columns:repeat(6,minmax(44px,1fr)); }
+      .widget-embed .result-card { grid-template-columns:minmax(0,1fr); gap:4px; padding-top:8px; }
+      .widget-embed .result-copy { justify-content:space-between; }
+      .widget-embed .sum { min-height:3lh; align-items:flex-start; }
+      .widget-embed .worksheet { --pad:8px; }
+      .widget-embed .tools { padding-top:8px; }
+    }
+    @media(max-width:380px) {
+      .widget-embed .worksheet { --pad:8px; }
+      html.widget-embed main.tool-main { padding:6px; gap:6px; }
+      html.widget-embed .tool-intro { padding:0 2px; }
+      .widget-embed .bits { gap:2px; }
+      .widget-embed .actions button { padding:4px 6px; }
+    }
+    @media(max-width:315px) {
+      .widget-embed .bits { grid-template-columns:repeat(4,minmax(44px,1fr)); }
+      .widget-embed .tools { grid-template-columns:minmax(0,1fr); }
+      .widget-embed .actions { grid-area:auto; justify-content:start; }
+      .widget-embed .result-range { grid-area:auto; justify-self:start; }
+    }
   </style>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -164,6 +217,7 @@
     <header class="tool-intro">
       <h1 class="tool-title">Сборка числа из битов</h1>
       <p class="tool-lede">Для сборки числа используются двоичные разряды. Их значения складываются в десятичное число.</p>
+      <a class="board-brand" href="bits-widget.html" target="_blank" rel="noopener" hidden aria-label="Открыть материал на сайте Толковая методичка">Методичка ↗</a>
     </header>
 
     <div class="worksheet" data-embed-workspace>
@@ -200,6 +254,22 @@
   </main>
 
   <script>
+    (() => {
+      const url = new URL(location.href);
+      const embedded = url.searchParams.get('embed') === '1' || window.self !== window.top;
+      if (!embedded) return;
+      if (url.searchParams.get('embed') !== '1') {
+        url.searchParams.set('embed','1');
+        try { history.replaceState(null,'',url); } catch {}
+      }
+      document.documentElement.classList.add('widget-embed');
+      // A true board starts at the top; no introductory offscreen content or anchor scroll.
+      document.querySelector('[data-embed-workspace]').removeAttribute('data-embed-workspace');
+      document.querySelector('.board-brand').hidden=false;
+      const all=document.querySelector('#all');
+      all.setAttribute('aria-label',all.textContent);
+      all.textContent='Все';
+    })();
     const N=11;
     const MAX=2**N-1;
     const b=Array(N).fill(0),$=s=>document.querySelector(s);

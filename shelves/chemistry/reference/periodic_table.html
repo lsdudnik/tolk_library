@@ -37,6 +37,21 @@
   <style>
     :root{--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;--ink:#303236;--soft:#52555A;--act:#E85416;--act-soft:#F68352;--line:#D2D5D9;--line-strong:#AEB4BB;--surface:#F5F5F5;--paper:#FFFFFF}
     .material{margin-top:1rem}
+    /* Static chemistry backdrop, with a neutral grey and approved olive. */
+    @media screen{
+      body.material-page{
+        background-color:color-mix(in srgb,#52555A 25%,#F5F5F5);
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A9A6B%22%20stroke-opacity%3D%22.38%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2826%2024%29%22%3E%3Cpath%20d%3D%22M0%2024%2020%2012%2040%2024%2040%2048%2020%2060%200%2048Z%20M20%2018%2034%2026%20M34%2033v12%20M20%2053%206%2045%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2212%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M40%2024%2054%2016%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28139%2020%29%22%3E%3Cpath%20d%3D%22M0%200h22%20M7%200v23L-5%2048a5%205%200%200%200%204%207h25a5%205%200%200%200%204-7L15%2023V0%20M1%2037h21%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2245%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2248%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28251%2028%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2238%22%20height%3D%2240%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M7%208h7%20M8%2033h22%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2887%20133%29%22%3E%3Cpath%20d%3D%22M0%200%2020%2018%2043%205%20M20%2018%2020%2043%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%220%22%20cy%3D%220%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2220%22%20cy%3D%2218%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2243%22%20cy%3D%225%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2220%22%20cy%3D%2243%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28210%20137%29%22%3E%3Cpath%20d%3D%22M0%200h24l-4%205v33c0%208-16%208-16%200V5z%20M4%2026h16%20M30%202h22l-4%205v28c0%207-14%207-14%200V7z%20M34%2023h14%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2816%20178%29%22%3E%3Cpath%20d%3D%22M0%200h24%20M12%20-12v24%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%220%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%238A9A6B%22%20fill-opacity%3D%22.40%22%20font-family%3D%22monospace%22%20font-size%3D%2216%22%3E%3Ctext%20x%3D%22259%22%20y%3D%2253%22%3ENa%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22110%22%3EO%E2%82%82%3C%2Ftext%3E%3Ctext%20x%3D%22286%22%20y%3D%22204%22%3EH%E2%82%82O%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-size:320px 224px;
+      }
+    }
+    /* Unified screen workspace; keep the existing independent print layout. */
+    @media screen{
+      main.material.material--wide{width:min(1440px,calc(100% - 48px));padding-inline:24px}
+      @media(max-width:720px){
+        main.material.material--wide{width:calc(100% - 24px);padding-inline:16px}
+      }
+    }
     .material-title{font-size:clamp(1.375rem,5vw,var(--fs-title));line-height:1.16}
     .material-lead{font-size:var(--fs-body)}
     /* семейства */
@@ -66,7 +81,7 @@
     #q,#find{box-sizing:border-box;height:46px;line-height:1.55;margin:0}
     #find{display:inline-flex;align-items:center;justify-content:center;padding:0 1rem;flex:none}
     #dl{position:absolute;top:calc(100% + 4px);left:0;z-index:5;width:max-content;min-width:100%;max-width:min(22rem,85vw);background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;padding:4px;box-sizing:border-box}
-    #dl [role=option]{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .5rem;cursor:pointer;border-radius:5px}
+    #dl [role=option]{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .5rem;cursor:pointer;border-radius:5px}
     #dl [role=option]:hover,#dl [aria-selected=true]{background:#ECE7E2}
     #dl b{min-width:2rem}
     #dl span{color:var(--soft);min-width:2rem;text-align:right}
@@ -194,6 +209,7 @@
     #print-settings>.controls>label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer}
     #print-settings>.controls>label input{margin:0;flex:none}
     .search-panel summary,#print-settings summary{cursor:pointer;font-weight:600}
+    #print-settings summary:focus-visible{outline:3px solid var(--interface-focus,#A14214);outline-offset:2px}
     #print-settings .controls,#print-settings .hint{margin-top:.8rem}
     #print-settings .field{max-width:100%}
     #print-settings .btn{max-width:100%;white-space:normal}
@@ -229,9 +245,9 @@
     @media(max-width:30rem){
       /* custom: панели, тексты и таблица на всю ширину узкого экрана */
       .material-lead.material-prose,div.table-col{
-        width:auto;margin-left:-1.125rem;margin-right:-1.125rem;padding-left:1rem;padding-right:1rem
+        width:auto;margin-left:-1rem;margin-right:-1rem;padding-left:1rem;padding-right:1rem
       }
-      .panel,.scroll,.card{margin-left:-1.125rem;margin-right:-1.125rem;border-left:0;border-right:0;border-radius:0}
+      .panel,.scroll,.card{margin-left:-1rem;margin-right:-1rem;border-left:0;border-right:0;border-radius:0}
       .panel{padding:1rem}
       .scroll{margin-left:-1rem;margin-right:-1rem;padding:.75rem .5rem}
       .card{padding:1rem}
@@ -373,6 +389,46 @@
         #screen .t .n{font-size:var(--fs-meta)}
       }
     }
+    /* A compact toolbar: keep the primary controls visible and secondary options on demand. */
+    @media screen{
+      .search-panel #fbody{margin:0}
+      #find.btn.main{background:rgba(138,154,107,.45);border-color:rgba(138,154,107,.75);color:#303236}
+      #find.btn.main:hover{background:rgba(138,154,107,.55);border-color:#8A9A6B;color:#303236}
+      .search-panel .search-primary{gap:.5rem .75rem;align-items:end}
+      .search-primary .field-search{flex:1 1 20rem;max-width:30rem}
+      .search-primary .field:not(.field-search){flex:1 1 16rem;max-width:24rem}
+      #controls-h{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:46px;font-size:var(--fs-hint);padding-inline:.75rem;margin-left:auto}
+      #controls-h svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease-out}
+      #controls-h[aria-expanded="true"] svg{transform:rotate(180deg)}
+      #controls-h{position:relative}
+      #controls-h[data-active]::after{content:"";position:absolute;inset-block-start:5px;inset-inline-end:5px;width:7px;height:7px;border-radius:50%;background:#8A9A6B;pointer-events:none}
+      #print-settings{padding-block:7px}
+      #print-settings summary{box-sizing:border-box;min-height:44px;align-content:center;padding-block:9px}
+      #search-settings[hidden]{display:none}
+      #search-settings:not([hidden]){margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--line)}
+      #search-settings .hint{margin-top:.5rem}
+      .family-panel #sh{font-size:clamp(1.125rem,2vw,20px);flex:1 1 auto}
+      .family-panel .panel-head{margin-bottom:.25rem}
+      .family-content{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;align-items:start}
+      .family-content .fam-actions{margin:0;gap:.25rem;align-items:center}
+      .family-content #fam-help{grid-column:1/-1;margin-top:.25rem}
+      .family-content .legend{gap:.25rem .35rem}
+      .family-content .legend .btn{background:transparent;border-color:transparent;padding:.35rem .5rem;min-height:44px}
+      .family-content .legend .btn:hover{background:#F2F2F2}
+      .family-content .legend .btn[aria-pressed="true"]{background:var(--paper);border-color:var(--act)}
+      @media(max-width:64rem){
+        .family-content{grid-template-columns:minmax(0,1fr)}
+      }
+      @media(max-width:48rem){
+        .search-panel .search-primary{display:grid;grid-template-columns:minmax(0,1fr) auto}
+        .search-primary .field-search{grid-column:1/-1;max-width:none}
+        .search-primary .field:not(.field-search){max-width:none}
+        #controls-h{margin-left:0}
+        .family-panel #sh{flex:1;min-width:0;overflow-wrap:anywhere}
+        .family-panel .panel-head{min-height:44px}
+      }
+      @media(prefers-reduced-motion:reduce){#controls-h svg{transition:none}}
+    }
     .print-brand{display:none}
     @page{size:A4 portrait;margin:0}
     /* custom: размеры печатной версии заданы в пунктах. */
@@ -441,10 +497,9 @@
     <h1 class="material-title">Периодическая таблица</h1>
 
     <div data-embed-workspace>
-      <details class="panel search-panel" open>
-        <summary id="controls-h">Поиск и настройки</summary>
+      <section class="panel search-panel" aria-label="Поиск и настройки">
         <div id="fbody">
-          <div class="controls">
+          <div class="controls search-primary">
             <div class="field field-search">
               <label for="q">Элемент</label>
               <div class="search-row">
@@ -463,7 +518,9 @@
                 <option value="en">По электроотрицательности</option>
               </select>
             </div>
+            <button class="btn" id="controls-h" type="button" aria-expanded="false" aria-controls="search-settings">Настройки<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           </div>
+          <div id="search-settings" hidden>
           <div class="controls toggles">
             <button class="btn" id="more" type="button" aria-pressed="false">Подробнее: выкл.</button>
             <button class="btn" id="exam" type="button" aria-pressed="false">Массы для ОГЭ: выкл.</button>
@@ -473,8 +530,9 @@
             <button class="btn btn-ghost" id="reset" type="button">Сбросить</button>
           </div>
           <p class="hint" id="q-help">Например: Fe, железо или 26. В режиме сравнения выберите два элемента подряд.</p>
+          </div>
         </div>
-      </details>
+      </section>
 
       <section class="family-panel" aria-labelledby="sh">
           <div class="panel-head">
@@ -484,11 +542,11 @@
           </div>
           <div id="sbody">
             <div class="family-content">
+            <ul class="legend" id="legend"></ul>
             <div class="fam-actions" id="famtools">
               <button class="btn btn-ghost" id="allfam" type="button">Выделить все</button>
               <button class="btn btn-ghost" id="nofam" type="button">Снять все</button>
             </div>
-            <ul class="legend" id="legend"></ul>
             <p class="hint" id="fam-help">Выберите семейство, чтобы выделить его в таблице. Повторное нажатие снимает выделение.</p>
             </div>
             <div class="scale hint" id="scale" hidden><span>Электроотрицательность: меньше</span><i class="sc" aria-hidden="true"></i><span>больше. Серый цвет: нет данных</span></div>
@@ -959,8 +1017,9 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     const e=D[sel-1];
     $("screen-info").textContent=e?`${sel} · ${e.s} · ${e.n} · Ar ${mass(e)}`:($("mode").value?"Электроотрицательность":"Периодическая таблица");
   }
-  let ownFullscreen=false;
+  let ownFullscreen=false,screenPosition=null;
   $("fullscreen").addEventListener("click",async()=>{
+    screenPosition={left:scrollBox.scrollLeft,top:scrollBox.scrollTop,x:window.scrollX,y:window.scrollY};
     screenView.append(scrollBox);updateScreen();screenView.showModal();
     if(!document.fullscreenElement&&document.fullscreenEnabled){
       try{await document.documentElement.requestFullscreen();ownFullscreen=true}
@@ -972,9 +1031,17 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     if(ownFullscreen&&!document.fullscreenElement){ownFullscreen=false;screenView.close()}
   });
   screenView.addEventListener("close",()=>{
+    const position=screenPosition;screenPosition=null;
     anchor.before(scrollBox);
-    if(ownFullscreen&&document.fullscreenElement)document.exitFullscreen();
-    ownFullscreen=false;$("fullscreen").focus();
+    $("fullscreen").focus({preventScroll:true});
+    function restore(){
+      if(!position||screenPosition||screenView.open)return;
+      scrollBox.scrollTo({left:position.left,top:position.top,behavior:"instant"});
+      window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+    }
+    const exiting=ownFullscreen&&document.fullscreenElement?document.exitFullscreen():null;
+    ownFullscreen=false;restore();
+    if(exiting)exiting.then(restore,restore);
   });
   const layout=document.querySelector(".layout"),wideCard=matchMedia("(min-width:88rem)");
   let measuredCardWidth=0;
@@ -1047,9 +1114,9 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
       er.hidden=false;$("q").setAttribute("aria-invalid","true");say("");return;
     }
     show(e.z);
-    const tile=pt.querySelector(`.t[data-z="${e.z}"]`),r=tile.getBoundingClientRect(),box=scrollBox.getBoundingClientRect();
-    if(r.left<box.left||r.right>box.right)scrollBox.scrollTo({left:scrollBox.scrollLeft+r.left-box.left-(box.width-r.width)/2,behavior:rm.matches?"instant":"smooth"});
-    if(!screenView.open&&(box.top<0||box.bottom>innerHeight))document.querySelector(".table-tools").scrollIntoView({block:"start",behavior:rm.matches?"instant":"smooth"});
+    const tile=pt.querySelector(`.t[data-z="${e.z}"]`);
+    tile.focus({preventScroll:true});
+    tile.scrollIntoView({block:"nearest",inline:"nearest",behavior:rm.matches?"instant":"smooth"});
     if(amb)say(`Подходит элементов: ${amb.length} (${amb.slice(0,5).map(x=>x.s).join(", ")}${amb.length>5?"…":""}). Показан первый, уточните запрос.`);
     else if(picking)addPicked(e.z);
     else if(cmpMode)addCmp(e.z);
@@ -1072,6 +1139,18 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     [...list.children].forEach((el,i)=>el.setAttribute("aria-selected",i==active));
     query.setAttribute("aria-activedescendant",list.children[active].id);
   });
+  const settingsToggle=$("controls-h"),searchSettings=$("search-settings");
+  settingsToggle.addEventListener("click",()=>{
+    const open=searchSettings.hidden;
+    searchSettings.hidden=!open;settingsToggle.setAttribute("aria-expanded",open);
+  });
+  function syncSettingsIndicator(){
+    const count=searchSettings.querySelectorAll('.toggles [aria-pressed="true"]').length;
+    settingsToggle.toggleAttribute("data-active",count>0);
+    settingsToggle.setAttribute("aria-label",count?`Настройки. Активных параметров: ${count}`:"Настройки");
+  }
+  new MutationObserver(syncSettingsIndicator).observe(searchSettings,{subtree:true,attributes:true,attributeFilter:["aria-pressed"]});
+  syncSettingsIndicator();
   $("reset").addEventListener("click",()=>{
     if(more)$("more").click();
     $("q").value="";$("q-err").hidden=true;$("q").removeAttribute("aria-invalid");

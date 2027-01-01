@@ -41,7 +41,7 @@
       --btn:#F5F5F5; --btnh:#E9EAEB; --trainer:#52555A; --trainer-soft:#E5E7E9;
       --ok:#E4F5E9; --okb:#328353; --bad:#FCE9E7; --badb:#BF5248; --hint:#FFF3DA;
       --notebook-rule:rgba(119,177,220,.12);
-      --h:'Unbounded','Trebuchet MS',system-ui,sans-serif; --t:'Geologica','Segoe UI',system-ui,sans-serif;
+      --h:'Unbounded','Trebuchet MS',system-ui,sans-serif; --t:'Geologica','Segoe UI',system-ui,sans-serif; --m:'Anonymous Pro',monospace;
       --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem;
       --pad:clamp(1rem,3vw,1.5rem); --r:1rem;
     }
@@ -117,7 +117,7 @@
     .box{padding:var(--space-3) var(--space-4);border-radius:12px;background:var(--surface);font-size:var(--fs-body);margin:0}
     .box.hint{background:var(--hint);font-size:var(--fs-hint)}
     .box.res.ok{background:var(--ok)}.box.res.bad{background:var(--bad)}
-    #answer-feedback .box{display:grid;gap:var(--space-1)}
+    #answer-feedback .box,.feedback-probe .box{display:grid;gap:var(--space-1)}
     .score{text-align:center;font:600 clamp(28px,9vw,var(--fs-hero))/1.16 var(--h);margin:0}
     .pct{justify-content:center}
     #scene2>.panel{display:grid;gap:0}
@@ -158,7 +158,7 @@
       .filters{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
       #scene0 .big,#exam-start{width:100%}
       .trainer-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .choices button{min-height:66px;padding-inline:12px}
+      .choices button{min-height:68px;padding-inline:12px}
       .ctx{min-height:4.35em}
       .prompt{min-height:4.5rem}
       .feedback{min-height:11rem}
@@ -169,7 +169,141 @@
       .act button{width:100%}
     }
     @media(prefers-reduced-motion:reduce){main button,.bar i{transition:none!important}main button:active:not(:disabled){transform:none}}
+
+    /* Общий визуальный эталон тренажёров русского языка — Ударения, 2027. */
+    :root {
+      --trainer:#303236;
+      --trainer-soft:#E9EAEB;
+      --ok:rgba(138,154,107,.20);
+      --okb:#657648;
+      --bad:#E9EAEB;
+      --badb:#52555A;
+      --hint:rgba(216,214,201,.42);
+      --panel-pad:clamp(16px,2.5vw,24px);
+      --heading-panel:clamp(18px,2vw,20px);
+    }
+    main{width:min(1440px,calc(100% - 48px));max-width:none;padding:16px 0 32px}
+    main>h1{margin-block-end:4px;padding-inline:24px}
+    main>.sub{margin-block-end:24px;padding-inline:24px}
+    main>section{gap:16px;min-width:0;align-items:start}
+    main .panel{border:0;box-shadow:0 2px 10px rgba(48,50,54,.045);padding:var(--panel-pad)}
+    #scene0,#scene2{grid-template-columns:minmax(0,1fr) minmax(256px,.52fr);gap:24px}
+    #scene0{grid-template-areas:"setup exam" "setup notes";grid-template-rows:auto 1fr}
+    #scene0>.panel:first-child{grid-area:setup;gap:16px;align-content:start}
+    #scene0 .mode-card{grid-area:exam;gap:12px}
+    #scene0 .notes{grid-area:notes;padding-block:16px}
+    #scene0 .notes,#scene2>.panel:last-child{background:rgba(255,255,255,.92);align-self:start}
+    #scene0 h2,#scene2 h2,#scene3 h2{font:500 var(--heading-panel)/1.25 var(--h);margin:0;text-align:left;justify-self:start}
+    #sizes{grid-template-columns:repeat(5,minmax(44px,1fr));gap:8px;max-width:680px}
+    #sizes .size{min-height:48px}
+    #scene0 #start,#scene0 #exam-start{width:min(100%,220px);min-width:0;min-height:48px;padding-block:10px}
+    .notes summary,#exam-explain summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;list-style:none}
+    .notes summary::-webkit-details-marker,#exam-explain summary::-webkit-details-marker{display:none}
+    .notes summary::before,#exam-explain summary::before{content:'';width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform 160ms ease-out;flex:none}
+    .notes[open] summary::before,#exam-explain[open] summary::before{transform:rotate(45deg)}
+    #scene1>.panel:first-child,#scene3>.panel:first-child{padding:0;justify-content:flex-start;}
+    #scene1>.panel:first-child button,#scene3>.panel:first-child button{min-height:44px}
+    #exercise-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(256px,.52fr);grid-template-areas:"progress progress" "writing feedback" "actions feedback";grid-template-rows:auto minmax(144px,auto) 48px;column-gap:24px;row-gap:12px;align-items:stretch}
+    #exercise-panel .trainer-progress{grid-area:progress;display:grid;gap:4px}
+    #exercise-panel .prog{margin:0}
+    #exercise-panel .bar{margin:0;height:6px;background:#E5E7E9}
+    #exercise-panel .bar i{background:#F68352}
+    #exercise-panel .notebook-writing{grid-area:writing;display:grid;align-content:center;gap:12px;min-width:0}
+    .notebook-writing :is(.instruction,.prompt,.ctx,.choices){margin:0}
+    .instruction{font:500 var(--heading-panel)/1.25 var(--h);color:var(--ink2)}
+    .ctx{color:var(--ink2)}
+    .choices button{min-height:48px}
+    .choices .marker{display:inline-flex;align-items:center}
+    .choices .marker .trainer-icon{width:16px;height:16px}
+    .trainer-actions{grid-area:actions;grid-template-columns:repeat(2,minmax(0,180px));min-height:48px}
+    .trainer-actions>button{min-height:48px}
+    #exercise-panel .feedback{grid-area:feedback;display:grid;align-content:start;min-width:0;min-height:max(204px,var(--feedback-content-height,0px));padding:16px;border-radius:12px;background:rgba(48,50,54,.025);gap:8px;overflow-anchor:none}
+    .feedback-idle{margin:0;color:var(--ink2);font-size:var(--fs-hint)}
+    #exercise-panel .feedback:not(:has(#hint:not([hidden]),#answer-feedback .res)){align-content:center}
+    .feedback:has(#hint:not([hidden]),#answer-feedback .res) .feedback-idle{display:none}
+    #exercise-panel .feedback .box{padding:0;border:0;background:transparent;overflow-wrap:anywhere;min-width:0}
+    #exercise-panel .feedback:has(#hint:not([hidden])){background:rgba(216,214,201,.28)}
+    #exercise-panel .feedback:has(#answer-feedback .res.ok){background:rgba(138,154,107,.13)}
+    #exercise-panel .feedback:has(#answer-feedback .res.bad){background:rgba(48,50,54,.055)}
+    #exercise-panel .feedback .hint{font-size:var(--fs-hint);line-height:1.55}
+    #answer-feedback .response-status,.feedback-probe .response-status,.exam-response .response-status{display:flex;align-items:flex-start;gap:8px;font:400 var(--fs-hint)/1.45 var(--t);color:var(--ink2)}
+    .response-status .trainer-icon{margin-top:1px}
+    .res.ok .response-status .trainer-icon{color:var(--okb)}
+    #answer-feedback .form,.feedback-probe .form,.exam-response .form{font-weight:700;color:var(--ink)}
+    .trainer-icon{flex:none;width:18px;height:18px}
+    #back,#restart,#exam-back,.history-title,.feedback-idle{display:inline-flex;align-items:center;gap:8px}
+    #scene2>.panel{gap:16px}
+    #scene2 #score,#scene2 #pct,#scene2 #errors{margin:0}
+    #scene2 #errors p{text-align:left}
+    .result-overview{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .result-numbers{display:grid;gap:4px}
+    .result-numbers .score{color:#A14214;font:600 clamp(32px,4vw,var(--fs-hero))/1.16 var(--m);text-align:left}
+    .result-numbers .pct{justify-content:start;text-align:left}
+    #scene2 .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #scene2 .stack:has(#redo[hidden]){grid-template-columns:minmax(0,1fr)}
+    #scene2 .stack button{min-height:48px}
+    #scene2>.panel:last-child .row{margin:0}
+    #error-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+    #error-list li.err{background:transparent;border:0;border-radius:0;padding:12px 0}
+    #error-list li.err:nth-child(n+3){border-top:1px solid rgba(48,50,54,.10)}
+    #history li+li{padding-top:8px;border-top:1px solid rgba(48,50,54,.08)}
+    /* Вариант ЕГЭ: ряды и проверка рядом, на узком экране — один поток. */
+    #scene3 #exam-panel{grid-template-columns:minmax(0,1fr) minmax(256px,.52fr);grid-template-areas:"title title" "lead lead" "exam response";column-gap:24px;row-gap:12px;align-items:start}
+    #exam-title{grid-area:title}
+    #exam-panel>p{grid-area:lead}
+    #exam-form{grid-area:exam;min-width:0}
+    #exam-rows{gap:8px}
+    .exam-row{padding:12px;border-radius:10px;background:rgba(48,50,54,.035);min-width:0}
+    .exam-row:has(input:checked){background:var(--trainer-soft)}
+    .exam-row.matched{background:rgba(138,154,107,.13)!important}
+    .exam-row.mistaken{background:rgba(48,50,54,.055)!important}
+    .exam-row.mistaken .exam-row-label{font-weight:600}
+    .exam-row-label{color:var(--ink2);line-height:1.45}
+    .exam-response{grid-area:response;display:grid;align-content:start;gap:12px;min-width:0}
+    .exam-response .act,.exam-response .act button{width:100%}
+    .exam-response .act:has(#exam-check[hidden]){display:none}
+    .exam-response .box{padding:16px;border-radius:12px;display:grid;gap:8px;overflow-wrap:anywhere}
+    .exam-response .box.res.ok{background:rgba(138,154,107,.13)}
+    .exam-response .box.res.bad{background:rgba(48,50,54,.055)}
+    #exam-actions{grid-template-columns:minmax(0,1fr)}
+    #exam-explain{padding:0 12px;background:rgba(48,50,54,.025);border-radius:12px}
+    #exam-explanations{padding-bottom:12px}
+    #scene2 h2:focus-visible,#scene1 .instruction:focus-visible,#scene3 h2:focus-visible{outline:2px solid var(--interface-focus,#A14214);outline-offset:4px;border-radius:4px}
+    @media(max-width:900px){
+      #scene0,#scene2{grid-template-columns:minmax(0,1fr);gap:16px}
+      #scene0{grid-template-areas:"setup" "exam" "notes";grid-template-rows:auto}
+      #exercise-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"progress" "writing" "actions" "feedback";grid-template-rows:auto minmax(128px,auto) 48px auto;gap:12px}
+      #exercise-panel .feedback{min-height:max(144px,var(--feedback-content-height,0px))}
+      #error-list{grid-template-columns:minmax(0,1fr)}
+      #error-list li.err:nth-child(n+2){border-top:1px solid rgba(48,50,54,.10)}
+      #scene2 .result-overview{align-items:start;flex-direction:column;gap:16px}
+      #scene2 .stack{width:100%}
+      #scene3 #exam-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lead" "exam" "response"}
+      #exam-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:720px){
+      main{width:calc(100% - 24px);padding-top:12px}
+      main>h1,main>.sub{padding-inline:4px}
+      #scene0 #start,#scene0 #exam-start{width:100%}
+      #scene0 .notes{padding-block:12px}
+      #scene1 .trainer-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #sizes{gap:4px}
+      #exercise-panel .feedback{padding:12px;min-height:max(160px,var(--feedback-content-height,0px))}
+    }
+    @media(max-width:600px){
+      #exam-actions{grid-template-columns:minmax(0,1fr)}
+      .choices button{min-height:68px;padding-inline:8px}
+      .prompt{min-height:3.25rem}
+      .ctx{min-height:1.45em}
+    }
+    @media(max-width:389px){#exercise-panel .feedback{min-height:max(184px,var(--feedback-content-height,0px))}}
+    @media(max-width:360px){
+      #sizes{grid-template-columns:repeat(3,minmax(44px,1fr))}
+      #scene2 .stack{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(prefers-reduced-motion:reduce){.notes summary::before,#exam-explain summary::before{transition:none}}
   </style>
+  <link rel="stylesheet" href="./russian-trainer-common.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -209,20 +343,29 @@
     <h1>Приставки. ЕГЭ</h1>
     <p class="sub">Русский язык · задание 10</p>
     <section id="scene0" data-embed-workspace>
-      <div class="panel">
-        <h2 id="setup-title">По словам</h2>
-        <p class="small">Выберите правило или гласную. В банке 388 слов.</p>
-        <div class="filters">
-          <label>Правило<select id="group"></select></label>
-          <label>Гласная<select id="vowel" aria-describedby="vowel-note"></select></label>
+      <div class="panel trainer-settings">
+        <h2 class="setup-title" id="setup-title">Настройки тренировки</h2>
+        <div class="setup-group">
+          <h3 class="setup-question"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="white"/><circle cx="15" cy="17" r="2.5" fill="white"/></svg><span>Слова</span></h3>
+          <div class="setup-filter-fields">
+          <p class="small">Выберите правило или гласную. В банке 388 слов.</p>
+          <div class="filters">
+            <label>Правило<select id="group"></select></label>
+            <label>Гласная<select id="vowel" aria-describedby="vowel-note"></select></label>
+          </div>
+          <p class="small" id="vowel-note">Если выбрать гласную, останутся слова, в которых её нужно отличить от другой буквы.</p>
+          </div>
         </div>
-        <p class="small" id="vowel-note">Если выбрать гласную, останутся слова, в которых её нужно отличить от другой буквы.</p>
-        <h3>Сколько слов?</h3>
-        <div role="group" aria-label="Размер тренировки" id="sizes"></div>
-        <p id="avail" class="small" role="status"></p>
-        <button id="start" class="prim big" type="button">Начать</button>
+        <div class="setup-group">
+          <h3 class="setup-question"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 9 1.5 1.5 2.5-3M14 9h2m-8 6h2m4 0h2"/></svg><span>Число заданий</span></h3>
+          <div role="group" aria-label="Размер тренировки" id="sizes"></div>
+        </div>
+        <div class="setup-footer">
+          <p id="avail" class="small" role="status"></p>
+          <button id="start" class="prim big" type="button">Начать</button>
+        </div>
       </div>
-      <div class="panel mode-card"><h2>В формате ЕГЭ</h2><p>Пять рядов по три слова. Найдите все ряды с одинаковыми пропущенными буквами.</p><button class="prim" type="button" id="exam-start">Начать вариант</button></div>
+      <div class="panel mode-card"><div class="setup-heading"><h2>В формате ЕГЭ</h2><p class="small">Пять рядов по три слова. Найдите все ряды с одинаковыми пропущенными буквами.</p></div><button class="prim" type="button" id="exam-start">Начать вариант</button></div>
       <details class="panel notes"><summary>О задании 10</summary>
         <p>На экзамене нужно найти ряды, в которых во всех трёх словах пропущена одна и та же буква. В режиме «По словам» отрабатывайте правила, а в режиме «В формате ЕГЭ» решайте авторские варианты. За задание начисляется один балл, только если выбраны все правильные ряды и нет лишних.</p>
         <p>Карточки составлены для тренировки, это не задания из банка ФИПИ. Встречаются и похожие на приставки части слов: например, начальная з в слове «здесь» входит в корень.</p>
@@ -230,44 +373,54 @@
       </details>
     </section>
     <section id="scene1" hidden>
-      <div class="panel row"><button id="back" type="button">← К настройкам</button><button id="restart" type="button">↻ Заново</button></div>
+      <div class="panel row"><button id="back" type="button"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>К настройкам</button><button id="restart" type="button"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0-2.2 5.5M20 4v7h-7"/></svg>Заново</button></div>
       <div class="panel" id="exercise-panel">
-        <div class="prog"><span id="counter"></span><span id="sc"></span></div>
-        <div class="bar" role="progressbar" aria-label="Отвечено" aria-valuemin="0" aria-valuenow="0" id="progress"><i></i></div>
-        <h2 class="instruction" id="instruction" tabindex="-1">Что поставить на месте пропуска?</h2>
-        <p class="prompt" id="word"></p><p class="ctx" id="ctx"></p>
-        <div class="choices row" id="choices" role="group" aria-label="Варианты ответа"></div>
+        <div class="trainer-progress">
+          <div class="prog"><span id="counter"></span><span id="sc"></span></div>
+          <div class="bar" role="progressbar" aria-label="Отвечено" aria-valuemin="0" aria-valuenow="0" id="progress"><i></i></div>
+        </div>
+        <div class="notebook-writing">
+          <h2 class="instruction" id="instruction" tabindex="-1">Что поставить на месте пропуска?</h2>
+          <p class="prompt" id="word"></p><p class="ctx" id="ctx"></p>
+          <div class="choices row" id="choices" role="group" aria-label="Варианты ответа"></div>
+        </div>
         <div class="trainer-actions">
           <button id="hintBtn" type="button" aria-expanded="false" aria-controls="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 3h4M8.5 15.5c0-1.3-.6-2-1.3-2.8A6 6 0 1 1 16.8 12.7c-.7.8-1.3 1.5-1.3 2.8V16h-7v-.5Z"/></svg>Подсказка</button>
           <button type="button" class="prim" id="next" hidden>Дальше →</button>
         </div>
-      </div>
-      <div class="feedback" id="feedback" role="status">
-        <div id="hint" class="box hint" hidden></div>
-        <div id="answer-feedback"></div>
+        <div class="feedback" id="feedback" role="status">
+          <p class="feedback-idle"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 5 5 5M5 19l4-1L20 7l-4-4L5 14z"/></svg><span>Выберите пропущенную букву или знак.</span></p>
+          <div id="hint" class="box hint" hidden></div>
+          <div id="answer-feedback"></div>
+        </div>
       </div>
     </section>
     <section id="scene2" hidden>
-      <div class="panel"><h2 id="result-title" tabindex="-1">Результат</h2><p class="score" id="score"></p><p class="pct" id="pct"></p>
+      <div class="panel"><h2 id="result-title" tabindex="-1">Результат</h2>
+        <div class="result-overview">
+          <div class="result-numbers"><p class="score" id="score"></p><p class="pct" id="pct"></p></div>
+          <div class="stack"><button type="button" class="prim" id="again">Новая сессия</button><button type="button" id="redo" hidden>Повторить ошибки</button></div>
+        </div>
         <div id="errors"></div>
-        <div class="stack"><button type="button" class="prim" id="again">Новая сессия</button><button type="button" id="redo" hidden>Повторить ошибки</button></div>
       </div>
-      <div class="panel"><div class="row"><strong>История сессий</strong><button id="clear" type="button">Очистить</button></div><ul class="small" id="history"></ul></div>
+      <div class="panel"><div class="row"><strong class="history-title"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>История сессий</strong><button id="clear" type="button">Очистить</button></div><ul class="small" id="history"></ul></div>
     </section>
     <section id="scene3" hidden>
-      <div class="panel row"><button id="exam-back" type="button">← К настройкам</button><button id="exam-new" type="button">Новый вариант</button></div>
-      <div class="panel">
+      <div class="panel row"><button id="exam-back" type="button"><svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>К настройкам</button><button id="exam-new" type="button">Новый вариант</button></div>
+      <div class="panel" id="exam-panel">
         <h2 id="exam-title" tabindex="-1">В формате ЕГЭ</h2>
         <p>Отметьте все ряды, в которых пропущена одна и та же буква во всех трёх словах.</p>
         <form id="exam-form">
           <div id="exam-rows"></div>
-          <div class="act"><button class="prim" id="exam-check" type="submit">Проверить ответ</button></div>
         </form>
-        <div id="exam-feedback" role="status" hidden></div>
-        <div class="stack" id="exam-actions" hidden>
-          <button class="prim" type="button" id="exam-next">Следующий вариант</button>
-          <button type="button" id="exam-redo">Повторить ошибки</button>
-          <details id="exam-explain"><summary>Разбор всех рядов</summary><div id="exam-explanations"></div></details>
+        <div class="exam-response">
+          <div class="act"><button class="prim" id="exam-check" type="submit" form="exam-form">Проверить ответ</button></div>
+          <div id="exam-feedback" role="status" hidden></div>
+          <div class="stack" id="exam-actions" hidden>
+            <button class="prim" type="button" id="exam-next">Следующий вариант</button>
+            <button type="button" id="exam-redo">Повторить ошибки</button>
+            <details id="exam-explain"><summary>Разбор всех рядов</summary><div id="exam-explanations"></div></details>
+          </div>
         </div>
       </div>
     </section>
@@ -665,7 +818,7 @@
 {"group":"sign","before":"интерв","answer":"ь","after":"ю","context":"… с актёром.","why":"В заимствованном слове интервью пишется разделительный ь.","options":["ъ","ь","∅"]}
 ]}
 </script>
-  <script src="/assets/js/scene-navigation.js"></script>
+  <script src="./russian-trainer-navigation.js"></script>
   <script>
 (() => {
   'use strict';
@@ -722,9 +875,11 @@
   function availability(){const n=pool().length, k=size||n;$('start').disabled=!n;$('avail').textContent='В подборке: '+n+' '+plural(n)+'. В тренировке: '+k+'.'}
   group.onchange=refresh;vowel.onchange=refresh;
   function scene(n,source='settings'){for(let i=0;i<4;i++)$('scene'+i).hidden=i!==n;const head=$(['setup-title','instruction','result-title','exam-title'][n]);const anchor=$('scene'+n);
-    if(window.sceneNavigation && location.protocol!=='file:'){window.sceneNavigation.finish(n,source,{anchor,heading:head})}
-    else if(source!=='initial'){head.tabIndex=-1;head.focus({preventScroll:true});anchor.scrollIntoView({block:'start'})}
+    russianTrainerNavigation.finish(n,source,anchor,head);
   }
+  const statusIcon = ok => ok ? '<svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4 10-10"/></svg>' : '<svg class="trainer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+  function responseStatus(ok,text){const h=document.createElement('div');h.className='response-status';h.innerHTML=statusIcon(ok);const label=document.createElement('span');label.textContent=text;h.append(label);return h}
+  function answerBox(q,ok){const box=document.createElement('div');box.className='box res '+(ok?'ok':'bad');const form=document.createElement('div');form.className='form';form.textContent=word(q);const why=document.createElement('div');why.textContent=q.why;box.append(responseStatus(ok,ok?'Верно.':'Неверно.'),form,why);return box}
   function fitSlots(){
     if(!queue.length||$('scene1').hidden)return;
     const wordEl=$('word'),ctxEl=$('ctx'),mirror=document.createElement('div');
@@ -737,6 +892,15 @@
     wordEl.style.minHeight=Math.ceil(Math.max(...words.map(e=>e.getBoundingClientRect().height)))+'px';
     ctxEl.style.minHeight=Math.ceil(Math.max(...contexts.map(e=>e.getBoundingClientRect().height)))+'px';
     mirror.remove();
+    // Резерв под самый длинный разбор текущей сессии: кнопки и карточка не прыгают.
+    const feedback=$('feedback'),style=getComputedStyle(feedback),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),width=feedback.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    const probe=document.createElement('div');probe.className='feedback-probe';probe.setAttribute('aria-hidden','true');
+    probe.style.cssText='position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0;width:'+Math.max(1,width)+'px';
+    const samples=queue.map(q=>answerBox(q,false));
+    const hints=groups.map(g=>{const e=document.createElement('div');e.className='box hint';e.textContent=g.hint;return e});
+    probe.append(...samples,...hints);feedback.append(probe);
+    const max=Math.max(...samples.map(e=>e.getBoundingClientRect().height),...hints.map(e=>e.getBoundingClientRect().height));
+    feedback.style.setProperty('--feedback-content-height',Math.ceil(max+padding)+'px');probe.remove();
   }
   function begin(redo=false){retry=redo;const q=redo?shuffle(mistakes.map(e=>e.q)):mixed(pool(),size||pool().length);if(!q.length)return;queue=q;pos=0;score=0;mistakes=[];show();scene(1);fitSlots()}
   function renderWord(q,solved){const span=document.createElement('span');span.append(q.before);if(solved){if(q.answer!=='∅'){const mark=document.createElement('mark');mark.textContent=written(q.answer);span.append(mark)}}else span.append('…');span.append(q.after);$('word').replaceChildren(span)}
@@ -750,9 +914,9 @@
   }
   function progress(k){const e=$('progress');e.setAttribute('aria-valuemax',queue.length);e.setAttribute('aria-valuenow',k);e.firstElementChild.style.transform='scaleX('+(k/queue.length)+')'}
   function answer(v){if(answered)return;answered=true;const q=queue[pos], ok=v===q.answer;if(ok)score++;else mistakes.push({q,v});
-    for(const b of $('choices').children){b.disabled=true;const correct=b.value===q.answer,wrong=!correct&&b.value===v;if(correct||wrong){b.classList.add(correct?'right':'wrong');const m=document.createElement('span');m.className='marker';m.setAttribute('aria-hidden','true');m.textContent=correct?'✓':'✗';b.append(m);b.setAttribute('aria-label',label(b.value)+(correct?', верный ответ':', неверный ответ'))}}
+    for(const b of $('choices').children){b.disabled=true;const correct=b.value===q.answer,wrong=!correct&&b.value===v;if(correct||wrong){b.classList.add(correct?'right':'wrong');const m=document.createElement('span');m.className='marker';m.setAttribute('aria-hidden','true');m.innerHTML=statusIcon(correct);b.append(m);b.setAttribute('aria-label',label(b.value)+(correct?', верный ответ':', неверный ответ'))}}
     renderWord(q,true);$('ctx').textContent=full(q);
-    $('hint').hidden=true;$('hintBtn').disabled=true;$('hintBtn').setAttribute('aria-expanded','false');const box=document.createElement('div');box.className='box res '+(ok?'ok':'bad');const b=document.createElement('b');b.textContent=ok?'Верно.':'Не совсем.';box.append(b,q.why);$('answer-feedback').replaceChildren(box);
+    $('hint').hidden=true;$('hintBtn').disabled=true;$('hintBtn').setAttribute('aria-expanded','false');$('answer-feedback').replaceChildren(answerBox(q,ok));
     $('sc').textContent='верно: '+score;progress(pos+1);$('next').textContent=pos+1===queue.length?'Завершить':'Дальше →';$('next').hidden=false;$('next').focus({preventScroll:true})
   }
   function historyList(){const ul=$('history');ul.replaceChildren();for(const [d,s,n] of historyRows){const li=document.createElement('li');li.textContent=d+': '+s+' из '+n;ul.append(li)}if(!historyRows.length){const li=document.createElement('li');li.textContent='Пока пусто.';ul.append(li)}$('clear').disabled=!historyRows.length}
@@ -815,7 +979,7 @@
       const h=document.createElement('h3');h.textContent='Ряд '+(i+1);$('exam-explanations').append(h);
       for(const q of row){const p=document.createElement('p'),b=document.createElement('b');b.textContent=word(q)+'. ';p.append(b,q.why);$('exam-explanations').append(p)}
     }
-    const box=$('exam-feedback');box.className='box res '+(good===5?'ok':'bad');box.textContent=(good===5?'Верно. 1 балл.':'0 баллов. В ЕГЭ нужен полный ответ без лишних номеров.')+' Правильный ответ: '+expected.join(', ')+'. Вы отметили: '+(chosen.join(', ')||'ни одного ряда')+'.';box.hidden=false;
+    const box=$('exam-feedback');box.className='box res '+(good===5?'ok':'bad');const form=document.createElement('div');form.className='form';form.textContent='Правильный ответ: '+expected.join(', ')+'.';const picked=document.createElement('div');picked.textContent='Вы отметили: '+(chosen.join(', ')||'ни одного ряда')+'.';box.replaceChildren(responseStatus(good===5,good===5?'Верно. 1 балл.':'0 баллов. В ЕГЭ нужен полный ответ без лишних номеров.'),form,picked);box.hidden=false;
     $('exam-check').hidden=true;$('exam-actions').hidden=false;$('exam-redo').hidden=!examMistakes.length;$('exam-explain').open=false;$('exam-next').focus({preventScroll:true})
   }
   $('exam-start').onclick=examShow;$('exam-new').onclick=examShow;$('exam-next').onclick=examShow;$('exam-back').onclick=()=>scene(0);

@@ -27,411 +27,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
-<style>
-:root{
-  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
-  --bg:#D8D6C9;
-  --ink:#303236;
-  --mut:#52555A;
-  --card:#F5F5F5;
-  --host:#E85416;
-  --acc2:#F68352;
-  --soft:#6F7378;
-  --err:#B42318;
-  --lvl-b:#CFE3C2; /* фисташковый — базовый */
-  --lvl-p:#F6E5A3; /* мягкий жёлтый — повышенный */
-  --lvl-v:#F8CBA6; /* мягкий оранжевый — высокий */
-  --scale-body:"Geologica",sans-serif;
-}
-*{box-sizing:border-box}
-html,body{min-height:100%;margin:0}
-body{
-  background:var(--bg);
-  background-image:repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 24px,
-    rgba(48,50,54,.055) 25px
-  );
-  color:var(--ink);
-  font:var(--fs-body)/1.4 var(--scale-body);
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  padding:0;
-  overflow-x:hidden;
-}
-
-.scale-intro{width:100%;text-align:center}
-.scale-subject{
-  margin:0 0 8px;
-  color:var(--chrome-orange-ink,#A14214);
-  font:600 var(--fs-hint)/1.4 'Anonymous Pro',ui-monospace,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.scale-intro h1{
-  max-width:none;
-  margin:0;
-  color:var(--ink,#303236);
-  font:500 clamp(32px,4vw,48px)/1.16 'Unbounded',var(--scale-body),sans-serif;
-  letter-spacing:-.04em;
-}
-
-.app{
-  width:min(1360px,calc(100% - 64px));
-  margin:clamp(28px,4vh,48px) auto 40px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:clamp(18px,3vw,28px);
-  font-family:var(--scale-body);
-}
-
-/* Переключатель режимов */
-.tabs{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-  width:100%;
-}
-.tab{
-  min-height:46px;
-  font:600 var(--fs-body) var(--scale-body);
-  padding:9px 18px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:6px;
-  color:var(--ink);
-  cursor:pointer;
-  box-shadow:3px 3px 0 rgba(48,50,54,.18);
-  transition:transform .08s,box-shadow .08s,background-color .12s;
-}
-.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(48,50,54,.18)}
-.tab.active{background:var(--ink);color:var(--card)}
-
-/* Главный дисплей результата */
-.num{text-align:center;user-select:none;width:100%}
-.num b{
-  display:block;
-  font:600 clamp(48px,8vw,82px)/1 'Anonymous Pro',ui-monospace,Menlo,Consolas,monospace;
-  color:var(--host);
-}
-.num small{
-  display:block;
-  margin-top:6px;
-  color:var(--mut);
-  font-size:var(--fs-hint);
-  font-weight:300;
-  padding:0 8px;
-}
-
-/* Контейнер режимов */
-.panel{width:100%}
-.hidden{display:none!important}
-
-/* Режим 1: Быстрый расчёт */
-.calc-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));
-  gap:clamp(14px,2vw,26px);
-}
-.box{
-  background:var(--card);
-  border:1px solid rgba(48,50,54,.16);
-  border-radius:6px;
-  padding:clamp(16px,2.2vw,28px);
-  box-shadow:0 6px 18px rgba(48,50,54,.07);
-  display:flex;
-  flex-direction:column;
-  gap:clamp(10px,1.2vw,16px);
-}
-.box label{
-  font:600 var(--fs-hint)/1.4 var(--scale-body);
-  color:var(--mut);
-}
-.box input{
-  width:100%;
-  min-width:0;
-  font:600 clamp(26px,2.6vw,40px) 'Anonymous Pro',ui-monospace,Menlo,Consolas,monospace;
-  min-height:clamp(60px,5.6vw,76px);
-  padding:8px 12px;
-  border:2px solid var(--ink);
-  border-radius:5px;
-  background:var(--card);
-  box-shadow:4px 4px 0 var(--bg);
-  color:var(--ink);
-}
-.box input:focus{
-  outline:3px solid var(--acc2);
-  outline-offset:4px;
-  border-color:var(--ink);
-}
-.box input.invalid{border-color:var(--err);background:#FEF3F2}
- .box span{font-size:var(--fs-hint);color:var(--soft);min-height:1.4em}
-.box span.err{color:var(--err);font-weight:600}
-
-/* Легенда сложности */
-.legend{
-  display:none;
-  gap:8px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin-bottom:12px;
-}
-.legend-item{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:5px 10px;
-  border:2px solid var(--ink);
-  border-radius:7px;
-  background:var(--card);
-  font-size:var(--fs-hint);
-  font-weight:600;
-}
-.swatch{
-  width:15px;
-  height:15px;
-  border:2px solid var(--ink);
-  border-radius:4px;
-  flex-shrink:0;
-}
-.swatch.b{background:var(--lvl-b)}
-.swatch.p{background:var(--lvl-p)}
-.swatch.v{background:var(--lvl-v)}
-
-/* Режим 2: 42 задания */
-.tasks{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
-  gap:8px;
-}
-.tasks.with-topics{
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr));
-}
-
-/* Разделители частей экзамена */
-.part-banner{
-  display:none;
-  grid-column:1 / -1;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  padding:10px 14px;
-  margin-top:6px;
-  background:var(--card);
-  border:1px solid rgba(48,50,54,.24);
-  border-left:5px solid var(--ink);
-  border-radius:6px;
-  box-shadow:2px 2px 0 rgba(48,50,54,.12);
-}
-.part-banner:first-child{margin-top:0}
-.part-banner.part-2{border-left-color:var(--host)}
-.tasks.with-parts .part-banner{display:flex}
-
-.part-title{
-  font:600 clamp(14px,1.8vw,16px)/1.3 var(--scale-body);
-  color:var(--ink);
-}
-.part-title span{
-  color:var(--mut);
-  font-weight:500;
-}
-.part-score{
-  font:600 13px/1.2 ui-monospace,Menlo,Consolas,monospace;
-  padding:4px 9px;
-  border-radius:5px;
-  background:var(--bg);
-  border:1px solid rgba(48,50,54,.25);
-  color:var(--ink);
-  white-space:nowrap;
-}
-
-.task{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:8px 6px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:6px;
-  color:var(--ink);
-  font-family:ui-monospace,Menlo,Consolas,monospace;
-  cursor:pointer;
-  box-shadow:2px 2px 0 rgba(48,50,54,.16);
-  transition:transform .08s,box-shadow .08s,background-color .12s;
-  user-select:none;
-  text-align:center;
-  min-width:0;
-}
-button.task{appearance:none}
-.task:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(48,50,54,.16)}
-.task i{font-style:normal;font-size:var(--fs-hint);color:var(--mut);font-weight:600}
-.task u{text-decoration:none;font-size:var(--fs-body);font-weight:600;line-height:1.1}
-
-/* Подсветка уровней сложности */
-.tasks.with-diff .task[data-lvl="Б"]:not(.on):not(.full){background:var(--lvl-b)}
-.tasks.with-diff .task[data-lvl="П"]:not(.on):not(.full){background:var(--lvl-p)}
-.tasks.with-diff .task[data-lvl="В"]:not(.on):not(.full){background:var(--lvl-v)}
-
-.diff-tag{
-  display:none;
-  font-size:var(--fs-meta);
-  font-weight:600;
-  padding:1px 6px;
-  border-radius:4px;
-  border:1px solid var(--ink);
-  background:rgba(255,255,255,.65);
-  color:var(--ink);
-}
-.tasks.with-diff .diff-tag{display:inline-block}
-.task.on .diff-tag,
-.task-multi.full .diff-tag{
-  background:rgba(255,255,255,.16);
-  color:var(--card);
-  border-color:var(--acc2);
-}
-
-.task.on{background:var(--ink);color:var(--card)}
-.task.on i{color:var(--acc2)}
-
-.topic{
-  display:none;
-  font-family:var(--scale-body);
-  font-size:var(--fs-meta);
-  line-height:1.25;
-  color:var(--mut);
-  margin-top:2px;
-  overflow-wrap:break-word;
-}
-.tasks.with-topics .topic{display:block}
-.task.on .topic,
-.task-multi.full .topic{color:#E2E0D5}
-
-/* Многобалльные задания (2–14 баллов) */
-.task-multi{
-  grid-column:span 2;
-  cursor:default;
-}
-.task-multi.span-3{grid-column:span 3}
-.task-multi.span-4{grid-column:span 4}
-.tasks.with-topics .task-multi,
-.tasks.with-topics .task-multi.span-3,
-.tasks.with-topics .task-multi.span-4{grid-column:span 1}
-
-.task-multi:active{transform:none;box-shadow:2px 2px 0 rgba(48,50,54,.16)}
-.sub-checks{display:flex;gap:3px;width:100%;justify-content:center;flex-wrap:wrap}
-.sub-btn{
-  flex:1 1 22%;
-  min-width:24px;
-  min-height:24px;
-  border:1px solid rgba(48,50,54,.35);
-  background:#fff;
-  color:var(--ink);
-  border-radius:4px;
-  padding:3px 2px;
-  font:600 11px ui-monospace,Menlo,Consolas,monospace;
-  cursor:pointer;
-}
-.sub-btn.on{
-  background:var(--host);
-  color:#fff;
-  border-color:var(--ink);
-}
-.task-multi.part{background:#EAE8DF}
-.task-multi.full{background:var(--ink);color:var(--card)}
-.task-multi.full i{color:var(--acc2)}
-
-/* Инструменты */
-.tools{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  flex-wrap:wrap;
-  align-items:center;
-  margin-top:14px;
-}
-.tools button{
-  min-height:42px;
-  font:600 var(--fs-hint) var(--scale-body);
-  padding:8px 14px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:5px;
-  color:var(--ink);
-  cursor:pointer;
-}
-.tools button:hover{background:var(--ink);color:var(--card)}
-.tools button.active-toggle{background:var(--host);color:#fff;border-color:var(--ink)}
-
-/* Пороги */
-.thresholds{
-  width:100%;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));
-  gap:10px;
-}
-.th-card{
-  background:var(--card);
-  border:1px solid rgba(48,50,54,.16);
-  border-radius:6px;
-  box-shadow:0 6px 18px rgba(48,50,54,.07);
-  min-height:clamp(82px,7vw,110px);
-  padding:clamp(14px,1.8vw,22px);
-  line-height:1.45;
-  font-size:var(--fs-hint);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.th-badge{
-  font:600 var(--fs-hint)/1.25 var(--scale-body);
-  padding:4px 8px;
-  border-radius:5px;
-  border:1px solid rgba(48,50,54,.25);
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.th-badge.no{background:#F8D7DA;color:#721C24}
-.th-badge.yes{background:#D4EDDA;color:#155724}
-
-.tab:focus-visible,.box input:focus-visible,.tools button:focus-visible,
-.task:focus-visible,.sub-btn:focus-visible{
-  outline:3px solid var(--acc2);
-  outline-offset:3px;
-}
-
-@media (max-width:600px){
-  .scale-intro{text-align:left}
-  .scale-intro h1{max-width:18ch}
-  .num b{font-size:clamp(46px,15vw,68px)}
-  .calc-grid{grid-template-columns:1fr}
-  .tools{margin-top:8px}
-  .thresholds{grid-template-columns:1fr}
-}
-
-@media (max-width:480px){
-  .tab{flex:1 1 auto;text-align:center;padding:8px 12px}
-  .tasks{grid-template-columns:repeat(4,1fr);gap:6px}
-  .task-multi.span-3,
-  .task-multi.span-4{grid-column:span 4}
-  .tasks.with-topics{grid-template-columns:repeat(2,1fr);gap:8px}
-  .tasks.with-topics .task-multi{grid-column:span 1}
-  .task{box-shadow:2px 2px 0 rgba(48,50,54,.16);padding:7px 4px}
-  .tools button{flex:1 1 calc(50% - 8px);text-align:center}
-  .th-card{padding:9px 11px;font-size:var(--fs-hint)}
-}
-
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(min-width:1440px){.app{width:min(1440px,calc(100% - 96px))}}
-@media(max-width:680px){.app{width:min(600px,calc(100% - 32px))}}
-</style>
+<link rel="stylesheet" href="./score-scale.css">
+<script src="./score-scale-ui.js"></script>
 <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -473,19 +70,29 @@ button.task{appearance:none}
 </noscript>
 
 <main class="app">
+  <div class="embed-heading" hidden><span><strong>Китайский язык</strong> · 2027</span><a href="/shelves/score-scales/scoring_scale_chinese.html" target="_blank" rel="noopener">Толковая методичка ↗</a></div>
+  <div class="scale-head">
   <header class="scale-intro">
-    <p class="scale-subject">Китайский язык</p>
+    <p class="scale-subject">Китайский язык · КИМ 2027</p>
     <h1>Шкала перевода баллов</h1>
   </header>
 
   <div class="tabs" data-embed-workspace>
     <button type="button" class="tab active" data-mode="fast">Быстрый расчёт</button>
-    <button type="button" class="tab" data-mode="tasks">По заданиям (1–42)</button>
+    <button type="button" class="tab" data-mode="tasks">По заданиям (1–32)</button>
+  </div>
   </div>
 
-  <div class="num">
-    <b id="testScore">0</b>
-    <small id="primInfo">0 из 86 первичных баллов</small>
+  <div class="num" id="scoreDisplay">
+    <div class="score-summary" role="status" aria-atomic="true">
+      <span class="score-label">Тестовый балл · 2026</span>
+      <b id="testScore">0</b>
+    <small id="primInfo">0 из 80 первичных баллов</small>
+    </div>
+    <div class="score-ruler" aria-hidden="true">
+      <div class="score-track"><div class="score-fill"></div><i class="score-mark" style="--at:22%" data-label="22" title="Порог 22"></i><i class="score-mark" style="--at:40%" data-label="40" title="Порог 40"></i></div>
+      <div class="score-limits"><span>0</span><span>100</span></div>
+    </div>
   </div>
 
   <!-- РЕЖИМ 1: БЫСТРЫЙ РАСЧЁТ -->
@@ -493,147 +100,125 @@ button.task{appearance:none}
     <div class="calc-grid">
       <div class="box">
         <label for="inpPrim">Первичный балл</label>
-        <input id="inpPrim" type="number" inputmode="numeric" step="1" min="0" max="86" value="0">
-        <span id="hintPrim">Введите целое число от 0 до 86</span>
+        <input id="inpPrim" aria-describedby="hintPrim" aria-invalid="false" type="number" inputmode="numeric" step="1" min="0" max="80" value="0">
+        <span id="hintPrim">Введите целое число от 0 до 80</span>
       </div>
       <div class="box">
         <label for="inpTest">Тестовый балл</label>
-        <input id="inpTest" type="number" inputmode="numeric" step="1" min="0" max="100" value="0">
+        <input id="inpTest" aria-describedby="hintTest" aria-invalid="false" type="number" inputmode="numeric" step="1" min="0" max="100" value="0">
         <span id="hintTest">Введите целое число от 0 до 100</span>
       </div>
     </div>
     <div class="tools">
-      <button type="button" data-preset="15">Порог 22 (15 перв.)</button>
-      <button type="button" data-preset="22">Порог вузов 30 (22 перв.)</button>
-      <button type="button" data-preset="69">Высокий 80 (69 перв.)</button>
-      <button type="button" data-preset="86">Максимум 100 (86 перв.)</button>
+      <button type="button" data-preset="17">Порог 22 (17&nbsp;перв.)</button>
+      <button type="button" data-preset="32">Минобр 40 (32&nbsp;перв.)</button>
+      <button type="button" data-preset="64">Высокий 80 (64&nbsp;перв.)</button>
+      <button type="button" data-preset="80">Максимум 100 (80&nbsp;перв.)</button>
     </div>
   </div>
 
-  <!-- РЕЖИМ 2: 42 ЗАДАНИЯ -->
+  <!-- РЕЖИМ 2: ЗАДАНИЯ 1–32 -->
   <div class="panel hidden" id="panel-tasks">
+    <div class="tools task-tools has-parts">
+      <div class="tool-group">
+        <button type="button" id="btnParts" class="active-toggle">Скрыть деление на части</button>
+        <button type="button" id="btnTopics">Показать темы заданий</button>
+        <button type="button" id="btnDiff">Показать сложность</button>
+      </div>
+      <div class="tool-group">
+        <button type="button" id="btnClear">Сбросить всё</button>
+        <button type="button" id="btnAll" data-maximum="80">Отметить все (80)</button>
+      </div>
+    </div>
     <div class="legend" id="legend">
-      <span class="legend-item"><span class="swatch b"></span>Б — базовый (22)</span>
-      <span class="legend-item"><span class="swatch p"></span>П — повышенный (14)</span>
-      <span class="legend-item"><span class="swatch v"></span>В — высокий (6)</span>
+      <span class="legend-item"><span class="swatch b"></span>Б — базовый (23)</span>
+      <span class="legend-item"><span class="swatch v"></span>В — высокий (9)</span>
     </div>
     <div class="tasks with-parts" id="tasksGrid"></div>
-    <div class="tools">
-      <button type="button" id="btnParts" class="active-toggle">Скрыть деление на части</button>
-      <button type="button" id="btnTopics">Показать темы заданий</button>
-      <button type="button" id="btnDiff">Показать сложность</button>
-      <button type="button" id="btnClear">Сбросить всё</button>
-      <button type="button" id="btnAll">Отметить все (86)</button>
-    </div>
+        <nav class="embed-pager" id="embedPager" aria-label="Страницы заданий" hidden>
+      <button id="embedPrev" type="button" aria-label="Предыдущие задания">‹</button>
+      <span id="embedRange" role="status" aria-live="polite"></span>
+      <button id="embedNext" type="button" aria-label="Следующие задания">›</button>
+    </nav>
   </div>
 
   <!-- ПОРОГИ -->
   <div class="thresholds">
-    <div class="th-card">
-      <div>
-        <b>Минимальный порог (22 т.б.)</b><br>
-        <small style="color:var(--mut)">Рособрнадзор / аттестат (от 15 перв.)</small>
-      </div>
+    <div class="th-card" data-threshold="22">
+      <div><b>Минимум Рособрнадзора (22&nbsp;т.б.)</b><span class="embed-th-label" hidden>Порог 22</span><br>
+        <small style="color:var(--mut)">От 17 перв. по шкале 2026</small></div>
       <span class="th-badge no" id="th22">Не пройден</span>
     </div>
-    <div class="th-card">
-      <div>
-        <b>Порог для вузов (30 т.б.)</b><br>
-        <small style="color:var(--mut)">Приём документов Минобрнауки (от 22 перв.)</small>
-      </div>
-      <span class="th-badge no" id="th30">Не пройден</span>
+    <div class="th-card" data-threshold="40">
+      <div><b>Порог Минобрнауки (40&nbsp;т.б.)</b><span class="embed-th-label" hidden>Минобр 40</span><br>
+        <small style="color:var(--mut)">Вузы Минобрнауки, 2027/28 · от 32 перв. по шкале 2026</small></div>
+      <span class="th-badge no" id="th40">Не пройден</span>
     </div>
   </div>
 </main>
 
 <script>
-// Шкала перевода первичных баллов (0–86) в тестовые (0–100) для ЕГЭ по китайскому языку
+// Шкала перевода первичных баллов (0–80) в тестовые (0–100) для ЕГЭ по китайскому языку
 const SCALE = [
-   0,  1,  3,  4,  6,  7,  9, 10, 12, 13,
-  15, 16, 18, 19, 21, 22, 24, 25, 26, 28,
-  29, 29, 30, 31, 32, 33, 34, 35, 36, 37,
-  38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
-  48, 49, 50, 51, 52, 53, 54, 55, 56, 57,
-  58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
-  68, 69, 70, 71, 72, 73, 74, 76, 78, 80,
-  81, 83, 85, 87, 89, 90, 92, 93, 94, 95,
-  96, 97, 98, 98, 99, 99, 100
+  0, 2, 3, 4, 5, 7, 8, 9, 10, 12,
+  13, 14, 15, 17, 18, 19, 20, 22, 23, 24,
+  25, 27, 28, 29, 30, 32, 33, 34, 35, 37,
+  38, 39, 40, 42, 43, 44, 45, 47, 48, 49,
+  50, 52, 53, 54, 55, 57, 58, 59, 60, 62,
+  63, 64, 65, 67, 68, 69, 70, 72, 73, 74,
+  75, 77, 78, 79, 80, 82, 83, 84, 85, 87,
+  88, 89, 90, 92, 93, 94, 95, 97, 98, 99,
+  100
 ];
 
-const MAX_PRIM = 86;
-const PART1_MAX = 66;
+const MAX_PRIM = 80;
+const PART1_MAX = 60;
 const PART2_MAX = 20;
 
-// Максимальные первичные баллы за каждое задание (1–38 = 66 б., 39–42 = 20 б., всего 86 б.)
+// Максимальные первичные баллы по утверждённой спецификации ФИПИ 2027.
 const MAX_POINTS = {
-  1:1, 2:1,
-  3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1,
-  10:1, 11:2,
-  12:1, 13:1, 14:1, 15:1, 16:1, 17:1, 18:1,
-  19:1, 20:1, 21:1, 22:1, 23:1, 24:1,
-  25:1, 26:1, 27:1, 28:1, 29:1,
-  30:1, 31:1, 32:1, 33:1, 34:1, 35:1, 36:1,
-  37:3, 38:14,
-  39:1, 40:5, 41:4, 42:10
+  1:6, 2:1, 3:1, 4:1, 5:1, 6:1, 7:1, 8:1, 9:1, 10:6, 11:4, 12:1, 13:1, 14:1, 15:1, 16:1, 17:1, 18:1, 19:1, 20:1, 21:1, 22:1, 23:1, 24:1, 25:1, 26:1, 27:1, 28:8, 29:12, 30:5, 31:7, 32:8
 };
 
 // Темы заданий по кодификатору и спецификации ФИПИ
 const TOPICS = {
-  1: '听力 (Аудирование): определение верных/неверных утверждений по аудиотексту (1–9)',
-  2: '听力 (Аудирование): понимание основного содержания высказываний (соответствие)',
-  3: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 3)',
-  4: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 4)',
-  5: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 5)',
-  6: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 6)',
-  7: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 7)',
-  8: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 8)',
-  9: '听力 (Аудирование): понимание запрашиваемой информации в диалоге/монологе (задание 9)',
-  10: '阅读 (Чтение): понимание основного содержания текстов (соответствие заголовков/тем)',
-  11: '阅读 (Чтение): восстановление структурно-смысловых связей в тексте (до 2 б.)',
-  12: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 12)',
-  13: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 13)',
-  14: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 14)',
-  15: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 15)',
-  16: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 16)',
-  17: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 17)',
-  18: '阅读 (Чтение): полное и точное понимание информации в тексте (задание 18)',
-  19: '语法与词汇 (Грамматика и лексика): подстановка грамматических форм и служебных слов (19)',
-  20: '语法与词汇 (Грамматика и лексика): видо-временные показатели, модальность и конструкции (20)',
-  21: '语法与词汇 (Грамматика и лексика): счётные слова, местоимения и порядок слов (21)',
-  22: '语法与词汇 (Грамматика и лексика): предложно-послеложные конструкции и связи (22)',
-  23: '语法与词汇 (Грамматика и лексика): грамматические формы и нормы языка (23)',
-  24: '语法与词汇 (Грамматика и лексика): завершение грамматического блока 19–24',
-  25: '语法与词汇 (Грамматика и лексика): подбор лексики и устойчивых сочетаний по контексту (25)',
-  26: '语法与词汇 (Грамматика и лексика): выбор лексической единицы в связном тексте (26)',
-  27: '语法与词汇 (Грамматика и лексика): выбор лексической единицы в связном тексте (27)',
-  28: '语法与词汇 (Грамматика и лексика): выбор лексической единицы в связном тексте (28)',
-  29: '语法与词汇 (Грамматика и лексика): завершение блока лексической подстановки 25–29',
-  30: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 30)',
-  31: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 31)',
-  32: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 32)',
-  33: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 33)',
-  34: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 34)',
-  35: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 35)',
-  36: '语法与词汇 (Грамматика и лексика): выбор подходящего слова/выражения в тексте (задание 36)',
-  37: '书面表达 (Письменная речь): личное письмо другу в ответ на сообщение-стимул (до 3 б.)',
-  38: '书面表达 (Письменная речь): развёрнутое письменное высказывание с рассуждением по данным (до 14 б.)',
-  39: '口语表达 (Устная речь): чтение вслух фрагмента текста на китайском языке (до 1 б.)',
-  40: '口语表达 (Устная речь): условный диалог-расспрос — 5 прямых вопросов по объявлению (до 5 б.)',
-  41: '口语表达 (Устная речь): связное высказывание с опорой на таблицу/график и проблема (до 4 б.)',
-  42: '口语表达 (Устная речь): тематическое монологическое высказывание с рассуждением (до 10 б.)'
+  1: "Аудирование: основное содержание",
+  2: "Аудирование: запрашиваемая информация",
+  3: "Аудирование: запрашиваемая информация",
+  4: "Аудирование: запрашиваемая информация",
+  5: "Аудирование: запрашиваемая информация",
+  6: "Аудирование: запрашиваемая информация",
+  7: "Аудирование: запрашиваемая информация",
+  8: "Аудирование: запрашиваемая информация",
+  9: "Аудирование: запрашиваемая информация",
+  10: "Чтение: основное содержание",
+  11: "Чтение: структурно-смысловые связи",
+  12: "Чтение: запрашиваемая информация",
+  13: "Чтение: запрашиваемая информация",
+  14: "Чтение: запрашиваемая информация",
+  15: "Тональная система и пиньинь",
+  16: "Счётные слова",
+  17: "Лексика и сочетаемость",
+  18: "Предложные и сравнительные конструкции",
+  19: "Количественные и порядковые числительные",
+  20: "Видовременные показатели и модальные частицы",
+  21: "Определения и обстоятельства: 的, 得, 地",
+  22: "Наречия",
+  23: "Результативные глаголы",
+  24: "Модификатор возможности",
+  25: "Модификаторы направления",
+  26: "Структура и типы предложений",
+  27: "Грамматические конструкции",
+  28: "Электронное письмо личного характера",
+  29: "Письменное высказывание «Моё мнение»",
+  30: "Диалог-расспрос",
+  31: "Описание выбранной фотографии",
+  32: "Монолог: обоснование выбора иллюстраций"
 };
 
 // Уровни сложности по спецификации ФИПИ (Б — 22, П — 14, В — 6)
 const LEVELS = {
-  1:'Б', 2:'Б',
-  3:'П', 4:'П', 5:'П', 6:'П', 7:'П', 8:'П', 9:'П',
-  10:'Б', 11:'П',
-  12:'П', 13:'П', 14:'П', 15:'П', 16:'П', 17:'П', 18:'П',
-  19:'Б', 20:'Б', 21:'Б', 22:'Б', 23:'Б', 24:'Б',
-  25:'Б', 26:'Б', 27:'Б', 28:'Б', 29:'Б',
-  30:'Б', 31:'Б', 32:'Б', 33:'Б', 34:'Б', 35:'Б', 36:'Б',
-  37:'Б', 38:'В',
-  39:'Б', 40:'Б', 41:'В', 42:'В'
+  1:'Б', 2:'Б', 3:'Б', 4:'Б', 5:'Б', 6:'В', 7:'В', 8:'В', 9:'В', 10:'Б', 11:'Б', 12:'В', 13:'В', 14:'В', 15:'Б', 16:'Б', 17:'Б', 18:'Б', 19:'Б', 20:'Б', 21:'Б', 22:'Б', 23:'Б', 24:'Б', 25:'Б', 26:'Б', 27:'Б', 28:'Б', 29:'В', 30:'Б', 31:'Б', 32:'В'
 };
 
 const $ = s => document.querySelector(s);
@@ -643,7 +228,7 @@ let showTopics = false;
 let showDiff = false;
 
 const taskState = {};
-for (let i = 1; i <= 42; i++) {
+for (let i = 1; i <= 32; i++) {
   taskState[i] = Array(MAX_POINTS[i]).fill(0);
 }
 
@@ -667,8 +252,9 @@ function taskCardHtml(i) {
     btns += `<button type="button" class="sub-btn" data-num="${i}" data-idx="${idx}">+1</button>`;
   }
   return `
-    <div class="task task-multi ${spanClass}" data-mt="${i}" data-lvl="${LEVELS[i]}">
-      <i>${i} (до ${maxPts} б.)</i>
+    <div class="task task-multi task-double ${spanClass}" data-mt="${i}" data-lvl="${LEVELS[i]}">
+      <i>${i}</i>
+      <u class="double-total" data-max="${maxPts}">0</u>
       <div class="sub-checks">${btns}</div>
       <span class="diff-tag">${LEVELS[i]}</span>
       <span class="topic">${TOPICS[i]}</span>
@@ -679,17 +265,17 @@ function buildTasksGrid() {
   const grid = $('#tasksGrid');
   let html = `
     <div class="part-banner" id="bannerPart1">
-      <div class="part-title">Письменная часть <span>(задания 1–38 · аудирование, чтение, грамматика, лексика, письмо)</span></div>
+      <div class="part-title">Письменная часть <span>(задания 1–29 · аудирование, чтение, грамматика, иероглифика, письмо)</span></div>
       <span class="part-score" id="scorePart1">0 / ${PART1_MAX} б.</span>
     </div>`;
-  for (let i = 1; i <= 38; i++) html += taskCardHtml(i);
+  for (let i = 1; i <= 29; i++) html += taskCardHtml(i);
 
   html += `
     <div class="part-banner part-2" id="bannerPart2">
-      <div class="part-title">Устная часть <span>(задания 39–42 · чтение, вопросы, график, монолог)</span></div>
+      <div class="part-title">Устная часть <span>(задания 30–32 · диалог и монологи)</span></div>
       <span class="part-score" id="scorePart2">0 / ${PART2_MAX} б.</span>
     </div>`;
-  for (let i = 39; i <= 42; i++) html += taskCardHtml(i);
+  for (let i = 30; i <= 32; i++) html += taskCardHtml(i);
 
   grid.innerHTML = html;
 }
@@ -697,45 +283,51 @@ function buildTasksGrid() {
 function clearValidationErrors() {
   $('#inpPrim').classList.remove('invalid');
   $('#inpTest').classList.remove('invalid');
+  $('#inpPrim').setAttribute('aria-invalid','false');
+  $('#inpTest').setAttribute('aria-invalid','false');
   $('#hintPrim').classList.remove('err');
   $('#hintTest').classList.remove('err');
+}
+
+function clearCalculation(which, note) {
+  const otherInput = which === 'prim' ? $('#inpTest') : $('#inpPrim');
+  const otherHint = which === 'prim' ? $('#hintTest') : $('#hintPrim');
+  otherInput.value = '';
+  otherHint.textContent = which === 'prim' ? 'Введите целое число от 0 до 100' : 'Введите целое число от 0 до 80';
+  currentPrim = null;
+  $('#testScore').textContent = '—';
+  $('#scoreDisplay').dataset.empty = '';
+  $('#scoreDisplay').style.setProperty('--score-progress','0');
+  $('#primInfo').textContent = note;
+  document.querySelectorAll('.th-badge').forEach(badge=>{badge.textContent='Нет расчёта';badge.className='th-badge no';});
 }
 
 function showInputError(which, msg) {
   const input = which === 'prim' ? $('#inpPrim') : $('#inpTest');
   const hint = which === 'prim' ? $('#hintPrim') : $('#hintTest');
+  clearCalculation(which, 'Проверьте ввод');
   input.classList.add('invalid');
+  input.setAttribute('aria-invalid','true');
   hint.classList.add('err');
   hint.textContent = msg;
-  $('#testScore').textContent = '—';
-  $('#primInfo').textContent = 'Исправьте ввод согласно ограничениям';
 }
 
 function renderScore(prim, testOverride = null, customNote = '') {
   currentPrim = Math.max(0, Math.min(MAX_PRIM, prim));
   const test = testOverride !== null ? testOverride : SCALE[currentPrim];
-
-  $('#testScore').textContent = test;
-  $('#primInfo').textContent = customNote || `${currentPrim} из ${MAX_PRIM} первичных баллов`;
-
-  const el22 = $('#th22');
-  const el30 = $('#th30');
-
-  if (test >= 22) {
-    el22.textContent = 'Пройден ✓';
-    el22.className = 'th-badge yes';
-  } else {
-    el22.textContent = `Ещё ${15 - currentPrim} перв.`;
-    el22.className = 'th-badge no';
-  }
-
-  if (test >= 30) {
-    el30.textContent = 'Пройден ✓';
-    el30.className = 'th-badge yes';
-  } else {
-    el30.textContent = `Ещё ${22 - currentPrim} перв.`;
-    el30.className = 'th-badge no';
-  }
+  const known = Number.isFinite(test);
+  $('#testScore').textContent = known ? test : '—';
+  if (known) delete $('#scoreDisplay').dataset.empty;
+  else $('#scoreDisplay').dataset.empty = '';
+  $('#scoreDisplay').style.setProperty('--score-progress',String(known ? test/100 : 0));
+  $('#primInfo').textContent = customNote || currentPrim + ' из ' + MAX_PRIM + ' первичных баллов' + (known ? '' : ' · нет ТБ по шкале 2026');
+  document.querySelectorAll('.th-card[data-threshold]').forEach(card => {
+    const threshold = Number(card.dataset.threshold);
+    const badge = card.querySelector('.th-badge');
+    const minPrim = SCALE.findIndex(v => v >= threshold);
+    badge.textContent = !known ? 'Нет расчёта' : test >= threshold ? 'Пройден ✓' : 'Ещё ' + (minPrim-currentPrim) + ' перв.';
+    badge.className = 'th-badge ' + (known && test >= threshold ? 'yes' : 'no');
+  });
 }
 
 function updateFromTasks() {
@@ -743,10 +335,10 @@ function updateFromTasks() {
   let part1Prim = 0;
   let part2Prim = 0;
 
-  for (let i = 1; i <= 42; i++) {
+  for (let i = 1; i <= 32; i++) {
     const arr = taskState[i];
     const sum = arr.reduce((a, b) => a + b, 0);
-    if (i <= 38) part1Prim += sum;
+    if (i <= 29) part1Prim += sum;
     else part2Prim += sum;
 
     if (MAX_POINTS[i] === 1) {
@@ -778,8 +370,13 @@ function updateFromTasks() {
 $('#inpPrim').addEventListener('input', e => {
   const raw = e.target.value.trim();
   clearValidationErrors();
+  if (e.target.validity.badInput) {
+    showInputError('prim', 'Ограничение: целое число от 0 до 86!');
+    return;
+  }
   if (raw === '') {
     $('#hintPrim').textContent = `Допустимо: целое число от 0 до ${MAX_PRIM}`;
+    clearCalculation('prim', 'Введите балл');
     return;
   }
   const num = Number(raw);
@@ -799,8 +396,13 @@ $('#inpPrim').addEventListener('input', e => {
 $('#inpTest').addEventListener('input', e => {
   const raw = e.target.value.trim();
   clearValidationErrors();
+  if (e.target.validity.badInput) {
+    showInputError('test', 'Ограничение: целое число от 0 до 100!');
+    return;
+  }
   if (raw === '') {
     $('#hintTest').textContent = 'Допустимо: целое число от 0 до 100';
+    clearCalculation('test', 'Введите балл');
     return;
   }
   const num = Number(raw);
@@ -891,12 +493,12 @@ $('#btnClear').addEventListener('click', () => {
   clearTimeout(clearTimer);
   delete btn.dataset.confirm;
   btn.textContent = 'Сбросить всё';
-  for (let i = 1; i <= 42; i++) taskState[i].fill(0);
+  for (let i = 1; i <= 32; i++) taskState[i].fill(0);
   updateFromTasks();
 });
 
 $('#btnAll').addEventListener('click', () => {
-  for (let i = 1; i <= 42; i++) taskState[i].fill(1);
+  for (let i = 1; i <= 32; i++) taskState[i].fill(1);
   updateFromTasks();
 });
 
@@ -914,6 +516,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 
 buildTasksGrid();
 renderScore(0);
+ScoreScaleUI.initialize();
 </script>
 </body>
 </html>

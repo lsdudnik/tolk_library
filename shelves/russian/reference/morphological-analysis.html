@@ -324,6 +324,444 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
 }
 @media(max-width:379px){.material .part-actions>button,.material .part-actions>.step-done{min-height:64px}}
 @media(prefers-reduced-motion:reduce){.material button,.w::after{transition:none!important}.material button:active:not(:disabled){transform:none!important}}
+/* Русская полка: лёгкий лист и единая ширина, без изменения учебных сцен. */
+body.material-page {
+  background-color:#F0F0F0;
+  background-color:color-mix(in srgb,#F0F0F0 95%,rgb(119,177,220));
+  background-image:linear-gradient(rgba(232,84,22,.20),rgba(232,84,22,.20)),
+    repeating-linear-gradient(to bottom,transparent 0 29px,rgba(119,177,220,.12) 29px 30px);
+  background-size:1px 100%,100% 30px;
+  background-position:max(24px,calc(50% - 688px)) 0,0 8px;
+  background-repeat:no-repeat,repeat;
+}
+main.material {
+  width:min(1440px,calc(100% - 48px));
+  margin:24px auto 40px;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+}
+main.material>.material-title,main.material>.material-lead { margin-inline:24px; }
+main.material>.material-title { margin-bottom:4px; }
+main.material>.material-lead { margin-bottom:24px; }
+#scene-start {
+  background:#FFFFFF;
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 2px 10px rgba(48,50,54,.045);
+  gap:16px;
+}
+.scene-progress { height:6px; border-radius:6px; }
+.scene-progress i { background:#F68352; }
+#card .scene { gap:12px; }
+#card .scene:has(.toc-group) { gap:0; }
+#card h2 { margin-bottom:8px; }
+#bar { margin-top:0; }
+#pos button,#bar button,.material button.chip { background:#F0F0F0; }
+#pos button,#bar button { min-height:44px; }
+.material button.chip.main,.material button.chip[aria-pressed=true] { background:#303236; color:#FFFFFF; }
+.material button.chip.main:hover:not(:disabled),.material button.chip[aria-pressed=true]:hover:not(:disabled) { background:#52555A; }
+.material :is(button,summary,select,input,textarea):focus-visible { outline:2px solid #52555A; outline-offset:2px; }
+.material :is(textarea,input,select):focus { outline:2px solid #52555A; outline-offset:0; }
+.material :is(textarea,input,select) { background:#F5F5F5; border-color:transparent; }
+.material .trainer-icon { width:18px; height:18px; flex:none; }
+#pos button,#bar button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+#pos button:first-child:disabled { visibility:hidden; }
+#bar button[hidden] { display:none!important; }
+.toc-group { padding-block:12px; }
+.toc-group[data-group="Начните здесь"],.toc-group[data-group="Практика"] { --group-bg:#F0F0F0; --group-ink:#52555A; }
+.toc-group[data-group="Самостоятельные"] { --group-bg:rgba(246,131,82,.13); }
+.toc-group[data-group="Особая часть речи"] { --group-bg:rgba(246,131,82,.16); }
+.toc-group[data-group="Служебные"] { --group-bg:#F0F0F0; }
+.material button.tile { border-radius:8px; }
+@media(hover:hover) { .material button.tile:hover:not(:disabled) { background:#E9EAEB; box-shadow:none; } }
+.sample { background:#F5F5F5; }
+.sample mark { background:rgba(246,131,82,.25); }
+.role-legend li,.steps li { background:#F5F5F5; }
+.steps li.open { background:rgba(246,131,82,.09); border-inline-start-color:#F68352; }
+.material .answers button.tile { background:#F0F0F0; }
+.material .answers button.tile:disabled { background:#F5F5F5; }
+.material .answers button.yes:disabled,.verdict[data-state=correct] { background:rgba(138,154,107,.20); }
+.material .answers button.no:disabled,.verdict[data-state=wrong] { background:#E9EAEB; }
+#scene-start:fullscreen { padding:24px; border-radius:0; box-shadow:none; }
+@media(min-width:1440px) { body.material-page { background-position:max(40px,calc(50% - 728px)) 0,0 8px; } }
+@media(max-width:720px) {
+  body.material-page { background-position:8px 0,0 8px; }
+  main.material { width:calc(100% - 24px); margin:16px auto 32px; }
+  main.material>.material-title,main.material>.material-lead { margin-inline:4px; }
+  #scene-start { padding:16px; gap:12px; }
+  .toc-group { padding-block:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .material button:active:not(:disabled) { transform:none!important; } }
+/* Постоянное содержание и независимая от высоты разбора навигация. */
+#scene-start {
+  display:grid;
+  grid-template-columns:256px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  padding:0;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+#scene-start.toc-collapsed { grid-template-columns:48px minmax(0,1fr); }
+#morph-toc,#morph-work {
+  background:#FFFFFF;
+  border-radius:16px;
+  box-shadow:0 2px 10px rgba(48,50,54,.045);
+  min-width:0;
+}
+#morph-toc {
+  position:sticky;
+  top:12px;
+  padding:12px;
+  display:grid;
+  gap:8px;
+  max-height:max(220px,calc(100dvh - 226px));
+  grid-template-rows:auto minmax(0,1fr);
+}
+#toc-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-align:left;
+  padding:8px;
+  min-height:44px;
+  background:transparent;
+  font:700 var(--fs-hint)/1.45 var(--material-body-font);
+}
+#toc-toggle svg { transform:rotate(180deg); }
+.toc-collapsed #morph-toc { padding:2px; }
+.toc-collapsed #toc-toggle { justify-content:center; }
+.toc-collapsed #toc-toggle span { display:none; }
+.toc-collapsed #toc-toggle svg { transform:none; }
+#toc-list { min-height:0; overflow:auto; overscroll-behavior:contain; }
+#toc-list .toc-group {
+  display:block;
+  padding-block:8px;
+}
+#toc-list .group { font-weight:600; padding:4px 8px; }
+#toc-list .toc { display:grid; grid-template-columns:minmax(0,1fr); gap:2px; }
+#toc-list .tile {
+  grid-column:auto;
+  width:100%;
+  min-height:44px;
+  background:transparent;
+  padding:8px 10px;
+  font:400 var(--fs-body)/1.35 var(--material-body-font);
+}
+#toc-list .tile[aria-current="page"] {
+  background:rgba(246,131,82,.17);
+  color:#303236;
+  font-weight:600;
+}
+#toc-list .tile:focus-visible { outline-offset:-2px; }
+#morph-work { container-type:inline-size; padding:24px; }
+#workspace-tools {
+  position:sticky;
+  top:0;
+  z-index:3;
+  display:grid;
+  gap:8px;
+  background:#FFFFFF;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(48,50,54,.08);
+  margin-bottom:16px;
+}
+.workspace-top { display:flex; align-items:center; gap:12px; }
+.workspace-top .scene-progress { flex:1; }
+.workspace-top #pos:empty { display:none; }
+.workspace-top #pos { flex:none; }
+#bar { margin:0; gap:8px; }
+#bar button { min-height:44px; }
+#bar button:first-child { grid-column:1; }
+#bar .how { grid-column:2; grid-row:1; }
+#bar button:last-child { grid-column:3; }
+#card h2 { scroll-margin-top:110px; }
+#scene-start:fullscreen { background:color-mix(in srgb,#F0F0F0 95%,rgb(119,177,220)); padding:12px; }
+@container (max-width:850px) {
+  .scene:has(.steps) { grid-template-columns:minmax(0,1fr); }
+  .scene:has(.steps)>:is(h2,.sample,.sample-tools,.step-progress,.part-actions,.steps,.notebook) {
+    grid-column:1;grid-row:auto;justify-self:stretch;
+  }
+  .scene:has(.steps)>.steps { grid-template-columns:minmax(0,1fr); }
+}
+@container (max-width:620px) {
+  .sample-tools { grid-template-columns:minmax(0,1fr); }
+  .sample-tools button { justify-self:start; }
+  .own-panel { grid-template-columns:minmax(0,1fr); }
+  .own-panel label:has(select) { width:100%; }
+}
+@media(max-width:1024px) {
+  #scene-start,#scene-start.toc-collapsed { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #scene-start #morph-toc { position:static; max-height:none; padding:8px 16px; }
+  #toc-list { overflow:visible; }
+  #toc-list .toc { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .toc-collapsed #toc-toggle { justify-content:space-between; }
+  .toc-collapsed #toc-toggle span { display:inline; }
+  #toc-toggle svg { transform:rotate(-90deg); }
+  .toc-collapsed #toc-toggle svg { transform:rotate(90deg); }
+}
+@media(max-width:720px) {
+  #scene-start,#scene-start.toc-collapsed { padding:0; }
+  #morph-work { padding:16px; }
+  #workspace-tools { gap:4px; padding-bottom:8px; margin-bottom:12px; }
+  #bar { gap:4px; }
+  #bar button { padding-inline:6px; gap:4px; }
+}
+@media(max-width:370px) {
+  #bar button .trainer-icon { display:none; }
+  #toc-list .toc { grid-template-columns:minmax(0,1fr); }
+}
+/* Роли шрифтов, читаемые поля и раскрывающийся список по образцу русских тренажёров. */
+main.material { font:400 var(--fs-body)/1.55 var(--material-body-font); }
+main.material #card .sample { font:400 var(--fs-body)/1.6 var(--material-body-font); }
+main.material :is(.how,#bar .how) { font:400 var(--fs-hint)/1.5 var(--material-body-font); }
+main.material #bar button,main.material #pos button,
+main.material #card :is(button,input,select,textarea) { font-weight:400; }
+main.material #card .chip.main { font-weight:500; }
+main.material #card :is(.head,.tile[aria-pressed=true],.chip[aria-pressed=true]) { font-weight:600; }
+main.material #card .head { font-size:var(--fs-body); }
+main.material #card h3 { font:500 18px/1.35 var(--material-heading-font); }
+main.material #card .own-panel input { min-height:48px; }
+main.material #card .own-pos-field {
+  position:relative;
+  display:grid;
+  gap:8px;
+  min-width:0;
+  grid-column:1/-1;
+  width:calc((100% - var(--gap-4))/2);
+}
+main.material #card .own-pos-label { font:500 var(--fs-body)/1.45 var(--material-body-font); }
+main.material #card .own-filter-trigger {
+  position:relative;
+  width:100%;
+  min-height:48px;
+  padding:8px 36px 8px 14px;
+  border-radius:10px;
+  background:#F0F0F0;
+  text-align:start;
+}
+.own-filter-trigger::after {
+  content:"";position:absolute;inset-inline-end:16px;top:50%;width:7px;height:7px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-65%) rotate(45deg);pointer-events:none;
+}
+.own-filter-trigger[aria-expanded="true"]::after { transform:translateY(-25%) rotate(225deg); }
+.own-filter-options {
+  position:absolute;z-index:5;inset:calc(100% + 4px) 0 auto;
+  max-height:min(42dvh,20rem);overflow-y:auto;overscroll-behavior:contain;
+  background:#FFFFFF;padding:4px;border-radius:10px;box-shadow:0 8px 24px rgba(48,50,54,.15);
+}
+.own-filter-options[data-up] { inset:auto 0 calc(100% + 4px); }
+main.material #card .own-filter-option {
+  position:relative;display:block;text-align:start;width:100%;padding:8px 30px 8px 10px;
+  min-height:44px;background:transparent;overflow-wrap:anywhere;
+}
+main.material #card .own-filter-option[aria-selected="true"] { background:#E9EAEB;font-weight:600; }
+.own-filter-option[aria-selected="true"]::after { content:"✓";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:#52555A; }
+main.material #card .own-filter-option:focus-visible { outline-offset:-2px; }
+@media(hover:hover) {
+  main.material #card .own-filter-trigger:hover,main.material #card .own-filter-option:hover { background:#E9EAEB; }
+}
+@container (max-width:620px) { main.material #card .own-pos-field { width:100%; } }
+@media(max-width:720px) { main.material #card .own-pos-field { width:100%; } }
+@media(min-width:1025px) { #scene-start:fullscreen #morph-toc { max-height:calc(100dvh - 24px); } }
+/* Прямой переход по разделам и последовательный разбор слов. */
+#workspace-tools { grid-template-columns:minmax(0,1fr); }
+.workspace-top { position:relative; min-width:0; }
+#scene-progress.scene-progress {
+  height:44px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:transparent;
+  border-radius:0;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+}
+main.material #scene-progress .scene-segment {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:1 0 44px;
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  background:transparent;
+  border-radius:6px;
+}
+.scene-segment .segment-fill {
+  width:100%;
+  height:6px;
+  border-radius:4px;
+  background:#E5E7E9;
+  pointer-events:none;
+}
+.scene-segment.passed .segment-fill { background:#F68352; }
+.scene-segment[aria-current=page] .segment-fill { background:#E85416; height:8px; }
+main.material #scene-progress .scene-segment:active { transform:none; }
+main.material #scene-progress .scene-segment:focus-visible { outline-offset:-2px; }
+@media(hover:hover) {
+  .scene-segment:hover .segment-fill { background:#F68352; }
+  .scene-segment[aria-current=page]:hover .segment-fill { background:#E85416; }
+}
+#scene-tip {
+  position:absolute;
+  top:calc(100% - 4px);
+  z-index:7;
+  max-width:min(240px,100%);
+  padding:8px 10px;
+  background:#303236;
+  color:#FFFFFF;
+  border-radius:8px;
+  font:400 var(--fs-hint)/1.4 var(--material-body-font);
+  text-align:center;
+  pointer-events:none;
+  box-shadow:0 2px 8px rgba(48,50,54,.12);
+}
+.own-panel .own-word-nav {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;
+  align-items:center;
+  grid-column:1/-1;
+  width:min(100%,42rem);
+  padding-top:12px;
+  border-top:1px solid rgba(48,50,54,.09);
+}
+main.material #card .own-word-nav button {
+  min-height:48px;
+  padding-inline:8px;
+}
+.own-word-nav .how { white-space:nowrap; text-align:center; }
+.own-word-heading { scroll-margin-top:128px; }
+.own-word-heading:focus { outline:none; }
+@container (max-width:480px) {
+  .own-panel .own-word-nav { gap:4px; }
+  main.material #card .own-word-nav button { min-height:64px; }
+}
+/* Именованные переходы: один и тот же слот для короткого и длинного названия. */
+main.material #bar button {
+  max-width:240px;
+  min-height:48px;
+  height:48px;
+  padding:6px 12px;
+  font:400 var(--fs-body)/1.25 var(--material-body-font);
+  gap:8px;
+}
+#bar .section-nav-label { min-width:0; overflow-wrap:anywhere; hyphens:auto; }
+@container (max-width:560px) {
+  #bar { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto 64px; gap:4px 8px; }
+  #bar .how { grid-column:1/-1;grid-row:1;justify-self:center; }
+  #bar button:first-child { grid-column:1;grid-row:2; }
+  #bar button:last-child { grid-column:2;grid-row:2; }
+  main.material #bar button { max-width:none;min-height:64px;height:64px;font-size:var(--fs-hint);padding:6px;gap:4px; }
+}
+/* Один визуальный фокус на учебной задаче: пример, работа, результат. */
+#mobile-scene-count { display:none; }
+.sample-block { display:grid; gap:8px; min-width:0; }
+.sample-block .sample { margin:0; }
+.sample-block .sample-tools { grid-template-columns:minmax(0,1fr) auto; }
+.scene:has(.steps)>.sample-block { grid-column:1/-1; }
+.steps li.open { background:#F5F5F5; border-inline-start-color:transparent; }
+.open .head::before { background:rgba(246,131,82,.18);color:#A14214; }
+.open .head::after { color:#A14214; }
+#card .scene.quiz-scene>:not(h2) { width:100%; max-width:none; }
+.quiz-response {
+  min-width:0;
+  min-height:112px;
+  padding:16px;
+  border-radius:12px;
+  background:rgba(48,50,54,.025);
+  align-content:start;
+}
+.quiz-response .quiz-idle { margin:0; }
+.quiz-response .verdict { background:transparent; min-height:0; padding:0; margin:0; font-weight:400; line-height:1.55; }
+.quiz-response:has(.verdict[data-state=correct]) { background:rgba(138,154,107,.13); }
+.quiz-response:has(.verdict[data-state=wrong]) { background:rgba(48,50,54,.055); }
+.quiz-action-slot { min-height:48px; display:flex; justify-content:flex-end; }
+#card .scene.quiz-scene .quiz-action-slot .quiz-next { width:min(100%,220px); min-height:48px; }
+@container (min-width:780px) {
+  #card .scene.quiz-scene:has(.quiz-response) {
+    grid-template-columns:minmax(0,1fr) minmax(256px,.52fr);
+    column-gap:24px;
+    align-items:start;
+  }
+  .quiz-scene:has(.quiz-response)>h2 { grid-column:1/-1; }
+  .quiz-scene>.quiz-instruction { grid-column:1;grid-row:2; }
+  .quiz-scene>.sample { grid-column:1;grid-row:3; }
+  .quiz-scene>.answers { grid-column:1;grid-row:4; }
+  .quiz-scene>.quiz-action-slot { grid-column:1;grid-row:5; }
+  .quiz-scene>.quiz-response { grid-column:2;grid-row:2/6;align-self:stretch; }
+}
+#card .scene.own-scene>:not(h2),
+#card .scene.own-scene>label[for=own] { width:100%; max-width:none; }
+#card .scene.own-scene>p:not(.sample) { max-width:76ch; }
+#card .scene.own-scene>.own-start,#card .own-panel>.chip { width:min(100%,220px); min-height:48px; }
+#card .own-panel .pos,#card .own-panel .own-word-nav { width:100%; }
+#card .own-panel .own-word-nav { grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,220px); }
+@container (max-width:620px) {
+  .sample-block .sample-tools { grid-template-columns:minmax(0,1fr); }
+  #card .scene.own-scene>.own-start,#card .own-panel>.chip,#card .scene.quiz-scene .quiz-action-slot .quiz-next { width:100%; }
+  .quiz-response { padding:12px; }
+  #card .own-panel .own-word-nav { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+}
+@container (max-width:560px) {
+  #mobile-scene-count { display:inline-block;white-space:nowrap;flex:none; }
+  #bar .how { display:none; }
+  .workspace-top { gap:8px; }
+  #bar { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:56px;gap:8px; }
+  #bar button:first-child,#bar button:last-child { grid-row:1; }
+  main.material #bar button { min-height:56px;height:56px; }
+}
+/* Пошаговое управление — локальные иконки, а не конкурирующий CTA. */
+.step-controls {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  grid-column:1/-1;
+  min-width:0;
+}
+#card .step-controls .part-actions {
+  width:auto;
+  grid-template-columns:repeat(2,48px);
+  gap:8px;
+  justify-self:end;
+}
+main.material #card .step-controls :is(button.step-icon,.step-done) {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;
+  min-width:48px;
+  height:48px;
+  min-height:48px;
+  padding:0;
+  border-radius:10px;
+}
+main.material #card .step-controls button.step-icon { background:#F0F0F0; color:#303236; }
+main.material #card .step-controls button.step-icon .trainer-icon,
+main.material #card .step-controls .step-done .trainer-icon { width:20px;height:20px; }
+main.material #card .step-controls .step-done { background:rgba(138,154,107,.20);color:#657648; }
+#card .step-controls .step-done:focus { outline:none; }
+main.material #card .step-controls button.step-icon[hidden],main.material #card .step-controls .step-done[hidden] { display:none!important; }
+.step-icon::after {
+  content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:0;z-index:4;
+  padding:7px 10px;white-space:nowrap;background:#303236;color:#FFFFFF;border-radius:8px;
+  font:400 var(--fs-hint)/1.4 var(--material-body-font);opacity:0;visibility:hidden;pointer-events:none;
+}
+@media(hover:hover) {
+  main.material #card .step-controls button.step-icon:hover { background:#E9EAEB; }
+  .step-icon:hover::after { opacity:1;visibility:visible; }
+}
+.step-icon:focus-visible::after { opacity:1;visibility:visible; }
+@container (max-width:480px) { .step-controls { gap:8px; } }
   </style>
 </head>
 <body class="material-page">
@@ -331,10 +769,22 @@ progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}progress
     <h1 class="material-title">Морфологический разбор слова</h1>
     <p class="material-lead material-prose">Разбор под цифрой 3: порядок действий, признаки частей речи и образцы записи. В разделе «Своё предложение» можно разобрать другой пример.</p>
     <div id="scene-start" data-embed-workspace>
-      <div id="scene-progress" class="scene-progress" role="progressbar" aria-label="Раздел справочника" aria-valuemin="0" aria-valuenow="0" aria-valuemax="16"><i></i></div>
-      <nav id="pos" aria-label="Навигация по справочнику"></nav>
-      <section id="card"></section>
-      <nav id="bar" aria-label="Переход по сценам"></nav>
+      <aside id="morph-toc" aria-label="Содержание справочника">
+        <button type="button" id="toc-toggle" aria-expanded="true" aria-controls="toc-list"><span>Содержание</span></button>
+        <nav id="toc-list" aria-label="Разделы справочника"></nav>
+      </aside>
+      <div id="morph-work">
+        <div id="workspace-tools">
+          <div class="workspace-top">
+            <nav id="scene-progress" class="scene-progress" aria-label="Переход к разделу справочника"></nav>
+            <div id="scene-tip" role="tooltip" hidden></div>
+            <span id="mobile-scene-count" class="how"></span>
+            <nav id="pos" aria-label="Полноэкранный режим"></nav>
+          </div>
+          <nav id="bar" aria-label="Переход по сценам"></nav>
+        </div>
+        <section id="card"></section>
+      </div>
     </div>
     <script src="/assets/js/scene-navigation.js"></script>
 <script>
@@ -391,7 +841,7 @@ function sentenceView(parse, target, status) {
 
 function contents() {
   const groups = [['Начните здесь', [1]], ...[...new Set(POS.map(p => p[1]))].map(g => [g, POS.map((p, i) => p[1] === g ? i + 2 : 0).filter(Boolean)]), ['Практика', [titles.length - 2, titles.length - 1]]];
-  return groups.map(([name, ids]) => { const group = el('div', '', 'toc-group'), box = el('div', '', 'toc'); group.dataset.group=name; ids.forEach(i => box.append(btn(titles[i], () => go(i), 'tile'))); group.append(el('p', name, 'group'), box); return group; });
+  return groups.map(([name, ids]) => { const group = el('div', '', 'toc-group'), box = el('div', '', 'toc'); group.dataset.group=name; ids.forEach(i => {const item=btn(titles[i], () => go(i,'toc'), 'tile');item.dataset.scene=String(i);box.append(item)}); group.append(el('p', name, 'group'), box); return group; });
 }
 
 function legend() {
@@ -447,13 +897,18 @@ function part(i) {
   const meter = el('progress'); meter.max = 4; meter.value = 0; meter.setAttribute('aria-label', 'Открыто шагов разбора');
   const progressLabel = el('p', 'Открыто шагов: 0 из 4', 'how');
   const progress = el('div', '', 'step-progress'); progress.append(progressLabel,meter);
-  const tools = el('div', '', 'part-actions');
-  const nextStep = btn('Следующий шаг', () => { const n = cards.findIndex(c => c.body.hidden); if (n >= 0) reveal(n); }, 'chip main');
-  const stepDone=el('span','Все шаги открыты','step-done'); stepDone.hidden=true; stepDone.setAttribute('role','status');
-  tools.append(nextStep,stepDone,btn('Сначала', () => {render();stage.querySelector('.part-actions button').focus({preventScroll:true})}));
+  const tools = el('div', '', 'part-actions');tools.setAttribute('role','group');tools.setAttribute('aria-label','Управление шагами разбора');
+  const nextStep = btn('', () => { const n = cards.findIndex(c => c.body.hidden); if (n >= 0) reveal(n); }, 'chip step-icon');
+  nextStep.append(navIcon('M12 5v14m-6-6 6 6 6-6'));nextStep.setAttribute('aria-label','Следующий шаг');nextStep.dataset.tip='Следующий шаг';
+  const stepDone=el('span','','step-done');stepDone.append(navIcon('m5 12 4 4 10-10'));stepDone.hidden=true;stepDone.setAttribute('role','status');stepDone.setAttribute('aria-label','Все шаги открыты');
+  const resetStep=btn('', () => {render();stage.querySelector('.part-actions button').focus({preventScroll:true})},'chip step-icon');
+  resetStep.append(navIcon('M20 11a8 8 0 1 0-2.2 5.5M20 4v7h-7'));resetStep.setAttribute('aria-label','Сначала');resetStep.dataset.tip='Сначала';
+  tools.append(nextStep,stepDone,resetStep);
   const sampleTools=el('div','','sample-tools');
   sampleTools.append(status,btn('Подчеркнуть всё', () => {sample.querySelectorAll('.w').forEach(w => {w.classList.add('on');w.setAttribute('aria-pressed','true')});status.textContent='Члены предложения подчёркнуты.'}));
-  return [sample, sampleTools, progress, tools, steps, notebook];
+  const sampleBlock=el('div','','sample-block');sampleBlock.append(sample,sampleTools);
+  const stepControls=el('div','','step-controls');stepControls.append(progress,tools);
+  return [sampleBlock, stepControls, steps, notebook];
 }
 
 let quiz = 0, score = 0, picked = null;
@@ -462,16 +917,19 @@ function traps() {
   const [before, word, after, options, right, why] = TRAPS[quiz];
   const line = el('p', before, 'sample'); line.append(el('mark', word), after);
   const status = el('p', '', 'verdict'); status.setAttribute('role', 'status');
+  const feedback=el('div','','quiz-response'),idle=el('p','Здесь появится объяснение ответа.','how quiz-idle');
+  feedback.append(idle,status);
   const box = el('div', '', 'answers');
   const onward = btn(quiz === TRAPS.length - 1 ? 'Показать результат' : 'Следующее слово →', () => { quiz++; picked = null; render(); stage.querySelector('h2').focus({preventScroll:true}); }, 'chip main quiz-next');
   function mark(n) {
     [...box.children].forEach((b, i) => { b.disabled = true; if (i === right) { b.classList.add('yes'); b.textContent = `✓ ${options[i]}`; } else if (i === n) { b.classList.add('no'); b.textContent = `✗ ${options[i]}`; } });
-    status.textContent = `${n === right ? 'Верно.' : 'Не совсем.'} ${why}`; status.dataset.state = n === right ? 'correct' : 'wrong'; onward.hidden = false;
+    status.textContent = `${n === right ? 'Верно.' : 'Неверно.'} ${why}`; status.dataset.state = n === right ? 'correct' : 'wrong'; idle.hidden=true; onward.hidden = false;
   }
   options.forEach((o, n) => box.append(btn(o, () => { picked = n; if (n === right) score++; mark(n); }, 'tile')));
   onward.hidden = true;
   if (picked !== null) mark(picked);
-  return [el('p', `Задание ${quiz + 1} из ${TRAPS.length}. Какая часть речи выделена? Нажмите на ответ.`), line, box, status, onward];
+  const actionSlot=el('div','','quiz-action-slot');actionSlot.append(onward);
+  return [el('p', `Задание ${quiz + 1} из ${TRAPS.length}. Какая часть речи выделена? Нажмите на ответ.`,'quiz-instruction'), line, box, feedback, actionSlot];
 }
 
 let text = '', words = [], cur = -1;
@@ -492,22 +950,74 @@ const OWN_GUIDE = {
   'Частица': ['Формообразующая или смысловая; у смысловой определите разряд. Частица неизменяема.','Укажите, какой оттенок значения она вносит или какую форму помогает образовать.'],
   'Междометие': ['Производное или непроизводное; укажите, что выражает (чувство, побуждение, этикет). Междометие неизменяемое.','Укажите значение в данном контексте и способ выделения на письме.']
 };
+let activeOwnDropdown=null;
+document.addEventListener('pointerdown',e=>{if(activeOwnDropdown&&!activeOwnDropdown.wrap.contains(e.target))activeOwnDropdown.close()});
+function mountOwnSelect(select,label){
+  const wrap=el('div','','own-pos-field'),name=el('span',label,'own-pos-label');
+  name.id=select.id+'-label';
+  const trigger=btn('',()=>list.hidden?open():close(true),'own-filter-trigger');
+  trigger.id=select.id+'-trigger';
+  const list=el('div','','own-filter-options');
+  list.id=select.id+'-options';list.hidden=true;
+  list.setAttribute('role','listbox');list.setAttribute('aria-labelledby',name.id);
+  trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',list.id);trigger.setAttribute('aria-labelledby',name.id+' '+trigger.id);
+  trigger.textContent=select.selectedOptions[0].label;
+  select.hidden=true;wrap.append(name,select,trigger,list);
+  function close(focus=false){list.hidden=true;trigger.setAttribute('aria-expanded','false');if(activeOwnDropdown?.wrap===wrap)activeOwnDropdown=null;if(focus&&trigger.isConnected)trigger.focus({preventScroll:true})}
+  function focusOption(i){const b=list.children[i];if(!b)return;b.focus({preventScroll:true});const r=b.getBoundingClientRect(),l=list.getBoundingClientRect();if(r.top<l.top)list.scrollTop+=r.top-l.top;else if(r.bottom>l.bottom)list.scrollTop+=r.bottom-l.bottom}
+  for(const option of select.options){
+    const b=btn(option.label,()=>{if(select.value===option.value){close(true);return}select.value=option.value;close();select.dispatchEvent(new Event('change',{bubbles:true}))},'own-filter-option');
+    b.tabIndex=-1;b.setAttribute('role','option');b.setAttribute('aria-selected',String(option.selected));list.append(b);
+  }
+  function open(){
+    activeOwnDropdown?.close();activeOwnDropdown={wrap,close};list.hidden=false;trigger.setAttribute('aria-expanded','true');
+    const r=wrap.getBoundingClientRect(),below=innerHeight-r.bottom-4,above=r.top-4,up=below<Math.min(list.scrollHeight,160)&&above>below;
+    list.toggleAttribute('data-up',up);list.style.maxHeight='min(20rem,42dvh,'+Math.max(44,up?above:below)+'px)';focusOption(Math.max(0,select.selectedIndex));
+  }
+  wrap.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();close(true);return}
+    if(e.key==='Tab'&&!list.hidden){close(true);return}
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    e.preventDefault();e.stopPropagation();if(list.hidden){open();return}
+    const i=Array.from(list.children).indexOf(document.activeElement),last=list.children.length-1;
+    focusOption(Math.max(0,Math.min(last,({ArrowDown:i+1,ArrowUp:i-1,Home:0,End:last})[e.key])));
+  });
+  wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+  return wrap;
+}
 function own() {
   const label = el('label', 'Ваше предложение'); label.htmlFor = 'own';
   const area = el('textarea'); area.id = 'own'; area.rows = 2; area.value = text; area.placeholder = 'Например: Тёплый ветер тихо качает ветки.';
   const line = el('p', '', 'sample'), panel = el('div', '', 'own-panel'), status = el('p', '', 'how'); status.setAttribute('role', 'status');
+  function wordNavigation(){
+    const nav=el('nav','','own-word-nav');nav.setAttribute('aria-label','Переход между словами');
+    function move(delta){
+      if(cur+delta<0||cur+delta>=words.length)return;
+      cur+=delta;draw();
+      const heading=panel.querySelector('.own-word-heading');heading.focus({preventScroll:true});
+      const r=heading.getBoundingClientRect(),toolbar=document.getElementById('workspace-tools').getBoundingClientRect();
+      if(r.top<Math.max(0,toolbar.bottom)||r.bottom>innerHeight)heading.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    const back=btn('Предыдущее слово',()=>move(-1)),next=btn('Следующее слово',()=>move(1));
+    back.disabled=cur===0;next.disabled=cur===words.length-1;
+    const counter=el('span',(cur+1)+' из '+words.length,'how');counter.setAttribute('aria-live','polite');
+    nav.append(back,counter,next);return nav;
+  }
   function draw() {
     line.hidden = !words.length; line.replaceChildren();
     words.forEach((w, i) => { if (i) line.append(' '); const b = btn(w.w, () => { cur = i; draw(); line.querySelectorAll('button')[i].focus({preventScroll:true}); }, 'w' + (w.r ? ` on r${w.r}` : '') + (i === cur ? ' cur' : '')); b.setAttribute('aria-pressed', i === cur); line.append(b, w.tail); });
+    activeOwnDropdown?.close();
     panel.replaceChildren();
     const w = words[cur]; if (!w) return;
     const members = el('div', '', 'pos');
     MEMBERS.forEach(([r, name]) => { const b = btn(name, () => { w.r = r; draw(); panel.querySelectorAll('.pos button')[MEMBERS.findIndex(m=>m[0]===r)].focus({preventScroll:true}); }); b.setAttribute('aria-pressed', w.r === r); members.append(b); });
-    const select = el('select'); select.id='own-pos'; const posLabel=el('label','Часть речи'); posLabel.htmlFor=select.id; select.append(new Option('Выберите часть речи', ''));
+    const select = el('select'); select.id='own-pos'; select.append(new Option('Выберите часть речи', ''));
     POS.forEach((p, i) => select.append(new Option(p[0], i))); select.value = w.pos;
-    select.onchange = () => { w.pos = select.value; w.f = []; draw(); panel.querySelector('select').focus({preventScroll:true}); };
-    posLabel.append(select); panel.append(el('p', `Слово «${w.w}». Какой это член предложения?`), members, posLabel);
-    if (w.pos === '') return;
+    select.onchange = () => { w.pos = select.value; w.f = []; draw(); panel.querySelector('#own-pos-trigger').focus({preventScroll:true}); };
+    const posField=mountOwnSelect(select,'Часть речи');
+    const heading=el('p', `Слово «${w.w}». Какой это член предложения?`,'own-word-heading');heading.tabIndex=-1;
+    panel.append(heading, members, posField);
+    if (w.pos === '') {panel.append(wordNavigation());return;}
     const p = POS[w.pos];
     const guide=OWN_GUIDE[p[0]];
     const fields=p[2]==='Вопроса нет'
@@ -518,7 +1028,7 @@ function own() {
       const role = MEMBERS.find(m => m[0] === w.r);
       const out = `${w.w} – ${p[0].toLowerCase()}\n${fields.map(([name], n) => `${name}: ${w.f[n] || '…'}`).join('\n')}\nРоль в предложении: ${role ? role[1].toLowerCase() : '…'}`;
       try { await navigator.clipboard.writeText(out); status.textContent = 'Разбор скопирован.'; } catch { status.textContent = out; }
-    }, 'chip main'), status);
+    }, 'chip main'), status, wordNavigation());
   }
   const start = btn('Разобрать', () => { text = area.value.trim(); words = [...text.matchAll(/([\p{L}\d]+(?:-[\p{L}\d]+)*)([^\p{L}\d\s]*)/gu)].map(m => ({ w: m[1], tail: m[2], r: '', pos: '', f: [] })); cur = words.length ? 0 : -1; draw(); if (!words.length) area.focus(); else line.querySelector('button').focus({preventScroll:true}); }, 'chip main own-start');
   draw();
@@ -527,32 +1037,123 @@ function own() {
 }
 
 function render() {
+  activeOwnDropdown?.close();
   const h = el('h2', titles[now]); h.tabIndex = -1;
   const body = now === 0 ? contents() : now === 1 ? legend() : now === titles.length - 2 ? traps() : now === titles.length - 1 ? own() : part(now - 2);
   const scene = el('div', '', 'scene'+(now===titles.length-2?' quiz-scene':now===titles.length-1?' own-scene':'')); scene.append(h, ...body); stage.replaceChildren(scene);
   count.textContent = now ? `${now} из ${titles.length - 1}` : '';
-  const indicator=document.getElementById('scene-progress');
-  indicator.setAttribute('aria-valuenow',now);
-  indicator.firstElementChild.style.transform='scaleX('+now/(titles.length-1)+')';
-  prev.disabled = !now; next.hidden = now === titles.length - 1;
-  pos.firstElementChild.disabled = now === 0;
+  document.getElementById('mobile-scene-count').textContent=count.textContent;
+  syncProgress();
+  prev.disabled = now <= 1; prev.hidden = now <= 1; next.hidden = now === titles.length - 1;
+  prevLabel.textContent = now > 1 ? titles[now-1] : '';
+  nextLabel.textContent = now < titles.length-1 ? titles[now+1] : '';
+  prev.setAttribute('aria-label','Предыдущий раздел: '+prevLabel.textContent);
+  next.setAttribute('aria-label','Следующий раздел: '+nextLabel.textContent);
+  document.querySelectorAll('#toc-list [data-scene]').forEach(b=>{
+    if(Number(b.dataset.scene)===now)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  revealActiveToc();
 }
 function go(i, source = 'navigation') {
-  if (i < 0 || i >= titles.length || (source !== 'initial' && i === now)) return;
-  // Согласованное исключение для этого справочника: адрес раздела сохраняется,
-  // но переключение не прокручивает страницу и не резервирует высоту экрана.
+  // Старый #s1 (оглавление) открывает первый содержательный раздел: оглавление теперь постоянно.
+  if (i===0&&source==='initial') i=1;
+  if (i < 1 || i >= titles.length) return;
+  if(source==='toc'&&compact.matches)setToc(false);
+  if(source!=='initial'&&i===now){
+    if(source==='toc')stage.querySelector('h2').focus({preventScroll:true});
+    return;
+  }
   now = i;
   render();
   const hash='#s'+(now+1);
   if(location.hash!==hash)history.replaceState(history.state,'',hash);
-  if(source!=='initial')stage.querySelector('h2').focus({preventScroll:true});
+  if(source!=='initial') {
+    const h=stage.querySelector('h2');h.focus({preventScroll:true});
+    const r=h.getBoundingClientRect(), toolbar=document.getElementById('workspace-tools').getBoundingClientRect();
+    if(r.top<Math.max(0,toolbar.bottom)||r.bottom>innerHeight) {
+      // Только явный переход к разделу, не раскрытие шага или ответ.
+      if(document.fullscreenElement===workspace)workspace.scrollTo({top:0,behavior:'instant'});
+      else {
+        const top=window.scrollY+document.getElementById('morph-work').getBoundingClientRect().top-12;
+        window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+      }
+    }
+  }
 }
 
-const prev = btn('← Назад', () => go(now - 1, 'footer')), next = btn('Дальше →', () => go(now + 1, 'footer')), count = el('span', '', 'how');
-pos.append(btn('☰ Содержание', () => go(0)));
+const navIcon=(path)=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.6','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false',class:'trainer-icon'}))svg.setAttribute(k,v);const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',path);svg.append(p);return svg};
+const prev = btn('', () => go(now - 1, 'footer')), next = btn('', () => go(now + 1, 'footer')), count = el('span', '', 'how');
+const prevLabel=el('span','','section-nav-label'),nextLabel=el('span','','section-nav-label');
+prev.append(navIcon('M19 12H5m6-6-6 6 6 6'),prevLabel);next.append(nextLabel,navIcon('M5 12h14m-6-6 6 6-6 6'));
+const indicator=document.getElementById('scene-progress'),tip=document.getElementById('scene-tip');
+function showTip(button){
+  tip.textContent=button.getAttribute('aria-label');tip.hidden=false;
+  const parent=indicator.parentElement.getBoundingClientRect(),r=button.getBoundingClientRect();
+  const center=r.left+r.width/2-parent.left, width=tip.offsetWidth;
+  tip.style.left=Math.max(0,Math.min(parent.width-width,center-width/2))+'px';
+}
+function hideTip(){tip.hidden=true}
+function revealSegment(button){
+  if(!button)return;
+  const r=button.getBoundingClientRect(),l=indicator.getBoundingClientRect();
+  if(r.left<l.left)indicator.scrollLeft-=Math.ceil(l.left-r.left);
+  else if(r.right>l.right)indicator.scrollLeft+=Math.ceil(r.right-l.right);
+}
+for(let i=1;i<titles.length;i++){
+  const b=btn('',()=>{hideTip();go(i,'progress')},'scene-segment');
+  b.dataset.scene=String(i);b.setAttribute('aria-label',titles[i]);b.tabIndex=-1;
+  b.append(el('span','','segment-fill'));
+  b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')showTip(b)});
+  b.addEventListener('pointerleave',hideTip);
+  b.addEventListener('focus',()=>showTip(b));b.addEventListener('blur',hideTip);
+  indicator.append(b);
+}
+function syncProgress(){
+  for(const b of indicator.children){
+    const i=Number(b.dataset.scene);
+    b.classList.toggle('passed',i<now);
+    if(i===now)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    b.tabIndex=i===now?0:-1;
+  }
+  revealSegment(indicator.querySelector('[aria-current=page]'));
+}
+indicator.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){hideTip();return}
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();e.stopPropagation();
+  const i=Array.from(indicator.children).indexOf(document.activeElement),last=indicator.children.length-1;
+  const target=indicator.children[Math.max(0,Math.min(last,({ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:last})[e.key]))];
+  for(const b of indicator.children)b.tabIndex=b===target?0:-1;
+  revealSegment(target);target.focus({preventScroll:true});
+});
+indicator.addEventListener('scroll',()=>{const a=document.activeElement;if(indicator.contains(a)&&a.matches(':focus-visible'))showTip(a);else hideTip()},{passive:true});
+window.addEventListener('resize',()=>{hideTip();revealSegment(indicator.querySelector('[aria-current=page]'))});
+const workspace=document.getElementById('scene-start'), tocToggle=document.getElementById('toc-toggle'), tocList=document.getElementById('toc-list');
+const compact=matchMedia('(max-width:1024px)');
+tocToggle.append(navIcon('m9 6 6 6-6 6'));
+tocList.append(...contents());
+function revealActiveToc(){
+  const active=tocList.querySelector('[aria-current="page"]');
+  if(active&&!tocList.hidden&&!compact.matches){
+    const r=active.getBoundingClientRect(), list=tocList.getBoundingClientRect();
+    if(r.top<list.top)tocList.scrollTop-=Math.ceil(list.top-r.top);
+    else if(r.bottom>list.bottom)tocList.scrollTop+=Math.ceil(r.bottom-list.bottom);
+  }
+}
+function setToc(open){
+  workspace.classList.toggle('toc-collapsed',!open);
+  tocToggle.setAttribute('aria-expanded',String(open));
+  tocToggle.setAttribute('aria-label',open?'Свернуть содержание':'Развернуть содержание');
+  tocToggle.title=open?'Свернуть содержание':'Развернуть содержание';
+  tocList.hidden=!open;
+  if(open)revealActiveToc();
+}
+setToc(!compact.matches);
+tocToggle.addEventListener('click',()=>setToc(tocToggle.getAttribute('aria-expanded')!=='true'));
+compact.addEventListener('change',e=>setToc(!e.matches));
 if (document.fullscreenEnabled) {
-  const workspace = pos.parentElement;
-  const fullscreen = btn('⛶', () => document.fullscreenElement ? document.exitFullscreen() : workspace.requestFullscreen(), 'chip fullscreen');
+  const fullscreen = btn('', () => document.fullscreenElement ? document.exitFullscreen() : workspace.requestFullscreen(), 'chip fullscreen');
+  fullscreen.append(navIcon('M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5'));
   const updateFullscreenLabel = () => {
     const label = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
     fullscreen.setAttribute('aria-label', label);
@@ -563,8 +1164,17 @@ if (document.fullscreenEnabled) {
   pos.append(fullscreen);
 }
 bar.append(prev, count, next);
-document.addEventListener('keydown', e => { if (e.target.closest('input, textarea, select')) return; if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(now + 1); if (e.key === 'ArrowLeft') go(now - 1); });
-go(sceneNavigation.initial(titles.length), 'initial');
+document.addEventListener('keydown', e => { if (e.target.closest('input, textarea, select, button')) return; if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(now + 1); if (e.key === 'ArrowLeft') go(now - 1); });
+// A temporarily unavailable shared asset must not leave the first scene blank.
+const initialHash=/^#s(\d+)$/.exec(location.hash);
+const initialIndex=initialHash?Number(initialHash[1])-1:-1;
+if(!window.sceneNavigation){
+  history.scrollRestoration='manual';
+  let pageTop=0;
+  document.addEventListener('click',()=>{if(!document.fullscreenElement)pageTop=window.scrollY},true);
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)requestAnimationFrame(()=>window.scrollTo({top:pageTop,behavior:'instant'}))});
+}
+go(window.sceneNavigation?.initial(titles.length)??(initialIndex>=0&&initialIndex<titles.length?initialIndex:0),'initial');
 </script>
   </main>
 </body>

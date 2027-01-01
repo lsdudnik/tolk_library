@@ -814,7 +814,7 @@
  .app .material-intro{padding:0;margin:0 0 18px;border:0;border-radius:0;background:none;box-shadow:none;gap:16px}
  .app .nav-tabs,.app .exp-tabs{display:flex;flex-wrap:wrap;justify-content:space-between;width:100%;border:0;border-bottom:1px solid #cfcec6;border-radius:0;padding:0;gap:0 12px;background:none;counter-reset:st}
  .app .nav-btn,.app .exp-tab{display:flex;align-items:center;gap:8px;padding:8px 4px;border-radius:0;border:0;border-bottom:3px solid transparent;background:none;box-shadow:none;color:#52555a}
- .app .nav-btn::before{counter-increment:st;content:'0' counter(st);font:600 var(--fs-code)/1 'Anonymous Pro',monospace}
+ .app .nav-btn::before{content:none}
  .app .nav-btn.active,.app .exp-tab.active{color:#303236;background:none;border-color:#e85416;box-shadow:none}
  .app .nav-btn.active::before,.app .viewer-actions button{color:#a14214}
  .app .lab-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px clamp(20px,3vw,40px)}
@@ -872,21 +872,333 @@
  .app .compare-question .exp-result{text-align:left}
  .app #compareBtn[aria-pressed=true],.app #cellToggle[aria-pressed=true]{background:#ffdfca;color:#84340f}
  @media(max-width:420px){.app .compare-canvas{height:155px}}
+    /* Static chemistry backdrop, with a neutral grey and approved olive. */
+    @media screen{
+      body.material-page{
+        background-color:color-mix(in srgb,#52555A 25%,#F5F5F5);
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22224%22%20viewBox%3D%220%200%20320%20224%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A9A6B%22%20stroke-opacity%3D%22.38%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate%2826%2024%29%22%3E%3Cpath%20d%3D%22M0%2024%2020%2012%2040%2024%2040%2048%2020%2060%200%2048Z%20M20%2018%2034%2026%20M34%2033v12%20M20%2053%206%2045%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2212%22%20r%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M40%2024%2054%2016%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28139%2020%29%22%3E%3Cpath%20d%3D%22M0%200h22%20M7%200v23L-5%2048a5%205%200%200%200%204%207h25a5%205%200%200%200%204-7L15%2023V0%20M1%2037h21%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2245%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2248%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28251%2028%29%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2238%22%20height%3D%2240%22%20rx%3D%224%22%2F%3E%3Cpath%20d%3D%22M7%208h7%20M8%2033h22%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2887%20133%29%22%3E%3Cpath%20d%3D%22M0%200%2020%2018%2043%205%20M20%2018%2020%2043%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%220%22%20cy%3D%220%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2220%22%20cy%3D%2218%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2243%22%20cy%3D%225%22%2F%3E%3Ccircle%20r%3D%225%22%20cx%3D%2220%22%20cy%3D%2243%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28210%20137%29%22%3E%3Cpath%20d%3D%22M0%200h24l-4%205v33c0%208-16%208-16%200V5z%20M4%2026h16%20M30%202h22l-4%205v28c0%207-14%207-14%200V7z%20M34%2023h14%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2816%20178%29%22%3E%3Cpath%20d%3D%22M0%200h24%20M12%20-12v24%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%220%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%238A9A6B%22%20fill-opacity%3D%22.40%22%20font-family%3D%22monospace%22%20font-size%3D%2216%22%3E%3Ctext%20x%3D%22259%22%20y%3D%2253%22%3ENa%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22110%22%3EO%E2%82%82%3C%2Ftext%3E%3Ctext%20x%3D%22286%22%20y%3D%22204%22%3EH%E2%82%82O%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-size:320px 224px;
+      }
+    }
+    /* Unified screen workspace, with full-width existing section navigation. */
+    @media screen{
+      main.app.material{width:min(1440px,calc(100% - 48px));padding-inline:24px}
+      @media(max-width:720px){
+        main.app.material{width:calc(100% - 24px);padding-inline:16px}
+      }
+    }
+    /* Chemistry workspace: consistent neutral surfaces, olive selection and restrained orange navigation. */
+    @media screen{
+      .app{
+        --chem-neutral:#F0F0F0;--chem-line:#D2D5D9;--chem-olive:#8A9A6B;
+        --chem-selected:rgba(138,154,107,.24);--chem-action:rgba(138,154,107,.45);
+        --surface:#F0F0F0;--surface-2:#E8E8E8;--line:#D2D5D9;--line-strong:#AEB4BB;
+        --olive:#4E6846;--olive-soft:rgba(138,154,107,.20);
+      }
+      .app .material-intro{gap:16px;margin-bottom:20px}
+      .app .nav-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;padding:4px;background:rgba(255,255,255,.74);border-radius:10px}
+      .app .nav-btn{justify-content:center;min-height:44px;padding:9px 8px;border:0;border-radius:7px;line-height:1.4;white-space:normal;font-size:var(--fs-hint);font-weight:500}
+      .app .nav-btn.active{background:#fff;color:var(--ink);box-shadow:inset 0 -3px var(--accent);font-weight:600}
+      .app .nav-btn{flex-wrap:nowrap;min-width:0}
+      .app .nav-btn span{min-width:0;overflow-wrap:anywhere}
+      .app .nav-btn svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+      .app .nav-btn.active svg{color:#A14214}
+      .app #substanceBar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin-bottom:20px}
+      .app #substanceBar .chip-btn{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;min-height:72px;min-width:0;padding:9px 10px;text-align:start;line-height:1.3;font-size:var(--fs-hint);font-weight:500}
+      .app #substanceBar .chip-btn .f{font-size:var(--fs-body);opacity:1;color:var(--muted)}
+      .app :is(.chip-btn,.hyp-btn,.cond-stage button,.btn-secondary,.size-switch button,.formula-card,.placed-chip){border:1px solid transparent;border-radius:8px;background:var(--chem-neutral);color:var(--ink);box-shadow:none;min-height:44px}
+      .app :is(.chip-btn.active,.hyp-btn.selected,.cond-stage button.active,.size-switch button.active,.formula-card.selected,#compareBtn[aria-pressed=true],#cellToggle[aria-pressed=true]){border-color:var(--chem-olive);background:var(--chem-selected);color:var(--ink);box-shadow:none}
+      .app .btn-primary{min-height:44px;border:1px solid transparent;border-radius:8px;padding:9px 16px;line-height:1.4}
+      .app .btn-primary:enabled{background:var(--chem-action);border-color:var(--chem-olive);color:var(--ink);box-shadow:none}
+      .app .btn-primary:disabled{background:var(--chem-neutral);color:#6F7378;border-color:transparent}
+      .app :is(.btn-secondary,.chip-btn,.hyp-btn,.cond-stage button){padding:9px 12px;line-height:1.4;font-weight:500}
+      .app .lab-grid{gap:24px;align-items:start}
+      .app .viewer-wrap{background:#fff;border-radius:12px;overflow:hidden;gap:0}
+      .app .viewer-hud-top{padding:12px 16px 0;gap:8px 12px;align-items:center}
+      .app .viewer-actions{gap:6px}
+      .app .viewer-actions button{color:var(--ink);background:var(--chem-neutral);padding:8px 10px;min-height:44px;border:1px solid transparent}
+      .app #zoomOut,.app #zoomIn{width:44px;min-width:44px;font-size:var(--fs-body);font-weight:600}
+      .app .size-switch{padding:0;gap:6px}
+      .app .size-switch button{min-height:44px;min-width:44px;padding:8px 10px;font-size:var(--fs-code);line-height:1.2}
+      .app #threeCanvasHost{height:clamp(310px,43vh,410px)}
+      .app .viewer-legend{padding:10px 16px 4px;gap:8px 16px}
+      .app .viewer-wrap figcaption{padding:0 0 12px}
+      .app .viewer-wrap figcaption .hud-pill{font-size:var(--fs-hint);padding:4px 16px;line-height:1.5;text-align:start;justify-content:flex-start}
+      .app #structureNote,.app #cellNote{text-align:start;justify-content:flex-start}
+      /* custom: инструкции по управлению отделены от учебных пояснений Anonymous Pro. */
+      .app .usage-note{font-family:'Anonymous Pro',monospace;font-size:var(--fs-hint);font-weight:400;line-height:1.5;color:var(--muted)}
+      .app .compare-controls{gap:8px;padding:8px 12px}
+      .app .compare-controls:has(>button):not(:has(>button:not([hidden]))){display:none}
+      .app .compare-grid{gap:12px}
+      .app .compare-grid figure{background:var(--chem-neutral);border:0;border-radius:10px}
+      .app .compare-grid h3{margin:12px 0 4px}
+      .app .compare-question{background:var(--chem-neutral);padding:14px;border-radius:8px}
+      .app .lab-grid>div:last-child{min-width:0;border-radius:12px;background:#fff;padding:20px}
+      .app .info-card{margin:0}
+      .app #substanceCard{margin-bottom:20px}
+      .app .info-head{align-items:flex-start;gap:8px;margin-bottom:12px}
+      .app .lattice-tag,.app .lattice-tag.olive,.app .lattice-tag.warn{background:var(--chem-selected);color:var(--ink);font-size:var(--fs-hint);font-weight:500;border-radius:6px;padding:4px 8px;line-height:1.4}
+      .app .meta-row{gap:8px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+      .app .meta-box{background:var(--chem-neutral);border-radius:8px;padding:12px}
+      .app .meta-label{margin-bottom:4px}
+      .app .meta-val{display:block;font-weight:500}
+      .app .exp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:16px;background:var(--chem-neutral);border:0;border-radius:8px}
+      .app .exp-tab{justify-content:center;min-height:44px;padding:8px 5px;white-space:normal;border:0;border-radius:6px;font-size:var(--fs-hint);line-height:1.3}
+      .app .exp-tab.active{background:#fff;box-shadow:inset 0 0 0 1px var(--chem-olive);color:var(--ink);font-weight:600}
+      .app .hyp-grid{gap:8px;margin:14px 0}
+      .app .hyp-grid{grid-auto-rows:1fr}
+      .app .hyp-grid .hyp-btn{min-height:54px;text-align:start}
+      .app .cond-stage{gap:8px;margin:12px 0}
+      .app .cond-stage button{flex:1 1 90px}
+      .app .bulb-row{background:var(--chem-neutral);border:0;border-radius:8px;padding:12px}
+      .app .note-box,.app .exp-result,.app .explain-box{background:var(--chem-neutral);border:0;border-radius:8px;padding:12px 14px}
+      .app .exp-result.ok,.app .explain-box:not(.bad){background:var(--olive-soft);border:0}
+      .app .exp-result.bad,.app .explain-box.bad{background:var(--chem-neutral);border:0}
+      .app #tempNumber{min-height:44px;width:110px;background:#fff;border:1px solid var(--line-strong);border-radius:8px;text-align:center}
+      .app #tempSlider{height:44px;accent-color:var(--chem-olive)}
+      .app :is(#tab-sort,#tab-quiz,#tab-table)>.panel{background:#fff;border:0;border-radius:12px;padding:24px}
+      .app .sort-top{gap:16px;margin-bottom:20px;align-items:start}
+      .app .sort-top>div:first-child{max-width:56rem}
+      .app .cards-pool{background:var(--chem-neutral);border:0;border-radius:10px;min-height:88px;padding:12px;gap:8px;margin-bottom:16px}
+      .app #sortPool .formula-card,.app .bucket-items .placed-chip{background:#fff;border-color:var(--chem-line);font-size:var(--fs-body);min-width:52px;min-height:44px;padding:8px 12px;line-height:1.3;transform:none;font-weight:500}
+      .app #sortPool{align-content:start;align-items:center}
+      .app #sortPool .formula-card.selected{background:var(--chem-selected);border-color:var(--chem-olive);color:var(--ink)}
+      .app .buckets-grid{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+      .app .bucket{background:var(--chem-neutral);border:1px solid transparent;border-radius:10px;min-height:156px;padding:12px;gap:8px}
+      .app .bucket.drag-over{border-color:var(--chem-olive);background:var(--chem-selected)}
+      .app .bucket-title{font-family:'Geologica',sans-serif;font-size:var(--fs-body);font-weight:600;line-height:1.4;min-height:44px;padding:4px;border:0;border-radius:6px}
+      .app .bucket-items{gap:6px}
+      .app .bucket-items .placed-chip.correct{background:var(--chem-selected);border-color:var(--chem-olive);color:var(--ink)}
+      .app .bucket-items .placed-chip.wrong{background:#E4E4E4;border-color:var(--line-strong);color:var(--ink)}
+      .app .quiz-header,.app .progress-track,.app #quizContainer,.app .quiz-footer{max-width:60rem;margin-inline:auto}
+      .app .quiz-header{gap:12px;margin-bottom:14px}
+      .app .progress-track{height:6px;margin-bottom:20px;background:var(--chem-neutral)}
+      .app .q-text{font-weight:600;line-height:1.55;margin-bottom:16px}
+      .app .q-meta{margin-bottom:8px}
+      .app .options-list{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+      .app .opt-btn{background:var(--chem-neutral);min-height:60px;line-height:1.45;border:1px solid transparent;border-radius:8px;padding:12px;font-weight:400}
+      .app .opt-btn.right{background:var(--chem-selected);border-color:var(--chem-olive);font-weight:500}
+      .app .opt-btn.wrong{background:#E4E4E4;border-color:var(--line-strong)}
+      .app .opt-btn.wrong::before{color:var(--muted)}
+      .app .opt-btn::before{border-color:var(--line-strong)}
+      .app .quiz-footer{margin-top:20px}
+      .app #nextQuizBtn[style*="display: none"],.app #nextQuizBtn[style*="display:none"]{display:inline-flex!important;visibility:hidden;pointer-events:none}
+      .app .table-wrap{border:0;border-radius:8px}
+      .app .table-wrap th{font-family:'Geologica',sans-serif;background:var(--chem-neutral);font-size:var(--fs-hint);font-weight:600;color:var(--ink);padding:12px 14px;border-color:var(--chem-line)}
+      .app .table-wrap td{line-height:1.55;padding:14px;border-color:var(--chem-line)}
+      .app .table-wrap .formula{font-size:var(--fs-body)}
+      @media(hover:hover){
+        .app button:enabled:hover{color:var(--ink);background:#E8E8E8}
+        .app :is(.nav-btn,.exp-tab):enabled:hover{background:#fff;color:var(--ink)}
+        .app :is(.chip-btn.active,.hyp-btn.selected,.cond-stage button.active,.size-switch button.active,.formula-card.selected,.btn-primary:enabled,#compareBtn[aria-pressed=true],#cellToggle[aria-pressed=true]):hover{background:rgba(138,154,107,.36);color:var(--ink)}
+      }
+      .app button:enabled:active{filter:brightness(.96)}
+      @media(max-width:1279px){.app #substanceBar{grid-template-columns:repeat(5,minmax(0,1fr))}}
+      @media(max-width:900px){
+        .app #substanceBar{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .app .buckets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
+      @media(max-width:800px){
+        .app .lab-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+        .app .options-list{grid-template-columns:minmax(0,1fr)}
+        .app #threeCanvasHost{height:clamp(240px,35vh,310px)}
+        .app .lab-grid>div:last-child{padding:16px}
+        .app :is(#tab-sort,#tab-quiz,#tab-table)>.panel{padding:16px}
+      }
+      @media(max-width:600px){
+        .app .material-intro{gap:12px;margin-bottom:14px}
+        .app .nav-tabs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:4px}
+        .app .nav-btn{font-size:var(--fs-hint);padding:7px 5px}
+        .app #substanceBar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px}
+        .app #substanceBar .chip-btn{min-height:58px;padding:7px 9px}
+        .app .viewer-hud-top{padding:10px 10px 0;gap:6px}
+        .app .viewer-actions{gap:4px}
+        .app .viewer-actions button{padding-inline:8px}
+        .app .size-switch{width:100%}
+        .app .size-switch button{flex:1}
+        .app .meta-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .app .meta-box{padding:10px}
+        .app .hyp-grid{grid-template-columns:minmax(0,1fr)}
+        .app .table-wrap tbody tr{background:var(--chem-neutral);border:0;border-radius:8px;padding:12px;margin-bottom:12px}
+        .app .table-wrap td{padding:6px 0}
+        .app .table-wrap td:first-child{border-bottom:1px solid var(--chem-line);padding-bottom:8px}
+        .app .quiz-footer>div:last-child{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+        .app .quiz-footer button{white-space:normal;padding:8px 6px}
+      }
+      @media(min-width:361px) and (max-width:600px){
+        .app #substanceBar{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .app #substanceBar .chip-btn{min-height:68px;padding:7px 6px}
+      }
+      @media(max-width:360px){
+        .app .buckets-grid,.app .meta-row{grid-template-columns:minmax(0,1fr)}
+        .app .lab-grid>div:last-child,.app :is(#tab-sort,#tab-quiz,#tab-table)>.panel{padding:12px}
+        .app .viewer-actions{width:100%}
+        .app .viewer-actions #resetView{flex:1}
+        .app .nav-btn{gap:4px}
+      }
+      @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.app .nav-tabs{background:#fff}}
+    }
+    /* Give the model priority: flat substance choices, plain facts and grouped model controls. */
+    @media screen{
+      .app #substanceBar{gap:6px;margin-bottom:16px}
+      .app #substanceBar .chip-btn{min-height:62px;padding:7px 9px;background:transparent;border-color:transparent;font-weight:400}
+      .app #substanceBar .chip-btn.active{background:var(--chem-selected);border-color:var(--chem-olive);font-weight:600}
+      .app #substanceBar .chip-btn .f{font-weight:400}
+      .app .meta-row{gap:12px 20px}
+      .app .meta-box{background:transparent;border:0;padding:0;border-radius:0}
+      .app .meta-label{margin-bottom:3px}
+      .app .meta-val{font-weight:500}
+      .app #substanceCard{margin-bottom:24px}
+      .app .viewer-actions,.app .size-switch{background:var(--chem-neutral);border-radius:8px;padding:2px;gap:2px}
+      .app .viewer-hud-top .viewer-actions button,.app .viewer-hud-top .size-switch button{background:transparent;border-color:transparent;border-radius:6px;min-height:44px;box-shadow:none}
+      .app .viewer-hud-top .size-switch button.active{background:var(--chem-selected);border-color:var(--chem-olive)}
+      .app .viewer-actions #resetView{font-size:var(--fs-hint);font-weight:400}
+      @media(hover:hover){
+        .app #substanceBar .chip-btn:not(.active):hover{background:#fff;border-color:transparent}
+        .app #substanceBar .chip-btn.active:hover{background:rgba(138,154,107,.32);border-color:var(--chem-olive)}
+        .app .viewer-hud-top .viewer-actions button:hover,.app .viewer-hud-top .size-switch button:not(.active):hover{background:#fff;color:var(--ink)}
+      }
+      @media(max-width:600px){
+        .app #substanceBar{gap:4px;margin-bottom:12px}
+        .app #substanceBar .chip-btn{padding:6px 6px;min-height:62px}
+        .app .meta-row{gap:12px}
+        .app #substanceCard{margin-bottom:20px}
+      }
+    }
+    /* One laboratory workspace: model, experiment, then ancillary notes. */
+    @media screen{
+      .app .substance-picker{position:relative}
+      .app .substance-picker-label{display:none}
+      @media(min-width:801px){
+        .app .substance-picker-label{display:block;font-size:var(--fs-hint);line-height:1.4;color:var(--muted);font-weight:500;margin:0 0 6px}
+        .app #substanceBar{padding:4px;background:rgba(255,255,255,.65);border-radius:10px}
+      }
+      .app .substance-trigger{display:none}
+      .app #substanceBar .chip-btn{justify-content:flex-start}
+      .app #substanceBar .chip-btn .f{margin-top:auto}
+      .app .lab-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:16px 24px;padding:20px;background:#fff;border-radius:12px;align-items:start}
+      .app .lab-grid.compare-active{grid-template-columns:minmax(0,1fr)}
+      .app .lab-grid .viewer-wrap{background:transparent;border-radius:0}
+      .app .viewer-hud-top{padding:0;justify-content:space-between}
+      .app #modelStatus:empty{display:none}
+      .app #labExperiment{min-width:0;padding:0;background:transparent;border:0}
+      .app #substanceCard{margin-top:0}
+      .app .lab-notes{grid-column:1/-1;display:grid;gap:4px}
+      .app .lab-notes .hint{margin:0}
+      .app .viewer-legend{padding-inline:0}
+      @media(max-width:800px){
+        .app .substance-picker{margin-bottom:12px}
+        .app .substance-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:start;background:#fff;border:1px solid var(--line-strong);padding:10px 12px;font-size:var(--fs-body)}
+        .app #substanceTriggerName{flex:1;min-width:0;overflow-wrap:anywhere}
+        .app #substanceTriggerFormula{flex:none;color:var(--muted);font-size:var(--fs-body)}
+        .app .substance-trigger svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease-out}
+        .app .substance-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+        .app .substance-picker #substanceBar{display:none}
+        .app .substance-picker[data-open] #substanceBar{position:absolute;z-index:15;inset:calc(100% + 4px) 0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:2px;max-height:min(20rem,42dvh,var(--picker-height,20rem));overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px;border:1px solid var(--chem-line);border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(48,50,54,.15)}
+        .app .substance-picker[data-up] #substanceBar{inset:auto 0 calc(100% + 4px)}
+        .app .substance-picker #substanceBar .chip-btn{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 10px;line-height:1.35}
+        .app .substance-picker #substanceBar .chip-btn .f{margin:0;flex:none}
+        .app .substance-picker #substanceBar .chip-btn:focus-visible{outline-offset:-3px}
+        .app .lab-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+        .app .lab-grid .viewer-hud-top{padding:0}
+        .app #threeCanvasHost{height:clamp(220px,32vh,290px)}
+        .app .lab-notes{padding-top:0}
+        .app .lab-grid #labExperiment{padding:0}
+      }
+      @media(max-width:600px){.app .lab-grid{padding:12px;gap:14px}}
+      @media(prefers-reduced-motion:reduce){.app .substance-trigger svg{transition:none}}
+    }
+    /* Subtle studio illumination, isolated to the model viewport. */
+    @media screen{
+      .app #threeCanvasHost,.app .compare-canvas{
+        border-radius:10px;
+        background:radial-gradient(ellipse at 50% 46%,rgba(82,85,90,.045),rgba(82,85,90,.018) 45%,transparent 75%);
+      }
+    }
+    /* Final reading rhythm and the same 44 px range control as the other practicums. */
+    @media screen{
+      .app .temperature-field{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-weight:500}
+      .app .temperature-value{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+      .app .temperature-value #tempNumber{font-family:'Anonymous Pro',monospace;font-size:var(--fs-body);font-weight:600}
+      .app .slider-row{margin:8px 0;align-items:center;gap:10px}
+      .app .slider-row>span{white-space:nowrap}
+      .app #tempSlider{--range-ink:var(--chem-olive);appearance:none;-webkit-appearance:none;height:44px;min-height:44px;width:100%;margin:0;background:transparent;cursor:pointer;accent-color:var(--range-ink)}
+      .app #tempSlider::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--range-ink) 0 var(--range-progress,0%),rgba(48,50,54,.16) var(--range-progress,0%) 100%);border:0}
+      .app #tempSlider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--range-ink);box-shadow:0 0 0 1px #52555A;margin-top:-7px}
+      .app #tempSlider::-moz-range-track{height:6px;border-radius:6px;background:rgba(48,50,54,.16);border:0}
+      .app #tempSlider::-moz-range-progress{height:6px;border-radius:6px;background:var(--range-ink)}
+      .app #tempSlider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:var(--range-ink);box-shadow:0 0 0 1px #52555A}
+      .app #tempSlider:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+      .app :is(#shiftResult,#tempResult,#condText,#sortFeedback,.explain-box)>strong:first-child{display:block;margin-bottom:4px}
+      .app #exp-temp>.hint,.app #compareLab>.hint{margin-top:12px}
+      .app .hint>.usage-note{display:block;margin-bottom:4px}
+      .app .bulb-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}
+      .app .bulb-row:has(#condBulb[hidden]){grid-template-columns:minmax(0,1fr)}
+      .app .bulb-row .bulb{margin-top:1px}
+      .app .shift-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-top:12px}
+      .app .hyp-grid{margin:12px 0}
+      .app #shiftResult{margin-top:12px}
+      .app #compareLab{padding:0}
+      .app #cellNote{padding-inline:0}
+      .app .compare-question{margin-top:16px}
+      .app #retryMistakesBtn{gap:.35em}
+      .app .retry-count{white-space:nowrap;display:inline-block}
+      .app .opt-btn.right{font-weight:400}
+      .app .bucket-items .placed-chip.correct::after,.app .bucket-items .placed-chip.wrong::after{display:inline-block;margin-left:6px;font-family:'Geologica',sans-serif;font-size:var(--fs-hint);font-weight:600}
+      .app .bucket-items .placed-chip.correct::after{content:'✓';color:var(--olive)}
+      .app .bucket-items .placed-chip.wrong::after{content:'×';color:var(--muted)}
+      @media(max-width:800px){
+        .app .options-list{grid-auto-rows:auto}
+        .app .opt-btn{min-height:54px;align-items:flex-start}
+      }
+      @media(max-width:600px){
+        .app .temperature-field{gap:8px}
+        .app .slider-row{gap:6px}
+        .app .shift-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+        .app .shift-actions button{white-space:normal;padding-inline:10px}
+      }
+    }
+    /* Schematic states keep the model slot stable and do not expose inert 3D controls. */
+    @media screen{
+      .app .viewer-wrap:has(#threeCanvasHost[data-schematic]) :is(#viewerLegend,#structureNote,#modelStatus){visibility:hidden}
+      .app .viewer-wrap:has(#threeCanvasHost[data-schematic]) :is(.viewer-actions,.size-switch){opacity:.62}
+      .app #threeCanvasHost[data-schematic] canvas{cursor:default;touch-action:pan-y}
+      .app .bulb-row:has(#condUnavailable:not([hidden])){grid-template-columns:auto minmax(0,1fr)}
+      .app .bulb.weak{background:rgba(246,185,40,.42);border-color:#D48806;box-shadow:0 0 6px rgba(246,185,40,.36)}
+      .app .cond-unavailable{width:24px;height:24px;fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round;margin-top:1px}
+      .app .cond-unavailable:not([hidden]){animation:state-indicate .2s ease-out}
+      @keyframes state-indicate{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+      @media(prefers-reduced-motion:reduce){.app .cond-unavailable{animation:none!important}}
+    }
+    /* Final visual hierarchy: medium emphasis for selection, regular controls and answers. */
+    @media screen{
+      .app .nav-btn{font-weight:400}
+      .app .nav-btn.active,.app #substanceBar .chip-btn.active{font-weight:500}
+      .app #labExperiment .hyp-btn,.app #labExperiment .cond-stage button,.app .viewer-actions button,.app .size-switch button,.app .compare-controls .btn-secondary,.app #resetShiftBtn,.app #tab-sort .btn-secondary,.app #tab-quiz .btn-secondary,.app #tab-quiz .chip-btn{font-weight:400}
+      .app #tab-quiz .chip-btn.active,.app .exp-tab.active,.app .btn-primary:enabled{font-weight:500}
+    }
  </style>
 </head>
 <body class="material-page">
 <main class="app material"><div class="material-intro"><div><h1>Кристаллические решётки</h1><p>Рассмотрите решётки 9 веществ в 3D. Проверьте, что происходит при сдвиге и нагреве, и выясните, когда вещества проводят ток.</p></div>
       <nav data-embed-workspace class="nav-tabs" aria-label="Разделы практикума">
-        <button class="nav-btn active" data-tab="lab">3D-лаборатория</button>
-        <button class="nav-btn" data-tab="sort">Сортировка</button>
-        <button class="nav-btn" data-tab="quiz">Тренажёр</button>
-        <button class="nav-btn" data-tab="table">Шпаргалка</button>
+        <button class="nav-btn active" data-tab="lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5 M12 12v9"/></svg><span>3D-лаборатория</span></button>
+        <button class="nav-btn" data-tab="sort"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="7" height="6" rx="1"/><rect x="13.5" y="4" width="7" height="6" rx="1"/><path d="M7 13v7m-3-3 3 3 3-3m7 3v-7m-3 3 3-3 3 3"/></svg><span>Сортировка</span></button>
+        <button class="nav-btn" data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="m8 9 1.5 1.5L12 8m1 1.5h3m-8 6 1.5 1.5L12 14m1 1.5h3"/></svg><span>Тренажёр</span></button>
+        <button class="nav-btn" data-tab="table"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C9 4.5 6 4 3.5 5v14c3-1 5.5-.5 8.5 1.5 3-2 5.5-2.5 8.5-1.5V5C18 4 15 4.5 12 6.5Zm0 0v14 M7 9h2m-2 4h2m6-4h2m-2 4h2"/></svg><span>Шпаргалка</span></button>
       </nav>
 </div>
 
     <!-- 1. 3D LAB -->
     <section id="tab-lab" class="section active">
-      <div class="substance-bar" id="substanceBar"></div>
+      <div class="substance-picker" id="substancePicker">
+        <div class="substance-picker-label" aria-hidden="true">Выбор вещества</div>
+        <button class="btn-secondary substance-trigger" id="substanceTrigger" type="button" aria-expanded="false" aria-controls="substanceBar">
+          <span id="substanceTriggerName"></span><span class="mono" id="substanceTriggerFormula"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="substance-bar" id="substanceBar" role="group" aria-label="Вещества"></div>
+      </div>
 
       <div class="lab-grid">
         <div class="panel">
@@ -908,14 +1220,14 @@
 <p id="cellNote" class="hint" hidden></p>
 <section id="compareLab" hidden aria-label="Алмаз и графит">
 <div class="compare-grid"><figure><h3>Алмаз</h3><div class="compare-canvas" id="diamondCompare"></div><figcaption>Кубическая решётка</figcaption></figure><figure><h3>Графит</h3><div class="compare-canvas" id="graphiteCompare"></div><figcaption>Гексагональная решётка · укладка ABAB</figcaption></figure></div>
-<p class="hint">Поверните одну модель: вторая повернётся вместе с ней. Масштаб условный, поэтому сравнивать расстояния между атомами по этим моделям нельзя.</p>
+<p class="hint"><span class="usage-note">Поверните одну модель: вторая повернётся вместе с ней.</span> Масштаб условный, поэтому сравнивать расстояния между атомами по этим моделям нельзя.</p>
 <div class="compare-question"><strong>В каком кристалле слои легче сдвинуть?</strong>
 <div class="compare-controls"><button class="btn-secondary" data-compare-answer="diamond">Алмаз</button><button class="btn-secondary" data-compare-answer="graphite">Графит</button></div>
 <div class="exp-result" id="compareFeedback" role="status" hidden></div></div>
-</section><div class="viewer-legend" id="viewerLegend"></div><p class="hud-pill" id="structureNote" hidden></p><figcaption><div class="hud-pill" id="viewerHint">Поворачивайте модель мышью, пальцем или стрелками. Масштаб меняйте колёсиком или жестом двумя пальцами. Home возвращает исходный вид.</div><div class="hud-pill">Модель упрощена. Во вкладке «Ток» модель не меняется при выборе расплава или раствора.</div></figcaption></figure>
+</section><div class="viewer-legend" id="viewerLegend"></div><p class="hud-pill" id="structureNote" hidden></p></figure>
         </div>
 
-        <div>
+        <div id="labExperiment">
           <div class="info-card" id="substanceCard"></div>
 
           <div class="info-card">
@@ -934,7 +1246,7 @@
                 <button class="hyp-btn" data-hyp="layers">Расслоится</button>
                 <button class="hyp-btn" data-hyp="rigid">Каркас окажет сопротивление</button>
               </div>
-              <div style="display:flex;gap:8px;">
+              <div class="shift-actions">
                 <button class="btn-primary" id="runShiftBtn">Запустить сдвиг</button>
                 <button class="btn-secondary" id="resetShiftBtn">Сброс</button>
               </div>
@@ -943,13 +1255,13 @@
 
             <!-- Exp 2: Temperature -->
             <div id="exp-temp" class="exp-pane" style="display:none;">
-              <div style="font-weight:600;"><label>Температура: <input id="tempNumber" type="number" min="-100" max="2000" step="0.1" value="20"> °C</label></div>
+              <div class="temperature-field"><label for="tempNumber">Температура:</label><span class="temperature-value"><input id="tempNumber" type="number" min="-100" max="2000" step="0.1" value="20" aria-describedby="temperatureUnit"><span id="temperatureUnit">°C</span></span></div>
               <div class="slider-row">
                 <span class="mono" style="">−100°</span>
                 <input type="range" id="tempSlider" min="-100" max="2000" step="0.1" aria-label="Температура, °C" value="20" />
                 <span class="mono" style="">2 000°</span>
               </div>
-              <div class="exp-result" id="tempResult" role="status"></div><p class="hint">Введите температуру или передвиньте ползунок. Модель показывает нагрев при 1 атм без доступа кислорода. Температуры переходов приблизительные.</p>
+              <div class="exp-result" id="tempResult" role="status"></div><p class="hint"><span class="usage-note">Введите температуру или передвиньте ползунок.</span> Модель показывает нагрев при 1 атм без доступа кислорода. Температуры переходов приблизительные.</p>
             </div>
 
             <!-- Exp 3: Conductivity -->
@@ -962,11 +1274,16 @@
               </div>
               <div class="bulb-row">
                 <div class="bulb" id="condBulb"></div>
-                <div id="condText" style=""></div>
+                <svg class="cond-unavailable" id="condUnavailable" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+                <div id="condText" role="status"></div>
               </div>
             </div>
           </div>
         </div>
+        <aside class="lab-notes" aria-label="Пояснения к модели">
+          <div class="usage-note" id="viewerHint">Поворачивайте модель мышью, пальцем или стрелками. Масштаб меняйте колёсиком или жестом двумя пальцами. Home возвращает исходный вид.</div>
+          <div class="hint">Модель упрощена. Во вкладке «Ток» модель не меняется при выборе расплава или раствора.</div>
+        </aside>
       </div>
     </section>
 
@@ -976,7 +1293,7 @@
         <div class="sort-top">
           <div>
             <h2 style="margin:0 0 4px;">Распределите вещества по типам решёток</h2>
-            <p style="margin:0;color:var(--muted);">
+            <p class="usage-note" style="margin:0;color:var(--muted);">
               Перетащите карточку в нужную группу. Можно также выбрать карточку и нажать на название решётки. Чтобы вернуть карточку в общий список, нажмите на неё в группе.
             </p>
           </div>
@@ -1019,7 +1336,7 @@
             <span style="font-weight:600;">Режим:</span>
             <button class="chip-btn active" id="mode12Btn">12 случайных вопросов</button>
             <button class="chip-btn" id="mode36Btn">Все 36 вопросов</button>
-            <button class="chip-btn" id="retryMistakesBtn" style="display:none;">Работа над ошибками (<span id="mistakesCount">0</span>)</button>
+            <button class="chip-btn" id="retryMistakesBtn" style="display:none;"><span>Работа над ошибками</span><span class="retry-count">(<span id="mistakesCount">0</span>)</span></button>
           </div>
           <div class="mono" style="font-weight:600;" id="quizScoreBox">Счёт: 0 / 0</div>
         </div>
@@ -1113,7 +1430,7 @@
         legend: [
           { color: '#5E8CE6', label: 'Na⁺' },
           { color: '#56B870', label: 'Cl⁻' },
-          { color: '#C9C4B5', label: 'Ионное притяжение' }
+          { color: '#A6A395', label: 'Ионное притяжение' }
         ]
       },
       {
@@ -1201,7 +1518,7 @@
 
         outcome: 'layers',
         note: 'Связи внутри слоёв прочные. Сами слои удерживаются слабее и легко скользят. Тонкие слои графита отделяются и оставляют след на бумаге.',
-        cond: { solid: true, melt: true, sol: false },
+        cond: { solid: true, melt: false, sol: false },
         condDesc: {
           solid: 'Делокализованные π-электроны обеспечивают проводимость вдоль графитовых слоёв.',
           melt: 'Устойчивого расплава углерода при этом давлении нет.',
@@ -1209,8 +1526,7 @@
         },
         legend: [
           { color: '#555555', label: 'Атом C в слое' },
-          { color: '#4E6846', label: 'Связи в слое' },
-          { color: '#D8D6C9', label: 'Взаимодействие между слоями' }
+          { color: '#7D8E94', label: 'Связи в слое' }
         ]
       },
       {
@@ -1647,7 +1963,7 @@
     // Поворот ортогональной проекции в трёх измерениях. Геометрия условна.
     const host = document.getElementById('threeCanvasHost');
     const canvas = document.createElement('canvas');
-    let ctx, nodes=[], edges=[], radius=1, yaw=.62,pitch=.40,zoom=1,panX=0,panY=0, expMode='shift', phase='solid';
+    let ctx, nodes=[], edges=[], radius=1, yaw=.62,pitch=.40,zoom=1,panX=0,panY=0, expMode='shift', phase='solid', phaseBoundary='';
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let cellOn=false,comparisonOn=false,model=null;
     const bd=document.getElementById('compareBtn'), bt=document.getElementById('cellToggle'), mainLegend=document.getElementById('viewerLegend'), mainHelp=document.getElementById('viewerHint');
@@ -1777,25 +2093,152 @@
       if(!rgb){const n=parseInt(color.slice(1),16);rgb=[n>>16,(n>>8)&255,n&255];rgbCache.set(color,rgb)}
       return 'rgb('+rgb.map(x=>Math.round(x+(to-x)*f)).join(',')+')'
     }
+    // Reusable atom materials: the scientific color and projected radius stay unchanged.
+    const atomMaterials=new Map();
+    function atomMaterial(color,shade){
+      const key=color+':'+shade;
+      if(atomMaterials.has(key))return atomMaterials.get(key);
+      const tile=document.createElement('canvas');tile.width=tile.height=256;
+      const gctx=tile.getContext('2d'),r=128,c=r;
+      gctx.save();gctx.beginPath();gctx.arc(c,c,r,0,2*Math.PI);gctx.clip();
+      // Matte, broad studio light rather than glossy specular highlights.
+      const diffuse=gctx.createRadialGradient(c-r*.30,c-r*.34,0,c,c,r*1.04);
+      diffuse.addColorStop(0,mix(color,255,.45));
+      diffuse.addColorStop(.22,mix(color,255,.31));
+      diffuse.addColorStop(.43,mix(color,255,.13));
+      diffuse.addColorStop(.65,color);
+      diffuse.addColorStop(.86,mix(color,30,.23));
+      diffuse.addColorStop(1,mix(color,24,.34));
+      gctx.fillStyle=diffuse;gctx.fillRect(0,0,256,256);
+      const rim=gctx.createRadialGradient(c+r*.65,c+r*.48,0,c+r*.65,c+r*.48,r*.67);
+      rim.addColorStop(0,'rgba(255,255,255,.10)');rim.addColorStop(1,'rgba(255,255,255,0)');
+      gctx.fillStyle=rim;gctx.fillRect(0,0,256,256);
+      // Gentle ambient depth cue; hue, position and radius remain the same.
+      if(shade){gctx.fillStyle=shade<0?'rgba(48,50,54,'+(-shade*.045)+')':'rgba(255,255,255,'+(shade*.018)+')';gctx.fillRect(0,0,256,256)}
+      gctx.restore();
+      atomMaterials.set(key,tile);return tile;
+    }
+    function shadowOfModel(ctx,points,w,h){
+      let left=Infinity,right=-Infinity,bottom=-Infinity;
+      for(const p of points){left=Math.min(left,p.x-p.r);right=Math.max(right,p.x+p.r);bottom=Math.max(bottom,p.y+p.r)}
+      if(!Number.isFinite(bottom)||bottom>h-4||right<0||left>w)return;
+      const rx=Math.min((right-left)*.48,w*.42),ry=Math.min(20,Math.max(7,rx*.10));
+      if(rx<1)return;
+      ctx.save();ctx.translate((left+right)/2,bottom+ry*.45);ctx.scale(rx,ry);
+      const shadow=ctx.createRadialGradient(0,0,0,0,0,1);
+      shadow.addColorStop(0,'rgba(48,50,54,.15)');shadow.addColorStop(.48,'rgba(48,50,54,.075)');shadow.addColorStop(1,'rgba(48,50,54,0)');
+      ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(0,0,1,0,2*Math.PI);ctx.fill();ctx.restore();
+    }
     function draw(t=0){
       if(!ctx)return;
       if(comparisonOn){compareTargets.forEach(target=>{if(target.ctx&&target.model)paint(0,target.host,target.ctx,target.model,target.id,true)});return}
       if(model)paint(t,host,ctx,model,currentSub.id,false);
     }
+    // Illustrate only the process where the actual high-temperature structure is not modeled.
+    // The neutral shapes are explicitly schematic, never a substitute crystallographic model.
+    let phaseNoticeKey='',phaseNoticeStart=0;
+    function setSchematicMode(kind,lines){
+      const on=Boolean(kind),was=host.hasAttribute('data-schematic');
+      if(on===was){
+        if(on){const label=lines.join(' ')+'. Условная схема.';if(canvas.getAttribute('aria-label')!==label)canvas.setAttribute('aria-label',label)}
+        return;
+      }
+      host.toggleAttribute('data-schematic',on);
+      document.querySelectorAll('.viewer-actions button,.size-switch button').forEach(b=>b.disabled=on);
+      canvas.tabIndex=on?-1:0;
+      canvas.setAttribute('aria-label',on?lines.join(' ')+'. Условная схема.':'Модель кристалла. Стрелки вращают, плюс и минус меняют масштаб, Home сбрасывает вид.');
+    }
+    function paintPhaseNotice(ctx,w,h,id,kind,lines){
+      const key=id+':'+kind;
+      if(phaseNoticeKey!==key){phaseNoticeKey=key;phaseNoticeStart=performance.now()}
+      const t=reduce.matches?1:Math.min(1,Math.max(0,(performance.now()-phaseNoticeStart)/900));
+      const e=t*t*(3-2*t),unit=Math.min(48,w*.14,h*.145);
+      const cx=w/2,cy=h*.35,pts=[];
+      if(['melt','boil','sublime'].includes(kind)){
+        const leftKind=kind==='boil'?'Жидкость':'Твёрдое',rightKind=kind==='melt'?'Жидкость':'Пар';
+        const d=Math.min(w*.21,unit*1.65),step=unit*.55,r=Math.min(8,unit*.21);
+        ctx.save();
+        for(let group=0;group<2;group++){
+          const sign=group?1:-1,center=cx+sign*d*(.45+.55*e),ordered=group===0&&kind!=='boil',p=[];
+          for(let i=0;i<9;i++){
+            const bx=(i%3-1)*step,by=(Math.floor(i/3)-1)*step,a=i*2.39996323,dist=Math.sqrt((i+.5)/9);
+            const spread=group&&kind!=='melt'?1.6:1.07;
+            p.push({x:center+(ordered?bx:bx*(1-e)+Math.cos(a)*step*spread*dist*e),y:cy+(ordered?by:by*(1-e)+Math.sin(a)*step*spread*dist*e)});
+          }
+          ctx.strokeStyle='#8A9A6B';ctx.lineWidth=1.5;ctx.globalAlpha=ordered?.48:.35*(1-e);
+          for(let i=0;i<9;i++)for(const j of [i%3<2?i+1:-1,i<6?i+3:-1]){
+            if(j<0)continue;ctx.beginPath();ctx.moveTo(p[i].x,p[i].y);ctx.lineTo(p[j].x,p[j].y);ctx.stroke();
+          }
+          ctx.globalAlpha=1;for(const a of p)ctx.drawImage(atomMaterial('#8A9A6B',0),a.x-r,a.y-r,r*2,r*2);
+          ctx.fillStyle='#52555A';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='14px "Anonymous Pro",monospace';
+          ctx.fillText(group?rightKind:leftKind,center,cy+unit*1.43,Math.max(48,w*.45));
+        }
+        ctx.fillStyle='#303236';ctx.font='500 16px "Geologica",sans-serif';
+        lines.forEach((line,i)=>ctx.fillText(line,cx,h*.74+(i-.5)*20,w-16));
+        ctx.fillStyle='#52555A';ctx.font='14px "Anonymous Pro",monospace';
+        ctx.fillText('Условная схема',cx,Math.min(h-10,h*.74+36),w-16);
+        ctx.restore();return;
+      }
+      for(let z=0;z<2;z++)for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+        const i=z*9+y*3+x;
+        const bx=(x-1)*unit+(z-.5)*unit*.7,by=(y-1)*unit-(z-.5)*unit*.55;
+        let tx,ty;
+        if(kind==='rearrange'){
+          tx=bx+(y-1)*unit*.36+(z-.5)*unit*.35;
+          ty=by+((x%2)?-1:1)*unit*.15;
+        }else{
+          const a=i*2.39996323,dist=Math.sqrt((i+.5)/18);
+          tx=Math.cos(a)*unit*2.5*dist;ty=Math.sin(a)*unit*1.55*dist;
+        }
+        pts.push({x:cx+bx+(tx-bx)*e,y:cy+by+(ty-by)*e,z});
+      }
+      ctx.save();
+      ctx.lineCap='round';ctx.lineWidth=1.7;ctx.strokeStyle='#8A9A6B';
+      ctx.globalAlpha=kind==='rearrange'?.48*(1-.68*Math.sin(Math.PI*e)):.50*(1-e);
+      for(let z=0;z<2;z++)for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+        const i=z*9+y*3+x;
+        for(const j of [x<2?i+1:-1,y<2?i+3:-1,z===0?i+9:-1]){
+          if(j<0)continue;
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke();
+        }
+      }
+      ctx.globalAlpha=kind==='decomposition'?1-e:1;
+      const r=unit*(kind==='rearrange'?.23:.23-.07*e);
+      for(const p of pts){ctx.globalAlpha=(kind==='decomposition'?1-e:1)*(p.z===0?.76:1);ctx.drawImage(atomMaterial('#8A9A6B',0),p.x-r,p.y-r,r*2,r*2)}
+      if(kind==='decomposition'){
+        ctx.globalAlpha=e;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 18px "Anonymous Pro",monospace';
+        const half=Math.min(48,unit*1.55),cw=Math.min(92,unit*2.8),ch=Math.min(40,unit*1.35);
+        for(const [dx,formula] of [[-half,'NH₃'],[half,'HCl']]){
+          const x=cx+dx*(.75+.25*e);
+          ctx.fillStyle='rgba(138,154,107,.17)';ctx.beginPath();
+          if(ctx.roundRect)ctx.roundRect(x-cw/2,cy-ch/2,cw,ch,8);else ctx.rect(x-cw/2,cy-ch/2,cw,ch);
+          ctx.fill();ctx.fillStyle='#303236';ctx.fillText(formula,x,cy);
+        }
+      }
+      ctx.globalAlpha=1;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle='#303236';ctx.font='500 16px "Geologica", system-ui, sans-serif';
+      const textY=h*.74;
+      lines.forEach((line,i)=>ctx.fillText(line,w/2,textY+(i-.5)*20,w-16));
+      ctx.fillStyle='#52555A';ctx.font='14px "Anonymous Pro", monospace';
+      ctx.fillText('Условная схема',w/2,Math.min(h-10,textY+36),w-16);
+      ctx.restore();
+    }
     function paint(t,host,ctx,{nodes,edges,radius,cell},id,compare){
       if(!host.clientWidth||!nodes.length)return;
-      const w=host.clientWidth,h=host.clientHeight, s=Math.min(w,h)*.405*zoom/radius;
+      const w=host.clientWidth,h=host.clientHeight, s=Math.min(w,h)*.46*zoom/radius;
       ctx.clearRect(0,0,w,h);
       const shift=!compare&&expMode==='shift'?shiftProgress:0;
       const heating=!compare&&expMode==='temp', disordered=heating&&phase!=='solid';
       const cloud=heating&&phase==='gas';
       const hotSolid=heating&&phase==='solid'&&(id==='sio2'&&tempC>=573||id==='nh4cl'&&tempC>=184.4||id==='k2so4'&&tempC>=586.9);
-      if(hotSolid||cloud&&['nacl','nh4cl','k2so4'].includes(id)){
-        ctx.fillStyle='#52555a';ctx.font='16px "Geologica", system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-        const message=hotSolid?['При нагреве решётка','перестраивается']:id==='nh4cl'?['При разложении','решётка исчезает']:['В паре нет','кристаллической решётки'];
-        message.forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-.5)*22,w-16));
+      if(heating&&phaseBoundary||hotSolid||cloud&&['nacl','nh4cl','k2so4'].includes(id)){
+        const kind=phaseBoundary|| (hotSolid?'rearrange':id==='nh4cl'?'decomposition':'gas');
+        const message=kind==='melt'?['Плавление','Твёрдая и жидкая фазы']:kind==='boil'?['Кипение','Жидкость и пар']:kind==='sublime'?['Сублимация','Твёрдая фаза и пар']:hotSolid?['При нагреве решётка','перестраивается']:id==='nh4cl'?['При разложении','решётка исчезает']:['В паре нет','кристаллической решётки'];
+        setSchematicMode(kind,message);
+        paintPhaseNotice(ctx,w,h,id,kind,message);
         return;
       }
+      if(!compare){phaseNoticeKey='';setSchematicMode('',[])}
       const free=disordered||cloud;
       const amp=heating&&!reduce.matches&&!free?.006+.047*(tempC+100)/2100:0;
       const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -1818,6 +2261,8 @@
         const q=z*cy-x*sy,depth=q*cp+y*sp, k=1/(1-depth/(radius*4.5));
         return {x:w/2+panX+s*k*(x*cy+z*sy), y:h/2+panY+s*k*(y*cp-q*sp), z:depth, r:p.r*s*k,color:p.color,side}
       });
+      // Atmospheric presentation only: no floor, axes or extra structural particles.
+      if(!free)shadowOfModel(ctx,pts,w,h);
       const items=pts.slice();
       for(const {a,b,c,weak} of edges){
         const u=pts[a],v=pts[b];
@@ -1838,13 +2283,20 @@
         if(p.u){
           ctx.setLineDash(p.weak?[4,4]:[]);ctx.lineWidth=p.frame?2:Math.max(1,s*(p.weak?.032:.068));ctx.strokeStyle=p.c;
           const dx=p.v.x-p.u.x,dy=p.v.y-p.u.y,d=Math.hypot(dx,dy);
-          if(d>p.u.r+p.v.r){ctx.beginPath();ctx.moveTo(p.u.x+dx*p.u.r/d,p.u.y+dy*p.u.r/d);ctx.lineTo(p.v.x-dx*p.v.r/d,p.v.y-dy*p.v.r/d);ctx.stroke()}ctx.setLineDash([]);
+          if(d>p.u.r+p.v.r){
+            ctx.lineCap=p.weak||p.frame?'butt':'round';
+            if(!p.weak&&!p.frame&&ctx.lineWidth>=2){
+              let nx=-dy/d*ctx.lineWidth/2,ny=dx/d*ctx.lineWidth/2;
+              if(nx+ny>0){nx=-nx;ny=-ny}
+              const g=ctx.createLinearGradient(p.u.x+nx,p.u.y+ny,p.u.x-nx,p.u.y-ny);
+              g.addColorStop(0,mix(p.c,255,.32));g.addColorStop(.42,p.c);g.addColorStop(1,mix(p.c,30,.28));ctx.strokeStyle=g;
+            }
+            ctx.beginPath();ctx.moveTo(p.u.x+dx*p.u.r/d,p.u.y+dy*p.u.r/d);ctx.lineTo(p.v.x-dx*p.v.r/d,p.v.y-dy*p.v.r/d);ctx.stroke()
+          }ctx.setLineDash([]);ctx.lineCap='butt';
         }else{
           const {x,y,r,color}=p;
-          const grad=ctx.createRadialGradient(x+r*.30,y-r*.38,0,x,y,r*1.05);
-          grad.addColorStop(0,mix(color,255,.72));grad.addColorStop(.24,mix(color,255,.27));
-          grad.addColorStop(.55,color);grad.addColorStop(1,mix(color,24,.49));
-          ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+          const shade=Math.max(-2,Math.min(2,Math.round(p.z/radius*2)));
+          ctx.drawImage(atomMaterial(color,shade),x-r,y-r,2*r,2*r);
         }
       }
     }
@@ -1860,7 +2312,7 @@
       bd.setAttribute('aria-pressed',String(comparisonOn));bt.setAttribute('aria-pressed',String(cellOn));
       compareSection.hidden=!comparisonOn;
       host.hidden=comparisonOn;
-      const lab=document.querySelector('.lab-grid');lab.classList.toggle('compare-active',comparisonOn);lab.lastElementChild.hidden=comparisonOn;
+      const lab=document.querySelector('.lab-grid');lab.classList.toggle('compare-active',comparisonOn);document.getElementById('labExperiment').hidden=comparisonOn;
       mainLegend.hidden=comparisonOn||!ctx;
       mainHelp.hidden=!ctx;
       cellNote.hidden=!cellOn||!ctx;
@@ -1913,7 +2365,7 @@
       canvas.tabIndex=0;canvas.setAttribute('aria-label',label+'. Стрелки вращают, плюс и минус меняют масштаб, Home сбрасывает вид.');
       canvas.setAttribute('aria-describedby','viewerHint');
       const pointers=new Map();
-      canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2})};
+      canvas.onpointerdown=e=>{if(canvas.parentElement.hasAttribute('data-schematic'))return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button===2})};
       canvas.onlostpointercapture=canvas.onpointercancel=e=>pointers.delete(e.pointerId);
       canvas.oncontextmenu=e=>e.preventDefault();
       canvas.onpointermove=e=>{
@@ -1925,23 +2377,67 @@
         }else if(p.pan){panX+=dx;panY+=dy}else{yaw+=dx*.012;pitch-=dy*.012}
         p.x=e.clientX;p.y=e.clientY;draw()
       };
-      canvas.addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();scale(Math.exp(-e.deltaY*.001))},{passive:false});
+      canvas.addEventListener('wheel',e=>{if(e.ctrlKey||canvas.parentElement.hasAttribute('data-schematic'))return;e.preventDefault();scale(Math.exp(-e.deltaY*.001))},{passive:false});
       canvas.onkeydown=e=>{
         if(e.altKey||e.ctrlKey||e.metaKey)return;
+        if(canvas.parentElement.hasAttribute('data-schematic'))return;
         const fn={ArrowLeft:()=>yaw-=.16,ArrowRight:()=>yaw+=.16,ArrowUp:()=>pitch+=.16,ArrowDown:()=>pitch-=.16,'+':()=>scale(1.2),'=':()=>scale(1.2),'-':()=>scale(1/1.2),Home:resetView,'0':resetView}[e.key];
         if(fn){fn();e.preventDefault();draw()}
       };
     }
     // --- LAB UI & EXPERIMENTS ---
     const subBar = document.getElementById('substanceBar');
+    const subPicker=document.getElementById('substancePicker'),subTrigger=document.getElementById('substanceTrigger');
+    const subMobile=matchMedia('(max-width: 800px)');
+    function updateSubTrigger(s){
+      document.getElementById('substanceTriggerName').textContent=s.name;
+      document.getElementById('substanceTriggerFormula').textContent=s.formula;
+      subTrigger.setAttribute('aria-label','Вещество: '+s.name+', '+s.formula);
+    }
+    function closeSubPicker(focus=false){
+      subPicker.removeAttribute('data-open');subTrigger.setAttribute('aria-expanded','false');
+      if(focus&&subMobile.matches)subTrigger.focus({preventScroll:true});
+    }
+    function focusSubOption(b){
+      if(!b)return;b.focus({preventScroll:true});
+      const r=b.getBoundingClientRect(),l=subBar.getBoundingClientRect();
+      if(r.top<l.top)subBar.scrollTop+=r.top-l.top;
+      else if(r.bottom>l.bottom)subBar.scrollTop+=r.bottom-l.bottom;
+    }
+    function openSubPicker(){
+      if(!subMobile.matches)return;
+      subPicker.setAttribute('data-open','');subTrigger.setAttribute('aria-expanded','true');
+      const r=subTrigger.getBoundingClientRect(),below=innerHeight-r.bottom-5,above=r.top-5;
+      const up=below<Math.min(subBar.scrollHeight,220)&&above>below;
+      subPicker.toggleAttribute('data-up',up);
+      subBar.style.setProperty('--picker-height',Math.max(44,up?above:below)+'px');
+      focusSubOption(subBar.querySelector('.active')||subBar.firstElementChild);
+    }
+    subTrigger.addEventListener('click',()=>subPicker.hasAttribute('data-open')?closeSubPicker(true):openSubPicker());
+    subPicker.addEventListener('keydown',e=>{
+      if(!subMobile.matches)return;
+      if(e.key==='Escape'&&subPicker.hasAttribute('data-open')){e.preventDefault();e.stopPropagation();closeSubPicker(true);return}
+      if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      if(!subPicker.hasAttribute('data-open')){openSubPicker();return}
+      const buttons=[...subBar.children],i=buttons.indexOf(document.activeElement);
+      const n={ArrowDown:Math.min(i+1,buttons.length-1),ArrowUp:Math.max(i-1,0),Home:0,End:buttons.length-1}[e.key];
+      focusSubOption(buttons[n]);
+    });
+    document.addEventListener('pointerdown',e=>{if(!subPicker.contains(e.target))closeSubPicker()});
+    subPicker.addEventListener('focusout',e=>{if(e.relatedTarget&&!subPicker.contains(e.relatedTarget))closeSubPicker()});
+    subMobile.addEventListener('change',()=>closeSubPicker());
+    updateSubTrigger(currentSub);
     SUBSTANCES.forEach((s, idx) => {
       const b = document.createElement('button');
       b.className = 'chip-btn' + (idx === 0 ? ' active' : '');
+      b.type='button';b.setAttribute('aria-pressed',String(idx===0));
       b.innerHTML = `<span>${s.name}</span><span class="f">${s.formula}</span>`;
       b.addEventListener('click', () => {
-        document.querySelectorAll('#substanceBar .chip-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        currentSub = s;
+        document.querySelectorAll('#substanceBar .chip-btn').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});
+        b.classList.add('active');b.setAttribute('aria-pressed','true');
+        currentSub = s;updateSubTrigger(s);
+        if(subPicker.hasAttribute('data-open'))closeSubPicker(true);
 resetHyp(); updateTempUI();
         renderSubstanceInfo();
         buildLattice();
@@ -1966,7 +2462,7 @@ resetHyp(); updateTempUI();
 
       `;
 
-      document.getElementById('modelStatus').textContent=currentSub.formula+(currentSub.id==='sio2'?' · α-кварц':'');
+      document.getElementById('modelStatus').textContent=currentSub.id==='sio2'?'α-кварц':'';
       const structureNote=document.getElementById('structureNote');
       structureNote.textContent=({sio2:'α-кварц при комнатной температуре. На границах фрагмента часть связей не показана.',nh4cl:'Структура типа CsCl при комнатной температуре. NH₄⁺ показан шаром; на границах фрагмента не все соседи видны.',k2so4:'Модель показывает, из каких ионов состоит кристалл. Их расположение условное.',co2:'Модель показывает молекулы CO₂. Их ориентация в решётке упрощена.',p4:'Модель показывает молекулы P₄. Их расположение условное.'})[currentSub.id]||'';
       structureNote.hidden=!structureNote.textContent;
@@ -2019,7 +2515,7 @@ resetHyp(); updateTempUI();
       };
       const labels={brittle:'Кристалл раскалывается',plastic:'Образец пластично деформируется',layers:'Слои скользят',rigid:'Каркас сопротивляется сдвигу'};
       result.style.display='block';result.className='exp-result '+(ok?'ok':'bad');
-      result.innerHTML='<strong>'+(ok?'Верно. ':'')+labels[currentSub.outcome]+'.</strong> '+(extra[currentSub.id]||'')+' '+currentSub.note;
+      result.innerHTML='<strong>'+(ok?'Верно. ':'Неверно. ')+labels[currentSub.outcome]+'.</strong> '+(extra[currentSub.id]||'')+' '+currentSub.note;
     };
     document.getElementById('resetShiftBtn').onclick=resetHyp;
     const tempSlider=document.getElementById('tempSlider');
@@ -2030,29 +2526,31 @@ resetHyp(); updateTempUI();
     };
     function updateTempUI(){
       tempC=Number(tempSlider.value);tempNumber.value=tempC;
+      const min=Number(tempSlider.min),max=Number(tempSlider.max);
+      tempSlider.style.setProperty('--range-progress',((tempC-min)/(max-min)*100)+'%');
       const id=currentSub.id,[start,boil]=transitions[id];
       let description='',label='Твёрдое вещество';
-      phase='solid';
+      phase='solid';phaseBoundary='';
       if(id==='diamond'||id==='graphite'){
         description='При 1 атм углерод не образует устойчивого расплава. В этом диапазоне он остаётся твёрдым.'+(id==='diamond'?' При сильном нагреве алмаз может перейти в графит. Модель не показывает перестройку каркаса.':'');
       }else if(id==='co2'||id==='nh4cl'){
         description=id==='co2'?'При 1 атм сухой лёд сублимирует примерно при −78,5 °C. Жидкая фаза при этом давлении невозможна.':'Около 338 °C хлорид аммония возгоняется с разложением на NH₃ и HCl. Устойчивого расплава при 1 атм нет.';
-        if(tempC===start){label=id==='co2'?'Сублимация':'Возгонка с разложением';if(id==='nh4cl')phase='gas';}
+        if(tempC===start){label=id==='co2'?'Сублимация':'Возгонка с разложением';if(id==='nh4cl')phase='gas';else phaseBoundary='sublime';}
         if(id==='nh4cl'&&tempC>=184.4&&tempC<338)description+=' Выше примерно 184 °C NH₄Cl остаётся твёрдым, но его решётка перестраивается.';
         if(id==='nh4cl'&&tempC< -31)description+=' Ниже примерно −31 °C ориентация ионов NH₄⁺ становится упорядоченной. На модели эти ионы показаны шарами.';
         if(tempC>start){phase='gas';label=id==='co2'?'Газ':'Газообразные продукты'}
       }else{
         description='Плавление примерно при '+String(start).replace('.',',')+' °C.'+(boil?' Кипение примерно при '+String(boil).replace('.',',')+' °C.':'');
-        if(tempC===start)label='Плавление: твёрдая и жидкая фазы';
+        if(tempC===start){label='Плавление: твёрдая и жидкая фазы';phaseBoundary='melt'}
         if(tempC>start){phase='liquid';label='Расплав'}
-        if(tempC===boil)label='Кипение: жидкость и пар';
+        if(tempC===boil){label='Кипение: жидкость и пар';phaseBoundary='boil'}
         if(tempC>boil){phase='gas';label='Газообразное состояние'}
         if(id==='sio2'&&tempC>=573&&tempC<start)description+=' Примерно при 573 °C α-кварц переходит в β-кварц.';
         if(id==='k2so4'&&tempC>=586.9&&tempC<start)description+=' Около 587 °C при нагревании кристалл перестраивается, не плавясь.';
         if(id==='k2so4'&&tempC>=1689){phase='gas';label='Область кипения';description='Справочная температура кипения: 1689 °C.';}
       }
       if(phase==='gas')description+=id==='nh4cl'?' При разложении исходная кристаллическая решётка исчезает.':' В газовой фазе кристаллической решётки нет.';
-      document.getElementById('tempResult').innerHTML='<strong>'+currentSub.formula+' · '+label+'.</strong> '+description;
+      document.getElementById('tempResult').innerHTML='<strong>'+currentSub.formula+' · '+label+'.</strong> '+description.replace(/(\d) °C/g,'$1\u00a0°C').replace(/1 атм/g,'1\u00a0атм');
       draw();
     }
     tempSlider.oninput=updateTempUI;
@@ -2079,8 +2577,8 @@ resetHyp(); updateTempUI();
       bulb.classList.toggle('on', conducts);
 
       const na=notApplicable(),weak=currentSub.id==='co2'&&condMode==='sol'||currentSub.id==='sio2'&&condMode==='melt';
-      bulb.hidden=na;bulb.classList.toggle('on',!na&&conducts);
-      document.getElementById('condText').innerHTML='<strong>'+(na?'Это состояние не показано':weak?'Слабая проводимость':conducts?'Проводит ток':'Не проводит ток')+':</strong> '+currentSub.condDesc[condMode];
+      bulb.hidden=na;document.getElementById('condUnavailable').toggleAttribute('hidden',!na);bulb.classList.toggle('on',!na&&conducts&&!weak);bulb.classList.toggle('weak',!na&&weak);
+      document.getElementById('condText').innerHTML='<strong>'+(na?'Это состояние не показано':weak?'Слабая проводимость':conducts?'Проводит ток':'Не проводит ток')+'</strong> '+currentSub.condDesc[condMode];
       draw()
     }
     // --- SORTING GAME ---
@@ -2206,7 +2704,7 @@ resetHyp(); updateTempUI();
       const fb = document.getElementById('sortFeedback');
       fb.style.display = 'block';
       fb.className = 'exp-result ' + (okCount === 12 ? 'ok' : '');
-      fb.innerHTML = `<strong>Верно: ${okCount} из 12.</strong> Распределено: ${totalPlaced} из 12. Карточки не в своей группе отмечены красным.`;
+      fb.innerHTML = `<strong>Верно: ${okCount} из 12.</strong> Распределено: ${totalPlaced} из 12.${totalPlaced>okCount?' Карточки не в своей группе отмечены крестиком.':''}`;
     });
 
     document.getElementById('newSortBtn').addEventListener('click', initSortRound);
@@ -2265,7 +2763,7 @@ resetHyp(); updateTempUI();
           <div class="info-card" style="text-align:center;padding:24px;">
             <h3 class="quiz-finish" tabindex="-1" style="margin:0 0 8px;">Результат</h3>
             <p style="margin:0 0 14px;">Правильных ответов: <strong>${score} из ${activeQuestions.length}</strong>.</p>
-            <p style="margin:0;color:var(--muted);">
+            <p class="${mistakeSet.length > 0 ? 'usage-note' : ''}" style="margin:0;color:var(--muted);">
               ${mistakeSet.length > 0
                 ? 'Нажмите «Работа над ошибками», чтобы повторить вопросы, в которых ошиблись.'
                 : 'Все ответы верны.'}

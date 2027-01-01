@@ -27,335 +27,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geologica-cyrillic-300.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
-<style>
-:root{
-  --fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
-  --bg:#D8D6C9;
-  --ink:#303236;
-  --mut:#52555A;
-  --card:#F5F5F5;
-  --host:#E85416;
-  --acc2:#F68352;
-  --soft:#6F7378;
-  --err:#B42318;
-  --lvl-b:#CFE3C2; /* фисташковый — базовый */
-  --lvl-p:#F6E5A3; /* мягкий жёлтый — повышенный */
-  --lvl-v:#F8CBA6; /* мягкий оранжевый — высокий */
-  --scale-body:"Geologica",sans-serif;
-}
-*{box-sizing:border-box}
-html,body{min-height:100%;margin:0}
-body{
-  background:var(--bg);
-  background-image:repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 24px,
-    rgba(48,50,54,.055) 25px
-  );
-  color:var(--ink);
-  font:var(--fs-body)/1.4 var(--scale-body);
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  padding:clamp(12px,2.5vw,28px);
-  overflow-x:hidden;
-}
-
-.scale-intro{width:100%;text-align:center}
-.scale-subject{
-  margin:0 0 8px;
-  color:var(--chrome-orange-ink,#A14214);
-  font:600 var(--fs-hint)/1.4 'Anonymous Pro',ui-monospace,monospace;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-}
-.scale-intro h1{
-  max-width:none;
-  margin:0;
-  color:var(--ink,#303236);
-  font:500 clamp(32px,4vw,48px)/1.16 'Unbounded',var(--scale-body),sans-serif;
-  letter-spacing:-.04em;
-}
-
-.app{
-  width:min(1440px,100%);
-  margin:clamp(28px,4vh,48px) auto 40px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:clamp(18px,3vw,28px);
-  font-family:var(--scale-body);
-}
-
-/* Переключатель режимов */
-.tabs{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-  width:100%;
-}
-.tab{
-  min-height:46px;
-  font:600 var(--fs-body) var(--scale-body);
-  padding:9px 18px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:6px;
-  color:var(--ink);
-  cursor:pointer;
-  box-shadow:3px 3px 0 rgba(48,50,54,.18);
-  transition:transform .08s,box-shadow .08s,background-color .12s;
-}
-.tab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(48,50,54,.18)}
-.tab.active{background:var(--ink);color:var(--card)}
-
-/* Главный дисплей результата */
-.num{text-align:center;user-select:none;width:100%}
-.num b{
-  display:block;
-  font:600 clamp(48px,8vw,82px)/1 'Anonymous Pro',ui-monospace,Menlo,Consolas,monospace;
-  color:var(--host);
-}
-.num small{
-  display:block;
-  margin-top:6px;
-  color:var(--mut);
-  font-size:var(--fs-hint);
-  font-weight:300;
-  padding:0 8px;
-}
-
-/* Контейнер режимов */
-.panel{width:100%}
-.hidden{display:none!important}
-
-/* Режим 1: Быстрый расчёт */
-.calc-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));
-  gap:clamp(14px,2vw,26px);
-}
-.box{
-  background:var(--card);
-  border:1px solid rgba(48,50,54,.16);
-  border-radius:6px;
-  padding:clamp(16px,2.2vw,28px);
-  box-shadow:0 6px 18px rgba(48,50,54,.07);
-  display:flex;
-  flex-direction:column;
-  gap:clamp(10px,1.2vw,16px);
-}
-.box label{
-  font:600 var(--fs-hint)/1.4 var(--scale-body);
-  color:var(--mut);
-}
-.box input{
-  width:100%;
-  min-width:0;
-  font:600 clamp(26px,2.6vw,40px) 'Anonymous Pro',ui-monospace,Menlo,Consolas,monospace;
-  min-height:clamp(60px,5.6vw,76px);
-  padding:8px 12px;
-  border:2px solid var(--ink);
-  border-radius:5px;
-  background:var(--card);
-  box-shadow:4px 4px 0 var(--bg);
-  color:var(--ink);
-}
-.box input:focus{
-  outline:3px solid var(--acc2);
-  outline-offset:4px;
-  border-color:var(--ink);
-}
-.box input.invalid{border-color:var(--err);background:#FEF3F2}
- .box span{font-size:var(--fs-hint);color:var(--soft);min-height:1.4em}
-.box span.err{color:var(--err);font-weight:600}
-
-/* Легенда сложности */
-.legend{
-  display:none;
-  gap:8px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin-bottom:12px;
-}
-.legend-item{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:5px 10px;
-  border:2px solid var(--ink);
-  border-radius:7px;
-  background:var(--card);
-  font-size:var(--fs-hint);
-  font-weight:600;
-}
-.swatch{
-  width:15px;
-  height:15px;
-  border:2px solid var(--ink);
-  border-radius:4px;
-  flex-shrink:0;
-}
-.swatch.b{background:var(--lvl-b)}
-.swatch.p{background:var(--lvl-p)}
-
-/* Режим 2: 21 задание */
-.tasks{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
-  gap:8px;
-}
-.tasks.with-topics{
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));
-}
-
-.task{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:8px 6px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:6px;
-  color:var(--ink);
-  font-family:ui-monospace,Menlo,Consolas,monospace;
-  cursor:pointer;
-  box-shadow:2px 2px 0 rgba(48,50,54,.16);
-  transition:transform .08s,box-shadow .08s,background-color .12s;
-  user-select:none;
-  text-align:center;
-  min-width:0;
-}
-button.task{appearance:none}
-.task:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(48,50,54,.16)}
-.task i{font-style:normal;font-size:var(--fs-hint);color:var(--mut);font-weight:600}
-.task u{text-decoration:none;font-size:var(--fs-body);font-weight:600;line-height:1.1}
-
-/* Подсветка уровней сложности */
-.tasks.with-diff .task[data-lvl="Б"]:not(.on){background:var(--lvl-b)}
-.tasks.with-diff .task[data-lvl="П"]:not(.on){background:var(--lvl-p)}
-
-.diff-tag{
-  display:none;
-  font-size:var(--fs-meta);
-  font-weight:600;
-  padding:1px 6px;
-  border-radius:4px;
-  border:1px solid var(--ink);
-  background:rgba(255,255,255,.65);
-  color:var(--ink);
-}
-.tasks.with-diff .diff-tag{display:inline-block}
-.task.on .diff-tag{
-  background:rgba(255,255,255,.16);
-  color:var(--card);
-  border-color:var(--acc2);
-}
-
-.task.on{background:var(--ink);color:var(--card)}
-.task.on i{color:var(--acc2)}
-
-.topic{
-  display:none;
-  font-family:var(--scale-body);
-  font-size:var(--fs-meta);
-  line-height:1.25;
-  color:var(--mut);
-  margin-top:2px;
-  overflow-wrap:break-word;
-}
-.tasks.with-topics .topic{display:block}
-.task.on .topic{color:#E2E0D5}
-
-/* Инструменты */
-.tools{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  flex-wrap:wrap;
-  align-items:center;
-  margin-top:14px;
-}
-.tools button{
-  min-height:42px;
-  font:600 var(--fs-hint) var(--scale-body);
-  padding:8px 14px;
-  border:1px solid rgba(48,50,54,.28);
-  background:var(--card);
-  border-radius:5px;
-  color:var(--ink);
-  cursor:pointer;
-}
-.tools button:hover{background:var(--ink);color:var(--card)}
-.tools button.active-toggle{background:var(--host);color:#fff;border-color:var(--ink)}
-
-/* Шкала отметок и пороги */
-.thresholds{
-  width:100%;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
-  gap:10px;
-}
-.th-card{
-  background:var(--card);
-  border:1px solid rgba(48,50,54,.16);
-  border-radius:6px;
-  box-shadow:0 6px 18px rgba(48,50,54,.07);
-  min-height:clamp(82px,7vw,110px);
-  padding:clamp(14px,1.8vw,22px);
-  line-height:1.45;
-  font-size:var(--fs-hint);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.th-card.current-grade{
-  border-color:var(--host);
-  box-shadow:0 0 0 2px rgba(232,84,22,.22),0 6px 18px rgba(48,50,54,.08);
-}
-.th-badge{
-  font:600 var(--fs-hint)/1.25 var(--scale-body);
-  padding:4px 8px;
-  border-radius:5px;
-  border:1px solid rgba(48,50,54,.25);
-  white-space:nowrap;
-  flex-shrink:0;
-}
-.th-badge.no{background:#F8D7DA;color:#721C24}
-.th-badge.yes{background:#D4EDDA;color:#155724}
-.th-badge.mid{background:#FFF3CD;color:#664D03}
-
-.tab:focus-visible,.box input:focus-visible,.tools button:focus-visible,
-.task:focus-visible{
-  outline:3px solid var(--acc2);
-  outline-offset:3px;
-}
-
-@media (max-width:600px){
-  .scale-intro{text-align:left}
-  .scale-intro h1{max-width:18ch}
-  .num b{font-size:clamp(46px,15vw,68px)}
-  .calc-grid{grid-template-columns:1fr}
-  .tools{margin-top:8px}
-  .thresholds{grid-template-columns:1fr}
-}
-
-@media (max-width:480px){
-  .tab{flex:1 1 auto;text-align:center;padding:8px 12px}
-  .tasks{grid-template-columns:repeat(4,1fr);gap:6px}
-  .tasks.with-topics{grid-template-columns:repeat(2,1fr);gap:8px}
-  .task{box-shadow:2px 2px 0 rgba(48,50,54,.16);padding:7px 4px}
-  .tools button{flex:1 1 calc(50% - 8px);text-align:center}
-  .th-card{padding:9px 11px;font-size:var(--fs-hint)}
-}
-
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="./score-scale.css">
+<script src="./score-scale-ui.js"></script>
 <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -396,9 +69,11 @@ button.task{appearance:none}
 </section>
 </noscript>
 
-<main class="app">
+<main class="app base-scale">
+  <div class="embed-heading" hidden><span><strong>Математика · база</strong> · 2027</span><a href="/shelves/score-scales/scoring_scale_math_base.html" target="_blank" rel="noopener">Толковая методичка ↗</a></div>
+  <div class="scale-head">
   <header class="scale-intro">
-    <p class="scale-subject">Математика · базовый уровень</p>
+    <p class="scale-subject">Математика · базовый уровень · КИМ 2027</p>
     <h1>Шкала перевода баллов</h1>
   </header>
 
@@ -406,10 +81,18 @@ button.task{appearance:none}
     <button type="button" class="tab active" data-mode="fast">Быстрый расчёт</button>
     <button type="button" class="tab" data-mode="tasks">По заданиям (1–21)</button>
   </div>
+  </div>
 
-  <div class="num">
-    <b id="gradeScore">2</b>
+  <div class="num" id="scoreDisplay">
+    <div class="score-summary" role="status" aria-atomic="true">
+      <span class="score-label">Отметка · 2026</span>
+      <b id="gradeScore">2</b>
     <small id="primInfo">0 из 21 первичного балла · 0%</small>
+    </div>
+    <div class="score-ruler" aria-hidden="true">
+      <div class="score-track"><div class="score-fill"></div><i class="score-mark" style="--at:33.333%" data-label="7" title="Порог 7"></i><i class="score-mark" style="--at:57.143%" data-label="12" title="Порог 12"></i><i class="score-mark" style="--at:80.952%" data-label="17" title="Порог 17"></i></div>
+      <div class="score-limits"><span>0</span><span>21</span></div>
+    </div>
   </div>
 
   <!-- РЕЖИМ 1: БЫСТРЫЙ РАСЧЁТ -->
@@ -417,12 +100,12 @@ button.task{appearance:none}
     <div class="calc-grid">
       <div class="box">
         <label for="inpPrim">Первичный балл (верных заданий)</label>
-        <input id="inpPrim" type="number" inputmode="numeric" step="1" min="0" max="21" value="0">
+        <input id="inpPrim" aria-describedby="hintPrim" aria-invalid="false" type="number" inputmode="numeric" step="1" min="0" max="21" value="0">
         <span id="hintPrim">Введите целое число от 0 до 21</span>
       </div>
       <div class="box">
         <label for="inpGrade">Отметка по пятибалльной шкале</label>
-        <input id="inpGrade" type="number" inputmode="numeric" step="1" min="2" max="5" value="2">
+        <input id="inpGrade" aria-describedby="hintGrade" aria-invalid="false" type="number" inputmode="numeric" step="1" min="2" max="5" value="2">
         <span id="hintGrade">Минимальный первичный балл для отметки (2–5)</span>
       </div>
     </div>
@@ -434,47 +117,55 @@ button.task{appearance:none}
     </div>
   </div>
 
-  <!-- РЕЖИМ 2: 21 ЗАДАНИЕ -->
+  <!-- РЕЖИМ 2: ЗАДАНИЯ 1–21 -->
   <div class="panel hidden" id="panel-tasks">
+    <div class="tools task-tools">
+      <div class="tool-group">
+        <button type="button" id="btnTopics">Показать темы заданий</button>
+        <button type="button" id="btnDiff">Показать сложность</button>
+      </div>
+      <div class="tool-group">
+        <button type="button" id="btnClear">Сбросить всё</button>
+        <button type="button" id="btnAll" data-maximum="21">Отметить все (21)</button>
+      </div>
+    </div>
     <div class="legend" id="legend">
-      <span class="legend-item"><span class="swatch b"></span>Б — базовый (16)</span>
-      <span class="legend-item"><span class="swatch p"></span>П — повышенный (5)</span>
+      <span class="legend-item"><span class="swatch b"></span>Б — базовый (21)</span>
     </div>
     <div class="tasks" id="tasksGrid"></div>
-    <div class="tools">
-      <button type="button" id="btnTopics">Показать темы заданий</button>
-      <button type="button" id="btnDiff">Показать сложность</button>
-      <button type="button" id="btnClear">Сбросить всё</button>
-      <button type="button" id="btnAll">Отметить все (21)</button>
-    </div>
+        <nav class="embed-pager" id="embedPager" aria-label="Страницы заданий" hidden>
+      <button id="embedPrev" type="button" aria-label="Предыдущие задания">‹</button>
+      <span id="embedRange" role="status" aria-live="polite"></span>
+      <button id="embedNext" type="button" aria-label="Следующие задания">›</button>
+    </nav>
   </div>
 
   <!-- ШКАЛА ОТМЕТОК -->
   <div class="thresholds">
     <div class="th-card" id="card2">
       <div>
-        <b>Отметка «2» (0–6 перв.)</b><br>
+        <b>Отметка «2» (0–6 перв.)</b><span class="embed-th-label" hidden>«2»</span><br>
         <small style="color:var(--mut)">Экзамен не сдан · аттестат не выдаётся</small>
       </div>
       <span class="th-badge no" id="badge2">0–6 б.</span>
     </div>
     <div class="th-card" id="card3">
       <div>
-        <b>Отметка «3» (7–11 перв.)</b><br>
+        <b>Отметка «3» (7–11 перв.)</b><span class="embed-th-label" hidden>«3»</span><br>
         <small style="color:var(--mut)">Минимальный порог пройден</small>
       </div>
       <span class="th-badge mid" id="badge3">от 7 б.</span>
     </div>
     <div class="th-card" id="card4">
       <div>
-        <b>Отметка «4» (12–16 перв.)</b><br>
+        <b>Отметка «4» (12–16 перв.)</b><span class="embed-th-label" hidden>«4»</span><br>
         <small style="color:var(--mut)">Уверенный базовый уровень</small>
       </div>
       <span class="th-badge yes" id="badge4">от 12 б.</span>
     </div>
     <div class="th-card" id="card5">
       <div>
-        <b>Отметка «5» (17–21 перв.)</b><br>
+        <b>Отметка «5» (17–21 перв.)</b><span class="embed-th-label" hidden>«5»</span><br>
         <small style="color:var(--mut)">Высокий результат по базе</small>
       </div>
       <span class="th-badge yes" id="badge5">от 17 б.</span>
@@ -526,9 +217,7 @@ const TOPICS = {
 };
 
 const LEVELS = {
-  1:'Б', 2:'Б', 3:'Б', 4:'Б', 5:'Б', 6:'Б', 7:'Б', 8:'Б',
-  9:'Б', 10:'Б', 11:'Б', 12:'Б', 13:'Б', 14:'Б', 15:'Б', 16:'Б',
-  17:'П', 18:'П', 19:'П', 20:'П', 21:'П'
+  1:'Б', 2:'Б', 3:'Б', 4:'Б', 5:'Б', 6:'Б', 7:'Б', 8:'Б', 9:'Б', 10:'Б', 11:'Б', 12:'Б', 13:'Б', 14:'Б', 15:'Б', 16:'Б', 17:'Б', 18:'Б', 19:'Б', 20:'Б', 21:'Б'
 };
 
 const $ = s => document.querySelector(s);
@@ -555,18 +244,33 @@ function buildTasksGrid() {
 function clearValidationErrors() {
   $('#inpPrim').classList.remove('invalid');
   $('#inpGrade').classList.remove('invalid');
+  $('#inpPrim').setAttribute('aria-invalid','false');
+  $('#inpGrade').setAttribute('aria-invalid','false');
   $('#hintPrim').classList.remove('err');
   $('#hintGrade').classList.remove('err');
+}
+
+function clearCalculation(which, note) {
+  const otherInput = which === 'prim' ? $('#inpGrade') : $('#inpPrim');
+  const otherHint = which === 'prim' ? $('#hintGrade') : $('#hintPrim');
+  otherInput.value = '';
+  otherHint.textContent = which === 'prim' ? 'Введите отметку от 2 до 5' : 'Введите целое число от 0 до 21';
+  currentPrim = null;
+  $('#gradeScore').textContent = '—';
+  $('#scoreDisplay').dataset.empty = '';
+  $('#scoreDisplay').style.setProperty('--score-progress','0');
+  $('#primInfo').textContent = note;
+  highlightGradeCard(null);
 }
 
 function showInputError(which, msg) {
   const input = which === 'prim' ? $('#inpPrim') : $('#inpGrade');
   const hint = which === 'prim' ? $('#hintPrim') : $('#hintGrade');
+  clearCalculation(which, 'Проверьте ввод');
   input.classList.add('invalid');
+  input.setAttribute('aria-invalid','true');
   hint.classList.add('err');
   hint.textContent = msg;
-  $('#gradeScore').textContent = '—';
-  $('#primInfo').textContent = 'Исправьте ввод согласно ограничениям';
 }
 
 function highlightGradeCard(grade) {
@@ -581,6 +285,8 @@ function renderScore(prim, customNote = '') {
   const pct = Math.round((currentPrim / MAX_PRIM) * 100);
 
   $('#gradeScore').textContent = grade;
+  delete $('#scoreDisplay').dataset.empty;
+  $('#scoreDisplay').style.setProperty('--score-progress',String(currentPrim / MAX_PRIM));
   $('#primInfo').textContent = customNote || `${currentPrim} из ${MAX_PRIM} первичных баллов · ${pct}%`;
   highlightGradeCard(grade);
 }
@@ -608,8 +314,13 @@ function updateFromTasks() {
 $('#inpPrim').addEventListener('input', e => {
   const raw = e.target.value.trim();
   clearValidationErrors();
+  if (e.target.validity.badInput) {
+    showInputError('prim', 'Ограничение: целое число от 0 до 21!');
+    return;
+  }
   if (raw === '') {
     $('#hintPrim').textContent = `Допустимо: целое число от 0 до ${MAX_PRIM}`;
+    clearCalculation('prim', 'Введите балл');
     return;
   }
   const num = Number(raw);
@@ -629,8 +340,13 @@ $('#inpPrim').addEventListener('input', e => {
 $('#inpGrade').addEventListener('input', e => {
   const raw = e.target.value.trim();
   clearValidationErrors();
+  if (e.target.validity.badInput) {
+    showInputError('grade', 'Ограничение: целое число от 2 до 5!');
+    return;
+  }
   if (raw === '') {
     $('#hintGrade').textContent = 'Допустимо: целая отметка от 2 до 5';
+    clearCalculation('grade', 'Введите балл');
     return;
   }
   const num = Number(raw);
@@ -717,6 +433,7 @@ document.querySelectorAll('.tab').forEach(tab => {
 
 buildTasksGrid();
 renderScore(0);
+ScoreScaleUI.initialize();
 </script>
 </body>
 </html>
