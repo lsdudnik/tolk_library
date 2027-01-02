@@ -35,17 +35,17 @@
 <script src="/assets/js/site-chrome.js" defer></script>
 <script src="/assets/js/metrika.js" defer></script>
 <style>
-:root{--bg:#EEECE2;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--ok:#1E8E5A;--bad:#C93C50;
+:root{--bg:#EEECE2;--ink:#303236;--mut:#52555A;--card:#F5F5F5;--line:rgba(48,50,54,.055);--bd:rgba(48,50,54,.16);--or:#E85416;--or2:#F68352;--ok:color-mix(in srgb,#8A9A6B 50%,#303236);--bad:color-mix(in srgb,#C93C50 80%,#303236);--range-track:#7C7F82;
 --body:'Geologica',sans-serif;--mono:'Anonymous Pro',monospace;--head:'Unbounded',sans-serif;
---fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+--heading-panel:clamp(18px,2vw,20px);--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body,.tm:fullscreen{
- background-color:var(--bg);
- background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
- background-size:20px 20px;
+ background-color:#F0F0F0;
+ background-image:linear-gradient(rgba(75,96,127,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(75,96,127,.075) 1px,transparent 1px);
+ background-size:24px 24px;
 }
-body{color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
+body{color:var(--ink);font:400 var(--fs-body)/1.55 var(--body)}
 .tm{width:min(1440px,calc(100% - 48px));margin:8px auto 32px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:24px;align-items:start}
 .tm.nav-collapsed{grid-template-columns:48px minmax(0,1fr);gap:24px}
 .tm:fullscreen{width:100%;margin:0;padding:24px;overflow:auto}
@@ -72,9 +72,9 @@ body{color:var(--ink);font: 300 var(--fs-body)/1.55 var(--body)}
 .tm .nav-toggle:hover{background:var(--card)}
 .main{min-width:0}
 .bar{height:6px;border-radius:6px;background:rgba(48,50,54,.12);overflow:hidden;margin-bottom:12px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .5s}
+.bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,var(--or),var(--or2));transition:transform .22s cubic-bezier(.2,.75,.25,1)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(48,50,54,.05);padding:clamp(16px,3vw,36px)}
-h2{margin:0 0 14px;font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);letter-spacing:-.04em}
+h2{margin:0 0 14px;font:500 clamp(22px,2.4vw,min(24px,var(--fs-title)))/1.2 var(--head);letter-spacing:-.03em}
 h2 em{font-style:normal;color:var(--or);margin-right:.35em}
 h3{margin:14px 0 4px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.03em}
 .tm p{margin:0 0 12px;max-width:1024px}
@@ -83,7 +83,7 @@ h3{margin:14px 0 4px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.0
 .btn.fill{background:var(--or2);border-color:var(--or2);color:var(--ink)}
 .btn.sec{border-color:transparent;color:var(--mut)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn:focus-visible,input:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,#nl button:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--mut);outline-offset:2px}
 .row:not(.noprint){width:fit-content;max-width:100%;background:var(--line);border-radius:13px;padding:4px}
 .tm .row:not(.noprint){gap:2px}
 .tm .chip{border-color:transparent;border-radius:9px;padding:8px 12px;min-width:44px;color:var(--mut)}
@@ -91,7 +91,7 @@ h3{margin:14px 0 4px;font:500 var(--fs-body)/1.16 var(--head);letter-spacing:-.0
 .tm .chip.on:hover:not(:disabled){background:var(--or2)}
 #cn .chip{padding-inline:6px;flex:1}
 .q{background:#EEE9DA;border:0;border-radius:12px;padding:12px 16px;margin:10px 0;max-width:none}
-.btn.fill:hover:not(:disabled){background:var(--or2);border-color:var(--ink)}
+.btn.fill:hover:not(:disabled){background:color-mix(in srgb,var(--or2) 90%,white);border-color:transparent}
 .top{margin-bottom:12px}
 .top h2{margin:0;text-wrap:balance;align-self:center}
 .pager,.setup-actions,#act,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -105,7 +105,7 @@ h2:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 #act .sec:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 #msg:not(:empty){margin-top:16px}
 #card .summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin:16px 0}
-.summary strong{font:500 clamp(22px,3.4vw,var(--fs-title))/1.16 var(--head);color:var(--ink)}
+.summary strong{font:500 clamp(20px,2.4vw,24px)/1.25 var(--body);color:var(--ink)}
 td{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .q:empty{display:none}
@@ -115,15 +115,16 @@ td{overflow-wrap:anywhere}
 .msg:empty{display:none}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 .eqbig{font:600 clamp(26px,4vw,var(--fs-hero))/1.2 var(--mono);margin:6px 0 14px}
-.tm input[type=text]{font:600 var(--fs-body)/1.55 var(--mono);width:96px;padding:9px 10px;border:1px solid rgba(48,50,54,.55);border-radius:10px;background:#fff;color:var(--ink)}
-.tm input[type=text]:focus{border-color:var(--ink);outline:2px solid var(--or);outline-offset:2px}
+.tm input[type=text]{font:600 var(--fs-body)/1.55 var(--mono);width:96px;padding:9px 10px;border:1px solid rgba(48,50,54,.52);border-radius:10px;background:#fff;color:var(--ink)}
+.tm input[type=text]:focus{border-color:var(--mut)}
+.tm input[type=text]:focus-visible{outline:2px solid var(--mut);outline-offset:2px}
 input[type=text]:disabled{background:#ECECEC}
 .fl{display:inline-flex;gap:8px;align-items:center;margin:4px 18px 8px 0;font:600 var(--fs-code)/1.45 var(--mono)}
 .fl.nick{font:500 var(--fs-hint)/1.5 var(--body)}
 .tm #nm{font:400 var(--fs-body)/1.55 var(--body)}
 input[type=range]{width:100%;min-width:0;height:44px;margin:0;accent-color:var(--or);cursor:pointer}
 @media (forced-colors:none){
- .pg input{appearance:none;background:linear-gradient(to right,var(--or) var(--position),var(--bd) var(--position)) center/100% 5px no-repeat}
+ .pg input{appearance:none;background:linear-gradient(to right,var(--or) var(--position),var(--range-track) var(--position)) center/100% 5px no-repeat}
  .pg input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:3px solid var(--or);border-radius:50%;background:var(--card)}
  .pg input::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--or);border-radius:50%;background:var(--card)}
  .pg input:active::-webkit-slider-thumb{background:var(--or2)}
@@ -219,7 +220,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:1024px}li{margin:0 0 6px}.q ol
 .kbd button:hover{background:#FBE0D3;border-color:var(--or2)}
 .smallmut{font-size:var(--fs-hint);color:var(--mut)}
 
-.tm select{font:600 var(--fs-body)/1.55 var(--mono);padding:8px;border:1px solid rgba(48,50,54,.55);border-radius:10px;background:#fff;color:var(--ink);min-height:45px}
+.tm select{font:600 var(--fs-body)/1.55 var(--mono);padding:8px;border:1px solid rgba(48,50,54,.52);border-radius:10px;background:#fff;color:var(--ink);min-height:45px}
 .tm :is(select,.choice,.kbd button):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .eqbig,#demo{background:#EEE9DA;border-radius:12px;text-align:center;padding:clamp(12px,2vw,24px);margin:20px 0}
 #demo{container-type:inline-size}
@@ -227,7 +228,7 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:1024px}li{margin:0 0 6px}.q ol
 #identity span{display:block;font:600 var(--fs-code)/1.5 var(--mono);margin-top:8px}
 #identity strong{font-weight:inherit;text-decoration:underline var(--or);text-underline-offset:4px}
 @container (min-width:520px){.pg{grid-template-columns:1fr 1fr}}
-@container (max-width:285px){#identity{min-height:calc(2.6em + 29px)}}
+@container (max-width:350px){#identity{min-height:calc(2.6em + 32px)}}
 .fl.nick{margin-bottom:0}
 .setup-group h3{margin-top:24px}
 #lv{margin-bottom:12px}
@@ -242,8 +243,282 @@ ol,ul{margin:0 0 12px;padding-left:22px;max-width:1024px}li{margin:0 0 6px}.q ol
  .stepbox{padding:12px}
 }
 @media(max-width:360px){#cn{display:grid;grid-template-columns:repeat(3,1fr);width:100%}}
+
+.learning-tabs,.report-mobile{display:none}
+@media screen{
+ html:not(.site-board) .tm #nav{margin-top:18px}
+ .tm h3{font:500 clamp(18px,1.25vw,var(--heading-panel))/1.3 var(--head);letter-spacing:-.025em;color:var(--mut)}
+ .tm .mono{font:500 var(--fs-body)/1.45 var(--mono)}
+ .tm .leg,.tm .leg li,.tm .smallmut,.tm .msg{font-size:var(--fs-hint)}
+ .tm .btn,.tm .chip,.tm .kbd button,.tm select{font-size:var(--fs-body);min-height:48px}
+ .tm input[type=text]{min-height:48px;font:500 var(--fs-body)/1.45 var(--mono)}
+ .tm .btn.sec{font-weight:400}
+ #card > :is(.top,h2,p,h3,div,table){margin-block:0}
+ #card > :not([hidden]) + :not([hidden]){margin-top:12px}
+ #card > h3{margin-top:24px}
+ #card > .pager,#card > .setup-actions,#card > .report-bottom{margin-top:24px}
+ #card .pager .fill{background:color-mix(in srgb,var(--or2) 24%,white);border-color:transparent;font-weight:400}
+ #card .pager .fill:hover{background:color-mix(in srgb,var(--or2) 36%,white)}
+ #card #demo,#card .training-work .eqbig{background:#fff}
+ #card #demo #identity{font:600 clamp(22px,5.9cqi,32px)/1.3 var(--mono)}
+ #card #demo #identity span{font:500 var(--fs-body)/1.45 var(--mono)}
+ #card .q{background:#fff;border:0;border-radius:12px;padding:14px 16px}
+ #card .formula-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-top:16px}
+ #card .formula-layout h3{margin:0 0 12px}
+ #card .formula-layout .fgrid{grid-template-columns:1fr;gap:8px;max-width:none;margin:0}
+ #card .formula-layout .fcard{border:0;padding:16px;background:#fff}
+ #card .formula-layout .fcard .nm{font:500 var(--fs-body)/1.45 var(--body);color:var(--mut);margin-bottom:6px}
+ #card .formula-layout .fcard .fm{font:500 clamp(16px,1.5vw,20px)/1.45 var(--mono);color:var(--ink)}
+ #card .howto-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #card .howto-steps section{min-width:0;padding:16px;background:#fff;border-radius:12px}
+ #card .howto-steps h3{margin:0 0 8px}
+ #card .howto-steps p:last-child{margin:0}
+ #card .setup-options{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 24px}
+ #card .setup-options .setup-group{min-width:0;max-width:100%}
+ #card .setup-options .setup-group:nth-child(2){flex:1 1 auto}
+ #card .setup-options .setup-group:last-child{flex:1 1 100%}
+ #card .setup-options .setup-group h3{margin:0 0 8px}
+ #card .setup-options .row{background:#fff;margin:0 0 8px}
+ #card .setup-options .chip.on{background:color-mix(in srgb,var(--or2) 28%,white);box-shadow:none}
+ #card .setup-actions{justify-content:space-between}
+ #card .training-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut)}
+ #card .training-meta #attempts{margin:0;font:inherit}
+ #card .training-work{width:min(100%,920px);margin-inline:auto;display:grid;gap:12px}
+ #card .training-work .eqbig{margin:0;text-align:center;padding:16px;font:600 clamp(24px,3.2vw,32px)/1.3 var(--mono);overflow-wrap:normal}
+ #card .training-instruction{margin:0}
+ #card .task-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0;padding:4px;background:white;border-radius:10px;list-style:none}
+ #card .task-flow li{padding:8px 6px;text-align:center;margin:0;font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut);border-radius:7px;min-width:0}
+ #card .task-flow li.current{background:color-mix(in srgb,var(--or2) 24%,white);color:var(--ink);font-weight:500}
+ #card .task-flow li.complete{color:var(--ok)}
+ #card .task-flow li.complete::before{content:"✓ ";}
+ #card .fsu-context{background:#fff;padding:12px;border-radius:10px;font-size:var(--fs-hint);display:grid;gap:4px}
+ #card .fsu-context[hidden]{display:none}
+ #card .fsu-context b{font-weight:400;color:var(--mut);margin-right:6px}
+ #card .stepbox{border:0;background:transparent;width:100%;max-width:none;margin:0;padding:0}
+ #card .stepbox:not(.active-step){display:none}
+ #card .stepbox.active-step{opacity:1;display:block}
+ #card .stepbox h3{font:500 clamp(18px,1.25vw,var(--heading-panel))/1.3 var(--head);color:var(--ink);margin:0 0 12px;letter-spacing:-.025em}
+ #card .stepn{background:#fff;color:var(--mut)}
+ #card .stepbox.done .stepn{background:color-mix(in srgb,#8A9A6B 32%,white);color:var(--ink)}
+ #card .choices{gap:8px;margin:0}
+ #card .choice{border:0;border-radius:10px;min-height:64px;padding:12px;background:#fff}
+ #card .choice .cf{font:500 var(--fs-body)/1.45 var(--mono);color:#4B607F;text-wrap:pretty}
+ #card .choice:hover:not(:disabled){background:#eceff2}
+ #card .choice.badpick{background:#E1E2E3;color:var(--ink)}
+ #card .choice:disabled{cursor:default}
+ #card .slots{margin:12px 0;gap:8px 12px;align-items:end}
+ #card .slot label,#card .slot-label{font:400 var(--fs-hint)/1.45 var(--body);color:var(--mut);overflow-wrap:normal}
+ #card .slot.slot-inline label{font:500 var(--fs-body)/1.45 var(--mono);color:var(--ink)}
+ #card .slot input{width:140px;max-width:100%;min-height:48px}
+ #card .slot input.sm{width:110px}
+ #card .slot input.wide{width:180px}
+ #card .sign-slot{min-width:96px}
+ #card .sign-choices{display:grid;grid-template-columns:repeat(2,48px);gap:2px;background:white;border-radius:9px;padding:0}
+ #card .sign-btn{font:500 var(--fs-body)/1.45 var(--mono);min-height:48px;min-width:48px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+ #card .sign-btn[aria-pressed=true]{background:color-mix(in srgb,var(--or2) 28%,white)}
+ #card .sign-btn:focus-visible{outline:2px solid var(--mut);outline-offset:2px}
+ #card .stepbox .row.noprint{margin:12px 0 0;gap:8px}
+ #card .kbd{margin:8px 0;gap:6px}
+ #card .kbd button{margin:0;min-width:48px;font:500 var(--fs-body)/1.45 var(--mono);border:0}
+ #card .hintbox,#card #sol{display:none!important}
+ #card .training-work #act{margin:4px 0 0;gap:8px;justify-content:flex-start}
+ #card .training-work #act .sec{display:flex;min-height:48px;align-items:center;background:#fff;padding:8px 12px;text-decoration:none;font-weight:400}
+ #card .training-work .msg{margin:8px 0 0}
+ #card .training-work .msg:empty{display:none}
+ #card .is-report .summary,#card.is-report .summary{padding:16px;background:#F5F5F5;border:0;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+ .summary-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+ #card .report-print{margin:0;background:#fff;border-color:transparent;font-size:var(--fs-body)}
+ #card .report-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+ #card .report-meta dt{font-size:var(--fs-hint);color:var(--mut)}
+ #card .report-meta dd{margin:4px 0 0;font-size:var(--fs-body);overflow-wrap:anywhere}
+ #card .report-legend{background:#F5F5F5;border-radius:10px;padding:0 12px}
+ #card .report-legend summary{cursor:pointer;min-height:48px;padding:12px 0;font-size:var(--fs-body);font-weight:400}
+ #card .legend-content{padding:0 0 12px}
+ #card .report-bottom{display:flex;justify-content:flex-end}
+ #card > .training-dialog{margin:auto!important;inset:0}
+ .training-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:16px;padding:24px;background:#fff;color:var(--ink);box-shadow:0 16px 56px #30323640}
+ .training-dialog::backdrop{background:#30323650}
+ .tm .training-dialog h2{font:500 var(--heading-panel)/1.25 var(--head);margin:0 0 12px}
+ .tm .training-dialog p{margin:0 0 20px;font:400 var(--fs-body)/1.55 var(--body)}
+ .training-dialog .dialog-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+ .training-dialog .dialog-actions .btn{margin:0;min-height:48px}
+ .training-dialog .dialog-actions .sec{background:#f5f5f5}
+ .training-dialog.worked-dialog{width:min(620px,calc(100% - 32px))}
+ .worked-dialog .worked-content{margin:0 0 20px;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+ .worked-dialog .worked-content p,.worked-dialog .worked-content ol{margin:0 0 12px}
+ .worked-dialog .worked-content ol:last-child{margin-bottom:0}
+}
+@media screen and (max-width:1024px){html:not(.site-board) .tm #nav{margin-top:0}}
+@media screen and (max-width:900px){
+ #card .learning-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#fff;border-radius:12px}
+ #card .learning-tabs .btn{border:0;background:transparent;margin:0}
+ #card .learning-tabs .btn[aria-pressed=true]{background:color-mix(in srgb,var(--or2) 28%,white)}
+ #card .formula-layout{grid-template-columns:1fr;gap:0;margin-top:12px}
+ #card .formula-layout[data-view=squares] .formula-cubes,#card .formula-layout[data-view=cubes] .formula-squares{display:none}
+ #card .howto-steps{grid-template-columns:1fr}
+ #card .setup-options{gap:16px}
+}
+@media screen and (max-width:720px){
+ #card .training-work .eqbig{font-size:clamp(22px,5vw,28px);padding:12px;overflow-wrap:normal}
+ #card .training-work .choices{grid-template-columns:1fr}
+ #card .training-work #act{display:flex;flex-wrap:wrap;gap:8px}
+ #card .training-work #act .sec{flex:1 1 auto;justify-content:center}
+ #card .training-work #act .fill{width:100%}
+ #card .slot input.sm{width:100px}
+ #card .slot input.wide{width:140px}
+ #card .report-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #card .report-meta > div:nth-child(3){grid-column:1/-1}
+ #card .report-mobile{display:grid;gap:8px;margin:12px 0}
+ #card .report-table{display:none}
+ #card .report-item{background:#f5f5f5;border-radius:10px}
+ #card .report-item summary{display:grid;grid-template-columns:24px minmax(0,1fr) auto 18px;align-items:center;gap:8px;min-height:52px;list-style:none;padding:10px 12px;cursor:pointer}
+ #card .report-item summary::-webkit-details-marker{display:none}
+ #card .report-index{font-size:var(--fs-hint);color:var(--mut)}
+ #card .report-problem{font:500 var(--fs-body)/1.45 var(--mono);min-width:0;overflow-wrap:normal}
+ #card .report-status{font:400 var(--fs-hint)/1.4 var(--body);text-align:right;color:var(--mut);max-width:92px}
+ #card .report-item[open] summary svg{transform:rotate(180deg)}
+ #card .report-item dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding:4px 12px 12px;margin:0}
+ #card .report-item .wide{grid-column:1/-1}
+ #card .report-item dt{font-size:var(--fs-hint);color:var(--mut)}
+ #card .report-item dd{margin:2px 0 0;font-size:var(--fs-body);overflow-wrap:anywhere}
+}
+@media print{
+ .report-mobile{display:none!important}
+ .report-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:10px 0}
+ .report-meta div{display:flex;gap:8px}
+ .report-meta dd{margin:0}
+ .report-legend summary{font-weight:600;list-style:none;display:block;margin-bottom:6px}
+ .report-legend::details-content{content-visibility:visible}
+ .report-legend .legend-content{display:block!important}
+}
+
+
+@media screen{
+ #card #slots{display:grid;grid-template-columns:1fr;gap:12px}
+ #card .slot-group{min-width:0;display:grid;gap:8px;padding:12px;background:#fff;border-radius:10px}
+ #card .slot-group-title{font:500 var(--fs-hint)/1.4 var(--body);color:var(--mut)}
+ #card .slot-units{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px}
+ #card .slot-unit{display:flex;align-items:end;gap:8px;min-width:0;max-width:100%}
+ #card .slot-unit .term-slot{min-width:0}
+ #card .slot-unit .sign-slot{min-width:96px;flex:none}
+ #card .slot-unit:not(.has-sign) .term-slot{min-width:108px}
+ #card .slot-unit .slot label{text-wrap:pretty}
+ #card .slot-unit input{max-width:100%}
+ #card .sign-choices{background:#f5f5f5}
+}
+@media screen and (max-width:720px){
+ #card #slots{gap:8px}
+ #card .slot-group{padding:12px}
+ #card .slot-units{display:grid;grid-template-columns:1fr;gap:8px}
+ #card .slot-unit{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:end}
+ #card .slot-unit.has-sign{grid-template-columns:96px minmax(0,1fr)}
+ #card .slot-unit .term-slot input{width:100%;max-width:180px}
+}
+
 /* Единая ширина материалов: общая рабочая оболочка, без изменения внутренних сцен. */
 @media screen and (max-width:720px){.tm:not(:fullscreen){width:calc(100% - 24px)}}
+
+/* Последний проход: общие поверхности, ясные формулы и лёгкие действия. */
+@media screen{
+ #card .formula-layout .fgrid{background:#fff;border-radius:12px;padding:4px 16px;gap:0}
+ #card .formula-layout .fcard{background:transparent;border-radius:0;padding:14px 0}
+ #card .formula-layout .fcard + .fcard{border-top:1px solid var(--line)}
+ #card .formula-layout .fcard .nm{font:400 var(--fs-hint)/1.45 var(--body)}
+ #card .formula-layout .fcard .fm{font:500 clamp(16px,1.6vw,20px)/1.45 var(--mono)}
+ #card .howto-steps{background:#fff;border-radius:12px;padding:16px;gap:24px}
+ #card .howto-steps section{background:transparent;border-radius:0;padding:0}
+ #card .training-work #act .sec{background:transparent;color:var(--mut);border:0;gap:8px;justify-content:flex-start}
+ #card .training-work #act .sec svg{width:20px;height:20px;flex:none}
+ #card .training-work #act .sec:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+ #card #retry{border:0;background:color-mix(in srgb,var(--or2) 24%,white);color:var(--ink);margin:0}
+ #card #retry:hover{background:color-mix(in srgb,var(--or2) 36%,white)}
+}
+@media screen and (max-width:900px){
+ #card .howto-steps{gap:16px}
+ #card .howto-steps section + section{padding-top:16px;border-top:1px solid var(--line)}
+}
+@media screen and (max-width:720px){
+ #card .training-work #act .sec{justify-content:flex-start}
+ #card .formula-stats tbody{display:grid;gap:0}
+ #card .formula-stats tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;margin:0}
+ #card .formula-stats td{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:4px 0;border:0;font:500 var(--fs-hint)/1.45 var(--body);overflow-wrap:normal}
+ #card .formula-stats td::before{flex:0 1 auto;font:400 var(--fs-hint)/1.45 var(--body);min-width:0}
+ #card .formula-stats td:first-child{grid-column:1/-1;display:block;color:var(--ink);font:500 var(--fs-body)/1.45 var(--body);padding-bottom:6px}
+ #card .formula-stats td:first-child::before{content:none}
+}
+
+@media screen{
+ #card .stepbox .row.noprint{width:100%;justify-content:space-between}
+ #card .stepbox .row.noprint .fill{order:2;margin-inline-start:auto;min-width:208px}
+ #card .training-work #act:has(#nx){display:flex;justify-content:flex-end}
+ #card .training-work #act #nx{margin-inline-start:auto;min-width:208px}
+}
+@media screen and (max-width:720px){
+ #card .stepbox .row.noprint .fill{order:0;width:100%;margin-inline-start:0}
+ #card .training-work #act #nx{width:100%;margin-inline-start:0}
+}
+
+@media screen{
+ #card .training-work .eqbig{min-height:74px;display:grid;align-content:center}
+ #card .training-work .training-instruction{min-height:1.55em}
+ #card .fsu-stage-scroll{height:clamp(360px,48dvh,432px);min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;padding:2px 6px 4px 2px;display:grid;align-content:start;gap:12px}
+ #card .fsu-stage-scroll:focus-visible{outline:2px solid var(--mut);outline-offset:2px;border-radius:8px}
+ #card .fsu-stage-scroll .stepbox .msg{display:block;min-height:calc(2 * 1.5em);margin-top:8px}
+ #card .fsu-stage-scroll .stepbox .msg:empty{display:block}
+ #card .training-work #act .sec:disabled{opacity:.38;cursor:default}
+ #card .training-work #act{min-height:48px}
+}
+@media screen and (max-width:900px){
+ #card .formula-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+ #card .formula-layout > section{grid-area:1/1;align-self:start}
+ #card .formula-layout[data-view=squares] .formula-cubes,#card .formula-layout[data-view=cubes] .formula-squares{display:block;visibility:hidden;pointer-events:none}
+}
+@media screen and (max-width:720px){
+ #card .training-work .eqbig{min-height:calc(2.6em + 24px)}
+ #card .training-work .training-instruction{min-height:calc(2 * 1.55em)}
+ #card .fsu-stage-scroll{height:clamp(360px,54dvh,480px)}
+ #card .training-work #act,#card .training-work #act:has(#nx){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-height:160px;align-content:start}
+ #card .training-work #act .btn{width:100%;min-height:48px}
+ #card .training-work #act #nx{order:-1}
+}
+
+@media screen{
+ #card #fsu-primary-actions{height:48px;display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;width:100%}
+ #card #fsu-primary-actions .row{width:100%;margin:0;justify-content:space-between}
+ #card #fsu-primary-actions .row[hidden]{display:none!important}
+ #card #fsu-primary-actions .fill{order:2;margin:0 0 0 auto;min-width:208px}
+ #card .fsu-stage-scroll{height:clamp(325px,42dvh,390px)}
+ #card .training-work #act{min-height:48px}
+}
+@media screen and (max-width:720px){
+ #card #fsu-primary-actions{height:104px}
+ #card #fsu-primary-actions .row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #card #fsu-primary-actions .fill{order:0;width:100%;margin:0;min-width:0}
+ #card #fsu-primary-actions .sec{justify-self:start;margin:0}
+ #card .fsu-stage-scroll{height:clamp(320px,48dvh,425px)}
+}
+
+@media screen{
+ #card #fsu-feedback{height:calc(2 * 1.5 * var(--fs-hint));overflow:auto;scrollbar-width:thin}
+ #card #fsu-feedback .msg{display:block;margin:0;min-height:0}
+ #card #fsu-feedback .msg[hidden]{display:none!important}
+ #card .fsu-stage-scroll{height:clamp(295px,39dvh,360px)}
+ #card .task-flow li{min-height:36px}
+}
+@media screen and (max-width:720px){
+ #card #fsu-feedback{height:calc(3 * 1.5 * var(--fs-hint))}
+ #card .fsu-stage-scroll{height:clamp(290px,44dvh,390px)}
+ #card .task-flow li{min-height:calc(2 * 1.45em + 16px)}
+}
+@media screen and (max-width:360px){
+ #card .task-flow li{min-height:calc(3 * 1.45em + 16px)}
+ #card .training-work .training-instruction{min-height:calc(3 * 1.55em)}
+}
+
+@media screen and (max-width:360px){
+ #card:has(.training-work) > .top{min-height:53px}
+ #card .training-meta{min-height:calc(3 * 1.45 * var(--fs-hint) + 8px);align-content:start}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LearningResource","name":"Формулы сокращённого умножения","url":"https://tolk.ldudnik.ru/shelves/mathematics/trainer/fsu.html","inLanguage":"ru","learningResourceType":"Тренажёр","provider":{"@type":"Organization","name":"Толковая методичка","url":"https://tolk.ldudnik.ru/"}}
@@ -390,7 +665,7 @@ navToggle.onclick=()=>{
  if(!narrow.matches)navSaved=collapse;
  setNavCollapsed(collapse,!narrow.matches);
 };
-navEl.onkeydown=e=>{if(e.key==='Escape'){setNavCollapsed(true,false);navToggle.focus()}};
+navEl.onkeydown=e=>{if(e.key==='Escape'){setNavCollapsed(true,false);navToggle.focus({preventScroll:true})}};
 const KEY='tolk-fsu-v1',elTime=e=>(e.acc||0)+(Date.now()-e.t0);
 function save(){try{const e=S.cur;if(S.step===4&&e&&!e.fin){e.acc=elTime(e);e.t0=Date.now()}localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='cur'?undefined:v))}catch(_){} }
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));
@@ -427,16 +702,51 @@ function go(s, source='footer'){
  if(narrow.matches)setNavCollapsed(true,false);
  S.step=s;
  render();
- sceneNavigation.finish(s,source);
+ finishTrainerNavigation(s,source);
 }
+function finishTrainerNavigation(index,source){
+ const hash=`#s${index+1}`;
+ if(location.hash!==hash)history.replaceState(history.state,'',hash);
+ const main=document.querySelector('.main');main.style.removeProperty('min-height');
+ if(source==='initial')return;
+ const heading=card().querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+ const board=heading.closest('.site-board-scroll');
+ if(board&&!document.fullscreenElement){board.scrollTo({top:0,behavior:'instant'});return}
+ if(document.fullscreenElement){document.fullscreenElement.scrollTo({top:0,behavior:'instant'});return}
+ const rect=heading.getBoundingClientRect();
+ if(rect.top<0||rect.bottom>innerHeight)window.scrollTo({top:Math.max(0,main.getBoundingClientRect().top+scrollY-12),behavior:'instant'});
+}
+// Short semantic outline icons keep the subheadings easy to scan.
+const HEADING_ICONS={
+ 'Что значит найти корни?':'M9 12l2 2 4-4M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z',
+ 'Три случая':'M12 3v5M5 21v-7h14v7M12 8v6M5 14h14',
+ 'Попробуйте сами':'M4 7h6m4 0h6M4 17h10m4 0h2M10 4v6m4 4v6',
+ 'Проверьте свою пару':'M5 12l4 4L19 6M5 5h9M5 21h14',
+ 'Если a ≠ 1':'M5 9h14M5 15h14M16 5 8 19',
+ 'Теорема Виета':'M5 6h14M8 6v12m8-12v12M5 18h14',
+ 'Дискриминант':'M12 4 3 20h18L12 4Z',
+ 'Как проверить себя':'M5 12l4 4L19 6M4 4h16v16H4Z',
+ 'Сколько уравнений':'M4 5h2m3 0h11M4 12h2m3 0h11M4 19h2m3 0h11',
+ 'Режим':'M12 4v6M5 20v-6h14v6M12 10v4'
+};
+function decorateHeadings(){
+ card().querySelectorAll('h3').forEach(h=>{
+  const path=HEADING_ICONS[h.textContent.trim()];if(!path)return;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','18');svg.setAttribute('height','18');svg.setAttribute('class','heading-icon');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');line.setAttribute('d',path);svg.append(line);
+  const label=document.createElement('span');label.textContent=h.textContent;h.replaceChildren(svg,label);
+ });
+}
+
 function updateNavLabel(){
  $('.label',navToggle).textContent=narrow.matches?'Содержание · '+STEPS[S.step]:'Содержание';
 }
 function render(){
  updateNavLabel();
  const nl=$('#nl');nl.innerHTML='';
- STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);if(i===S.step)b.setAttribute('aria-current','step');b.onclick=()=>{if(i===S.step&&narrow.matches){setNavCollapsed(true,false);navToggle.focus()}else go(i,'navigation')};nl.append(b)});
- $('#bar').style.width=(S.step===4?S.i/S.n*100:S.step/5*100)+'%';
+ STEPS.forEach((t,i)=>{const b=E('button',i===S.step?'on':'','<b>'+(i+1)+'</b><span>'+t+'</span>');b.disabled=S.step===4||i===4||(i===5&&!S.done);if(i===S.step)b.setAttribute('aria-current','step');b.onclick=()=>{if(i===S.step&&narrow.matches){setNavCollapsed(true,false);navToggle.focus({preventScroll:true})}else go(i,'navigation')};nl.append(b)});
+ $('#bar').style.transform=`scaleX(${S.step===4?S.i/S.n:S.step/5})`;
  card().innerHTML=''; [intro,formulas,howto,setup,train,report][S.step]();
  card().classList.toggle('is-report',S.step===5);
  const h2=card().querySelector('h2');
@@ -471,19 +781,18 @@ function formulas(){
  const cu=FORMULAS.filter(f=>f.level===2).map(f=>`<div class="fcard"><div class="nm">${f.name}</div><div class="fm">${esc(f.expandPattern)}</div></div>`).join('');
  card().innerHTML=`<h2>Семь формул</h2>
 <p>Эти формулы стоит узнавать «в лицо» в обе стороны.</p>
-<h3>Квадраты</h3>
-<div class="fgrid">${sq}</div>
-<h3>Кубы</h3>
-<div class="fgrid two">${cu}</div>
+<div class="learning-tabs" role="group" aria-label="Группа формул"><button class="btn" data-view="squares" aria-pressed="true">Квадраты</button><button class="btn" data-view="cubes" aria-pressed="false">Кубы</button></div>
+<div class="formula-layout" data-view="squares"><section class="formula-squares"><h3>Квадраты</h3><div class="fgrid">${sq}</div></section><section class="formula-cubes"><h3>Кубы</h3><div class="fgrid two">${cu}</div></section></div>
 <div class="q"><p><b>Как читать.</b> <span class="mono">a</span> и <span class="mono">b</span> — это не обязательно одна буква и одно число. Это могут быть выражения вроде <span class="mono">3x</span>, <span class="mono">2y²</span> или <span class="mono">5</span>.</p></div>
-${pager(0,2)}`}
+${pager(0,2)}`;
+ card().querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{const layout=card().querySelector('.formula-layout');layout.dataset.view=btn.dataset.view;card().querySelectorAll('.learning-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))});
+}
 
 function howto(){card().innerHTML=`<h2>Как пользоваться тренажёром</h2>
-<div class="full">
-<h3>Шаг 1. Формула</h3><p>Посмотрите на структуру выражения: сколько слагаемых, какая степень, какие знаки.</p>
-<h3>Шаг 2. Элементы a и b</h3><p>Выделите, что в выражении играет роль <span class="mono">a</span> и что — роль <span class="mono">b</span>. Не переносите знак из шаблона внутрь <span class="mono">b</span>.</p>
-<h3>Шаг 3. Заполните поля ответа</h3><p>Запишите каждый одночлен в отдельное поле и выберите знаки между ними. На все три шага можно допустить две ошибки. После третьей откроется решение.</p>
-<p>Можно вводить степени как <span class="mono">x^2</span> или <span class="mono">x2</span>, а можно кнопками <span class="mono">²</span> и <span class="mono">³</span>.</p>
+<div class="howto-steps">
+<section><h3>Шаг 1. Формула</h3><p>Посмотрите на структуру выражения: сколько слагаемых, какая степень, какие знаки.</p></section>
+<section><h3>Шаг 2. Элементы a и b</h3><p>Выделите, что в выражении играет роль <span class="mono">a</span> и что — роль <span class="mono">b</span>. Не переносите знак из шаблона внутрь <span class="mono">b</span>.</p></section>
+<section><h3>Шаг 3. Заполните поля ответа</h3><p>Запишите каждый одночлен в отдельное поле и выберите знаки между ними. На все три шага можно допустить две ошибки. После третьей откроется решение.</p><p>Можно вводить степени как <span class="mono">x^2</span> или <span class="mono">x2</span>, а можно кнопками <span class="mono">²</span> и <span class="mono">³</span>.</p></section>
 </div>
 <div class="q"><p><b>Подсказки и решение.</b> «Напомнить» показывает образец на похожем задании. «Показать решение» раскрывает текущую задачу, но она не засчитывается.</p></div>
 ${pager(1,3)}`}
@@ -491,9 +800,9 @@ ${pager(1,3)}`}
 function setup(){card().innerHTML=`<h2>Настройка тренировки</h2>
 <div><p><label class="fl nick">Ник <input type="text" id="nm" maxlength="24" style="width:min(200px,48vw)" value="${esc(S.name)}"></label></p></div>
 <div><p class="leg">Пожалуйста, не указывайте фамилию — это персональные данные. Выберите ник вместе с учителем.</p></div>
-<div class="setup-group"><h3>Сколько заданий</h3><div class="row" id="cn"></div></div>
+<div class="setup-options"><div class="setup-group"><h3>Сколько заданий</h3><div class="row" id="cn"></div></div>
 <div class="setup-group"><h3>Направление</h3><div class="row" id="md"></div></div>
-<div class="setup-group"><h3>Уровень</h3><div class="row" id="lv"></div><p class="smallmut">Уровень 1 — квадраты. Уровень 2 — кубы. Уровень 3 — смешанный набор с коэффициентами и степенями.</p></div>
+<div class="setup-group"><h3>Уровень</h3><div class="row" id="lv"></div><p class="smallmut">Уровень 1 — квадраты. Уровень 2 — кубы. Уровень 3 — смешанный набор с коэффициентами и степенями.</p></div></div>
 <div class="msg bad" id="msg" role="status"></div>
 <div class="setup-actions"><button class="btn sec" data-go="2">Назад</button><button class="btn fill" id="go">Начать</button></div>`;
  const chips=(id,items,cur,set)=>{const h=$(id);items.forEach(([v,t])=>{const b=E('button','btn chip'+(v===cur()?' on':''),t);b.setAttribute('aria-pressed',v===cur());b.onclick=()=>{set(v);h.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})};h.append(b)})};
@@ -530,13 +839,14 @@ function startRound(plan,review=false){
 function ensureCur(){const e=S.list[S.i]; if(!e.t0) Object.assign(e,{t0:Date.now(),acc:0,att:0,h1:0,h2:0,h3:0,hint:'нет',last:'—',st1:0,st2:0,st3:0,fin:0,show:0,a:'',b:'' ,slotVals:{}}); if(!e.slots) e.slots=buildSlots(e); S.cur=e; return e}
 
 function train(){
- const e=ensureCur(); $('#bar').style.width=S.i/S.n*100+'%';
+ const e=ensureCur(); $('#bar').style.transform=`scaleX(${S.i/S.n})`;
  const dirLabel=e.direction==='expand'?'Раскрытие скобок':'Разложение на множители';
  const letters=Object.keys({...e.A.vars,...e.B.vars});
- card().innerHTML=`<h2>${S.review?'Работа над ошибками · ':''}Задание ${S.i+1} из ${S.n} <span id="attempts" role="status">Осталось попыток: ${3-e.att} из 3</span></h2>
- <p class="smallmut">${dirLabel} · уровень ${S.level}</p>
- <div class="eqbig">${esc(e.expr)}</div>
- <p>${esc(e.instruction)}</p>
+ card().innerHTML=`<h2>${S.review?'Работа над ошибками · ':''}Задание ${S.i+1} из ${S.n}</h2>
+ <div class="training-meta"><span>${dirLabel} · уровень ${S.level}</span><span id="attempts" role="status">Осталось попыток: ${3-e.att} из 3</span></div>
+ <div class="training-work"><div class="eqbig">${esc(e.expr)}</div>
+ <p class="training-instruction">${esc(e.instruction)}</p>
+ <ol class="task-flow" aria-label="Шаги задания"><li>Формула</li><li>Элементы a и b</li><li>Ответ</li></ol><div class="fsu-stage-scroll" role="region" aria-label="Текущий шаг задания" tabindex="0"><div id="fsu-context" class="fsu-context" hidden></div>
 
  <div class="stepbox ${e.st1?'done':''}" id="sb1">
   <h3><span class="stepn">1</span>Выберите формулу</h3>
@@ -577,13 +887,14 @@ function train(){
   <div class="hintbox" id="hb3"></div>
  </div>
 
- <div class="q" id="sol" style="${e.show||e.fin&&e.show?'':'display:none'}"></div>
+ <div class="q" id="sol" style="${e.show||e.fin&&e.show?'':'display:none'}"></div></div>
 
+ <div id="fsu-feedback" aria-live="polite"></div><div id="fsu-primary-actions" class="noprint"></div>
  <div id="act" class="noprint">
-  <button class="btn sec" id="bh">Напомнить пример</button>
-  <button class="btn sec" id="bs" title="Текущее задание не засчитается">Показать решение</button>
-  <button class="btn sec" id="bk">Пропустить</button>
- </div>`;
+  <button class="btn sec" id="bh"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 1h-6z"/></svg><span>Напомнить пример</span></button>
+  <button class="btn sec" id="bs" title="Текущее задание не засчитается"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7m-7 4h5"/></svg><span>Показать решение</span></button>
+  <button class="btn sec" id="bk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6 9 6-9 6V6Zm14 0v12"/></svg><span>Пропустить</span></button>
+ </div></div>`;
 
  // mark chosen on re-render
  if(e.st1){
@@ -592,21 +903,56 @@ function train(){
   $('#sb3').classList.remove('hiddenstep');
  }
  renderSlots(e);
+ const primary=$('#fsu-primary-actions'),feedback=$('#fsu-feedback');for(const i of [1,2,3]){const msg=$('#m'+i);msg.hidden=true;msg.dataset.step=i;feedback.append(msg);if(i>1){const row=$('#b'+i).closest('.row');row.dataset.step=i;row.hidden=true;primary.append(row);}}
  bindTrain(e);
- restoreHints(e);
+ restoreHints(e);syncFsuStep(e);
 }
+let fsuPointer=false;
+document.addEventListener('pointerdown',()=>{fsuPointer=true},true);
+document.addEventListener('keydown',()=>{fsuPointer=false},true);
+function syncFsuStep(e){
+ const active=!e.st1?1:!e.st2?2:3;const area=$('.fsu-stage-scroll');if(area.dataset.step!==String(active)){area.dataset.step=active;area.scrollTop=0}
+ [1,2,3].forEach(i=>{const box=$('#sb'+i);if(box)box.classList.toggle('active-step',i===active)});
+ $$('.task-flow li').forEach((li,i)=>{li.classList.toggle('current',i+1===active);li.classList.toggle('complete',i+1<active||e.fin&&e.st3);if(i+1===active)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+ const primary=$('#fsu-primary-actions');primary.querySelectorAll('.row').forEach(row=>row.hidden=e.fin||Number(row.dataset.step)!==active);$('#fsu-feedback').querySelectorAll('.msg').forEach(msg=>msg.hidden=Number(msg.dataset.step)!==active);
+ const context=$('#fsu-context');
+ context.hidden=active===1;
+ if(active>1){const f=e.formula;context.innerHTML=`<div><b>Формула</b> <span class="mono">${esc(e.direction==='expand'?f.expandPattern:f.factorPattern)}</span></div>${active===3?`<div><b>Элементы</b> <span class="mono">a = ${esc(e.a||e.F.a)}, b = ${esc(e.b||e.F.b)}</span></div>`:''}`;}
+}
+function focusFsuStep(id){const field=$(id);if(!field)return;if(!fsuPointer){field.focus({preventScroll:true});S._focus=field}else{const heading=field.closest('.stepbox').querySelector('h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}}}
+
 
 function renderSlots(e){
- const host=$('#slots'); host.innerHTML='';
- e.slots.slots.forEach(s=>{
-  if(s.kind==='static'){ const sp=E('div','slot'); sp.innerHTML=`<label>&nbsp;</label><div class="mono" style="padding:10px 2px;font-size:var(--fs-code);line-height:1.45">${esc(s.text)}</div>`; host.append(sp); return; }
-  if(s.kind==='sign'){ const d=E('div','slot'); d.innerHTML=`<label>${esc(s.label)}</label><select id="sl_${s.id}" ${(!e.st2||e.st3)?'disabled':''}><option value="+">+</option><option value="-">${M}</option></select>`; host.append(d); const sel=d.querySelector('select'); const v=e.slotVals&&e.slotVals[s.id]; if(v) sel.value=v; sel.onchange=()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=sel.value; save()}; return; }
-  const d=E('div','slot'); d.innerHTML=`<label for="sl_${s.id}">${esc(s.label)}</label><input type="text" id="sl_${s.id}" class="${s.w==='wide'?'wide':'sm'}" autocomplete="off" placeholder="${esc(s.ph||'')}" value="${esc((e.slotVals&&e.slotVals[s.id])||'')}" ${(!e.st2||e.st3)?'disabled':''}>`; host.append(d);
-  const inp=d.querySelector('input'); inp.addEventListener('input',()=>{e.slotVals=e.slotVals||{}; e.slotVals[s.id]=inp.value; save()}); inp.addEventListener('focus',()=>S._focus=inp);
+ const host=$('#slots');host.innerHTML='';
+ const groups=[{open:'',close:'',units:[]}];let current=groups[0],pending=null;
+ for(const slot of e.slots.slots){
+  if(slot.kind==='static'){
+   if(slot.text==='(')current.open='(';
+   else if(slot.text===')('){current.close=')';current={open:'(',close:'',units:[]};groups.push(current)}
+   else current.close=slot.text;
+  }else if(slot.kind==='sign')pending=slot;
+  else{current.units.push({operator:pending,term:slot});pending=null}
+ }
+ const off=!e.st2||e.st3;
+ function makeSign(slot){
+  const d=E('div','slot sign-slot'),value=e.slotVals?.[slot.id]||'+';
+  d.innerHTML=`<span class="slot-label">${esc(slot.label)}</span><input type="hidden" id="sl_${slot.id}" value="${value}"><div class="sign-choices" role="group" aria-label="Знак ${slot.id}">${['+','-'].map(v=>`<button type="button" class="sign-btn" data-sign="${v}" aria-pressed="${v===value}" ${off?'disabled':''}>${v==='+'?'+':M}</button>`).join('')}</div>`;
+  d.querySelectorAll('.sign-btn').forEach(b=>b.onclick=()=>{const v=b.dataset.sign;d.querySelector('input').value=v;e.slotVals=e.slotVals||{};e.slotVals[slot.id]=v;d.querySelectorAll('.sign-btn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save()});
+  return d;
+ }
+ function makeTerm(slot){
+  const d=E('div','slot term-slot');d.innerHTML=`<label for="sl_${slot.id}">${esc(slot.label)}</label><input type="text" id="sl_${slot.id}" class="${slot.w==='wide'?'wide':'sm'}" autocomplete="off" placeholder="${esc(slot.ph||'')}" value="${esc(e.slotVals?.[slot.id]||'')}" ${off?'disabled':''}>`;
+  const inp=d.querySelector('input');inp.addEventListener('input',()=>{e.slotVals=e.slotVals||{};e.slotVals[slot.id]=inp.value;save()});inp.addEventListener('focus',()=>S._focus=inp);return d;
+ }
+ groups.forEach((g,i)=>{
+  const group=E('div','slot-group'),row=E('div','slot-units');
+  if(g.open){const title=E('div','slot-group-title');title.textContent=groups.length>1?(i===0?'Первый множитель':'Второй множитель')+' (…)' : 'Скобка (…'+g.close;group.append(title)}
+  g.units.forEach(({operator,term})=>{const unit=E('div','slot-unit'+(operator?' has-sign':''));if(operator)unit.append(makeSign(operator));unit.append(makeTerm(term));row.append(unit)});
+  group.append(row);host.append(group);
  });
 }
 
-function restoreHints(e){ if(e.h2s) $('#hb2').innerHTML=e.h2s; if(e.h3s) $('#hb3').innerHTML=e.h3s; if(e.show){ showSolutionBox(e,true); } }
+function restoreHints(e){if(e.show)showSolutionBox(e,true);}
 
 function bindTrain(e){
  $$('.choice',card()).forEach(b=>b.onclick=()=>pickFormula(e,b.dataset.fid,b));
@@ -620,14 +966,14 @@ function bindTrain(e){
  $$('#slots input',card()).forEach(inp=>{inp.addEventListener('focus',()=>S._focus=inp); inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault(); checkAns(e);}})});
  const b2=$('#b2'),h2=$('#h2'),b3=$('#b3'),h3=$('#h3');
  if(b2) b2.onclick=()=>checkAB(e);
- if(h2) h2.onclick=()=>hint2(e);
+ if(h2) h2.onclick=()=>requestFsuHint(e,h2,()=>hint2(e));
  if(b3) b3.onclick=()=>checkAns(e);
- if(h3) h3.onclick=()=>hint3(e);
- $('#bh').onclick=()=>{e.hint=e.hint==='нет'?'образец':e.hint; showExample(e); save();};
- $('#bs').onclick=()=>{e.hint='решение'; e.show=1; showSolutionBox(e,false); finish(e,'не решено'); save();};
- $('#bk').onclick=()=>{finish(e,'пропущено'); setMsg('#m3','Задание пропущено.','bad'); save();};
+ if(h3) h3.onclick=()=>requestFsuHint(e,h3,()=>hint3(e));
+ $('#bh').onclick=()=>requestFsuHint(e,$('#bh'),()=>{e.hint=e.hint==='нет'?'образец':e.hint;showExample(e);save()});
+ $('#bs').onclick=()=>confirmTrainingAction('Показать решение?','Откроется решение текущего задания. Оно завершится и не будет засчитано.','Показать решение',()=>{e.hint='решение';e.show=1;showSolutionBox(e,false);finish(e,'не решено');offerFsuSolution(e);save()},$('#bs'));
+ $('#bk').onclick=()=>{const step=!e.st1?1:!e.st2?2:3;finish(e,'пропущено');setMsg('#m'+step,'Задание пропущено.','bad');save();};
 }
-function insAt(inp,txt){if(!inp||inp.disabled)return; const s=inp.selectionStart??inp.value.length, en=inp.selectionEnd??inp.value.length; inp.value=inp.value.slice(0,s)+txt+inp.value.slice(en); const p=s+txt.length; inp.focus(); inp.setSelectionRange(p,p); inp.dispatchEvent(new Event('input')); }
+function insAt(inp,txt){if(!inp||inp.disabled)return; const s=inp.selectionStart??inp.value.length, en=inp.selectionEnd??inp.value.length; inp.value=inp.value.slice(0,s)+txt+inp.value.slice(en); const p=s+txt.length; inp.focus({preventScroll:true}); inp.setSelectionRange(p,p); inp.dispatchEvent(new Event('input')); }
 function setMsg(sel,text,cls){const m=$(sel); if(!m)return; m.className='msg '+(cls||''); m.textContent=text;}
 
 function formulaBadge(e){
@@ -639,7 +985,7 @@ function revealStep2(e){
  else { const fb=$('#fbadge'); if(!fb && $('#sb1')) $('#sb1').insertAdjacentHTML('beforeend', formulaBadge(e)); }
  $('#sb2').classList.remove('locked'); $('#sb2').classList.remove('done');
  $('#sb3').classList.remove('hiddenstep');
- $('#ina').disabled=false; $('#inb').disabled=false; $('#b2').disabled=false; $('#h2').disabled=false; $('#ina').focus(); S._focus=$('#ina');
+ $('#ina').disabled=false; $('#inb').disabled=false; $('#b2').disabled=false; $('#h2').disabled=false; syncFsuStep(e); focusFsuStep('#ina'); S._focus=$('#ina');
 }
 
 function mistake(e,step,answer,msg){
@@ -648,10 +994,10 @@ function mistake(e,step,answer,msg){
  $('#attempts').textContent=`Осталось попыток: ${3-e.att} из 3`;
  if(e.att>=3){
   showSolutionBox(e,true);
-  finish(e,'неверно');
+  finish(e,'неверно');offerFsuSolution(e);
   msg='Три попытки использованы. Разберите решение и переходите дальше.';
  }
- setMsg('#m'+step,msg,'bad'); save();
+ setMsg('#m'+(e.fin?3:step),msg,'bad'); save();
 }
 function pickFormula(e,fid,btn){
  if(e.st1||e.fin) return;
@@ -677,7 +1023,7 @@ function hint2(e){e.h1++; e.hint=e.hint==='нет'?'подсказка':e.hint; 
   else if(formula.level===1) t='Крайние слагаемые — это квадраты. Извлеките из них квадратные корни (коэффициент и степень буквы), чтобы получить <span class="mono">a</span> и <span class="mono">b</span>.';
   else t='Крайние слагаемые — это кубы. Извлеките из них кубические корни (коэффициент и степень буквы), чтобы получить <span class="mono">a</span> и <span class="mono">b</span>.';
  }
- e.h2s=t; $('#hb2').innerHTML=t; save(); }
+ e.h2s=t;showWorkedDialog('Подсказка',t,'Вернуться к заданию',$('#h2'));save(); }
 
 function checkAB(e){
  if(!e.st1||e.st2||e.fin) return;
@@ -691,8 +1037,8 @@ function checkAB(e){
   e.st2=1; setMsg('#m2','Верно. Теперь соберите ответ.','ok');
   $('#ina').disabled=true; $('#inb').disabled=true; $('#b2').disabled=true; $('#h2').disabled=true;
   $('#sb2').classList.add('done'); $('#sb3').classList.remove('locked');
-  $$('#slots input,#slots select',card()).forEach(x=>x.disabled=false); $('#b3').disabled=false; $('#h3').disabled=false;
-  const first=$('#slots input',card()); if(first){first.focus(); S._focus=first;}
+  $$('#slots input,#slots select,#slots .sign-btn',card()).forEach(x=>x.disabled=false); $('#b3').disabled=false; $('#h3').disabled=false;
+  syncFsuStep(e); const first=$('#slots input[type=text]',card()); if(first){focusFsuStep('#'+first.id); S._focus=first;}
   save(); return;
  }
  let msg='Пока не совпадает. Сверьтесь со структурой выражения и с шаблоном формулы.';
@@ -715,7 +1061,7 @@ function hint3(e){e.h1++; e.hint=e.hint==='нет'?'подсказка':e.hint; 
   else if(formula.id==='diff_sq') t='Разложите на две скобки с одинаковыми <span class="mono">a</span> и <span class="mono">b</span>, но разными знаками: <span class="mono">(a − b)(a + b)</span>.';
   else t='Подставьте найденные <span class="mono">a</span> и <span class="mono">b</span> в шаблон формулы. Проверьте знак в скобке: он совпадает со знаком среднего члена.';
  }
- e.h3s=t; $('#hb3').innerHTML=t; save(); }
+ e.h3s=t;showWorkedDialog('Подсказка',t,'Вернуться к заданию',$('#h3'));save(); }
 
 // Сравниваем одночлены вместе со знаками внутри каждого множителя.
 function answerKey(slots,values){
@@ -779,7 +1125,7 @@ function showExample(e){
   else steps.push('Что считать дальше: подставить <span class="mono">a</span> и <span class="mono">b</span> в шаблон формулы и проверить знак.');
  }
  steps.push('<span class="smallmut">Ответ в этом примере специально не показан — попробуйте применить шаги к своему заданию.</span>');
- $('#sol').style.display='block'; $('#sol').innerHTML='<p><b>Пример на похожем задании (без ответа)</b></p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>';
+ showWorkedDialog('Пример на похожем задании', '<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>','Вернуться к заданию',$('#bh'));
 }
 
 function showSolutionBox(e,already){
@@ -802,19 +1148,54 @@ function showSolutionBox(e,already){
  $('#sb2').classList.remove('locked'); $('#sb3').classList.remove('locked'); $('#sb3').classList.remove('hiddenstep');
  if($('#ina')){$('#ina').value=F.a; $('#ina').disabled=true;} if($('#inb')){$('#inb').value=F.b; $('#inb').disabled=true;}
  if($('#b2')) $('#b2').disabled=true; if($('#h2')) $('#h2').disabled=true; if($('#b3')) $('#b3').disabled=true; if($('#h3')) $('#h3').disabled=true;
- renderSlots(e); $$('#slots input,#slots select',card()).forEach(x=>x.disabled=true);
+ renderSlots(e); $$('#slots input,#slots select,#slots .sign-btn',card()).forEach(x=>x.disabled=true);
  if(!$('#m1').classList.contains('bad')){ $('#m1').className='msg'; $('#m1').textContent='Показано решение.'; }
- $('#sb2').classList.add('done'); $('#sb3').classList.add('done');
+ $('#sb2').classList.add('done'); $('#sb3').classList.add('done');syncFsuStep(e);
 }
 
+function requestFsuHint(e,trigger,action){
+ if(e.fin)return;
+ if(e.hint!=='нет'){action();return}
+ confirmTrainingAction('Открыть подсказку?','Использование подсказки будет отмечено в отчёте для учителя. Задание можно решить самостоятельно.','Открыть подсказку',action,trigger);
+}
+function showWorkedDialog(title,html,action,trigger){
+ const dialog=E('dialog','training-dialog worked-dialog');dialog.setAttribute('aria-labelledby','worked-title');
+ const h=E('h2','','');h.id='worked-title';h.textContent=title;
+ const content=E('div','worked-content',html),actions=E('div','dialog-actions'),done=E('button','btn fill','');
+ done.type='button';done.textContent=action;actions.append(done);dialog.append(h,content,actions);card().append(dialog);
+ done.onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{dialog.remove();if(trigger?.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ dialog.showModal();
+}
+function confirmTrainingAction(title,description,action,onConfirm,trigger){
+ const dialog=E('dialog','training-dialog');dialog.id='training-confirm';
+ dialog.setAttribute('aria-labelledby','training-dialog-title');dialog.setAttribute('aria-describedby','training-dialog-description');
+ const h=E('h2','','');h.id='training-dialog-title';h.textContent=title;
+ const desc=E('p','','');desc.id='training-dialog-description';desc.textContent=description;
+ const actions=E('div','dialog-actions'),cancel=E('button','btn sec','Отмена'),confirm=E('button','btn fill','');
+ confirm.textContent=action;cancel.type=confirm.type='button';cancel.autofocus=true;actions.append(cancel,confirm);dialog.append(h,desc,actions);
+ card().append(dialog);
+ let accepted=false;
+ cancel.onclick=()=>dialog.close();
+ confirm.onclick=()=>{accepted=true;dialog.close()};
+ dialog.addEventListener('close',()=>{dialog.remove();if(accepted)onConfirm();else if(trigger.isConnected)trigger.focus({preventScroll:true})},{once:true});
+ dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()});
+ dialog.showModal();
+}
+function offerFsuSolution(e){
+ const html=$('#sol').innerHTML,btn=E('button','btn sec','Разбор решения');
+ btn.type='button';$('#bh').replaceWith(btn);
+ const open=()=>showWorkedDialog('Разбор решения',html,'Вернуться к заданию',$('#nx'));
+ btn.onclick=open;open();
+}
 function finish(e,st){
  if(e.fin) return; e.fin=1; e.st=st; e.ms=elTime(e); e.last = e.last && e.last!=='—' ? e.last : (st==='верно'?e.slots.answer:'—');
  // lock
  $$('.choice',card()).forEach(b=>b.disabled=true);
  ['#ina','#inb','#b2','#h2','#b3','#h3','#bs','#bk'].forEach(id=>{const x=$(id); if(x) x.disabled=true;});
- $$('#slots input,#slots select',card()).forEach(x=>x.disabled=true);
+ $$('#slots input,#slots select,#slots .sign-btn',card()).forEach(x=>x.disabled=true);
  S.res[S.i]={expr:e.expr,ans:e.last,formula:e.formula.name,dir:e.direction==='expand'?'раскрытие':'разложение',att:e.att,ms:e.ms,hint:e.hint,st:e.st,level:S.level};
- const act=$('#act'); act.innerHTML=`<button class="btn fill" id="nx">${S.i+1<S.n?'Дальше':'Показать отчёт'}</button>`; $('#nx').onclick=()=>{S.i++; if(S.i>=S.n){S.done=1; go(5)} else {S.cur=null; render();const title=$('h2',card());title.tabIndex=-1;title.focus()}}; $('#nx').focus();
+ const primary=$('#fsu-primary-actions'),next=E('button','btn fill',S.i+1<S.n?'Дальше':'Показать отчёт');next.id='nx';next.type='button';primary.querySelectorAll('.row').forEach(row=>row.hidden=true);$('#bh').disabled=true;primary.append(next); $('#nx').onclick=()=>{S.i++; if(S.i>=S.n){S.done=1; go(5)} else {S.cur=null; render();const title=$('h2',card());title.tabIndex=-1;title.focus({preventScroll:true})}}; $('#nx').focus({preventScroll:true});
  save();
 }
 
@@ -829,29 +1210,33 @@ function report(){
  const trouble=[...new Set(retry.map(t=>t.formula.name))];
  const mistakes=S.list.flatMap((t,i)=>(t.errors||[]).map(x=>`<li>№ ${i+1}, шаг ${x.step}: <span class="mono">${esc(x.answer)}</span></li>`));
  card().innerHTML=`<h2>Отчёт</h2>
- <div class="summary"><strong>${ok.length} из ${R.length} верно</strong><span>Без неверных попыток — ${first}</span></div>
- <p><b>Ник:</b> ${esc(S.name)}<br><b>Дата:</b> ${new Date().toLocaleDateString('ru-RU')}<br><b>Тема:</b> Формулы сокращённого умножения<br><b>Уровень:</b> ${S.level} (${LEVELS[S.level]||''})<br><b>Направление:</b> ${MODES[S.mode]||S.mode}<br><b>Заданий:</b> ${R.length}</p>
- <table><thead><tr>${lb.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>
+ <div class="summary"><div class="summary-result"><strong>${ok.length} из ${R.length} верно</strong><span>Без неверных попыток — ${first}</span></div><button class="btn report-print noprint" onclick="window.print()">Сохранить PDF</button></div>
+ <dl class="report-meta"><div><dt>Ник</dt><dd>${esc(S.name)}</dd></div><div><dt>Дата</dt><dd>${new Date().toLocaleDateString('ru-RU')}</dd></div><div><dt>Тема</dt><dd>Формулы сокращённого умножения</dd></div><div><dt>Уровень</dt><dd>${S.level} (${LEVELS[S.level]||''})</dd></div><div><dt>Направление</dt><dd>${MODES[S.mode]||S.mode}</dd></div><div><dt>Заданий</dt><dd>${R.length}</dd></div></dl>
+ <table class="report-table"><thead><tr>${lb.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>
  ${R.map((x,i)=>[i+1,'<span class="mono">'+esc(x.expr)+'</span>',esc(x.ans),esc(x.formula),esc(x.dir),x.att,tm(x.ms),esc(x.hint),esc(x.st)]).map(r=>'<tr>'+r.map((c,j)=>`<td data-label="${lb[j]}">${c}</td>`).join('')+'</tr>').join('')}
  </tbody></table>
+ <div class="report-mobile">${R.map((x,i)=>`<details class="report-item"><summary><span class="report-index">${i+1}</span><span class="report-problem">${esc(x.expr)}</span><span class="report-status">${esc(x.st)}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="m7 10 5 5 5-5"/></svg></summary><dl><div class="wide"><dt>Ответ</dt><dd>${esc(x.ans)}</dd></div><div class="wide"><dt>Формула</dt><dd>${esc(x.formula)}</dd></div><div><dt>Действие</dt><dd>${esc(x.dir)}</dd></div><div><dt>Попыток</dt><dd>${x.att}</dd></div><div><dt>Время</dt><dd>${tm(x.ms)}</dd></div><div><dt>Подсказка</dt><dd>${esc(x.hint)}</dd></div></dl></details>`).join('')}</div>
  <p>Образец/подсказка: <b>${R.filter(x=>x.hint==='подсказка'||x.hint==='образец').length}</b>, показано решение: <b>${R.filter(shown).length}</b><br>общее время: <b>${tm(R.reduce((s,x)=>s+x.ms,0))}</b></p>
  <h3>По формулам</h3>
- <table><thead><tr><th>Формула</th><th>Заданий</th><th>Верно</th><th>Подсказки</th><th>Показ решения</th></tr></thead><tbody>
+ <table class="formula-stats"><thead><tr><th>Формула</th><th>Заданий</th><th>Верно</th><th>Подсказки</th><th>Показ решения</th></tr></thead><tbody>
  ${Object.values(byF).filter(x=>x.total>0).map(x=>`<tr><td data-label="Формула">${esc(x.name)}</td><td data-label="Заданий">${x.total}</td><td data-label="Верно">${x.ok}</td><td data-label="Подсказки">${x.hint}</td><td data-label="Показ решения">${x.shown}</td></tr>`).join('') || '<tr><td data-label="Формула" colspan="5">Пока нет данных.</td></tr>'}
  </tbody></table>
  ${mistakes.length?`<h3>Ошибочные ответы</h3><ul>${mistakes.join('')}</ul>`:''}
  ${retry.length?`<div class="q"><p><b>Что повторить:</b> ${trouble.map(esc).join('; ')}.</p><p>Новых заданий: ${retry.length}. Сохранятся формулы и направления заданий с ошибками, пропусками или показом решения.</p><button class="btn noprint" id="retry">Поработать над ошибками</button></div>`:''}
- <div class="leg"><b>Легенда для учителя</b><ul>
+ <details class="leg report-legend"><summary>Легенда для учителя</summary><div class="legend-content"><ul>
  <li><b>Ответ</b> — принятый ответ ученика. Ошибочные ответы указаны отдельно по шагам.</li>
  <li><b>Попыток</b> — количество неверных проверок и неверных выборов формулы (по всем шагам).</li>
  <li><b>Подсказка</b>: нет / подсказка / образец (пример на похожем задании, без ответа) / решение.</li>
  <li><b>Итог</b>: верно; неверно; не решено — показано решение; пропущено.</li>
  <li>Задания с показом решения не считаются верно решёнными.</li>
- </ul></div>
- <div class="noprint" style="margin-top:14px"><button class="btn fill" onclick="window.print()">Сохранить PDF</button><button class="btn sec" data-go="3">Начать заново</button></div>`;
+ </ul></div></details>
+ <div class="noprint report-bottom"><button class="btn sec" data-go="3">Начать заново</button></div>`;
  if(retry.length) $('#retry').onclick=()=>startRound(retry,true);
 }
 
+let printLegendWasOpen=false;
+window.addEventListener('beforeprint',()=>{const d=document.querySelector('.report-legend');if(d){printLegendWasOpen=d.open;d.open=true}});
+window.addEventListener('afterprint',()=>{const d=document.querySelector('.report-legend');if(d)d.open=printLegendWasOpen});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save(); else if(S.step===4&&S.cur&&!S.cur.fin) S.cur.t0=Date.now();});
 addEventListener('pagehide',save);
 load();
