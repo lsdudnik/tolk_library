@@ -98,8 +98,11 @@ body.material-page {
   color: var(--material-ink-soft);
 }
 .mark { font-size: var(--fs-meta); }
-.material button.selected { border: 3px solid; }
-.material button.related { border: 3px dashed; }
+:is(#view, #results) button:is(.selected, .related) {
+  border: 3px solid currentColor;
+  padding: calc(.5rem - 2px) calc(.875rem - 2px);
+}
+:is(#view, #results) button.related { border-style: dashed; }
 .material button.match { text-decoration: underline; text-underline-offset: .18em; }
 #card {
   width: min(34rem, calc(100% - 1.5rem));
