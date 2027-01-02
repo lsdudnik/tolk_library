@@ -72,14 +72,16 @@ h1{
   letter-spacing:-.04em;
 }
 .controls{
+  width:100%;
   display:flex;
-  flex-wrap:wrap;
   gap:8px;
   align-items:center;
   font:500 13px/1.4 var(--body);
 }
 .legend{
   display:flex;
+  flex:1;
+  flex-wrap:wrap;
   gap:12px;
   align-items:center;
   color:var(--muted);
@@ -118,17 +120,10 @@ h1{
   color:#FFFFFF;
 }
 
-.cols-3{
+.cols-3,.cols-2{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  align-items:start;
-}
-.cols-2{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  align-items:start;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
 }
 .col-head{
   font:600 13px var(--mono);
@@ -143,6 +138,14 @@ h1{
   margin-bottom:10px;
 }
 .stack{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  align-items:start;
+  gap:10px;
+}
+.card-column{
+  container-type:inline-size;
   display:flex;
   flex-direction:column;
   gap:9px;
@@ -200,7 +203,9 @@ h1{
   align-items:center;
   gap:6px;
   flex-shrink:0;
+  max-width:45%;
 }
+.tag-wrap:empty{display:none}
 .tag{
   font:600 11px var(--mono);
   padding:3px 8px;
@@ -245,7 +250,7 @@ h1{
 .pron{
   font:600 13px var(--body);
   color:var(--slate);
-  min-width:52px;
+  min-width:5.6em;
 }
 .v-txt{font-weight:600}
 .irr{color:var(--orange);font-weight:600}
@@ -323,6 +328,16 @@ h1{
   align-items:center;
   gap:8px;
   flex-wrap:wrap;
+}
+@container (min-width:620px){
+  .forms:has(> :nth-child(6):last-child){
+    grid-template:repeat(3,auto) / repeat(2,minmax(0,1fr));
+    grid-auto-flow:column;
+    column-gap:24px;
+  }
+  .phrases-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-row{justify-content:flex-start}
+  .b-actions{justify-content:flex-start;gap:16px}
 }
 .btn-say{
   min-height:40px;
@@ -413,10 +428,12 @@ dialog::backdrop{
 }
 .f-row-2{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
-@media (max-width:520px){.f-row-2{grid-template-columns:1fr}}
+.f-grid,.f-grid > *,.f-row-2 > *,.fe-line > *{min-width:0}
+.editor-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px}
+.fe-line input,.fe-line select{padding-inline:6px}
 label.field{
   display:flex;
   flex-direction:column;
@@ -446,7 +463,7 @@ input[type="text"]:focus, select:focus{
 }
 .fe-line{
   display:grid;
-  grid-template-columns:minmax(48px,56px) minmax(0,1fr) minmax(96px,118px);
+  grid-template-columns:108px minmax(0,1fr) 158px;
   gap:7px;
   align-items:center;
 }
@@ -483,29 +500,31 @@ input:focus-visible,select:focus-visible,
 }
 
 @media(max-width:760px){
-  .cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{flex-wrap:wrap}
+  .legend{flex-basis:100%;gap:6px 10px}
+  .controls .btn-pill{flex:1 1 auto}
 }
 @media(max-width:640px){
   body{padding:12px 14px 28px}
   .dict-header{align-items:flex-start}
   .controls{width:100%;gap:8px}
-  .legend{flex-wrap:wrap;gap:6px 10px}
   .col-head{font-size:12px;letter-spacing:.04em;padding:7px 9px}
   .b-head{padding:10px 12px;gap:8px}
   .b-title{font-size:18px}
   .b-gloss{font-size:12px}
   .b-body{padding:3px 12px 12px}
   .form-row{font-size:var(--fs-body)}
-  .pron{min-width:44px;font-size:12px}
+  .pron{font-size:12px}
   .sec-title{font-size:16px}
   .sec-title small{font-size:var(--fs-hint)}
 }
 @media(max-width:520px){
-  .cols-3,.cols-2{grid-template-columns:minmax(0,1fr)}
+  .dict-header .divider{display:none}
+  .dict-header .level{display:block}
   .dict-header{gap:10px;margin-bottom:18px}
   h1{font-size:clamp(24px,7vw,32px)}
   .controls{align-items:stretch}
-  .legend{width:100%;font-size:12px}
+  .legend{font-size:12px}
   .btn-pill{flex:1 1 auto;min-height:42px}
   .col-head{font-size:var(--fs-hint)}
   .tag{font-size:10px}
@@ -518,28 +537,74 @@ input:focus-visible,select:focus-visible,
   .note,.ex{font-size:var(--fs-hint)}
   .btn-say,.btn-del{min-height:42px}
   .f-row-2{grid-template-columns:1fr}
-  .fe-line{grid-template-columns:44px minmax(0,1fr) 88px;gap:5px}
+  .fe-line{grid-template-columns:108px minmax(0,1fr);gap:5px}
+  .fe-line .fe-val{grid-row:2;grid-column:1/-1}
+  .fe-line + .fe-line{padding-top:6px;border-top:1px solid var(--line)}
+  .m-foot > div{width:100%}
   .f-grid{font-size:var(--fs-hint)}
   .m-foot{align-items:stretch}
   .m-tools{width:100%}
   .m-tools .btn-xs{flex:1 1 auto}
-  .m-foot > .btn-pill{flex:1 1 auto}
+  .m-foot .btn-pill{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .guide,.lookup{width:100%;min-width:0}
-.guide details{border-bottom:1px solid var(--line);padding:8px 0}
-.guide summary{font-weight:500;cursor:pointer}
+.guide,.guide details{border-bottom:1px solid var(--line)}
+.guide details:last-child{border-bottom:0}
+.guide summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:44px;
+  padding:8px 2px 8px 0;
+  font-weight:500;
+  cursor:pointer;
+  text-wrap:pretty;
+}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{
+  content:"";
+  flex:none;
+  width:8px;
+  height:8px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.guide[open] > summary::after,.guide details[open] > summary::after{transform:translateY(2px) rotate(225deg)}
+.guide[open] > summary{border-bottom:1px solid var(--line)}
 .guide p{max-width:74ch;margin:8px 0}
 .guide table{border-collapse:collapse;font-size:var(--fs-hint);width:100%;max-width:40rem}
 .guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:5px 2px}
-.lookup{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:var(--fs-hint)}
-.lookup label{width:100%}
-.lookup input,.lookup select{flex:1 1 220px;min-width:0;font-size:var(--fs-body)}
-.lookup input{flex-grow:2}
-.lookup #matches{flex-basis:100%}
+.lookup{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,30%) auto;
+  gap:8px;
+  font-size:var(--fs-hint);
+}
+.lookup label{grid-column:1;grid-row:1}
+.lookup input,.lookup select{min-width:0;font-size:var(--fs-body)}
+.lookup #matches{grid-row:1;grid-column:2/-1;text-align:right}
+@media(min-width:741px){.lookup #matches.empty{grid-row:3;grid-column:1/-1;text-align:left}}
 .cols-3[hidden],.cols-2[hidden],.sec-title[hidden]{display:none}
 .b-head,.b-body{overflow-wrap:anywhere}
-@media(max-width:480px){.guide table{font-size:var(--fs-meta)}}
+@media(max-width:740px){
+  .lookup{grid-template-columns:minmax(0,1fr) auto}
+  .lookup input,.lookup label,.lookup #matches{grid-column:1/-1;grid-row:auto;text-align:left}
+}
+@media(max-width:480px){
+  .guide table{font-size:var(--fs-meta)}
+  /* При увеличении текста кнопка и логотип могут занять две строки. */
+  #site-header .site-header-right{flex-wrap:wrap;justify-content:flex-end}
+  #site-header .site-copy-link{flex:1 1 min-content;justify-content:center}
+}
+@media(max-width:370px){
+  .lookup select{grid-column:1/-1}
+  .lookup #matches{grid-column:1;grid-row:4;align-self:center}
+  .lookup button{grid-column:2;grid-row:4;align-self:center;min-height:44px}
+  .fe-line{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
@@ -581,8 +646,9 @@ input:focus-visible,select:focus-visible,
 </noscript>
 
 <header class="dict-header">
-  <h1 lang="es">Verbos españoles · A1 · Presente</h1>
-  <div class="guide" data-embed-workspace>
+  <h1 lang="es">Verbos españoles <span class="divider">· </span><span class="level">A1 · Presente</span></h1>
+  <details class="guide" data-embed-workspace>
+    <summary>Правила и примеры</summary>
     <details>
       <summary>Как выбрать форму в настоящем времени</summary>
       <p>Presente описывает то, что происходит сейчас или регулярно. <i lang="es">Trabajo en casa.</i> — Я работаю дома. По окончанию понятно, кто говорит, поэтому <i lang="es">yo</i> можно опустить.</p>
@@ -614,7 +680,7 @@ input:focus-visible,select:focus-visible,
       <p><b>Hay</b> сообщает, что что-то есть. <i lang="es">¿Hay un banco cerca?</i> — Поблизости есть банк? <i lang="es">Hay dos bancos.</i> — Есть два банка. Когда уже понятно, о каких банках речь, спросите <i lang="es">¿Dónde están los bancos?</i> — Где эти банки?</p>
     </details>
     <details>
-      <summary>Me llamo, me levanto — как обращаться с -se</summary>
+      <summary>Me llamo, me levanto — как обращаться с&nbsp;‑se</summary>
       <p>У глаголов на <b>-se</b> местоимение меняется вместе с лицом и встаёт перед личной формой. <i lang="es">Me llamo Ana.</i> — Меня зовут Ана. <i lang="es">¿Cómo se llama usted?</i> — Как вас зовут?</p>
       <p>Сравните <i lang="es">me lavo, te lavas, se lava, nos lavamos, os laváis, se lavan</i> — я умываюсь, ты умываешься и так далее. Отрицание ставьте перед местоимением. <i lang="es">No me levanto temprano.</i> — Я не встаю рано.</p>
       <p>С инфинитивом возможны два варианта. <i lang="es">Quiero levantarme.</i> И <i lang="es">Me quiero levantar.</i> Оба означают «Я хочу встать».</p>
@@ -631,7 +697,7 @@ input:focus-visible,select:focus-visible,
       <p><b>Tener que</b> указывает, кому нужно что-то сделать. <i lang="es">Tengo que salir.</i> — Мне нужно выйти. Для общего правила подходит <b>hay que</b>. <i lang="es">Hay que pagar aquí.</i> — Здесь нужно платить.</p>
       <p>Сравните направление и план. <i lang="es">Voy a la tienda.</i> — Я иду в магазин. <i lang="es">Voy a comprar pan.</i> — Я собираюсь купить хлеб. Перед вторым глаголом сохраняйте <b>a</b>.</p>
     </details>
-  </div>
+  </details>
   <div class="lookup">
     <label for="lookup">Поиск по глаголу, форме или переводу</label>
     <input type="text" id="lookup" placeholder="Например, ir, voy или идти" autocomplete="off">
@@ -722,7 +788,7 @@ input:focus-visible,select:focus-visible,
       </div>
 
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <div class="editor-heading">
           <span>Формы при раскрытии</span>
           <button type="button" class="btn-xs" id="autoFillBtn">Автозаполнить по окончанию</button>
         </div>
@@ -1597,9 +1663,35 @@ function addCard(container, item) {
   const card = createBubble(item);
   const keys = [item.inf, item.gloss, ...(item.forms || []).map(row => row[1])];
   for (const phrase of item.phrases || []) keys.push(phrase.es, phrase.ru);
-  cards.push({card, item, keys: keys.map(normalize)});
-  container.appendChild(card);
+  cards.push({card, item, container, keys: keys.map(normalize)});
 }
+
+// Разделяем алфавитный список на равные колонки. Раскрытие карточки
+// сдвигает только соседей снизу и не меняет распределение по колонкам.
+const wide = matchMedia("(min-width: 1000px)");
+const medium = matchMedia("(min-width: 650px)");
+function layoutCards() {
+  const focused = document.activeElement;
+  for (const stack of document.querySelectorAll(".stack")) {
+    const visible = cards.filter(({container, card}) => container === stack && !card.hidden).map(entry => entry.card);
+    stack.parentElement.hidden = !visible.length;
+    const maxColumns = wide.matches && stack.closest("#conjugations") ? 3 : medium.matches ? 2 : 1;
+    const count = Math.min(maxColumns, visible.length);
+    const columns = [];
+    for (let i = 0; i < count; i++) {
+      const column = document.createElement("div");
+      column.className = "card-column";
+      const start = Math.ceil(i * visible.length / count);
+      const end = Math.ceil((i + 1) * visible.length / count);
+      column.append(...visible.slice(start, end));
+      columns.push(column);
+    }
+    stack.replaceChildren(...columns);
+  }
+  if (focused?.closest(".bubble")) focused.focus({preventScroll:true});
+}
+wide.addEventListener("change", layoutCards);
+medium.addEventListener("change", layoutCards);
 
 function filterCards() {
   const query = normalize(lookup.value);
@@ -1617,16 +1709,16 @@ function filterCards() {
     if (!card.hidden) count++;
     else if (card.classList.contains("open")) toggleBubble(card);
   }
-  for (const stack of document.querySelectorAll(".stack")) {
-    stack.parentElement.hidden = !stack.querySelector(".bubble:not([hidden])");
-  }
+  layoutCards();
   for (const section of document.querySelectorAll("#conjugations, .cols-2")) {
     section.hidden = !section.querySelector(".bubble:not([hidden])");
   }
   const noPhrases = document.querySelector(".cols-2").hidden;
   document.querySelector(".sec-title").hidden = noPhrases;
   document.querySelector("hr.sep").hidden = noPhrases || document.getElementById("conjugations").hidden;
-  document.getElementById("matches").textContent = count ? "Найдено карточек — " + count :
+  const matches = document.getElementById("matches");
+  matches.classList.toggle("empty", !count);
+  matches.textContent = count ? "Найдено карточек — " + count :
     "Карточек нет. Измените запрос или сбросьте фильтры.";
 }
 
