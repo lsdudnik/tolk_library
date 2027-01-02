@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
+  const storage = window.tolkBoardStorage || window.localStorage;
   const STORAGE_KEY = "tolk-zauchka-v1";
   const LANG_PREF_KEY = "tolk-zauchka-lang-v1";
   const screens = ["lang-screen", "entry-screen", "review-screen", "study-screen"];
@@ -34,8 +35,8 @@
   let matchState = null;
 
   const safeParse = (value, fallback) => { try { return JSON.parse(value) ?? fallback; } catch { return fallback; } };
-  const loadStore = () => safeParse(localStorage.getItem(STORAGE_KEY), { sets: [] });
-  const saveStore = (store) => localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  const loadStore = () => safeParse(storage.getItem(STORAGE_KEY), { sets: [] });
+  const saveStore = (store) => storage.setItem(STORAGE_KEY, JSON.stringify(store));
   const normalize = (s) => String(s || "").trim().replace(/\s+/g, " ");
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function stripListMarkers(text) {
@@ -114,7 +115,7 @@
     screens.forEach(s => $("#" + s).hidden = s !== id);
     const stepMap = { "lang-screen": 0, "entry-screen": 1, "review-screen": 2, "study-screen": 3 };
     setStep(stepMap[id] ?? 0);
-    if (embedWorkspace && !document.fullscreenElement) {
+    if (embedWorkspace && !document.fullscreenElement && !document.documentElement.classList.contains("site-board")) {
       history.replaceState(history.state, "", `#s${stepMap[id] + 1}`);
       const top = Math.round(window.scrollY + embedWorkspace.getBoundingClientRect().top);
       document.documentElement.style.setProperty("--embed-workspace-top", top + "px");
@@ -133,7 +134,7 @@
 
   // --- Шаг 00: Выбор языка ---
   function initLanguages() {
-    const savedPref = safeParse(localStorage.getItem(LANG_PREF_KEY), null);
+    const savedPref = safeParse(storage.getItem(LANG_PREF_KEY), null);
     if (savedPref?.sourceLang && savedPref?.targetLang) {
       sourceLang = savedPref.sourceLang;
       targetLang = savedPref.targetLang;
@@ -190,7 +191,7 @@
   function syncLanguageUI() {
     $("#source-lang").value = sourceLang;
     $("#target-lang").value = targetLang;
-    localStorage.setItem(LANG_PREF_KEY, JSON.stringify({ sourceLang, targetLang }));
+    storage.setItem(LANG_PREF_KEY, JSON.stringify({ sourceLang, targetLang }));
 
     document.querySelectorAll(".lang-card").forEach(card => {
       card.classList.toggle("selected", card.dataset.code === sourceLang && targetLang === "ru");
@@ -213,6 +214,7 @@
     const area = $(areaId), list = $(listId);
     if (!area || !list) return;
     area.hidden = !store.sets.length;
+    if (storage.persistent === false) area.querySelector("h3").textContent = "Наборы до закрытия доски";
     list.innerHTML = "";
     store.sets.forEach(set => {
       const langBadge = set.sourceLang && set.targetLang

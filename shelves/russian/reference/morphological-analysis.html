@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script src="/assets/js/board-mode.js" data-board-layout="material" data-board-title="Морфологический разбор слова" data-board-host="main.material" data-board-hide="main &gt; h1.material-title"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#D8D6C9">
@@ -1070,6 +1071,8 @@ function go(i, source = 'navigation') {
   if(source!=='initial') {
     const h=stage.querySelector('h2');h.focus({preventScroll:true});
     const r=h.getBoundingClientRect(), toolbar=document.getElementById('workspace-tools').getBoundingClientRect();
+    const board=h.closest(".site-board-scroll");
+    if(board&&!document.fullscreenElement){board.scrollTo({top:0,behavior:"instant"});return}
     if(r.top<Math.max(0,toolbar.bottom)||r.bottom>innerHeight) {
       // Только явный переход к разделу, не раскрытие шага или ответ.
       if(document.fullscreenElement===workspace)workspace.scrollTo({top:0,behavior:'instant'});

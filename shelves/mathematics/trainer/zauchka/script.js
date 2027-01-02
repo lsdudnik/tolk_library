@@ -668,7 +668,7 @@ window.addEventListener("storage", event => {
 });
 
 // Align a short embedded setup even if the shared shell ran before the fonts settled.
-if (new URLSearchParams(location.search).get("embed") === "1" && !location.hash) {
+if (new URLSearchParams(location.search).get("embed") === "1" && !location.hash && !document.documentElement.classList.contains("site-board")) {
   const workspace = byId("app");
   let interacted = false;
   for (const event of ["pointerdown", "keydown", "wheel"]) {

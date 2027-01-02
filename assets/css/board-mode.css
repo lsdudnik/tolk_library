@@ -1,0 +1,319 @@
+/* Board rules apply only to screens; embedded printing keeps the material print layout. */
+@media screen {
+/* This stylesheet is requested only in explicit embed mode or in a frame. */
+html.site-board {
+  min-height: 100%;
+  scroll-padding-top: 48px;
+}
+html.site-board body {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+html.site-board .site-board-bar {
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  color: #303236;
+  font: 500 14px/1.3 Geologica, sans-serif;
+}
+html.site-board .site-board-bar span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html.site-board .site-board-bar a {
+  color: #303236;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+html.site-board .site-board-bar a:focus-visible {
+  outline: 2px solid #4B607F;
+  outline-offset: 2px;
+}
+html.site-board .site-board-intro { display: none !important; }
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) {
+  width: calc(100% - 16px);
+  margin: 8px auto 12px;
+  gap: 8px;
+}
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) .card {
+  min-height: 0;
+  padding: 16px;
+}
+html.site-board[data-board-layout="trainer"] main {
+  width: calc(100% - 16px);
+  max-width: none;
+  margin: 8px auto 12px;
+}
+html.site-board[data-board-layout="prepositions"] main.w {
+  width: calc(100% - 16px);
+  max-width: none;
+  margin: 8px auto 12px;
+}
+
+/* The frame itself stays stationary; only the explicitly chosen working area
+   scrolls if all lesson content cannot fit at its natural size. */
+html.site-board.site-board-ready {
+  height: 100%;
+  overflow: hidden;
+}
+html.site-board.site-board-ready body {
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+html.site-board.site-board-ready .site-board-bar {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1;
+}
+html.site-board.site-board-ready .site-board-host {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+}
+html.site-board.site-board-ready .site-board-scroll {
+  min-height: 0 !important;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding: 12px;
+  scrollbar-width: thin;
+}
+html.site-board[data-board-layout="scenes"] .site-board-host:not(.tm) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  max-height: none;
+  margin: 8px auto;
+  align-items: stretch;
+  align-content: stretch;
+}
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) > .main {
+  min-height: 0 !important;
+  max-height: none;
+  min-width: 0;
+  height: auto;
+  padding: 0 2px 6px;
+}
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) > #nav {
+  min-height: 0;
+  max-height: 100%;
+  align-self: start;
+  margin-top: 0;
+}
+@media (max-width: 1024px) {
+  html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+@media (min-width: 1025px) {
+  html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) > #nav {
+    overflow-y: auto;
+  }
+}
+html.site-board[data-board-layout="trainer"] main.site-board-host,
+html.site-board[data-board-layout="prepositions"] main.site-board-host {
+  width: 100%;
+  max-width: none;
+  padding: 8px;
+}
+html.site-board .site-board-bar a { gap: 3px; }
+html.site-board .site-board-bar a svg { flex: none; }
+html.site-board[data-board-layout="material"] .site-board-host {
+  width: 100%;
+  max-width: none;
+  padding: 8px 12px;
+}
+html.site-board[data-board-layout="review"] .scene-bar {
+  flex: 0 0 auto;
+  width: calc(100% - 16px);
+  padding-block: 4px;
+}
+html.site-board[data-board-layout="review"] main.site-board-host {
+  width: calc(100% - 16px);
+  padding-block: 8px;
+  margin-inline: auto;
+  gap: 12px;
+}
+html.site-board[data-board-layout="review"] .trainer-footer {
+  flex: 0 0 auto;
+  width: calc(100% - 16px);
+  padding-block: 4px 8px;
+}
+@media (max-width: 560px) {
+  html.site-board[data-board-layout="review"] .trainer-footer span { min-height: 0; }
+}
+html.site-board[data-board-layout="trainer"] .setup-group { gap: 6px; }
+html.site-board[data-board-layout="trainer"] #scene0 > .panel:first-child {
+  padding: 12px;
+  gap: 10px;
+}
+html.site-board[data-board-layout="trainer"] #scene0 .setup-group { padding-block: 8px; }
+html.site-board[data-board-layout="trainer"] #scene0 .settings-aside { gap: 8px; }
+html.site-board[data-board-layout="trainer"] #scene0 .settings-aside .panel { padding-block: 4px; }
+@media (min-width: 680px) {
+  html.site-board[data-board-layout="trainer"] #scene0:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 27%);
+    gap: 10px;
+  }
+}
+/* Ecosystems uses grouped navigation rather than the numbered horizontal rail. */
+@media (max-width: 1024px) {
+  html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) > #nav:has(.nav-group) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 4px;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:has(.nav-group) .nav-toggle {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 44px;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:has(.nav-group) .nav-group {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:has(.nav-group) .nav-group-title {
+    display: none;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:has(.nav-group) .nav-list {
+    flex-direction: row;
+    gap: 4px;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:has(.nav-group) .nav-item {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+html.site-board.site-board-ready body { position: relative; }
+html.site-board.site-board-ready { scrollbar-gutter: auto; }
+
+@media (max-width: 720px) {
+  html.site-board main.site-board-host:has(.search-panel #q) { padding-inline: 16px; }
+}
+
+html.site-board[data-board-layout="quest"] main#quest-page {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px;
+}
+
+/* A short reference behaves like a board widget: topics and scene navigation
+   stay visible and only the current lesson scrolls. */
+html.site-board[data-board-layout="prepositions"] main.w.site-board-host {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 4px 8px 6px;
+}
+html.site-board[data-board-layout="prepositions"] .w > [data-embed-workspace] {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 4px;
+}
+html.site-board[data-board-layout="prepositions"] .scene-header {
+  position: relative;
+  padding: 0;
+}
+html.site-board[data-board-layout="prepositions"] .scene-header h1 { display: none; }
+html.site-board[data-board-layout="prepositions"] section.site-board-scroll {
+  padding: 12px;
+  min-width: 0;
+}
+html.site-board[data-board-layout="prepositions"] .w > [data-embed-workspace] > .row {
+  margin: 0;
+  justify-content: space-between;
+}
+html.site-board[data-board-layout="prepositions"] section .g { margin: 12px 0; gap: 12px; }
+html.site-board[data-board-layout="trainer"] #scene0 .trainer-settings .setup-group {
+  padding-block: 6px;
+}
+html.site-board[data-board-layout="trainer"] #scene0 .trainer-settings .setup-footer {
+  padding-top: 8px;
+}
+html.site-board[data-board-layout="trainer"] #scene0 .trainer-settings .setup-title { margin-bottom: 4px; }
+html.site-board[data-board-layout="trainer"] #scene0 > .panel.trainer-settings { gap: 0; }
+
+@media (max-width: 1024px) {
+  html.site-board[data-board-layout="scenes"] #nav:not(.collapsed) #nl {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    min-width: 0;
+    padding: 2px;
+  }
+  html.site-board[data-board-layout="scenes"] #nav:not(.collapsed) #nl button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
+/* Keep genuine scene controls reachable while the lesson itself scrolls. */
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) .card > :is(.pn, .trainer-footer, .scene-footer) {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--card, var(--paper, #F5F5F5));
+  padding-block: 6px;
+  margin-top: 8px;
+}
+html.site-board[data-board-layout="scenes"] .tm:not(:fullscreen) > .site-board-scroll {
+  scroll-padding-bottom: 88px;
+}
+
+@media (min-width: 681px) and (max-height: 600px) {
+  html.site-board[data-board-layout="quest"] #start-screen.card,
+  html.site-board[data-board-layout="quest"] #game-container:has(#start-screen.active) { padding: 14px 16px; }
+  html.site-board[data-board-layout="quest"] #start-screen .quest-kicker { margin-bottom: 6px; }
+  html.site-board[data-board-layout="quest"] #start-screen h1 { font-size: 28px; }
+  html.site-board[data-board-layout="quest"] #start-screen .intro-text { margin-block: 8px; line-height: 1.5; }
+  html.site-board[data-board-layout="quest"] #start-screen .start-topics,
+  html.site-board[data-board-layout="quest"] #start-screen .start-meta { margin-bottom: 10px; }
+  html.site-board[data-board-layout="quest"] #start-screen .start-meta > div { padding: 6px 8px; }
+  html.site-board[data-board-layout="quest"] #game-sidebar { min-height: 360px; }
+  html.site-board[data-board-layout="quest"] #save-status:empty { min-height: 0; margin: 0; }
+}
+
+}
+@media print { html.site-board .site-board-bar { display: none; } }

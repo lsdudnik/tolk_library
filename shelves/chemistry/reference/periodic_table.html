@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script src="/assets/js/board-mode.js" data-board-layout="material" data-board-title="Периодическая таблица" data-board-host="main.material" data-board-hide="main &gt; h1.material-title, main &gt; .table-brand"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -1019,7 +1020,8 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
   }
   let ownFullscreen=false,screenPosition=null;
   $("fullscreen").addEventListener("click",async()=>{
-    screenPosition={left:scrollBox.scrollLeft,top:scrollBox.scrollTop,x:window.scrollX,y:window.scrollY};
+    const board=scrollBox.closest(".site-board-scroll");
+    screenPosition={left:scrollBox.scrollLeft,top:scrollBox.scrollTop,x:window.scrollX,y:window.scrollY,board,boardTop:board?.scrollTop};
     screenView.append(scrollBox);updateScreen();screenView.showModal();
     if(!document.fullscreenElement&&document.fullscreenEnabled){
       try{await document.documentElement.requestFullscreen();ownFullscreen=true}
@@ -1037,7 +1039,8 @@ Og|Оганесон|(294)|+7p6||`.split("\n").map((l,i)=>{const[s,n,m,c,o,e]=l.s
     function restore(){
       if(!position||screenPosition||screenView.open)return;
       scrollBox.scrollTo({left:position.left,top:position.top,behavior:"instant"});
-      window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
+      if(position.board)position.board.scrollTo({top:position.boardTop,behavior:"instant"});
+      else window.scrollTo({left:position.x,top:position.y,behavior:"instant"});
     }
     const exiting=ownFullscreen&&document.fullscreenElement?document.exitFullscreen():null;
     ownFullscreen=false;restore();

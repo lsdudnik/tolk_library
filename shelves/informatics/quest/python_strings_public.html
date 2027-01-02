@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script src="/assets/js/board-mode.js" data-board-layout="quest" data-board-host="main#quest-page" data-board-title="Строковый квест"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -281,6 +282,7 @@
     function startGame() {
         document.getElementById('start-screen').classList.remove('active');
         document.getElementById('game-screen').classList.add('active');
+        document.querySelector(".site-board-scroll")?.scrollTo({top:0,behavior:"instant"});
         const root = document.documentElement;
         if (root.style.getPropertyValue('--embed-workspace-top')) {
             root.classList.remove('site-embed-aligned');

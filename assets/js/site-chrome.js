@@ -8,6 +8,17 @@
     ? location.pathname + 'index.html'
     : location.pathname;
   if (currentPath === rootIndexPath) return;
+  // The independent detective game already fits explicit embed mode. In a real
+  // frame use the same shell-free game; do not add the board bar or restyle it.
+  if (window.self !== window.top && currentPath === new URL('shelves/tolkovoe-buro/3112/Buro-Game.html', siteRoot).pathname
+      && new URLSearchParams(location.search).get('embed') !== '1') {
+    const url = new URL(location.href);
+    url.searchParams.set('embed', '1');
+    try { history.replaceState(history.state, '', url); } catch (_) {}
+    return;
+  }
+  // Opted-in board pages use an independent compact layout, not the legacy scroll alignment.
+  if (document.documentElement.classList.contains('site-board')) return;
   if (new URLSearchParams(location.search).get('embed') === '1') {
     const workspace = document.querySelector('[data-embed-workspace]');
     let anchor = null;

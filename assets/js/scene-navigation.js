@@ -42,6 +42,14 @@ window.sceneNavigation = (() => {
     if (source === 'initial') return;
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
+    const boardScroll = document.documentElement.classList.contains('site-board-ready')
+      && !document.fullscreenElement && heading.closest('.site-board-scroll');
+    if (boardScroll) {
+      panel && (panel.scrollTop = 0);
+      const top = anchor === boardScroll ? 0 : Math.max(0, anchor.getBoundingClientRect().top - boardScroll.getBoundingClientRect().top + boardScroll.scrollTop);
+      boardScroll.scrollTo({ top, behavior: 'instant' });
+      return;
+    }
     const bounds = heading.getBoundingClientRect();
     const full = document.fullscreenElement;
     if (!full && source !== 'footer' && bounds.top >= 0 && bounds.bottom <= innerHeight &&
