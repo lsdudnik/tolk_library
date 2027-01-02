@@ -36,7 +36,7 @@ body.material-page {
 .material::after { margin-top: 1rem; transform: scaleY(-1); }
 
 .material.material--wide {
-  width: min(88rem, calc(100% - 2 * var(--material-gutter)));
+  width: min(1440px, calc(100% - 48px));
   background: transparent;
   border: 0;
   padding: 0;
@@ -149,6 +149,9 @@ body.material-page {
   .filter button { display: none; }
   .filter select { display: block; width: 100%; }
   .material input { margin-bottom: .375rem; }
+}
+@media (max-width: 720px) {
+  .material.material--wide { width: calc(100% - 24px); }
 }
 @media (max-width: 32rem) {
   .filter-toggle { display: block; width: 100%; text-align: left; }
