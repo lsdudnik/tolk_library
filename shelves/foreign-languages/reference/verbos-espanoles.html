@@ -81,8 +81,6 @@ input::placeholder{color:#656A70;opacity:1}
   border-radius:10px;
 }
 .btn-primary{background:var(--orange-wash)}
-:is(.btn-pill,.btn-xs,.m-close,.btn-del):hover{background:#E9EAEB}
-.btn-primary:hover{background:rgb(246 131 82 / 32%)}
 .dict-header{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .icon{width:20px;height:20px;flex:none;color:var(--slate)}
 
@@ -98,7 +96,6 @@ input::placeholder{color:#656A70;opacity:1}
 }
 .guide > summary{padding:14px 16px;border-radius:12px;background:var(--blue-wash)}
 .guide > summary .icon{width:26px;height:26px}
-.guide > summary:hover{background:rgb(75 96 127 / 12%)}
 .guide summary::-webkit-details-marker{display:none}
 .guide summary::after{
   content:"";
@@ -112,7 +109,7 @@ input::placeholder{color:#656A70;opacity:1}
 }
 .guide[open] > summary::after,.guide details[open] > summary::after{transform:translateY(2px) rotate(225deg)}
 .guide details{border-bottom:1px solid var(--line)}
-.guide details > summary{font-weight:600;color:var(--slate)}
+.guide details > summary{font-weight:600;color:var(--slate);text-wrap:balance;border-radius:8px}
 .guide p{margin:0 0 12px;text-wrap:pretty}
 .guide i[lang],.ex i{font-style:normal}
 .guide b{font-weight:500;color:var(--slate)}
@@ -142,7 +139,7 @@ input::placeholder{color:#656A70;opacity:1}
   border-width:0 2px 2px 0;
   transform:translateY(-2px) rotate(45deg);
 }
-.select-trigger:hover,.select-trigger[aria-expanded=true]{border-color:var(--slate);background:var(--blue-wash)}
+.select-trigger[aria-expanded=true]{border-color:var(--slate);background:var(--blue-wash)}
 .select-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 .select-options{
   position:fixed;
@@ -178,7 +175,6 @@ input::placeholder{color:#656A70;opacity:1}
   border-width:0 2px 2px 0;
   transform:translate(-3px,-1px) rotate(45deg);
 }
-.select-options [role=option]:hover{background:var(--blue-wash)}
 .select-options[data-keyboard] [data-active]{outline:2px solid var(--slate);outline-offset:-2px}
 
 /* Поиск и команды */
@@ -253,7 +249,6 @@ input::placeholder{color:#656A70;opacity:1}
   background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,
              linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;
 }
-.b-head:hover{background:var(--blue-wash)}
 .open .b-head::after{background-size:100% 2px,0 0}
 .bubble.open{background:#F1F4F7}
 .b-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
@@ -274,7 +269,6 @@ input::placeholder{color:#656A70;opacity:1}
 .ex{border-left:3px solid var(--orange)}
 .b-actions{justify-content:space-between}
 .btn-say,.btn-del{background:white}
-:is(.form-row,.phrase-item,.ex,.btn-say,.btn-del):hover{background:#E3E9F0}
 @container (min-width:620px){
   .forms:has(> :nth-child(6):last-child){
     grid-template:repeat(3,auto) / repeat(2,minmax(0,1fr));
@@ -288,6 +282,26 @@ input::placeholder{color:#656A70;opacity:1}
   .b-head{padding:12px}
   .b-body{margin-inline:12px}
   .form-row{padding-inline:8px}
+}
+
+/* Отклик на касание не зависит от эмуляции наведения браузером. */
+@media(hover:hover){
+  :is(.btn-pill,.btn-xs,.m-close,.btn-del):hover{background:#E9EAEB}
+  .btn-primary:hover{background:rgb(246 131 82 / 32%)}
+  .guide > summary:hover{background:rgb(75 96 127 / 12%)}
+  .select-options [role=option]:hover{background:var(--blue-wash)}
+  .b-head:hover{background:var(--blue-wash)}
+  :is(.form-row,.phrase-item,.ex,.btn-say,.btn-del):hover{background:#E3E9F0}
+  .guide details > summary:hover,.select-trigger:hover{background:var(--blue-wash)}
+  :is(.w,#addForm) :is(button,summary,[role=button],[role=option]):active{background-color:var(--orange-wash)}
+}
+:is(.w,#addForm) :is(button,summary,[role=button],[role=option]){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+:is(.w,#addForm) [data-pressed]{background-color:var(--orange-wash)}
+@media(prefers-reduced-motion:no-preference){
+  .guide summary::after,.select-trigger::after{transition:transform .16s ease-out}
 }
 
 /* Личные карточки */
@@ -425,7 +439,7 @@ html.site-board .scene-card{padding:12px}
   <details class="guide">
     <summary><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/><path d="m5 9 4 1M5 13l4 1" stroke="#E85416"/></svg>Правила и примеры</summary>
     <details>
-      <summary>Как выбрать форму в настоящем времени</summary>
+      <summary>Как выбрать форму в&nbsp;настоящем времени</summary>
       <p>Presente описывает то, что происходит сейчас или регулярно. <i lang="es">Trabajo en casa.</i> — Я работаю дома. По окончанию понятно, кто говорит, поэтому <i lang="es">yo</i> можно опустить.</p>
       <p>Инфинитив — начальная форма глагола. Уберите <b>-ar, -er</b> или <b>-ir</b> и добавьте к основе окончание из нужной строки. Например, <i lang="es">hablar → habl + as → hablas</i> (ты говоришь).</p>
       <table lang="es">
@@ -449,25 +463,25 @@ html.site-board .scene-card{padding:12px}
       <p><i lang="es">Sé nadar.</i> — Я умею плавать. <b>Saber</b> подходит для знаний и умений. Знакомство с людьми и местами передаёт <b>conocer</b>. <i lang="es">Conozco a Luis.</i> — Я знаком с Луисом.</p>
     </details>
     <details>
-      <summary>Ser, estar или hay — кто это, где это и что здесь есть</summary>
+      <summary>Ser, estar или hay&nbsp;— кто это, где это и что здесь есть</summary>
       <p><b>Ser</b> помогает назвать человека, профессию, происхождение или признак. <i lang="es">Soy médica. Soy de Lima.</i> — Я врач. Я из Лимы. Для времени тоже выбирайте <b>ser</b>. <i lang="es">Es la una. Son las dos.</i> — Сейчас час. Сейчас два.</p>
       <p><b>Estar</b> указывает на состояние или местоположение. <i lang="es">Estoy bien. El banco está aquí.</i> — У меня всё хорошо. Банк здесь.</p>
       <p><b>Hay</b> сообщает, что что-то есть. <i lang="es">¿Hay un banco cerca?</i> — Поблизости есть банк? <i lang="es">Hay dos bancos.</i> — Есть два банка. Когда уже понятно, о каких банках речь, спросите <i lang="es">¿Dónde están los bancos?</i> — Где эти банки?</p>
     </details>
     <details>
-      <summary>Me llamo, me levanto — как обращаться с&nbsp;‑se</summary>
+      <summary>Me llamo, me levanto&nbsp;— как обращаться с&nbsp;‑se</summary>
       <p>У глаголов на <b>-se</b> местоимение меняется вместе с лицом и встаёт перед личной формой. <i lang="es">Me llamo Ana.</i> — Меня зовут Ана. <i lang="es">¿Cómo se llama usted?</i> — Как вас зовут?</p>
       <p>Сравните <i lang="es">me lavo, te lavas, se lava, nos lavamos, os laváis, se lavan</i> — я умываюсь, ты умываешься и так далее. Отрицание ставьте перед местоимением. <i lang="es">No me levanto temprano.</i> — Я не встаю рано.</p>
       <p>С инфинитивом возможны два варианта. <i lang="es">Quiero levantarme.</i> И <i lang="es">Me quiero levantar.</i> Оба означают «Я хочу встать».</p>
     </details>
     <details>
-      <summary>Me gusta или me gustan — кому и что нравится</summary>
+      <summary>Me gusta или me gustan&nbsp;— кому и что нравится</summary>
       <p>Сначала выберите, кому нравится. <b>Me</b> — мне, <b>te</b> — тебе, <b>le</b> — ему, ей или вам (одному человеку), <b>nos</b> — нам, <b>os</b> — вам, <b>les</b> — им или вам (нескольким людям).</p>
       <p>Затем посмотрите, что нравится. Один предмет или действие — <b>gusta</b>. <i lang="es">Nos gusta el café. Nos gusta bailar.</i> — Нам нравится кофе. Нам нравится танцевать. Несколько предметов — <b>gustan</b>. <i lang="es">Me gustan las manzanas.</i> — Мне нравятся яблоки.</p>
       <p>Если называете человека, сохраните местоимение. <i lang="es">A Ana no le gusta el té.</i> — Ане не нравится чай.</p>
     </details>
     <details>
-      <summary>Хочу, могу, нужно, собираюсь — два глагола в одной фразе</summary>
+      <summary>Хочу, могу, нужно, собираюсь&nbsp;— два глагола в одной фразе</summary>
       <p>Меняйте первый глагол по лицам, второй оставляйте в начальной форме (в карточках — <b>inf.</b>). <i lang="es">Quiero viajar.</i> — Я хочу путешествовать. <i lang="es">¿Puedes venir?</i> — Ты можешь прийти?</p>
       <p><b>Tener que</b> указывает, кому нужно что-то сделать. <i lang="es">Tengo que salir.</i> — Мне нужно выйти. Для общего правила подходит <b>hay que</b>. <i lang="es">Hay que pagar aquí.</i> — Здесь нужно платить.</p>
       <p>Сравните направление и план. <i lang="es">Voy a la tienda.</i> — Я иду в магазин. <i lang="es">Voy a comprar pan.</i> — Я собираюсь купить хлеб. Перед вторым глаголом сохраняйте <b>a</b>.</p>
@@ -1260,6 +1274,28 @@ function saveCustom(list) {
 
 let customItems = loadCustom();
 
+// Показываем нажатие сразу, но действие оставляем штатному click.
+document.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.pointerType !== "touch") return;
+  const control = event.target.closest(":is(.w,#addForm) :is(button,summary,[role=button],[role=option])");
+  if (!control) return;
+  control.setAttribute("data-pressed", "");
+  event.target.addEventListener("lostpointercapture", () => control.removeAttribute("data-pressed"), {once:true});
+}, {passive:true});
+
+document.querySelector(".w").addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.defaultPrevented || event.repeat) return;
+  const card = event.target.closest(".bubble.open");
+  const rule = event.target.closest(".guide details[open], .guide[open]");
+  if (card) {
+    toggleBubble(card);
+    card.querySelector(".b-head").focus();
+  } else if (rule) {
+    rule.open = false;
+    rule.querySelector("summary").focus();
+  }
+});
+
 const MAX_OPEN = 3;
 const openQueue = [];
 
@@ -1424,9 +1460,13 @@ function createBubble(item) {
     btnDel.textContent = "Удалить";
     btnDel.addEventListener("click", (e) => {
       e.stopPropagation();
+      const visible = [...document.querySelectorAll(".bubble")];
+      const position = visible.indexOf(card);
       customItems = customItems.filter(x => x.customId !== item.customId);
       saveCustom(customItems);
       renderAll();
+      const remaining = document.querySelectorAll(".bubble .b-head");
+      (remaining[Math.min(position, remaining.length - 1)] || document.getElementById("clearLookup")).focus();
     });
     actions.appendChild(btnDel);
   } else {
@@ -1700,7 +1740,7 @@ function buildFormInputs(mode) {
     row.className = "fe-line";
     row.innerHTML = `
       <input type="text" class="fe-pron-in" value="${pron}" aria-label="Местоимение">
-      <input type="text" class="fe-val" placeholder="${mode === "gustar" ? "me / te / le / nos / os / les ..." : "форма глагола"}">
+      <input type="text" class="fe-val" aria-label="Форма глагола ${pron}" placeholder="${mode === "gustar" ? "me / te / le / nos / os / les ..." : "форма глагола"}">
       <select class="fe-cls" aria-label="Выделение">
         <option value="">обычная</option>
         <option value="stem">чередование</option>
@@ -1713,7 +1753,14 @@ function buildFormInputs(mode) {
 }
 
 fTarget.addEventListener("change", () => {
-  buildFormInputs(fTarget.value === "gustar" ? "gustar" : "6");
+  const gustar = fTarget.value === "gustar";
+  if (gustar !== (formsEditor.children.length === PRONS_GUSTAR.length)) {
+    buildFormInputs(gustar ? "gustar" : "6");
+  }
+});
+
+formsEditor.addEventListener("input", () => {
+  formsEditor.querySelector(".fe-val").setCustomValidity("");
 });
 
 document.getElementById("autoFillBtn").addEventListener("click", () => {
@@ -1725,6 +1772,7 @@ document.getElementById("autoFillBtn").addEventListener("click", () => {
   const end = baseWord.slice(-2);
   const endings = ENDINGS[end];
   if (!endings) return;
+  formsEditor.querySelector(".fe-val").setCustomValidity("");
 
   if (fTarget.value === "gustar") {
     const vals = formsEditor.querySelectorAll(".fe-val");
@@ -1740,8 +1788,13 @@ document.getElementById("autoFillBtn").addEventListener("click", () => {
   });
 });
 
+for (const field of modal.querySelectorAll("input[required]")) {
+  field.addEventListener("input", () => field.setCustomValidity(""));
+}
+
 document.getElementById("openAdd").addEventListener("click", () => {
   document.getElementById("addForm").reset();
+  for (const field of modal.querySelectorAll("input[required]")) field.setCustomValidity("");
   syncTarget?.();
   buildFormInputs("6");
   modal.showModal();
@@ -1766,7 +1819,12 @@ document.getElementById("addForm").addEventListener("submit", (e) => {
     return v ? [p, v, c] : null;
   }).filter(Boolean);
 
-  if (!inf || !gloss || !forms.length) return;
+  if (!inf || !gloss || !forms.length) {
+    const field = !inf ? document.getElementById("fInf") : !gloss ? document.getElementById("fGloss") : formsEditor.querySelector(".fe-val");
+    field.setCustomValidity(!inf || !gloss ? "Заполните поле." : "Укажите хотя бы одну форму глагола.");
+    field.reportValidity();
+    return;
+  }
 
   const hasIrr = forms.some(f => f[2] === "irr");
   const hasStem = forms.some(f => f[2] === "stem");
