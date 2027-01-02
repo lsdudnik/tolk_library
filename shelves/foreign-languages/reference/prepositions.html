@@ -27,191 +27,394 @@
 <link rel="stylesheet" href="/assets/css/material.css">
 <script src="/assets/js/site-chrome.js" defer></script><script src="/assets/js/metrika.js" defer></script>
 <style>
-:root{--heading-panel:clamp(18px,2vw,20px);--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px}
+:root{
+  --heading-panel:clamp(18px,2vw,20px);--fs-title:28px;--fs-body:16px;--fs-hint:14px;--fs-code:14px;--fs-meta:12px;--fs-hero:36px;
+  --ink:#303236;--soft:#52555A;--muted:#6F7378;--slate:#4B607F;--orange:#F68352;--olive:#8A9A6B;
+  --paper:#F0F0F0;--surface:#F5F5F5;--blue-wash:rgb(75 96 127 / 8%);--orange-wash:rgb(246 131 82 / 19%);--line:rgb(82 85 90 / 14%);
+}
 html{scrollbar-gutter:stable}
-body{margin:0;background:#D8D6C9;color:#303236;font:var(--fs-body)/1.6 'Geologica',system-ui,sans-serif}
-.w{width:100%;max-width:1200px;margin-inline:auto;padding:16px}
-.w :is(h1,h2,h3){font-family:var(--material-heading-font);font-weight:500;line-height:1.16;letter-spacing:-.03em}
-.w h1{font-size:clamp(1.375rem,4vw,var(--fs-title))}
-.w h2,.c > b{font-size:var(--heading-panel);line-height:1.25}
-/* custom: заголовки внутри темы на ступень ниже названия темы */
-.w h3{font-size:var(--fs-body);line-height:1.25}
-.w h3{margin:24px 0 12px}
-.w h2{margin:0 0 16px}
-section>:last-child{margin-bottom:0}
-.w p{ text-wrap:pretty }
-.w button:disabled{opacity:.55;cursor:default}
-.w #next{background:transparent}
-.w #go{background:#303236;color:#fff}
-.w #next:hover{background:#FBE0D3}
-.w #go:hover{background:#A14214}
-.w #prev{background:transparent}
-.w [data-card]{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between}
-[data-card]::after{content:"+";color:#A14214}
-[data-card][aria-pressed=true]::after{content:"−";color:inherit}
-.g:has([data-card])>div{display:grid;align-content:start;gap:4px}
-[data-card]+div{padding-inline:14px}
-@media(min-width:901px) and (max-height:800px){
- .w .scene-header{display:flex;align-items:center;justify-content:space-between}
- .w .scene-header h1{margin:0}
- .w #topics-toggle{width:auto;gap:16px}
- .w .scene-header nav{left:auto;width:480px}
+body.material-page{
+  margin:0;color:var(--ink);background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='184' viewBox='0 0 260 184' fill='none' stroke='%234B607F' stroke-opacity='.10' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='17' y='20' width='42' height='29' rx='4'/%3E%3Ccircle cx='38' cy='34' r='4'/%3E%3Cpath d='M125 20h40m-7-5 7 5-7 5'/%3E%3Ccircle cx='218' cy='63' r='15'/%3E%3Cpath d='M218 53v10l6 4M22 124h49m-25-12v24M148 109v37m-6-6 6 6 6-6'/%3E%3Crect x='193' y='141' width='37' height='24' rx='4'/%3E%3Ccircle cx='211' cy='133' r='3.5'/%3E%3C/svg%3E");
+  font:400 var(--fs-body)/1.55 var(--material-body-font)
 }
-.w .lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.w .lab button,.w [data-level]{padding-inline:4px}
-.row:has([data-level]){display:grid;grid-template-columns:repeat(3,1fr)}
-@media(max-width:600px){
- .w .lab{grid-template-columns:repeat(2,minmax(0,1fr))}
- .w .lab:has([data-move]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.w{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:12px 0 32px}
+.w>[data-embed-workspace]{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.scene-header{display:grid;gap:16px;min-width:0}
+.w :is(h1,h2,h3){font-family:var(--material-heading-font);font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+.w h1{font-size:clamp(22px,4vw,var(--fs-title));line-height:1.16;margin:0}
+/* custom: название сцены выше карточек и внутренних подзаголовков */
+.w h2{font-size:clamp(22px,2.4vw,min(24px,var(--fs-title)));line-height:1.2;margin:0}
+.w h3{font-size:clamp(18px,1.25vw,var(--heading-panel));line-height:1.25;margin:24px 0 12px}
+.w p{margin:0 0 12px;text-wrap:pretty}
+.w section>p{max-width:90ch}
+.w section>p:last-child{margin-bottom:0}
+.w i[lang]{font-style:normal;color:var(--ink);font-weight:400}
+.w .prep-accent{color:var(--slate);font-weight:500}
+.w button{font:400 var(--fs-body)/1.4 var(--material-body-font);min-height:48px;min-width:44px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .16s,color .16s,border-color .16s}
+.w button:where(:hover:not(:disabled):not([aria-disabled=true])){background:#E9EAEB}
+.w button:active:not(:disabled):not([aria-disabled=true]){background:var(--orange-wash);transition:none}
+.w button[aria-pressed=true]{background:var(--orange-wash);border-color:rgb(246 131 82 / 50%);color:var(--ink);font-weight:500}
+.w button:disabled{opacity:.5;cursor:default}
+.w :is(button,summary):focus-visible{outline:2px solid var(--muted);outline-offset:2px}
+.w h2:focus{outline:none}
+.w[data-pointer] :is(button,summary):focus{outline:none}
+.topic-panel{position:relative;min-width:0;background:rgba(255,255,255,.85);border-radius:12px;padding:8px}
+.w #topics-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;min-height:44px;background:none;padding:8px;color:var(--ink);font:700 var(--fs-hint)/1.45 var(--material-body-font)}
+#topics-toggle .topic-toggle-label{display:flex;align-items:center;gap:8px;min-width:0}
+#topics-toggle .toggle-icon{width:18px;height:18px;flex:none;color:var(--soft)}
+#topics-toggle .chevron{width:18px;height:18px;flex:none;color:var(--soft);transition:transform .18s ease}
+#topics-toggle[aria-expanded=true] .chevron{transform:rotate(180deg)}
+#topics{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px 0 0}
+#topics-toggle[aria-expanded=true]+#topics{display:grid}
+.w #topics button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;min-width:0;width:100%;padding:8px 10px;background:none;border-color:transparent;text-align:left;font:400 var(--fs-hint)/1.45 var(--material-body-font);overflow-wrap:anywhere}
+.w #topics button:hover{background:var(--surface)}
+.w #topics button[aria-pressed=true]{background:var(--orange-wash);font-weight:500}
+.symbol{display:block;width:32px;height:32px;color:var(--slate);flex:none}
+.symbol>:last-child{color:#F06B33}
+#topics .symbol{width:20px;height:20px;color:var(--soft)}
+#topics .symbol>:last-child{color:inherit}
+#topics button[aria-pressed=true] .symbol{color:var(--slate)}
+section.scene-card{min-width:0;background:#fff;border-radius:16px;padding:clamp(16px,2.5vw,32px);box-shadow:0 8px 28px rgb(48 50 54 / 5%)}
+.scene-heading{display:flex;align-items:baseline;margin:0 0 24px}
+.scene-heading h2 em{color:#E85416;font:inherit;font-style:normal;font-weight:500;margin-right:.4em}
+.scene-heading h2{min-width:0}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.c{min-width:0;background:var(--surface);border-radius:12px;padding:18px;display:grid;align-content:start;gap:8px}
+.c>.symbol{width:46px;height:46px;margin:0 0 4px}
+.c>b{font:500 var(--heading-panel)/1.25 var(--material-heading-font);letter-spacing:-.03em}
+.c>span{font:400 var(--fs-body)/1.55 var(--material-body-font);color:var(--ink)}
+.c>i{font:400 var(--fs-body)/1.55 var(--material-body-font);color:var(--ink)}
+.c h3{margin:0;font-size:var(--fs-body);line-height:1.35}
+.c p{margin:0;color:var(--soft)}
+.c.s{grid-template-columns:40px minmax(0,1fr);column-gap:12px}
+.c.s>.symbol{width:40px;height:40px;grid-row:1/3}
+.c.s>:not(.symbol){grid-column:2}
+.c.s>div{font:400 var(--fs-body)/1.55 var(--material-body-font);color:var(--slate)}
+.g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+.g:has(.s){grid-template-columns:repeat(3,minmax(0,1fr))}
+.g:has([data-card]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.g:has([data-card])>div{background:var(--surface);border-radius:12px;overflow:hidden;min-width:0;display:grid;grid-template-rows:auto 1fr}
+.w [data-card]{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:12px 14px;background:transparent;border-radius:12px 12px 0 0}
+[data-card]::after{content:"+";color:var(--soft);font:400 var(--fs-body)/1 var(--material-body-font)}
+[data-card][aria-pressed=true]::after{content:"−"}
+[data-card]+div{padding:0 14px 14px;font:400 var(--fs-hint)/1.5 var(--material-body-font);color:var(--soft)}
+.rules{display:grid;gap:12px;margin:0;padding-left:24px;max-width:90ch}
+.rules li::marker{color:var(--slate);font-weight:500}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.lesson>div{min-width:0}
+.lesson>div>:first-child{margin-top:0}
+.lesson>div>:last-child{margin-bottom:0}
+.interactive-model{display:grid;gap:12px;margin:12px 0 20px}
+.interactive-model .say{margin:0;min-height:3.1em;color:var(--soft);font:400 var(--fs-body)/1.55 var(--material-body-font)}
+.row.lab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;margin:0}
+.w .lab button{padding:8px 4px;overflow-wrap:anywhere}
+.stage{position:relative;height:240px;min-width:0;overflow:hidden;border-radius:14px;
+  background-color:var(--blue-wash);
+  background-image:radial-gradient(circle,rgb(75 96 127 / 14%) 1px,transparent 1.2px);
+  background-size:18px 18px;
 }
-@media(max-width:380px){
- .w .lab:has([data-move]){grid-template-columns:repeat(2,minmax(0,1fr))}
- .row:has([data-level]){grid-template-columns:1fr}
-}
-.w #topics button{background:transparent;border:0}
-.w #topics button:where(:hover){background:#FBE0D3}
-.w button[aria-pressed=true],.w #topics button[aria-pressed=true]{background:#303236;color:#fff}
-@media(min-width:901px) and (min-height:801px){
-  #topics{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-  #topics button{padding-inline:4px}
-}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.scene-header{position:sticky;top:0;z-index:5;background:#D8D6C9;padding-block:8px 12px}
-.scene-header h1{margin:0 0 12px}
-.scene-header nav{margin:0}
-#topics-toggle{display:none}
-@media (max-width:900px),(max-height:800px){
-  #topics-toggle{display:flex;width:100%;justify-content:space-between;align-items:center;background:transparent;padding-inline:0}
-  #topics-toggle:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:8px}
-  #topics-toggle[aria-expanded=true]:after{transform:rotate(225deg)}
-  .scene-header nav{display:none;position:absolute;top:100%;inset-inline:0;max-height:55dvh;overflow:auto;padding:8px;background:#F5F5F5;border-radius:0 0 6px 6px;box-shadow:0 6px 12px #30323626}
-  #topics-toggle[aria-expanded=true]+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  .w #topics button{padding-inline:4px;text-align:left}
-  @media(max-width:360px){#topics-toggle[aria-expanded=true]+nav{grid-template-columns:1fr}}
-}
-.w button{font:600 var(--fs-body)/1.55 var(--material-body-font);min-height:44px;min-width:44px;padding:8px 14px;border:0;border-radius:6px;background:#ECEAE2;color:#303236;cursor:pointer}
-.w button:where(:hover:not(:disabled):not([aria-disabled=true])){background:#FBE0D3}.w button:focus-visible,summary:focus-visible{outline:3px solid #A14214;outline-offset:2px}
-.w button{transition:background-color .15s,color .15s}
-.w button[data-v][aria-pressed=true]{box-shadow:inset 0 -4px #F68352}
-.w button[data-v][aria-disabled=true]{cursor:default}
-.w button:active:not(:disabled):not([aria-disabled=true]){background:#F68352;color:#303236;transition:none}
-section{background:#F5F5F5;border-radius:6px;padding:clamp(16px,4vw,32px)}
-.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:24px 0}
-.g:has(.c){row-gap:24px}
-.c{min-width:0}
-.q{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:start}
-.q>*{grid-column:1/-1}
-.q #fb{grid-column:1;margin:0}
-.q #go{grid-column:2;justify-self:end}
-.q [data-reset]{justify-self:start}
-.q[role=status] .say{min-height:0}
-.w h2:focus-visible{outline:none;text-decoration:underline;text-decoration-color:#A14214;text-underline-offset:4px}
-.q:focus-visible{outline:2px solid #A14214;outline-offset:4px;text-decoration:none}
-.w button[data-v][aria-pressed=false][aria-disabled=true]{background:transparent}
-section>p{max-width:78ch}
-.symbol{width:36px;height:36px;color:#4B607F;flex:none}
-.symbol>:last-child{color:#E85416}
-#topics button{display:flex;align-items:center;justify-content:center;gap:8px}
-#topics .symbol{width:20px;height:20px;color:inherit}
-#topics [aria-pressed=true] .symbol>:last-child{color:#F68352}
-@media(max-width:900px),(max-height:800px){#topics button{justify-content:flex-start}}
-@media(max-width:420px){#topics button{gap:4px}#topics .symbol{width:16px;height:16px}}
-.c:not(.s){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:4px 16px}
-.c:not(.s) .symbol{grid-row:1/4}
-.s{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-content:start}
-.s .symbol{grid-row:1/3}
-.s>:not(.symbol){grid-column:2}
-@media(max-width:639px){
- .g:has(.c:nth-child(5):last-child){grid-template-columns:1fr}
-}
-@media(min-width:640px) and (max-width:959px){
- .g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
- .g:has(.c:nth-child(5):last-child) .c{grid-column:span 2}
- .g:has(.c:nth-child(5):last-child) .c:nth-child(4){grid-column:2/span 2}
-}
-@media(min-width:960px){
- .g:has(.c:nth-child(5):last-child) .c{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
- .g:has(.c:nth-child(5):last-child) .symbol{grid-row:auto;margin-bottom:8px}
- .lesson{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
- .lesson>div>:first-child{margin-top:0}
- .lesson>div>:last-child{margin-bottom:0}
- .lesson>div+div{border-left:1px solid #30323629;padding-left:32px}
- .lesson .q #fb,.lesson .q #go{grid-column:1/-1}
- .lesson .lab button{padding-inline:4px}
- .lesson .stage+.say{text-align:center}
- .lesson #quiz[data-q=pos] .stage{margin-top:56px}
- .lesson #quiz[data-q=pos] .say{margin-top:16px;min-height:0}
- .lesson #quiz[data-q=move] .say{margin-block:24px}
- .lesson #quiz[data-q=move] .row:has([data-v]){grid-template-columns:1fr;gap:12px;margin-bottom:24px}
-}
-
-.c h3,.q p{margin:0 0 12px}
-.quiz-progress{display:inline-block}
-.q .row:has([data-v]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 12px}
-.q button[data-v]{padding-inline:4px;overflow-wrap:anywhere}
-@media(max-width:480px){
- .q .row:has([data-v]){grid-template-columns:1fr;gap:4px}
-
- .g:has(.c){row-gap:16px}
- .g{gap:8px}
-}
-.c > b{color:#A14214;font-family:var(--material-heading-font);font-weight:500;letter-spacing:-.03em;display:block}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-#next{margin-inline-start:auto}
-.route{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:#A14214}
+.box{position:absolute;left:calc(50% - 50px);top:90px;width:100px;height:80px;border-radius:8px;z-index:2;background:var(--slate);box-shadow:0 5px 8px rgb(48 50 54 / 13%)}
+.box::before{content:"";position:absolute;inset:0 0 auto;height:16px;border-radius:8px 8px 0 0;background:rgb(255 255 255 / 25%)}
+.box::after{content:"";position:absolute;top:0;left:40%;width:20%;height:32px;background:rgb(255 255 255 / 24%);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.box.b2{left:12px}
+.stage:has(.b2:not([hidden]):not([data-secondary])) .box,.interactive-model .stage[data-between] .box{width:min(100px,30%)}
+.stage:has(.b2:not([hidden]):not([data-secondary])) .box:not(.b2),.interactive-model .stage[data-between] .box:not(.b2){left:auto;right:12px}
+.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#F68352 45%,#F06B33 100%);box-shadow:0 3px 6px rgb(48 50 54 / 13%);z-index:3}
+.route{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:var(--slate);pointer-events:none}
 .stage:has(.route) .ball{transition:none;z-index:3}
 .stage:has(.route) .box{opacity:.8}
-.stage{position:relative;height:240px;overflow:hidden}
-.box{position:absolute;left:calc(50% - 50px);top:90px;width:100px;height:80px;border-radius:6px;z-index:2;background:#4B607F;box-shadow:inset 0 -8px #30323629}
-.box::before{content:"";position:absolute;inset:0 0 auto;height:16px;border-radius:6px 6px 0 0;background:#D8D6C9}
-.box::after{content:"";position:absolute;top:0;left:40%;width:20%;height:32px;background:#ECEAE2;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
-.box.b2{left:12px}
-.stage:has(.b2:not([hidden])) .box{width:min(100px,30%)}
-.stage:has(.b2:not([hidden])) .box:not(.b2){left:auto;right:12px}
-.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#F68352,#E85416 55%,#A14214);transition:left .5s,top .5s}
-.say{font-weight:600;min-height:3.1em}
-#fb,.translation p{font-size:var(--fs-hint);line-height:1.5}
-.ok{color:#176B45}.no{color:#A52A3D}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:var(--fs-code);line-height:1.45}th{font-size:var(--fs-meta)}td,th{border-bottom:1px solid #30323640;padding:8px;text-align:left;vertical-align:top}
-@media(max-width:480px){
- .t:has(th:nth-child(3)) :is(th,td){padding-inline:4px}
- .t:has(th:nth-child(3)) :is(th,td):first-child{padding-left:0}
- .t:has(th:nth-child(3)) :is(th,td):last-child{padding-right:0}
- .t:has(th:nth-child(3)) th{white-space:nowrap}
-}
-.s h3{color:#A14214;margin-bottom:8px;text-wrap:balance}
-.s p{margin:0 0 8px}
-.g:has(.s){grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:800px){.g:has(.s){grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.g:has(.s){grid-template-columns:1fr}}
-.quiz-progress{font-size:var(--fs-hint)}
-.test-progress{display:flex;gap:.25rem;list-style:none;margin:0 0 .75rem;padding:0}
-.test-progress li{flex:1;height:6px;background:#D8D6C9;border-radius:6px}
-.test-progress li.ok{background:#176B45}
-.test-progress li.no{background:repeating-linear-gradient(115deg,#A52A3D 0 4px,transparent 4px 6px)}
-.test-progress li.current{background:#E85416}
-[hidden]{display:none}
+.interactive-model .stage .box.b2{opacity:0;pointer-events:none}
+.interactive-model .stage[data-between] .box.b2{opacity:1}
+.quiz-module{min-width:0;margin:24px 0 0;border-radius:12px;background:var(--surface);padding:0}
+.quiz-toggle{display:grid;grid-template-columns:20px minmax(0,1fr) auto 20px;align-items:center;gap:12px;min-height:56px;padding:12px 16px;list-style:none;cursor:pointer;border-radius:12px;color:var(--ink);font:500 var(--fs-body)/1.45 var(--material-body-font);transition:background-color .16s ease}
+.quiz-toggle::-webkit-details-marker{display:none}
+.quiz-toggle::marker{content:""}
+.quiz-toggle:hover{background:#E9EAEB}
+.quiz-toggle .symbol,.quiz-chevron{width:20px;height:20px;color:var(--soft)}
+.quiz-chevron{transition:transform .18s ease}
+.quiz-module[open] .quiz-chevron{transform:rotate(180deg)}
+.quiz-count{font:400 var(--fs-hint)/1.45 var(--material-body-font);color:var(--soft)}
+.quiz-content{padding:8px 16px 16px}
+.quiz-content>.row:first-child{margin:0 0 16px}
+.quiz-content #quiz{max-width:800px;margin:0 auto}
+.lesson .quiz-module{margin:0}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.q>*{grid-column:1/-1;min-width:0}
+.q p{margin:0 0 12px}
+.quiz-progress{font:400 var(--fs-hint)/1.45 var(--material-body-font);color:var(--soft)}
+.test-progress{display:flex;gap:4px;list-style:none;margin:0 0 16px;padding:0}
+.test-progress li{flex:1;height:6px;background:#D8DADC;border-radius:6px}
+.test-progress li.ok{background:var(--olive)}
+.test-progress li.no{background:repeating-linear-gradient(115deg,#6F7378 0 4px,#D8DADC 4px 7px)}
+.test-progress li.current{background:var(--orange)}
+.q .stage{margin:0 0 12px}
+.q .say{font:500 var(--fs-body)/1.55 var(--material-body-font);min-block-size:3.1em;overflow-wrap:anywhere}
+.q .row:has([data-v]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px;grid-auto-rows:1fr}
+.w .q button[data-v]{background:#fff;min-height:48px;padding:8px 6px;overflow-wrap:anywhere}
+.w .q button[data-v]:hover:not([aria-disabled=true]){background:#E9EAEB}
+.w .q:has(#fb.ok) button[data-v][aria-pressed=true]{background:rgb(138 154 107 / 23%);border-color:rgb(138 154 107 / 50%);color:var(--ink)}
+.w .q:has(#fb.no) button[data-v][aria-pressed=true]{background:#E2E3E4;border-color:#B9BBBE;color:var(--ink)}
+.w .q button[data-v][aria-disabled=true]{cursor:default}
+#fb{font:400 var(--fs-hint)/1.55 var(--material-body-font)}
+.translation p{font:400 var(--fs-body)/1.55 var(--material-body-font)}
+#quiz #fb{min-block-size:3.1em;margin:0;grid-column:1/-1;color:var(--soft)}
+#quiz #fb.ok{color:var(--ink)}
+#quiz #go{grid-column:1/-1;justify-self:end;margin-top:8px}
 #quiz #go[hidden]{display:inline-block;visibility:hidden}
-#quiz #fb{min-block-size:3em}
-@media(max-width:600px){
- .q #fb,.q #go{grid-column:1/-1}
- #quiz #fb{min-block-size:4.5em}
+.w #go,.w [data-reset],.w #next{background:var(--orange);color:var(--ink);font-weight:500;min-height:48px}
+.w #go:disabled{background:#E2E3E4;color:var(--soft);opacity:1;cursor:default}
+.w :is(#go,[data-reset]):hover{background:color-mix(in srgb,var(--orange) 84%,white)}
+.w .scene-footer #next{background:#FBE3D7;color:var(--ink);font-weight:400}
+.w .scene-footer #next:hover{background:#FAD4C2}
+.w .scene-footer #next:active{background:#F8C6AF}
+.q[role=status] .say{min-height:0;font:500 var(--heading-panel)/1.35 var(--material-heading-font)}
+.q[role=status]:focus{outline:none}
+.q [data-reset]{justify-self:start}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row:has([data-level]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.w [data-level]{padding:8px 4px}
+.t{overflow-x:auto;border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font:400 var(--fs-code)/1.5 var(--material-body-font)}
+th{font:500 var(--fs-hint)/1.4 var(--material-body-font);color:var(--soft);background:var(--blue-wash)}
+td,th{border-bottom:1px solid var(--line);padding:12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+td:nth-child(2){font-weight:500;color:var(--ink)}
+td:nth-child(3){color:var(--soft)}
+.translation{border:0;border-radius:10px;background:var(--surface);padding:0 12px}
+.translation summary{min-height:48px;padding:10px 0;cursor:pointer}
+.translation p{margin:0 0 12px;color:var(--soft)}
+mark{background:var(--orange-wash);color:var(--ink);font-weight:500;border-radius:4px;padding:0 3px}
+.scene-footer.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0}
+.scene-footer #prev{justify-self:start}
+.scene-footer #next{justify-self:end}
+.scene-footer button{max-width:100%;text-wrap:wrap;min-width:44px}
+.w .scene-footer #prev{background:rgba(255,255,255,.85);font-weight:400}
+.scene-footer #prev:disabled{visibility:hidden}
+.scene-footer #next[hidden]{display:block;visibility:hidden}
+[hidden]{display:none!important}
+#quiz #go[hidden]{display:inline-block!important;visibility:hidden}
+.scene-footer #next[hidden]{display:block!important;visibility:hidden}
+
+@media(min-width:1025px){
+ html:not(.site-board) .w>[data-embed-workspace]{grid-template-columns:256px minmax(0,1fr);column-gap:24px;row-gap:16px}
+ html:not(.site-board) .w>[data-embed-workspace][data-collapsed]{grid-template-columns:48px minmax(0,1fr)}
+ html:not(.site-board) .scene-header{display:contents}
+ html:not(.site-board) .scene-header h1{grid-column:1/-1}
+ html:not(.site-board) .topic-panel{grid-row:2/span 2;grid-column:1;position:sticky;top:12px}
+ html:not(.site-board) section.scene-card{grid-row:2;grid-column:2}
+ html:not(.site-board) .scene-footer{grid-row:3;grid-column:2}
+ html:not(.site-board) #topics{grid-template-columns:1fr}
+ html:not(.site-board) #topics-toggle[aria-expanded=true] .chevron{transform:rotate(90deg)}
+ html:not(.site-board) [data-collapsed] .topic-panel{padding:2px}
+ html:not(.site-board) [data-collapsed] #topics-toggle{padding:0;justify-content:center}
+ html:not(.site-board) [data-collapsed] #topics-toggle .topic-label,html:not(.site-board) [data-collapsed] #topics-toggle .chevron{display:none}
 }
-@media(max-width:380px){
- .q .say{min-height:4.65em}
- #quiz[data-q=trap] #fb{min-block-size:6em}
+@media(max-width:1250px){.g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1024px){
+ .lesson{grid-template-columns:minmax(0,1fr)}
+ .g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(min-width:960px){
- .g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){
+ .lesson{grid-template-columns:minmax(0,1fr);gap:24px}
+ .g:has(.c:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g:has(.s){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .w{width:calc(100% - 24px);padding:8px 0 24px}
+ .w>[data-embed-workspace],.scene-header{gap:12px}
+ .scene-heading{margin-bottom:20px}
+ .g{gap:8px;margin:20px 0}
+ .g,.g:has([data-card]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .c{padding:14px;gap:6px}
+ .c>.symbol{width:38px;height:38px}
+ .quiz-module{margin-top:20px}.quiz-toggle{gap:8px;padding-inline:12px}.quiz-content{padding:8px 12px 12px}
+ .interactive-model{margin-bottom:16px}
+ .row.lab{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .q .row:has([data-v]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .q .row:has([data-v]) button:last-child:nth-child(odd){grid-column:1/-1}
+ #quiz #fb{min-block-size:3.6em}
+ td,th{padding:8px 6px}
+ .scene-footer.row{grid-template-columns:minmax(0,max-content) minmax(0,max-content);justify-content:space-between;gap:8px}
+ .scene-footer button{padding-inline:8px;font-size:var(--fs-body)}
+}
+@media(max-width:480px){
+ .g,.g:has(.c:nth-child(5):last-child),.g:has(.s){grid-template-columns:1fr}
+ .c:not(.s){grid-template-columns:40px minmax(0,1fr);column-gap:12px}
+ .c:not(.s)>.symbol{grid-row:1/4;width:36px;height:36px}
+ .c:not(.s)>:not(.symbol){grid-column:2}
+ .g:has([data-card]){grid-template-columns:1fr}
+ .row.lab{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .q .row:has([data-v]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .q .row:has([data-v]) button:last-child:nth-child(odd){grid-column:auto}
+ .lesson .q .row:has([data-v]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .row:has([data-level]){grid-template-columns:1fr}
+ .q .say{min-block-size:3.1em}
+ #quiz[data-q=trap] #fb{min-block-size:4.7em}
+ th{font-size:var(--fs-code)}
+}
+@media(max-width:360px){#topics{grid-template-columns:1fr}.scene-card{padding:12px}.quiz-toggle{padding-inline:10px;gap:6px}.quiz-content{padding-inline:10px}}
+html.site-board .w>[data-embed-workspace]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px}
+html.site-board .scene-header{display:block;position:relative;min-height:0}
+html.site-board .scene-header h1{display:none}
+html.site-board .topic-panel{padding:0;position:relative}
+html.site-board #topics-toggle{min-height:44px;padding:4px 8px}
+html.site-board #topics-toggle[aria-expanded=true]+#topics{position:absolute;inset:100% 0 auto;max-height:55dvh;overflow:auto;background:white;padding:8px;border-radius:10px;box-shadow:0 8px 24px rgb(48 50 54 / 15%);z-index:20}
+html.site-board .scene-card{padding:12px}
+html.site-board .scene-heading{margin-bottom:12px}
+html.site-board .g{margin:12px 0;gap:8px}
+html.site-board .scene-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+.topic-current{font-weight:400;color:var(--soft)}
+@media(max-width:1024px){
+ .topic-panel{z-index:6}
+ #topics-toggle[aria-expanded=true]+#topics{position:absolute;inset:100% 0 auto;max-height:55dvh;overflow:auto;background:#fff;padding:8px;border-radius:10px;box-shadow:0 8px 24px rgb(48 50 54 / 15%)}
+}
+@media(min-width:1025px){
+ html:not(.site-board) .topic-panel{max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin}
 }
 
-.translation{border-bottom:1px solid #30323629}
-.translation summary{min-height:44px;padding-block:9px;cursor:pointer}
-.translation p{margin:0 0 9px}
-mark{background:#FBE0D3;font-weight:600}
-@media print{.s{break-inside:avoid}}
-@media(prefers-reduced-motion:reduce){.ball,.w button{transition:none}}
-@media print{nav,.row,.np{display:none}}
+
+@media(min-width:901px){
+ .interactive-model{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);column-gap:24px;align-items:start}
+ .interactive-model .stage{grid-column:1;grid-row:1}
+ .interactive-model .say{grid-column:1;grid-row:2}
+ .interactive-model .row.lab{grid-column:2;grid-row:1/3;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .interactive-model .row.lab:has([data-pos]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html.site-board .interactive-model{grid-template-columns:minmax(0,1fr)}
+html.site-board .interactive-model>*{grid-column:auto;grid-row:auto}
+
+@media(prefers-reduced-motion:reduce){.ball,.w button,#topics-toggle .chevron,.quiz-chevron,.quiz-toggle{transition:none}}
+@media(prefers-reduced-transparency:reduce){.topic-panel{background:#fff}}
+
+/* The sidebar does not determine where the action row sits. */
+.scene-column{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0}
+@media(min-width:1025px){
+ html:not(.site-board) .topic-panel{grid-row:2;align-self:start}
+ html:not(.site-board) .scene-column{grid-column:2;grid-row:2;align-self:start}
+ html:not(.site-board) .scene-column>section.scene-card,
+ html:not(.site-board) .scene-column>.scene-footer{grid-row:auto;grid-column:auto}
+}
+/* Semantic time diagrams instead of five decorative symbols. */
+.time-card .timeline{display:block;width:100%;height:auto;max-height:54px;margin:0;color:var(--soft)}
+.timeline text{fill:#52555A;font:400 13px var(--material-body-font)}
+.time-grid .time-card{gap:8px;padding:16px}
+.time-grid .time-card>b{grid-row:1}
+.time-grid .time-card>.timeline{grid-row:2}
+.time-grid .time-card>span{grid-row:3}
+.time-grid .time-card>i{grid-row:4}
+@media(max-width:480px){
+ .timeline text{font-size:16px}
+ .time-grid .time-card{grid-template-columns:minmax(0,1fr) minmax(96px,.7fr);gap:6px 12px}
+ .time-grid .time-card>:not(.symbol){grid-column:1}
+ .time-grid .time-card>.timeline{grid-column:2;grid-row:1/4;align-self:center}
+ .time-grid .time-card>span{grid-row:2}
+ .time-grid .time-card>i{grid-row:3}
+}
+/* Quick lookup rows instead of a wall of identical tiles. */
+.phrase-list,.translation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:20px 0}
+.w .phrase-list [data-card]{
+ display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) 16px;align-items:center;gap:12px;
+ min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;
+ font:400 var(--fs-body)/1.45 var(--material-body-font);
+}
+.w .phrase-list [data-card]:hover{background:var(--surface);border-radius:8px}
+.w .phrase-list [data-card][aria-pressed=true]{background:var(--orange-wash);border-radius:8px}
+.phrase-translation{font:400 var(--fs-body)/1.5 var(--material-body-font);color:var(--ink);overflow-wrap:anywhere}
+.phrase-en{min-width:0;overflow-wrap:anywhere;color:var(--ink);font-weight:400}
+.w .phrase-list [data-card][aria-pressed=true] .phrase-en{color:var(--ink)}
+.sheet-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0 0 24px}
+.sheet-row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.sheet-row .symbol{width:28px;height:28px;grid-row:1/3}
+.w .sheet-row .sheet-term h3{margin:0 0 4px;font:500 var(--fs-body)/1.45 var(--material-body-font);letter-spacing:0;overflow-wrap:break-word}
+.sheet-term p{margin:0;color:var(--ink);font:400 var(--fs-body)/1.55 var(--material-body-font)}
+.sheet-examples{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink);font:400 var(--fs-body)/1.45 var(--material-body-font)}
+.sheet-examples>span{min-width:0;max-width:100%;overflow-wrap:break-word}
+.translation-list .translation{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 8px;align-self:start}
+.translation-list .translation summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;font:400 var(--fs-body)/1.45 var(--material-body-font)}
+.translation-list .translation summary::-webkit-details-marker{display:none}
+.translation-list .translation summary::marker{content:""}
+.translation-chevron{width:18px;height:18px;flex:none;transition:transform .16s ease;color:var(--soft)}
+.translation[open] .translation-chevron{transform:rotate(180deg)}
+.translation-list .translation:hover{background:var(--surface);border-radius:8px}
+.translation-list .translation p{padding:0 0 4px}
+.error-table{margin:0 0 16px}
+.error-table :is(th,td):nth-child(2){background:rgb(138 154 107 / 13%)}
+.error-table th:nth-child(2){color:var(--ink);background:rgb(138 154 107 / 23%)}
+.table-mark{display:inline-block;margin-right:5px;font-weight:500;color:var(--soft)}
+.error-table th:nth-child(2) .table-mark{color:var(--ink)}
+@media(max-width:720px){
+ .scene-column{gap:12px}
+ .phrase-list,.translation-list,.sheet-list{grid-template-columns:minmax(0,1fr);margin-block:16px}
+ .sheet-row{padding-block:12px;gap:4px 10px}
+ .w .phrase-list [data-card]{padding-inline:8px;gap:8px}
+ .sheet-examples{gap:4px 10px}
+}
+@media(max-width:360px){
+ .timeline text{font-size:20px}
+ .time-grid .time-card{grid-template-columns:minmax(0,1fr) minmax(82px,.6fr);gap:6px 8px;padding:12px}
+ .sheet-row{grid-template-columns:24px minmax(0,1fr)}
+ .sheet-row .symbol{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){.translation-chevron{transition:none}}
+
+
+/* The dedicated self-check is an active scene, not an optional nested panel. */
+#selfcheck-levels,#quiz[data-q=test]{width:100%;max-width:none}
+#selfcheck-levels{margin:20px 0 24px}
+.w #quiz[data-q=test] .q button[data-v]:not([aria-pressed=true]){background:var(--surface)}
+.w #quiz[data-q=test] .q button[data-v]:not([aria-pressed=true]):hover:not([aria-disabled=true]){background:#E9EAEB}
+.w .q button[data-v][aria-pressed=true]{font-weight:400}
+@media(max-width:720px){
+ #quiz #fb{min-block-size:3lh}
+ #selfcheck-levels{margin:16px 0 20px}
+}
+@media(max-width:360px){
+ #quiz[data-q=trap] #fb{min-block-size:4lh}
+ #quiz[data-q=move] .say{min-block-size:3lh}
+ .w .q button[data-v]{min-height:58px;padding-block:6px}
+}
+/* The printer is a contextual action of the cheat-sheet scene. */
+.scene-heading:has(.print-button){align-items:center;justify-content:space-between;gap:12px}
+.w .print-button{display:grid;place-items:center;width:48px;height:48px;min-width:48px;padding:0;background:var(--surface);color:var(--soft);flex:none}
+@media(max-width:720px){.w .print-button{width:44px;height:44px;min-width:44px}}
+.print-sheet{display:none}
+@page {size:A4 portrait;margin:12mm}
+@media print{
+ html:has(.print-sheet),html.site-board:has(.print-sheet),html.site-board-ready:has(.print-sheet){height:auto!important;overflow:visible!important;scrollbar-gutter:auto}
+ body.material-page:has(.print-sheet){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;color:#303236!important}
+ body:has(.print-sheet)>:not(main):not(:has(.print-sheet)){display:none!important}
+ body:has(.print-sheet)>:has(.print-sheet){display:block!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ body:has(.print-sheet) :is(#site-header,#site-footer,.site-board-bar){display:none!important}
+ body:has(.print-sheet) .w{display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important}
+ body:has(.print-sheet) .w>[data-embed-workspace],body:has(.print-sheet) .scene-column{display:block!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ body:has(.print-sheet) :is(.scene-header,.scene-footer){display:none!important}
+ body:has(.print-sheet) section.scene-card{display:block!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important;background:white!important;border-radius:0!important;box-shadow:none!important}
+ body:has(.print-sheet) section.scene-card>:not(.print-sheet){display:none!important}
+ .print-sheet{display:block!important;font:400 11.5pt/1.4 var(--material-body-font);color:#303236;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .print-sheet :is(h2,h3,p){margin:0;color:#303236}
+ .print-sheet .print-heading{display:flex;align-items:center;justify-content:space-between;gap:4mm;margin:0 0 5mm;padding:0 0 3mm;border-bottom:1px solid #F06B33}
+ .print-sheet .print-brand{display:flex;align-items:center;gap:2mm;flex:none;color:#303236;font:500 8pt/1.15 var(--material-heading-font);text-transform:uppercase}
+ .print-sheet .print-brand img{width:10mm;height:10mm}
+ .print-sheet .print-heading h2{font:500 18pt/1.15 var(--material-heading-font);letter-spacing:-.02em}
+ .print-sheet .print-heading p{margin-top:1mm;font:400 11pt/1.3 var(--material-body-font);color:#52555A}
+ .print-sheet .print-terms,.print-sheet .print-phrases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6mm;row-gap:0}
+ .print-sheet .print-term{display:grid;grid-template-columns:8mm minmax(0,1fr);column-gap:2mm;align-items:start;padding:2.4mm 0;border-bottom:.6px solid #C7C9CB;break-inside:avoid}
+ .print-sheet .print-term .symbol{width:7mm;height:7mm;margin-top:.5mm;color:#4B607F}
+ .print-sheet .print-term .symbol>:last-child{color:#F06B33}
+ .print-sheet .print-term-body{display:grid;gap:.5mm;min-width:0}
+ .print-sheet .print-term b{color:#4B607F}
+ .print-sheet .print-term b,.print-sheet .print-phrases b{font-weight:500}
+ .print-sheet .print-term span{font-size:10.5pt;color:#52555A}
+ .print-sheet .print-term p{margin-top:1mm;font:400 11pt/1.35 var(--material-body-font);overflow-wrap:break-word}
+ .print-sheet h3{font:500 12pt/1.25 var(--material-heading-font);margin:5mm 0 2mm;color:#4B607F}
+ .print-sheet .print-phrases>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2mm;padding:1.8mm 0;border-bottom:.6px solid #C7C9CB;break-inside:avoid}
+ .print-sheet .print-phrases span{font-size:10.5pt;color:#52555A}
+ .print-sheet .print-phrases mark{background:rgb(246 131 82 / 22%);color:#303236;padding:0 1mm;border-radius:1mm}
+}
+
+@media print{.topic-panel,.scene-footer,.row,.np{display:none!important}body.material-page{background:white}.w>[data-embed-workspace]{display:block!important}.scene-card{box-shadow:none}.c.s{break-inside:avoid}}
 </style>
 </head>
 <body class="material-page">
@@ -219,11 +422,16 @@ mark{background:#FBE0D3;font-weight:600}
 <div data-embed-workspace>
 <div class="scene-header">
   <h1 lang="en">English Prepositions</h1>
-  <button id="topics-toggle" type="button" aria-expanded="false" aria-controls="topics">Темы</button>
-  <nav id="topics" aria-label="Темы"></nav>
+  <aside class="topic-panel" aria-label="Содержание">
+    <button id="topics-toggle" type="button" aria-expanded="false" aria-controls="topics">
+      <span class="topic-toggle-label"><svg class="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 8h1m-1 4h1m-1 4h1"/></svg><span class="topic-label">Содержание<span class="topic-current"></span></span></span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+    </button>
+    <nav id="topics" aria-label="Разделы"></nav>
+  </aside>
 </div>
-<section></section>
-<p class="row"><button id="prev">← Назад</button><button id="next">Дальше →</button></p></div>
+<section class="scene-card"></section>
+<div class="row scene-footer"><button id="prev">← Назад</button><button id="next">Дальше →</button></div></div>
 </main>
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
@@ -254,11 +462,35 @@ function icon(key){
  const [base,accent,x,y]=symbols[key];
  return `<svg class="symbol" aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${base}"/>${x?`<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/>`:`<path d="${accent}"/>`}</svg>`;
 }
+// Only actual reference examples receive the lexical accent; quiz answers never do.
+const prepPattern=/\b(?:in front of|next to|out of|across|through|towards|during|between|behind|above|below|under|among|along|until|since|onto|into|from|past|with|over|down|for|upon|about|after|to|at|on|in|by|of|up)\b/gi;
+function highlightPreps(el){
+ const words=el.textContent;
+ const fragment=document.createDocumentFragment();let start=0;
+ for(const hit of words.matchAll(prepPattern)){
+  fragment.append(words.slice(start,hit.index));
+  const accent=document.createElement('span');accent.className='prep-accent';accent.textContent=hit[0];fragment.append(accent);
+  start=hit.index+hit[0].length;
+ }
+ fragment.append(words.slice(start));el.replaceChildren(fragment);
+}
 const topicsArt=['book','pin','on','clock','move','for','link','alert','test','sheet'];
 const sheetArt=['pin','on','in','move','across','for','by','tool','none'];
 const cardArt={'где?':'pin','когда?':'clock','куда?':'move',at:'pin'};
-const cards=(a,art=cardArt)=>`<div class="g">${a.map(([p,t,e])=>`<div class="c">${icon(art[p]||p)}<b lang="en">${p}</b><span>${t}</span><i lang="en">${e}</i></div>`).join('')}</div>`;
-const table=(h,r)=>`<div class="t"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const cards=(a,art=cardArt)=>`<div class="g">${a.map(([p,t,e])=>`<div class="c">${icon(art[p]||p)}<b lang="${/[а-яё]/i.test(p)?'ru':'en'}">${p}</b><span>${t}</span><i lang="en">${e}</i></div>`).join('')}</div>`;
+function timeline(key){
+ const axis='<path d="M10 24h140m-5-4 5 4-5 4" stroke="#B9BBBE" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+ const art={
+  for:'<path d="M36 16v16m88-16v16M36 24h88" stroke="#4B607F" stroke-width="3" stroke-linecap="round"/><path d="M36 9h88" stroke="#F68352" stroke-width="2" stroke-linecap="round"/><path d="m41 6-5 3 5 3m78-6 5 3-5 3" fill="none" stroke="#F68352" stroke-width="1.5"/><text x="80" y="43" text-anchor="middle">2 days</text>',
+  since:'<path d="M30 24h113m-5-4 5 4-5 4" stroke="#4B607F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="24" r="4.5" fill="#F68352"/><text x="30" y="43" text-anchor="middle">Mon</text><text x="143" y="43" text-anchor="end">now</text>',
+  during:'<rect x="32" y="12" width="94" height="24" rx="5" fill="#4B607F" fill-opacity=".13"/><path d="M32 24h94" stroke="#4B607F" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="24" r="5" fill="#F68352"/><text x="80" y="43" text-anchor="middle">film</text>',
+  by:'<rect x="12" y="16" width="110" height="16" rx="4" fill="#8A9A6B" fill-opacity=".22"/><path d="M122 9v29" stroke="#F68352" stroke-width="2.5" stroke-linecap="round"/><path d="m77 23 5 5 9-11" stroke="#4B607F" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="122" y="46" text-anchor="middle">5 p.m.</text>',
+  until:'<path d="M14 24h108" stroke="#4B607F" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="24" r="3" fill="#4B607F"/><path d="M122 9v29" stroke="#F68352" stroke-width="2.5" stroke-linecap="round"/><text x="122" y="46" text-anchor="middle">5 p.m.</text>'
+ };
+ return `<svg class="timeline" viewBox="0 0 160 54" aria-hidden="true" fill="none">${axis}${art[key]}</svg>`;
+}
+const timeCards=a=>`<div class="g time-grid">${a.map(([p,t,e])=>`<div class="c time-card"><b lang="en">${p}</b>${timeline(p)}<span>${t}</span><i lang="en">${e}</i></div>`).join('')}</div>`;
+const table=(h,r)=>`<div class="t error-table"><table><tr>${h.map((x,i)=>`<th>${i===1?'<span class="table-mark" aria-hidden="true">✓</span>':i===2?'<span class="table-mark" aria-hidden="true">×</span>':''}${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
 /* задание: [предложение, варианты через |, первый верный, объяснение] */
 const Q={
 pos:[['in','in|under|on'],['on','on|under|in'],['under','under|on|above'],['above','above|under|in'],['next to','next to|under|in'],['behind','behind|in front of|under'],['in front of','in front of|behind|above'],['between','between|under|above']].map(([k,o])=>['The ball is ___ the box'+(k=='between'?'es':'')+'.',o,'Именно так расположен мяч.',k]),
@@ -291,7 +523,7 @@ const mini=k=>`<div class="stage">${k=='between'?'<div class="box b2"></div>':''
 function put(st,k){const [,x,y]=POS[k],s=st.querySelector('.ball').style;s.left=k=='next to'?'calc(50% + 58px)':`calc(${x}% - 17px)`;s.top=y+'px';s.zIndex=k=='behind'?1:3}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let T;
-const quiz=k=>`<h3>${k=='test'?'10 вопросов':'Попробуйте'}</h3><div id="quiz" data-q="${k}"></div>`;
+const quiz=(k,settings='')=>k==='test'?`${settings}<div id="quiz" data-q="test"></div>`:`<details class="quiz-module"><summary class="quiz-toggle">${icon('test')}<span>Тренировка</span><span class="quiz-count">${k=='test'?'10 вопросов':'5 заданий'}</span><svg class="quiz-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><div class="quiz-content">${settings}<div id="quiz" data-q="${k}"></div></div></details>`;
 function start(k){T={k,wrong:new Set,list:mix(k=='test'?Q.test.filter(q=>q[5]==L):Q[k]).slice(0,k=='test'?10:5),i:0,good:0,results:[]};ask()}
 function testProgress(){
   return `<ol class="test-progress" aria-label="Ответы по порядку">${T.list.map((_,i)=>{
@@ -301,7 +533,7 @@ function testProgress(){
   }).join('')}</ol>`;
 }
 function ask(){const [s,o,,ic]=T.list[T.i];T.done=false;
-$('#quiz').innerHTML=`<div class="q"><p class="quiz-progress">Задание ${T.i+1} из ${T.list.length}</p>${testProgress()}${T.k=='pos'?mini(ic):''}<p class="say" lang="en">${s}</p><div class="row">${mix(o.split('|')).map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><p role="status" id="fb"></p><button id="go" hidden>${T.i+1<T.list.length?'Следующее →':'Результат'}</button></div>`;if(T.k=='pos')put($('#quiz'),ic)}
+$('#quiz').innerHTML=`<div class="q"><p class="quiz-progress">Задание ${T.i+1} из ${T.list.length}</p>${testProgress()}${T.k=='pos'?mini(ic):''}<p class="say" lang="en">${s}</p><div class="row">${mix(o.split('|')).map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div><p role="status" id="fb"></p><button id="go" disabled>${T.i+1<T.list.length?'Следующее →':'Результат'}</button></div>`;if(T.k=='pos')put($('#quiz'),ic)}
 function answer(v){if(T.done)return;const question=T.list[T.i],[,o,why]=question,right=o.split('|')[0],ok=v==right,f=$('#fb'),test=T.k=='test';
 if(ok){if(!T.miss)T.good++}else{T.miss=true;if(test)T.wrong.add(T.list[T.i][4])}
 const hint=test?'':HINT[T.k][Q[T.k].indexOf(question)];
@@ -311,7 +543,7 @@ for(const option of S.querySelectorAll('[data-v]')){
   option.setAttribute('aria-pressed',option.dataset.v===v);
   if(ok||test)option.setAttribute('aria-disabled','true');
 }
-if(ok||test){T.done=true;$('#go').hidden=false}}
+if(ok||test){T.done=true;$('#go').disabled=false}}
 function go(){T.i++;T.miss=false;if(T.i<T.list.length){ask();$('#quiz [data-v]').focus({preventScroll:true});return}
 $('#quiz').innerHTML=`<div class="q" role="status" tabindex="-1"><p class="say">С первой попытки: ${T.good} из ${T.list.length}</p>${testProgress()}${T.wrong.size?`<p>Повторите темы:</p><div class="row">${[...T.wrong].map(j=>`<button data-n="${j}">${P[j][0]}</button>`).join('')}</div>`:''}<button data-reset>Ещё раз, в новом порядке</button></div>`;
 $('.q').focus({preventScroll:true})}
@@ -319,7 +551,10 @@ const POS={in:['внутри',50,115],on:['на поверхности',50,56],u
 const MOVE={to:'к цели',into:'внутрь','out of':'изнутри наружу',onto:'на поверхность',through:'сквозь',across:'с одной стороны на другую',towards:'в сторону, не обязательно дойдя',past:'мимо',along:'вдоль',from:'откуда: прочь от цели',up:'вверх',down:'вниз'};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function drawMove(key,animate=true){
- const ball=S.querySelector('.stage .ball'),stage=ball.parentElement,box=stage.querySelector('.box');
+ const ball=S.querySelector('.interactive-model .ball'),stage=ball.parentElement,box=stage.querySelector('.box');
+ const stageRect=stage.getBoundingClientRect(),old=ball.getBoundingClientRect();
+ const ox=old.x+old.width/2-stageRect.x,oy=old.y+old.height/2-stageRect.y;
+ const previousOpacity=Number(getComputedStyle(ball).opacity);
  const r=ball.offsetWidth/2,mid=stage.clientWidth/2,left=r,right=mid*2-r;
  const contact=mid-box.offsetWidth/2-r,top=box.offsetTop-r,side=mid*2-contact+8;
  const paths={
@@ -336,85 +571,149 @@ function drawMove(key,animate=true){
  ball.getAnimations().forEach(a=>a.cancel());
  ball.style.left=u-r+'px';
  ball.style.top=v-r+'px';
- if(animate&&!reduced.matches)ball.animate([{transform:`translate(${x-u}px,${y-v}px)`},{transform:'none'}],{duration:500,easing:'ease-in-out'});
+ if(animate&&!reduced.matches){
+  const travel=Math.min(1200,Math.max(700,500+Math.hypot(u-x,v-y)*1.05));
+  const reset=Math.hypot(ox-x,oy-y)>6?200:0;
+  const duration=travel+reset,at=(px,py)=>`translate(${px-u}px,${py-v}px)`;
+  const keys=reset?[
+   {transform:at(ox,oy),opacity:previousOpacity,offset:0,easing:'ease-out'},
+   {transform:at(ox,oy),opacity:0,offset:90/duration},
+   {transform:at(x,y),opacity:0,offset:91/duration},
+   {transform:at(x,y),opacity:1,offset:reset/duration,easing:'cubic-bezier(.42,0,.28,1)'},
+   {transform:'none',opacity:1,offset:1}
+  ]:[
+   {transform:at(x,y),opacity:1,easing:'cubic-bezier(.42,0,.28,1)'},
+   {transform:'none',opacity:1}
+  ];
+  ball.animate(keys,{duration,easing:'linear'});
+ }
 }
 function refreshMove(){
  const active=S.querySelector('[data-move][aria-pressed=true]');
  if(active)drawMove(active.dataset.move,false);
+ else S.querySelectorAll('.interactive-model .ball,.interactive-model .box').forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
 }
-window.addEventListener('resize',refreshMove);
+let stageWidth=0,stageHeight=0;
+const stageObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+ const stage=entries[0]?.target;
+ if(!stage?.isConnected)return;
+ if(Math.abs(stage.clientWidth-stageWidth)>1 || Math.abs(stage.clientHeight-stageHeight)>1){
+  stageWidth=stage.clientWidth;stageHeight=stage.clientHeight;refreshMove();
+ }
+}):null;
+function observeModel(){
+ stageObserver?.disconnect();
+ const stage=S.querySelector('.interactive-model .stage');
+ if(stage){stageWidth=stage.clientWidth;stageHeight=stage.clientHeight;stageObserver?.observe(stage)}
+}
+if(!stageObserver)window.addEventListener('resize',refreshMove);
 reduced.addEventListener('change',refreshMove);
 const lab=(o,attr)=>`<div class="row lab">${Object.keys(o).map(k=>`<button ${attr}="${k}">${k}</button>`).join('')}</div>`;
-const stage=(o,attr)=>`${lab(o,attr)}<div class="stage" aria-hidden="true"><div class="box"></div><div class="box b2" id="b2" hidden></div><div class="ball" style="left:8%;top:115px"></div></div><p class="say" role="status">Нажмите на предлог.</p>`;
+const stage=(o,attr,instruction)=>`<div class="interactive-model"><div class="stage" aria-hidden="true"><div class="box"></div><div class="box b2" id="b2" data-secondary></div><div class="ball" style="left:8%;top:115px"></div></div><p class="say" role="status">${instruction}</p>${lab(o,attr)}</div>`;
 const VERBS=[['wait','for','ждать кого-то'],['look','at','смотреть на'],['look','for','искать'],['look','after','присматривать'],['think','about','думать о'],['belong','to','принадлежать'],['proud','of','гордиться'],['famous','for','известный чем-то'],['married','to','в браке с'],['different','from','отличающийся от'],['angry','with','сердитый на человека'],['pay','for','платить за']];
 const SHEET=[['📍','at','точка','🚪 at the door · 🕖 at 7:00 · 🌙 at night'],['🔛','on','поверхность, день','📱 on the desk · 📅 on Monday · 🎂 on 1 May'],['📦','in','внутри, долгий период','🎁 in a box · ☀️ in July · 🌅 in the morning'],['🚀','to · into · onto','к цели · внутрь · на','🏫 to school · 🚪 into the room · 🐈 onto the table'],['🌉','across · through · along','поперёк · сквозь · вдоль','🏊 across the river · 🌲 through the forest · 🛣️ along the road'],['⏳','for · since · during','сколько · с какого момента · во время','for 2 days · since May · during the film'],['🏁','by · until','не позже · вплоть до','by Friday · until 5 p.m.'],['🛠️','by · with','кем, на чём · чем','🚌 by bus · ✏️ with a pen'],['🚫','без предлога','не нужен','next week · go home · enter the room']];
+const printSheet=()=>`<div class="print-sheet"><div class="print-heading"><div class="print-title-group"><h2>English Prepositions</h2><p>Шпаргалка</p></div><div class="print-brand"><img src="/assets/images/favicon.svg" alt="" width="44" height="44"><span>Толковая<br>методичка</span></div></div><div class="print-terms">${SHEET.map(([,w,t,x],j)=>`<div class="print-term">${icon(sheetArt[j])}<div class="print-term-body"><b>${w}</b><span>${t}</span><p>${x.split(' · ').map(v=>v.replace(/^\p{Extended_Pictographic}\S* /u,'')).join(' · ')}</p></div></div>`).join('')}</div><h3>Сочетания</h3><div class="print-phrases">${VERBS.map(([w,p,r])=>`<div><b lang="en">${w} <mark>${p}</mark></b><span>${r}</span></div>`).join('')}</div></div>`;
+const printButton=`<button type="button" id="print-cheatsheet" class="print-button" title="Распечатать шпаргалку" aria-label="Распечатать шпаргалку"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M6 14h12v7H6zM17 12h1"/></svg></button>`;
 const P=[
-['Основы',()=>`<p><b>Предлог</b> связывает слова и показывает отношения: где, когда, куда, чем. Обычно он стоит перед существительным или местоимением: <i lang="en">with me, on the desk</i>.</p>${cards([['где?','место','in the park'],['когда?','время','at noon'],['куда?','движение','to school']])}<h3>Три правила</h3><p>1. Не переводите предлог дословно: «на улице» – <i lang="en">in the street</i>.<br>2. Учите слово вместе с предлогом: <i lang="en">depend on</i>.<br>3. После предлога глагол получает <i>-ing</i>: <i lang="en">good at drawing</i>.</p>`],
+['Основы',()=>`<p><b>Предлог</b> связывает слова и показывает отношения: где, когда, куда, чем. Обычно он стоит перед существительным или местоимением: <i lang="en">with me, on the desk</i>.</p>${cards([['где?','место','in the park'],['когда?','время','at noon'],['куда?','движение','to school']])}<h3>Три правила</h3><ol class="rules"><li>Не переводите предлог дословно: «на улице» – <i lang="en">in the street</i>.</li><li>Учите слово вместе с предлогом: <i lang="en">depend on</i>.</li><li>После предлога глагол получает <i>-ing</i>: <i lang="en">good at drawing</i>.</li></ol>`],
 ['Место',()=>`<p>Если место обозначено как точка, часто подходит at; для поверхности — on, для положения внутри — in.</p>${cards([['at','точка, место действия','at the door, at school'],['on','поверхность или линия','on the floor, on the river'],['in','внутри границ','in a room, in Russia']])}<p>«На улице»: <i lang="en">in the street</i> (брит.), <i lang="en">on the street</i> (амер.).</p><p>Транспорт: <i lang="en">in a car, in a taxi</i>, но <i lang="en">on a bus, on a train, on a plane</i>.</p>${quiz('place')}`],
-['Положение',()=>`<div class="lesson"><div><p>Переставьте мяч относительно коробки.</p>${stage(POS,'data-pos')}<p><i lang="en">over</i> – над, часто с движением или покрывая; <i lang="en">below</i> – ниже уровня; <i lang="en">among</i> – среди многих.</p></div><div>${quiz('pos')}</div></div>`],
+['Положение',()=>`<div class="lesson"><div><h3>Положение мяча</h3>${stage(POS,'data-pos','Переставьте мяч относительно коробки.')}<p><i lang="en">over</i> – над, часто с движением или покрывая; <i lang="en">below</i> – ниже уровня; <i lang="en">among</i> – среди многих.</p></div><div>${quiz('pos')}</div></div>`],
 ['Время',()=>`${cards([['at','часы и моменты','at 6 p.m., at midnight'],['on','дни и даты','on Friday, on Monday morning'],['in','месяцы, годы, сезоны, части дня','in June, in the evening']],{at:'clock',on:'day',in:'month'})}<p>Запомните пары: <i lang="en">in the morning / afternoon / evening</i>, но <i lang="en">at night</i>. Выходные: <i lang="en">at the weekend</i> (брит.), <i lang="en">on the weekend</i> (амер.).</p><p><i lang="en">in an hour</i> – через час. <i lang="en">on time</i> – точно по расписанию, <i lang="en">in time</i> – успеть вовремя.</p>${quiz('time')}`],
-['Движение',()=>`<div class="lesson"><div><p>Нажмите на предлог и проследите за мячом.</p>${stage(MOVE,'data-move')}</div><div>${quiz('move')}</div></div>`],
-['Пары',()=>`${cards([['for','как долго','for two days'],['since','с какого момента','since Monday'],['during','во время чего','during the film'],['by','не позже срока','by 5 p.m.'],['until','вплоть до момента','until 5 p.m.']])}${quiz('pair')}`],
-['Сочетания',()=>`<p>Вспомните предлог и откройте карточку.</p><div class="g">${VERBS.map(([w,p,r])=>`<button data-card="${w} ${p}" data-face="${w} …" aria-pressed="false">${w} …</button>`).map((b,i)=>`<div>${b}<div>${VERBS[i][2]}</div></div>`).join('')}</div>${quiz('verb')}`],
+['Движение',()=>`<div class="lesson"><div><h3>Траектория мяча</h3>${stage(MOVE,'data-move','Нажмите на предлог и проследите за мячом.')}</div><div>${quiz('move')}</div></div>`],
+['Пары',()=>`${timeCards([['for','как долго','for two days'],['since','с какого момента','since Monday'],['during','во время чего','during the film'],['by','не позже срока','by 5 p.m.'],['until','вплоть до момента','until 5 p.m.']])}${quiz('pair')}`],
+['Сочетания',()=>`<p>Вспомните предлог и откройте сочетание.</p><div class="phrase-list">${VERBS.map(([w,p,r])=>`<button data-card="${w} ${p}" data-face="${w} …" aria-pressed="false"><span class="phrase-en" lang="en">${w} …</span><span class="phrase-translation">${r}</span></button>`).join('')}</div>${quiz('verb')}`],
 ['Частые ошибки',()=>`<p>При дословном переводе с русского легко ошибиться в выборе предлога.</p>${table(['По-русски','Правильно','Ошибка'],[['зависеть от','depend on','depend from'],['жениться на','marry someone','marry on'],['войти в комнату','enter the room','enter into the room'],['быть женатым на, замужем за','be married to','be married with'],['ответить на вопрос','answer the question','answer on'],['на картинке','in the picture','on the picture'],['объясните мне','explain to me','explain me'],['позвонить другу','call a friend','call to a friend']])}<p>В вопросах предлог часто стоит в конце: <i lang="en">Who are you waiting for?</i></p>${quiz('trap')}`],
-['Самопроверка',()=>`<p>Выберите уровень. В одной попытке 10 случайных заданий, засчитывается первый ответ. Смена уровня начинает попытку заново.</p><div class="row">${['Начальный','Средний','Сложный'].map((x,i)=>`<button data-level="${i+1}" aria-pressed="${L==i+1}">${x}</button>`).join('')}</div>${quiz('test')}`],
-['Шпаргалка',()=>`<div class="g">${SHEET.map(([,w,t,x],j)=>`<div class="c s">${icon(sheetArt[j])}<h3 lang="${w === 'без предлога' ? 'ru' : 'en'}">${w}</h3><p><b>${t}</b></p>${x.split(' · ').map(v=>`<div lang="en">${v.replace(/^\p{Extended_Pictographic}\S* /u,'')}</div>`).join('')}</div>`).join('')}</div><h3>Сочетания</h3><p>Нажмите на сочетание, чтобы увидеть перевод.</p><div class="g">${VERBS.map(([w,p,r])=>`<details class="translation"><summary lang="en">${w} <mark>${p}</mark></summary><p>${r}</p></details>`).join('')}</div>`]];
+['Самопроверка',()=>`<p>Выберите уровень. В одной попытке 10 случайных заданий, засчитывается первый ответ. Смена уровня начинает попытку заново.</p>${quiz('test',`<div class="row" id="selfcheck-levels">${['Начальный','Средний','Сложный'].map((x,i)=>`<button data-level="${i+1}" aria-pressed="${L==i+1}">${x}</button>`).join('')}</div>`)}`],
+['Шпаргалка',()=>`<div class="sheet-list">${SHEET.map(([,w,t,x],j)=>`<article class="sheet-row">${icon(sheetArt[j])}<div class="sheet-term"><h3 lang="${w === 'без предлога' ? 'ru' : 'en'}">${w}</h3><p>${t}</p></div><div class="sheet-examples">${x.split(' · ').map(v=>`<span lang="en">${v.replace(/^\p{Extended_Pictographic}\S* /u,'')}</span>`).join('')}</div></article>`).join('')}</div><h3>Сочетания</h3><p>Нажмите на сочетание, чтобы увидеть перевод.</p><div class="translation-list">${VERBS.map(([w,p,r])=>`<details class="translation"><summary lang="en"><span>${w} <mark>${p}</mark></span><svg class="translation-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><p>${r}</p></details>`).join('')}</div>`]];
 
 let n=0;
-const topics = $('#topics'), topicsToggle = $('#topics-toggle');
-topicsToggle.onclick=()=>topicsToggle.setAttribute('aria-expanded',topicsToggle.getAttribute('aria-expanded')==='false');
-// При обратном обходе браузер может оставить фокус под закреплённым меню.
-S.addEventListener('focusin',({target})=>{
- if(!target.matches('button,summary,.q[role=status]')||target.matches(':active'))return;
- requestAnimationFrame(()=>{
-  if(document.activeElement!==target)return;
-  const top=$('.scene-header').getBoundingClientRect().bottom+8;
-  const group=target.matches('[data-v]')?target.parentElement:target;
-  const item=group.offsetHeight+16<=innerHeight-top?group:target;
-  const bounds=item.getBoundingClientRect();
-  const board=target.closest('.site-board-scroll'),scroll=board||window;
-  const bottom=board?board.getBoundingClientRect().bottom:innerHeight;
-  if(bounds.top<top)scroll.scrollBy({top:bounds.top-top,behavior:'instant'});
-  else if(bounds.bottom>bottom-8)scroll.scrollBy({top:bounds.bottom-bottom+8,behavior:'instant'});
- });
-});
+const topics = $('#topics'), topicsToggle = $('#topics-toggle'), workspace = $('[data-embed-workspace]');
+const topicCurrent = topicsToggle.querySelector('.topic-current');
+const material = $('.w');
+document.addEventListener('pointerdown',()=>material.setAttribute('data-pointer',''),true);
+document.addEventListener('keydown',()=>material.removeAttribute('data-pointer'),true);
+const wide = matchMedia('(min-width:1025px)');
+if(!document.documentElement.classList.contains('site-board')){
+ const column=document.createElement('div');column.className='scene-column';
+ S.before(column);column.append(S,$('.scene-footer'));
+}
+const desktopTopics = () => wide.matches && !document.documentElement.classList.contains('site-board');
+function setTopics(open) {
+ topicsToggle.setAttribute('aria-expanded',String(open));
+ workspace.toggleAttribute('data-collapsed',desktopTopics()&&!open);
+ topicCurrent.textContent=desktopTopics()?'':` · ${P[n][0]}`;
+ topicsToggle.setAttribute('aria-label',open?'Свернуть содержание':'Открыть содержание');
+ topicsToggle.title=open?'Свернуть содержание':'Открыть содержание';
+}
+topicsToggle.onclick=()=>setTopics(topicsToggle.getAttribute('aria-expanded')!=='true');
+wide.addEventListener('change',()=>setTopics(desktopTopics()));
+document.addEventListener('DOMContentLoaded',()=>setTopics(desktopTopics()),{once:true});
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && topicsToggle.getAttribute('aria-expanded')==='true'){
-    topicsToggle.setAttribute('aria-expanded','false');
-    topicsToggle.focus();
-  }
+ if(event.key==='Escape' && topicsToggle.getAttribute('aria-expanded')==='true'){
+  setTopics(false);topicsToggle.focus({preventScroll:true});
+ }
 });
-topics.innerHTML=P.map(([title],i)=>`<button data-n="${i}">${icon(topicsArt[i])}${title}</button>`).join('');
+document.addEventListener('click',event=>{
+ if(!desktopTopics() && topicsToggle.getAttribute('aria-expanded')==='true' && !event.target.closest('.topic-panel'))setTopics(false);
+});
+topics.innerHTML=P.map(([title],i)=>`<button data-n="${i}">${icon(topicsArt[i])}<span>${title}</span></button>`).join('');
 function show(i, source='navigation') {
  if(i<0 || i>=P.length || (source==='navigation' && i===n)) return;
- n=i;topicsToggle.textContent=`Темы · ${P[i][0]}`;[...topics.children].forEach((button,j)=>button.setAttribute('aria-pressed',j===i));S.innerHTML=`<h2>${P[i][0]}</h2>`+P[i][1]();$('#prev').disabled=!i;$('#next').hidden=i==P.length-1;const q=$('#quiz');if(q)start(q.dataset.q);
- if(source==='navigation' && S.getBoundingClientRect().top < $('.scene-header').getBoundingClientRect().bottom) source='footer';
- if(source!=='exercise') sceneNavigation.finish(i,source,{anchor:S.parentElement,heading:S.querySelector("h2"),nav:topics});
+ n=i;
+ [...topics.children].forEach((button,j)=>{
+  button.setAttribute('aria-pressed',String(j===i));
+  if(j===i)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');
+ });
+ if(!desktopTopics())setTopics(false);else topicCurrent.textContent='';
+ S.innerHTML=`<div class="scene-heading"><h2><em aria-hidden="true">${String(i+1).padStart(2,'0')}</em>${P[i][0]}</h2>${i===P.length-1?printButton:''}</div>`+P[i][1]()+ (i===P.length-1?printSheet():'');
+ $('#prev').disabled=!i;$('#prev').textContent=i?'←\u00a0'+P[i-1][0]:'← Назад';
+ $('#next').hidden=i===P.length-1;$('#next').textContent=i===P.length-1?'Дальше →':P[i+1][0]+'\u00a0→';
+ S.querySelectorAll('i[lang=en],.sheet-examples > span').forEach(highlightPreps);
+ observeModel();const q=$('#quiz');if(q)start(q.dataset.q);
+ if(source==='exercise'){const disclosure=q?.closest('details');if(disclosure)disclosure.open=true;return;}
+ const hash=`#s${i+1}`;if(location.hash!==hash)history.replaceState(history.state,'',hash);
+ if(source==='initial')return;
+ const heading=S.querySelector('h2');heading.tabIndex=-1;heading.focus({preventScroll:true});
+ if(S.classList.contains('site-board-scroll'))S.scrollTo({top:0,behavior:'instant'});
+ else if(heading.getBoundingClientRect().top<0 || heading.getBoundingClientRect().bottom>innerHeight)
+  window.scrollTo({top:Math.max(0,S.getBoundingClientRect().top+scrollY-12),behavior:'instant'});
 }
+setTopics(desktopTopics());
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.pos||d.move){
  for(const option of S.querySelectorAll('[data-pos],[data-move]'))option.setAttribute('aria-pressed',option===b);
 }
 if(d.n){
- if(topics.contains(b) && topicsToggle.getAttribute('aria-expanded')==='true'){
-  topicsToggle.setAttribute('aria-expanded','false');
-  topicsToggle.focus({preventScroll:true});
- }
+ if(topics.contains(b) && !desktopTopics() && topicsToggle.getAttribute('aria-expanded')==='true')setTopics(false);
  show(+d.n);
-}else if(b.id=='prev')show(n-1,'footer');else if(b.id=='next')show(n+1,'footer');
+}else if(b.id=='print-cheatsheet'){window.print()}else if(b.id=='prev')show(n-1,'footer');else if(b.id=='next')show(n+1,'footer');
 else if('reset'in d){start(T.k);$('#quiz [data-v]').focus({preventScroll:true})}
 else if(d.level){L=+d.level;show(n,'exercise');$(`[data-level="${L}"]`).focus()}else if(d.v)answer(d.v);else if(b.id=='go')go();
-else if(d.card){const on=b.textContent!=d.card;b.textContent=on?d.card:d.face;b.setAttribute('aria-pressed',on)}
-else if(d.pos){const [ru,x,y]=POS[d.pos],s=$('.ball').style;s.left=`calc(${x}% - 17px)`;s.top=y+'px';s.zIndex=d.pos=='behind'?1:3;
- const two=d.pos=='between';$('#b2').hidden=!two;if(d.pos=='next to')s.left='calc(50% + 58px)';
- $('.say').textContent=`The ball is ${d.pos} the box${two?'es':''}. – ${ru}`}
+else if(d.card){const on=b.getAttribute('aria-pressed')!=='true';const term=b.querySelector('.phrase-en');term.textContent=on?d.card:d.face;if(on)highlightPreps(term);b.setAttribute('aria-pressed',String(on))}
+else if(d.pos){
+ const [ru,x,y]=POS[d.pos],ball=$('.interactive-model .ball'),stage=ball.parentElement,box=stage.querySelector('.box'),second=$('#b2'),s=ball.style;
+ const from=ball.getBoundingClientRect(),boxFrom=box.getBoundingClientRect(),oldOpacity=Number(getComputedStyle(second).opacity);
+ [ball,box,second].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+ const two=d.pos=='between';stage.toggleAttribute('data-between',two);
+ s.left=`calc(${x}% - 17px)`;s.top=y+'px';s.zIndex=d.pos=='behind'?1:3;
+ if(d.pos=='next to')s.left='calc(50% + 58px)';
+ const to=ball.getBoundingClientRect(),boxTo=box.getBoundingClientRect();
+ if(!reduced.matches){
+  const easing='cubic-bezier(.42,0,.28,1)';
+  const duration=Math.min(640,Math.max(420,340+Math.hypot(from.x-to.x,from.y-to.y)*.65));
+  ball.animate([{transform:`translate(${from.x-to.x}px,${from.y-to.y}px)`},{transform:'none'}],{duration,easing});
+  if(Math.abs(boxFrom.x-boxTo.x)>1 || Math.abs(boxFrom.width-boxTo.width)>1)
+   box.animate([{transform:`translate(${boxFrom.x-boxTo.x}px,0) scaleX(${boxFrom.width/boxTo.width})`,transformOrigin:'left center'},{transform:'none',transformOrigin:'left center'}],{duration,easing});
+  second.animate([{opacity:oldOpacity},{opacity:two?1:0}],{duration:duration*.8,easing});
+ }
+ $('.interactive-model .say').textContent=`The ball is ${d.pos} the box${two?'es':''}. – ${ru}`}
 else if(d.move){
  drawMove(d.move);
- $('.say').textContent=`The ball moves ${d.move} the box. – ${MOVE[d.move]}`;
+ $('.interactive-model .say').textContent=`The ball moves ${d.move} the box. – ${MOVE[d.move]}`;
 }
 });
 window.addEventListener('hashchange',()=>{
- topicsToggle.setAttribute('aria-expanded','false');
+ if(!desktopTopics())setTopics(false);
  show(sceneNavigation.initial(P.length));
 });
 show(sceneNavigation.initial(P.length),'initial');
