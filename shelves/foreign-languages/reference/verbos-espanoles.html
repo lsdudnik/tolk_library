@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="description" content="Небольшой справочник по испанским глаголам: карточки с формами настоящего времени, неправильными глаголами и примерами с gustar.">
-<title>Verbos españoles · Presente y construcciones</title>
+<meta name="description" content="Как спрягать испанские глаголы в настоящем времени и выбирать между ser, estar и hay? В справочнике A1 можно найти глагол по форме или переводу, сравнить окончания и послушать примеры.">
+<title>Verbos españoles · A1 · Presente y construcciones</title>
   <link rel="canonical" href="https://tolk.ldudnik.ru/shelves/foreign-languages/reference/verbos-espanoles.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Толковая методичка">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Verbos españoles · Presente y construcciones">
-  <meta property="og:description" content="Небольшой справочник по испанским глаголам: карточки с формами настоящего времени, неправильными глаголами и примерами с gustar.">
+  <meta property="og:title" content="Verbos españoles · A1 · Presente y construcciones">
+  <meta property="og:description" content="Как спрягать испанские глаголы в настоящем времени и выбирать между ser, estar и hay? В справочнике A1 можно найти глагол по форме или переводу, сравнить окончания и послушать примеры.">
   <meta property="og:url" content="https://tolk.ldudnik.ru/shelves/foreign-languages/reference/verbos-espanoles.html">
   <meta property="og:image" content="https://tolk.ldudnik.ru/assets/images/og/verbos-espanoles.png">
   <meta property="og:image:type" content="image/png">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Verbos españoles — Толковая методичка">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Verbos españoles · Presente y construcciones">
-  <meta name="twitter:description" content="Небольшой справочник по испанским глаголам: карточки с формами настоящего времени, неправильными глаголами и примерами с gustar.">
+  <meta name="twitter:title" content="Verbos españoles · A1 · Presente y construcciones">
+  <meta name="twitter:description" content="Как спрягать испанские глаголы в настоящем времени и выбирать между ser, estar и hay? В справочнике A1 можно найти глагол по форме или переводу, сравнить окончания и послушать примеры.">
   <meta name="twitter:image" content="https://tolk.ldudnik.ru/assets/images/og/verbos-espanoles.png">
 <link rel="preload" as="image" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-variable.woff2" crossorigin>
@@ -526,6 +526,20 @@ input:focus-visible,select:focus-visible,
   .m-foot > .btn-pill{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.guide,.lookup{width:100%;min-width:0}
+.guide details{border-bottom:1px solid var(--line);padding:8px 0}
+.guide summary{font-weight:500;cursor:pointer}
+.guide p{max-width:74ch;margin:8px 0}
+.guide table{border-collapse:collapse;font-size:var(--fs-hint);width:100%;max-width:40rem}
+.guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:5px 2px}
+.lookup{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:var(--fs-hint)}
+.lookup label{width:100%}
+.lookup input,.lookup select{flex:1 1 220px;min-width:0;font-size:var(--fs-body)}
+.lookup input{flex-grow:2}
+.lookup #matches{flex-basis:100%}
+.cols-3[hidden],.cols-2[hidden],.sec-title[hidden]{display:none}
+.b-head,.b-body{overflow-wrap:anywhere}
+@media(max-width:480px){.guide table{font-size:var(--fs-meta)}}
 </style>
 <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
@@ -537,11 +551,11 @@ input:focus-visible,select:focus-visible,
   "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": "Verbos españoles",
-  "description": "Небольшой справочник по испанским глаголам: карточки с формами настоящего времени, неправильными глаголами и примерами с gustar.",
+  "description": "Как спрягать испанские глаголы в настоящем времени и выбирать между ser, estar и hay? В справочнике A1 можно найти глагол по форме или переводу, сравнить окончания и послушать примеры.",
   "url": "https://tolk.ldudnik.ru/shelves/foreign-languages/reference/verbos-espanoles.html",
   "inLanguage": "es",
   "learningResourceType": "Справочник",
-  "keywords": "испанский, глаголы, presente, спряжение, gustar, грамматика",
+  "keywords": "испанский, глаголы, A1, ser, estar, hay, presente, спряжение, gustar, грамматика",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://tolk.ldudnik.ru/#website",
@@ -561,16 +575,80 @@ input:focus-visible,select:focus-visible,
 <noscript>
 <section style="max-width:48rem;margin:1.5rem auto;padding:0 1.25rem;color:#303236;font:1rem/1.55 system-ui,sans-serif">
 <p><strong lang="es">Verbos españoles</strong></p>
-<p>Краткий справочник по испанским глаголам в Presente: неправильные формы, глаголы типа gustar и полезные конструкции (словарик маленький, делала под себя).</p>
+<p>Для поиска и просмотра карточек включите JavaScript. Правила спряжения доступны ниже.</p>
 <p><a href="/#shelves">Вся библиотека</a> · <a href="/">На главную</a></p>
 </section>
 </noscript>
 
 <header class="dict-header">
-  <h1 lang="es">Verbos españoles · Presente</h1>
-  <div class="controls" data-embed-workspace>
+  <h1 lang="es">Verbos españoles · A1 · Presente</h1>
+  <div class="guide" data-embed-workspace>
+    <details>
+      <summary>Как выбрать форму в настоящем времени</summary>
+      <p>Presente описывает то, что происходит сейчас или регулярно. <i lang="es">Trabajo en casa.</i> — Я работаю дома. По окончанию понятно, кто говорит, поэтому <i lang="es">yo</i> можно опустить.</p>
+      <p>Инфинитив — начальная форма глагола. Уберите <b>-ar, -er</b> или <b>-ir</b> и добавьте к основе окончание из нужной строки. Например, <i lang="es">hablar → habl + as → hablas</i> (ты говоришь).</p>
+      <table lang="es">
+        <thead><tr><th scope="col" lang="ru">Кто?</th><th>hablar</th><th>comer</th><th>vivir</th></tr></thead>
+        <tbody>
+          <tr><th>yo</th><td>habl<b>o</b></td><td>com<b>o</b></td><td>viv<b>o</b></td></tr>
+          <tr><th>tú</th><td>habl<b>as</b></td><td>com<b>es</b></td><td>viv<b>es</b></td></tr>
+          <tr><th>él, ella, usted</th><td>habl<b>a</b></td><td>com<b>e</b></td><td>viv<b>e</b></td></tr>
+          <tr><th>nosotros/as</th><td>habl<b>amos</b></td><td>com<b>emos</b></td><td>viv<b>imos</b></td></tr>
+          <tr><th>vosotros/as</th><td>habl<b>áis</b></td><td>com<b>éis</b></td><td>viv<b>ís</b></td></tr>
+          <tr><th>ellos, ellas, ustedes</th><td>habl<b>an</b></td><td>com<b>en</b></td><td>viv<b>en</b></td></tr>
+        </tbody>
+      </table>
+      <p><b>Yo</b> — я, <b>tú</b> — ты, <b>él / ella</b> — он / она, <b>usted</b> — вежливое «вы» одному человеку. <b>Nosotros / nosotras</b> — мы, <b>ellos / ellas</b> — они. В большей части Испании к нескольким знакомым обращаются <b>vosotros / vosotras</b>, вежливо — <b>ustedes</b>. В Латинской Америке <b>ustedes</b> подходит в обоих случаях.</p>
+      <p>Вопрос можно задать интонацией. <i lang="es">¿Hablas español?</i> — Ты говоришь по-испански? Для отрицания поставьте <b>no</b> перед глаголом. <i lang="es">No hablo español.</i> — Я не говорю по-испански.</p>
+    </details>
+    <details>
+      <summary>Почему quiero, но queremos и как запомнить особые формы</summary>
+      <p>У ряда глаголов под ударением меняется гласная основы. Сравните <i lang="es">querer → quiero</i> (хочу), <i lang="es">poder → puedo</i> (могу), <i lang="es">pedir → pido</i> (прошу), <i lang="es">jugar → juego</i> (играю). В формах <b>nosotros</b> и <b>vosotros</b> ударение падает на окончание, поэтому сохраняется исходная гласная. Сравните <i lang="es">quiero, quieres, quiere, queremos, queréis, quieren</i>.</p>
+      <p>Иногда меняется только форма «я». Например, <i lang="es">hacer → hago</i> (делаю), <i lang="es">saber → sé</i> (знаю). У <b>tener</b> есть обе особенности — <i lang="es">tengo, tienes, tiene, tenemos, tenéis, tienen</i>. Формы <b>ser</b> и <b>ir</b> лучше выучить целиком.</p>
+      <p><i lang="es">Sé nadar.</i> — Я умею плавать. <b>Saber</b> подходит для знаний и умений. Знакомство с людьми и местами передаёт <b>conocer</b>. <i lang="es">Conozco a Luis.</i> — Я знаком с Луисом.</p>
+    </details>
+    <details>
+      <summary>Ser, estar или hay — кто это, где это и что здесь есть</summary>
+      <p><b>Ser</b> помогает назвать человека, профессию, происхождение или признак. <i lang="es">Soy médica. Soy de Lima.</i> — Я врач. Я из Лимы. Для времени тоже выбирайте <b>ser</b>. <i lang="es">Es la una. Son las dos.</i> — Сейчас час. Сейчас два.</p>
+      <p><b>Estar</b> указывает на состояние или местоположение. <i lang="es">Estoy bien. El banco está aquí.</i> — У меня всё хорошо. Банк здесь.</p>
+      <p><b>Hay</b> сообщает, что что-то есть. <i lang="es">¿Hay un banco cerca?</i> — Поблизости есть банк? <i lang="es">Hay dos bancos.</i> — Есть два банка. Когда уже понятно, о каких банках речь, спросите <i lang="es">¿Dónde están los bancos?</i> — Где эти банки?</p>
+    </details>
+    <details>
+      <summary>Me llamo, me levanto — как обращаться с -se</summary>
+      <p>У глаголов на <b>-se</b> местоимение меняется вместе с лицом и встаёт перед личной формой. <i lang="es">Me llamo Ana.</i> — Меня зовут Ана. <i lang="es">¿Cómo se llama usted?</i> — Как вас зовут?</p>
+      <p>Сравните <i lang="es">me lavo, te lavas, se lava, nos lavamos, os laváis, se lavan</i> — я умываюсь, ты умываешься и так далее. Отрицание ставьте перед местоимением. <i lang="es">No me levanto temprano.</i> — Я не встаю рано.</p>
+      <p>С инфинитивом возможны два варианта. <i lang="es">Quiero levantarme.</i> И <i lang="es">Me quiero levantar.</i> Оба означают «Я хочу встать».</p>
+    </details>
+    <details>
+      <summary>Me gusta или me gustan — кому и что нравится</summary>
+      <p>Сначала выберите, кому нравится. <b>Me</b> — мне, <b>te</b> — тебе, <b>le</b> — ему, ей или вам (одному человеку), <b>nos</b> — нам, <b>os</b> — вам, <b>les</b> — им или вам (нескольким людям).</p>
+      <p>Затем посмотрите, что нравится. Один предмет или действие — <b>gusta</b>. <i lang="es">Nos gusta el café. Nos gusta bailar.</i> — Нам нравится кофе. Нам нравится танцевать. Несколько предметов — <b>gustan</b>. <i lang="es">Me gustan las manzanas.</i> — Мне нравятся яблоки.</p>
+      <p>Если называете человека, сохраните местоимение. <i lang="es">A Ana no le gusta el té.</i> — Ане не нравится чай.</p>
+    </details>
+    <details>
+      <summary>Хочу, могу, нужно, собираюсь — два глагола в одной фразе</summary>
+      <p>Меняйте первый глагол по лицам, второй оставляйте в начальной форме (в карточках — <b>inf.</b>). <i lang="es">Quiero viajar.</i> — Я хочу путешествовать. <i lang="es">¿Puedes venir?</i> — Ты можешь прийти?</p>
+      <p><b>Tener que</b> указывает, кому нужно что-то сделать. <i lang="es">Tengo que salir.</i> — Мне нужно выйти. Для общего правила подходит <b>hay que</b>. <i lang="es">Hay que pagar aquí.</i> — Здесь нужно платить.</p>
+      <p>Сравните направление и план. <i lang="es">Voy a la tienda.</i> — Я иду в магазин. <i lang="es">Voy a comprar pan.</i> — Я собираюсь купить хлеб. Перед вторым глаголом сохраняйте <b>a</b>.</p>
+    </details>
+  </div>
+  <div class="lookup">
+    <label for="lookup">Поиск по глаголу, форме или переводу</label>
+    <input type="text" id="lookup" placeholder="Например, ir, voy или идти" autocomplete="off">
+    <select id="group" aria-label="Группа карточек">
+      <option value="">Все карточки</option>
+      <option value="regular">Правильные</option>
+      <option value="special">С особыми формами</option>
+      <option value="reflexive">На -se</option>
+      <option value="phrases">Конструкции и выражения</option>
+      <option value="custom">Мои карточки</option>
+    </select>
+    <button type="button" class="btn-pill" id="clearLookup">Сбросить</button>
+    <span role="status" id="matches"></span>
+  </div>
+  <div class="controls">
     <div class="legend">
-      <span><i class="dot dot-stem"></i>чередование (e→ie, o→ue, e→i)</span>
+      <span><i class="dot dot-stem"></i>чередование (e→ie, o→ue, e→i, u→ue)</span>
       <span><i class="dot dot-irr"></i>особая форма / неправильный</span>
     </div>
     <button class="btn-pill btn-primary" id="openAdd">+ Добавить</button>
@@ -595,7 +673,7 @@ input:focus-visible,select:focus-visible,
 
 <hr class="sep">
 
-<h2 class="sec-title">Глаголы типа gustar и конструкции <small>нажмите на пузырь, чтобы раскрыть формы или устойчивые сочетания</small></h2>
+<h2 class="sec-title">Глаголы типа gustar и конструкции <small>откройте карточку, чтобы увидеть формы и примеры</small></h2>
 <section class="cols-2">
   <div>
     <div class="col-head">Глаголы чувств, состояний и фразовые</div>
@@ -684,73 +762,79 @@ const DEFAULT_VERBS = [
   // -AR
   {
     inf: "cerrar", conj: "ar", tag: "e→ie", tagType: "stem",
+    example: "¿A qué hora cierra la tienda?", exTrans: "Во сколько закрывается магазин?",
     gloss: "закрывать",
     forms: [
       ["(yo)", "cierro", "stem"],
       ["(tú)", "cierras", "stem"],
       ["(él)", "cierra", "stem"],
-      ["(ns)", "cerramos", ""],
-      ["(vs)", "cerráis", ""],
+      ["(nosotros)", "cerramos", ""],
+      ["(vosotros)", "cerráis", ""],
       ["(ellos)", "cierran", "stem"]
     ]
   },
   {
     inf: "dar", conj: "ar", tag: "yo -oy", tagType: "irr",
+    example: "Te doy mi número.", exTrans: "Я даю тебе свой номер.",
     gloss: "давать",
     forms: [
       ["(yo)", "doy", "irr"],
       ["(tú)", "das", ""],
       ["(él)", "da", ""],
-      ["(ns)", "damos", ""],
-      ["(vs)", "dais", ""],
+      ["(nosotros)", "damos", ""],
+      ["(vosotros)", "dais", ""],
       ["(ellos)", "dan", ""]
     ]
   },
   {
     inf: "empezar", conj: "ar", tag: "e→ie", tagType: "stem",
+    example: "La clase empieza a las diez.", exTrans: "Урок начинается в десять.",
     gloss: "начинать",
     forms: [
       ["(yo)", "empiezo", "stem"],
       ["(tú)", "empiezas", "stem"],
       ["(él)", "empieza", "stem"],
-      ["(ns)", "empezamos", ""],
-      ["(vs)", "empezáis", ""],
+      ["(nosotros)", "empezamos", ""],
+      ["(vosotros)", "empezáis", ""],
       ["(ellos)", "empiezan", "stem"]
     ]
   },
   {
     inf: "estar", conj: "ar", tag: "irreg.", tagType: "irr",
-    gloss: "быть, находиться (временное состояние / место)",
+    example: "Estamos en casa.", exTrans: "Мы дома.",
+    gloss: "быть, находиться (состояние / место)",
     forms: [
       ["(yo)", "estoy", "irr"],
       ["(tú)", "estás", "irr"],
       ["(él)", "está", "irr"],
-      ["(ns)", "estamos", ""],
-      ["(vs)", "estáis", ""],
+      ["(nosotros)", "estamos", ""],
+      ["(vosotros)", "estáis", ""],
       ["(ellos)", "están", "irr"]
     ]
   },
   {
     inf: "jugar", conj: "ar", tag: "u→ue", tagType: "stem",
+    example: "Juego al fútbol los sábados.", exTrans: "По субботам я играю в футбол.",
     gloss: "играть",
     forms: [
       ["(yo)", "juego", "stem"],
       ["(tú)", "juegas", "stem"],
       ["(él)", "juega", "stem"],
-      ["(ns)", "jugamos", ""],
-      ["(vs)", "jugáis", ""],
+      ["(nosotros)", "jugamos", ""],
+      ["(vosotros)", "jugáis", ""],
       ["(ellos)", "juegan", "stem"]
     ]
   },
   {
     inf: "pensar", conj: "ar", tag: "e→ie", tagType: "stem",
+    example: "¿Qué piensas de este libro?", exTrans: "Что ты думаешь об этой книге?",
     gloss: "думать, планировать",
     forms: [
       ["(yo)", "pienso", "stem"],
       ["(tú)", "piensas", "stem"],
       ["(él)", "piensa", "stem"],
-      ["(ns)", "pensamos", ""],
-      ["(vs)", "pensáis", ""],
+      ["(nosotros)", "pensamos", ""],
+      ["(vosotros)", "pensáis", ""],
       ["(ellos)", "piensan", "stem"]
     ]
   },
@@ -758,121 +842,131 @@ const DEFAULT_VERBS = [
   // -ER
   {
     inf: "conocer", conj: "er", tag: "yo -zco", tagType: "irr",
+    example: "Conozco a tu hermana.", exTrans: "Я знаком с твоей сестрой.",
     gloss: "знать (быть знакомым)",
     forms: [
       ["(yo)", "conozco", "irr"],
       ["(tú)", "conoces", ""],
       ["(él)", "conoce", ""],
-      ["(ns)", "conocemos", ""],
-      ["(vs)", "conocéis", ""],
+      ["(nosotros)", "conocemos", ""],
+      ["(vosotros)", "conocéis", ""],
       ["(ellos)", "conocen", ""]
     ]
   },
   {
     inf: "hacer", conj: "er", tag: "yo -go", tagType: "irr",
+    example: "¿Qué haces hoy?", exTrans: "Что ты сегодня делаешь?",
     gloss: "делать",
     forms: [
       ["(yo)", "hago", "irr"],
       ["(tú)", "haces", ""],
       ["(él)", "hace", ""],
-      ["(ns)", "hacemos", ""],
-      ["(vs)", "hacéis", ""],
+      ["(nosotros)", "hacemos", ""],
+      ["(vosotros)", "hacéis", ""],
       ["(ellos)", "hacen", ""]
     ]
   },
   {
     inf: "poder", conj: "er", tag: "o→ue", tagType: "stem",
+    example: "¿Puedo entrar?", exTrans: "Можно войти?",
     gloss: "мочь",
     forms: [
       ["(yo)", "puedo", "stem"],
       ["(tú)", "puedes", "stem"],
       ["(él)", "puede", "stem"],
-      ["(ns)", "podemos", ""],
-      ["(vs)", "podéis", ""],
+      ["(nosotros)", "podemos", ""],
+      ["(vosotros)", "podéis", ""],
       ["(ellos)", "pueden", "stem"]
     ]
   },
   {
     inf: "poner", conj: "er", tag: "yo -go", tagType: "irr",
+    example: "Pongo la mesa.", exTrans: "Я накрываю на стол.",
     gloss: "класть, ставить",
     forms: [
       ["(yo)", "pongo", "irr"],
       ["(tú)", "pones", ""],
       ["(él)", "pone", ""],
-      ["(ns)", "ponemos", ""],
-      ["(vs)", "ponéis", ""],
+      ["(nosotros)", "ponemos", ""],
+      ["(vosotros)", "ponéis", ""],
       ["(ellos)", "ponen", ""]
     ]
   },
   {
     inf: "querer", conj: "er", tag: "e→ie", tagType: "stem",
+    example: "Quiero un café, por favor.", exTrans: "Мне кофе, пожалуйста.",
     gloss: "хотеть, любить",
     forms: [
       ["(yo)", "quiero", "stem"],
       ["(tú)", "quieres", "stem"],
       ["(él)", "quiere", "stem"],
-      ["(ns)", "queremos", ""],
-      ["(vs)", "queréis", ""],
+      ["(nosotros)", "queremos", ""],
+      ["(vosotros)", "queréis", ""],
       ["(ellos)", "quieren", "stem"]
     ]
   },
   {
     inf: "saber", conj: "er", tag: "yo sé", tagType: "irr",
+    example: "No sé tu dirección.", exTrans: "Я не знаю твой адрес.",
     gloss: "знать (информацию), уметь",
     forms: [
       ["(yo)", "sé", "irr"],
       ["(tú)", "sabes", ""],
       ["(él)", "sabe", ""],
-      ["(ns)", "sabemos", ""],
-      ["(vs)", "sabéis", ""],
+      ["(nosotros)", "sabemos", ""],
+      ["(vosotros)", "sabéis", ""],
       ["(ellos)", "saben", ""]
     ]
   },
   {
     inf: "ser", conj: "er", tag: "irreg.", tagType: "irr",
-    gloss: "быть, являться (постоянный признак)",
+    example: "Somos de Perú.", exTrans: "Мы из Перу.",
+    gloss: "быть, являться (профессия, происхождение, признак)",
     forms: [
       ["(yo)", "soy", "irr"],
       ["(tú)", "eres", "irr"],
       ["(él)", "es", "irr"],
-      ["(ns)", "somos", "irr"],
-      ["(vs)", "sois", "irr"],
+      ["(nosotros)", "somos", "irr"],
+      ["(vosotros)", "sois", "irr"],
       ["(ellos)", "son", "irr"]
     ]
   },
   {
     inf: "soler", conj: "er", tag: "o→ue", tagType: "stem",
+    example: "Suelo comer aquí.", exTrans: "Я обычно обедаю здесь.",
     gloss: "иметь обыкновение = переводится как «обычно»",
     forms: [
       ["(yo)", "suelo", "stem"],
       ["(tú)", "sueles", "stem"],
       ["(él)", "suele", "stem"],
-      ["(ns)", "solemos", ""],
-      ["(vs)", "soléis", ""],
+      ["(nosotros)", "solemos", ""],
+      ["(vosotros)", "soléis", ""],
       ["(ellos)", "suelen", "stem"]
     ]
   },
   {
     inf: "tener", conj: "er", tag: "yo -go / e→ie", tagType: "irr",
+    example: "Tengo veinte años.", exTrans: "Мне двадцать лет.",
     gloss: "иметь",
     forms: [
       ["(yo)", "tengo", "irr"],
       ["(tú)", "tienes", "stem"],
       ["(él)", "tiene", "stem"],
-      ["(ns)", "tenemos", ""],
-      ["(vs)", "tenéis", ""],
+      ["(nosotros)", "tenemos", ""],
+      ["(vosotros)", "tenéis", ""],
       ["(ellos)", "tienen", "stem"]
     ]
   },
   {
     inf: "ver", conj: "er", tag: "yo veo", tagType: "irr",
+    example: "Veo el mar desde aquí.", exTrans: "Отсюда я вижу море.",
     gloss: "видеть, смотреть",
     forms: [
       ["(yo)", "veo", "irr"],
       ["(tú)", "ves", ""],
       ["(él)", "ve", ""],
-      ["(ns)", "vemos", ""],
-      ["(vs)", "veis", ""],
+      ["(nosotros)", "vemos", ""],
+      ["(vosotros)", "veis", ""],
       ["(ellos)", "ven", ""]
     ]
   },
@@ -880,85 +974,219 @@ const DEFAULT_VERBS = [
   // -IR
   {
     inf: "decir", conj: "ir", tag: "yo -go / e→i", tagType: "irr",
+    example: "¿Qué dices?", exTrans: "Что ты говоришь?",
     gloss: "говорить, сказать",
     forms: [
       ["(yo)", "digo", "irr"],
       ["(tú)", "dices", "stem"],
       ["(él)", "dice", "stem"],
-      ["(ns)", "decimos", ""],
-      ["(vs)", "decís", ""],
+      ["(nosotros)", "decimos", ""],
+      ["(vosotros)", "decís", ""],
       ["(ellos)", "dicen", "stem"]
     ]
   },
   {
     inf: "dormir", conj: "ir", tag: "o→ue", tagType: "stem",
+    example: "Duermo ocho horas.", exTrans: "Я сплю восемь часов.",
     gloss: "спать",
     forms: [
       ["(yo)", "duermo", "stem"],
       ["(tú)", "duermes", "stem"],
       ["(él)", "duerme", "stem"],
-      ["(ns)", "dormimos", ""],
-      ["(vs)", "dormís", ""],
+      ["(nosotros)", "dormimos", ""],
+      ["(vosotros)", "dormís", ""],
       ["(ellos)", "duermen", "stem"]
     ]
   },
   {
     inf: "ir", conj: "ir", tag: "irreg.", tagType: "irr",
+    example: "Vamos al cine.", exTrans: "Мы идём в кино.",
     gloss: "идти, ехать",
     forms: [
       ["(yo)", "voy", "irr"],
       ["(tú)", "vas", "irr"],
       ["(él)", "va", "irr"],
-      ["(ns)", "vamos", "irr"],
-      ["(vs)", "vais", "irr"],
+      ["(nosotros)", "vamos", "irr"],
+      ["(vosotros)", "vais", "irr"],
       ["(ellos)", "van", "irr"]
     ]
   },
   {
     inf: "pedir", conj: "ir", tag: "e→i", tagType: "stem",
+    example: "¿Pedimos una pizza?", exTrans: "Закажем пиццу?",
     gloss: "просить, заказывать",
     forms: [
       ["(yo)", "pido", "stem"],
       ["(tú)", "pides", "stem"],
       ["(él)", "pide", "stem"],
-      ["(ns)", "pedimos", ""],
-      ["(vs)", "pedís", ""],
+      ["(nosotros)", "pedimos", ""],
+      ["(vosotros)", "pedís", ""],
       ["(ellos)", "piden", "stem"]
     ]
   },
   {
     inf: "salir", conj: "ir", tag: "yo -go", tagType: "irr",
+    example: "El tren sale a las seis.", exTrans: "Поезд отправляется в шесть.",
     gloss: "выходить, уезжать",
     forms: [
       ["(yo)", "salgo", "irr"],
       ["(tú)", "sales", ""],
       ["(él)", "sale", ""],
-      ["(ns)", "salimos", ""],
-      ["(vs)", "salís", ""],
+      ["(nosotros)", "salimos", ""],
+      ["(vosotros)", "salís", ""],
       ["(ellos)", "salen", ""]
     ]
   },
   {
     inf: "venir", conj: "ir", tag: "yo -go / e→ie", tagType: "irr",
+    example: "¿Vienes a mi casa?", exTrans: "Ты придёшь ко мне домой?",
     gloss: "приходить, приезжать",
     forms: [
       ["(yo)", "vengo", "irr"],
       ["(tú)", "vienes", "stem"],
       ["(él)", "viene", "stem"],
-      ["(ns)", "venimos", ""],
-      ["(vs)", "venís", ""],
+      ["(nosotros)", "venimos", ""],
+      ["(vosotros)", "venís", ""],
       ["(ellos)", "vienen", "stem"]
     ]
   }
 ];
 
+const PRONS_6 = ["(yo)", "(tú)", "(él)", "(nosotros)", "(vosotros)", "(ellos)"];
+const ENDINGS = {
+  ar: ["o", "as", "a", "amos", "áis", "an"],
+  er: ["o", "es", "e", "emos", "éis", "en"],
+  ir: ["o", "es", "e", "imos", "ís", "en"]
+};
+const REFLEXIVE = ["me", "te", "se", "nos", "os", "se"];
+
+// В строках с чередованием дополнительно указаны ударная основа и метка.
+const patterns = [
+  ["hablar", "говорить, разговаривать", "Hablo español.", "Я говорю по-испански."],
+  ["estudiar", "учиться, изучать", "Estudio español en casa.", "Я учу испанский дома."],
+  ["trabajar", "работать", "Mi madre trabaja en un hotel.", "Моя мама работает в гостинице."],
+  ["llamar", "звонить, звать", "Te llamo mañana.", "Я позвоню тебе завтра."],
+  ["llamarse", "зваться, носить имя", "¿Cómo te llamas?", "Как тебя зовут?"],
+  ["levantarse", "вставать", "Me levanto a las siete.", "Я встаю в семь."],
+  ["ducharse", "принимать душ", "Me ducho por la mañana.", "Я принимаю душ утром."],
+  ["lavarse", "мыться, умываться", "Me lavo las manos.", "Я мою руки."],
+  ["quedarse", "оставаться", "Hoy nos quedamos en casa.", "Сегодня мы остаёмся дома."],
+  ["despertarse", "просыпаться", "¿A qué hora te despiertas?", "Во сколько ты просыпаешься?", "despiert", "e→ie"],
+  ["acostarse", "ложиться спать", "Me acuesto temprano.", "Я рано ложусь спать.", "acuest", "o→ue"],
+  ["desayunar", "завтракать", "Desayunamos juntos.", "Мы завтракаем вместе."],
+  ["cenar", "ужинать", "Cenamos a las ocho.", "Мы ужинаем в восемь."],
+  ["cocinar", "готовить еду", "Mi padre cocina muy bien.", "Мой отец очень хорошо готовит."],
+  ["comprar", "покупать", "Compro pan aquí.", "Я покупаю здесь хлеб."],
+  ["pagar", "платить", "¿Puedo pagar con tarjeta?", "Можно заплатить картой?"],
+  ["costar", "стоить", "¿Cuánto cuestan estos zapatos?", "Сколько стоят эти туфли?", "cuest", "o→ue"],
+  ["tomar", "брать, пить, пользоваться транспортом", "Tomo el autobús para ir al trabajo.", "Я езжу на работу на автобусе."],
+  ["buscar", "искать", "Busco una farmacia.", "Я ищу аптеку."],
+  ["encontrar", "находить", "No encuentro mis llaves.", "Я не могу найти ключи.", "encuentr", "o→ue"],
+  ["necesitar", "нуждаться, требоваться", "Necesito ayuda.", "Мне нужна помощь."],
+  ["llevar", "носить, нести, отвозить", "Llevo una camisa blanca.", "На мне белая рубашка."],
+  ["llegar", "прибывать, приезжать", "¿Cuándo llega el tren?", "Когда прибывает поезд?"],
+  ["viajar", "путешествовать", "Viajamos en tren.", "Мы путешествуем на поезде."],
+  ["pasar", "проходить, проводить время", "Paso el verano en el pueblo.", "Я провожу лето в деревне."],
+  ["quedar", "договариваться о встрече, встречаться", "¿Quedamos a las cinco?", "Встретимся в пять?"],
+  ["esperar", "ждать, надеяться", "Espero el autobús.", "Я жду автобус."],
+  ["entrar", "входить", "Entramos en la tienda.", "Мы заходим в магазин."],
+  ["caminar", "ходить пешком", "Camino media hora al día.", "Я хожу пешком полчаса в день."],
+  ["escuchar", "слушать", "Escucho música.", "Я слушаю музыку."],
+  ["mirar", "смотреть", "Miro el mapa.", "Я смотрю на карту."],
+  ["preguntar", "спрашивать", "Pregunto el precio.", "Я спрашиваю цену."],
+  ["contestar", "отвечать", "Contesto al profesor.", "Я отвечаю преподавателю."],
+  ["ayudar", "помогать", "¿Me ayudas?", "Ты мне поможешь?"],
+  ["usar", "пользоваться", "Uso el ordenador para estudiar.", "Я пользуюсь компьютером для учёбы."],
+  ["bailar", "танцевать", "¿Bailamos?", "Потанцуем?"],
+  ["cantar", "петь", "Mi hermana canta muy bien.", "Моя сестра очень хорошо поёт."],
+  ["nadar", "плавать", "Nadamos en la piscina.", "Мы плаваем в бассейне."],
+  ["terminar", "заканчивать", "Termino de trabajar a las seis.", "Я заканчиваю работать в шесть."],
+  ["comer", "есть, обедать", "Comemos a las dos.", "Мы обедаем в два."],
+  ["beber", "пить", "Bebo agua.", "Я пью воду."],
+  ["leer", "читать", "¿Qué lees?", "Что ты читаешь?"],
+  ["aprender", "учить, осваивать", "Aprendo a cocinar.", "Я учусь готовить."],
+  ["comprender", "понимать", "No comprendo la pregunta.", "Я не понимаю вопрос."],
+  ["entender", "понимать", "¿Entiendes esta palabra?", "Ты понимаешь это слово?", "entiend", "e→ie"],
+  ["volver", "возвращаться", "Vuelvo a casa a pie.", "Я возвращаюсь домой пешком.", "vuelv", "o→ue"],
+  ["vender", "продавать", "Aquí venden fruta.", "Здесь продают фрукты."],
+  ["correr", "бегать", "Corro en el parque.", "Я бегаю в парке."],
+  ["deber", "быть должным, быть обязанным", "Debes descansar.", "Тебе следует отдохнуть."],
+  ["creer", "верить, считать", "Creo que sí.", "Думаю, что да."],
+  ["responder", "отвечать", "Respondo a tu pregunta.", "Я отвечаю на твой вопрос."],
+  ["vivir", "жить", "¿Dónde vives?", "Где ты живёшь?"],
+  ["escribir", "писать", "Escribo un mensaje.", "Я пишу сообщение."],
+  ["abrir", "открывать", "La tienda abre a las nueve.", "Магазин открывается в девять."],
+  ["recibir", "получать, принимать", "Recibo muchos mensajes.", "Я получаю много сообщений."],
+  ["subir", "подниматься, садиться в транспорт", "Subimos al tren.", "Мы садимся в поезд."],
+  ["compartir", "делиться, пользоваться вместе", "Comparto piso con Ana.", "Мы с Аной живём в одной квартире."],
+  ["preferir", "предпочитать", "Prefiero el té.", "Я предпочитаю чай.", "prefier", "e→ie"],
+  ["repetir", "повторять", "¿Repites la pregunta, por favor?", "Повтори вопрос, пожалуйста.", "repit", "e→i"],
+  ["vestirse", "одеваться", "Me visto después de desayunar.", "Я одеваюсь после завтрака.", "vist", "e→i"],
+  ["irse", "уходить, уезжать", "Me voy a casa.", "Я ухожу домой."],
+  ["ponerse", "надевать", "Me pongo el abrigo.", "Я надеваю пальто."]
+];
+
+for (const [inf, gloss, example, exTrans, stressed, tag] of patterns) {
+  const reflexive = inf.endsWith("se");
+  const base = reflexive ? inf.slice(0, -2) : inf;
+  const conj = base.slice(-2);
+  const stem = base.slice(0, -2);
+  const model = DEFAULT_VERBS.find(v => v.inf === base);
+  const forms = ENDINGS[conj].map((ending, i) => {
+    const change = stressed && i !== 3 && i !== 4;
+    const [, form, type] = model ? model.forms[i] :
+      [null, (change ? stressed : stem) + ending, change ? "stem" : ""];
+    return [PRONS_6[i], reflexive ? REFLEXIVE[i] + " " + form : form, type];
+  });
+  DEFAULT_VERBS.push({
+    inf, conj, gloss, forms, example, exTrans,
+    tag: model?.tag || tag || (reflexive ? "-se" : ""),
+    tagType: model?.tagType || (tag ? "stem" : "reg")
+  });
+}
+
+function withPronouns(form) {
+  return ["me", "te", "le", "nos", "os", "les"].map(pron => pron + " " + form).join(" / ");
+}
+
 const DEFAULT_PHRASAL = [
+  {
+    inf: "hay (haber)", group: "periphrasis", tag: "неизм.", tagType: "irr",
+    gloss: "есть, имеется, имеются",
+    forms: [["ед. ч.", "hay una mesa", "irr"], ["мн. ч.", "hay dos mesas", "irr"]],
+    note: "Hay una mesa — есть один стол. Hay dos mesas — есть два стола.",
+    example: "¿Hay agua? No hay agua.", exTrans: "Есть вода? Воды нет."
+  },
+  {
+    inf: "hacer +", group: "gustar", tag: "погода", tagType: "irr",
+    gloss: "говорим о погоде",
+    phrases: [
+      { es: "Hace frío.", ru: "Холодно." },
+      { es: "Hace calor.", ru: "Жарко." },
+      { es: "Hace sol.", ru: "Солнечно." },
+      { es: "Hace viento.", ru: "Ветрено." }
+    ]
+  },
+  ...[
+    ["ir", " a", "собираться", "Voy a estudiar mañana.", "Завтра я собираюсь заниматься."],
+    ["querer", "", "хотеть", "Queremos comer.", "Мы хотим поесть."],
+    ["poder", "", "мочь, иметь возможность", "¿Puedes ayudarme?", "Ты можешь мне помочь?"],
+    ["saber", "", "уметь", "Sé nadar.", "Я умею плавать."],
+    ["deber", "", "следует, быть должным", "Debemos salir ahora.", "Нам следует выйти сейчас."]
+  ].map(([verb, link, gloss, example, exTrans]) => {
+    const model = DEFAULT_VERBS.find(v => v.inf === verb);
+    return {
+      inf: verb + link + " + inf.", group: "periphrasis", gloss, example, exTrans,
+      tag: model.tag, tagType: model.tagType,
+      forms: model.forms.map(([pron, form, type]) => [pron, form + link + " + inf.", type])
+    };
+  }),
   {
     inf: "aburrir", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "вызывать скуку, наскучить",
     forms: [
-      ["ед. ч.", "me / te / le aburre", ""],
-      ["мн. ч.", "nos / os / les aburren", ""]
+      ["ед. ч.", withPronouns("aburre"), ""],
+      ["мн. ч.", withPronouns("aburren"), ""]
     ],
     example: "Me aburre esta película.",
     exTrans: "Мне скучен этот фильм."
@@ -967,8 +1195,8 @@ const DEFAULT_PHRASAL = [
     inf: "doler", group: "gustar", tag: "o→ue", tagType: "stem",
     gloss: "болеть (о части тела)",
     forms: [
-      ["ед. ч.", "me / te / le duele", "stem"],
-      ["мн. ч.", "nos / os / les duelen", "stem"]
+      ["ед. ч.", withPronouns("duele"), "stem"],
+      ["мн. ч.", withPronouns("duelen"), "stem"]
     ],
     example: "Me duele la cabeza. / Me duelen los pies.",
     exTrans: "У меня болит голова. / У меня болят ноги."
@@ -977,8 +1205,8 @@ const DEFAULT_PHRASAL = [
     inf: "encantar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "очень нравиться, обожать",
     forms: [
-      ["ед. ч.", "me / te / le encanta", ""],
-      ["мн. ч.", "nos / os / les encantan", ""]
+      ["ед. ч.", withPronouns("encanta"), ""],
+      ["мн. ч.", withPronouns("encantan"), ""]
     ],
     example: "Nos encanta viajar.",
     exTrans: "Нам очень нравится путешествовать."
@@ -1002,8 +1230,8 @@ const DEFAULT_PHRASAL = [
     inf: "gustar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "нравиться",
     forms: [
-      ["ед. ч.", "me / te / le gusta", ""],
-      ["мн. ч.", "nos / os / les gustan", ""]
+      ["ед. ч.", withPronouns("gusta"), ""],
+      ["мн. ч.", withPronouns("gustan"), ""]
     ],
     note: "Согласуется с тем, что нравится: ед. ч. / инфинитив → gusta, мн. ч. → gustan.",
     example: "Me gusta el café. / Me gustan los libros.",
@@ -1013,8 +1241,8 @@ const DEFAULT_PHRASAL = [
     inf: "interesar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "интересовать",
     forms: [
-      ["ед. ч.", "me / te / le interesa", ""],
-      ["мн. ч.", "nos / os / les interesan", ""]
+      ["ед. ч.", withPronouns("interesa"), ""],
+      ["мн. ч.", withPronouns("interesan"), ""]
     ],
     example: "¿Te interesa el arte?",
     exTrans: "Тебя интересует искусство?"
@@ -1023,8 +1251,8 @@ const DEFAULT_PHRASAL = [
     inf: "irritar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "раздражать",
     forms: [
-      ["ед. ч.", "me / te / le irrita", ""],
-      ["мн. ч.", "nos / os / les irritan", ""]
+      ["ед. ч.", withPronouns("irrita"), ""],
+      ["мн. ч.", withPronouns("irritan"), ""]
     ],
     example: "Me irrita el ruido.",
     exTrans: "Меня раздражает шум."
@@ -1033,8 +1261,8 @@ const DEFAULT_PHRASAL = [
     inf: "molestar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "мешать, докучать, беспокоить",
     forms: [
-      ["ед. ч.", "me / te / le molesta", ""],
-      ["мн. ч.", "nos / os / les molestan", ""]
+      ["ед. ч.", withPronouns("molesta"), ""],
+      ["мн. ч.", withPronouns("molestan"), ""]
     ],
     example: "¿Te molesta si abro la ventana?",
     exTrans: "Тебе не помешает, если я открою окно?"
@@ -1043,8 +1271,8 @@ const DEFAULT_PHRASAL = [
     inf: "preocupar", group: "gustar", tag: "me/te/le...", tagType: "reg",
     gloss: "беспокоить, волновать",
     forms: [
-      ["ед. ч.", "me / te / le preocupa", ""],
-      ["мн. ч.", "nos / os / les preocupan", ""]
+      ["ед. ч.", withPronouns("preocupa"), ""],
+      ["мн. ч.", withPronouns("preocupan"), ""]
     ],
     example: "Me preocupa el examen.",
     exTrans: "Меня беспокоит экзамен."
@@ -1053,7 +1281,7 @@ const DEFAULT_PHRASAL = [
     inf: "tener +", group: "gustar", tag: "фразы", tagType: "irr",
     gloss: "устойчивые выражения с tener (состояния и ощущения)",
     phrases: [
-      { es: "Tener hambre", ru: "испытывать голод", note: "el hambre — женского рода (la hambre, но артикль el перед ударным a-)" },
+      { es: "Tener hambre", ru: "испытывать голод", note: "Hambre — женского рода. Перед ударным звуком а употребляется артикль el." },
       { es: "Tener sed", ru: "хотеть пить, испытывать жажду", note: "la sed — женского рода" },
       { es: "Tener sueño", ru: "хотеть спать" },
       { es: "Tener miedo (de/a una cosa, una persona)", ru: "бояться (чего-то, кого-то)" },
@@ -1074,8 +1302,8 @@ const DEFAULT_PHRASAL = [
       ["(yo)", "acabo de + inf.", ""],
       ["(tú)", "acabas de + inf.", ""],
       ["(él)", "acaba de + inf.", ""],
-      ["(ns)", "acabamos de + inf.", ""],
-      ["(vs)", "acabáis de + inf.", ""],
+      ["(nosotros)", "acabamos de + inf.", ""],
+      ["(vosotros)", "acabáis de + inf.", ""],
       ["(ellos)", "acaban de + inf.", ""]
     ],
     example: "Acabo de llegar a casa.",
@@ -1088,8 +1316,8 @@ const DEFAULT_PHRASAL = [
       ["(yo)", "comienzo a + inf.", "stem"],
       ["(tú)", "comienzas a + inf.", "stem"],
       ["(él)", "comienza a + inf.", "stem"],
-      ["(ns)", "comenzamos a + inf.", ""],
-      ["(vs)", "comenzáis a + inf.", ""],
+      ["(nosotros)", "comenzamos a + inf.", ""],
+      ["(vosotros)", "comenzáis a + inf.", ""],
       ["(ellos)", "comienzan a + inf.", "stem"]
     ],
     example: "Comenzamos a estudiar español.",
@@ -1102,8 +1330,8 @@ const DEFAULT_PHRASAL = [
       ["(yo)", "empiezo a + inf.", "stem"],
       ["(tú)", "empiezas a + inf.", "stem"],
       ["(él)", "empieza a + inf.", "stem"],
-      ["(ns)", "empezamos a + inf.", ""],
-      ["(vs)", "empezáis a + inf.", ""],
+      ["(nosotros)", "empezamos a + inf.", ""],
+      ["(vosotros)", "empezáis a + inf.", ""],
       ["(ellos)", "empiezan a + inf.", "stem"]
     ],
     example: "Empiezo a trabajar a las nueve.",
@@ -1115,7 +1343,7 @@ const DEFAULT_PHRASAL = [
     forms: [
       ["общ. / ед. ч.", "hace falta + inf. / сущ.", ""],
       ["мн. ч. сущ.", "hacen falta + сущ. мн. ч.", ""],
-      ["кому? (опц.)", "me / te / le hace falta...", ""]
+      ["кому? (опц.)", "me / te / le / nos / os / les hace falta...", ""]
     ],
     example: "Hace falta practicar más. / Me hacen falta dos libros.",
     exTrans: "Нужно больше практиковаться. / Мне нужны две книги."
@@ -1147,8 +1375,8 @@ const DEFAULT_PHRASAL = [
       ["(yo)", "tengo que + inf.", "irr"],
       ["(tú)", "tienes que + inf.", "stem"],
       ["(él)", "tiene que + inf.", "stem"],
-      ["(ns)", "tenemos que + inf.", ""],
-      ["(vs)", "tenéis que + inf.", ""],
+      ["(nosotros)", "tenemos que + inf.", ""],
+      ["(vosotros)", "tenéis que + inf.", ""],
       ["(ellos)", "tienen que + inf.", "stem"]
     ],
     example: "Tengo que hacer los deberes.",
@@ -1161,8 +1389,8 @@ const DEFAULT_PHRASAL = [
       ["(yo)", "termino de + inf.", ""],
       ["(tú)", "terminas de + inf.", ""],
       ["(él)", "termina de + inf.", ""],
-      ["(ns)", "terminamos de + inf.", ""],
-      ["(vs)", "termináis de + inf.", ""],
+      ["(nosotros)", "terminamos de + inf.", ""],
+      ["(vosotros)", "termináis de + inf.", ""],
       ["(ellos)", "terminan de + inf.", ""]
     ],
     example: "Terminamos de comer a las tres.",
@@ -1192,8 +1420,8 @@ const openQueue = [];
 function speak(text) {
   try {
     const clean = text
-      .replace(/\+ inf\.?/g, "algo")
-      .replace(/\+ Infinitivo/gi, "algo")
+      .replace(/\+ inf\.?/g, "estudiar")
+      .replace(/\+ Infinitivo/gi, "estudiar")
       .replace(/\(una cosa[^)]*\)/g, "")
       .replace(/\(una persona[^)]*\)/g, "")
       .replace(/\(con algo\)/g, "")
@@ -1223,11 +1451,25 @@ function toggleBubble(el) {
     if (openQueue.length >= MAX_OPEN) {
       const oldest = openQueue.shift();
       oldest.classList.remove("open");
+      oldest.querySelector(".b-head").setAttribute("aria-expanded", "false");
     }
     el.classList.add("open");
     openQueue.push(el);
   }
+  el.querySelector(".b-head").setAttribute("aria-expanded", el.classList.contains("open"));
   updateCounter();
+}
+
+function enableSpeech(element, text) {
+  element.setAttribute("role", "button");
+  element.tabIndex = 0;
+  element.addEventListener("click", () => speak(text));
+  element.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      speak(text);
+    }
+  });
 }
 
 function createBubble(item) {
@@ -1236,6 +1478,7 @@ function createBubble(item) {
 
   const head = document.createElement("button");
   head.type = "button";
+  head.setAttribute("aria-expanded", "false");
   head.className = "b-head";
   head.innerHTML = `
     <div>
@@ -1273,10 +1516,7 @@ function createBubble(item) {
         <div class="ph-ru">${ph.ru}</div>
         ${ph.note ? `<div class="ph-note">${ph.note}</div>` : ""}
       `;
-      li.addEventListener("click", (e) => {
-        e.stopPropagation();
-        speak(ph.es);
-      });
+      enableSpeech(li, ph.es);
       pList.appendChild(li);
     });
     body.appendChild(pList);
@@ -1290,10 +1530,7 @@ function createBubble(item) {
       li.className = "form-row";
       li.title = "Нажмите, чтобы прослушать форму";
       li.innerHTML = `<div class="form-left"><span class="pron">${pron}</span> <span class="v-txt ${cls}" lang="es">${form}</span></div><span aria-hidden="true">🔈</span>`;
-      li.addEventListener("click", (e) => {
-        e.stopPropagation();
-        speak(form);
-      });
+      enableSpeech(li, form);
       ul.appendChild(li);
     });
     body.appendChild(ul);
@@ -1305,10 +1542,7 @@ function createBubble(item) {
     ex.innerHTML = `<i lang="es">${item.example}</i><span>${item.exTrans || ""}</span>`;
     ex.style.cursor = "pointer";
     ex.title = "Нажмите, чтобы прослушать пример";
-    ex.addEventListener("click", (e) => {
-      e.stopPropagation();
-      speak(item.example);
-    });
+    enableSpeech(ex, item.example);
     body.appendChild(ex);
   }
 
@@ -1321,12 +1555,9 @@ function createBubble(item) {
   btnSay.textContent = "🔊 Escuchar todo";
   btnSay.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (Array.isArray(item.phrases) && item.phrases.length) {
-      speak(item.phrases.map(p => p.es).join(". "));
-    } else if (Array.isArray(item.forms) && item.forms.length) {
-      const allForms = item.forms.map(f => f[1]).join(". ");
-      speak(`${item.inf}. ${allForms}`);
-    }
+    const lines = item.phrases ? item.phrases.map(p => p.es) : [item.inf, ...item.forms.map(f => f[1])];
+    if (item.example) lines.push(item.example);
+    speak(lines.join(". "));
   });
   actions.appendChild(btnSay);
 
@@ -1357,7 +1588,58 @@ function createBubble(item) {
 
 const byAlpha = (a, b) => a.inf.localeCompare(b.inf, "es");
 
+const lookup = document.getElementById("lookup");
+const group = document.getElementById("group");
+const cards = [];
+const normalize = text => text.toLowerCase().normalize("NFD").replace(/\u0301/g, "").normalize("NFC").replaceAll("ё", "е").trim();
+
+function addCard(container, item) {
+  const card = createBubble(item);
+  const keys = [item.inf, item.gloss, ...(item.forms || []).map(row => row[1])];
+  for (const phrase of item.phrases || []) keys.push(phrase.es, phrase.ru);
+  cards.push({card, item, keys: keys.map(normalize)});
+  container.appendChild(card);
+}
+
+function filterCards() {
+  const query = normalize(lookup.value);
+  let count = 0;
+  for (const {card, item, keys} of cards) {
+    const groups = {
+      regular: item.conj && item.tagType === "reg",
+      special: item.conj && ["stem", "irr"].includes(item.tagType),
+      reflexive: item.conj && item.inf.endsWith("se"),
+      phrases: item.group,
+      custom: item.customId
+    };
+    card.hidden = !!group.value && !groups[group.value] ||
+      !keys.some(key => query.length <= 3 ? key.startsWith(query) || key.includes(" " + query) : key.includes(query));
+    if (!card.hidden) count++;
+    else if (card.classList.contains("open")) toggleBubble(card);
+  }
+  for (const stack of document.querySelectorAll(".stack")) {
+    stack.parentElement.hidden = !stack.querySelector(".bubble:not([hidden])");
+  }
+  for (const section of document.querySelectorAll("#conjugations, .cols-2")) {
+    section.hidden = !section.querySelector(".bubble:not([hidden])");
+  }
+  const noPhrases = document.querySelector(".cols-2").hidden;
+  document.querySelector(".sec-title").hidden = noPhrases;
+  document.querySelector("hr.sep").hidden = noPhrases || document.getElementById("conjugations").hidden;
+  document.getElementById("matches").textContent = count ? "Найдено карточек — " + count :
+    "Карточек нет. Измените запрос или сбросьте фильтры.";
+}
+
+lookup.addEventListener("input", filterCards);
+group.addEventListener("change", filterCards);
+document.getElementById("clearLookup").addEventListener("click", () => {
+  lookup.value = group.value = "";
+  filterCards();
+  lookup.focus();
+});
+
 function renderAll() {
+  cards.length = 0;
   openQueue.length = 0;
   updateCounter();
 
@@ -1368,7 +1650,7 @@ function renderAll() {
     const container = document.getElementById(`col-${conj}`);
     container.innerHTML = "";
     allVerbs.filter(v => v.conj === conj).sort(byAlpha).forEach(v => {
-      container.appendChild(createBubble(v));
+      addCard(container, v);
     });
   });
 
@@ -1376,14 +1658,15 @@ function renderAll() {
     const container = document.getElementById(`col-${grp}`);
     container.innerHTML = "";
     allPhrasal.filter(p => p.group === grp).sort(byAlpha).forEach(p => {
-      container.appendChild(createBubble(p));
+      addCard(container, p);
     });
   });
+  filterCards();
 }
 
 document.getElementById("closeAll").addEventListener("click", () => {
   while (openQueue.length) {
-    openQueue.pop().classList.remove("open");
+    toggleBubble(openQueue[0]);
   }
   updateCounter();
 });
@@ -1392,7 +1675,6 @@ document.getElementById("closeAll").addEventListener("click", () => {
 const modal = document.getElementById("addModal");
 const fTarget = document.getElementById("fTarget");
 const formsEditor = document.getElementById("formsEditor");
-const PRONS_6 = ["(yo)", "(tú)", "(él)", "(ns)", "(vs)", "(ellos)"];
 const PRONS_GUSTAR = ["ед. ч.", "мн. ч."];
 
 function buildFormInputs(mode) {
@@ -1403,7 +1685,7 @@ function buildFormInputs(mode) {
     row.className = "fe-line";
     row.innerHTML = `
       <input type="text" class="fe-pron-in" value="${pron}" aria-label="Местоимение">
-      <input type="text" class="fe-val" placeholder="${mode === "gustar" ? "me / te / le ..." : "форма глагола"}">
+      <input type="text" class="fe-val" placeholder="${mode === "gustar" ? "me / te / le / nos / os / les ..." : "форма глагола"}">
       <select class="fe-cls" aria-label="Выделение">
         <option value="">обычная</option>
         <option value="stem">чередование</option>
@@ -1425,17 +1707,14 @@ document.getElementById("autoFillBtn").addEventListener("click", () => {
   if (baseWord.length < 3) return;
   const stem = baseWord.slice(0, -2);
   const end = baseWord.slice(-2);
-  let endings = null;
-  if (end === "ar") endings = ["o", "as", "a", "amos", "áis", "an"];
-  else if (end === "er") endings = ["o", "es", "e", "emos", "éis", "en"];
-  else if (end === "ir") endings = ["o", "es", "e", "imos", "ís", "en"];
+  const endings = ENDINGS[end];
   if (!endings) return;
 
   if (fTarget.value === "gustar") {
     const vals = formsEditor.querySelectorAll(".fe-val");
     const e3 = end === "ar" ? ["a", "an"] : ["e", "en"];
-    if (vals[0]) vals[0].value = `me / te / le ${stem}${e3[0]}`;
-    if (vals[1]) vals[1].value = `nos / os / les ${stem}${e3[1]}`;
+    if (vals[0]) vals[0].value = withPronouns(stem + e3[0]);
+    if (vals[1]) vals[1].value = withPronouns(stem + e3[1]);
     return;
   }
 
@@ -1489,6 +1768,8 @@ document.getElementById("addForm").addEventListener("submit", (e) => {
   if (["ar", "er", "ir"].includes(target)) item.conj = target;
   else item.group = target;
 
+  lookup.value = "";
+  group.value = "custom";
   customItems.push(item);
   saveCustom(customItems);
   renderAll();
