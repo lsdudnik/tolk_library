@@ -614,7 +614,7 @@
     card.classList.toggle("is-flipped", back);
     frontFace.inert = back;
     backFace.inert = !back;
-    if (moveFocus) (back ? backFace : frontFace).querySelector(".flash-flip").focus();
+    if (moveFocus) (back ? backFace : frontFace).querySelector(".flash-flip").focus({ preventScroll: true });
     if ($("#speak-flash-btn").parentElement.inert) stopSpeech();
   }
 
@@ -691,6 +691,7 @@
         }
         [...wrap.children].forEach(el => el.disabled = true);
         $("#next-quiz-btn").hidden = false;
+        $("#next-quiz-btn").focus({ preventScroll: true });
       });
       wrap.append(btn);
     });
@@ -717,6 +718,7 @@
         btn.className = "match-card";
         btn.textContent = col === 0 ? getPrompt(w) : getAnswer(w);
         btn.dataset.col = col;
+        btn.setAttribute("aria-pressed", "false");
         btn.addEventListener("click", () => selectMatch(btn));
         column.append(btn);
       });
@@ -729,13 +731,16 @@
     if (!matchState.selected) {
       matchState.selected = btn;
       btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
       return;
     }
     const first = matchState.selected;
     if (first === btn || first.dataset.col === btn.dataset.col) {
       first.classList.remove("selected");
+      first.setAttribute("aria-pressed", "false");
       matchState.selected = btn;
       btn.classList.add("selected");
+      btn.setAttribute("aria-pressed", "true");
       return;
     }
     const prompt = first.dataset.col === "0" ? first.textContent : btn.textContent;
@@ -743,6 +748,7 @@
     const candidates = [...matchState.remaining].filter(w => getPrompt(w) === prompt);
     const pair = candidates.find(w => getAnswer(w) === answer);
     first.classList.remove("selected");
+    first.setAttribute("aria-pressed", "false");
     matchState.selected = null;
 
     if (pair) {
@@ -754,6 +760,7 @@
       if (!matchState.remaining.size) {
         $("#next-match-btn").hidden = false;
         $("#match-feedback").textContent = "Все пары найдены.";
+        $("#next-match-btn").focus({ preventScroll: true });
       }
     } else {
       matchState.mistakes.add(candidates[0]);
@@ -786,6 +793,8 @@
       ? `В список ошибок попало ${errors.length} ${countLabel(errors.length).replace(/^\d+\s/, "")}. Можно повторить только эти карточки.`
       : "Можно вернуться к списку или пройти тренировку ещё раз.";
     $("#repeat-errors-btn").hidden = !errors.length;
+    $("#result-title").tabIndex = -1;
+    $("#result-title").focus({ preventScroll: true });
   }
 
   function exitStudy() {

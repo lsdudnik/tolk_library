@@ -77,15 +77,7 @@ MEASURE = """async () => {
   }
   if (!title) errors.push('no visible heading');
   else {
-    const zauchka = (location.pathname.endsWith('/trainer/zauchka/index.html') ||
-      location.pathname === '/shelves/history/trainer/zauchka-world/index.html') &&
-      title.matches('h1') && title.textContent.trim().startsWith('Заучка.');
-    // The multiplication version follows the redesigned material title scale.
-    // Other Zauchka variants are migrated individually; tolerate their legacy maximum
-    // until their own redesign, but do not require the old 46 px exception.
-    const zauchkaRedesigned = zauchka && path === '/shelves/mathematics/trainer/zauchka/index.html';
-    check(title, 'title', zauchkaRedesigned ? 26 : 16,
-          zauchkaRedesigned ? 32 : zauchka ? 46 : titleLimit(title),
+    check(title, 'title', 16, titleLimit(title),
           bureau && title.matches('.bk-title') ? 'Courier New' : 'Unbounded', 1.1, 1.21);
   }
   for (const el of document.querySelectorAll('h2, h3')) {

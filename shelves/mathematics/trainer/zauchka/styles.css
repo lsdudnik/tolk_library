@@ -22,6 +22,7 @@ body {
 .step-line .hide-title:hover { color: #a14214; }
 body #top header.intro h1 {
   font:600 var(--material-title)/1.16 var(--heading);
+  letter-spacing:-.03em;
   margin:0;
 }
 #top .intro h1 .subject {
