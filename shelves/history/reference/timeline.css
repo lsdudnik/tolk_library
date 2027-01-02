@@ -62,7 +62,6 @@ body.material-page {
 :is(.material, #card) button { cursor: pointer; }
 :is(.material, #card) button:disabled { opacity: .55; cursor: default; }
 :is(.material, #card) button:enabled:hover { border-color: var(--material-ink); }
-:is(.material, #card) button:enabled:active { box-shadow: inset 0 0 0 2px currentColor; }
 :is(.material, #card) :focus-visible { outline: 3px solid var(--interface-focus); outline-offset: 2px; }
 .material :is(input, select) { border-color: var(--material-ink); }
 .material input { display: block; width: min(100%, 26rem); margin: .25rem 0 .75rem; }
