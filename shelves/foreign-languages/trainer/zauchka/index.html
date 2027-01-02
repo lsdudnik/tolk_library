@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <link rel="stylesheet" href="/assets/css/site-chrome.css" data-site-chrome>
   <link rel="stylesheet" href="/assets/css/styles.css">
-  <link rel="stylesheet" href="styles.css?v=20270102-2">
+  <link rel="stylesheet" href="styles.css?v=20270102-14">
   <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
 <script type="application/ld+json">
@@ -73,18 +73,16 @@
 </noscript>
   <main id="top">
     <section class="intro">
-      <p class="eyebrow"><span class="eyebrow-dot"></span> Иностранные языки</p>
       <h1 class="material-title">Заучка<span>.</span></h1>
-      <p class="intro-copy">Учите иностранные слова и фразы из своего списка. Повторяйте их по карточкам, находите пары «слово — перевод» или проверяйте себя в тесте.</p>
     </section>
 
     <section class="workspace" aria-live="polite">
       <div class="step-line">
-        <span class="step active" data-step="0">00 <i>Язык</i></span>
-        <span class="step" data-step="1">01 <i>Список</i></span>
-        <span class="step" data-step="2">02 <i>Проверка</i></span>
-        <span class="step" data-step="3">03 <i>Учёба</i></span>
-        <button type="button" class="hide-title" id="hide-title-btn" hidden>Скрыть заголовок</button>
+        <span class="step active" data-step="0" aria-current="step">Язык</span>
+        <span class="step" data-step="1">Список</span>
+        <span class="step" data-step="2">Проверка</span>
+        <span class="step" data-step="3">Учёба</span>
+        <button type="button" class="hide-title" id="hide-title-btn" aria-label="Полноэкранный режим" title="Полноэкранный режим" hidden><svg class="fullscreen-expand" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg class="fullscreen-collapse" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></svg></button>
       </div>
 
       <div data-embed-workspace aria-hidden="true"></div>
@@ -115,53 +113,52 @@
         </div>
 
         <div class="entry-actions">
-          <button type="button" class="button button-primary" id="confirm-lang-btn">Перейти к списку
-            <span aria-hidden="true">→</span></button>
+          <button type="button" class="button button-primary" id="confirm-lang-btn">Перейти к списку</button>
         </div>
 
-        <div class="saved-area" id="saved-area-step0" hidden>
-          <div class="saved-heading">
-            <div>
-              <p class="eyebrow">Быстрый старт</p>
-              <h3>Сохранённые наборы</h3>
-            </div>
-          </div>
+        <details class="saved-area" id="saved-area-step0" hidden>
+          <summary class="saved-heading">
+            <svg class="saved-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l3-4h10l3 4M9 12h6"/></svg>
+            <span class="saved-title">Сохранённые наборы</span>
+            <span class="saved-count"></span>
+            <svg class="saved-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </summary>
           <div id="saved-list-step0" class="saved-list"></div>
-        </div>
+        </details>
       </section>
 
       <!-- ШАГ 01: ВВОД СПИСКА -->
       <section id="entry-screen" class="panel" hidden>
         <div class="panel-heading">
           <div>
-            <p class="eyebrow"><span id="active-pair-label">Испанский → Русский</span></p>
             <h2>Добавьте слова или фразы</h2>
+            <p class="section-copy"><span id="active-pair-label">Испанский → Русский</span></p>
           </div>
           <button type="button" class="text-button" id="change-lang-btn">← Сменить язык</button>
         </div>
-        <fieldset class="entry-format">
-          <legend class="field-label">Что в списке?</legend>
+        <div class="entry-format" role="radiogroup" aria-labelledby="entry-format-label">
+          <span class="field-label" id="entry-format-label">Что в списке?</span>
           <label><input type="radio" name="entry-format" value="words" checked> Только слова</label>
           <label><input type="radio" name="entry-format" id="pairs-format" value="pairs"> Слова с переводом</label>
-        </fieldset>
+        </div>
         <label class="field-label" for="word-input" id="input-label">Вставьте слова или фразы</label>
         <textarea id="word-input" rows="7"
           placeholder="empezar&#10;terminar&#10;acabar&#10;tener ganas&#10;darse cuenta"></textarea>
         <div class="field-hint"><span>Каждый элемент с новой строки или через «;» (запятые внутри фраз
             сохраняются)</span><span id="input-count">0 элементов</span></div>
         <div class="entry-actions">
-          <button type="button" class="button button-primary" id="translate-btn">Найти переводы <span aria-hidden="true">→</span></button>
+          <button type="button" class="button button-primary" id="translate-btn">Найти переводы</button>
           <button type="button" class="button button-quiet" id="manual-btn">Ввести вручную</button>
         </div>
-        <div class="saved-area" id="saved-area" hidden>
-          <div class="saved-heading">
-            <div>
-              <p class="eyebrow">Ваши наборы</p>
-              <h3>Продолжить или повторить</h3>
-            </div>
-          </div>
+        <details class="saved-area" id="saved-area" hidden>
+          <summary class="saved-heading">
+            <svg class="saved-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l3-4h10l3 4M9 12h6"/></svg>
+            <span class="saved-title">Сохранённые наборы</span>
+            <span class="saved-count"></span>
+            <svg class="saved-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </summary>
           <div id="saved-list" class="saved-list"></div>
-        </div>
+        </details>
         <p class="privacy-note">Списки и прогресс хранятся только в этом браузере на вашем устройстве.</p>
       </section>
 
@@ -190,25 +187,25 @@
           </table>
         </div>
         <div class="study-settings">
-          <div class="mode-choice">
-            <label for="mode-select">Режим тренировки</label>
-            <select id="mode-select">
-              <option value="flash">Карточки</option>
-              <option value="match">Сопоставление</option>
-              <option value="quiz">Выбрать вариант</option>
-              <option value="mixed" selected>Смешанный режим</option>
-            </select>
+          <div class="mode-choice language-mode-choice" role="radiogroup" aria-labelledby="language-mode-label">
+            <span id="language-mode-label">Режим тренировки</span>
+            <div class="language-mode-grid">
+              <label><input type="radio" name="language-mode" value="flash"><span class="language-mode-tile"><svg class="language-mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="5" width="13" height="15" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2m5 8h5"/></svg><span>Карточки</span></span></label>
+              <label><input type="radio" name="language-mode" value="match"><span class="language-mode-tile"><svg class="language-mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M6.5 11v5a.5.5 0 0 0 .5.5h7m-3-3 3 3-3 3"/></svg><span>Сопоставление</span></span></label>
+              <label><input type="radio" name="language-mode" value="quiz"><span class="language-mode-tile"><svg class="language-mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><path d="M3 18l2 2 3-4M11 6h9m-9 6h9m-9 6h9"/></svg><span>Выбрать вариант</span></span></label>
+              <label><input type="radio" name="language-mode" value="mixed" checked><span class="language-mode-tile"><svg class="language-mode-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c5 0 7-12 12-12h3m-4-4 4 4-4 4"/></svg><span>Смешанный режим</span></span></label>
+            </div>
           </div>
-          <div class="mode-choice" id="flash-direction-setting">
-            <label for="flash-direction">Лицевая сторона</label>
-            <select id="flash-direction">
-              <option value="term" id="dir-term-opt">Испанский → Русский</option>
-              <option value="meaning" id="dir-meaning-opt">Русский → Испанский</option>
-            </select>
+          <div class="mode-choice language-mode-choice" id="flash-direction-setting" role="radiogroup" aria-labelledby="language-direction-label">
+            <span id="language-direction-label">Лицевая сторона</span>
+            <div class="language-mode-grid language-direction-grid">
+              <label><input type="radio" name="language-direction" value="term" checked><span class="language-mode-tile" id="dir-term-opt">Испанский → Русский</span></label>
+              <label><input type="radio" name="language-direction" value="meaning"><span class="language-mode-tile" id="dir-meaning-opt">Русский → Испанский</span></label>
+            </div>
           </div>
         </div>
         <div class="entry-actions review-actions">
-          <button type="button" class="button button-primary" id="start-btn">Всё верно, начать <span aria-hidden="true">→</span></button>
+          <button type="button" class="button button-primary" id="start-btn">Всё верно, начать</button>
           <button type="button" class="button button-quiet" id="back-edit-btn">Назад</button>
         </div>
         <p class="privacy-note" id="translation-status"></p>
@@ -218,7 +215,7 @@
       <section id="study-screen" class="panel study-panel" hidden>
         <div class="study-top">
           <div>
-            <h2 id="study-title">Карточки</h2>
+            <h2 class="visually-hidden">Тренировка</h2><h3 id="study-title">Карточки</h3>
           </div>
           <button type="button" class="text-button" id="exit-study-btn">← К списку</button>
         </div>
@@ -226,18 +223,19 @@
         <div class="progress-track"><span id="progress-bar"></span></div>
 
         <div id="flash-mode" class="exercise" hidden>
-          <p class="exercise-kicker">Нажмите на карточку или <kbd>Space</kbd>, чтобы перевернуть</p>
           <div class="flash-stage">
             <div class="flash-card" id="flash-card">
               <div class="flash-face flash-front">
                 <span class="flash-tag" id="flash-front-tag">Слово</span>
                 <div class="flash-word" id="flash-word">empezar</div>
+                <span class="language-flip-label" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5.5 8a7 7 0 0 1 11.8-2l2.7 3M4 15l2.7 3a7 7 0 0 0 11.8-2"/></svg>Перевернуть</span>
                 <button type="button" class="flash-flip" aria-label="Перевернуть карточку" aria-describedby="flash-word"></button>
-                <button type="button" class="flash-speak" id="speak-flash-btn" aria-label="Озвучить слово" title="Озвучить слово (A)">🔊</button>
+                <button type="button" class="flash-speak" id="speak-flash-btn" aria-label="Озвучить слово" title="Озвучить слово (A)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
               </div>
               <div class="flash-face flash-back" inert>
                 <span class="flash-tag" id="flash-back-tag">Перевод</span>
                 <div class="flash-answer" id="flash-answer">начинать</div>
+                <span class="language-flip-label" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5.5 8a7 7 0 0 1 11.8-2l2.7 3M4 15l2.7 3a7 7 0 0 0 11.8-2"/></svg>Перевернуть</span>
                 <button type="button" class="flash-flip" aria-label="Перевернуть карточку" aria-describedby="flash-answer"></button>
               </div>
             </div>
@@ -248,8 +246,8 @@
               <kbd>Space</kbd></button>
           </div>
           <div class="flash-rating" id="flash-rating" hidden>
-            <button type="button" class="button button-quiet" id="again-btn">↻ Повторить <kbd>1</kbd></button>
-            <button type="button" class="button button-primary" id="know-btn">Знаю ✓ <kbd>2</kbd></button>
+            <button type="button" class="button button-quiet" id="again-btn">Ещё повторить <kbd>1</kbd></button>
+            <button type="button" class="button button-primary" id="know-btn">Знаю <kbd>2</kbd></button>
           </div>
           </div>
         </div>
@@ -259,24 +257,22 @@
           <div class="quiz-head">
             <div class="flash-word" id="quiz-word">empezar</div>
             <button type="button" class="button button-quiet speak-mini" id="speak-quiz-btn" aria-label="Озвучить"
-              title="Озвучить">🔊</button>
+              title="Озвучить"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
           </div>
           <div class="options" id="quiz-options"></div>
           <p class="feedback" id="quiz-feedback" aria-live="polite"></p>
-          <button type="button" class="button button-primary centered" id="next-quiz-btn" hidden>Дальше →</button>
+          <div class="study-action-slot"><button type="button" class="button button-primary centered" id="next-quiz-btn" hidden>Дальше →</button></div>
         </div>
 
         <div id="match-mode" class="exercise" hidden>
           <p class="exercise-kicker">Найдите пары: выберите элемент, затем соответствующий перевод</p>
           <div class="match-board" id="match-board"></div>
           <p class="feedback" id="match-feedback" aria-live="polite"></p>
-          <button type="button" class="button button-primary centered" id="next-match-btn" hidden>Следующая подборка
-            →</button>
+          <div class="study-action-slot"><button type="button" class="button button-primary centered" id="next-match-btn" hidden>Следующая подборка
+            →</button></div>
         </div>
 
         <div id="result-mode" class="exercise result" hidden>
-          <div class="result-symbol">✳</div>
-          <p class="eyebrow">Подход завершён</p>
           <h2 id="result-title">Результат тренировки</h2>
           <p class="result-score" id="result-score">5 из 5</p>
           <p class="section-copy" id="result-copy"></p>
@@ -290,7 +286,7 @@
     </section>
   </main>
   <script src="/assets/js/scene-navigation.js"></script>
-  <script src="script.js?v=20270102-2"></script>
+  <script src="script.js?v=20270102-9"></script>
 </body>
 
 </html>

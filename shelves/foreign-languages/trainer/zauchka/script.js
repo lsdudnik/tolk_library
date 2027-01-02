@@ -1,6 +1,12 @@
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
+  // Pointer interactions must not paint a keyboard focus ring after a scripted focus.
+  const inputRoot = $("#top");
+  document.addEventListener("pointerdown", () => { inputRoot.dataset.inputMethod = "pointer"; }, true);
+  document.addEventListener("keydown", event => {
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) inputRoot.dataset.inputMethod = "keyboard";
+  }, true);
   const storage = window.tolkBoardStorage || window.localStorage;
   const STORAGE_KEY = "tolk-zauchka-v1";
   const LANG_PREF_KEY = "tolk-zauchka-lang-v1";
@@ -33,6 +39,11 @@
   let flashRevealed = false;
   let quizLocked = false;
   let matchState = null;
+  let flashFaceFrame = 0;
+  let studyResize = null;
+  let studyFade = null;
+  const customSelects = new Map();
+  let activeSelect = null;
 
   const safeParse = (value, fallback) => { try { return JSON.parse(value) ?? fallback; } catch { return fallback; } };
   const loadStore = () => safeParse(storage.getItem(STORAGE_KEY), { sets: [] });
@@ -103,6 +114,8 @@
       const stepNum = Number(el.dataset.step);
       el.classList.toggle("active", stepNum === n);
       el.classList.toggle("done", stepNum < n);
+      if (stepNum === n) el.setAttribute("aria-current", "step");
+      else el.removeAttribute("aria-current");
     });
   }
 
@@ -111,6 +124,9 @@
 
   function showScreen(id) {
     if (!$("#" + id).hidden) return;
+    cancelStudyTransition();
+    activeSelect?.();
+    cancelAnimationFrame(flashFaceFrame);
     stopSpeech();
     screens.forEach(s => $("#" + s).hidden = s !== id);
     const stepMap = { "lang-screen": 0, "entry-screen": 1, "review-screen": 2, "study-screen": 3 };
@@ -122,9 +138,16 @@
       document.documentElement.classList.add("site-embed-aligned");
       window.scrollTo({ top, behavior: "instant" });
     } else {
-      sceneNavigation.finish(stepMap[id], 'footer', {
-        anchor: $(".workspace"), heading: $("#" + id + " h2")
-      });
+      history.replaceState(history.state, "", `#s${stepMap[id] + 1}`);
+      const heading = id === "study-screen" ? $("#study-title") : $("#" + id + " h2");
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      const board = heading.closest(".site-board-scroll");
+      if (document.fullscreenElement) document.fullscreenElement.scrollTo({top:0,behavior:"instant"});
+      else if (board) board.scrollTo({top:0,behavior:"instant"});
+      else if (id === "lang-screen") window.scrollTo({top:0,behavior:"instant"});
+      else if (heading.getBoundingClientRect().top < 8 || heading.getBoundingClientRect().bottom > innerHeight - 8)
+        window.scrollTo({top:Math.max(0,$(".workspace").getBoundingClientRect().top+scrollY-12),behavior:"instant"});
     }
   }
 
@@ -194,7 +217,9 @@
     storage.setItem(LANG_PREF_KEY, JSON.stringify({ sourceLang, targetLang }));
 
     document.querySelectorAll(".lang-card").forEach(card => {
-      card.classList.toggle("selected", card.dataset.code === sourceLang && targetLang === "ru");
+      const selected = card.dataset.code === sourceLang && targetLang === "ru";
+      card.classList.toggle("selected", selected);
+      card.setAttribute("aria-pressed", String(selected));
     });
 
     const srcObj = getLang(sourceLang);
@@ -206,6 +231,7 @@
     $("#th-meaning").textContent = `Перевод (${tgtObj.name})`;
     $("#dir-term-opt").textContent = `${srcObj.name} → ${tgtObj.name}`;
     $("#dir-meaning-opt").textContent = `${tgtObj.name} → ${srcObj.name}`;
+    customSelects.forEach(sync => sync());
   }
 
   // --- Сохранённые наборы ---
@@ -214,7 +240,9 @@
     const area = $(areaId), list = $(listId);
     if (!area || !list) return;
     area.hidden = !store.sets.length;
-    if (storage.persistent === false) area.querySelector("h3").textContent = "Наборы до закрытия доски";
+    if (!store.sets.length) area.open = false;
+    if (storage.persistent === false) area.querySelector(".saved-title").textContent = "Наборы до закрытия доски";
+    area.querySelector(".saved-count").textContent = String(store.sets.length);
     list.innerHTML = "";
     store.sets.forEach(set => {
       const langBadge = set.sourceLang && set.targetLang
@@ -223,7 +251,7 @@
       const row = document.createElement("div");
       row.className = "saved-item";
       row.innerHTML = `<div><strong>${escapeHtml(set.name || "Мой список")}</strong><small>${langBadge}${countLabel(set.words.length)} · ${new Date(set.updated).toLocaleDateString("ru-RU")}</small></div>
-        <div class="saved-item-actions"><button type="button" class="text-button" data-open="${set.id}">Открыть</button><button type="button" class="text-button" data-delete="${set.id}" aria-label="Удалить список">×</button></div>`;
+        <div class="saved-item-actions"><button type="button" class="text-button" data-open="${set.id}">Открыть</button><button type="button" class="text-button" data-delete="${set.id}" aria-label="Удалить список"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg></button></div>`;
       list.append(row);
     });
 
@@ -249,6 +277,10 @@
       store.sets = store.sets.filter(x => x.id !== b.dataset.delete);
       saveStore(store);
       renderSaved();
+      const focusTarget = store.sets.length
+        ? area.querySelector("summary")
+        : area.closest(".panel").querySelector(".entry-actions .button-primary");
+      focusTarget?.focus({ preventScroll: true });
     }));
   }
 
@@ -261,7 +293,7 @@
     const pairs = $("#pairs-format").checked;
     $("#input-label").textContent = pairs ? "Вставьте пары через тире" : "Вставьте слова или фразы";
     $("#word-input").placeholder = pairs ? "Слово — перевод" : getLang(sourceLang).placeholder;
-    $("#translate-btn").innerHTML = (pairs ? "Проверить пары" : "Найти переводы") + " <span>↗</span>";
+    $("#translate-btn").textContent = pairs ? "Проверить пары" : "Найти переводы";
     $("#manual-btn").hidden = pairs;
     updateInputCount();
   }
@@ -549,8 +581,10 @@
 
   function startStudy(selectedMode, selectedWords = words) {
     if (!selectedWords.length) return;
+    cancelStudyTransition();
     mode = selectedMode || "mixed";
-    direction = $("#flash-direction").value || "term";
+    $("#study-screen").dataset.studyMode = mode;
+    direction = $('input[name="language-direction"]:checked').value || "term";
     queue = [...selectedWords].sort(() => Math.random() - .5);
     index = 0; correct = 0; errors = []; matchState = null;
     $("#result-mode").hidden = true;
@@ -574,8 +608,20 @@
     ["flash-mode", "quiz-mode", "match-mode", "result-mode"].forEach(id => $("#" + id).hidden = true);
   }
 
+  function cancelStudyTransition() {
+    studyResize?.cancel();
+    studyFade?.cancel();
+    studyResize = studyFade = null;
+    $("#study-screen").removeAttribute("data-resizing");
+  }
+
   function nextExercise() {
+    cancelAnimationFrame(flashFaceFrame);
     stopSpeech();
+    const panel = $("#study-screen");
+    const previous = panel.querySelector(".exercise:not([hidden])");
+    const oldHeight = panel.getBoundingClientRect().height;
+    cancelStudyTransition();
     if (index >= queue.length) { showResult(); return; }
     hideExercises();
     updateProgress();
@@ -584,6 +630,28 @@
     if (current === "flash") renderFlash();
     if (current === "quiz") renderQuiz();
     if (current === "match") renderMatch();
+
+    // Mixed exercises have different natural heights. Move the panel boundary
+    // rather than padding every short task to the tallest one.
+    const exercise = $("#" + current + "-mode");
+    if (mode !== "mixed" || !previous || previous === exercise ||
+        document.documentElement.classList.contains("site-board") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof panel.animate !== "function") return;
+    const newHeight = panel.getBoundingClientRect().height;
+    if (Math.abs(newHeight - oldHeight) > 2) {
+      panel.setAttribute("data-resizing", "");
+      const resize = panel.animate([{height: oldHeight + "px"}, {height: newHeight + "px"}],
+        {duration: 180, easing: "cubic-bezier(.2,.75,.25,1)"});
+      studyResize = resize;
+      resize.onfinish = () => {
+        if (studyResize === resize) {
+          studyResize = null;
+          panel.removeAttribute("data-resizing");
+        }
+      };
+    }
+    studyFade = exercise.animate([{opacity:.8}, {opacity:1}], {duration:140, easing:"ease-out"});
   }
 
   function renderFlash() {
@@ -597,7 +665,10 @@
 
     const studyFace = card.querySelector(isMeaningFront ? ".flash-back" : ".flash-front");
     studyFace.append($("#speak-flash-btn"));
-    setFlashSide(false);
+    card.classList.add("resetting");
+    setFlashSide(false, true);
+    void card.offsetWidth;
+    card.classList.remove("resetting");
     $("#flash-front-tag").textContent = isMeaningFront ? tgtName : srcName;
     $("#flash-back-tag").textContent = isMeaningFront ? srcName : tgtName;
     $("#flash-word").textContent = getPrompt(item);
@@ -606,12 +677,25 @@
     $("#flash-rating").hidden = true;
   }
 
-  function setFlashSide(back) {
+  function setFlashSide(back, reset = false) {
     const card = $("#flash-card");
     const frontFace = card.querySelector(".flash-front");
     const backFace = card.querySelector(".flash-back");
     const moveFocus = card.contains(document.activeElement) || document.activeElement === $("#reveal-btn");
     card.classList.toggle("is-flipped", back);
+    cancelAnimationFrame(flashFaceFrame);
+    const started = performance.now();
+    function paint() {
+      const transform = getComputedStyle(card).transform;
+      const cosine = transform === "none" ? 1 : Number(transform.slice(transform.indexOf("(")+1).split(",")[0]);
+      const visibleBack = reset ? back : cosine < 0;
+      frontFace.style.opacity = visibleBack ? "0" : "1";
+      backFace.style.opacity = visibleBack ? "1" : "0";
+      if (!reset && performance.now()-started < 900 && (visibleBack !== back || Math.abs(cosine)<.999))
+        flashFaceFrame = requestAnimationFrame(paint);
+      else {frontFace.style.opacity = back ? "0" : "1";backFace.style.opacity = back ? "1" : "0";}
+    }
+    paint();
     frontFace.inert = back;
     backFace.inert = !back;
     if (moveFocus) (back ? backFace : frontFace).querySelector(".flash-flip").focus({ preventScroll: true });
@@ -685,11 +769,12 @@
           $("#quiz-feedback").classList.add("good");
         } else {
           errors.push(current);
-          $("#quiz-feedback").textContent = `Не совсем. Правильный ответ: ${getAnswer(current)}`;
+          $("#quiz-feedback").textContent = `Неверно. Правильный ответ: ${getAnswer(current)}`;
           $("#quiz-feedback").classList.add("bad");
           [...wrap.children].forEach((el, i) => { if (options[i] === answer) el.classList.add("correct"); });
         }
         [...wrap.children].forEach(el => el.disabled = true);
+        $("#score-label").textContent = `Верно: ${correct}`;
         $("#next-quiz-btn").hidden = false;
         $("#next-quiz-btn").focus({ preventScroll: true });
       });
@@ -708,6 +793,7 @@
     const right = [...chunk].sort(() => Math.random() - .5);
     const board = $("#match-board");
     board.innerHTML = "";
+    board.style.setProperty("--match-rows", String(chunk.length));
 
     [left, right].forEach((list, col) => {
       const column = document.createElement("div");
@@ -728,6 +814,7 @@
 
   function selectMatch(btn) {
     if (!matchState || btn.disabled) return;
+    $("#match-board").querySelectorAll(".mismatch").forEach(el=>el.classList.remove("mismatch"));
     if (!matchState.selected) {
       matchState.selected = btn;
       btn.classList.add("selected");
@@ -766,7 +853,7 @@
       matchState.mistakes.add(candidates[0]);
       [first, btn].forEach(el => {
         el.classList.add("mismatch");
-        setTimeout(() => el.classList.remove("mismatch"), 360);
+
       });
       $("#match-feedback").textContent = "Не совпало. Попробуйте ещё раз.";
       $("#match-feedback").className = "feedback bad";
@@ -784,6 +871,9 @@
   function showResult() {
     hideExercises();
     $("#result-mode").hidden = false;
+    $("#study-title").textContent = "Результаты";
+    $("#restart-btn").classList.toggle("button-primary", !errors.length);
+    $("#restart-btn").classList.toggle("button-quiet", Boolean(errors.length));
     $("#progress-label").textContent = `${queue.length} / ${queue.length}`;
     $("#progress-bar").style.width = "100%";
     $("#score-label").textContent = `Верно: ${correct}`;
@@ -826,7 +916,7 @@
       return;
     }
     if (!saveCurrentSet()) return;
-    startStudy($("#mode-select").value);
+    startStudy($('input[name="language-mode"]:checked').value);
   });
 
   $("#reveal-btn").addEventListener("click", revealFlash);
@@ -903,13 +993,101 @@
     $(".close-fullscreen").addEventListener("click", exitFullscreen);
     document.addEventListener("fullscreenchange", () => {
       const fullscreen = document.fullscreenElement === trainer;
-      hideTitle.textContent = fullscreen ? "Показать заголовок" : "Скрыть заголовок";
+      const label = fullscreen ? "Выйти из полноэкранного режима" : "Полноэкранный режим";
+      hideTitle.setAttribute("aria-label",label);
+      hideTitle.title=label;
       resizeFullscreenWorkspace();
     });
     window.addEventListener("resize", resizeFullscreenWorkspace);
   }
 
+  function mountSelect(select) {
+    const wrap = select.parentElement;
+    const label = wrap.querySelector("label");
+    label.id = select.id + "-label";
+    const trigger = document.createElement("button");
+    const list = document.createElement("div");
+    trigger.type = "button";
+    trigger.className = "language-select-trigger";
+    trigger.id = select.id + "-trigger";
+    trigger.setAttribute("aria-labelledby", label.id+" "+trigger.id);
+    trigger.setAttribute("aria-haspopup","listbox");
+    trigger.setAttribute("aria-expanded","false");
+    list.id = select.id+"-options";
+    list.className = "language-select-options";
+    list.setAttribute("role","listbox");
+    list.setAttribute("aria-labelledby",label.id);
+    trigger.setAttribute("aria-controls",list.id);
+    list.hidden = true;
+    const popover = typeof list.showPopover === "function";
+    if (popover) list.setAttribute("popover","manual");
+    select.hidden = true;
+    label.htmlFor = trigger.id;
+    wrap.append(trigger,list);
+    function close(restore=false) {
+      if (list.hidden) return;
+      if (popover && list.matches(":popover-open")) list.hidePopover();
+      list.hidden=true;trigger.setAttribute("aria-expanded","false");
+      if (activeSelect===close) activeSelect=null;
+      if (restore) trigger.focus({preventScroll:true});
+    }
+    function focusOption(i) {
+      const item=list.children[i];if (!item) return;
+      item.focus({preventScroll:true});
+      const r=item.getBoundingClientRect(), l=list.getBoundingClientRect();
+      if (r.top<l.top) list.scrollTop+=r.top-l.top;
+      else if (r.bottom>l.bottom) list.scrollTop+=r.bottom-l.bottom;
+    }
+    function position() {
+      if(list.hidden)return;
+      const r=trigger.getBoundingClientRect(), below=innerHeight-r.bottom-8, above=r.top-8;
+      const up=below<Math.min(list.scrollHeight,180)&&above>below;
+      list.style.maxHeight=Math.max(44,Math.min(320,up?above:below))+"px";
+      if(popover){
+        list.style.width=r.width+"px";list.style.left=r.left+"px";
+        list.style.top=up?"auto":r.bottom+4+"px";
+        list.style.bottom=up?innerHeight-r.top+4+"px":"auto";
+      }else list.toggleAttribute("data-up",up);
+    }
+    function sync() {
+      close();
+      trigger.textContent=select.selectedOptions[0]?.label || "Выберите вариант";
+      trigger.disabled=select.disabled;
+      list.replaceChildren();
+      for(const option of select.options){
+        const item=document.createElement("button");item.type="button";item.tabIndex=-1;
+        item.textContent=option.label;item.disabled=option.disabled;item.setAttribute("role","option");
+        item.setAttribute("aria-selected",String(option.selected));
+        item.onclick=()=>{select.value=option.value;close(true);select.dispatchEvent(new Event("change",{bubbles:true}));};
+        list.append(item);
+      }
+    }
+    function open(){
+      if(trigger.disabled||!list.children.length)return;
+      activeSelect?.();activeSelect=close;
+      list.hidden=false;trigger.setAttribute("aria-expanded","true");
+      if(popover)list.showPopover();
+      position();focusOption(Math.max(0,select.selectedIndex));
+    }
+    trigger.onclick=()=>list.hidden?open():close(true);
+    wrap.addEventListener("keydown",e=>{
+      if(e.key==="Escape"&&!list.hidden){e.preventDefault();e.stopPropagation();close(true);return}
+      if(e.key==="Tab"&&!list.hidden){close(true);return}
+      if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+      e.preventDefault();if(list.hidden){open();return}
+      const i=Array.from(list.children).indexOf(document.activeElement),last=list.children.length-1;
+      focusOption(Math.max(0,Math.min(last,{ArrowDown:i+1,ArrowUp:i-1,Home:0,End:last}[e.key])));
+    });
+    wrap.addEventListener("focusout",e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+    document.addEventListener("pointerdown",e=>{if(!wrap.contains(e.target))close()});
+    window.addEventListener("resize",()=>close());
+    document.addEventListener("scroll",e=>{if(e.target!==list&&!list.contains(e.target))position()},true);
+    select.addEventListener("change",sync);
+    customSelects.set(select.id,sync);sync();
+  }
+
   initLanguages();
+  ["source-lang","target-lang"].forEach(id=>mountSelect(document.getElementById(id)));
   // Проверка и учёба доступны только после заполнения списка.
   if (location.hash && !embedWorkspace) {
     const initial = sceneNavigation.initial(screens.length);
