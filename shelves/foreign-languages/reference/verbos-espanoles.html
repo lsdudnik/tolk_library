@@ -119,28 +119,96 @@ input::placeholder{color:#656A70;opacity:1}
 .guide th,.guide td{text-align:left;border-bottom:1px solid var(--line);padding:7px 4px}
 .guide th{font-weight:500}
 
+/* Списки фильтра и формы */
+.select-trigger{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  padding:10px 14px 10px 12px;
+  border:1px solid #858A91;
+  border-radius:10px;
+  background:white;
+  text-align:left;
+}
+.select-trigger::after{
+  content:"";
+  flex:none;
+  width:9px;
+  height:9px;
+  border:solid var(--slate);
+  border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+.select-trigger:hover,.select-trigger[aria-expanded=true]{border-color:var(--slate);background:var(--blue-wash)}
+.select-trigger[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.select-options{
+  position:fixed;
+  inset:auto;
+  margin:0;
+  padding:4px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:white;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  box-shadow:0 8px 24px rgb(48 50 54 / 15%);
+  font:400 var(--fs-body)/1.45 var(--material-body-font);
+}
+.select-options [role=option]{
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:44px;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:8px;
+}
+.select-options [aria-selected=true]{background:var(--orange-wash);font-weight:500}
+.select-options [aria-selected=true]::after{
+  content:"";
+  flex:none;
+  width:7px;
+  height:13px;
+  border:solid var(--ink);
+  border-width:0 2px 2px 0;
+  transform:translate(-3px,-1px) rotate(45deg);
+}
+.select-options [role=option]:hover{background:var(--blue-wash)}
+.select-options[data-keyboard] [data-active]{outline:2px solid var(--slate);outline-offset:-2px}
+
 /* Поиск и команды */
+.dict-header,#addForm{--control-gap:12px;--action-width:176px}
 .lookup{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(268px,28%) auto;
+  grid-template-columns:minmax(0,1fr) minmax(280px,28%) var(--action-width);
   align-items:center;
-  gap:8px 12px;
+  gap:8px var(--control-gap);
   font-size:var(--fs-hint);
 }
 .lookup label{grid-column:1/-1;grid-row:1;justify-self:start;font-weight:500;text-wrap:balance}
-@media(min-width:751px){#matches:not(.empty){justify-self:end}}
+@media(min-width:841px){#matches:not(.empty){justify-self:end}}
 #matches{grid-column:2/-1;grid-row:1;text-align:right;color:var(--soft)}
 #matches.empty{grid-column:1/-1;grid-row:3;text-align:left}
 .query{position:relative;display:flex;align-items:center}
 .query .icon{position:absolute;left:14px;pointer-events:none}
 .w .query #lookup{padding-left:44px}
-.controls,.legend,.legend span,.b-actions,.btn-say,.editor-heading,.m-foot,.m-foot > div,.m-head{
+.controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(2,var(--action-width));
+  gap:var(--control-gap);
+  align-items:center;
+}
+.legend,.legend span,.b-actions,.btn-say,.editor-heading,.m-head{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:var(--control-gap,12px);
 }
-.controls,.legend,.b-actions,.editor-heading,.m-foot{flex-wrap:wrap}
-.legend{flex:1;gap:6px 20px;color:var(--soft);font-size:var(--fs-hint);line-height:1.5}
+.legend,.b-actions,.editor-heading{flex-wrap:wrap}
+.legend{gap:6px 20px;color:var(--soft);font-size:var(--fs-hint);line-height:1.5}
 .legend span{gap:8px}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .dot-stem{background:var(--slate)}
@@ -234,31 +302,32 @@ input::placeholder{color:#656A70;opacity:1}
   box-shadow:0 12px 40px rgb(48 50 54 / 18%);
 }
 #addModal::backdrop{background:rgb(48 50 54 / 38%)}
-.m-head,.m-foot,.editor-heading{justify-content:space-between}
+.m-head,.editor-heading{justify-content:space-between}
 .m-head{margin-bottom:16px}
-.m-close{width:48px;flex:none;padding:0}
-.f-grid,.f-row-2,.field,.forms-editor,.fe-line{display:grid;min-width:0;gap:12px;grid-template-columns:minmax(0,1fr)}
+.m-close{display:grid;place-items:center;width:48px;flex:none;padding:0}
+.f-grid,.f-row-2,.field,.forms-editor,.fe-line{display:grid;min-width:0;gap:var(--control-gap);grid-template-columns:minmax(0,1fr)}
 .f-grid{font-size:var(--fs-hint);line-height:1.5}
 .f-row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .field{gap:4px;align-content:end}
-.editor-heading{margin-bottom:8px}
-.forms-editor{gap:8px}
-.fe-line{grid-template-columns:116px minmax(0,1fr) 172px;gap:8px}
-.m-foot{margin-top:20px}
-.m-foot > div{flex-wrap:wrap}
-.m-foot button{flex:auto}
+.f-row-2:first-child .field{grid-template-rows:auto 1fr}
+.editor-heading{margin-bottom:var(--control-gap)}
+#autoFillBtn{width:calc((100% - var(--control-gap)) / 2);padding-inline:8px}
+.fe-line{grid-template-columns:116px minmax(0,1fr) var(--action-width)}
+.m-foot,.m-foot > div{display:grid;gap:var(--control-gap);grid-template-columns:repeat(2,minmax(0,1fr))}
+.m-foot{margin-top:16px}
+.m-foot > div:last-child{grid-template-columns:minmax(0,1fr) var(--action-width)}
+.m-foot button{padding-inline:8px}
 
 @media(max-width:840px){
-  .legend{flex-basis:100%}
-  .controls button{flex:1 1 auto}
-}
-@media(max-width:750px){
-  .lookup{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .lookup{grid-template-columns:minmax(0,1fr) var(--action-width)}
   .lookup label,.query,#matches,#matches.empty{grid-column:1/-1;grid-row:auto;text-align:left}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .legend{grid-column:1/-1}
 }
 @media(max-width:720px){
   .w{width:calc(100% - 24px);padding:8px 0 24px}
   .w h1{margin-bottom:12px}
+  .dict-header,#addForm{--control-gap:8px}
   .dict-header{gap:12px}
   .card-column{gap:8px}
   .cols-3,.cols-2{gap:24px}
@@ -270,16 +339,20 @@ input::placeholder{color:#656A70;opacity:1}
   .fe-line{grid-template-columns:116px minmax(0,1fr)}
   .fe-line .fe-val{grid-column:1/-1;grid-row:2}
   .fe-line + .fe-line{padding-top:8px;border-top:1px solid var(--line)}
-  .m-foot > div{width:100%}
+  .m-foot{grid-template-columns:minmax(0,1fr)}
+  #autoFillBtn{width:100%}
+}
+@media(max-width:520px){
+  .lookup{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lookup :is(select,.select-trigger){grid-column:1/-1}
+  #matches,#matches.empty{grid-column:1;grid-row:4;text-wrap:balance}
+  #clearLookup{grid-column:2;grid-row:4}
+  .controls{align-items:stretch}
+  .controls .btn-pill{padding-inline:6px}
 }
 @media(max-width:480px){
   #site-header .site-header-right{flex-wrap:wrap;justify-content:flex-end}
   #site-header .site-copy-link{flex:1 1 min-content;justify-content:center}
-  .lookup select{grid-column:1/-1}
-  #matches,#matches.empty{grid-column:1;grid-row:4}
-  .lookup button{grid-column:2;grid-row:4}
-  .controls{gap:8px;align-items:stretch}
-  .controls .btn-pill{padding-inline:8px}
   .guide > summary{gap:8px;padding:12px;text-wrap:balance}
   .guide :is(table,thead,tbody){display:block}
   .guide tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -288,14 +361,14 @@ input::placeholder{color:#656A70;opacity:1}
 }
 @media(max-width:380px){
   .fe-line{grid-template-columns:minmax(0,1fr)}
-  .controls .btn-pill{flex:1 1 auto;padding-inline:4px}
-  .lookup button{padding-inline:6px}
+  .controls{grid-template-columns:minmax(0,1fr) 156px}
+  .controls .btn-pill,#clearLookup,.m-foot button,#autoFillBtn{padding-inline:4px}
+  .m-foot > div:last-child{grid-template-columns:minmax(0,1fr) 164px}
   .legend span{text-wrap:balance}
-  #matches{text-wrap:balance}
 }
 @media(max-height:800px){
   .scene-card{padding-block:16px}
-  .dict-header{gap:10px}
+  .dict-header{gap:12px}
   .cols-3{margin-top:16px}
 }
 html.site-board .scene-card{padding:12px}
@@ -466,8 +539,8 @@ html.site-board .scene-card{padding:12px}
 
     <div class="f-grid">
       <div class="f-row-2">
-        <label class="field">
-          <span>Куда добавить</span>
+        <div class="field">
+          <label for="fTarget">Куда добавить</label>
           <select id="fTarget">
             <option value="ar">1 спряжение (-AR)</option>
             <option value="er">2 спряжение (-ER)</option>
@@ -475,7 +548,7 @@ html.site-board .scene-card{padding:12px}
             <option value="gustar">Глаголы чувств, состояний и фразовые</option>
             <option value="periphrasis">Перифразы и обороты</option>
           </select>
-        </label>
+        </div>
         <label class="field">
           <span>Метка особенности</span>
           <input type="text" id="fTag" placeholder="e→ie, yo -go, фразы...">
@@ -1372,6 +1445,136 @@ const byAlpha = (a, b) => a.inf.localeCompare(b.inf, "es");
 
 const lookup = document.getElementById("lookup");
 const group = document.getElementById("group");
+// Один список поверх страницы или диалога. Значения хранятся в исходных select.
+const optionsPanel = document.createElement("div");
+optionsPanel.id = "select-options";
+optionsPanel.className = "select-options";
+optionsPanel.setAttribute("role", "listbox");
+optionsPanel.setAttribute("popover", "manual");
+let activePicker = null;
+
+function closePicker() {
+  if (!activePicker) return;
+  activePicker.setAttribute("aria-expanded", "false");
+  activePicker.removeAttribute("aria-activedescendant");
+  activePicker.removeAttribute("aria-controls");
+  optionsPanel.hidePopover();
+  activePicker = null;
+}
+
+function positionPicker() {
+  if (!activePicker) return;
+  const box = activePicker.getBoundingClientRect();
+  const above = box.top - 12;
+  const below = innerHeight - box.bottom - 12;
+  const style = optionsPanel.style;
+  style.left = box.left + "px";
+  style.width = box.width + "px";
+  const up = below < Math.min(320, optionsPanel.scrollHeight + 2) && above > below;
+  style.maxHeight = Math.min(320, up ? above : below) + "px";
+  style.top = up ? "auto" : box.bottom + 4 + "px";
+  style.bottom = up ? innerHeight - box.top + 4 + "px" : "auto";
+}
+
+function mountPicker(select) {
+  if (!optionsPanel.showPopover) return;
+  const button = document.createElement("button");
+  const name = select.getAttribute("aria-label") || select.labels[0].textContent.trim();
+  button.type = "button";
+  button.className = "select-trigger";
+  button.setAttribute("role", "combobox");
+  button.setAttribute("aria-label", name);
+  button.setAttribute("aria-expanded", "false");
+  if (select.id) button.id = select.id + "-trigger";
+  if (select.labels.length) select.labels[0].htmlFor = button.id;
+  select.hidden = true;
+  select.after(button);
+
+  let index = 0;
+  function highlight(next) {
+    index = Math.max(0, Math.min(next, select.length - 1));
+    const item = optionsPanel.children[index];
+    optionsPanel.querySelector("[data-active]")?.removeAttribute("data-active");
+    item.setAttribute("data-active", "");
+    button.setAttribute("aria-activedescendant", item.id);
+    item.scrollIntoView({block:"nearest"});
+  }
+
+  function choose(i) {
+    closePicker();
+    if (select.selectedIndex === i) return;
+    select.selectedIndex = i;
+    select.dispatchEvent(new Event("change", {bubbles:true}));
+  }
+
+  function open(keyboard = false) {
+    closePicker();
+    optionsPanel.toggleAttribute("data-keyboard", keyboard);
+    activePicker = button;
+    button.focus({preventScroll:true});
+    button.setAttribute("aria-expanded", "true");
+    button.setAttribute("aria-controls", optionsPanel.id);
+    optionsPanel.setAttribute("aria-label", name);
+    optionsPanel.replaceChildren(...Array.from(select.options, (option, i) => {
+      const item = document.createElement("div");
+      item.id = "select-option-" + i;
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(option.selected));
+      item.textContent = option.label;
+      item.onclick = () => choose(i);
+      return item;
+    }));
+    // Внутри модального окна остальная страница недоступна для взаимодействия.
+    (select.form || document.querySelector(".scene-card")).append(optionsPanel);
+    optionsPanel.showPopover();
+    positionPicker();
+    highlight(select.selectedIndex);
+  }
+
+  button.onclick = event => activePicker === button ? closePicker() : open(event.detail === 0);
+  button.onkeydown = event => {
+    const key = event.key;
+    if (key === "Tab") return closePicker();
+    if (key === "Escape" && activePicker === button) {
+      event.preventDefault();
+      closePicker();
+      return;
+    }
+    if (activePicker === button && (key === "Enter" || key === " ")) {
+      event.preventDefault();
+      choose(index);
+      return;
+    }
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    const alreadyOpen = activePicker === button;
+    if (!alreadyOpen) open(true);
+    else optionsPanel.setAttribute("data-keyboard", "");
+    if (key === "Home") highlight(0);
+    else if (key === "End") highlight(select.length - 1);
+    else if (alreadyOpen) highlight(index + (key === "ArrowDown" ? 1 : -1));
+  };
+  const sync = () => { button.textContent = select.selectedOptions[0].label; };
+  select.addEventListener("change", sync);
+  sync();
+  return sync;
+}
+
+optionsPanel.onmousedown = event => event.preventDefault();
+document.addEventListener("pointerdown", event => {
+  if (activePicker && !activePicker.contains(event.target) && !optionsPanel.contains(event.target)) closePicker();
+});
+document.addEventListener("scroll", event => {
+  if (!activePicker || event.target === optionsPanel) return;
+  const box = activePicker.getBoundingClientRect();
+  const bounds = event.target === document ? {top:0, bottom:innerHeight} : event.target.getBoundingClientRect();
+  if (box.bottom <= bounds.top || box.top >= bounds.bottom) closePicker();
+  else positionPicker();
+}, true);
+window.addEventListener("resize", closePicker);
+window.addEventListener("blur", closePicker);
+const syncGroup = mountPicker(group);
+
 const cards = [];
 const normalize = text => text.toLowerCase().normalize("NFD").replace(/\u0301/g, "").normalize("NFC").replaceAll("ё", "е").trim();
 
@@ -1442,6 +1645,7 @@ lookup.addEventListener("input", filterCards);
 group.addEventListener("change", filterCards);
 document.getElementById("clearLookup").addEventListener("click", () => {
   lookup.value = group.value = "";
+  syncGroup?.();
   filterCards();
   lookup.focus();
 });
@@ -1482,6 +1686,8 @@ document.getElementById("closeAll").addEventListener("click", () => {
 // --- Модальное окно добавления ---
 const modal = document.getElementById("addModal");
 const fTarget = document.getElementById("fTarget");
+const syncTarget = mountPicker(fTarget);
+modal.addEventListener("close", closePicker);
 const formsEditor = document.getElementById("formsEditor");
 const PRONS_GUSTAR = ["ед. ч.", "мн. ч."];
 
@@ -1501,6 +1707,7 @@ function buildFormInputs(mode) {
       </select>
     `;
     formsEditor.appendChild(row);
+    mountPicker(row.querySelector("select"));
   });
 }
 
@@ -1534,6 +1741,7 @@ document.getElementById("autoFillBtn").addEventListener("click", () => {
 
 document.getElementById("openAdd").addEventListener("click", () => {
   document.getElementById("addForm").reset();
+  syncTarget?.();
   buildFormInputs("6");
   modal.showModal();
 });
@@ -1578,6 +1786,7 @@ document.getElementById("addForm").addEventListener("submit", (e) => {
 
   lookup.value = "";
   group.value = "custom";
+  syncGroup?.();
   customItems.push(item);
   saveCustom(customItems);
   renderAll();
