@@ -71,11 +71,11 @@ body.material-page {
 .filter, .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .5rem; }
 .filter label { min-width: 5rem; font-weight:600; }
 .material button[aria-pressed="true"] { background: var(--material-ink); color: white; font-weight:600; }
-.filter select, .filter:last-child button, .bar:empty, #status:empty, #actions:not(:has(button:not([hidden]))) { display: none; }
+.filter-toggle, .filter select, .filter:last-child button, .bar:empty, #status:empty, #actions:not(:has(button:not([hidden]))) { display: none; }
 .filter:last-child select { display: block; }
 #results { max-height: min(14rem, 35svh); overflow: auto; padding: .375rem; }
 .grid, .stack { display: grid; gap: .375rem; }
-.grid { grid-template-columns: 8rem repeat(var(--columns), minmax(0, 1fr)); }
+.grid { grid-template-columns: 11rem repeat(var(--columns), minmax(0, 1fr)); }
 .stack { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); gap: .75rem; }
 .head, .cell {
   border-top: .375rem solid var(--region);
@@ -95,7 +95,7 @@ body.material-page {
 .item-date {
   display: block;
   margin-bottom: .25rem;
-  font:600 var(--fs-meta)/1.4 var(--material-mono-font);
+  font:600 var(--fs-code)/1.4 var(--material-mono-font);
   color: var(--material-ink-soft);
 }
 .mark { font-size: var(--fs-meta); }
@@ -150,8 +150,14 @@ body.material-page {
   .filter select { display: block; width: 100%; }
   .material input { margin-bottom: .375rem; }
 }
-@media (max-width: 25rem) {
-  #filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+@media (max-width: 32rem) {
+  .filter-toggle { display: block; width: 100%; text-align: left; }
+  .filter-toggle::after { content: " +"; }
+  .filter-toggle[aria-expanded="true"]::after { content: " −"; }
+  .filter-toggle[aria-expanded="false"] + #filters { display: none; }
+  #filters { margin-top: .375rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .filter { grid-template-columns: 5rem minmax(0, 1fr); }
+}
+@media (max-width: 25rem) {
   .parallel { grid-template-columns: 1fr; }
 }

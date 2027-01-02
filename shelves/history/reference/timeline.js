@@ -3,6 +3,7 @@
   const { periods, regions, links, cards } = JSON.parse($("timeline").textContent);
   const kinds = { e: "События", p: "Люди", c: "Культура" };
   const compact = matchMedia("(max-width: 55rem)");
+  const wide = matchMedia("(min-width: 90rem)");
   const entries = new Map(cards.map(card => [card.name, card]));
   const overlaps = ([start, end], [from, to]) => start <= to && end >= from;
   for (const card of cards) {
@@ -66,6 +67,17 @@
     $("filters").append(group);
   }
 
+  const toggle = button("Фильтры", () => {
+    toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") !== "true");
+  }, "filter-toggle");
+  toggle.setAttribute("aria-controls", "filters");
+  toggle.setAttribute("aria-expanded", "false");
+  $("filters").before(toggle);
+  controls.push(() => {
+    const active = [state.region, state.kind, state.period].filter(Boolean);
+    toggle.textContent = ["Фильтры", ...active].join(" · ");
+  });
+
   const trail = [];
   let opener;
   const waters = [
@@ -89,19 +101,30 @@
     $("place").textContent = place;
     const map = $("map");
     map.querySelectorAll("text").forEach(label => label.remove());
-    const occupied = [[200, 105, 36, 36]];
+    const { width, height } = map.viewBox.baseVal;
+    const occupied = [map.querySelector(".area").getBBox()];
     for (const [name, east, north] of waters) {
       const cx = 200 + (east - lon) * 10;
       const cy = 105 + northing(lat) - northing(north);
-      const half = name.length * 4 + 4;
-      if (cx < half || cx > 400 - half || cy < 12 || cy > 198) continue;
-      if (occupied.some(([px, py, w, h]) => Math.abs(cx - px) < w + half && Math.abs(cy - py) < h + 10)) continue;
+      if (cx < 0 || cx > width || cy < 0 || cy > height) continue;
       const label = document.createElementNS(map.namespaceURI, "text");
       label.setAttribute("x", cx);
       label.setAttribute("y", cy + 4);
       label.textContent = name;
       map.append(label);
-      occupied.push([cx, cy, half, 10]);
+      const box = label.getBBox();
+      // Keep the anchor within the middle half of a label near the map edge.
+      const dx = Math.max(6 - box.x, Math.min(0, width - 6 - box.x - box.width));
+      if (Math.abs(dx) <= box.width / 4) {
+        label.setAttribute("x", cx + dx);
+        box.x += dx;
+      }
+      const outside = box.x < 6 || box.x + box.width > width - 6 ||
+        box.y < 6 || box.y + box.height > height - 6;
+      const overlaps = occupied.some(r => box.x < r.x + r.width + 4 && r.x < box.x + box.width + 4 &&
+        box.y < r.y + r.height + 4 && r.y < box.y + box.height + 4);
+      if (outside || overlaps) label.remove();
+      else occupied.push(box);
     }
   }
 
@@ -152,7 +175,6 @@
     $("about").textContent = { e: "Что произошло", p: "Люди в истории", c: "О чём речь" }[entry.kind];
     $("description").textContent = entry.text;
     $("why").textContent = entry.why;
-    mapLocation(entry);
     contemporaries(entry);
     $("extra").replaceChildren();
     if (entry.fact) $("extra").append(element("h3", "Интересный факт"), element("p", entry.fact, "fact"));
@@ -172,6 +194,7 @@
         }));
     }
     if (!dialog.open) dialog.showModal();
+    mapLocation(entry);
     dialog.scrollTop = 0;
     $("title").focus({ preventScroll: true });
   }
@@ -274,7 +297,7 @@
     $("status").textContent = status.join(" ");
     const view = $("view");
     view.replaceChildren();
-    const grid = !compact.matches && !state.region && !periodName;
+    const grid = wide.matches && !state.region && !periodName;
     if (periodName) {
       const i = periods.findIndex(p => p[0] === periodName);
       const bar = element("div", null, "bar");
@@ -347,6 +370,7 @@
     change("selected", "");
     $("query").focus();
   };
+  wide.addEventListener("change", render);
   compact.addEventListener("change", render);
   render();
 })();
