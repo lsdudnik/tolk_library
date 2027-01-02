@@ -128,9 +128,207 @@ code{font:var(--fs-code)/1.45 var(--mono)}
 details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:600;color:var(--ink)}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:960px){.pennett-layout{grid-template-columns:minmax(0,1fr)}.pennett{max-width:420px}.pennett.g4{max-width:100%}}
-@media(max-width:1100px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible;padding-bottom:8px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or2) transparent}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 auto;padding:4px}.card{min-height:calc(100svh - 230px)}}
+@media(max-width:1024px){.tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}#nav{position:static;flex-direction:row;align-items:flex-start;overflow:visible;padding-bottom:8px}.nav-toggle{width:auto;flex:0 0 auto}.nav-list{flex:1 1 auto;flex-direction:row;flex-wrap:nowrap;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--or2) transparent}.nav-list>button span{display:none}#nav .nav-list>button{flex:0 0 auto;padding:4px}.card{min-height:calc(100svh - 230px)}}
 @media(max-width:680px){.tm{width:min(600px,calc(100% - 32px))}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{
+  --bg:#F0F0F0;--card:#FFFFFF;--sheet:#F5F5F5;--ink2:#52555A;--or:#8A9A6B;--or2:#8A9A6B;--oi:#303236;
+  --olive:#8A9A6B;--olive-soft:rgba(138,154,107,.16);--olive-active:rgba(138,154,107,.23);--ref-line:rgba(48,50,54,.12);
+  --heading-panel:clamp(18px,2vw,20px);
+}
+@media screen{
+  body { background-color:#F0F0F0; background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22260%22%20viewBox%3D%220%200%20360%20260%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A9A6B%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(24%2026)%22%3E%3Cpath%20d%3D%22M0%200C38%2012%200%2040%2038%2054M38%200C0%2012%2038%2040%200%2054M8%208h22M10%2018h18M11%2035h16M7%2046h24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(136%2026)%22%3E%3Cpath%20d%3D%22M-5%2035C-5%204%2025-8%2051%200c-2%2026-20%2048-48%2042M-8%2051%2037%2010M7%2037l-2-14M16%2028l16%201M26%2018l-1-11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(277%2038)%22%3E%3Cpath%20d%3D%22M-18%205C-18-12%2010-20%2031-10%2052%202%2043%2028%2023%2036%202%2045-17%2029-18%205Z%22%2F%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2210%22%20rx%3D%2210%22%20ry%3D%228%22%2F%3E%3Cpath%20d%3D%22M-10%209q9-10%2012%204M24-3q10-3%2011%206M25%2024q-3%207-11%205M-7%2022l5%205%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(30%20173)%22%3E%3Cpath%20d%3D%22M0%2042h55M8%2042v-5h41v5M25%2037a19%2019%200%200%200%2011-36M10%2026h25M20%2010l-7%2013M24%2014l-5%2010M19-3l8%204-6%2011-8-4Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(153%20162)%22%3E%3Cpath%20d%3D%22M27%2064V5M27%2043C4%2042%201%2026%200%2016c15%200%2027%2012%2027%2027M27%2029C29%2011%2042%203%2056%205c-2%2016-12%2025-29%2024M9%2064h36%22%2F%3E%3Cpath%20d%3D%22m27%205%205-7m-5%207-5-7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(278%20169)%22%3E%3Cpath%20d%3D%22M23%2012c17-18%2037-5%2033%2012-3%2015-21%2015-33%209C8%2039-10%2039-13%2024-17%207%205-6%2023%2012Z%20M23%2012v22M23%2012l-7-8M23%2012l8-8M23%2024h-21%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(81%20109)%22%3E%3Cpath%20d%3D%22M0%206c0-8%2011-14%2021-9l8%205c6%204%204%2014-4%2017L13%2021C6%2022%200%2016%200%206Z%20M6%200l-5-6M29%2013l8%204M17%2021l2%207M8%207l5-2m9%207%203-2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); background-size:360px 260px; }
+  body{overflow-x:clip}
+  .tm{width:min(1440px,calc(100% - 48px));margin:10px auto 36px;grid-template-columns:256px minmax(0,1fr);gap:24px;transition:none}
+  .tm.nav-collapsed{grid-template-columns:48px minmax(0,1fr);gap:24px}
+  .tm:fullscreen{width:100%;padding:20px;margin:0;overflow:auto;background-color:#F0F0F0}
+  #nav{margin-top:14px;padding:4px;background:rgba(255,255,255,.76);backdrop-filter:blur(6px);border-radius:10px;top:12px;gap:0;max-height:none;overflow:visible}
+  .nav-toggle{font:700 var(--fs-hint)/1.5 var(--body);border:0;background:transparent;min-height:44px;padding:8px 12px;border-radius:8px;color:var(--ink)}
+  .nav-toggle .nav-arrow{font:400 20px/1 var(--body);color:var(--ink)}
+  .nav-collapsed .nav-toggle{padding:8px 4px}
+  .nav-list{gap:4px}
+  #nav .nav-list>button{font:400 var(--fs-hint)/1.5 var(--body);min-height:44px;border:0;border-radius:8px;padding:7px 10px;gap:8px;color:var(--ink)}
+  #nav .nav-list>button b{flex:0 0 27px;height:27px;border:0;background:white;font:500 var(--fs-hint)/1 var(--mono)}
+  #nav .nav-list>button.seen b{background:#F0F0F0;color:var(--mut);border:0}
+  #nav .nav-list>button:hover{background:rgba(255,255,255,.7)}
+  #nav .nav-list>button.on{background:white;color:var(--ink);font-weight:500;border:0}
+  #nav .nav-list>button.on b{background:var(--olive);color:#303236}
+  .ref-compact{display:none}
+  .main{min-width:0}
+  .pbar{height:6px;margin-bottom:8px;background:rgba(48,50,54,.12);border-radius:6px}
+  .pbar i{background:var(--olive);transition:width .22s ease-out}
+  .card{background:#fff;border:0;border-radius:12px;box-shadow:0 6px 24px rgba(48,50,54,.06);padding:24px;min-height:0;animation:none}
+  .top{align-items:center;gap:12px;margin-bottom:16px}
+  .top h2{font:500 clamp(22px,3.2vw,var(--fs-title))/1.18 var(--head);letter-spacing:-.018em;margin:0}
+  .top h2 em{font-weight:500;color:#697B50;margin-right:.4em}
+  #fs{width:44px;height:44px;padding:8px;margin:0;flex:none;background:#F5F5F5;color:var(--mut)}
+  #fs svg{width:22px;height:22px}
+  .body{font:300 var(--fs-body)/1.6 var(--body)}
+  .body .lead{font:300 var(--fs-body)/1.6 var(--body);color:var(--ink);max-width:none;margin:0 0 20px}
+  .body b{font-weight:500}
+  .grade{background:#F0F0F0;color:var(--mut);font:400 var(--fs-hint)/1.5 var(--body);padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .btn,.chip,.ctrl select{border:1px solid var(--ref-line);border-radius:8px;background:#F5F5F5;color:var(--ink);min-height:44px;font:400 var(--fs-body)/1.5 var(--body);margin:0;transition:background-color .14s,border-color .14s}
+  .btn:hover,.chip:hover{transform:none;background:#E8E8E8;color:var(--ink)}
+  .btn:active,.chip:active,.p-cell:active{filter:brightness(.96)}
+  .chips{gap:8px;margin:0 0 16px}
+  .chip{padding:8px 12px}
+  .chip.on{background:var(--olive-active);color:var(--ink);border-color:var(--olive);box-shadow:none;font-weight:500}
+  .ctrl{gap:12px 16px;margin:0 0 16px;font:400 var(--fs-hint)/1.5 var(--body);color:var(--mut)}
+  .ctrl label{display:flex;align-items:center;gap:8px}
+  .ctrl select{padding:8px 12px;font:400 var(--fs-body)/1.5 var(--body);min-width:88px}
+  .cards2,.cards3{gap:16px;margin:0 0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gcard{background:#F5F5F5;border:0;border-radius:12px;padding:16px;min-width:0}
+  .gcard.accent{background:var(--olive-soft)}
+  .gcard b.k{font:500 var(--fs-hint)/1.5 var(--body);color:var(--mut);text-transform:none;letter-spacing:0;margin-bottom:8px}
+  .gcard .v{font:500 var(--heading-panel)/1.35 var(--body);color:var(--ink);margin-bottom:8px;overflow-wrap:anywhere}
+  .body .kv{font:300 var(--fs-body)/1.6 var(--body);margin:0 0 10px}
+  .body .kv b{font:500 var(--fs-body)/1.6 var(--body)}
+  .pennett-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start;margin:0 0 16px}
+  .pennett,.pennett.g4{width:100%;max-width:none;grid-template-columns:64px repeat(2,minmax(0,1fr));gap:6px;padding:12px;border:0;border-radius:12px;background:#F5F5F5}
+  .pennett.g4{grid-template-columns:60px repeat(4,minmax(0,1fr))}
+  .p-corner,.p-head,.p-cell{border:0;border-radius:8px;min-width:0;min-height:64px;padding:8px 6px;font:500 var(--fs-body)/1.35 var(--body)}
+  .p-corner,.p-head{background:#E4E5E6;color:var(--ink);min-height:44px}
+  .p-corner{font:400 var(--fs-hint)/1.35 var(--body);white-space:nowrap}
+  .p-cell{background:#fff;position:relative;border:1px solid transparent;transition:background-color .14s,border-color .14s}
+  .p-cell.dom{background:#E5EADD;border:1px solid transparent}
+  .p-cell.mid{background:#E6E7E8;border:1px solid transparent}
+  .p-cell.rec{background:#fff;border:1px solid transparent}
+  .p-cell.sel{border-color:#303236;box-shadow:inset 0 0 0 1px #303236}
+  .p-cell.sel::after{content:'';position:absolute;right:6px;top:6px;width:8px;height:5px;border-left:1.8px solid #303236;border-bottom:1.8px solid #303236;transform:rotate(-45deg)}
+  .p-cell:hover{transform:none;filter:brightness(.97)}
+  .geno{font:500 var(--fs-body)/1.35 var(--body);color:var(--ink)}
+  .pheno{font:400 var(--fs-hint)/1.35 var(--body);color:var(--mut);margin-top:3px}
+  .pennett.g4 .p-cell,.pennett.g4 .p-head,.pennett.g4 .p-corner{padding:6px 3px;min-height:60px}
+  .pennett.g4 .geno,.pennett.g4 .p-head{font-size:var(--fs-code)}
+  .pennett.g4 .pheno{font-size:var(--fs-meta)}
+  .pennett-stack{display:grid;gap:12px;align-content:start;min-width:0}
+  .pennett-stack .tip{margin:0}
+  .side-box{background:#F5F5F5;border:0;border-radius:12px;padding:16px}
+  .side-title{font:500 var(--heading-panel)/1.25 var(--head);letter-spacing:-.03em;color:var(--ink);margin-bottom:12px}
+  .q{background:var(--olive-soft);border:0;border-radius:8px;padding:12px;margin:8px 0 0;font:300 var(--fs-body)/1.6 var(--body);color:var(--ink)}
+  .side-box .q{background:white}
+  .tip{display:flex;gap:8px;align-items:flex-start;background:var(--olive-soft);border:0;border-radius:8px;padding:12px 16px;margin:16px 0;font:300 var(--fs-body)/1.6 var(--body);color:var(--ink)}
+  .tip-icon{width:20px;height:20px;flex:none;color:#697B50;margin-top:2px}
+  .tip>div{min-width:0}
+  .tw{overflow:auto;border-radius:8px;background:#fff}
+  table{background:#fff;font:300 var(--fs-body)/1.55 var(--body)}
+  th{background:var(--olive-soft);font:500 var(--fs-hint)/1.5 var(--body);color:var(--ink)}
+  td,th{padding:12px;border-bottom:1px solid var(--ref-line)}
+  code{font:500 var(--fs-body)/1.5 var(--body)}
+  details{padding:12px 0;border-bottom:1px solid var(--ref-line)}
+  summary{font:500 var(--fs-body)/1.5 var(--body);min-height:32px}
+  .pn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+  .pn .btn,.pn .btn.p{background:transparent;border:0;color:var(--mut);font:400 var(--fs-body)/1.45 var(--body);padding:10px 12px;min-width:0;max-width:49%;text-align:start}
+  .pn .btn.p{background:var(--olive-soft);color:var(--ink);font-weight:500;text-align:end}
+  .pn .btn:enabled:hover{background:var(--olive-active);color:var(--ink)}
+  .pn .btn:disabled{background:transparent;opacity:.5}
+  .tm :focus-visible{outline:2px solid #303236;outline-offset:2px}
+  .top h2:focus{outline:none}
+  @media(max-width:1180px) and (min-width:1025px){.pennett-layout{grid-template-columns:minmax(0,1fr)}.pennett{max-width:500px}.pennett.g4{max-width:560px}.cards3{grid-template-columns:1fr 1fr}}
+  @media(max-width:1024px){
+    .tm,.tm.nav-collapsed{grid-template-columns:minmax(0,1fr);gap:12px}
+    #nav{position:static;margin:0;padding:8px 12px;max-height:none;overflow:visible;backdrop-filter:none}
+    .nav-desktop{display:none}
+    .ref-compact{display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:6px}
+    .ref-compact label{font:700 var(--fs-hint)/1.5 var(--body)}
+    .ref-compact select{width:100%;min-width:0;min-height:44px;font:400 var(--fs-body)/1.5 var(--body);border:1px solid var(--ref-line);border-radius:8px;padding:8px 12px;background:#fff;color:var(--ink)}
+    .pennett-layout{grid-template-columns:minmax(0,1fr)}
+    .pennett{max-width:520px}.pennett.g4{max-width:560px}
+  }
+  @media(max-width:720px){
+    .tm,.tm.nav-collapsed{width:calc(100% - 24px);margin-bottom:24px}
+    .card{padding:16px}
+    .body .lead{margin-bottom:16px}
+    .cards2,.cards3{grid-template-columns:minmax(0,1fr)}
+    .gcard,.side-box{padding:14px}
+    .pennett,.pennett.g4{padding:8px;gap:4px}
+    .pennett{grid-template-columns:50px repeat(2,minmax(0,1fr))}
+    .pennett.g4{grid-template-columns:42px repeat(4,minmax(0,1fr))}
+    .pennett.g4 .p-cell,.pennett.g4 .p-head,.pennett.g4 .p-corner{min-height:56px;padding:4px 1px}
+    .pennett.g4 .geno,.pennett.g4 .p-head{font-size:var(--fs-code)}
+    .pennett.g4 .p-corner{font-size:var(--fs-meta)}
+    .pennett.g4 .p-cell.sel::after{right:3px;top:4px;width:6px;height:4px}
+    .p-cell{padding:6px 3px}
+    .pheno{font-size:var(--fs-meta)}
+    .tip{padding:12px}
+    .pn{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+    .pn .btn,.pn .btn.p{max-width:100%;text-align:left}
+    .tw table{min-width:520px}
+  }
+  @media(max-width:360px){.card{padding:12px}.pennett.g4{grid-template-columns:38px repeat(4,minmax(0,1fr));padding:6px;gap:3px}}
+  @media(max-height:800px) and (min-width:1025px){.card{padding:20px}.top{margin-bottom:12px}}
+  @media(prefers-reduced-transparency:reduce){#nav{background:#fff;backdrop-filter:none}}
+  @media(prefers-contrast:more){#nav{background:#fff;outline:1px solid #303236}}
+}
+@media print{body{background:#fff!important;background-image:none!important}}
+
+
+@media screen {
+  /* Shared type-1 hierarchy: fixed label weight, orange scene number. */
+  body.has-site-chrome #tm #nav .nav-toggle>.label,#tm #nav .nav-toggle>.label,
+  body.has-site-chrome #tm #nav .ref-compact label,#tm #nav .ref-compact label{font:700 var(--fs-hint)/1.5 var(--body);color:var(--ink)}
+  body.has-site-chrome #tm .top h2 em,#tm .top h2 em{color:#E85416;font-weight:500}
+  .body>.q{background:#F5F5F5;margin-top:0}
+  .body>.tip{margin-top:12px}
+  .pennett-layout{gap:16px 20px}
+  .pennett:not(.g4) .p-cell{min-height:80px}
+  .pennett:not(.g4) .p-head,.pennett:not(.g4) .p-corner{min-height:48px}
+  .pennett-stack{gap:12px}
+  .pennett-stack .tip{margin:0}
+  .chips{align-items:stretch}
+  .chip{white-space:normal;min-width:44px}
+  .gcard .kv:last-child,.side-box .kv:last-child{margin-bottom:0}
+  @media(min-width:1025px) and (max-width:1180px){
+    .cards3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media(max-width:720px){
+    .card .top{margin-bottom:12px}
+    .card .lead{margin-bottom:12px}
+    .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+    .card[data-scene="1"] .chips,.card[data-scene="5"] .chips{grid-template-columns:minmax(0,1fr)}
+    .card[data-scene="2"] .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card[data-scene="4"] .chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .chip{padding:8px 6px;font-size:var(--fs-hint)}
+    .ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+    .ctrl label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
+    .ctrl select{width:100%;min-width:0}
+    .card[data-scene="5"] .ctrl{grid-template-columns:minmax(0,1fr)}
+    .card[data-scene="5"] .ctrl label{grid-template-columns:auto minmax(0,1fr);align-items:center}
+    .pennett:not(.g4) .p-cell{min-height:64px}
+    .pennett:not(.g4) .p-head,.pennett:not(.g4) .p-corner{min-height:44px}
+    .tw table{min-width:0}
+    .tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%;min-width:0}
+    .tw tr{padding:8px 12px;border-radius:8px;background:#F5F5F5;margin-bottom:8px}
+    .tw td{padding:8px 0;border-bottom:1px solid var(--ref-line);overflow-wrap:anywhere}
+    .tw td:last-child{border:0}
+    .tw td::before{content:attr(data-label);display:block;font:500 var(--fs-hint)/1.5 var(--body);color:var(--mut);margin-bottom:4px}
+    .tw td:first-child::before{display:none}
+    .tw td:first-child>div{font-weight:500}
+  }
+  @media(max-width:360px){.card[data-scene="4"] .chips{grid-template-columns:minmax(0,1fr)}}
+}
+
+
+@media screen {
+ .tm :is(button,select,summary){touch-action:manipulation;}
+ .tm :is(button,summary):active:not(:disabled){filter:brightness(.96);}
+ .tm .p-cell.sel:focus-visible{outline:2px solid #303236;outline-offset:2px;}
+ .card[data-scene="4"] .p-cell .pheno{display:flex;align-items:center;justify-content:center;gap:5px;}
+ .card[data-scene="4"] .p-cell .pheno::before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:#fff;border:1px solid #B0B3B6;}
+ .card[data-scene="4"] .p-cell.dom .pheno::before{background:#E63946;border-color:#E63946;}
+ .card[data-scene="4"] .p-cell.mid .pheno::before{background:#B58B95;border-color:#B58B95;}
+ .card[data-scene="6"] .p-cell[data-phenotype="A_bb"]{background:rgba(138,154,107,.12);}
+ .card[data-scene="6"] .p-cell[data-phenotype="aaB_"]{background:#E6E7E8;}
+ .card .grade{background:transparent;padding:0 0 0 4px;border-radius:0;color:var(--mut);}
+ @media(max-width:720px){
+   /* The longest real genotype summary occupies two lines. Keep that row stable. */
+   .card[data-scene="3"] .side-box .kv:nth-of-type(2){min-height:2lh;}
+ }
+}
+@media(prefers-reduced-motion:reduce){.tm :is(button,select,summary,.pbar i){transition:none!important;animation:none!important}}
 </style>
 <script src="/assets/js/metrika.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -172,13 +370,69 @@ details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;
 </noscript>
 <div class="tm" id="tm" data-embed-workspace>
 <nav id="nav" aria-label="Содержание"></nav>
-<div class="main"><div class="pbar"><i id="bar"></i></div><div class="card" id="card"></div></div>
+<div class="main"><div class="pbar" role="progressbar" aria-label="Темы справочника" aria-valuemin="0" aria-valuemax="7" aria-valuenow="1"><i id="bar" aria-hidden="true"></i></div><div class="card" id="card"></div></div>
 </div>
 <script src="/assets/js/scene-navigation.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const chips=(list,cur,id)=>`<div class="chips" id="${id}">`+list.map((x,k)=>`<button class="chip ${k==cur?'on':''}" data-k="${k}">${x}</button>`).join('')+'</div>';
-const bindChips=(n,id,fn)=>$$('#'+id+' .chip',n).forEach(b=>b.onclick=()=>{$$('#'+id+' .chip',n).forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(+b.dataset.k)});
+const chips=(list,cur,id)=>`<div class="chips" id="${id}" data-count="${list.length}">`+list.map((x,k)=>`<button class="chip ${k==cur?'on':''}" type="button" aria-pressed="${k===cur}" data-k="${k}">${x}</button>`).join('')+'</div>';
+const bindChips=(n,id,fn)=>$$('#'+id+' .chip',n).forEach(b=>b.onclick=()=>{$$('#'+id+' .chip',n).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});fn(+b.dataset.k)});
+
+function syncGeneticsPreset(n,presets,first,second,firstKey='p1',secondKey='p2'){
+ const active=presets.findIndex(p=>p[firstKey]===first&&p[secondKey]===second);
+ $$('#ch .chip',n).forEach((b,i)=>{b.classList.toggle('on',i===active);b.setAttribute('aria-pressed',String(i===active))});
+}
+function bindGeneticsCells(grid,cells,choose){
+ const cols=grid.classList.contains('g4')?4:2;
+ $$('.p-cell',grid).forEach(b=>{
+  const i=Number(b.dataset.i),g=b.querySelector('.geno')?.textContent||'',ph=b.querySelector('.pheno')?.textContent||'';
+  b.dataset.phenotype=ph;
+  b.setAttribute('aria-pressed',String(b.classList.contains('sel')));
+  b.setAttribute('aria-label','Строка '+(Math.floor(i/cols)+1)+', столбец '+(i%cols+1)+': '+g+', '+ph);
+  b.onclick=()=>{choose(i);grid.querySelector('[data-i="'+i+'"]')?.focus({preventScroll:true})};
+ });
+}
+function bindGeneticsKeyboard(n){
+ n.addEventListener('keydown',e=>{
+  const button=e.target.closest('.chip,.p-cell');
+  if(!button||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  const group=button.closest('.chips,.pennett'),buttons=$$('button',group),i=buttons.indexOf(button);
+  let next=i;
+  if(e.key==='Home')next=0;
+  else if(e.key==='End')next=buttons.length-1;
+  else if(button.classList.contains('p-cell')){
+   const cols=group.classList.contains('g4')?4:2,row=Math.floor(i/cols),col=i%cols;
+   if(e.key==='ArrowRight'&&col<cols-1)next=i+1;
+   if(e.key==='ArrowLeft'&&col>0)next=i-1;
+   if(e.key==='ArrowDown'&&row<cols-1)next=i+cols;
+   if(e.key==='ArrowUp'&&row>0)next=i-cols;
+  }else next=Math.max(0,Math.min(buttons.length-1,i+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)));
+  e.preventDefault();
+  if(next!==i){buttons[next].focus({preventScroll:true});buttons[next].click();}
+ });
+}
+function renderGeneticsSide(side,cells,describe,selected){
+ const alternatives=[...new Set(cells.map(describe))];
+ side.setAttribute('role','status');side.setAttribute('aria-atomic','true');
+ side.innerHTML=describe(selected);
+ const key=alternatives.join('|');
+ const measure=()=>{
+  const width=side.getBoundingClientRect().width;
+  if(!width||!side.isConnected)return;
+  if(side.reserveWidth===width&&side.reserveKey===key)return;
+  side.reserveWidth=width;side.reserveKey=key;
+  const probe=document.createElement('div');probe.className=side.className;
+  probe.setAttribute('aria-hidden','true');
+  Object.assign(probe.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:width+'px',minHeight:'0',height:'auto',margin:'0'});
+  side.parentElement.append(probe);
+  let height=0;
+  for(const html of alternatives){probe.innerHTML=html;height=Math.max(height,probe.getBoundingClientRect().height)}
+  probe.remove();side.style.minHeight=Math.ceil(height)+'px';
+ };
+ side.measureCurrent=measure;
+ if(!side.reserveObserver){side.reserveObserver=new ResizeObserver(()=>side.measureCurrent?.());side.reserveObserver.observe(side)}
+ measure();
+}
 
 function normPair(g1, g2){
   if(g1===g2)return g1+g2;
@@ -204,7 +458,7 @@ const S=[
 <div id="c"></div>
 <div class="cards2" id="cards"></div>
 <div class="q" id="ex"></div>
-<div class="tip">💡 Доминантный аллель обычно записывают заглавной буквой (<b>A</b>), рецессивный — строчной (<b>a</b>). В паре от родителей один аллель приходит от матери, другой — от отца.</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>Доминантный аллель обычно записывают заглавной буквой (<b>A</b>), рецессивный — строчной (<b>a</b>). В паре от родителей один аллель приходит от матери, другой — от отца.</div></div>`,
 i(n){const traits=[
   {lbl:'Горох: жёлтые / зелёные',dom:'Жёлтый цвет (A)',rec:'Зелёный цвет (a)',het:'Aa → жёлтые семена (проявляется доминантный A)',D:'A',d:'a'},
   {lbl:'Горох: гладкие / морщинистые',dom:'Гладкие семена (B)',rec:'Морщинистые (b)',het:'Bb → гладкие семена (проявляется доминантный B)',D:'B',d:'b'},
@@ -221,7 +475,7 @@ i(n){const traits=[
 <div id="c"></div>
 <div class="cards3" id="info"></div>
 <div class="q" id="note"></div>
-<div class="tip">💡 Разные генотипы могут давать одинаковый фенотип (<b>AA</b> и <b>Aa</b> при полном доминировании выглядят одинаково), но образуют разные наборы гамет.</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>Разные генотипы могут давать одинаковый фенотип (<b>AA</b> и <b>Aa</b> при полном доминировании выглядят одинаково), но образуют разные наборы гамет.</div></div>`,
 i(n){const items=[
   {g:'AA',kind:'Гомозигота доминантная',ph:'Доминантный признак',gam:'Гаметы: только A (100%)'},
   {g:'Aa',kind:'Гетерозигота',ph:'Доминантный признак',gam:'Гаметы: A (50%) и a (50%)'},
@@ -245,7 +499,7 @@ i(n){const items=[
   <div class="pennett" id="grid"></div>
   <div class="side-box" id="side"></div>
 </div>
-<div class="tip">💡 Нажмите на любую клетку, чтобы увидеть, какие гаметы родителей встретились и какой генотип/фенотип получился.</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>Нажмите на любую клетку, чтобы увидеть, какие гаметы родителей встретились и какой генотип/фенотип получился.</div></div>`,
 i(n){const presets=[
   {lbl:'Aa × Aa (3 : 1)',p1:'Aa',p2:'Aa'},
   {lbl:'Aa × aa (1 : 1)',p1:'Aa',p2:'aa'},
@@ -267,7 +521,7 @@ i(n){const presets=[
   const genStr=Object.entries(counts).map(([k,v])=>`${k}: ${v/4*100}%`).join(', ');
   const grid=$('#grid',n);
   grid.innerHTML=`
-    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-corner">♀/♂</div>
     <div class="p-head">${g1[0]}</div>
     <div class="p-head">${g1[1]}</div>
     <div class="p-head">${g2[0]}</div>
@@ -277,17 +531,18 @@ i(n){const presets=[
     <button type="button" class="p-cell ${cells[2].isDom?'dom':'rec'} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].isDom?'Доминант.':'Рецессив.'}</span></button>
     <button type="button" class="p-cell ${cells[3].isDom?'dom':'rec'} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].isDom?'Доминант.':'Рецессив.'}</span></button>
   `;
-  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  bindGeneticsCells(grid,cells,i=>{selIdx=i;r()});
   const picked=cells[selIdx];
-  $('#side',n).innerHTML=`
+  const describe=picked=>`
     <div class="side-title">Скрещивание ${p1} × ${p2}</div>
     <p class="kv">По фенотипу: <b>${domCnt*25}%</b> доминантных, <b>${recCnt*25}%</b> рецессивных.</p>
     <p class="kv">По генотипу: <b>${genStr}</b>.</p>
     <div class="q">Выбрана клетка: гаметы <b>${picked.aTop}</b> и <b>${picked.aSide}</b> дают <b>${picked.gen}</b> (${picked.isDom?'доминантный признак':'рецессивный признак'}).</div>
   `;
+  renderGeneticsSide($('#side',n),cells,describe,picked);
  };
  bindChips(n,'ch',i=>{const pr=presets[i];$('#p1',n).value=pr.p1;$('#p2',n).value=pr.p2;selIdx=0;r()});
- $('#p1',n).onchange=()=>{selIdx=0;r()};$('#p2',n).onchange=()=>{selIdx=0;r()};r()}},
+ const updateParents=()=>{selIdx=0;syncGeneticsPreset(n,presets,$('#p1',n).value,$('#p2',n).value);r()};$('#p1',n).onchange=updateParents;$('#p2',n).onchange=updateParents;r()}},
 
 /* 4 */{t:'Неполное доминирование',h:`<p class="lead">При <b>неполном доминировании</b> гетерозигота <b>Aa</b> проявляет промежуточный признак — нечто среднее между <b>AA</b> и <b>aa</b>. <span class="grade">10–11 кл.</span></p>
 <div id="c"></div>
@@ -299,7 +554,7 @@ i(n){const presets=[
   <div class="pennett" id="grid"></div>
   <div class="side-box" id="side"></div>
 </div>
-<div class="tip">💡 Классический пример — окраска цветков ночной красавицы: <b>AA</b> — красные, <b>aa</b> — белые, <b>Aa</b> — розовые. При скрещивании <b>Aa × Aa</b> ожидаемое соотношение красных, розовых и белых цветков такое же, как у генотипов AA, Aa и aa: <b>1 : 2 : 1</b>.</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>Классический пример — окраска цветков ночной красавицы: <b>AA</b> — красные, <b>aa</b> — белые, <b>Aa</b> — розовые. При скрещивании <b>Aa × Aa</b> ожидаемое соотношение красных, розовых и белых цветков такое же, как у генотипов AA, Aa и aa: <b>1 : 2 : 1</b>.</div></div>`,
 i(n){const presets=[
   {lbl:'Aa × Aa (1 : 2 : 1)',p1:'Aa',p2:'Aa'},
   {lbl:'AA × aa (все розовые)',p1:'AA',p2:'aa'},
@@ -322,7 +577,7 @@ i(n){const presets=[
   const caa=cells.filter(x=>x.gen==='aa').length;
   const grid=$('#grid',n);
   grid.innerHTML=`
-    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-corner">♀/♂</div>
     <div class="p-head">${g1[0]}</div>
     <div class="p-head">${g1[1]}</div>
     <div class="p-head">${g2[0]}</div>
@@ -332,16 +587,17 @@ i(n){const presets=[
     <button type="button" class="p-cell ${cells[2].cls} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].ph.split(' ')[0]}</span></button>
     <button type="button" class="p-cell ${cells[3].cls} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].ph.split(' ')[0]}</span></button>
   `;
-  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  bindGeneticsCells(grid,cells,i=>{selIdx=i;r()});
   const picked=cells[selIdx];
-  $('#side',n).innerHTML=`
+  const describe=picked=>`
     <div class="side-title">Неполное доминирование: ${p1} × ${p2}</div>
     <p class="kv">Красные (<b>AA</b>): <b>${cAA*25}%</b> · Розовые (<b>Aa</b>): <b>${cAa*25}%</b> · Белые (<b>aa</b>): <b>${caa*25}%</b>.</p>
     <div class="q">Клетка: гаметы <b>${picked.aTop}</b> и <b>${picked.aSide}</b> → <b>${picked.ph}</b>.</div>
   `;
+  renderGeneticsSide($('#side',n),cells,describe,picked);
  };
  bindChips(n,'ch',i=>{const pr=presets[i];$('#p1',n).value=pr.p1;$('#p2',n).value=pr.p2;selIdx=0;r()});
- $('#p1',n).onchange=()=>{selIdx=0;r()};$('#p2',n).onchange=()=>{selIdx=0;r()};r()}},
+ const updateParents=()=>{selIdx=0;syncGeneticsPreset(n,presets,$('#p1',n).value,$('#p2',n).value);r()};$('#p1',n).onchange=updateParents;$('#p2',n).onchange=updateParents;r()}},
 
 /* 5 */{t:'Сцепление с полом',h:`<p class="lead">Некоторые гены лежат в <b>X-хромосоме</b> и отсутствуют в Y. Поэтому у мужчин (<b>XY</b>) рецессивный аллель на X проявляется сразу, даже в единственном экземпляре. <span class="grade">10–11 кл.</span></p>
 <div id="c"></div>
@@ -353,7 +609,7 @@ i(n){const presets=[
   <div class="pennett" id="grid"></div>
   <div class="side-box" id="side"></div>
 </div>
-<div class="tip">💡 Сын получает свою единственную X-хромосому только от матери, а Y — от отца. Поэтому при сцепленном с X рецессивном признаке у сыновей часто проявляется аллель, который у матери был скрыт.</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>Сын получает свою единственную X-хромосому только от матери, а Y — от отца. Поэтому при сцепленном с X рецессивном признаке у сыновей часто проявляется аллель, который у матери был скрыт.</div></div>`,
 i(n){const presets=[
   {lbl:'Носительница × здоровый',mom:'XAXa',dad:'XAY'},
   {lbl:'Носительница × признак у отца',mom:'XAXa',dad:'XaY'},
@@ -380,7 +636,7 @@ i(n){const presets=[
   const sonsAff=sons.filter(c=>c.aff).length;
   const grid=$('#grid',n);
   grid.innerHTML=`
-    <div class="p-corner">♀ \\ ♂</div>
+    <div class="p-corner">♀/♂</div>
     <div class="p-head">${dG[0]}</div>
     <div class="p-head">${dG[1]}</div>
     <div class="p-head">${mG[0]}</div>
@@ -390,16 +646,17 @@ i(n){const presets=[
     <button type="button" class="p-cell ${cells[2].aff?'dom':'rec'} ${selIdx===2?'sel':''}" data-i="2"><span class="geno">${cells[2].gen}</span><span class="pheno">${cells[2].sex.split(' ')[0]} · ${cells[2].aff?'признак':'норма'}</span></button>
     <button type="button" class="p-cell ${cells[3].aff?'dom':'rec'} ${selIdx===3?'sel':''}" data-i="3"><span class="geno">${cells[3].gen}</span><span class="pheno">${cells[3].sex.split(' ')[0]} · ${cells[3].aff?'признак':'норма'}</span></button>
   `;
-  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  bindGeneticsCells(grid,cells,i=>{selIdx=i;r()});
   const p=cells[selIdx];
-  $('#side',n).innerHTML=`
+  const describe=p=>`
     <div class="side-title">${mom} × ${dad}</div>
     <p class="kv">Среди сыновей признак проявляется в <b>${sonsAff}/${sons.length}</b> (${Math.round(sonsAff/sons.length*100)}%) случаев.</p>
     <div class="q">Выбрана клетка: от матери <b>${p.mG}</b>, от отца <b>${p.dG}</b> → <b>${p.sex}</b>, генотип <b>${p.gen}</b> (${p.aff?'рецессивный признак проявлен':'доминантный признак / носительство'}).</div>
   `;
+  renderGeneticsSide($('#side',n),cells,describe,p);
  };
  bindChips(n,'ch',i=>{const pr=presets[i];$('#mom',n).value=pr.mom;$('#dad',n).value=pr.dad;selIdx=0;r()});
- $('#mom',n).onchange=()=>{selIdx=0;r()};$('#dad',n).onchange=()=>{selIdx=0;r()};r()}},
+ const updateParents=()=>{selIdx=0;syncGeneticsPreset(n,presets,$('#mom',n).value,$('#dad',n).value,'mom','dad');r()};$('#mom',n).onchange=updateParents;$('#dad',n).onchange=updateParents;r()}},
 
 /* 6 */{t:'Дигибридное (4×4)',h:`<p class="lead">При скрещивании по <b>двум независимым генам</b> каждый родитель с генотипом <b>AaBb</b> даёт 4 типа гамет: <b>AB, Ab, aB, ab</b>. <span class="grade">10–11 кл.</span></p>
 <div id="c"></div>
@@ -407,7 +664,7 @@ i(n){const presets=[
   <div class="pennett g4" id="grid"></div>
   <div class="side-box" id="side"></div>
 </div>
-<div class="tip">💡 При <b>AaBb × AaBb</b> (независимое наследование) классическое расщепление по фенотипу — <b>9 : 3 : 3 : 1</b> (из 16 клеток: 9 с обоими доминантными признаками, по 3 с одним доминантным и 1 рецессивная по обоим генам).</div>`,
+<div class="tip"><svg aria-hidden="true" class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M8.5 15c0-2-3-3-3-6a6.5 6.5 0 0 1 13 0c0 3-3 4-3 6v1h-7z"/></svg><div>При <b>AaBb × AaBb</b> (независимое наследование) классическое расщепление по фенотипу — <b>9 : 3 : 3 : 1</b> (из 16 клеток: 9 с обоими доминантными признаками, по 3 с одним доминантным и 1 рецессивная по обоим генам).</div></div>`,
 i(n){const presets=[
   {lbl:'AaBb × AaBb (9:3:3:1)',p1:'AaBb',p2:'AaBb'},
   {lbl:'AaBb × aabb (1:1:1:1)',p1:'AaBb',p2:'aabb'}
@@ -431,19 +688,20 @@ i(n){const presets=[
   const cnt={}; cells.forEach(c=>{cnt[c.lbl]=(cnt[c.lbl]||0)+1});
   const sumStr=['A_B_','A_bb','aaB_','aabb'].filter(k=>cnt[k]).map(k=>`${k}: ${cnt[k]}/16`).join(', ');
   const grid=$('#grid',n);
-  let html=`<div class="p-corner">♀ \\ ♂</div>`+g1.map(x=>`<div class="p-head">${x}</div>`).join('');
+  let html=`<div class="p-corner">♀/♂</div>`+g1.map(x=>`<div class="p-head">${x}</div>`).join('');
   cells.forEach((c,idx)=>{
     if(idx%4===0)html+=`<div class="p-head">${g2[idx/4]}</div>`;
     html+=`<button type="button" class="p-cell ${c.cls} ${selIdx===idx?'sel':''}" data-i="${idx}"><span class="geno">${c.gen}</span><span class="pheno">${c.short}</span></button>`;
   });
   grid.innerHTML=html;
-  $$('.p-cell',grid).forEach(b=>b.onclick=()=>{selIdx=+b.dataset.i;r()});
+  bindGeneticsCells(grid,cells,i=>{selIdx=i;r()});
   const picked=cells[selIdx];
-  $('#side',n).innerHTML=`
+  const describe=picked=>`
     <div class="side-title">${p1} × ${p2}</div>
     <p class="kv">Фенотипы: <b>${sumStr}</b>.</p>
     <div class="q">Клетка: гаметы <b>${picked.gTop}</b> и <b>${picked.gSide}</b> дают генотип <b>${picked.gen}</b> (группа <b>${picked.lbl}</b>).</div>
   `;
+  renderGeneticsSide($('#side',n),cells,describe,picked);
  };
  bindChips(n,'ch',i=>{const pr=presets[i];p1=pr.p1;p2=pr.p2;selIdx=0;r()});r()}},
 
@@ -458,17 +716,23 @@ i(n){const presets=[
 <details><summary>Частая путаница: вероятность в каждой клетке vs число детей</summary>Вероятность 25% (1/4) относится к каждому отдельному потомку, а не к гарантированному распределению ровно в одной семье из четырёх детей.</details>`,i(){}}
 ];
 
-const tm=$('#tm'),nav=$('#nav'),seen=new Set();let card=$('#card'),cur=0;
+const tm=$('#tm'),nav=$('#nav'),seen=new Set(),sceneCache=new Map();let card=$('#card'),cur=0;
 const NAV_KEY='tolk_genetics_nav_collapsed';
 const toggleBtn=document.createElement('button');
 toggleBtn.type='button';
 toggleBtn.className='nav-toggle';
-toggleBtn.innerHTML='<span class="label">Содержание</span><span>‹</span>';
-nav.appendChild(toggleBtn);
+toggleBtn.innerHTML='<span class="label">Содержание</span><span class="nav-arrow" aria-hidden="true">‹</span>';
+const desktopNav=document.createElement('div');desktopNav.className='nav-desktop';nav.append(desktopNav);desktopNav.appendChild(toggleBtn);
 const navList=document.createElement('div');
-navList.className='nav-list';
-S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
-nav.appendChild(navList);
+navList.className='nav-list';navList.id='geneticsNavList';toggleBtn.setAttribute('aria-controls',navList.id);
+S.forEach((s,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${String(k+1).padStart(2,'0')}</b><span>${s.t}</span>`;b.title=s.t;b.onclick=()=>go(k);navList.appendChild(b)});
+desktopNav.appendChild(navList);
+const compactNav=document.createElement('div');compactNav.className='ref-compact';
+compactNav.innerHTML='<label for="geneticsChoose">Содержание</label><select id="geneticsChoose"></select>';
+nav.appendChild(compactNav);
+const refChoose=$('#geneticsChoose');
+S.forEach((s,k)=>refChoose.append(new Option(String(k+1).padStart(2,'0')+'. '+s.t,k)));
+refChoose.onchange=()=>go(+refChoose.value);
 function setNavCollapsed(collapsed,save=true){
  nav.classList.toggle('collapsed',collapsed);
  tm.classList.toggle('nav-collapsed',collapsed);
@@ -488,15 +752,26 @@ function go(k, source='navigation') {
   seen.add(k);cur=k;
  [...navList.children].forEach((b,j)=>b.className=j==k?'on':seen.has(j)?'seen':'');
  $('#bar').style.width=(k+1)/S.length*100+'%';
- const s=S[k],n=card.cloneNode(false);
- n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран">⛶</button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>← Назад</button><button class="btn p" id="nx" ${k<S.length-1?'':'disabled'}>Дальше →</button></div>`;
- if(source!=='initial') n.style.animation='none';
-  card.replaceWith(n);card=n;$('#pv',n).onclick=()=>go(k-1,'footer');$('#nx',n).onclick=()=>go(k+1,'footer');
+ $('.pbar').setAttribute('aria-valuenow',String(k+1));
+ refChoose.value=String(k);
+ const s=S[k];let n=sceneCache.get(k);
+ if(!n){
+ n=card.cloneNode(false);n.dataset.scene=String(k+1);
+ n.innerHTML=`<div class="top"><h2><em>${String(k+1).padStart(2,'0')}</em>${s.t}</h2>${(document.fullscreenEnabled&&top===self)?'<button class="btn" id="fs" title="На весь экран" aria-label="На весь экран"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 3H3v6m12-6h6v6m0 6v6h-6M3 15v6h6"/></svg></button>':''}</div><div class="body">${s.h}</div><div class="pn"><button class="btn" id="pv" ${k?'':'disabled'}>${k?'‹ '+S[k-1].t:'Начало справочника'}</button><button class="btn p" id="nx" ${k<S.length-1?'':'hidden disabled'}>${k<S.length-1?S[k+1].t+' ›':''}</button></div>`;
+ sceneCache.set(k,n);
+  $('#pv',n).onclick=()=>go(k-1,'footer');$('#nx',n).onclick=()=>go(k+1,'footer');
  const f=$('#fs',n);if(f)f.onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#tm').requestFullscreen();
+ card.replaceWith(n);card=n;
+ const layout=$('.pennett-layout',n),tip=$('.body>.tip',n),side=$('#side',n);
+ if(layout&&tip&&side){const stack=document.createElement('div');stack.className='pennett-stack';side.before(stack);stack.append(side,tip);}
  s.i(n);
-  sceneNavigation.finish(k, source, { nav: navList });
+ bindGeneticsKeyboard(n);
+ const table=$('.tw table',n);
+ if(table){const headings=$$('th',table).map(th=>th.textContent);$$('tbody td',table).forEach(td=>{td.dataset.label=headings[td.cellIndex];const content=document.createElement('div');content.append(...td.childNodes);td.append(content)});}
+ }else{card.replaceWith(n);card=n;}
+ sceneNavigation.finish(k, source, { nav: navList });
 }
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,button,a,summary,.tw,[contenteditable]'))return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
 go(sceneNavigation.initial(S.length),'initial');
 </script>
 </body>

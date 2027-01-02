@@ -35,9 +35,9 @@
   <script src="/assets/js/site-chrome.js" defer></script>
   <script src="/assets/js/metrika.js" defer></script>
   <link rel="stylesheet" href="/shelves/foreign-languages/trainer/zauchka/styles.css">
-  <link rel="stylesheet" href="styles.css?v=20261231-1">
+  <link rel="stylesheet" href="styles.css?v=20270102-6">
   <script src="/assets/js/scene-navigation.js" defer></script>
-  <script src="script.js?v=20261229-1" defer></script>
+  <script src="script.js?v=20270102-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,7 +74,7 @@
 </noscript>
   <main id="top">
     <header class="intro">
-      <h1>Заучка<span>.</span><br><span class="subject">Умножение</span></h1>
+      <h1>Заучка<span>.</span> <span class="subject">Умножение</span></h1>
     </header>
     <div class="workspace" id="app" data-embed-workspace>
       <div class="step-line">
@@ -158,12 +158,14 @@
                 <button type="button" class="flash-flip" id="date-flash-return" aria-label="Показать вопрос" aria-describedby="answer" aria-keyshortcuts="Space"></button>
               </div>
             </div>
-            <div class="actions" id="date-flash-actions"></div>
           </div>
           <p id="note"></p>
-          <div id="board"></div><p id="feedback" role="status"></p><div class="actions" id="actions"></div>
+          <div id="board"></div><p id="feedback" role="status"></p>
         </div>
-        <div id="study-dock" class="actions"></div>
+        <div id="study-dock" class="actions">
+          <div class="actions" id="date-flash-actions" hidden></div>
+          <div class="actions" id="actions"></div>
+        </div>
       </section>
       <section class="panel" id="result" hidden>
         <div class="result-hero" aria-hidden="true">
@@ -171,7 +173,7 @@
         </div>
         <h2 tabindex="-1" id="result-title" aria-describedby="result-cheer">Тренировка завершена</h2>
         <p id="result-cheer"></p>
-        <p id="result-count" class="result-count"></p>
+        <p id="result-count" class="result-count"><span id="result-count-label"></span><strong id="result-score"></strong></p>
         <p id="result-stars" class="result-stars" aria-label=""></p>
         <section class="sticker-awards" id="sticker-awards" hidden aria-labelledby="sticker-awards-title">
           <h3 id="sticker-awards-title"></h3>

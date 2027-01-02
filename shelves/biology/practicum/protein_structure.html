@@ -34,7 +34,7 @@
   <script src="/assets/js/metrika.js" defer></script>
   <style>
     :root {
-      --fs-title:28px; --fs-body:16px; --fs-hint:14px; --fs-code:14px; --fs-meta:12px; --fs-hero:36px;
+      --fs-title:28px; --fs-body:16px; --fs-hint:14px; --fs-code:14px; --fs-meta:12px; --fs-hero:32px;
     }
     .material { width:min(72rem, calc(100% - 2 * var(--material-gutter))); margin-top: .5rem; }
     .viewer canvas:focus-visible { outline-offset:-3px; }
@@ -131,6 +131,420 @@
       #canvas-container { height:clamp(220px,32vh,310px); }
       .toolbar { padding:4px 10px 0; }
     }
+
+    /* Biology laboratory: the crystal-lattice workspace is the visual reference. */
+    @media screen {
+      body.material-page {
+        background-color:#F0F0F0;
+        background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22260%22%20viewBox%3D%220%200%20360%20260%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238A9A6B%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(24%2026)%22%3E%3Cpath%20d%3D%22M0%200C38%2012%200%2040%2038%2054M38%200C0%2012%2038%2040%200%2054M8%208h22M10%2018h18M11%2035h16M7%2046h24%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(136%2026)%22%3E%3Cpath%20d%3D%22M-5%2035C-5%204%2025-8%2051%200c-2%2026-20%2048-48%2042M-8%2051%2037%2010M7%2037l-2-14M16%2028l16%201M26%2018l-1-11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(277%2038)%22%3E%3Cpath%20d%3D%22M-18%205C-18-12%2010-20%2031-10%2052%202%2043%2028%2023%2036%202%2045-17%2029-18%205Z%22%2F%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2210%22%20rx%3D%2210%22%20ry%3D%228%22%2F%3E%3Cpath%20d%3D%22M-10%209q9-10%2012%204M24-3q10-3%2011%206M25%2024q-3%207-11%205M-7%2022l5%205%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(30%20173)%22%3E%3Cpath%20d%3D%22M0%2042h55M8%2042v-5h41v5M25%2037a19%2019%200%200%200%2011-36M10%2026h25M20%2010l-7%2013M24%2014l-5%2010M19-3l8%204-6%2011-8-4Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(153%20162)%22%3E%3Cpath%20d%3D%22M27%2064V5M27%2043C4%2042%201%2026%200%2016c15%200%2027%2012%2027%2027M27%2029C29%2011%2042%203%2056%205c-2%2016-12%2025-29%2024M9%2064h36%22%2F%3E%3Cpath%20d%3D%22m27%205%205-7m-5%207-5-7%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(278%20169)%22%3E%3Cpath%20d%3D%22M23%2012c17-18%2037-5%2033%2012-3%2015-21%2015-33%209C8%2039-10%2039-13%2024-17%207%205-6%2023%2012Z%20M23%2012v22M23%2012l-7-8M23%2012l8-8M23%2024h-21%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(81%20109)%22%3E%3Cpath%20d%3D%22M0%206c0-8%2011-14%2021-9l8%205c6%204%204%2014-4%2017L13%2021C6%2022%200%2016%200%206Z%20M6%200l-5-6M29%2013l8%204M17%2021l2%207M8%207l5-2m9%207%203-2%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+        background-size:360px 260px;
+      }
+      main.material {
+        width:min(1440px,calc(100% - 48px)); max-width:none;
+        margin:8px auto 24px; padding:24px; border:0; border-radius:12px;
+        background:#F5F5F5;
+        --bio-olive:#8A9A6B; --bio-neutral:#F0F0F0; --bio-selected:rgba(138,154,107,.24);
+        --bio-action:rgba(138,154,107,.45); --bio-line:#D2D5D9;
+      }
+      .material-title { font-size:clamp(22px,5vw,var(--fs-title)); margin-bottom:12px; }
+      .material-lead { margin-bottom:20px; }
+      [data-embed-workspace], [data-embed-workspace].quiz-mode { display:grid;grid-template-columns:minmax(0,1fr);gap:16px; }
+      .stage-nav {
+        display:grid; grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
+        padding:4px; background:rgba(255,255,255,.74);border:0;border-radius:10px;
+      }
+      .material .stage-nav .stage-btn {
+        justify-content:center;min-width:0;min-height:44px;gap:6px;padding:8px;
+        border:0;border-radius:7px;white-space:normal;text-align:center;
+        font-size:var(--fs-hint);font-weight:400;line-height:1.4;
+      }
+      .material .stage-nav .stage-btn.is-active {
+        background:#fff;color:var(--material-ink);box-shadow:inset 0 -3px var(--material-accent);font-weight:500;
+      }
+      .stage-btn.is-active::before { color:#A14214; }
+      .protein-lab {
+        display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+        align-items:start;gap:20px 24px;padding:20px;min-width:0;background:#fff;border-radius:12px;
+      }
+      .quiz-mode .protein-lab { grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); }
+      .viewer { padding:0;min-width:0;background:transparent;border-radius:0; }
+      .toolbar { padding:0;min-height:44px;gap:8px 12px;flex-wrap:wrap;color:var(--material-ink); }
+      .toolbar strong { font-size:var(--fs-hint);font-weight:500; }
+      #btn-reset-cam { display:inline-flex;align-items:center;justify-content:center;gap:6px; }
+      #btn-reset-cam svg { width:18px;height:18px;flex:none; }
+      .material .toolbar button {
+        padding:8px 12px;background:var(--bio-neutral);color:var(--material-ink);
+        border:1px solid transparent;border-radius:8px;font-size:var(--fs-hint);font-weight:400;min-height:44px;
+      }
+      #canvas-container {
+        height:clamp(310px,43vh,410px);border-radius:10px;overflow:hidden;
+        background:radial-gradient(ellipse at 50% 46%,rgba(82,85,90,.045),rgba(82,85,90,.018) 45%,transparent 75%);
+      }
+      .viewer figcaption {
+        padding:8px 0 0;text-align:start;text-wrap:pretty;
+        font:400 var(--fs-hint)/1.5 var(--material-mono-font);color:var(--material-ink-soft);
+      }
+      #stage-controls-container { padding:0;min-width:0; }
+      #stage-info-card { border:0;padding:0;min-width:0; }
+      .content-deck > section { gap:12px; }
+      .content-deck h2.control-headline-s {
+        font-size:var(--material-panel);line-height:1.25;letter-spacing:-.03em;
+      }
+      .material button:not(.stage-btn) {
+        min-height:44px;padding:8px 12px;border:1px solid transparent;border-radius:8px;
+        background:var(--bio-neutral);color:var(--material-ink);font-weight:400;line-height:1.45;
+      }
+      .material button:is(.is-active,.control-btn--accent):not(.stage-btn) {
+        background:var(--bio-selected);color:var(--material-ink);border-color:var(--bio-olive);font-weight:500;
+      }
+      .material .atom-list { gap:4px; }
+      .material .atom-list button { background:transparent;gap:10px; }
+      .material .atom-list button.is-active { background:var(--bio-selected);border-color:var(--bio-olive); }
+      .atom-list code { font-weight:400;white-space:nowrap; }
+      .flex-wrap-group { gap:8px; }
+      .material .control-chip:disabled { background:transparent;color:#686A6E; }
+      .ege-trap-box,.calc-stat,.quiz-feedback {
+        border:0;border-radius:8px;background:var(--bio-neutral);padding:12px 14px;
+      }
+      .ege-trap-box strong { color:var(--material-ink);margin-bottom:4px;font-weight:500; }
+      .calc-grid { gap:8px; }
+      .calc-stat__val,.control-slider-value { color:var(--material-ink); }
+      .control-slider {
+        appearance:none;-webkit-appearance:none;height:44px;min-height:44px;width:100%;margin:0;
+        background:transparent;cursor:pointer;accent-color:var(--bio-olive);
+      }
+      .control-slider::-webkit-slider-runnable-track { height:6px;border-radius:6px;background:rgba(48,50,54,.16);border:0; }
+      .control-slider::-webkit-slider-thumb { appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:var(--bio-olive);box-shadow:0 0 0 1px #52555A;margin-top:-7px; }
+      .control-slider::-moz-range-track { height:6px;border-radius:6px;background:rgba(48,50,54,.16);border:0; }
+      .control-slider::-moz-range-progress { height:6px;border-radius:6px;background:var(--bio-olive); }
+      .control-slider::-moz-range-thumb { width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:var(--bio-olive);box-shadow:0 0 0 1px #52555A; }
+      .quiz-progress strong { color:var(--material-ink); }
+      .material .quiz-option-btn { background:var(--bio-neutral);font-weight:400;min-height:56px; }
+      .material .quiz-option-btn.is-correct { background:var(--bio-selected);border-color:var(--bio-olive); }
+      .material .quiz-option-btn.is-wrong { background:#E8E8E8;color:var(--material-ink); }
+      .quiz-option-btn::before { border-color:var(--bio-line); }
+      .is-correct::before { color:#4E6846; }
+      .is-wrong::before { color:var(--material-ink-soft); }
+      .quiz-feedback.correct { background:var(--bio-selected);border:0; }
+      .material :focus-visible { outline:2px solid #303236;outline-offset:2px; }
+      @media(hover:hover) {
+        .material button:enabled:not(.stage-btn):not(.is-active):not(.control-btn--accent):not(.is-correct):not(.is-wrong):hover {
+          background:#E8E8E8;color:var(--material-ink);
+        }
+        .material .stage-nav .stage-btn:enabled:hover { background:#fff;color:var(--material-ink); }
+      }
+      @media(max-width:800px) {
+        .protein-lab,.quiz-mode .protein-lab { grid-template-columns:minmax(0,1fr);padding:16px;gap:16px; }
+        #canvas-container { height:clamp(220px,32vh,310px); }
+        .quiz-mode #canvas-container { height:clamp(155px,24svh,230px); }
+        .stage-nav { grid-template-columns:repeat(6,minmax(0,1fr));gap:4px; }
+        .stage-nav .stage-btn { grid-column:span 2; }
+        .stage-nav .stage-btn:nth-last-child(-n+2) { grid-column:span 3; }
+      }
+      @media(max-width:720px) { main.material { width:calc(100% - 24px);padding:16px; } }
+      @media(max-width:600px) {
+        .protein-lab,.quiz-mode .protein-lab { padding:12px;gap:14px; }
+        .toolbar { display:grid;grid-template-columns:minmax(0,1fr) 44px;min-height:64px;gap:8px; }
+        .material .toolbar #btn-reset-cam { padding:8px;min-width:44px;width:44px; }
+        #btn-reset-cam span { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%); }
+        .stage-nav .stage-btn { padding:6px 4px;gap:4px; }
+        .stage-nav .stage-btn::before { display:none; }
+        .material .atom-list button { padding-inline:8px; }
+      }
+      @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) { .stage-nav { background:#fff; } }
+      @media(prefers-reduced-motion:reduce) { .material button { transition:none!important; } }
+    }
+
+    /* Monomer composition pilot: the model is the primary subject, with reading and actions beside it. */
+    @media screen {
+      [data-protein-stage="1"] .protein-lab {
+        grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+        column-gap:28px;row-gap:20px;align-items:start;
+      }
+      [data-protein-stage="1"] .viewer {
+        grid-column:1;grid-row:1 / span 2;align-self:stretch;
+        padding:16px;display:flex;flex-direction:column;min-width:0;border-radius:12px;
+        background:radial-gradient(ellipse at 46% 40%,#fff 0,rgba(255,255,255,.72) 34%,transparent 76%),#F0F0F0;
+      }
+      [data-protein-stage="1"] .viewer .toolbar { flex:none; }
+      [data-protein-stage="1"] .viewer .key-help { display:block; }
+      [data-protein-stage="1"] #canvas-container {
+        flex:1 1 auto;height:clamp(330px,44vh,440px);min-height:300px;
+        background:transparent;overflow:hidden;
+      }
+      [data-protein-stage="1"] .viewer figcaption {
+        flex:none;padding:10px 0 0;text-align:left;color:var(--material-ink-soft);
+      }
+      [data-protein-stage="1"] #stage-controls-container { grid-column:2;grid-row:1; }
+      [data-protein-stage="1"] #stage-info-card { grid-column:2;grid-row:2;gap:12px; }
+      [data-protein-stage="1"] .content-deck p { font:300 var(--fs-body)/1.65 var(--material-body-font);color:var(--material-ink); }
+      [data-protein-stage="1"] #stage-controls-container>p { color:var(--material-ink-soft); }
+      [data-protein-stage="1"] #stage-info-card>h2 { font-weight:500; }
+      [data-protein-stage="1"] .atom-list { gap:6px; }
+      [data-protein-stage="1"] .atom-list button {
+        min-height:48px;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;
+        background:#F5F5F5;border:1px solid transparent;border-radius:8px;
+        text-align:start;align-items:center;padding:8px 14px;line-height:1.5;font-weight:400;color:var(--material-ink);
+      }
+      [data-protein-stage="1"] .atom-list button::before {
+        width:12px;height:12px;border-radius:50%;background:var(--atom);box-shadow:0 0 0 4px color-mix(in srgb,var(--atom) 15%,transparent);
+      }
+      [data-protein-stage="1"] .atom-list code { font-size:var(--fs-body);font-weight:600;color:var(--material-ink-soft); }
+      [data-protein-stage="1"] .atom-list button.is-active {
+        background:var(--bio-selected);border-color:var(--bio-olive);font-weight:500;
+      }
+      [data-protein-stage="1"] .ege-trap-box {
+        background:#F5F5F5;padding:12px 14px;line-height:1.6;color:var(--material-ink);font-weight:300;
+      }
+      [data-protein-stage="1"] .ege-trap-box strong { display:flex;gap:8px;align-items:center; }
+      [data-protein-stage="1"] .ege-trap-box strong::before {
+        content:'i';width:18px;height:18px;flex:none;border:1.5px solid #52555A;border-radius:50%;
+        display:grid;place-items:center;font:600 var(--fs-hint)/1 var(--material-mono-font);
+      }
+      [data-protein-stage="1"] .viewer .toolbar button { background:#fff; }
+      [data-protein-stage="1"] .viewer .toolbar strong { font-weight:500;color:#303236; }
+      [data-protein-stage="1"] .viewer figcaption { color:#303236; }
+      @media(hover:hover) { [data-protein-stage="1"] .atom-list button:not(.is-active):hover { background:#E8E8E8; } }
+      @media(max-width:1024px) {
+        [data-protein-stage="1"] .protein-lab { column-gap:16px;row-gap:16px; }
+      }
+      @media(max-width:800px) {
+        [data-protein-stage="1"] .protein-lab { grid-template-columns:minmax(0,1fr);gap:16px; }
+        [data-protein-stage="1"] .viewer,[data-protein-stage="1"] #stage-controls-container,[data-protein-stage="1"] #stage-info-card { grid-column:1;grid-row:auto; }
+        [data-protein-stage="1"] .viewer { padding:12px; }
+        [data-protein-stage="1"] #canvas-container { flex:none;height:clamp(220px,32vh,310px);min-height:0; }
+        [data-protein-stage="1"] .atom-list button { padding:8px 10px;gap:8px; }
+      }
+      @media(max-width:360px) {
+        [data-protein-stage="1"] .atom-list button { grid-template-columns:12px minmax(0,1fr) auto; }
+      }
+    }
+
+    /* Semantic type roles for the whole protein lab. */
+    @media screen {
+      .material-lead { font:400 var(--fs-body)/1.6 var(--material-body-font); }
+      .content-deck p, [data-protein-stage="1"] .content-deck p {
+        font:300 var(--fs-body)/1.6 var(--material-body-font);
+      }
+      .content-deck h2.control-headline-s { font:500 var(--material-panel)/1.25 var(--material-heading-font);letter-spacing:-.03em; }
+      .material .stage-nav .stage-btn, .material .toolbar button {
+        font:400 var(--fs-hint)/1.5 var(--material-body-font);
+      }
+      .material .stage-nav .stage-btn.is-active { font-weight:500; }
+      .toolbar strong { font:500 var(--fs-hint)/1.5 var(--material-body-font); }
+      .material button:not(.stage-btn):not(#btn-reset-cam) {
+        font:400 var(--fs-body)/1.5 var(--material-body-font);
+      }
+      .material button:is(.is-active,.control-btn--accent):not(.stage-btn) { font-weight:500; }
+      .content-deck .control-group-label,.content-deck .control-slider-label,.calc-stat__label {
+        font:400 var(--fs-hint)/1.5 var(--material-body-font);color:var(--material-ink-soft);
+      }
+      .ege-trap-box,[data-protein-stage="1"] .ege-trap-box {
+        font:300 var(--fs-body)/1.6 var(--material-body-font);color:var(--material-ink);
+      }
+      .ege-trap-box strong { font:500 var(--fs-body)/1.5 var(--material-body-font); }
+      .content-deck .quiz-question { font:500 var(--fs-body)/1.6 var(--material-body-font); }
+      .quiz-feedback { font:300 var(--fs-body)/1.6 var(--material-body-font); }
+      .quiz-progress { font:400 var(--fs-hint)/1.5 var(--material-mono-font); }
+      .quiz-progress strong { font-weight:500; }
+      /* custom: make formulas and meaningful result values readable at the body size. */
+      .atom-list code,[data-protein-stage="1"] .atom-list code,.calc-stat__val,.control-slider-value {
+        font:600 var(--fs-body)/1.5 var(--material-mono-font);color:var(--material-ink);
+      }
+      .calc-stat { display:grid;grid-template-rows:1fr auto;align-items:end;gap:4px; }
+      .calc-grid .calc-stat:last-child .calc-stat__val { font-size:clamp(24px,3vw,var(--fs-hero));line-height:1.15; }
+      .material>p[style] { font:400 var(--fs-hint)/1.5 var(--material-body-font); }
+    }
+
+    /* Monomer: a single, compact choice list and a separate reading section. */
+    @media screen {
+      [data-protein-stage="1"] .protein-lab { row-gap:24px; }
+      [data-protein-stage="1"] #stage-controls-container { gap:10px; }
+      [data-protein-stage="1"] #stage-info-card { padding-top:16px;border-top:1px solid #E4E5E6;gap:12px; }
+      [data-protein-stage="1"] .atom-list {
+        background:#F5F5F5;padding:4px;border-radius:10px;gap:2px;
+      }
+      [data-protein-stage="1"] .atom-list button {
+        background:transparent;border:1px solid transparent;border-radius:7px;min-height:46px;
+      }
+      [data-protein-stage="1"] .atom-list button:not(.is-active):not(:last-child) {
+        box-shadow:inset 0 -1px 0 rgba(48,50,54,.065);
+      }
+      [data-protein-stage="1"] .atom-list button.is-active {
+        background:rgba(138,154,107,.23);border-color:#8A9A6B;box-shadow:none;
+      }
+      [data-protein-stage="1"] .atom-list code { text-align:right; }
+      [data-protein-stage="1"] .atom-list button.is-active code { color:#303236; }
+      [data-protein-stage="1"] .ege-trap-box { background:#F5F5F5;border-radius:8px; }
+      @media(hover:hover) {
+        [data-protein-stage="1"] .atom-list button:not(.is-active):hover { background:#fff; }
+      }
+      @media(max-width:800px) {
+        [data-protein-stage="1"] .protein-lab { gap:18px; }
+        [data-protein-stage="1"] #stage-info-card { padding-top:14px; }
+      }
+    }
+
+    /* Apple pass: one surface, functional controls, no decorative competing accent. */
+    @media screen {
+      main.material { background:#fff; }
+      .protein-lab { padding:0;background:transparent;border-radius:0; }
+      .stage-nav { background:#F0F0F0; }
+      .viewer-actions { display:inline-flex;align-items:center;gap:4px;background:#F0F0F0;padding:2px;border-radius:9px;flex:none; }
+      .material .toolbar .viewer-actions button { min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:7px;color:#303236;padding:8px; }
+      .material .toolbar .viewer-actions button svg { width:18px;height:18px;flex:none; }
+      .material .toolbar .viewer-actions #btn-reset-cam { gap:6px;padding-inline:10px; }
+      .material .toolbar .viewer-actions button:active { background:#DDE0DB; }
+      .material .toolbar .viewer-actions button:disabled { opacity:.42;cursor:default; }
+      [data-protein-stage="1"] .viewer .viewer-actions { background:rgba(255,255,255,.78); }
+      [data-protein-stage="1"] .atom-list button.is-active { background:rgba(138,154,107,.20);border-color:#8A9A6B; }
+      [data-protein-stage="1"] .atom-list button:active { background:rgba(138,154,107,.14); }
+      @media(hover:hover) {
+        .material .toolbar .viewer-actions button:enabled:hover { background:#fff; }
+      }
+      @media(max-width:800px) { .protein-lab,.quiz-mode .protein-lab { padding:0; } }
+      @media(max-width:600px) {
+        .toolbar { grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(44px,auto) auto;min-height:0;gap:4px; }
+        .toolbar .viewer-actions { justify-self:end; }
+        .material .toolbar .viewer-actions #btn-reset-cam { width:44px;min-width:44px;padding:8px; }
+      }
+      @media(max-width:360px) { .toolbar { grid-template-rows:minmax(60px,auto) auto; } }
+    }
+
+    /* Compact semantic choices: Cα is the centre; the four attached groups have equal weight. */
+    @media screen {
+      [data-protein-stage="1"] .atom-list {
+        grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;background:transparent;border-radius:0;
+      }
+      [data-protein-stage="1"] .atom-list button {
+        min-width:0;min-height:76px;padding:10px 12px;display:grid;
+        grid-template-columns:12px minmax(0,1fr);grid-template-rows:auto auto;
+        align-content:center;align-items:center;gap:4px 10px;
+        background:#F5F5F5;box-shadow:none!important;border-radius:8px;
+      }
+      [data-protein-stage="1"] .atom-list button::before {
+        grid-column:1;grid-row:1;align-self:center;width:10px;height:10px;
+        box-shadow:0 0 0 3px color-mix(in srgb,var(--atom) 15%,transparent);
+      }
+      [data-protein-stage="1"] .atom-list button code { grid-column:2;grid-row:1;margin:0;text-align:start; }
+      [data-protein-stage="1"] .atom-list .atom-label {
+        grid-column:2;grid-row:2;min-width:0;color:#303236;
+        font:400 var(--fs-hint)/1.5 var(--material-body-font);overflow-wrap:break-word;
+      }
+      [data-protein-stage="1"] .atom-list button:first-child {
+        grid-column:1/-1;min-height:48px;grid-template-columns:12px auto minmax(0,1fr);grid-template-rows:auto;
+      }
+      [data-protein-stage="1"] .atom-list button:first-child .atom-label { grid-column:3;grid-row:1; }
+      [data-protein-stage="1"] .atom-list button.is-active { background:rgba(138,154,107,.20);border-color:#8A9A6B; }
+      [data-protein-stage="1"] .atom-list button.is-active .atom-label { font-weight:500; }
+      [data-protein-stage="1"] #stage-info-card { padding-top:14px;gap:12px; }
+      [data-protein-stage="1"] .ege-trap-box {
+        background:transparent;padding:0;border:0;
+      }
+      [data-protein-stage="1"] .ege-trap-box strong { margin-bottom:6px; }
+      @media(hover:hover) {
+        [data-protein-stage="1"] .atom-list button:not(.is-active):hover { background:#E8E8E8; }
+      }
+      @media(max-width:600px) {
+        [data-protein-stage="1"] .atom-list button { min-height:86px;padding:8px;gap:4px 7px; }
+        [data-protein-stage="1"] .atom-list button:first-child { min-height:48px; }
+      }
+    }
+
+    /* One stable studio and meaningful control groups across all five stages. */
+    @media screen {
+      [data-embed-workspace] .protein-lab, [data-embed-workspace].quiz-mode .protein-lab {
+        grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;
+        column-gap:28px;row-gap:20px;align-items:start;padding:0;
+      }
+      [data-embed-workspace] .viewer {
+        grid-column:1;grid-row:1 / span 2;align-self:start;
+        padding:16px;display:flex;flex-direction:column;min-width:0;border-radius:12px;
+        background:radial-gradient(ellipse at 46% 40%,#fff 0,rgba(255,255,255,.72) 34%,transparent 76%),#F0F0F0;
+      }
+      [data-embed-workspace] .viewer .toolbar { flex:none; }
+      [data-embed-workspace] .viewer .key-help { display:block; }
+      [data-embed-workspace] #canvas-container {
+        flex:none;height:clamp(320px,46vh,430px);min-height:0;background:transparent;
+      }
+      [data-embed-workspace] .viewer figcaption { padding:10px 0 0;flex:none; }
+      [data-embed-workspace] #stage-controls-container { grid-column:2;grid-row:1;gap:12px; }
+      [data-embed-workspace] #stage-info-card { grid-column:2;grid-row:2;gap:12px;border-top:1px solid #E4E5E6;padding-top:14px; }
+      [data-embed-workspace].quiz-mode #stage-info-card { grid-column:2;grid-row:1 / span 2;border:0;padding:0; }
+      [data-embed-workspace] #stage-info-card .stable-copy > [aria-hidden="true"] { display:none; }
+      [data-embed-workspace] .ege-trap-box { background:transparent;padding:0;border:0; }
+      [data-embed-workspace] .ege-trap-box strong { margin-bottom:6px; }
+      [data-protein-stage="1"] .atom-list code { font:500 var(--fs-body)/1.5 var(--material-body-font); }
+      [data-embed-workspace] :is(.reaction-group,.level-group,.synthesis-group,.denaturation-group) {
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+      }
+      [data-embed-workspace] :is(.level-group,.denaturation-group)>button:first-child { grid-column:1/-1; }
+      [data-embed-workspace] .feature-group { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+      [data-embed-workspace] :is(.reaction-group,.level-group,.feature-group,.synthesis-group,.denaturation-group)>button {
+        min-width:0;min-height:48px;text-align:center;white-space:normal;line-height:1.45;
+        padding:8px 10px;overflow-wrap:break-word;
+      }
+      [data-embed-workspace] .control-group-label { margin-top:4px; }
+      [data-embed-workspace] .control-slider::-webkit-slider-runnable-track {
+        background:linear-gradient(to right,var(--bio-olive) 0 var(--progress,0%),rgba(48,50,54,.16) var(--progress,0%) 100%);
+      }
+      .material .toolbar .viewer-actions button[aria-disabled="true"] { opacity:.42;cursor:default; }
+      @media(hover:hover) {.material .toolbar .viewer-actions button[aria-disabled="true"]:hover { background:transparent; }}
+      @media(max-width:1024px) {
+        [data-embed-workspace] .protein-lab,[data-embed-workspace].quiz-mode .protein-lab { column-gap:16px;row-gap:16px; }
+      }
+      @media(max-width:800px) {
+        [data-embed-workspace] .protein-lab,[data-embed-workspace].quiz-mode .protein-lab { grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:18px; }
+        [data-embed-workspace] .viewer,[data-embed-workspace] #stage-controls-container,[data-embed-workspace] #stage-info-card,[data-embed-workspace].quiz-mode #stage-info-card { grid-column:1;grid-row:auto; }
+        [data-embed-workspace] .viewer { padding:12px; }
+        [data-embed-workspace] #canvas-container { height:clamp(220px,32vh,310px); }
+      }
+      @media(max-width:600px) {
+        [data-embed-workspace] .feature-group { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        [data-embed-workspace] .feature-group>button:first-child { grid-column:1/-1; }
+        [data-embed-workspace] :is(.reaction-group,.denaturation-group) { grid-template-columns:minmax(0,1fr); }
+      }
+    }
+
+    /* Keep the evidence beside its controls when scrolling; no pinned model over theory. */
+    @media screen {
+      .protein-interaction { display:contents; }
+      @media(min-width:801px) and (min-height:650px) {
+        [data-protein-stage="3"] .viewer { position:sticky;top:12px; }
+      }
+      @media(max-width:800px) {
+        [data-embed-workspace] .protein-interaction {
+          display:flex;flex-direction:column;gap:16px;min-width:0;
+          grid-column:1;grid-row:auto;
+        }
+        [data-embed-workspace] .protein-interaction>.viewer { align-self:stretch; }
+      }
+      @media(max-width:600px) {
+        .material-lead { margin-bottom:12px; }
+        .material .stage-nav .stage-btn { padding:6px 4px;line-height:1.35; }
+        [data-embed-workspace] .viewer .toolbar {
+          grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:6px;min-height:64px;
+        }
+        [data-embed-workspace] #canvas-container { height:clamp(174px,26vh,230px); }
+        [data-embed-workspace] .viewer figcaption { padding-top:6px; }
+      }
+      @media(max-width:600px) and (pointer:coarse) {
+        [data-embed-workspace] .viewer .key-help { display:none; }
+        [data-embed-workspace] .viewer:has(canvas:focus-visible) .key-help { display:block; }
+      }
+      @media(max-width:800px) and (min-height:620px) {
+        [data-embed-workspace] .protein-interaction>.viewer { position:sticky;top:8px;z-index:5; }
+        [data-embed-workspace] .protein-interaction :is(#stage-controls-container,#stage-info-card) :is(button,input) {
+          scroll-margin-top:clamp(310px,49vh,420px);
+        }
+      }
+      /* The keyboard focus belongs to the thumb, not a frame around the entire input. */
+      .material .control-slider:focus-visible { outline:none; }
+      .material .control-slider:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 2px #fff,0 0 0 4px #303236; }
+      .material .control-slider:focus-visible::-moz-range-thumb { box-shadow:0 0 0 2px #fff,0 0 0 4px #303236; }
+      .synthesis-panel { display:grid;gap:10px;padding-top:12px;border-top:1px solid #E4E5E6; }
+      .synthesis-panel .control-group-label { margin:0; }
+    }
   </style>
 </head>
 <body class="material-page">
@@ -146,19 +560,26 @@
       <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-4" aria-selected="false" tabindex="-1" data-stage="4">Денатурация</button>
       <button class="control-segmented-btn stage-btn" role="tab" id="tab-stage-5" aria-selected="false" tabindex="-1" data-stage="5">Практика</button>
 </nav>
+      <div class="protein-lab">
+      <div class="content-deck protein-interaction">
       <figure class="viewer">
         <div class="toolbar">
           <strong id="status-text" aria-live="polite"></strong>
-          <button id="btn-reset-cam">Сбросить вид</button>
+          <div class="viewer-actions" role="group" aria-label="Управление масштабом модели">
+          <button id="btn-zoom-out" type="button" aria-label="Уменьшить" title="Уменьшить"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+          <button id="btn-zoom-in" type="button" aria-label="Увеличить" title="Увеличить"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+          <button id="btn-reset-cam" aria-label="Сбросить вид" title="Сбросить вид"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 2.5 6M4 5v6h6"/></svg><span>Сбросить вид</span></button></div>
         </div>
         <div id="canvas-container"><canvas id="proteinCanvas" tabindex="0" aria-label="Интерактивная трёхмерная модель" aria-describedby="model-help"></canvas></div>
         <figcaption id="model-help">Перетащите для поворота. Масштаб — колёсиком или двумя пальцами.
           <span class="key-help">Стрелки — поворот, + и − — масштаб, Home — исходный вид.</span>
         </figcaption>
       </figure>
-      <div class="content-deck">
         <section id="stage-controls-container"></section>
+      </div>
+      <div class="content-deck protein-theory">
         <section id="stage-info-card"></section>
+      </div>
       </div>
     </div>
     <p class="sr-notice" role="status" id="result-status"></p>
@@ -1555,7 +1976,7 @@ THE SOFTWARE.
               ctx.fillStyle = shade;
               ctx.arc(x,y,r,0,Math.PI*2);
               ctx.fill();
-              if (mesh.material.emissive.getHex()) { ctx.strokeStyle='#a14214'; ctx.lineWidth=2*ratio; ctx.stroke(); }
+              if (mesh.material.emissive.getHex()) { ctx.strokeStyle='#4E6846'; ctx.lineWidth=2*ratio; ctx.stroke(); }
             } else {
               const delta = new THREE.Vector3(0,shape.height/2,0).applyQuaternion(mesh.quaternion);
               ctx.moveTo(...project(mesh.position.clone().sub(delta)));
@@ -1593,7 +2014,7 @@ THE SOFTWARE.
       controls = new THREE.OrbitControls(camera, canvas);
       controls.enableDamping = false;
       controls.minDistance = 3;
-      controls.addEventListener('change', requestRender);
+      controls.addEventListener('change', () => { syncZoomButtons(); requestRender(); });
       canvas.addEventListener('webglcontextrestored', requestRender);
       canvas.addEventListener('keydown', event => {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -1657,16 +2078,27 @@ THE SOFTWARE.
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (!w || !h) return;
+      const oldFit = fitDistance(camera.aspect);
+      const direction = camera.position.clone().sub(controls.target);
+      const oldDistance = direction.length();
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      fitCamera();
+      const newFit = fitDistance(camera.aspect);
+      if (oldFit && newFit && oldDistance) {
+        controls.maxDistance = Math.max(30, newFit * 2);
+        const distance = THREE.MathUtils.clamp(oldDistance * newFit / oldFit, controls.minDistance, controls.maxDistance);
+        camera.position.copy(controls.target).add(direction.setLength(distance));
+        controls.update();
+        requestRender();
+      } else fitCamera();
     }
 
     function clearMoleculeGroup() {
       interactiveObjects = [];
       while (moleculeGroup.children.length > 0) {
         const obj = moleculeGroup.children[0];
+        if (obj.userData.selectionHalo) obj.userData.selectionHalo.material.dispose();
         if (obj.geometry) obj.geometry.dispose();
         if (obj.material) {
           if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
@@ -1682,12 +2114,19 @@ THE SOFTWARE.
       const geo = new THREE.SphereGeometry(radius, 24, 24);
       const mat = new THREE.MeshStandardMaterial({
         color: color,
-        roughness: 0.3,
-        metalness: 0.1
+        roughness: 0.42,
+        metalness: 0.04
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.copy(position);
       mesh.userData = { id, name, atomType, baseColor: color, baseScale: new THREE.Vector3(1, 1, 1) };
+      if (state.stage === 1) {
+        const halo = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:0x4e6846,side:THREE.BackSide,transparent:true,opacity:.8,depthWrite:false}));
+        halo.scale.setScalar(1.075);
+        halo.visible = false;
+        mesh.add(halo);
+        mesh.userData.selectionHalo = halo;
+      }
       moleculeGroup.add(mesh);
       interactiveObjects.push(mesh);
       return mesh;
@@ -1727,8 +2166,11 @@ THE SOFTWARE.
     }
 
     // --- REBUILD 3D SCENE BASED ON STATE ---
-    function rebuild3DScene(view = currentView()) {
+    function rebuild3DScene(view = currentView(), preserveDirection = false) {
       if (!scene) return;
+      const oldDirection = preserveDirection ? camera.position.clone().sub(controls.target).normalize() : null;
+      const oldFit = preserveDirection ? fitDistance(camera.aspect) : null;
+      const oldRatio = oldFit ? camera.position.distanceTo(controls.target) / oldFit : 1;
       clearMoleculeGroup();
 
       const isHighlightBackbone = view.highlight === 'backbone';
@@ -1955,13 +2397,28 @@ THE SOFTWARE.
 
       }
       fitCamera();
+      if (oldDirection && oldDirection.lengthSq()) {
+        const fit = fitDistance(camera.aspect);
+        if (fit) {
+          const radius = THREE.MathUtils.clamp(fit * oldRatio, controls.minDistance, controls.maxDistance);
+          camera.position.copy(controls.target).add(oldDirection.setLength(radius));
+          controls.update();
+          requestRender();
+        }
+      }
+    }
+
+    function fitDistance(aspect) {
+      const bounds = new THREE.Box3().setFromObject(moleculeGroup);
+      if (bounds.isEmpty()) return null;
+      const size = bounds.getSize(new THREE.Vector3());
+      return size.z / 2 + 1.15 * Math.max(size.y, size.x / aspect) / (2 * Math.tan(camera.fov * Math.PI / 360));
     }
 
     function fitCamera() {
       const bounds = new THREE.Box3().setFromObject(moleculeGroup);
       if (bounds.isEmpty()) return;
-      const size = bounds.getSize(new THREE.Vector3());
-      const distance = size.z / 2 + 1.15 * Math.max(size.y, size.x / camera.aspect) / (2 * Math.tan(camera.fov * Math.PI / 360));
+      const distance = fitDistance(camera.aspect);
       controls.target.copy(bounds.getCenter(new THREE.Vector3()));
       controls.maxDistance = Math.max(30, distance * 2);
       const direction = new THREE.Vector3(0,0,1);
@@ -1993,7 +2450,8 @@ THE SOFTWARE.
       if (intersects.length > 0) {
         const hit = intersects[0].object;
         if (hit.userData) {
-          state.selectedAtomId = groupId(hit.userData.id);
+          const id = groupId(hit.userData.id);
+          state.selectedAtomId = state.stage === 1 && state.selectedAtomId === id ? null : id;
           if (state.stage !== 1) {
             document.getElementById('status-text').textContent = hit.userData.name;
             return;
@@ -2041,7 +2499,10 @@ THE SOFTWARE.
           btn.style.setProperty('--atom', color);
           const code = document.createElement('code');
           code.textContent = formula;
-          btn.append(label, code);
+          const labelText = document.createElement('span');
+          labelText.className = 'atom-label';
+          labelText.textContent = label;
+          btn.append(code, labelText);
           btn.addEventListener('click', () => {
             state.selectedAtomId = active ? null : id;
             updateViz();
@@ -2053,7 +2514,7 @@ THE SOFTWARE.
         deck.append(title, desc, btnGroup);
 
       } else if (state.stage === 2) {
-        if (statusText) statusText.textContent = `2. Расчёт цепи (n = ${state.n})`;
+        if (statusText) statusText.textContent = `Цепь (n = ${state.n})`;
 
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
@@ -2094,24 +2555,25 @@ THE SOFTWARE.
           if (sVal) sVal.textContent = String(state.n);
           const p = ((state.n - 2) / (10 - 2)) * 100;
           e.target.style.setProperty('--progress', p + '%');
-          rebuild3DScene();
+          rebuild3DScene(currentView(), true);
           updateStats();
           renderInfoCard();
-          statusText.textContent = `2. Расчёт цепи (n = ${state.n})`;
+          statusText.textContent = `Цепь (n = ${state.n})`;
         });
 
         sliderRow.append(labelDiv, slider);
 
         // Action Buttons: Condense / Hydrolysis
         const btnGroup = document.createElement('div');
-        btnGroup.className = 'flex-wrap-group';
+        btnGroup.className = 'flex-wrap-group reaction-group';
 
         const condenseBtn = document.createElement('button');
         condenseBtn.className = `control-btn ${state.isCondensing ? 'control-btn--accent' : 'control-btn--tonal'}`;
         if (condenseBtn) condenseBtn.textContent = 'Реакция конденсации (выделение H₂O)';
         condenseBtn.addEventListener('click', () => {
+          if (state.isCondensing) return;
           state.isCondensing = true;
-          rebuild3DScene();
+          rebuild3DScene(currentView(), true);
           updateViz();
         });
 
@@ -2119,8 +2581,9 @@ THE SOFTWARE.
         hydroBtn.className = `control-btn ${!state.isCondensing ? 'control-btn--accent' : 'control-btn--tonal'}`;
         if (hydroBtn) hydroBtn.textContent = 'Полный гидролиз (расход H₂O)';
         hydroBtn.addEventListener('click', () => {
+          if (!state.isCondensing) return;
           state.isCondensing = false;
-          rebuild3DScene();
+          rebuild3DScene(currentView(), true);
           updateViz();
         });
 
@@ -2142,7 +2605,7 @@ THE SOFTWARE.
         deck.append(title, sliderRow, btnGroup, grid);
 
       } else if (state.stage === 3) {
-        if (statusText) statusText.textContent = '3. Уровни организации и матричный синтез';
+        if (statusText) statusText.textContent = 'Уровни белка';
 
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
@@ -2150,7 +2613,7 @@ THE SOFTWARE.
         if (title) title.textContent = 'Уровень структуры белка';
 
         const levelGroup = document.createElement('div');
-        levelGroup.className = 'flex-wrap-group';
+        levelGroup.className = 'flex-wrap-group level-group';
 
         const levels = [
           { id: 'primary', label: '1-й: Первичная' },
@@ -2165,6 +2628,7 @@ THE SOFTWARE.
           btn.className = `control-btn control-btn--small ${state.level === l.id ? 'control-btn--accent' : 'control-btn--tonal'}`;
           if (btn) btn.textContent = l.label;
           btn.addEventListener('click', () => {
+            if (state.level === l.id) return;
             state.level = l.id;
             rebuild3DScene();
             updateViz();
@@ -2174,12 +2638,11 @@ THE SOFTWARE.
 
         // Highlight Filters
         const filterTitle = document.createElement('span');
-        filterTitle.className = 'control-body-m';
-        filterTitle.style.fontWeight = '600';
+        filterTitle.className = 'control-group-label';
         if (filterTitle) filterTitle.textContent = 'Подсветка элементов в 3D:';
 
         const filterGroup = document.createElement('div');
-        filterGroup.className = 'flex-wrap-group';
+        filterGroup.className = 'flex-wrap-group feature-group';
 
         const filters = [
           { id: 'all', label: 'Весь белок' },
@@ -2194,44 +2657,18 @@ THE SOFTWARE.
           chip.className = `control-chip ${selected === f.id ? 'is-active' : ''}`;
           if (chip) chip.textContent = f.label;
           chip.addEventListener('click', () => {
+            if (state.highlight === f.id) return;
             state.highlight = f.id;
-            rebuild3DScene();
+            rebuild3DScene(currentView(), true);
             updateViz();
           });
           filterGroup.appendChild(chip);
         });
 
-        // Matrix Synthesis Sub-Tabs
-        const synthTitle = document.createElement('span');
-        synthTitle.className = 'control-body-m';
-        synthTitle.style.fontWeight = '600';
-        if (synthTitle) synthTitle.textContent = 'Матричный синтез и мутации:';
-
-        const synthGroup = document.createElement('div');
-        synthGroup.className = 'flex-wrap-group';
-
-        const synthTabs = [
-          { id: 'dna', label: 'ДНК → иРНК' },
-          { id: 'mrna', label: 'Кодон и антикодон' },
-          { id: 'trna', label: 'Аминокислоты' },
-          { id: 'mutation', label: 'Точечная мутация' }
-        ];
-
-        synthTabs.forEach(st => {
-          const chip = document.createElement('button');
-          chip.className = `control-chip ${state.synthesisTab === st.id ? 'is-active' : ''}`;
-          if (chip) chip.textContent = st.label;
-          chip.addEventListener('click', () => {
-            state.synthesisTab = st.id;
-            updateViz();
-          });
-          synthGroup.appendChild(chip);
-        });
-
-        deck.append(title, levelGroup, filterTitle, filterGroup, synthTitle, synthGroup);
+        deck.append(title, levelGroup, filterTitle, filterGroup);
 
       } else if (state.stage === 4) {
-        if (statusText) statusText.textContent = '4. Денатурация и ренатурация';
+        if (statusText) statusText.textContent = 'Денатурация';
 
         const title = document.createElement('h2');
         title.className = 'control-headline-s';
@@ -2239,7 +2676,7 @@ THE SOFTWARE.
         if (title) title.textContent = 'Состояние структуры белка';
 
         const btnGroup = document.createElement('div');
-        btnGroup.className = 'flex-wrap-group';
+        btnGroup.className = 'flex-wrap-group denaturation-group';
 
         const denatBtns = [
           { id: 'native', label: 'Нативное состояние' },
@@ -2252,6 +2689,7 @@ THE SOFTWARE.
           btn.className = `control-btn ${state.denatState === d.id ? 'control-btn--accent' : 'control-btn--tonal'}`;
           if (btn) btn.textContent = d.label;
           btn.addEventListener('click', () => {
+            if (state.denatState === d.id) return;
             state.denatState = d.id;
             rebuild3DScene();
             updateViz();
@@ -2371,7 +2809,41 @@ THE SOFTWARE.
             mutation: 'При мутации, приводящей к образованию гемоглобина S, в кодирующей цепи ДНК триплет ГАГ меняется на ГТГ, а в иРНК — ГАГ на ГУГ. В шестой позиции зрелой β-цепи вместо глутамата оказывается валин. При недостатке кислорода молекулы гемоглобина S могут образовывать волокна и деформировать эритроцит.'
           }, 'span')
         );
-        card.append(title, p1, synthBox);
+        // Matrix Synthesis Sub-Tabs
+        const synthTitle = document.createElement('span');
+        synthTitle.className = 'control-group-label';
+        if (synthTitle) synthTitle.textContent = 'Матричный синтез и мутации:';
+
+        const synthGroup = document.createElement('div');
+        synthGroup.className = 'flex-wrap-group synthesis-group';
+
+        const synthTabs = [
+          { id: 'dna', label: 'ДНК → иРНК' },
+          { id: 'mrna', label: 'Кодон и антикодон' },
+          { id: 'trna', label: 'Аминокислоты' },
+          { id: 'mutation', label: 'Точечная мутация' }
+        ];
+
+        synthTabs.forEach(st => {
+          const chip = document.createElement('button');
+          chip.className = `control-chip ${state.synthesisTab === st.id ? 'is-active' : ''}`;
+          chip.dataset.synthesis = st.id;
+          chip.setAttribute('aria-pressed', String(state.synthesisTab === st.id));
+          if (chip) chip.textContent = st.label;
+          chip.addEventListener('click', () => {
+            if (state.synthesisTab === st.id) return;
+            state.synthesisTab = st.id;
+            renderInfoCard();
+            card.querySelector(`[data-synthesis="${st.id}"]`)?.focus({preventScroll:true});
+          });
+          synthGroup.appendChild(chip);
+        });
+
+        const synthesisPanel = document.createElement('div');
+        synthesisPanel.className = 'synthesis-panel';
+        synthTitle.style.fontWeight = '500';
+        synthesisPanel.append(synthTitle, synthGroup, synthBox);
+        card.append(title, p1, synthesisPanel);
 
       } else if (state.stage === 4) {
         const title = document.createElement('h2');
@@ -2445,7 +2917,8 @@ THE SOFTWARE.
             updateViz();
             const feedback = card.querySelector('.quiz-feedback');
             feedback.focus({preventScroll:true});
-            feedback.scrollIntoView({block:'nearest', behavior:'instant'});
+            const feedbackBounds = feedback.getBoundingClientRect();
+            if (feedbackBounds.top >= innerHeight) feedback.scrollIntoView({block:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
             document.getElementById('result-status').textContent =
               `${opt.isCorrect ? 'Верно' : 'Неверно'}. Верных ответов: ${state.quiz.score} из ${state.quiz.answeredCount}.`;
           });
@@ -2530,12 +3003,21 @@ THE SOFTWARE.
     function updateViz() {
       const deck = document.getElementById('stage-controls-container');
       const focused = deck.contains(document.activeElement) ? document.activeElement.textContent : null;
-      document.querySelector('[data-embed-workspace]').classList.toggle('quiz-mode', state.stage === 5);
+      const workspace = document.querySelector('[data-embed-workspace]');
+      workspace.classList.toggle('quiz-mode', state.stage === 5);
+      workspace.dataset.proteinStage = String(state.stage);
+      const info = document.getElementById('stage-info-card');
+      const parent = workspace.querySelector(state.stage === 5 ? '.protein-interaction' : '.protein-theory');
+      if (info.parentElement !== parent) parent.append(info);
+      scene.background = null;
+      renderer.setClearAlpha?.(0);
       if (state.stage === 1) {
         for (const atom of interactiveObjects) {
           const selected = groupId(atom.userData.id) === state.selectedAtomId;
-          atom.material.emissive.setHex(selected ? 0x8a380e : 0);
-          atom.scale.setScalar(selected ? 1.25 : 1);
+          atom.material.emissive.setHex(selected ? atom.userData.baseColor : 0);
+          atom.material.emissiveIntensity = selected ? .10 : 0;
+          atom.scale.setScalar(1);
+          if (atom.userData.selectionHalo) atom.userData.selectionHalo.visible = selected;
         }
       }
       // Sync active Stage Tab UI
@@ -2558,7 +3040,9 @@ THE SOFTWARE.
 
     const tabs = [...document.querySelectorAll('.stage-btn')];
     tabs.forEach(tab => tab.addEventListener('click', () => {
-      state.stage = Number(tab.dataset.stage);
+      const nextStage = Number(tab.dataset.stage);
+      if (nextStage === state.stage) return;
+      state.stage = nextStage;
       state.selectedAtomId = null;
       rebuild3DScene();
       updateViz();
@@ -2570,6 +3054,23 @@ THE SOFTWARE.
       tabs[index].focus();
       tabs[index].click();
     }));
+    function syncZoomButtons() {
+      if (!controls || !camera) return;
+      const radius = camera.position.distanceTo(controls.target);
+      document.getElementById('btn-zoom-out').setAttribute('aria-disabled', String(radius >= controls.maxDistance - .001));
+      document.getElementById('btn-zoom-in').setAttribute('aria-disabled', String(radius <= controls.minDistance + .001));
+    }
+    function zoomModel(factor) {
+      if (!controls || !camera) return;
+      const offset = camera.position.clone().sub(controls.target);
+      const radius = THREE.MathUtils.clamp(offset.length() * factor, controls.minDistance, controls.maxDistance);
+      camera.position.copy(controls.target).add(offset.setLength(radius));
+      controls.update();
+      syncZoomButtons();
+      requestRender();
+    }
+    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomModel(1.12));
+    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomModel(1 / 1.12));
     document.getElementById('btn-reset-cam').addEventListener('click', fitCamera);
     initThreeScene();
     updateViz();

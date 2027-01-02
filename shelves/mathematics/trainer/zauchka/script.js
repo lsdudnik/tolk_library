@@ -316,6 +316,12 @@ function newSession() {
   pool = period.facts;
   mode = selectedValue("mode");
   byId("context").textContent = period.title;
+  if (mode === "mixed") {
+    const modeLabel = document.createElement("span");
+    modeLabel.className = "study-session-label";
+    modeLabel.textContent = titles.mixed;
+    byId("context").append(modeLabel);
+  }
   const limit = selectedValue("limit");
   start(shuffled(pool).slice(0, limit === "all" ? pool.length : Number(limit)));
 }
@@ -340,16 +346,12 @@ function nextActions() {
 function placeStudyControls() {
   const stage = byId("date-flash-stage");
   const flashActions = byId("date-flash-actions");
-  const container = mobileLayout.matches ? byId("study-dock") : stage;
-  if (flashActions.parentElement !== container) container.append(flashActions);
   flashActions.hidden = stage.hidden;
-
+  byId("actions").hidden = !stage.hidden;
 }
 
-mobileLayout.addEventListener("change", placeStudyControls);
-
 function focusAfterChoice(control) {
-  control?.focus({ preventScroll: mobileLayout.matches });
+  control?.focus({ preventScroll: true });
 }
 
 function nextRound() {
@@ -358,7 +360,8 @@ function nextRound() {
   if (!queue.length) {
     const correct = total - missed.size;
     const label = mode === "flash" ? "Отмечено «Знаю»: " : mode === "mixed" ? "Верно или «Знаю»: " : "Без ошибок: ";
-    byId("result-count").textContent = label + correct + " из " + total + ".";
+    byId("result-count-label").textContent = label;
+    byId("result-score").textContent = correct + " из " + total;
     byId("review-list").hidden = !missed.size;
     byId("review-list").open = false;
     byId("review-facts").replaceChildren(...[...missed].map(card => {
@@ -378,7 +381,8 @@ function nextRound() {
   }
   round++;
   byId("study").dataset.mode = type;
-  byId("mode-title").textContent = mode === "mixed" ? titles.mixed + " · " + titles[type] : titles[type];
+  byId("study").dataset.sessionMode = mode;
+  byId("mode-title").textContent = titles[type];
   updateProgress();
   byId("board").replaceChildren();
   byId("board").className = "";
